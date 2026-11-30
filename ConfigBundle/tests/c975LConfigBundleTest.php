@@ -32,6 +32,7 @@ use c975L\ConfigBundle\Management\SitemapProviderInterface;
 use c975L\ConfigBundle\Management\WhatsNewProviderInterface;
 use c975L\ConfigBundle\Scheduler\MaintenanceTaskProviderInterface;
 use c975L\ConfigBundle\Service\ConfigService;
+use c975L\ConfigBundle\Test\SessionStartRecorder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
@@ -124,6 +125,19 @@ class c975LConfigBundleTest extends TestCase
         new c975LConfigBundle()->getContainerExtension()->load([], $container);
 
         $this->assertTrue($container->hasDefinition(ConfigService::class));
+    }
+
+    // The recorder a site's functional tests read is a listener of the test container only, never shipped to production
+    public function testLoadExtensionRegistersTheSessionStartRecorderInTheTestEnvironmentOnly(): void
+    {
+        foreach (['test' => true, 'prod' => false] as $environment => $registered) {
+            $container = new ContainerBuilder();
+            $container->setParameter('kernel.environment', $environment);
+
+            new c975LConfigBundle()->getContainerExtension()->load([], $container);
+
+            $this->assertSame($registered, $container->hasDefinition(SessionStartRecorder::class), $environment);
+        }
     }
 
     // The bundle's own JS/CSS (assets/controllers-admin.js) only reaches AssetMapper through this path registration
@@ -230,6 +244,27 @@ class c975LConfigBundleTest extends TestCase
         $this->assertSame([], $container->getExtensionConfig('nelmio_security'));
     }
 
+    // Scheduled tasks stay in the scheduler worker rather than following the "async" route of their RunCommandMessage, and the choice Symfony 8.2 asks for is made once for every site
+    public function testPrependExtensionKeepsScheduledTasksOffTheMessengerRouting(): void
+    {
+        $container = new ContainerBuilder();
+        $container->registerExtension(new c975LConfigBundleTestSchedulerExtensionFixture());
+
+        new c975LConfigBundle()->prependExtension($this->createStub(ContainerConfigurator::class), $container);
+
+        $this->assertSame([['use_messenger_routing' => false]], $container->getExtensionConfig('scheduler'));
+    }
+
+    // A bundle checkout running its own tests has no SchedulerBundle, and prepending for an extension that isn't there fails the container outright
+    public function testPrependExtensionSkipsTheSchedulerWithoutItsExtension(): void
+    {
+        $container = new ContainerBuilder();
+
+        new c975LConfigBundle()->prependExtension($this->createStub(ContainerConfigurator::class), $container);
+
+        $this->assertSame([], $container->getExtensionConfig('scheduler'));
+    }
+
     public function testGetPathReturnsTheBundleRootDirectory(): void
     {
         $bundle = new c975LConfigBundle();
@@ -261,6 +296,19 @@ class c975LConfigBundleTestNelmioSecurityExtensionFixture implements ExtensionIn
     public function getAlias(): string
     {
         return 'nelmio_security';
+    }
+}
+
+// Stands in for SchedulerBundle's extension, only its alias mattering to prependExtension()
+class c975LConfigBundleTestSchedulerExtensionFixture implements ExtensionInterface
+{
+    public function load(array $configs, ContainerBuilder $container): void
+    {
+    }
+
+    public function getAlias(): string
+    {
+        return 'scheduler';
     }
 }
 

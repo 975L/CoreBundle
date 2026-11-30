@@ -56,4 +56,25 @@ class UrlMetadataRepository extends ServiceEntityRepository
 
         return $indexed;
     }
+
+    // The rows an agent lists, by path, those whose path or title holds the words, only those still without a description when asked
+    /**
+     * @return UrlMetadata[]
+     */
+    public function findForAgents(?string $search, bool $withoutDescription, int $limit): array
+    {
+        $builder = $this->createQueryBuilder('u')
+            ->orderBy('u.path', \SortDirection::Ascending)
+            ->setMaxResults($limit);
+        if ('' !== trim((string) $search)) {
+            $builder
+                ->andWhere('u.path LIKE :words OR u.title LIKE :words')
+                ->setParameter('words', '%' . addcslashes(trim((string) $search), '%_\\') . '%');
+        }
+        if ($withoutDescription) {
+            $builder->andWhere('u.summarySocialNetwork IS NULL OR u.summarySocialNetwork = :empty')->setParameter('empty', '');
+        }
+
+        return $builder->getQuery()->getResult();
+    }
 }

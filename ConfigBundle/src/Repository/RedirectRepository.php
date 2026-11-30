@@ -51,4 +51,25 @@ class RedirectRepository extends ServiceEntityRepository
             ->getResult()
         ;
     }
+
+    // The rows an agent lists, by path, those whose path or destination holds the words, only the gone ones or only the others when asked
+    /**
+     * @return Redirect[]
+     */
+    public function findForAgents(?string $search, ?bool $gone, int $limit): array
+    {
+        $builder = $this->createQueryBuilder('r')
+            ->orderBy('r.fromPath', \SortDirection::Ascending)
+            ->setMaxResults($limit);
+        if ('' !== trim((string) $search)) {
+            $builder
+                ->andWhere('r.fromPath LIKE :words OR r.toUrl LIKE :words')
+                ->setParameter('words', '%' . addcslashes(trim((string) $search), '%_\\') . '%');
+        }
+        if (null !== $gone) {
+            $builder->andWhere('r.gone = :gone')->setParameter('gone', $gone);
+        }
+
+        return $builder->getQuery()->getResult();
+    }
 }

@@ -20,6 +20,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -50,7 +51,11 @@ class AccountDeleteController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $form = $this->createForm(AccountDeleteType::class, null, ['expected_email' => (string) $user->getEmail()]);
+        // The current password asked as on the member's page, unless the session came through Google or Apple
+        $form = $this->createForm(AccountDeleteType::class, null, [
+            'expected_email' => (string) $user->getEmail(),
+            'ask_password' => $user instanceof PasswordAuthenticatedUserInterface && null === $request->getSession()->get(OAuthLoginController::SESSION_OAUTH_LOGIN),
+        ]);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {

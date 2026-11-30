@@ -44,10 +44,12 @@ use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
 use c975L\ConfigBundle\Scheduler\MaintenanceTaskProviderInterface;
 use c975L\ConfigBundle\Security\OAuthLoginProviderInterface;
 use c975L\ConfigBundle\Security\RateLimitExemptionInterface;
+use c975L\ConfigBundle\Test\SessionStartRecorder;
 use Nelmio\SecurityBundle\ContentSecurityPolicy\NonceGeneratorInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Symfony\Component\HttpKernel\KernelEvents;
 
 class c975LConfigBundle extends AbstractBundle
 {
@@ -105,6 +107,13 @@ class c975LConfigBundle extends AbstractBundle
                         UserInterface::class => \App\Entity\User::class,
                     ],
                 ],
+            ]);
+        }
+
+        // Scheduled tasks keep running in the scheduler worker, where their RunCommandMessage would otherwise follow the "async" route the health check button gives it. Symfony 8.2 deprecates leaving the choice unset, its default turning to true in 9.0. Guarded because a bundle checkout running its own tests has no SchedulerBundle registered
+        if ($container->hasExtension('scheduler')) {
+            $container->prependExtensionConfig('scheduler', [
+                'use_messenger_routing' => false,
             ]);
         }
 
@@ -167,6 +176,14 @@ class c975LConfigBundle extends AbstractBundle
         $containerConfigurator->import('../config/services.yaml');
 
         $this->declareLocalesPattern($containerBuilder);
+
+        // What a site's functional tests read of a request, in the test environment only
+        if ($containerBuilder->hasParameter('kernel.environment') && 'test' === $containerBuilder->getParameter('kernel.environment')) {
+            $containerConfigurator->services()
+                ->set(SessionStartRecorder::class)
+                ->public()
+                ->tag('kernel.event_listener', ['event' => KernelEvents::RESPONSE, 'method' => 'onKernelResponse', 'priority' => -999]);
+        }
 
         // CookieNonceGenerator implements a NelmioSecurityBundle interface, so its class isn't loadable without that bundle. The package requires it now (UiBundle's layout calls csp_nonce()), the guard staying as the cheap way not to depend on that being true forever
         if (interface_exists(NonceGeneratorInterface::class)) {

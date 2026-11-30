@@ -12,9 +12,11 @@ namespace c975L\ConfigBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\Controller\AccountDeleteController;
+use c975L\ConfigBundle\Controller\OAuthLoginController;
 use c975L\ConfigBundle\Event\UserAnonymizedEvent;
 use c975L\ConfigBundle\Tests\Controller\Management\ControllerContainerTestTrait;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -28,11 +30,15 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactory;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Security\Core\Validator\Constraints\UserPasswordValidator;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Validator\ConstraintValidatorFactory;
 use Symfony\Component\Validator\Validation;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
@@ -43,6 +49,8 @@ class AccountDeleteControllerTest extends TestCase
     use ControllerContainerTestTrait;
 
     private const string EMAIL = 'user@example.test';
+
+    private const string PASSWORD = 'current-password';
 
     private Session $session;
 
@@ -151,10 +159,60 @@ class AccountDeleteControllerTest extends TestCase
         $this->assertSame(['flash.account_deleted'], $this->session->getFlashBag()->get('success'));
     }
 
-    // The confirmation as the page posts it
-    private function submit(string $email): Request
+    // A session that knows the password is asked it: the right address with a wrong password changes nothing
+    public function testAWrongPasswordChangesNothing(): void
     {
-        return Request::create('/account/delete', 'POST', ['account_delete' => ['email' => $email]]);
+        $user = $this->passwordUser();
+        $user->expects($this->never())->method('anonymize');
+
+        $response = $this->controller($user)->delete($this->submit(self::EMAIL, 'wrong-password'));
+
+        $this->assertSame(422, $response->getStatusCode());
+    }
+
+    // The right address and the current password anonymize the account
+    public function testTheRightPasswordAnonymizesTheAccount(): void
+    {
+        $user = $this->passwordUser();
+        $user->expects($this->once())->method('anonymize');
+
+        $response = $this->controller($user)->delete($this->submit(self::EMAIL, self::PASSWORD));
+
+        $this->assertSame(302, $response->getStatusCode());
+    }
+
+    // A session opened through Google or Apple knows no password: the address alone confirms
+    public function testASessionOpenedThroughAProviderIsNotAskedThePassword(): void
+    {
+        $user = $this->passwordUser();
+        $user->expects($this->once())->method('anonymize');
+
+        $controller = $this->controller($user);
+        $this->session->set(OAuthLoginController::SESSION_OAUTH_LOGIN, 'Google');
+        $response = $controller->delete($this->submit(self::EMAIL));
+
+        $this->assertSame(302, $response->getStatusCode());
+    }
+
+    // An account signed in with a password, its password kept in plain text so UserPasswordValidator compares it as is
+    private function passwordUser(): MockObject & InactivityAwareInterface & PasswordAuthenticatedUserInterface
+    {
+        $user = $this->createMockForIntersectionOfInterfaces([InactivityAwareInterface::class, PasswordAuthenticatedUserInterface::class]);
+        $user->method('getEmail')->willReturn(self::EMAIL);
+        $user->method('getRoles')->willReturn(['ROLE_USER']);
+        $user->method('getPassword')->willReturn(self::PASSWORD);
+
+        return $user;
+    }
+
+    // The confirmation as the page posts it, in the session the controller was built with
+    private function submit(string $email, ?string $password = null): Request
+    {
+        $fields = ['email' => $email] + (null !== $password ? ['currentPassword' => $password] : []);
+        $request = Request::create('/account/delete', 'POST', ['account_delete' => $fields]);
+        $request->setSession($this->session);
+
+        return $request;
     }
 
     // A real form factory with the validator, the rest stubbed unless a test mocks it
@@ -178,9 +236,14 @@ class AccountDeleteControllerTest extends TestCase
         $request->setSession($this->session);
         $requestStack = new RequestStack([$request]);
 
+        $validator = Validation::createValidatorBuilder()
+            ->setConstraintValidatorFactory(new ConstraintValidatorFactory([
+                'security.validator.user_password' => new UserPasswordValidator($tokenStorage, new PasswordHasherFactory([PasswordAuthenticatedUserInterface::class => ['algorithm' => 'plaintext']])),
+            ]))
+            ->getValidator();
         $formFactory = Forms::createFormFactoryBuilder()
             ->addExtension(new HttpFoundationExtension())
-            ->addExtension(new ValidatorExtension(Validation::createValidator()))
+            ->addExtension(new ValidatorExtension($validator))
             ->getFormFactory();
 
         $controller = new AccountDeleteController(

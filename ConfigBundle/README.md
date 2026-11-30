@@ -1820,6 +1820,10 @@ class MyPageOverlayProvider implements PageOverlayProviderInterface
 
 A page load wipes whatever the overlay showed: keep its state in the browser (e.g. `sessionStorage`) and restore it when the script connects.
 
+## A session started by an anonymous request
+
+A started session costs a connection to its store on every request, so nothing an anonymous visitor reaches may start one. In the `test` environment, ConfigBundle registers `Test\SessionStartRecorder`, a `kernel.response` listener recording whether the last main request started its session, read before the session listener closes it: the scaffold's `AnonymousSessionTest` asserts it with `static::getContainer()->get(SessionStartRecorder::class)->started`. A listener of the test container rather than one added at runtime, Symfony 8.2 compiling the event dispatcher.
+
 ## Testing your contributions to the management interface
 
 Every provider above names a target nothing else verifies: a menu entry names a CRUD controller class, a link, a shortcut, a guided step or a linkable route names a route. Rename that route or move that controller and everything still compiles — the failure only surfaces when an admin clicks the entry, and a broken sidebar link takes the whole back office down rather than just its own entry.
@@ -2170,12 +2174,19 @@ Left to the cadence alone, a page shows the verdict of a run up to a week old, a
 
 There's also a **"Run health check now"** button directly on the page. It doesn't run the check in your request: it dispatches one `RunCommandMessage` per registered kind (`c975l:health-check:run --kind=…`, the very command above) and returns immediately. A single provider can hold thousands of urls — a gallery declares one per photo — and a run that times out mid-way persists nothing at all.
 
-This needs `RunCommandMessage` routed to an asynchronous transport, and a worker consuming it:
+This needs `RunCommandMessage` routed to an asynchronous transport that signs its messages (Symfony 8.2 deprecates routing it to one that doesn't, its handler refusing them in 9.0), the failure transport signing them too, and a worker consuming it:
 
 ```yaml
 # config/packages/messenger.yaml
 framework:
     messenger:
+        transports:
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                sign: true
+            failed:
+                dsn: 'doctrine://default?queue_name=failed'
+                sign: true
         routing:
             Symfony\Component\Console\Messenger\RunCommandMessage: async
 ```
@@ -2458,6 +2469,8 @@ Keep `site-backup-max-age-hours` comfortably above the interval you pick, so an 
 
 The `#` are placeholders `ScheduleSpreader` draws from this install's own identity, so that two sites sharing a server don't dump their databases at the same minute — see below. Writing `'7 */6 * * *'` with a plain `RecurringMessage::cron()` still works, and is what to do when a command has to run at a fixed time.
 
+Scheduled tasks run in the scheduler worker even though `RunCommandMessage` is routed to `async` for the health check button: the bundle prepends `scheduler.use_messenger_routing: false`, the choice Symfony 8.2 asks to be made before its default turns to `true` in 9.0. A site setting it to `true` itself sends them to the `async` worker instead.
+
 ## Messenger cleanup
 
 Purges failed `messenger_messages` rows (`queue_name = 'failed'`) older than `site-messenger-cleanup-retention-days` days (default 30, `0` keeping them all — the same reading as the two other retention configs, and the only safe one here, a zero handed to the purge meaning "delete every failed message" rather than none). Each failure is classified minor (spam/denylist-related, matched against the exception message) or important; new important failures since the last alert trigger a single digest email to `site-messenger-cleanup-mailto` (both configs `restricted`, the mailto also `sensitive`, same pattern as the backup mailto — see [ROLE_SUPER_ADMIN and restricted configs](#role_super_admin-and-restricted-configs)), never more than once per new batch.
@@ -2490,9 +2503,9 @@ Declared by `ConfigMaintenanceTaskProvider`, so it runs nightly with nothing to 
 
 It acts on a `User` implementing `InactivityAwareInterface`, which the scaffolded one does; an older one is left alone until it does (see `UPGRADE.md`). Declared by `ConfigMaintenanceTaskProvider`, weekly.
 
-**Deleting one's own account** (GDPR right to erasure): `/account/delete` (route `config_account_delete`, `IS_AUTHENTICATED_FULLY`) explains what happens, then asks the user to type their own email address again, which an account signed in with Google can do as well. Confirmed, the account is anonymized exactly as above - `anonymize()`, `UserAnonymizedEvent`, flush - then logged out through the firewall, which sends them to its `logout.target` with the cookies it clears. A `User` not implementing `InactivityAwareInterface` gets a 404, and a `ROLE_SUPER_ADMIN` a 403: the site's owner goes through another super admin or the CLI, since nobody left could hand that role back from the back office. No menu carries it: the site links to it where it sees fit, e.g. `<a href="{{ path('config_account_delete') }}">`, and detaches what its users own in a `UserAnonymizedEvent` listener, which covers the cleanup command at the same time. PaymentBundle deletes the account's unpaid baskets there, ShopBundle the stock alerts of its former address; paid orders, invoices and credits stay, nominative, for the accounting retention, which is what the page tells the member.
+**Deleting one's own account** (GDPR right to erasure): `/account/delete` (route `config_account_delete`, `IS_AUTHENTICATED_FULLY`) explains what happens, then asks the user to type their own email address again, and their current password when the session was opened with it, as the password, address and devices forms of `/account` do: a session left open on a shared computer erases nothing. A session opened through Google or Apple, whose account holds a password nobody knows, confirms with the address alone. Confirmed, the account is anonymized exactly as above - `anonymize()`, `UserAnonymizedEvent`, flush - then logged out through the firewall, which sends them to its `logout.target` with the cookies it clears. A `User` not implementing `InactivityAwareInterface` gets a 404, and a `ROLE_SUPER_ADMIN` a 403: the site's owner goes through another super admin or the CLI, since nobody left could hand that role back from the back office. No menu carries it: the site links to it where it sees fit, e.g. `<a href="{{ path('config_account_delete') }}">`, and detaches what its users own in a `UserAnonymizedEvent` listener, which covers the cleanup command at the same time. PaymentBundle deletes the account's unpaid baskets there, ShopBundle the stock alerts of its former address; paid orders, invoices and credits stay, nominative, for the accounting retention, which is what the page tells the member.
 
-**The page a store links to**: `/account/deletion` (route `config_account_deletion`, open to anyone) names the site (`site-name`), lists the three steps (sign in, open the deletion page from the site or from the app, type the address again), shows what is erased and kept - the same `_delete_effects.html.twig` as the form - and links to `/account/delete`. Google Play asks for such an address on any app where an account can be created or linked; the app itself carries its own way to `/account/delete`. Override `templates/bundles/c975LConfigBundle/account/deletion.html.twig` to word it otherwise.
+**The page a store links to**: `/account/deletion` (route `config_account_deletion`, open to anyone) names the site (`site-name`), lists the three steps (sign in, open the deletion page from the site or from the app, type the address again, and the password when signed in with it), shows what is erased and kept - the same `_delete_effects.html.twig` as the form - and links to `/account/delete`. Google Play asks for such an address on any app where an account can be created or linked; the app itself carries its own way to `/account/delete`. Override `templates/bundles/c975LConfigBundle/account/deletion.html.twig` to word it otherwise.
 
 **Anonymizing an account from the back office**: the Users screen carries an "Anonymize" row action (`site-role-admin`), for an erasure asked by email or an address that bounces. Confirmed, it runs the same sequence - `anonymize()`, `UserAnonymizedEvent`, flush - behind a CSRF token, and is offered neither on a `ROLE_SUPER_ADMIN` account, nor on the acting admin's own, nor on one already anonymized. The `config-user-anonymize` guided project walks it.
 

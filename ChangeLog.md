@@ -1,5 +1,19 @@
 # ChangeLog
 
+## v1.105.0
+
+Symfony 8.2 required, account deletion asks the password
+
+- Requires `symfony/event-dispatcher` and `symfony/scheduler` ^8.2 (30/11/2026)
+- A failed message is retried through a `ScopedEventDispatcher`, the shared dispatcher left untouched (30/11/2026)
+- `scheduler.use_messenger_routing` prepended to `false`, scheduled tasks kept in the scheduler worker (30/11/2026)
+- Tests read `AttributeRouteControllerLoader` from the Routing component (30/11/2026)
+- Account deletion asks the current password of a session opened with it, `AccountDeleteType`'s `ask_password` (30/11/2026)
+- Added `Test\SessionStartRecorder`, a listener of the test container recording whether a request started its session (30/11/2026)
+- The scaffold's `AnonymousSessionTest` and `AccountDeleteControllerTest` add no listener to the event dispatcher, compiled since Symfony 8.2 (30/11/2026)
+- `ConfigTest` mocks the concrete violation builder, `setParameter()` being a `@method` of its interface since Symfony 8.2 (30/11/2026)
+- `HeadlessChromeTest` launches again until the launch times out, a loaded machine letting one through at 0 ms (30/11/2026)
+
 ## v1.104.1
 
 Space under a form field's help

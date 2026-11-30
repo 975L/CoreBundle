@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Deleting one's account now asks for the current password as well as the email address, as changing the password or the address already did: a session left open on a shared computer can no longer erase it. An account signed in with Google or Apple still confirms with its address.",
+                "fr": "Supprimer son compte demande désormais le mot de passe actuel en plus de l'adresse e-mail, comme le changement de mot de passe ou d'adresse : une session restée ouverte sur un ordinateur partagé ne peut plus l'effacer. Un compte connecté avec Google ou Apple confirme toujours avec son adresse.",
+                "es": "Eliminar la cuenta ahora pide la contraseña actual además de la dirección de correo, como ya lo hacía el cambio de contraseña o de dirección: una sesión abierta en un ordenador compartido ya no puede borrarla. Una cuenta conectada con Google o Apple sigue confirmando con su dirección."
+            }
+        ]
+    },
+    {
         "date": "2026-11-27",
         "description": [
             {

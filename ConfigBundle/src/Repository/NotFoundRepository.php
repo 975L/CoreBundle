@@ -112,4 +112,20 @@ class NotFoundRepository extends ServiceEntityRepository
             ->execute()
         ;
     }
+
+    // The rows an agent lists, the latest seen first, only the links of the site itself or only those of other sites when asked
+    /**
+     * @return NotFound[]
+     */
+    public function findForAgents(?bool $internal, int $limit): array
+    {
+        $builder = $this->createQueryBuilder('n')
+            ->orderBy('n.lastSeen', \SortDirection::Descending)
+            ->setMaxResults($limit);
+        if (null !== $internal) {
+            $builder->andWhere('n.internal = :internal')->setParameter('internal', $internal);
+        }
+
+        return $builder->getQuery()->getResult();
+    }
 }

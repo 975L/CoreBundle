@@ -15,9 +15,13 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Exception as DriverException;
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Mailer\Messenger\SendEmailMessage;
 use Symfony\Component\Messenger\Envelope;
+use Symfony\Component\Messenger\Event\WorkerMessageFailedEvent;
+use Symfony\Component\Messenger\Event\WorkerMessageHandledEvent;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\ErrorDetailsStamp;
 use Symfony\Component\Messenger\Stamp\RedeliveryStamp;
@@ -140,6 +144,37 @@ class MessengerFailedMessageServiceTest extends TestCase
         );
 
         $this->assertSame(['found' => false, 'success' => false, 'error' => null], $service->retry(1));
+    }
+
+    // A replay that goes through reports its success, and leaves the shared dispatcher as it found it: the listeners of the replay live in a scope of their own
+    public function testRetryReportsASuccessWithoutAddingListenersToTheSharedDispatcher(): void
+    {
+        $envelope = new Envelope(new \stdClass());
+        $receiver = $this->createStub(ListableReceiverInterface::class);
+        $receiver->method('find')->willReturn($envelope);
+        $bus = $this->createStub(MessageBusInterface::class);
+        $bus->method('dispatch')->willReturn($envelope);
+        $dispatcher = new EventDispatcher();
+
+        $service = new MessengerFailedMessageService($this->connectionReturning([]), $receiver, $bus, $dispatcher);
+
+        $this->assertSame(['found' => true, 'success' => true, 'error' => null], $service->retry(1));
+        $this->assertFalse($dispatcher->hasListeners(WorkerMessageHandledEvent::class));
+        $this->assertFalse($dispatcher->hasListeners(WorkerMessageFailedEvent::class));
+    }
+
+    // A replay that fails again reports the error of the handler, not the wrapping HandlerFailedException
+    public function testRetryReportsTheErrorOfTheHandler(): void
+    {
+        $envelope = new Envelope(new \stdClass());
+        $receiver = $this->createStub(ListableReceiverInterface::class);
+        $receiver->method('find')->willReturn($envelope);
+        $bus = $this->createStub(MessageBusInterface::class);
+        $bus->method('dispatch')->willThrowException(new HandlerFailedException($envelope, [new \RuntimeException('Mailbox unavailable')]));
+
+        $service = new MessengerFailedMessageService($this->connectionReturning([]), $receiver, $bus, new EventDispatcher());
+
+        $this->assertSame(['found' => true, 'success' => false, 'error' => 'Mailbox unavailable'], $service->retry(1));
     }
 
     public function testCountImportantExcludesBlacklistFailures(): void

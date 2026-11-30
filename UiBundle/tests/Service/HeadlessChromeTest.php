@@ -27,10 +27,10 @@ class HeadlessChromeTest extends TestCase
         }
     }
 
-    // A launch timing out between its connection and its browser, the very one that left chrome-php's shutdown kill calling sendCloseMessage() on null
+    // A launch timing out between its connection and its browser, the very one that left chrome-php's shutdown kill calling sendCloseMessage() on null. Launched again until it does: chrome-php reads the socket once before checking its timeout, so a loaded machine where Chrome has already answered lets a launch through even at 0 ms
     public function testALaunchTimingOutLeavesTheProcessExitingCleanly(): void
     {
-        [$code, $output] = $this->runChild("try {\n    HeadlessChrome::launch('" . self::CHROME . "', ['headless' => true, 'noSandbox' => true, 'sendSyncDefaultTimeout' => 0]);\n} catch (\\Exception \$exception) {\n    echo 'caught ', \$exception::class;\n}");
+        [$code, $output] = $this->runChild("\$caught = 'never timed out';\nfor (\$attempt = 0; \$attempt < 10; ++\$attempt) {\n    try {\n        HeadlessChrome::launch('" . self::CHROME . "', ['headless' => true, 'noSandbox' => true, 'sendSyncDefaultTimeout' => 0]);\n    } catch (\\Exception \$exception) {\n        \$caught = 'caught ' . \$exception::class;\n        break;\n    }\n}\necho \$caught;");
 
         $this->assertStringContainsString('caught HeadlessChromium\Exception\OperationTimedOut', $output);
         $this->assertStringNotContainsString('Fatal', $output);

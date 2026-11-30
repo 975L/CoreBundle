@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Messenger\SingleEnvelopeReceiver;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\EventDispatcher\ScopedEventDispatcher;
 use Symfony\Component\Mailer\Messenger\SendEmailMessage;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Event\WorkerMessageFailedEvent;
@@ -52,6 +53,7 @@ class MessengerFailedMessageService
         // Wired to "messenger.transport.failed" in services.yaml, the "failed" transport name assumed by the raw SQL below, per the Symfony Messenger recipe default (framework.messenger.failure_transport: failed) - null when the app declares no failure transport, see retry()
         private readonly (ReceiverInterface & ListableReceiverInterface) | null $failureReceiver,
         private readonly MessageBusInterface $messageBus,
+        // Named in services.yaml: the autowiring alias of this type is deprecated since Symfony 8.2, and ScopedEventDispatcher needs the listener introspection it carries
         private readonly EventDispatcherInterface $eventDispatcher,
     ) {
     }
@@ -165,19 +167,14 @@ class MessengerFailedMessageService
         };
         $stopListener = new StopWorkerOnMessageLimitListener(1);
 
-        $this->eventDispatcher->addListener(WorkerMessageHandledEvent::class, $successListener);
-        $this->eventDispatcher->addListener(WorkerMessageFailedEvent::class, $failedListener);
-        $this->eventDispatcher->addSubscriber($stopListener);
+        // The shared dispatcher is compiled and must not be mutated: the three listeners live in a scope wrapping it, gone with this call
+        $dispatcher = new ScopedEventDispatcher($this->eventDispatcher);
+        $dispatcher->addListener(WorkerMessageHandledEvent::class, $successListener);
+        $dispatcher->addListener(WorkerMessageFailedEvent::class, $failedListener);
+        $dispatcher->addSubscriber($stopListener);
 
-        try {
-            $singleReceiver = new SingleEnvelopeReceiver($this->failureReceiver, $envelope);
-            $worker = new Worker(['failed' => $singleReceiver], $this->messageBus, $this->eventDispatcher);
-            $worker->run(['sleep' => 0]);
-        } finally {
-            $this->eventDispatcher->removeListener(WorkerMessageHandledEvent::class, $successListener);
-            $this->eventDispatcher->removeListener(WorkerMessageFailedEvent::class, $failedListener);
-            $this->eventDispatcher->removeSubscriber($stopListener);
-        }
+        $singleReceiver = new SingleEnvelopeReceiver($this->failureReceiver, $envelope);
+        new Worker(['failed' => $singleReceiver], $this->messageBus, $dispatcher)->run(['sleep' => 0]);
 
         return ['found' => true, 'success' => $succeeded, 'error' => $newError];
     }

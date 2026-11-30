@@ -15,8 +15,8 @@ use c975L\UiBundle\Controller\MediaController;
 use c975L\UiBundle\Controller\ReviewController;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Bundle\FrameworkBundle\Routing\AttributeRouteControllerLoader;
 use Symfony\Component\HttpKernel\Attribute\Cache;
+use Symfony\Component\Routing\Loader\AttributeRouteControllerLoader;
 
 class RoutingTest extends TestCase
 {

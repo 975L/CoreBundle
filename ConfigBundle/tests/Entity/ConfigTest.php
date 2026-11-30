@@ -17,6 +17,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Constraints\Callback;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use Symfony\Component\Validator\Validation;
+use Symfony\Component\Validator\Violation\ConstraintViolationBuilder;
 use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
 
 class ConfigTest extends TestCase
@@ -117,7 +118,8 @@ class ConfigTest extends TestCase
     {
         $config = new Config()->setKind(Config::TYPE_CHOICE)->setChoices(['auto', 'light', 'dark'])->setValue('Dark');
 
-        $violationBuilder = $this->createMock(ConstraintViolationBuilderInterface::class);
+        // The concrete builder: since Symfony 8.2 the interface only declares setParameter() as a @method, which a mock cannot configure
+        $violationBuilder = $this->createMock(ConstraintViolationBuilder::class);
         $violationBuilder->expects($this->once())->method('setParameter')->with('%choices%', 'auto, light, dark')->willReturnSelf();
         $violationBuilder->expects($this->once())->method('atPath')->with('value')->willReturnSelf();
         $violationBuilder->expects($this->once())->method('addViolation');

@@ -187,6 +187,20 @@ class AccountControllerTest extends TestCase
         $this->assertNotNull($this->rendered['deleteForm']);
     }
 
+    // The deletion asks the current password as the password form does, and not of a session opened through a provider, whose account holds a password nobody knows
+    public function testTheDeletionAsksThePasswordExceptOfAnOAuthSession(): void
+    {
+        $user = new User()->setEmail('user@example.test')->setPassword(self::CURRENT_PASSWORD);
+
+        $this->controller(user: $user)->index($this->request());
+        $this->assertArrayHasKey('currentPassword', $this->rendered['deleteForm']->children);
+
+        $controller = $this->controller(user: $user);
+        $this->session->set(OAuthLoginController::SESSION_OAUTH_LOGIN, 'Google');
+        $controller->index($this->request());
+        $this->assertArrayNotHasKey('currentPassword', $this->rendered['deleteForm']->children);
+    }
+
     // The site's owner is offered no deletion, read off its own roles so a role preview cannot bring the button back
     public function testOffersNoDeletionToTheSiteOwner(): void
     {

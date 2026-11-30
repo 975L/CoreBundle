@@ -3116,7 +3116,7 @@
             </trans-unit>
             <trans-unit id="P4takPA">
                 <source>text.account_deletion_step_confirm</source>
-                <target>type your email address again to confirm.</target>
+                <target>type your email address again, and your password if you signed in with it, to confirm.</target>
             </trans-unit>
             <trans-unit id="mwRaTJT">
                 <source>text.account_deletion_step_open</source>

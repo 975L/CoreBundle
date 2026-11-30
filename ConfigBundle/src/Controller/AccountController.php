@@ -71,7 +71,7 @@ class AccountController extends AbstractController
         }
 
         return $this->negotiator->vary($request, $this->render('@c975LConfig/account/index.html.twig', $forms + [
-            'deleteForm' => $this->deleteForm($user),
+            'deleteForm' => $this->deleteForm($user, null !== $forms['passwordForm']),
             'loginProvider' => $loginProvider,
             // The providers this site signs in through, offered to a member who came with their password - the account is found by its address, so nothing has to be linked first
             'otherProviders' => null !== $loginProvider ? [] : array_map(static fn (OAuthLoginProviderInterface $provider): string => $provider->getName(), $this->providerRegistry->enabled()),
@@ -183,14 +183,14 @@ class AccountController extends AbstractController
         return true;
     }
 
-    // The confirmation AccountDeleteController reads, drawn in the page's dialog. Null where it would refuse: a User it cannot anonymize, and the site's owner, read off its own roles as a role preview lowers isGranted()
-    private function deleteForm(mixed $user): ?FormInterface
+    // The confirmation AccountDeleteController reads, drawn in the page's dialog, asking the current password where the password form does. Null where it would refuse: a User it cannot anonymize, and the site's owner, read off its own roles as a role preview lowers isGranted()
+    private function deleteForm(mixed $user, bool $askPassword): ?FormInterface
     {
         if (!$user instanceof InactivityAwareInterface || \in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true)) {
             return null;
         }
 
-        return $this->createForm(AccountDeleteType::class, null, ['expected_email' => (string) $user->getEmail()]);
+        return $this->createForm(AccountDeleteType::class, null, ['expected_email' => (string) $user->getEmail(), 'ask_password' => $askPassword]);
     }
 
     // Null when the site's User holds no column of its own (see AccountProfileType), or is not the one the type is bound to

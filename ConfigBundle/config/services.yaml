@@ -154,6 +154,7 @@ services:
     c975L\ConfigBundle\Service\MessengerFailedMessageService:
         arguments:
             $failureReceiver: '@?messenger.transport.failed'
+            $eventDispatcher: '@event_dispatcher'
 
     c975L\ConfigBundle\Controller\Management\DashboardController:
         tags: ['controller.service_arguments']

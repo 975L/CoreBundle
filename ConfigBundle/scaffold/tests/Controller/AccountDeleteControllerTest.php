@@ -2,12 +2,13 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\ResetPasswordRequest;
 use App\Entity\User;
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
-use c975L\ConfigBundle\Event\UserAnonymizedEvent;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 // ConfigBundle's /account/delete, through the site's own firewall and User: the account's owner deleting it, anonymized as c975l:config:users-cleanup does
 class AccountDeleteControllerTest extends FunctionalTestCase
@@ -21,12 +22,14 @@ class AccountDeleteControllerTest extends FunctionalTestCase
         $this->assertResponseRedirects('/login');
     }
 
+    private const string PASSWORD = 'functional-password';
+
     // Another address than the account's own is refused, and the account stays as it was
     public function testAWrongEmailChangesNothing(): void
     {
         $client = $this->authenticatedClient();
 
-        $this->confirm($client, 'someone-else@example.test');
+        $this->confirm($client, 'someone-else@example.test', self::PASSWORD);
 
         $this->assertResponseStatusCodeSame(422);
         $user = $this->reloadedUser();
@@ -34,20 +37,30 @@ class AccountDeleteControllerTest extends FunctionalTestCase
         $this->assertTrue($user->isEnabled());
     }
 
-    // The account's own address anonymizes it, tells the site through UserAnonymizedEvent, and logs its owner out
+    // The account's own address without its password is refused too, a session left open on a shared computer erasing nothing
+    public function testAWrongPasswordChangesNothing(): void
+    {
+        $client = $this->authenticatedClient();
+
+        $this->confirm($client, 'functional-tests@example.test', 'wrong-password');
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertTrue($this->reloadedUser()->isEnabled());
+    }
+
+    // The account's own address and password anonymize it, tell the site through UserAnonymizedEvent - its ResetPasswordRequestAnonymizedListener deleting the pending reset - and log its owner out
     public function testTheRightEmailAnonymizesTheAccountAndLogsOut(): void
     {
         $client = $this->authenticatedClient();
 
-        $dispatched = [];
-        static::getContainer()->get('event_dispatcher')->addListener(UserAnonymizedEvent::class, static function (UserAnonymizedEvent $event) use (&$dispatched): void {
-            $dispatched[] = $event->user;
-        });
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->persist(new ResetPasswordRequest($this->authenticatedUser, new \DateTimeImmutable('+1 hour'), 'selector-1', 'hashed-token-1'));
+        $entityManager->flush();
 
-        $this->confirm($client, 'functional-tests@example.test');
+        $this->confirm($client, 'functional-tests@example.test', self::PASSWORD);
 
         $this->assertResponseRedirects('/');
-        $this->assertCount(1, $dispatched);
+        $this->assertSame(0, $entityManager->getRepository(ResetPasswordRequest::class)->count(['user' => $this->authenticatedUser]));
 
         $user = $this->reloadedUser();
         $this->assertStringEndsWith('@' . InactivityAwareInterface::ANONYMIZED_DOMAIN, (string) $user->getEmail());
@@ -74,16 +87,22 @@ class AccountDeleteControllerTest extends FunctionalTestCase
         $client = $this->createAuthenticatedClient();
         $client->disableReboot();
 
+        // A password the deletion form can check, then the session opened again: a password changed under a session logs it out
+        $user = $this->authenticatedUser;
+        $user->setPassword(static::getContainer()->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));
+        static::getContainer()->get(EntityManagerInterface::class)->flush();
+        $client->loginUser($user);
+
         return $client;
     }
 
     // Fills and posts the form the page renders, CSRF token included
-    private function confirm(KernelBrowser $client, string $email): void
+    private function confirm(KernelBrowser $client, string $email, string $password): void
     {
         $crawler = $client->request('GET', '/account/delete');
         $this->assertResponseIsSuccessful();
 
-        $client->submit($crawler->filter('form[name="account_delete"]')->form(['account_delete[email]' => $email]));
+        $client->submit($crawler->filter('form[name="account_delete"]')->form(['account_delete[email]' => $email, 'account_delete[currentPassword]' => $password]));
     }
 
     // Read back from the database rather than from the identity map

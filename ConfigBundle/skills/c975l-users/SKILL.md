@@ -209,9 +209,10 @@ it stays for the accounting retention. A disabled account is anonymized without 
 
 A user deletes their own account at `/account/delete` (`config_account_delete`, fully authenticated,
 404 for a User without `InactivityAwareInterface`, 403 for a `ROLE_SUPER_ADMIN`): typing their email
-again anonymizes it the same way, dispatches `UserAnonymizedEvent`, then logs them out and returns the
-firewall's logout response. No menu links to it, the site does. PaymentBundle's `UserAnonymizedEvent`
-listener deletes the account's unpaid baskets; paid orders, invoices and credits stay, nominative.
+again, and their current password (`AccountDeleteType`'s `ask_password`, true unless the session came
+through `OAuthLoginController::SESSION_OAUTH_LOGIN`, as for the page's other forms), anonymizes it the
+same way, dispatches `UserAnonymizedEvent`, then logs them out and returns the firewall's logout
+response. No menu links to it, the site does. PaymentBundle's `UserAnonymizedEvent` listener deletes the account's unpaid baskets; paid orders, invoices and credits stay, nominative.
 The scaffold's `ResetPasswordRequestAnonymizedListener` deletes its pending password resets
 (`ResetPasswordRequestRepository::removeForUser()`): the row stays, so the `onDelete: 'CASCADE'` of
 `ResetPasswordRequest.user` only serves an account really deleted.
