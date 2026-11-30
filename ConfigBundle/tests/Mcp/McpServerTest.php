@@ -74,6 +74,27 @@ class McpServerTest extends TestCase
         $this->assertGreaterThan(0, (int) $refused->headers->get('Retry-After'));
     }
 
+    // Every answer tells the account's budget, so an agent paces itself before meeting a 429
+    public function testAnAnswerTellsTheAccountsBudget(): void
+    {
+        $limiter = new RateLimiterFactory(['id' => 'mcp', 'policy' => 'sliding_window', 'limit' => 2, 'interval' => '1 minute'], new InMemoryStorage());
+        $message = ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'];
+
+        $accepted = $this->send($message, 'token-1', limiter: $limiter);
+        $this->assertSame('2', $accepted->headers->get('X-RateLimit-Limit'));
+        $this->assertSame('1', $accepted->headers->get('X-RateLimit-Remaining'));
+        $this->assertGreaterThan(time() - 1, (int) $accepted->headers->get('X-RateLimit-Reset'));
+
+        $this->send($message, 'token-1', limiter: $limiter);
+        $this->assertSame('0', $this->send($message, 'token-1', limiter: $limiter)->headers->get('X-RateLimit-Remaining'));
+    }
+
+    // A limiter without a ceiling tells nothing
+    public function testNoBudgetToldWithoutACeiling(): void
+    {
+        $this->assertFalse($this->send(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'], 'token-1')->headers->has('X-RateLimit-Limit'));
+    }
+
     // A deleting tool is kept from a reading token even when it does not say it writes
     public function testADeletingToolIsAWritingOne(): void
     {

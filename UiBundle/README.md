@@ -445,6 +445,8 @@ The grip is prepended to the `position` cell, so the field has to be visible on 
 | --- | --- |
 | `item` | The element to drag — an element, or a function receiving the `pointerdown` event and returning one |
 | `touch` | `false` restricts the zone to the mouse (see above). Otherwise the zone gets `touch-action: none` |
+| `mouse` | `false` restricts the zone to the finger and the stylus |
+| `hold` | `true` makes a finger stay still `HOLD_DELAY` ms (exported, 400) before the item is lifted (`.ui-sort-held`), a quicker move scrolling the page as usual: a whole tile or line can then be a zone without the page losing its scrolling. The zone gets `.ui-sort-zone-hold` instead of `touch-action: none`, and neither the long press menu nor the tap it would end in reach it. The mouse never waits |
 | `ignore` | Selector a `pointerdown` inside of never starts a drag from |
 | `onStart(item)` | The gesture just became a drag — the pointer travelled past 5px. A shorter one is a click, and none of these four hooks ever fires for it |
 | `onMove(item, x, y)` | The pointer moved, in viewport coordinates. The dragged element is out of hit-testing for the whole gesture, so `document.elementFromPoint(x, y)` answers with what is *under* it |
@@ -468,7 +470,7 @@ this.itemTargets.forEach(tile => addSortGesture(tile, {
 
 The `@c975l/ui-bundle/…` specifier is reachable from any bundle requiring `c975l/core-bundle` — the importmap entry is contributed automatically, same as the two controller entrypoints above. This is one of the few things worth importing across bundles rather than copying: a hand-rolled drag is where the touch support, the edge scrolling and the click suppression get quietly left out.
 
-The module adds `.ui-dragging` to the dragged element and swallows the click a drag would otherwise leave behind; everything else — the highlight, the drop styling, the persistence — is the caller's. `assets/js/ea-sortable.js` is the worked example, cross-collection moves included, and `assets/js/ea-index-sort.js` the shorter one. Both mark their handle with the grip `assets/js/sort-icon.js` exports.
+Near the edges, the nearest box of the dragged element that scrolls on its own (a dialog, a panel) scrolls, the page otherwise. The module adds `.ui-dragging` to the dragged element and swallows the click a drag would otherwise leave behind; everything else — the highlight, the drop styling, the persistence — is the caller's. `assets/js/ea-sortable.js` is the worked example, cross-collection moves included, and `assets/js/ea-index-sort.js` the shorter one. Both mark their handle with the grip `assets/js/sort-icon.js` exports.
 
 ---
 

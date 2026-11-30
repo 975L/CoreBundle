@@ -28,9 +28,15 @@ class RateLimiterGuard
         return $limiterFactory->create($key)->consume(1)->isAccepted();
     }
 
-    // The same decision, counted per caller rather than per address. The two are the same thing in IPv4, where an address is scarce enough to stand for whoever holds it, and not at all in IPv6, where the smallest block handed to a subscriber holds more addresses than a limit could ever count. Keyed on the address itself, a ceiling is then walked straight through: one more address out of one's own block opens a fresh bucket, at no cost and for as long as it takes. So an IPv6 address is counted by its /64 and an IPv4 one whole - which is what anonymize()'s two byte counts say here, none masked for v4 and the lower eight for v6. It also settles the awkward cases (an IPv4-mapped address stays the v4 it really is) rather than leaving them to a hand-rolled cut. A request with no client address at all (a misconfigured proxy, a kernel driven from the command line) shares the one NO_IP bucket rather than going unlimited
+    // The key a caller is counted on. An IPv4 address is scarce enough to stand for whoever holds it, an IPv6 one not at all: the smallest block handed to a subscriber holds more addresses than a limit could ever count, so one more address out of it would open a fresh bucket at no cost. So an IPv6 address is counted by its /64 and an IPv4 one whole - anonymize()'s two byte counts, none masked for v4 and the lower eight for v6, which also keeps an IPv4-mapped address the v4 it really is. A request with no client address at all (a misconfigured proxy, a kernel driven from the command line) shares the one NO_IP bucket rather than going unlimited
+    public static function callerKey(?string $ip): string
+    {
+        return null === $ip || '' === $ip ? self::NO_IP : IpUtils::anonymize($ip, 0, 8);
+    }
+
+    // The same decision, counted per caller rather than per address (see callerKey())
     public function isAcceptedForIp(?RateLimiterFactoryInterface $limiterFactory, ?string $ip): bool
     {
-        return $this->isAccepted($limiterFactory, null === $ip || '' === $ip ? self::NO_IP : IpUtils::anonymize($ip, 0, 8));
+        return $this->isAccepted($limiterFactory, self::callerKey($ip));
     }
 }

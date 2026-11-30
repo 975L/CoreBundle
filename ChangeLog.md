@@ -1,5 +1,17 @@
 # ChangeLog
 
+## v1.107.0
+
+Long press drag on touch screens, rate limit told to MCP agents
+
+- `pointer-sort.js` takes a `hold` option, a finger held still `HOLD_DELAY` ms lifting the item while a quicker move scrolls the page, and a `mouse: false` one (30/11/2026)
+- `pointer-sort.js` scrolls the nearest scrolling box of the dragged item near its edges, a dialog included, the page otherwise (30/11/2026)
+- Browser tests for the `hold` and `mouse` options of `pointer-sort.js` (30/11/2026)
+
+- `/api/mcp` answers with `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (30/11/2026)
+- Requires `symfony/rate-limiter` ^8.2 (30/11/2026)
+- Added `RateLimiterGuard::callerKey()`, the key `RateLimitListener` now counts a caller on (30/11/2026)
+
 ## v1.106.0
 
 MCP tools for shared blocks, reviews, e-mails and forms

@@ -297,7 +297,7 @@ override keeps it too.
 
 `McpController` answers `/api/mcp` (`config_mcp`), a 404 until `mcp-enabled` is checked, 401 without a
 valid agent token (`AgentTokenManager::fromHeader()`, refused the day after its expiry), 403 when no firewall
-signed the token's account in, 429 with `Retry-After` past the `c975l_mcp` limiter (`$mcpLimiter`, 120 per account and per minute). The site declares a stateless
+signed the token's account in, 429 with `Retry-After` past the `c975l_mcp` limiter (`$mcpLimiter`, 120 per account and per minute), every answer carrying `X-RateLimit-Limit`, `-Remaining` and `-Reset`. The site declares a stateless
 firewall over `^/api/mcp$` with `access_token.token_handler: c975L\ConfigBundle\Security\AgentTokenHandler`
 and opens the path to `PUBLIC_ACCESS`, so the agent acts as the token's account and every `is_granted` applies.
 `McpServer` builds an `mcp/sdk` server per request from the tagged `McpToolProviderInterface` services

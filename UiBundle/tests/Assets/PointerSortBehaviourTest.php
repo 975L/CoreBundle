@@ -96,6 +96,58 @@ class PointerSortBehaviourTest extends JsCase
         $this->assertFalse($seen['zoneTouch'], 'A mouse-only zone still claims the touch gesture from the browser, which stops the page scrolling there.');
     }
 
+    // A zone given to the finger and the stylus leaves the mouse to whatever else the zone does
+    public function testAZoneRefusingTheMouseIsNotDraggableWithIt(): void
+    {
+        $this->assertSame([], $this->gesture('down(2, 2); move(40, 40); up(40, 40);', ['mouse' => 'false'])['hooks'], 'The mouse started a drag on a zone given to the finger only.');
+    }
+
+    // A finger moving before it is held is scrolling the page: a whole tile given to the finger would otherwise make the page unscrollable from it
+    public function testAFingerMovingBeforeTheHoldScrollsRatherThanDrags(): void
+    {
+        $seen = $this->gesture('down(2, 2, "touch"); move(40, 40); up(40, 40);', ['hold' => 'true']);
+
+        $this->assertSame([], $seen['hooks'], 'A quick finger move on a hold zone started a drag, so the page can no longer be scrolled from it.');
+        $this->assertTrue($seen['zoneHold'], 'A hold zone is not marked, so its long press menu and selection show.');
+        $this->assertFalse($seen['zoneTouch'], 'A hold zone claims the touch gesture from the browser, which stops the page scrolling there.');
+    }
+
+    // Held still long enough, the item lifts and the next move drags it; the mouse never waits
+    public function testAFingerHeldStillLiftsTheItemThenDragsIt(): void
+    {
+        $held = $this->gesture(
+            'down(2, 2, "touch");
+             await new Promise((r) => setTimeout(r, mod.sort.HOLD_DELAY + 60));
+             report("held", { lifted: item.classList.contains("ui-sort-held") });
+             move(40, 40); up(40, 40);',
+            ['hold' => 'true']
+        );
+        $mouse = $this->gesture('down(2, 2); move(40, 40); up(40, 40);', ['hold' => 'true']);
+
+        $this->assertTrue($held['held']['lifted'], 'A finger held still does not lift the item, so nothing tells it the drag is armed.');
+        $this->assertSame(['start', 'move', 'drop'], $held['hooks'], 'A finger held still then moved does not drag the item.');
+        $this->assertSame(['start', 'move', 'drop'], $mouse['hooks'], 'The mouse waits on a hold zone as a finger does.');
+    }
+
+    // A finger held then lifted where it was is no tap: what the zone opens on a tap stays shut
+    public function testAFingerHeldThenLiftedOpensNothing(): void
+    {
+        $seen = $this->gesture(
+            'let clicks = 0;
+             document.getElementById("inner").addEventListener("click", () => { clicks += 1; });
+             down(2, 2, "touch");
+             await new Promise((r) => setTimeout(r, mod.sort.HOLD_DELAY + 60));
+             up(2, 2);
+             document.getElementById("inner").click();
+             report("after", { clicks, lifted: item.classList.contains("ui-sort-held") });',
+            ['hold' => 'true']
+        );
+
+        $this->assertSame(0, $seen['after']['clicks'], 'The tap ending a hold reaches the zone, so lifting a finger opens what was held.');
+        $this->assertFalse($seen['after']['lifted'], 'The item stays lifted after the finger left it.');
+        $this->assertSame([], $seen['hooks'], 'A hold that never moved was reported as a drag.');
+    }
+
     // The touch-action class is the one thing that has to be applied up front: without it the browser claims the gesture for panning and no pointermove ever arrives
     public function testAZoneAcceptingTouchClaimsTheGestureFromTheBrowser(): void
     {
@@ -119,7 +171,7 @@ class PointerSortBehaviourTest extends JsCase
              up(40, 40);'
         );
 
-        $this->assertSame(1, array_count_values($seen['hooks'])['start'] ?? 0, 'A second pointer started its own drag while one was already running.');
+        $this->assertCount(1, array_keys($seen['hooks'], 'start', true), 'A second pointer started its own drag while one was already running.');
     }
 
     // A right click is not a drag: it opens a context menu, and arming a gesture on it leaves one running with no release to end it
@@ -165,7 +217,7 @@ class PointerSortBehaviourTest extends JsCase
 
                  %s
 
-                 return { hooks, last, ...state(), zoneTouch: zone.classList.contains("ui-sort-zone-touch"), ...out };',
+                 return { hooks, last, ...state(), zoneTouch: zone.classList.contains("ui-sort-zone-touch"), zoneHold: zone.classList.contains("ui-sort-zone-hold"), ...out };',
                 $declared,
                 $script
             ),

@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -55,9 +56,27 @@ class McpController
         // Counted per account, whatever its tokens: the front limiter leaves the endpoint out, a runaway agent stopped here
         $limit = $this->mcpLimiter->create((string) $agentToken->getUser()?->getUserIdentifier())->consume();
         if (!$limit->isAccepted()) {
-            return new JsonResponse(['error' => 'Too many requests for this account: wait before the next one.'], Response::HTTP_TOO_MANY_REQUESTS, ['Retry-After' => (string) max(1, $limit->getRetryAfter()->getTimestamp() - time())]);
+            return new JsonResponse(['error' => 'Too many requests for this account: wait before the next one.'], Response::HTTP_TOO_MANY_REQUESTS, ['Retry-After' => (string) max(1, $limit->getRetryAfter()->getTimestamp() - time())] + $this->rateLimitHeaders($limit));
         }
 
-        return $this->mcpServer->handle($request, $agentToken);
+        $response = $this->mcpServer->handle($request, $agentToken);
+        $response->headers->add($this->rateLimitHeaders($limit));
+
+        return $response;
+    }
+
+    // The account's budget told on every answer, so an agent paces itself before meeting a 429; none under "no_limit", whose ceiling means nothing
+    /** @return array<string, string> */
+    private function rateLimitHeaders(RateLimit $limit): array
+    {
+        if (\PHP_INT_MAX === $limit->getLimit()) {
+            return [];
+        }
+
+        return array_filter([
+            'X-RateLimit-Limit' => (string) $limit->getLimit(),
+            'X-RateLimit-Remaining' => (string) $limit->getRemainingTokens(),
+            'X-RateLimit-Reset' => $limit->getResetAt()?->format('U'),
+        ], static fn (?string $value): bool => null !== $value);
     }
 }

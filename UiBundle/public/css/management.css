@@ -359,6 +359,17 @@
   touch-action: none;
 }
 
+@media (pointer: coarse) {
+  .ui-sort-zone-hold {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+.ui-sort-held {
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
+}
+
 .ui-dragging {
   pointer-events: none;
 }

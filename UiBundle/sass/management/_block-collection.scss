@@ -125,6 +125,20 @@
     touch-action: none;
 }
 
+// A zone a finger picks up by holding still (pointer-sort.js "hold"): no long press menu nor text selection on it at the finger, the mouse still selecting
+@media (pointer: coarse) {
+    .ui-sort-zone-hold {
+        -webkit-touch-callout: none;
+        user-select: none;
+    }
+}
+
+// Held long enough, the item lifts before it is dragged
+.ui-sort-held {
+    box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .25);
+    transform: scale(1.02);
+}
+
 // The element being dragged: taken out of hit-testing so that what sits under the pointer is the drop target and not itself, the way a native drag image was
 .ui-dragging {
     pointer-events: none;

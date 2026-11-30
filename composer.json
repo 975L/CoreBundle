@@ -53,7 +53,7 @@
         "symfony/password-hasher": "^8.0",
         "symfony/process": "^8.0",
         "symfony/psr-http-message-bridge": "^8.0",
-        "symfony/rate-limiter": "^8.1",
+        "symfony/rate-limiter": "^8.2",
         "symfony/scheduler": "^8.2",
         "symfony/security-bundle": "^8.0",
         "symfony/serializer": "^8.0",

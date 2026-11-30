@@ -110,4 +110,13 @@ class RateLimiterGuardTest extends TestCase
         $this->assertFalse($guard->isAccepted($factory, RateLimiterGuard::NO_IP));
         $this->assertTrue($guard->isAcceptedForIp($factory, '203.0.113.7'));
     }
+
+    // The key the front limiter shares: an IPv6 block is one caller, an IPv4 address whole, no address the shared bucket
+    public function testCallerKey(): void
+    {
+        $this->assertSame(RateLimiterGuard::callerKey('2001:db8:1:2::1'), RateLimiterGuard::callerKey('2001:db8:1:2::ffff'));
+        $this->assertNotSame(RateLimiterGuard::callerKey('2001:db8:1:2::1'), RateLimiterGuard::callerKey('2001:db8:1:3::1'));
+        $this->assertSame('203.0.113.7', RateLimiterGuard::callerKey('203.0.113.7'));
+        $this->assertSame(RateLimiterGuard::NO_IP, RateLimiterGuard::callerKey(null));
+    }
 }

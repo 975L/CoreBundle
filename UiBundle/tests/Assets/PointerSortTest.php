@@ -45,13 +45,26 @@ class PointerSortTest extends TestCase
         $this->assertStringContainsString('.ui-dragging{pointer-events:none;}', $this->css('/public/css/management.css'), 'The dragged element still takes hits, so it is dropped onto itself.');
     }
 
-    // The browser scrolled the page near the viewport edges on its own during a native drag; a collection taller than the screen is otherwise only sortable as far as the screen shows
-    public function testDragScrollsThePageAtTheViewportEdges(): void
+    // The browser scrolled the page near the viewport edges on its own during a native drag; a collection taller than the screen is otherwise only sortable as far as the screen shows, and one inside a dialog scrolling on its own as far as the dialog shows
+    public function testDragScrollsItsBoxAtItsEdges(): void
     {
         $js = $this->js('pointer-sort.js');
 
-        $this->assertStringContainsString('window.scrollBy', $js, 'Nothing scrolls the page during a drag.');
+        $this->assertStringContainsString('(active.box ?? window).scrollBy', $js, 'Nothing scrolls the page, nor the dialog holding the item, during a drag.');
+        $this->assertStringContainsString('function scrollBox(', $js, 'The scrolling box of the item is no longer looked for, so a drag in a dialog never reaches what it hides.');
         $this->assertStringContainsString('requestAnimationFrame(autoScroll)', $js, 'The edge scroll is not driven per frame, so it stops as soon as the pointer does.');
+    }
+
+    // A whole tile or line given to the finger keeps the page scrollable: the finger is held still first, and only then are the scroll, the long press menu and the selection refused
+    public function testAHoldZoneKeepsThePageScrollable(): void
+    {
+        $js = $this->js('pointer-sort.js');
+
+        $this->assertStringContainsString('export const HOLD_DELAY', $js, 'The hold delay is no longer shared, so a long press elsewhere drifts from the drag.');
+        $this->assertStringContainsString("classList.add('ui-sort-zone-hold')", $js, 'A hold zone is no longer marked, so its long press menu and selection come back.');
+        $this->assertStringContainsString('if (!active.held) return finish(true);', $js, 'A finger moving before it is held no longer gives the scroll back to the page.');
+        $this->assertStringContainsString('{ passive: false }', $js, 'The move of a held finger can no longer be refused, so the page scrolls under the drag.');
+        $this->assertStringContainsString('.ui-sort-zone-hold{-webkit-touch-callout:none;user-select:none;}', $this->css('/public/css/management.css'), 'Nothing keeps the long press menu and the selection off a hold zone.');
     }
 
     // A drag started on a button or on an accordion header must not also fire that click when it ends

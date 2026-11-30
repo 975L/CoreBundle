@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Controller\Management\DashboardController;
 use c975L\ConfigBundle\Security\RateLimitExemptionInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\HealthCheck;
+use c975L\UiBundle\Service\RateLimiterGuard;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -57,7 +58,7 @@ class RateLimitListener
             return;
         }
 
-        $limit = $this->frontRequestLimiter->create($this->clientKey($request))->consume();
+        $limit = $this->frontRequestLimiter->create(RateLimiterGuard::callerKey($request->getClientIp()))->consume();
         if ($limit->isAccepted()) {
             return;
         }
@@ -103,21 +104,5 @@ class RateLimitListener
         }
 
         return array_all(self::EXEMPT_PREFIXES, static fn (string $prefix): bool => !str_starts_with($path, $prefix));
-    }
-
-    // One budget per address, IPv6 counted on its /64. A single machine is routinely handed that whole block, so counting the full address lets one scraper walk through the ceiling as many times as it cares to renumber itself
-    private function clientKey(Request $request): string
-    {
-        $ip = $request->getClientIp();
-        if (null === $ip) {
-            return 'unknown';
-        }
-
-        $packed = @inet_pton($ip);
-        if (false === $packed || 16 !== \strlen($packed)) {
-            return $ip;
-        }
-
-        return bin2hex(substr($packed, 0, 8)) . '::/64';
     }
 }
