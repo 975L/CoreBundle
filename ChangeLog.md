@@ -1,5 +1,16 @@
 # ChangeLog
 
+## v1.106.0
+
+MCP tools for shared blocks, reviews, e-mails and forms
+
+- Added `Mcp\SharedBlockTools`, `Mcp\ReviewTools`, `Mcp\EmailTemplateTools` and `Mcp\FormTools`, joined by `UiMcpProvider` under the `ui` key (30/11/2026)
+- Added `ReviewService::decide()`, the moderation shared by the review screen and the agents (30/11/2026)
+- Added `ReviewRepository::findForAgents()` (30/11/2026)
+- `config_redirect_create` refuses an empty old path (30/11/2026)
+- Readme and skills describe `McpGuard` and the `config` tools of `ConfigMcpProvider` (30/11/2026)
+- Tests for the `config` tools, `McpGuardTest` starting from a value its constraint lets through (30/11/2026)
+
 ## v1.105.0
 
 Symfony 8.2 required, account deletion asks the password

@@ -116,6 +116,22 @@ class ReviewRepository extends ServiceEntityRepository
         ;
     }
 
+    // The reviews an agent lists, the latest written first, only those of the status given when asked
+    /**
+     * @return Review[]
+     */
+    public function findForAgents(?ReviewStatus $status, int $limit): array
+    {
+        $builder = $this->createQueryBuilder('r')
+            ->orderBy('r.publishedAt', \SortDirection::Descending)
+            ->setMaxResults($limit);
+        if (null !== $status) {
+            $builder->andWhere('r.status = :status')->setParameter('status', $status);
+        }
+
+        return $builder->getQuery()->getResult();
+    }
+
     // The row a sync updates rather than duplicates, matched on what the source itself calls this review
     public function findOneFromSource(string $source, string $externalId): ?Review
     {

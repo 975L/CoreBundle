@@ -1,0 +1,44 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\ConfigBundle\Tests\Mcp;
+
+use c975L\ConfigBundle\Mcp\ConfigMcpProvider;
+use c975L\ConfigBundle\Mcp\NotFoundTools;
+use c975L\ConfigBundle\Mcp\RedirectTools;
+use c975L\ConfigBundle\Mcp\UrlMetadataTools;
+use c975L\ConfigBundle\Repository\NotFoundRepository;
+use c975L\ConfigBundle\Repository\RedirectRepository;
+use c975L\ConfigBundle\Repository\UrlMetadataRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\TestCase;
+
+class ConfigMcpProviderTest extends TestCase
+{
+    use McpGuardTestTrait;
+
+    // The tools of the three classes under the "config" key, the broken links first as the redirects answer them
+    public function testTools(): void
+    {
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $provider = new ConfigMcpProvider(
+            new RedirectTools($this->createStub(RedirectRepository::class), $entityManager, $this->guard()),
+            new NotFoundTools($this->createStub(NotFoundRepository::class), $entityManager, $this->guard()),
+            new UrlMetadataTools($this->createStub(UrlMetadataRepository::class), $entityManager, $this->guard()),
+        );
+
+        $this->assertSame('config', $provider->getMcpKey());
+        $this->assertNotSame('', $provider->getMcpInstructions());
+        $this->assertSame(
+            ['config_not_found_list', 'config_not_found_delete', 'config_redirect_list', 'config_redirect_create', 'config_redirect_edit', 'config_redirect_delete', 'config_url_metadata_list', 'config_url_metadata_edit'],
+            array_map(static fn ($tool): string => $tool->name, iterator_to_array($provider->getMcpTools(), false)),
+        );
+    }
+}

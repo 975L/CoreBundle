@@ -49,7 +49,6 @@ class ReviewCrudController extends AbstractCrudController
         private readonly ReviewService $reviewService,
         private readonly FavoriteItemRegistry $favoriteItemRegistry,
         private readonly AdminUrlGeneratorInterface $adminUrlGenerator,
-        private readonly EntityManagerInterface $entityManager,
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         private readonly TranslatorInterface $translator,
         private readonly ConfigRepository $configRepository,
@@ -228,9 +227,7 @@ class ReviewCrudController extends AbstractCrudController
             return $this->redirect($this->indexUrl());
         }
 
-        $review->setStatus($status);
-        $this->entityManager->flush();
-        $this->reviewService->syncRating($review);
+        $this->reviewService->decide($review, $status);
 
         $this->addFlash('success', t($flash, [], 'ui'));
 

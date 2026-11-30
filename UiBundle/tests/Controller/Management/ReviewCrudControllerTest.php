@@ -82,7 +82,6 @@ class ReviewCrudControllerTest extends TestCase
             $reviewService ?? $this->createReviewService(),
             $favoriteItemRegistry ?? $this->createStub(FavoriteItemRegistry::class),
             $this->createAdminUrlGenerator(),
-            $this->createStub(EntityManagerInterface::class),
             $csrfTokenManager ?? $this->createStub(CsrfTokenManagerInterface::class),
             $this->createTranslator(),
             $configRepository ?? $this->createStub(ConfigRepository::class),
@@ -139,25 +138,23 @@ class ReviewCrudControllerTest extends TestCase
     {
         $review = new Review()->setOwnerType('book')->setOwnerId(12)->setStatus(ReviewStatus::Pending);
         $reviewService = $this->createMock(ReviewService::class);
-        $reviewService->expects($this->once())->method('syncRating')->with($review);
+        $reviewService->expects($this->once())->method('decide')->with($review, ReviewStatus::Published);
 
         $controller = $this->createDecisionController($review, $reviewService);
 
         $controller->publishReview($this->contextOf($review), new Request(['token' => 'valid-token']));
-
-        $this->assertSame(ReviewStatus::Published, $review->getStatus());
     }
 
     // Turned down rather than deleted: the row stays, nothing of it is displayed, and its score comes back out of the average
     public function testRejectingStoresTheDecision(): void
     {
         $review = new Review()->setOwnerType('book')->setOwnerId(12)->setStatus(ReviewStatus::Published);
+        $reviewService = $this->createMock(ReviewService::class);
+        $reviewService->expects($this->once())->method('decide')->with($review, ReviewStatus::Rejected);
 
-        $controller = $this->createDecisionController($review, $this->createStub(ReviewService::class));
+        $controller = $this->createDecisionController($review, $reviewService);
 
         $controller->rejectReview($this->contextOf($review), new Request(['token' => 'valid-token']));
-
-        $this->assertSame(ReviewStatus::Rejected, $review->getStatus());
     }
 
     // A link that writes is a link somebody else's page can make a moderator follow

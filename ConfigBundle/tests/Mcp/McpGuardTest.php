@@ -35,7 +35,7 @@ class McpGuardTest extends TestCase
     {
         $guard = new McpGuard($this->createStub(Security::class), $this->createStub(ConfigServiceInterface::class), Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator());
         $entity = new #[Assert\Expression('this.item !== "item-2"', message: 'class-level')] class {
-            #[Assert\Length(max: 5)]
+            #[Assert\Length(max: 6)]
             public string $item = 'item-1';
         };
 

@@ -82,6 +82,21 @@ class ReviewServiceTest extends TestCase
         $this->service(ratingService: $ratingService)->syncRating($review);
     }
 
+    // A decision writes the status first, then brings the owner's average in line with it
+    public function testADecisionIsStoredThenAveraged(): void
+    {
+        $review = $this->localReview(ReviewStatus::Pending, 4);
+        $manager = $this->createMock(EntityManagerInterface::class);
+        $manager->expects($this->once())->method('flush');
+        $ratingService = $this->createMock(RatingService::class);
+        $ratingService->method('getScale')->willReturn(5);
+        $ratingService->expects($this->once())->method('record')->with('book', 12, 4, $this->anything());
+
+        $this->service($manager, $ratingService)->decide($review, ReviewStatus::Published);
+
+        $this->assertSame(ReviewStatus::Published, $review->getStatus());
+    }
+
     // A review is always written out of five, the ratings are held on whatever the site set: 4/5 goes into the average of a site on ten as an 8, not as a 4
     public function testTheScoreIsCarriedOverToTheScaleTheSiteHoldsItsRatingsOn(): void
     {

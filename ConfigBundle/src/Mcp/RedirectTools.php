@@ -67,6 +67,10 @@ class RedirectTools
     public function create(string $fromPath, ?string $toUrl = null, bool $permanent = true, bool $gone = false): array
     {
         $this->editor();
+        // An empty path would be normalized into the home page's
+        if ('' === trim($fromPath)) {
+            throw new ToolCallException('The old path is empty.');
+        }
         $redirect = new Redirect()
             ->setFromPath(self::path($fromPath))
             ->setToUrl(self::text($toUrl))

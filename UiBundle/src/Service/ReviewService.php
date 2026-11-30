@@ -62,6 +62,14 @@ class ReviewService
         $this->reviewNotifier->notify($review);
     }
 
+    // A moderator's decision on a review written here, the moderation screen and the agents alike: its status written, then its score put into the owner's average or taken back out
+    public function decide(Review $review, ReviewStatus $status): void
+    {
+        $review->setStatus($status);
+        $this->entityManager->flush();
+        $this->syncRating($review);
+    }
+
     /**
      * Brings the owner's average in line with what the review currently is.
      *

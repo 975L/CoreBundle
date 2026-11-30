@@ -22,7 +22,7 @@ use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// The media library on the site's MCP endpoint, for an account that edits it on the back office (see MediaCrudController): listed, read with where each media is used, its alt text and caption written, uploading, replacing and deleting a file left to a human
+// The media library on the site's MCP endpoint, for an account that edits it on the back office (see MediaCrudController): listed, read with where each media is used, its alt text and caption written, uploading, replacing and deleting a file left to a human, the other screens' tools joined from their own classes
 class UiMcpProvider implements McpToolProviderInterface
 {
     // Medias a list gives by default
@@ -39,6 +39,10 @@ class UiMcpProvider implements McpToolProviderInterface
         private readonly ValidatorInterface $validator,
         private readonly ConfigServiceInterface $configService,
         private readonly Security $security,
+        private readonly SharedBlockTools $sharedBlockTools,
+        private readonly ReviewTools $reviewTools,
+        private readonly EmailTemplateTools $emailTemplateTools,
+        private readonly FormTools $formTools,
     ) {
     }
 
@@ -49,7 +53,7 @@ class UiMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The media library holds every file of the site: images, documents, videos. An agent reads it and writes a media\'s alt text and caption; uploading, replacing and deleting a file stay a human\'s, from the back office, and a site graphic (logo, favicon...) is edited on its own screen. An alt text or a caption written shows on the site at once.';
+        return 'The media library holds every file of the site: images, documents, videos. An agent reads it and writes a media\'s alt text and caption; uploading, replacing and deleting a file stay a human\'s, from the back office, and a site graphic (logo, favicon...) is edited on its own screen. An alt text or a caption written shows on the site at once. Shared blocks are runs of blocks shown wherever a page places them: an agent reads their texts and renames them, their blocks composed by a human. Reviews are read without their author\'s address: an agent publishes or turns down those written on the site and answers them, at once, an imported review and deleting staying a human\'s. The e-mails the site sends and its forms are an administrator\'s: an agent reads them and writes the words of an e-mail\'s blocks and the label and placeholder of a form\'s fields, markup, links, fields, settings and what visitors sent staying on the back office.';
     }
 
     public function getMcpTools(): iterable
@@ -57,6 +61,10 @@ class UiMcpProvider implements McpToolProviderInterface
         yield new McpTool('ui_media_list', 'Media library', 'The medias whose alt text, caption, name or file name holds the search words, every media without them, only those without an alt text when asked, the latest first, each with its url, type, size and where it is used.', $this->list(...));
         yield new McpTool('ui_media_get', 'Media', 'A media: its file, url, type, size, dimensions, alt text, caption, credits, site graphic role and where it is used.', $this->get(...));
         yield new McpTool('ui_media_edit', 'Write a media', 'Changes only the alt text or caption given of a media, an empty one clearing it, its file kept; a site graphic is left to its own screen.', $this->edit(...), true);
+        yield from $this->sharedBlockTools->getMcpTools();
+        yield from $this->reviewTools->getMcpTools();
+        yield from $this->emailTemplateTools->getMcpTools();
+        yield from $this->formTools->getMcpTools();
     }
 
     // The medias whose texts hold the words, every one without them, the latest first, each with where it is used

@@ -844,6 +844,21 @@ A bundle brings its tools by implementing `Mcp\McpToolProviderInterface` (autoco
 claude mcp add --transport http <site> https://<site>/api/mcp --header "Authorization: Bearer <token>"
 ```
 
+A tool runs the checks of its back office screen with `Mcp\McpGuard`: `role()` refuses an account lacking the role a config entry names (`site-role-editor`, `site-role-admin`), `valid()` runs the entity's whole constraints, the class ones included (`UniqueEntity`, `When`), and refuses with each message before anything is flushed.
+
+This bundle brings its own tools under the `config` key (`Mcp\ConfigMcpProvider`), written through the ORM so `CacheTagListener` and `NotFoundRedirectListener` run as on the back office:
+
+| Tool | Does |
+| --- | --- |
+| `config_not_found_list` | The broken links (`site_not_found`), the latest seen first, `limit` of them (50 by default, 200 at most), only the site's own with `internal: true` or only the other sites' with `false`, each with its last referer, hits and dates; `site-role-editor` |
+| `config_not_found_delete` | A broken link dismissed without a redirect; `site-role-admin`, destructive |
+| `config_redirect_list` | The redirects whose old path or destination holds the `search` words, only the gone ones or the others with `gone`, by old path; `site-role-editor` |
+| `config_redirect_create` | A redirect from `fromPath` (a full url gives its path) to `toUrl`, `permanent` unless told otherwise, or `gone` (410); the path leaves the broken links; `site-role-editor` |
+| `config_redirect_edit` | The old path, destination, permanence or gone state given of a `redirect`; `site-role-editor` |
+| `config_redirect_delete` | A redirect removed; `site-role-admin`, destructive |
+| `config_url_metadata_list` | The url descriptions whose path or title holds the `search` words, only those without a description with `withoutDescription`, by path, the share image by its media id; `site-role-editor` |
+| `config_url_metadata_edit` | The `title` or `description` given of an `urlMetadata`, an empty one clearing it; its path and share image stay the back office's; `site-role-editor` |
+
 ### Welcoming new accounts
 
 `UserCreatedEvent` is dispatched once a visitor's account becomes usable: when its address is confirmed from the registration email (`EmailVerifier::handleEmailConfirmation`, the first time only), or on a first OAuth sign-in creating the account or taking over one never confirmed (`OAuthUserResolver`). An account registered and never confirmed doesn't dispatch it, so a bot posting addresses at the form is handed nothing. It is the counterpart of `UserAnonymizedEvent`. An app gives its new members something there (a gift, a first item...) with a `#[AsEventListener]` on it; its `user` is the account just made usable. The accounts created from the console don't dispatch it.

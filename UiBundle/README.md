@@ -3705,11 +3705,25 @@ Deliberately not a `HealthCheckProviderInterface`: those run from cron on the ma
 
 The media library brings its tools to the site's MCP endpoint, `/api/mcp`, which ConfigBundle serves and opens (see its README, "Opening the site to AI agents"): `Mcp\UiMcpProvider`, under the `ui` key of the agent tokens, for an account holding `site-role-editor` as on the library's screen. An agent reads the medias and writes their alt text and caption; nothing it does uploads, replaces or deletes a file, and a site graphic (logo, favicon...) is left to the Site graphics screen. The uploader's account is never given out, and the writes reach the activity log under the token's account, as every write through `/api/mcp` does.
 
+The same provider joins the tools of the shared blocks (`Mcp\SharedBlockTools`) and the reviews (`Mcp\ReviewTools`) for `site-role-editor`, and those of the e-mail templates (`Mcp\EmailTemplateTools`) and the forms (`Mcp\FormTools`) for `site-role-admin`, each the role of its screen, checked with ConfigBundle's `McpGuard`. An agent reads them all and writes words and moderation decisions; creating, deleting, composing blocks or fields, markup, links, a form's action and what visitors sent stay a human's. A review never gives its author's address, a form never its action's settings.
+
 | Tool | Does |
 | --- | --- |
 | `ui_media_list` | The medias whose alt text, caption, name or file name holds the `search` words, every media without them, only those without an alt text with `withoutAlt`, the latest first, `limit` of them (50 by default, 100 at most), each with its file, url (`media_url()`, the members-only route for a PDF reserved to members), mime type, size, width and height, alt text, caption, site graphic role and where it is used (`MediaUsageRegistry`) |
 | `ui_media_get` | A `media`: the same, plus its name, credits, rights reserved and members-only switches |
 | `ui_media_edit` | The `alt` text or `caption` given of a `media` changed, only those given, an empty one clearing it, each refused by the entity's own constraints (`Assert\Length(max: 255)`) before any is written; a site graphic is refused |
+| `ui_shared_block_list` | The shared blocks by name, each with how many pointers show it (`SharedBlockUsage::countBySlug()`) |
+| `ui_shared_block_get` | A `sharedBlock` with the texts of its blocks (`BlockTextCollector`) |
+| `ui_shared_block_edit` | A `sharedBlock` renamed, its slug kept for the pages pointing at it |
+| `ui_review_list` | The reviews, the latest written first, only those of a `status` (pending, published, rejected), `limit` of them (50 by default, 200 at most), each with its source, author name, score, text, answer and owner named through `FavoriteItemRegistry` |
+| `ui_review_decide` | A `review` written on the site published or rejected through `ReviewService::decide()`, the moderation screen's own rule; an imported review is refused |
+| `ui_review_reply` | The site's answer under a `review` written on the site (`ReviewService::reply()`), an empty one removing it; an imported review is refused |
+| `ui_email_template_list` | The e-mail templates by name and locale, each with whether its bundle seeded it |
+| `ui_email_template_get` | An `emailTemplate` block by block, each block's type and non-empty words and link |
+| `ui_email_block_edit` | The words of one heading, text, button or image `block` (its heading, content, label or alt); markup, slots and fields tables are refused |
+| `ui_form_list` | The forms by name, each with whether it is open and seeded |
+| `ui_form_get` | A `form` field by field: label, name, type, placeholder, required |
+| `ui_form_field_edit` | The `label` or `placeholder` given of a form `field`, the names derived again (`FormFieldNamer`) and the whole form validated, a formula losing its variable refused |
 
 ---
 

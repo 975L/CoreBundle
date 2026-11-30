@@ -10,12 +10,28 @@
 
 namespace c975L\UiBundle\Tests\Mcp;
 
+use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\MediaUsageProviderInterface;
 use c975L\UiBundle\Entity\Media;
+use c975L\UiBundle\Mcp\EmailTemplateTools;
+use c975L\UiBundle\Mcp\FormTools;
+use c975L\UiBundle\Mcp\ReviewTools;
+use c975L\UiBundle\Mcp\SharedBlockTools;
 use c975L\UiBundle\Mcp\UiMcpProvider;
+use c975L\UiBundle\Registry\FavoriteItemRegistry;
 use c975L\UiBundle\Registry\MediaUsageRegistry;
+use c975L\UiBundle\Repository\EmailBlockRepository;
+use c975L\UiBundle\Repository\EmailTemplateRepository;
+use c975L\UiBundle\Repository\FormFieldRepository;
+use c975L\UiBundle\Repository\FormRepository;
 use c975L\UiBundle\Repository\MediaRepository;
+use c975L\UiBundle\Repository\ReviewRepository;
+use c975L\UiBundle\Repository\SharedBlockRepository;
+use c975L\UiBundle\Service\BlockTextCollector;
+use c975L\UiBundle\Service\FormFieldNamer;
+use c975L\UiBundle\Service\ReviewService;
+use c975L\UiBundle\Service\SharedBlockUsage;
 use c975L\UiBundle\Tests\Fixtures\DummyUser;
 use c975L\UiBundle\Twig\MediaUrlExtension;
 use Doctrine\ORM\EntityManagerInterface;
@@ -24,19 +40,20 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\Validator\Validation;
 
 class UiMcpProviderTest extends TestCase
 {
-    // The tools named under the "ui" key, only the edit writing, none destroying
+    // The media tools named under the "ui" key, only the edit writing, none destroying, the other classes' joined after them
     public function testTools(): void
     {
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
         $this->assertSame('ui', $this->provider()->getMcpKey());
-        $this->assertSame(['ui_media_list', 'ui_media_get', 'ui_media_edit'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame([false, false, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
-        $this->assertSame([false, false, false], array_map(static fn ($tool): bool => $tool->destroys, $tools));
+        $this->assertSame(['ui_media_list', 'ui_media_get', 'ui_media_edit', 'ui_shared_block_list', 'ui_shared_block_get', 'ui_shared_block_edit', 'ui_review_list', 'ui_review_decide', 'ui_review_reply', 'ui_email_template_list', 'ui_email_template_get', 'ui_email_block_edit', 'ui_form_list', 'ui_form_get', 'ui_form_field_edit'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame([false, false, true], array_map(static fn ($tool): bool => $tool->writes, \array_slice($tools, 0, 3)));
+        $this->assertSame([], array_filter(array_map(static fn ($tool): bool => $tool->destroys, $tools)));
     }
 
     // The medias the repository finds, each with its url and where it is used, the limit kept within its bounds
@@ -233,6 +250,10 @@ class UiMcpProviderTest extends TestCase
             Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator(),
             $configService,
             $security,
+            new SharedBlockTools($this->createStub(SharedBlockRepository::class), $this->createStub(SharedBlockUsage::class), $this->createStub(BlockTextCollector::class), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
+            new ReviewTools($this->createStub(ReviewRepository::class), $this->createStub(ReviewService::class), $this->createStub(FavoriteItemRegistry::class), $this->createStub(McpGuard::class)),
+            new EmailTemplateTools($this->createStub(EmailTemplateRepository::class), $this->createStub(EmailBlockRepository::class), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
+            new FormTools($this->createStub(FormRepository::class), $this->createStub(FormFieldRepository::class), new FormFieldNamer(new AsciiSlugger()), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
         );
     }
 }
