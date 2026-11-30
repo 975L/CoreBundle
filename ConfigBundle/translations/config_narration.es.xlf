@@ -262,6 +262,10 @@
                 <source>narration.guided_step_config_redirect_to</source>
                 <target>En el campo siguiente, diga adónde lleva ahora: la página que la sustituye, en este sitio o en otro.</target>
             </trans-unit>
+            <trans-unit id="NQ19KGP">
+                <source>narration.guided_step_config_registration_approval</source>
+                <target>En un sitio privado, marque también « Inscripciones por validar » en los parámetros del grupo Seguridad. Cada cuenta confirmada espera entonces su validación, que usted da desde el email recibido.</target>
+            </trans-unit>
             <trans-unit id="kKHrFR0">
                 <source>narration.guided_step_config_registration_done</source>
                 <target>Las cuentas ya creadas siguen conectándose. Solo afecta a los nuevos registros.</target>
@@ -377,6 +381,18 @@
             <trans-unit id="AUfIwcR">
                 <source>narration.guided_step_config_user_anonymize_open</source>
                 <target>El panel le lleva a la lista de cuentas: todas las cuentas registradas en el sitio, miembros incluidos.</target>
+            </trans-unit>
+            <trans-unit id="mtyql_x">
+                <source>narration.guided_step_config_user_approve_button</source>
+                <target>En la línea de una cuenta en espera, haga clic en el botón de validación. La cuenta se abre y su titular es avisado por email.</target>
+            </trans-unit>
+            <trans-unit id="mqrU3q0">
+                <source>narration.guided_step_config_user_approve_done</source>
+                <target>La cuenta validada ya puede conectarse.</target>
+            </trans-unit>
+            <trans-unit id="fvhJxjA">
+                <source>narration.guided_step_config_user_approve_open</source>
+                <target>Abra el menú Usuarios, en la columna de la izquierda. Todas las cuentas del sitio aparecen allí.</target>
             </trans-unit>
             <trans-unit id="qS8mZ.2">
                 <source>narration.guided_step_config_user_role_done</source>

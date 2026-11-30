@@ -14,7 +14,9 @@ use App\Entity\User;
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\Controller\Management\UserCrudController;
 use c975L\ConfigBundle\Event\UserAnonymizedEvent;
+use c975L\ConfigBundle\Repository\AccountApprovalRepository;
 use c975L\ConfigBundle\Security\Voter\UserManagementVoter;
+use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\Export\TableExporter;
 use Doctrine\ORM\EntityManagerInterface;
@@ -84,7 +86,7 @@ class UserCrudControllerTest extends TestCase
         return new AdminContextProvider($requestStack);
     }
 
-    private function createController(bool $actingUserIsSuperAdmin, ?User $editedUser = null, ?array $availableRoles = null, array $defaultFields = [], ?EventDispatcherInterface $eventDispatcher = null, ?User $actingUser = null): UserCrudController
+    private function createController(bool $actingUserIsSuperAdmin, ?User $editedUser = null, ?array $availableRoles = null, array $defaultFields = [], ?EventDispatcherInterface $eventDispatcher = null, ?User $actingUser = null, ?AccountApprover $accountApprover = null, array $pendingUserIds = []): UserCrudController
     {
         $availableRoles ??= self::AVAILABLE_ROLES;
 
@@ -114,6 +116,9 @@ class UserCrudControllerTest extends TestCase
             return '/management/user' . ($tokenUnset ? '' : '?token=token');
         });
 
+        $accountApprovalRepository = $this->createStub(AccountApprovalRepository::class);
+        $accountApprovalRepository->method('findPendingUserIds')->willReturn($pendingUserIds);
+
         $controller = new UserCrudController(
             $configService,
             $this->createStub(EntityManagerInterface::class),
@@ -124,6 +129,8 @@ class UserCrudControllerTest extends TestCase
             $eventDispatcher ?? $this->createStub(EventDispatcherInterface::class),
             $adminUrlGenerator,
             $this->createStub(CsrfTokenManagerInterface::class),
+            $accountApprover ?? $this->createStub(AccountApprover::class),
+            $accountApprovalRepository,
         );
         $controller->setContainer($this->createContainer($defaultFields));
 
@@ -375,6 +382,16 @@ class UserCrudControllerTest extends TestCase
     {
         $controller = $this->createController(false, eventDispatcher: $eventDispatcher, actingUser: $this->createUser(['ROLE_ADMIN'], email: 'admin@example.com'));
 
+        return [$controller->anonymize(...$this->prepareRowAction($controller, $user, $validToken)), $this->session];
+    }
+
+    // The session of the last row action prepared, read back for its flashes
+    private Session $session;
+
+    // A row action's context and request, the controller given a container granting everything but the token asked
+    /** @return array{AdminContext, Request} */
+    private function prepareRowAction(UserCrudController $controller, User $user, bool $validToken): array
+    {
         $session = new Session(new MockArraySessionStorage());
         $request = new Request(['token' => 'token']);
         $request->setSession($session);
@@ -394,7 +411,55 @@ class UserCrudControllerTest extends TestCase
         $context = AdminContext::forTesting(crudContext: CrudContext::forTesting(
             entityDto: new EntityDto(User::class, new ClassMetadata(User::class), null, $user),
         ));
+        $this->session = $session;
 
-        return [$controller->anonymize($context, $request), $session];
+        return [$context, $request];
+    }
+
+    // Doctrine assigns the id, which the entity offers no setter for
+    private function withId(User $user, int $id): User
+    {
+        new \ReflectionProperty(User::class, 'id')->setValue($user, $id);
+
+        return $user;
+    }
+
+    // --- approve ------------------------------------------------------------------------------------------
+
+    // The row button is drawn on an account still waiting for an administrator alone
+    public function testTheApproveActionIsOfferedOnAWaitingAccountOnly(): void
+    {
+        $waiting = $this->withId($this->createUser([]), 7);
+        $controller = $this->createController(false, pendingUserIds: [7]);
+        $action = $controller->configureActions(Actions::new())->getAsDto(Crud::PAGE_INDEX)->getAction(Crud::PAGE_INDEX, 'approve');
+        $display = static fn (User $user): bool => $action->isDisplayed(new EntityDto(User::class, new ClassMetadata(User::class), null, $user));
+
+        $this->assertTrue($display($waiting));
+        $this->assertFalse($display($this->withId($this->createUser([]), 8)));
+    }
+
+    // The account is let in through AccountApprover, as from the button of the administrator's email
+    public function testApproveLetsTheAccountIn(): void
+    {
+        $user = $this->withId($this->createUser([]), 7);
+        $accountApprover = $this->createMock(AccountApprover::class);
+        $accountApprover->expects($this->once())->method('approve')->with($user)->willReturn(true);
+        $controller = $this->createController(false, accountApprover: $accountApprover, pendingUserIds: [7]);
+
+        $response = $controller->approve(...$this->prepareRowAction($controller, $user, true));
+
+        $this->assertSame('/management/user', $response->getTargetUrl());
+        $this->assertNotEmpty($this->session->getFlashBag()->get('success'));
+    }
+
+    // The token travels in the url of a GET, so a forged link fired from another page approves nothing
+    public function testApproveDoesNothingWithoutAValidToken(): void
+    {
+        $user = $this->withId($this->createUser([]), 7);
+        $accountApprover = $this->createMock(AccountApprover::class);
+        $accountApprover->expects($this->never())->method('approve');
+        $controller = $this->createController(false, accountApprover: $accountApprover, pendingUserIds: [7]);
+
+        $controller->approve(...$this->prepareRowAction($controller, $user, false));
     }
 }

@@ -262,6 +262,10 @@
                 <source>narration.guided_step_config_redirect_to</source>
                 <target>Dans le champ suivant, dites où elle mène désormais : la page qui la remplace, sur ce site ou ailleurs.</target>
             </trans-unit>
+            <trans-unit id="NQ19KGP">
+                <source>narration.guided_step_config_registration_approval</source>
+                <target>Sur un site privé, cochez aussi « Inscriptions à valider » dans les paramètres du groupe Sécurité. Chaque compte confirmé attend alors votre validation, que vous donnez depuis l'email reçu.</target>
+            </trans-unit>
             <trans-unit id="kKHrFR0">
                 <source>narration.guided_step_config_registration_done</source>
                 <target>Les comptes déjà créés se connectent toujours. Seules les nouvelles inscriptions sont concernées.</target>
@@ -377,6 +381,18 @@
             <trans-unit id="AUfIwcR">
                 <source>narration.guided_step_config_user_anonymize_open</source>
                 <target>Le panneau vous emmène sur la liste des comptes : tous les comptes inscrits sur le site, membres compris.</target>
+            </trans-unit>
+            <trans-unit id="mtyql_x">
+                <source>narration.guided_step_config_user_approve_button</source>
+                <target>Sur la ligne d'un compte en attente, cliquez sur le bouton de validation. Le compte s'ouvre et son titulaire est prévenu par email.</target>
+            </trans-unit>
+            <trans-unit id="mqrU3q0">
+                <source>narration.guided_step_config_user_approve_done</source>
+                <target>Le compte validé peut maintenant se connecter.</target>
+            </trans-unit>
+            <trans-unit id="fvhJxjA">
+                <source>narration.guided_step_config_user_approve_open</source>
+                <target>Ouvrez le menu Utilisateurs, dans la colonne de gauche. Tous les comptes du site y sont listés.</target>
             </trans-unit>
             <trans-unit id="qS8mZ.2">
                 <source>narration.guided_step_config_user_role_done</source>

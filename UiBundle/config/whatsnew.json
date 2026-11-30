@@ -3,6 +3,16 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "An AI agent connected to the site now composes the blocks of pages, menus, shared blocks, books, galleries and products, as their screens do: it adds, writes and moves blocks, each kind checked by its own form. Showing, hiding and deleting a block need an administrator's token.",
+                "fr": "Un agent IA connecté au site compose désormais les blocs des pages, menus, blocs partagés, livres, galeries et produits, comme leurs écrans : il ajoute, écrit et déplace des blocs, chaque type vérifié par son propre formulaire. Montrer, cacher et supprimer un bloc demandent le jeton d'un administrateur.",
+                "es": "Un agente de IA conectado al sitio compone ahora los bloques de las páginas, menús, bloques compartidos, libros, galerías y productos, como sus pantallas: añade, escribe y mueve bloques, cada tipo comprobado por su propio formulario. Mostrar, ocultar y eliminar un bloque requieren el token de un administrador."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "An AI agent connected with an agent token now publishes or turns down the reviews written on the site and answers them, reads and renames the shared blocks, and writes the words of the e-mails the site sends and the labels of its forms, with the same rights as on the back office.",
                 "fr": "Un agent IA connecté par un jeton d'agent publie ou refuse désormais les avis écrits sur le site et y répond, lit et renomme les blocs partagés, et rédige les textes des e-mails envoyés par le site et les libellés de ses formulaires, avec les mêmes droits qu'au back-office.",
                 "es": "Un agente de IA conectado con un token de agente ahora publica o rechaza las opiniones escritas en el sitio y las responde, lee y renombra los bloques compartidos, y redacta los textos de los correos que envía el sitio y las etiquetas de sus formularios, con los mismos derechos que en el back-office."

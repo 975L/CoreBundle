@@ -26,7 +26,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// This bundle's own guided projects, running the 1000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. Each carries the role its own screen is gated by, so a parcours is never offered to someone its very first step turns away - the projects' page the list is started from opens to a contributor (same BackOfficeAccessVoter floor as the dashboard, see GuidedProjectController::index()), and nine of these eighteen walk a screen only an admin may read, two the buttons or tiles only a super admin is shown, and two a screen a super admin alone opens. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see assets/js/guided-project.js resume())
+// This bundle's own guided projects, running the 1000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. Each carries the role its own screen is gated by, so a parcours is never offered to someone its very first step turns away - the projects' page the list is started from opens to a contributor (same BackOfficeAccessVoter floor as the dashboard, see GuidedProjectController::index()), and ten of these nineteen walk a screen only an admin may read, two the buttons or tiles only a super admin is shown, and two a screen a super admin alone opens. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see assets/js/guided-project.js resume())
 class ConfigGuidedProjectProvider implements GuidedProjectProviderInterface
 {
     public function __construct(
@@ -50,6 +50,7 @@ class ConfigGuidedProjectProvider implements GuidedProjectProviderInterface
             $this->urlMetadataProject(),
             $this->seoProject(),
             $this->userRoleProject(),
+            $this->userApproveProject(),
             $this->userAnonymizeProject(),
             $this->rolePreviewProject(),
             $this->agentTokenProject(),
@@ -100,6 +101,40 @@ class ConfigGuidedProjectProvider implements GuidedProjectProviderInterface
                     'label' => 'label.guided_step_config_user_role_done',
                     'description' => 'description.guided_step_config_user_role_done',
                     'narration' => 'narration.guided_step_config_user_role_done',
+                ],
+            ],
+        ];
+    }
+
+    // A registration waiting on a private site, let in from its row when the administrator's email is lost or its button expired
+    private function userApproveProject(): array
+    {
+        return [
+            'slug' => 'config-user-approve',
+            'label' => 'label.guided_project_config_user_approve',
+            'description' => 'description.guided_project_config_user_approve',
+            'translation_domain' => 'config',
+            'order' => 1062,
+            // The bar UserCrudController sets on the approve action
+            'role' => $this->configService->get('site-role-admin'),
+            'steps' => [
+                [
+                    'label' => 'label.guided_step_config_user_approve_open',
+                    'description' => 'description.guided_step_config_user_approve_open',
+                    'narration' => 'narration.guided_step_config_user_approve_open',
+                    'url' => $this->indexUrl(UserCrudController::class),
+                ],
+                [
+                    'label' => 'label.guided_step_config_user_approve_button',
+                    // Drawn on an account still waiting alone (see UserCrudController::awaitsApproval()), so a site not approving its registrations shows it on no row
+                    'description' => 'description.guided_step_config_user_approve_button',
+                    'narration' => 'narration.guided_step_config_user_approve_button',
+                    'highlight' => '.action-approve',
+                ],
+                [
+                    'label' => 'label.guided_step_config_user_approve_done',
+                    'description' => 'description.guided_step_config_user_approve_done',
+                    'narration' => 'narration.guided_step_config_user_approve_done',
                 ],
             ],
         ];
@@ -697,6 +732,12 @@ class ConfigGuidedProjectProvider implements GuidedProjectProviderInterface
                     'description' => 'description.guided_step_config_registration_toggle',
                     'narration' => 'narration.guided_step_config_registration_toggle',
                     'highlight' => 'form[action$="/config/user-registration-enabled-toggle"] button',
+                ],
+                // No highlight: the approval is an entry of the Settings screen, which this dashboard does not show
+                [
+                    'label' => 'label.guided_step_config_registration_approval',
+                    'description' => 'description.guided_step_config_registration_approval',
+                    'narration' => 'narration.guided_step_config_registration_approval',
                 ],
                 [
                     'label' => 'label.guided_step_config_registration_done',

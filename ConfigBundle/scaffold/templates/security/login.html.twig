@@ -11,6 +11,9 @@
             {{ 'text.logged_in_as'|trans({'%user%': app.user.userIdentifier}, 'config') }} <a href="{{ logout_path() }}" rel="nofollow">{{ 'label.signout'|trans({}, 'config') }}</a>
         </div>
     {% else %}
+        {# What the site says to whoever arrives here, composed in the back office as the shared block "login-intro": how to get an account, who approves it... Nothing at all while it does not exist #}
+        {{ render_shared_block('login-intro') }}
+
         <form method="post">
             {% if error %}
                 <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>

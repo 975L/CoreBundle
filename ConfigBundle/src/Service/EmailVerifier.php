@@ -10,6 +10,7 @@
 
 namespace c975L\ConfigBundle\Service;
 
+use c975L\ConfigBundle\Contract\UserInterface as ContractUserInterface;
 use c975L\ConfigBundle\Event\UserCreatedEvent;
 use c975L\UiBundle\Model\EmailSendRequest;
 use c975L\UiBundle\Service\EmailService;
@@ -39,6 +40,7 @@ class EmailVerifier
         private readonly EntityManagerInterface $entityManager,
         private readonly CacheItemPoolInterface $cache,
         private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AccountApprover $accountApprover,
     ) {
     }
 
@@ -120,14 +122,19 @@ class EmailVerifier
         if (method_exists($user, 'setIsVerified')) {
             $user->setIsVerified(true);
         }
-        if (method_exists($user, 'setIsEnabled')) {
+        // On a site approving registrations one by one, the account stays closed until an administrator lets it in, who is written to now that the address is known to be real
+        $awaitsApproval = $user instanceof ContractUserInterface && $this->accountApprover->isPending($user);
+        if (!$awaitsApproval && method_exists($user, 'setIsEnabled')) {
             $user->setIsEnabled(true);
         }
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 
-        if (!$wasVerified) {
+        // A closed account is welcomed by AccountApprover::approve(), when it becomes usable
+        if ($awaitsApproval) {
+            $this->accountApprover->notifyAdministrator($user);
+        } elseif (!$wasVerified) {
             $this->eventDispatcher->dispatch(new UserCreatedEvent($user));
         }
     }

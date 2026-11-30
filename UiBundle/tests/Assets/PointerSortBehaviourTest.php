@@ -49,6 +49,21 @@ class PointerSortBehaviourTest extends JsCase
         $this->assertTrue($during['during']['body'], 'The body is not marked while a drag is in progress.');
     }
 
+    // A press on the zone selects no text while it lasts, the page keeping its selection once the gesture is over
+    public function testAPressSelectsNoTextUntilTheGestureEnds(): void
+    {
+        $seen = $this->gesture(
+            'const select = () => { const event = new Event("selectstart", { bubbles: true, cancelable: true }); zone.dispatchEvent(event); return event.defaultPrevented; };
+             down(2, 2);
+             const during = select();
+             move(40, 40); up(40, 40);
+             report("after", { during, later: select() });'
+        );
+
+        $this->assertTrue($seen['after']['during'], 'A press on a handle starts a text selection, the drag then highlighting the whole page.');
+        $this->assertFalse($seen['after']['later'], 'Text can no longer be selected once the gesture is over.');
+    }
+
     // A cancelled gesture is not a drop: a caller treating the two alike commits a reorder the user backed out of
     public function testACancelledGestureIsReportedAsACancelAndNeverAsADrop(): void
     {

@@ -1,0 +1,233 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\UiBundle\Tests\Mcp;
+
+use c975L\ConfigBundle\Mcp\McpGuard;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\UiBundle\Contract\BlockOwnerResolverInterface;
+use c975L\UiBundle\Contract\BlockOwnerScreenInterface;
+use c975L\UiBundle\Contract\HasBlocksInterface;
+use c975L\UiBundle\Entity\Block;
+use c975L\UiBundle\Entity\SharedBlock;
+use c975L\UiBundle\Mcp\BlockTools;
+use c975L\UiBundle\Registry\BlockOwnerRegistry;
+use c975L\UiBundle\Registry\BlockRegistry;
+use c975L\UiBundle\Service\BlockRelocator;
+use Doctrine\ORM\EntityManagerInterface;
+use Mcp\Server\Exception\ToolCallException;
+use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Csrf\CsrfExtension;
+use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\Forms;
+use Symfony\Component\Security\Csrf\CsrfTokenManager;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\ConstraintViolationList;
+use Symfony\Component\Validator\Validation;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+// The blocks of an owner composed as on its screen: the owner's role and picker context, each kind's data through its own form, showing, hiding and deleting an administrator's
+class BlockToolsTest extends TestCase
+{
+    private SharedBlock $owner;
+
+    /** @var array<int, Block> */
+    private array $blocks = [];
+
+    protected function setUp(): void
+    {
+        $this->owner = new SharedBlock();
+        foreach ([1 => 'text', 2 => 'text', 3 => 'columns'] as $id => $kind) {
+            $block = new Block()->setKind($kind)->setPosition($id - 1)->setData(['title' => 'item-' . $id, 'subtitle' => 'subtitle-' . $id]);
+            new \ReflectionProperty(Block::class, 'id')->setValue($block, $id);
+            $this->owner->addBlock($block);
+            $this->blocks[$id] = $block;
+        }
+    }
+
+    // An account without the role of the owner's screen is refused, an editor refused what publishes
+    public function testRoles(): void
+    {
+        $this->assertStringContainsString('may not compose', $this->refusal(fn (): array => $this->tools([])->blocks('item', 1)));
+        $editor = $this->tools(['site-role-editor']);
+        $this->assertCount(3, $editor->blocks('item', 1));
+        $this->assertStringContainsString('may not compose', $this->refusal(static fn (): array => $editor->visibility('item', 1, 1, true)));
+        $this->assertStringContainsString('may not compose', $this->refusal(static fn (): array => $editor->delete('item', 1, 1)));
+        $this->assertStringContainsString('may not compose', $this->refusal(fn (): array => $this->tools(['site-role-editor'], 'site-role-admin')->blocks('item', 1)));
+    }
+
+    // A block added through its kind's form at the position given, the others moving down, a kind outside the picker or an empty title refused
+    public function testAdd(): void
+    {
+        $added = $this->tools()->add('item', 1, 'text', ['title' => ' item-4 '], 0);
+
+        $this->assertSame('text', $added['kind']);
+        $this->assertSame(0, $added['position']);
+        $this->assertSame('item-4', $added['data']['title']);
+        $this->assertSame([1, 2, 3], [$this->blocks[1]->getPosition(), $this->blocks[2]->getPosition(), $this->blocks[3]->getPosition()]);
+        $this->assertStringContainsString('not offered here', $this->refusal(fn (): array => $this->tools()->add('item', 1, 'navbar_link')));
+        $this->assertStringContainsString('title', $this->refusal(fn (): array => $this->tools()->add('item', 1, 'text', ['title' => ''])));
+    }
+
+    // Only the fields given change, a block of another owner is unknown
+    public function testEdit(): void
+    {
+        $edited = $this->tools()->edit('item', 1, 2, ['title' => 'item-5']);
+
+        $this->assertSame(['title' => 'item-5', 'subtitle' => 'subtitle-2'], $edited['data']);
+        $this->assertStringContainsString('no block 9', $this->refusal(fn (): array => $this->tools()->edit('item', 1, 9, [])));
+    }
+
+    // A block moved into a container's slots then back to the top, a block holding no slots refused as a container
+    public function testMove(): void
+    {
+        $tools = $this->tools();
+        $tools->move('item', 1, 1, 0, 3);
+        $this->assertSame($this->blocks[3], $this->blocks[1]->getParentBlock());
+        $this->assertCount(2, $this->owner->getBlocks());
+
+        $tools->move('item', 1, 1, 0);
+        $this->assertNull($this->blocks[1]->getParentBlock());
+        $this->assertSame(0, $this->blocks[1]->getPosition());
+        $this->assertStringContainsString('holds no slots', $this->refusal(static fn (): array => $tools->move('item', 1, 1, 0, 2)));
+    }
+
+    // A block hidden then deleted by an administrator, the others closing up
+    public function testVisibilityAndDelete(): void
+    {
+        $tools = $this->tools();
+        $this->assertTrue($tools->visibility('item', 1, 1, true)['hidden']);
+
+        $tools->delete('item', 1, 1);
+        $this->assertFalse($this->owner->getBlocks()->contains($this->blocks[1]));
+        $this->assertSame(0, $this->blocks[2]->getPosition());
+    }
+
+    // The tools named, those that write flagged, deleting the only destructive one
+    public function testTools(): void
+    {
+        $tools = iterator_to_array($this->tools()->getMcpTools(), false);
+
+        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame([false, false, true, true, true, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
+        $this->assertSame(['ui_block_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
+    }
+
+    // An owner whose resolver tells no context is offered only the kinds offered everywhere
+    public function testNoContextOffersOnlyKindsOfferedEverywhere(): void
+    {
+        $registry = new BlockOwnerRegistry();
+        $resolver = $this->createStub(BlockOwnerResolverInterface::class);
+        $resolver->method('supports')->willReturn(true);
+        $resolver->method('find')->willReturn($this->owner);
+        $registry->addProvider($resolver);
+        $tools = $this->tools(ownerRegistry: $registry);
+
+        $this->assertNotContains('navbar_link', array_column($tools->kinds('item', 1), 'kind'));
+        $this->assertStringContainsString('not offered here', $this->refusal(static fn (): array => $tools->add('item', 1, 'navbar_link', ['title' => 'item-6'])));
+    }
+
+    // The kinds the owner's picker offers, with the fields of their data
+    public function testKinds(): void
+    {
+        $kinds = $this->tools()->kinds('item', 1);
+
+        $this->assertSame(['text', 'columns'], array_column($kinds, 'kind'));
+        $this->assertSame(['title' => 'text', 'subtitle' => 'text'], $kinds[0]['fields']);
+    }
+
+    // The tools for an account holding the role entries given, over an owner whose screen asks the role entry given
+    /** @param list<string> $roles */
+    private function tools(array $roles = ['site-role-editor', 'site-role-admin'], string $ownerRole = 'site-role-editor', ?BlockOwnerRegistry $ownerRegistry = null): BlockTools
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnCallback(static fn (string $key): string => 'ROLE_' . $key);
+        $security = $this->createStub(Security::class);
+        $security->method('isGranted')->willReturnCallback(static fn (string $role): bool => \in_array(substr($role, 5), $roles, true));
+        $validator = $this->createStub(ValidatorInterface::class);
+        $validator->method('validate')->willReturn(new ConstraintViolationList());
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturnCallback(fn (string $class, mixed $id): ?Block => $this->blocks[$id] ?? null);
+
+        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security);
+    }
+
+    // Owners of the type "item" whose screen asks the role entry given and offers the "page" context
+    private function ownerRegistry(string $role): BlockOwnerRegistry
+    {
+        $registry = new BlockOwnerRegistry();
+        $registry->addProvider(new readonly class ($this->owner, $role) implements BlockOwnerResolverInterface, BlockOwnerScreenInterface {
+            public function __construct(private HasBlocksInterface $owner, private string $role)
+            {
+            }
+
+            public function supports(string $ownerType): bool
+            {
+                return 'item' === $ownerType;
+            }
+
+            public function find(string $ownerType, int $ownerId): ?HasBlocksInterface
+            {
+                return 1 === $ownerId ? $this->owner : null;
+            }
+
+            public function getBlockRoleKey(string $ownerType): string
+            {
+                return $this->role;
+            }
+
+            public function getBlockContext(string $ownerType, HasBlocksInterface $owner): string
+            {
+                return 'page';
+            }
+        });
+
+        return $registry;
+    }
+
+    // A text kind with a required title, a container, and a navbar link offered in a navbar only
+    private function blockRegistry(): BlockRegistry
+    {
+        $registry = new BlockRegistry($this->createStub(TranslatorInterface::class));
+        $registry->register('text', 'label.text', BlockToolsTextType::class, 'text.html.twig');
+        $registry->register('columns', 'label.columns', BlockToolsTextType::class, 'columns.html.twig', container: true);
+        $registry->register('navbar_link', 'label.navbar_link', BlockToolsTextType::class, 'link.html.twig', contexts: [BlockRegistry::MENU_NAVBAR_CONTEXT]);
+
+        return $registry;
+    }
+
+    // The message of the refusal a call ends on, the test failed when it ends on none
+    private function refusal(callable $call): string
+    {
+        try {
+            $call();
+        } catch (ToolCallException $exception) {
+            return $exception->getMessage();
+        }
+
+        $this->fail('The call was not refused.');
+    }
+}
+
+// The data form of the test kinds: a required title and a subtitle
+class BlockToolsTextType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('title', TextType::class, ['constraints' => [new NotBlank()]])
+            ->add('subtitle', TextType::class, ['required' => false]);
+    }
+}

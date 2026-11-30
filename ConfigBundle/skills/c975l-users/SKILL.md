@@ -147,8 +147,9 @@ the form: scanners otherwise trigger a `BadRequestHttpException` the kernel logs
 production log. Nothing that could ever authenticate is turned away.
 
 `isEnabled` gates login independently from `isVerified`. `EmailVerifier::handleEmailConfirmation()`
-sets both on confirmation, and dispatches `UserCreatedEvent` the first time only — the moment the
-account becomes usable, which `OAuthUserResolver` also marks when it creates an account or takes over
+sets both on confirmation (`isEnabled` left false on an account awaiting approval, see below), and
+dispatches `UserCreatedEvent` the first time only — the moment the account becomes usable, at its
+approval for one awaiting it (see below), which `OAuthUserResolver` also marks when it creates an account or takes over
 one never confirmed. An account registered and never confirmed dispatches nothing. `isVerified` is readonly in the back office — only that confirmation may
 set it — while `isEnabled` stays editable, which is how an account is locked out without being
 deleted, its open sessions included: the scaffolded `User` is an `EquatableInterface` whose `isEqualTo()`
@@ -156,6 +157,23 @@ compares identifier, password crc32c, roles and `isEnabled`. On an account nobod
 (`UserCrudController::editsAnUnverifiedAccount()`): unverified and disabled are the very same state on
 a fresh sign-up, so the two cannot be told apart afterwards and the registration resend would hand the
 account its way back in. **Such an account is deleted, not disabled.**
+
+**Approving registrations one by one** (`site-registration-approval`, off by default): the scaffolded
+`RegisterFormAction` hands each new account to `AccountApprover::request()`, which keeps an
+`AccountApproval` row (`site_account_approval`) with the name read from the optional `firstname` and
+`lastname` fields of the `register` form. On confirmation `EmailVerifier` sets `isVerified` but leaves
+`isEnabled` false while that row is pending, then `AccountApprover::notifyAdministrator()` writes once to
+`email-to` with a signed button (`config_account_approve`, two weeks, `site-role-admin` asked too).
+That button opens a page naming the account whose form posts back to the signed address (a GET writes
+nothing), and the Users screen offers an « Approve » row action on a waiting account
+(`AccountApprovalRepository::findPendingUserIds()`, read once per list). `approve()` opens the account,
+writes to its holder, dispatches `UserCreatedEvent` (held back at confirmation, the account usable only
+now) then `UserApprovedEvent`; the scaffolded `UserChecker` tells a confirmed account still waiting so,
+rather than « Account is disabled. ». `OAuthUserResolver` honours it too: a first sign-in through a
+provider is created closed, put on the list (`AccountApprover::nameFrom()` on its answers) and the
+administrator written to at once, the resolution refused with `REASON_APPROVAL_PENDING`, which a waiting
+account signing in that way again also gets instead of `REASON_ACCOUNT_DISABLED`. Only the accounts
+registered while the setting is on wait: the row is what holds them, not the setting.
 
 **Deleting an account never fails on the rows it merely touched.** `Config::$user`, `Block::$user` and
 `Media::$user` — the user columns of `site_config`, `site_block` and `site_media` — are joined

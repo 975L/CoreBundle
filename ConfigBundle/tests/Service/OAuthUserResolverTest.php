@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Contract\OAuthSignUpInterface;
 use c975L\ConfigBundle\Event\UserCreatedEvent;
 use c975L\ConfigBundle\Model\OAuthIdentity;
 use c975L\ConfigBundle\Model\OAuthResolution;
+use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\OAuthUserResolver;
 use c975L\ConfigBundle\Service\UserCreationNotifier;
 use c975L\UiBundle\Contract\FormActionInterface;
@@ -98,7 +99,7 @@ class OAuthUserResolverTest extends TestCase
     {
         $persisted = [];
         $flushes = 0;
-        $resolver = new OAuthUserResolver($this->createEntityManager(null, $persisted, $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null, $persisted, $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -117,7 +118,7 @@ class OAuthUserResolverTest extends TestCase
     public function testACreatedAccountCarriesARandomPassword(): void
     {
         $hashed = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher($hashed), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher($hashed), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $first = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
         $second = $resolver->resolve(new OAuthIdentity('other@example.test', true));
@@ -132,7 +133,7 @@ class OAuthUserResolverTest extends TestCase
     public function testACreatedAccountIsAnnouncedToTheSiteOwner(): void
     {
         $notified = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier($notified), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier($notified), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -143,7 +144,7 @@ class OAuthUserResolverTest extends TestCase
     public function testACreatedAccountDispatchesUserCreatedEvent(): void
     {
         $dispatched = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -156,7 +157,7 @@ class OAuthUserResolverTest extends TestCase
     public function testACreatedAccountIsAnnouncedBeforeBeingWelcomed(): void
     {
         $log = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier($log), $this->createFormRepository(), $this->createEventDispatcher($log), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier($log), $this->createFormRepository(), $this->createEventDispatcher($log), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -171,7 +172,7 @@ class OAuthUserResolverTest extends TestCase
         $squatted = new User()->setEmail('visitor@example.test')->setPassword('chosen-by-whoever-registered-it')->setIsVerified(false)->setIsEnabled(false);
 
         $dispatched = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager($squatted), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($squatted), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -187,7 +188,7 @@ class OAuthUserResolverTest extends TestCase
 
         $notified = [];
         $dispatched = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager($existing), $this->createPasswordHasher(), $this->createNotifier($notified), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($existing), $this->createPasswordHasher(), $this->createNotifier($notified), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -206,7 +207,7 @@ class OAuthUserResolverTest extends TestCase
             ->setIsEnabled(true);
 
         $flushes = 0;
-        $resolver = new OAuthUserResolver($this->createEntityManager($existing, flushes: $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($existing, flushes: $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -227,7 +228,7 @@ class OAuthUserResolverTest extends TestCase
             ->setIsEnabled(false);
 
         $flushes = 0;
-        $resolver = new OAuthUserResolver($this->createEntityManager($squatted, flushes: $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($squatted, flushes: $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -251,7 +252,7 @@ class OAuthUserResolverTest extends TestCase
 
         $persisted = [];
         $flushes = 0;
-        $resolver = new OAuthUserResolver($this->createEntityManager($banned, $persisted, $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($banned, $persisted, $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -267,7 +268,7 @@ class OAuthUserResolverTest extends TestCase
     public function testAClosedRegistrationRefusesToCreateAnAccount(): void
     {
         $persisted = [];
-        $resolver = new OAuthUserResolver($this->createEntityManager(null, $persisted), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(registrationOpen: false), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null, $persisted), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(registrationOpen: false), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
 
@@ -280,7 +281,7 @@ class OAuthUserResolverTest extends TestCase
     public function testAClosedRegistrationStillLogsAnExistingAccountIn(): void
     {
         $existing = new User()->setEmail('visitor@example.test')->setPassword('chosen-by-its-owner')->setIsEnabled(true);
-        $resolver = new OAuthUserResolver($this->createEntityManager($existing), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(registrationOpen: false), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($existing), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(registrationOpen: false), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $this->assertSame($existing, $resolver->resolve(new OAuthIdentity('visitor@example.test', true))->user);
     }
@@ -292,7 +293,7 @@ class OAuthUserResolverTest extends TestCase
 
         $persisted = [];
         $flushes = 0;
-        $resolver = new OAuthUserResolver($this->createEntityManager($existing, $persisted, $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager($existing, $persisted, $flushes), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', false));
 
@@ -304,7 +305,7 @@ class OAuthUserResolverTest extends TestCase
     }
 
     // A "register" Form of an email, a password and a date of birth, whose action asks the date of a sign-up through a provider and turns down whoever answers $refusedDate
-    private function createSignUpResolver(?string $refusedDate = null, ?array &$persisted = null, ?User $existing = null): OAuthUserResolver
+    private function createSignUpResolver(?string $refusedDate = null, ?array &$persisted = null, ?User $existing = null, ?AccountApprover $accountApprover = null): OAuthUserResolver
     {
         $form = new Form()->setEnabled(true);
         foreach (['email' => FormField::TYPE_EMAIL, 'plainPassword' => FormField::TYPE_PASSWORD_REPEATED, 'birthDate' => FormField::TYPE_DATE] as $name => $type) {
@@ -342,7 +343,7 @@ class OAuthUserResolverTest extends TestCase
         $registry = new FormActionRegistry();
         $registry->addProvider($action);
 
-        return new OAuthUserResolver($this->createEntityManager($existing, $persisted), $this->createPasswordHasher(), $this->createNotifier(), $formRepository, $this->createEventDispatcher(), $registry);
+        return new OAuthUserResolver($this->createEntityManager($existing, $persisted), $this->createPasswordHasher(), $this->createNotifier(), $formRepository, $this->createEventDispatcher(), $registry, $accountApprover ?? $this->createStub(AccountApprover::class));
     }
 
     // An application asking something of a sign-up holds the account back until it is answered, and offers only the fields of its Form it named
@@ -396,9 +397,59 @@ class OAuthUserResolverTest extends TestCase
     // A "register" action asking nothing, as the scaffold's, keeps the first sign-in creating its account at once
     public function testAnActionAskingNothingOffersNoField(): void
     {
-        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry());
+        $resolver = new OAuthUserResolver($this->createEntityManager(null), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $this->assertSame([], $resolver->signUpFields());
         $this->assertInstanceOf(User::class, $resolver->resolve(new OAuthIdentity('visitor@example.test', true))->user);
+    }
+
+    // On a site approving registrations, a first sign-in creates the account closed, puts it on the list under the name answered and writes to the administrator at once, the welcome waiting for the approval
+    public function testAnAnsweredSignUpAwaitingApprovalIsCreatedClosed(): void
+    {
+        $persisted = [];
+        $accountApprover = $this->createMock(AccountApprover::class);
+        $accountApprover->method('isRequired')->willReturn(true);
+        $accountApprover->expects($this->once())->method('request')->with($this->isInstanceOf(User::class), 'Item One');
+        $accountApprover->expects($this->once())->method('notifyAdministrator');
+
+        $resolution = $this->createSignUpResolver(null, $persisted, null, $accountApprover)->signUp(new OAuthIdentity('visitor@example.test', true), ['birthDate' => '1980-01-01', 'firstname' => 'Item', 'lastname' => 'One']);
+
+        $this->assertNull($resolution->user);
+        $this->assertSame(OAuthResolution::REASON_APPROVAL_PENDING, $resolution->reason);
+        $this->assertFalse($persisted[0]->isEnabled());
+        $this->assertTrue($persisted[0]->isVerified());
+    }
+
+    // A confirmed account waiting for an administrator is told so, not that it was disabled
+    public function testAnAccountAwaitingApprovalIsToldSo(): void
+    {
+        $waiting = new User()->setEmail('visitor@example.test')->setPassword('chosen-by-its-owner')->setIsVerified(true)->setIsEnabled(false);
+        $accountApprover = $this->createStub(AccountApprover::class);
+        $accountApprover->method('isPending')->willReturn(true);
+        $resolver = new OAuthUserResolver($this->createEntityManager($waiting), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $accountApprover);
+
+        $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
+
+        $this->assertSame(OAuthResolution::REASON_APPROVAL_PENDING, $resolution->reason);
+        $this->assertSame('chosen-by-its-owner', $waiting->getPassword());
+    }
+
+    // An account registered while approvals are on, never confirmed, is taken over closed: the administrator is written to, nobody welcomed yet
+    public function testATakenOverAccountAwaitingApprovalStaysClosed(): void
+    {
+        $squatted = new User()->setEmail('visitor@example.test')->setPassword('chosen-by-whoever-registered-it')->setIsVerified(false)->setIsEnabled(false);
+        $accountApprover = $this->createMock(AccountApprover::class);
+        $accountApprover->method('isPending')->willReturn(true);
+        $accountApprover->expects($this->once())->method('notifyAdministrator')->with($squatted);
+        $dispatched = [];
+        $resolver = new OAuthUserResolver($this->createEntityManager($squatted), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher($dispatched), new FormActionRegistry(), $accountApprover);
+
+        $resolution = $resolver->resolve(new OAuthIdentity('visitor@example.test', true));
+
+        $this->assertSame(OAuthResolution::REASON_APPROVAL_PENDING, $resolution->reason);
+        $this->assertTrue($squatted->isVerified());
+        $this->assertFalse($squatted->isEnabled());
+        $this->assertNotSame('chosen-by-whoever-registered-it', $squatted->getPassword());
+        $this->assertSame([], $dispatched);
     }
 }

@@ -22,6 +22,9 @@ export const HOLD_DELAY = 400;
 // One gesture at a time, module-scoped rather than per-zone: the move/up listeners live on the document, and a second finger landing on another handle must not start a competing drag
 let active = null;
 
+// A press on a handle selects no text, the pointer otherwise stretching a selection over the whole page as it drags
+const refuseSelection = event => event.preventDefault();
+
 // Turns an element into a place a drag can be started from. Nothing happens until the pointer has actually travelled DRAG_THRESHOLD pixels, so a plain click or tap on the zone keeps doing whatever it did before.
 // Options: "item" is the element to drag (or a function receiving the pointerdown event and returning it), "touch" set to false restricts the zone to the mouse, "mouse" set to false restricts it to the finger and the stylus, "hold" set to true makes a finger stay still HOLD_DELAY ms before the drag (the page scrolling under a finger moving sooner), "ignore" is a selector a pointerdown inside of never starts a drag from, and "onStart"/"onMove"/"onDrop"/"onCancel" are the caller's four hooks - none of them ever fires for a gesture that stayed under the threshold.
 export function addSortGesture(zone, options) {
@@ -69,6 +72,7 @@ function onPointerDown(event, options) {
         timer: null,
     };
     if (!active.held) active.timer = setTimeout(hold, HOLD_DELAY);
+    document.addEventListener('selectstart', refuseSelection, true);
 
     // On the document rather than through setPointerCapture() on the zone: reordering reparents the dragged element, and a pointer captured by an element being moved in the DOM loses that capture mid-gesture. Touch keeps its own implicit capture, and every event bubbles here either way.
     document.addEventListener('pointermove', onPointerMove);
@@ -105,6 +109,7 @@ function hold() {
 function begin() {
     active.started = true;
     active.item.classList.add('ui-dragging');
+    window.getSelection()?.removeAllRanges();
 
     // Taken out of hit-testing the way a native drag image was: a caller asking what sits under the pointer would otherwise always be answered the dragged element itself, or a collection nested inside it, instead of what it is being dropped onto
     document.body.classList.add('ui-dragging-body');
@@ -167,6 +172,7 @@ function finish(cancelled) {
     document.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerup', onPointerUp);
     document.removeEventListener('pointercancel', onPointerCancel);
+    document.removeEventListener('selectstart', refuseSelection, true);
     active = null;
 
     // A finger held then lifted where it was is no tap: what the zone opens on a tap stays shut

@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\User;
 use App\Repository\UserRepository;
+use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\EmailVerifier;
 use c975L\ConfigBundle\Service\UserRegistrar;
@@ -21,6 +22,7 @@ class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterf
         private readonly EmailVerifier $emailVerifier,
         private readonly ConfigServiceInterface $configService,
         private readonly TranslatorInterface $translator,
+        private readonly AccountApprover $accountApprover,
     ) {
     }
 
@@ -62,6 +64,9 @@ class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterf
             $this->confirmationSubject(),
             (string) $user->getEmail(),
         );
+
+        // On a site approving registrations one by one, the account waits for an administrator, who will read the name given here: optional fields an administrator adds to the form, "firstname" and "lastname"
+        $this->accountApprover->request($user, AccountApprover::nameFrom($submittedData));
 
         return true;
     }

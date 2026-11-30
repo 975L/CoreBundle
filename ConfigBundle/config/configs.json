@@ -77,6 +77,17 @@
         "description": "description.login_admin_code"
     },
     {
+        "label": "label.site_registration_approval",
+        "slug": "site-registration-approval",
+        "sensitive": false,
+        "restricted": false,
+        "value": "false",
+        "kind": "bool",
+        "group": "security",
+        "severity": null,
+        "description": "description.site_registration_approval"
+    },
+    {
         "label": "label.site_maintenance",
         "slug": "site-maintenance",
         "sensitive": false,
@@ -458,7 +469,12 @@
         "restricted": false,
         "value": "logo",
         "kind": "choice",
-        "choices": ["none", "logo", "name", "logo-name"],
+        "choices": [
+            "none",
+            "logo",
+            "name",
+            "logo-name"
+        ],
         "group": "credits",
         "severity": null,
         "description": "description.display_made_by"
@@ -470,7 +486,10 @@
         "restricted": false,
         "value": "made",
         "kind": "choice",
-        "choices": ["made", "powered"],
+        "choices": [
+            "made",
+            "powered"
+        ],
         "group": "credits",
         "severity": null,
         "description": "description.made_by_wording"
@@ -482,7 +501,12 @@
         "restricted": false,
         "value": "logo",
         "kind": "choice",
-        "choices": ["none", "logo", "name", "logo-name"],
+        "choices": [
+            "none",
+            "logo",
+            "name",
+            "logo-name"
+        ],
         "group": "credits",
         "severity": null,
         "description": "description.display_hosted_by"

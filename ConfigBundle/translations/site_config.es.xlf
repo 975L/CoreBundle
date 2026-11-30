@@ -270,6 +270,10 @@
                 <source>description.site_rate_limit</source>
                 <target>Responde 429 a las ráfagas procedentes de una misma dirección (IPv6 contada en su /64): 60 peticiones por cada 10 segundos. Protege el número de conexiones a la base de datos, que una ráfaga de rastreo agota. Las sondas de la consola de supervisión no se cuentan.</target>
             </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Una cuenta nueva queda cerrada tras confirmar su dirección: recibe un email con su nombre y un botón para validarla, y luego su titular es avisado. Añada al formulario de inscripción los campos «firstname» y «lastname» para leer el nombre.</target>
+            </trans-unit>
             <trans-unit id="b8NL53A">
                 <source>description.site_role_admin</source>
                 <target>Rol requerido para la configuración, ej. ROLE_ADMIN (por defecto)</target>
@@ -585,6 +589,10 @@
             <trans-unit id="9nIcPE9">
                 <source>label.site_rate_limit</source>
                 <target>Limitación de velocidad</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Inscripciones por validar</target>
             </trans-unit>
             <trans-unit id="z_rPP2B">
                 <source>label.site_role_admin</source>

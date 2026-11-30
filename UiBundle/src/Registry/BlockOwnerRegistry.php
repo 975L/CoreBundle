@@ -11,6 +11,7 @@
 namespace c975L\UiBundle\Registry;
 
 use c975L\UiBundle\Contract\BlockOwnerResolverInterface;
+use c975L\UiBundle\Contract\BlockOwnerScreenInterface;
 use c975L\UiBundle\Contract\HasBlocksInterface;
 
 class BlockOwnerRegistry
@@ -25,6 +26,28 @@ class BlockOwnerRegistry
 
     public function find(string $ownerType, int $ownerId): ?HasBlocksInterface
     {
+        return $this->resolver($ownerType)?->find($ownerType, $ownerId);
+    }
+
+    // The config entry naming the role an owner's screen asks, an administrator's when its resolver does not tell
+    public function roleKey(string $ownerType): string
+    {
+        $resolver = $this->resolver($ownerType);
+
+        return $resolver instanceof BlockOwnerScreenInterface ? $resolver->getBlockRoleKey($ownerType) : 'site-role-admin';
+    }
+
+    // The context an owner's block picker is built with, none when its resolver does not tell
+    public function context(string $ownerType, HasBlocksInterface $owner): ?string
+    {
+        $resolver = $this->resolver($ownerType);
+
+        return $resolver instanceof BlockOwnerScreenInterface ? $resolver->getBlockContext($ownerType, $owner) : null;
+    }
+
+    // The resolver supporting an owner type, none when no bundle declares it
+    private function resolver(string $ownerType): ?BlockOwnerResolverInterface
+    {
         $matching = array_values(array_filter(
             $this->providers,
             fn (BlockOwnerResolverInterface $provider): bool => $provider->supports($ownerType)
@@ -35,10 +58,6 @@ class BlockOwnerRegistry
             throw new \LogicException(sprintf('Several BlockOwnerResolverInterface providers support ownerType "%s": %s.', $ownerType, implode(', ', array_map(static fn (object $provider): string => $provider::class, $matching))));
         }
 
-        if ([] === $matching) {
-            return null;
-        }
-
-        return $matching[0]->find($ownerType, $ownerId);
+        return $matching[0] ?? null;
     }
 }

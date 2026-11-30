@@ -28,6 +28,9 @@ readonly class OAuthResolution
     // The account exists and confirmed its address once, and an admin has disabled it since: a provider's door is a door all the same
     public const string REASON_ACCOUNT_DISABLED = 'account_disabled';
 
+    // The account exists, its address proven, and waits for an administrator to let it in (see AccountApprover)
+    public const string REASON_APPROVAL_PENDING = 'approval_pending';
+
     // Not a refusal: the account would be created, but the "register" Form still has fields to ask first (see OAuthSignUpInterface)
     public const string REASON_SIGN_UP_PENDING = 'sign_up_pending';
 

@@ -12,9 +12,12 @@ namespace c975L\ConfigBundle\Controller\Management;
 
 use App\Entity\User;
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
+use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Event\UserAnonymizedEvent;
 use c975L\ConfigBundle\Management\EasyAdminActionHelper;
+use c975L\ConfigBundle\Repository\AccountApprovalRepository;
 use c975L\ConfigBundle\Security\Voter\UserManagementVoter;
+use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\Export\ExportFormat;
 use c975L\ConfigBundle\Service\Export\TableExporter;
@@ -43,6 +46,12 @@ class UserCrudController extends AbstractCrudController
 {
     private const string ANONYMIZE_CSRF_TOKEN = 'user_anonymize';
 
+    private const string APPROVE_CSRF_TOKEN = 'user_approve';
+
+    // The accounts waiting for an administrator, read once per request rather than once per row
+    /** @var list<int>|null */
+    private ?array $pendingUserIds = null;
+
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly EntityManagerInterface $entityManager,
@@ -53,6 +62,8 @@ class UserCrudController extends AbstractCrudController
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly AdminUrlGeneratorInterface $adminUrlGenerator,
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
+        private readonly AccountApprover $accountApprover,
+        private readonly AccountApprovalRepository $accountApprovalRepository,
     ) {
     }
 
@@ -183,18 +194,30 @@ class UserCrudController extends AbstractCrudController
 
         // Erases an account by hand (a bounced address, an erasure asked by email), exactly as its owner or c975l:config:users-cleanup would - built as a url rather than linked to the crud action, so the csrf token the action checks travels with it
         $anonymizeAction = Action::new('anonymize', t('action.anonymize', [], 'config'), 'fa fa-user-slash')
-            ->linkToUrl(fn (object $user): string => $this->anonymizeUrl($user))
+            ->linkToUrl(fn (object $user): string => $this->actionUrl('anonymize', self::ANONYMIZE_CSRF_TOKEN, $user))
             ->displayIf(fn (object $user): bool => $this->isAnonymizable($user))
             ->askConfirmation(t('confirm.anonymize', [], 'config'))
             ->asDangerAction();
+
+        // Lets in an account waiting for approval as the button of the administrator's email does, for an email lost or a link expired
+        $approveAction = Action::new('approve', t('action.approve', [], 'config'), 'fa fa-user-check')
+            ->linkToUrl(fn (object $user): string => $this->actionUrl('approve', self::APPROVE_CSRF_TOKEN, $user))
+            ->displayIf(fn (object $user): bool => $this->awaitsApproval($user))
+            ->askConfirmation(t('confirm.approve', [], 'config'));
 
         return $actions
             ->disable(Action::NEW)
             ->disable(Action::DETAIL)
             ->add(Crud::PAGE_INDEX, $exportGroup)
+            ->add(Crud::PAGE_INDEX, $approveAction)
+            ->add(Crud::PAGE_EDIT, $approveAction)
             ->add(Crud::PAGE_INDEX, $anonymizeAction)
             ->add(Crud::PAGE_EDIT, $anonymizeAction)
             ->add(Crud::PAGE_EDIT, $cancelAction)
+            ->update(Crud::PAGE_INDEX, 'approve', fn (Action $action) => EasyAdminActionHelper::toIconOnly(
+                $action,
+                $this->translator->trans('action.approve', [], 'config'),
+            ))
             ->update(Crud::PAGE_INDEX, 'anonymize', fn (Action $action) => EasyAdminActionHelper::toIconOnly(
                 $action,
                 $this->translator->trans('action.anonymize', [], 'config'),
@@ -203,6 +226,7 @@ class UserCrudController extends AbstractCrudController
             ->setPermission(Action::EDIT, $this->configService->get('site-role-admin'))
             ->setPermission(Action::DELETE, $this->configService->get('site-role-admin'))
             ->setPermission('anonymize', $this->configService->get('site-role-admin'))
+            ->setPermission('approve', $this->configService->get('site-role-admin'))
             ->setPermission('exportSql', 'ROLE_SUPER_ADMIN')
             ->setPermission('exportCsv', 'ROLE_SUPER_ADMIN')
             ->setPermission('exportJson', 'ROLE_SUPER_ADMIN')
@@ -244,6 +268,22 @@ class UserCrudController extends AbstractCrudController
         return $this->redirect($this->indexUrl());
     }
 
+    // Lets the account in through AccountApprover, its holder told and UserApprovedEvent dispatched as from the email. The entity permission only hides the row button, the voter is asked again here
+    #[AdminRoute('/{entityId}/approve')]
+    public function approve(AdminContext $context, Request $request): Response
+    {
+        $this->denyAccessUnlessGranted($this->configService->get('site-role-admin'));
+
+        $user = $context->getEntity()->getInstance();
+        $this->denyAccessUnlessGranted(UserManagementVoter::MANAGE, $user);
+
+        if ($this->isCsrfTokenValid(self::APPROVE_CSRF_TOKEN, $request->query->getString('token')) && $this->awaitsApproval($user) && $this->accountApprover->approve($user)) {
+            $this->addFlash('success', $this->translator->trans('flash.account_approved', ['%email%' => htmlspecialchars($user->getUserIdentifier())], 'config'));
+        }
+
+        return $this->redirect($this->indexUrl());
+    }
+
     // The DELETE action and its batch twin: the listeners of an anonymization detach what the account owns first, as the foreign keys pointing at it would otherwise either block the removal or leave that data orphaned
     public function deleteEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
@@ -263,14 +303,22 @@ class UserCrudController extends AbstractCrudController
             && $user->getUserIdentifier() !== $this->security->getUser()?->getUserIdentifier();
     }
 
-    // The url of the row button, its csrf token in the query string - the action is a GET, which an <img> on a third-party page would otherwise fire on a logged-in admin
-    private function anonymizeUrl(object $user): string
+    // Offered on an account still waiting for an administrator, on a site approving registrations one by one
+    private function awaitsApproval(mixed $user): bool
+    {
+        $this->pendingUserIds ??= $this->accountApprovalRepository->findPendingUserIds();
+
+        return $user instanceof UserInterface && \in_array($user->getId(), $this->pendingUserIds, true);
+    }
+
+    // The url of a row button, its csrf token in the query string - the action is a GET, which an <img> on a third-party page would otherwise fire on a logged-in admin
+    private function actionUrl(string $action, string $tokenId, object $user): string
     {
         return $this->adminUrlGenerator
             ->setController(self::class)
-            ->setAction('anonymize')
+            ->setAction($action)
             ->setEntityId($user->getId())
-            ->set('token', $this->csrfTokenManager->getToken(self::ANONYMIZE_CSRF_TOKEN)->getValue())
+            ->set('token', $this->csrfTokenManager->getToken($tokenId)->getValue())
             ->generateUrl();
     }
 

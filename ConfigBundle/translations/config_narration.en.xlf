@@ -262,6 +262,10 @@
                 <source>narration.guided_step_config_redirect_to</source>
                 <target>In the next field, say where it leads from now on: the page replacing it, on this site or elsewhere.</target>
             </trans-unit>
+            <trans-unit id="NQ19KGP">
+                <source>narration.guided_step_config_registration_approval</source>
+                <target>On a private site, also tick « Registrations to approve » in the settings of the Security group. Each confirmed account then waits for your approval, which you give from the email you receive.</target>
+            </trans-unit>
             <trans-unit id="kKHrFR0">
                 <source>narration.guided_step_config_registration_done</source>
                 <target>Accounts already created still log in. Only new registrations are concerned.</target>
@@ -377,6 +381,18 @@
             <trans-unit id="AUfIwcR">
                 <source>narration.guided_step_config_user_anonymize_open</source>
                 <target>The panel takes you to the list of accounts: every account registered on the site, members included.</target>
+            </trans-unit>
+            <trans-unit id="mtyql_x">
+                <source>narration.guided_step_config_user_approve_button</source>
+                <target>On the row of a waiting account, click the approve button. The account opens and its holder is told by email.</target>
+            </trans-unit>
+            <trans-unit id="mqrU3q0">
+                <source>narration.guided_step_config_user_approve_done</source>
+                <target>The approved account can now log in.</target>
+            </trans-unit>
+            <trans-unit id="fvhJxjA">
+                <source>narration.guided_step_config_user_approve_open</source>
+                <target>Open the Users menu, in the left column. Every account of the site is listed there.</target>
             </trans-unit>
             <trans-unit id="qS8mZ.2">
                 <source>narration.guided_step_config_user_role_done</source>

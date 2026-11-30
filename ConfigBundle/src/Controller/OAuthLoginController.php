@@ -174,11 +174,12 @@ class OAuthLoginController extends AbstractController
     {
         $session = $request->getSession();
 
-        // Nothing went wrong technically in any of these, so each is said plainly: an address the provider wouldn't vouch for, a site that isn't taking new accounts, or an account this site has disabled
+        // Nothing went wrong technically in any of these, so each is said plainly: an address the provider wouldn't vouch for, a site that isn't taking new accounts, an account this site has disabled, or one waiting for an administrator
         if (null === $resolution->user) {
             return $this->refuse(match ($resolution->reason) {
                 OAuthResolution::REASON_REGISTRATION_CLOSED => 'flash.oauth_registration_closed',
                 OAuthResolution::REASON_ACCOUNT_DISABLED => 'flash.oauth_account_disabled',
+                OAuthResolution::REASON_APPROVAL_PENDING => 'flash.oauth_approval_pending',
                 default => 'flash.oauth_email_not_verified',
             });
         }

@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Event\UserCreatedEvent;
+use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\EmailVerifier;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
 use c975L\UiBundle\Model\EmailSendRequest;
@@ -85,7 +86,7 @@ class EmailVerifierTest extends TestCase
 
         $entityManager = $this->createStub(EntityManagerInterface::class);
 
-        $emailVerifier = new EmailVerifier($verifyEmailHelper, $emailService, $emailTemplateRenderer, $this->createTranslator(), $entityManager, new ArrayAdapter(), $this->createEventDispatcher());
+        $emailVerifier = new EmailVerifier($verifyEmailHelper, $emailService, $emailTemplateRenderer, $this->createTranslator(), $entityManager, new ArrayAdapter(), $this->createEventDispatcher(), $this->createStub(AccountApprover::class));
         $result = $emailVerifier->sendEmailConfirmation('app_verify_email', $user, 'Confirm your email', 'user@example.test');
 
         $this->assertTrue($result);
@@ -109,7 +110,7 @@ class EmailVerifierTest extends TestCase
         $emailService = $this->createMock(EmailService::class);
         $emailService->expects($this->never())->method('send');
 
-        $emailVerifier = new EmailVerifier($verifyEmailHelper, $emailService, $emailTemplateRenderer, $this->createTranslator(), $this->createStub(EntityManagerInterface::class), new ArrayAdapter(), $this->createEventDispatcher());
+        $emailVerifier = new EmailVerifier($verifyEmailHelper, $emailService, $emailTemplateRenderer, $this->createTranslator(), $this->createStub(EntityManagerInterface::class), new ArrayAdapter(), $this->createEventDispatcher(), $this->createStub(AccountApprover::class));
 
         $this->assertFalse($emailVerifier->sendEmailConfirmation('app_verify_email', $user, 'Confirm your email', 'user@example.test'));
     }
@@ -167,6 +168,7 @@ class EmailVerifierTest extends TestCase
             $this->createStub(EntityManagerInterface::class),
             new ArrayAdapter(),
             $this->createEventDispatcher(),
+            $this->createStub(AccountApprover::class),
         );
 
         $this->assertFalse($emailVerifier->sendEmailConfirmation('app_verify_email', new UserStub('user@example.test')->withId(42), 'Confirm your email', 'user@example.test'));
@@ -199,6 +201,7 @@ class EmailVerifierTest extends TestCase
             $this->createStub(EntityManagerInterface::class),
             new ArrayAdapter(),
             $this->createEventDispatcher(),
+            $this->createStub(AccountApprover::class),
         );
     }
 
@@ -250,7 +253,7 @@ class EmailVerifierTest extends TestCase
             $log[] = 'flush';
         });
 
-        $emailVerifier = new EmailVerifier($verifyEmailHelper, $emailService, $this->createStub(EmailTemplateRenderer::class), $this->createTranslator(), $entityManager, new ArrayAdapter(), $this->createEventDispatcher($log));
+        $emailVerifier = new EmailVerifier($verifyEmailHelper, $emailService, $this->createStub(EmailTemplateRenderer::class), $this->createTranslator(), $entityManager, new ArrayAdapter(), $this->createEventDispatcher($log), $this->createStub(AccountApprover::class));
         $emailVerifier->handleEmailConfirmation($request, $user);
 
         $this->assertSame(1, $verifyEmailHelper->calls);
@@ -264,6 +267,36 @@ class EmailVerifierTest extends TestCase
         $this->assertSame($user, $log[1]->user);
     }
 
+    // On a site approving registrations, a confirmed address keeps the account closed and writes to the administrator once it is flushed
+    public function testHandleEmailConfirmationOfAnAccountAwaitingApprovalKeepsItClosed(): void
+    {
+        $dispatched = [];
+        $user = new UserStub('user@example.test');
+        $request = Request::create('/verification/email?id=42');
+
+        $log = [];
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('flush')->willReturnCallback(static function () use (&$log): void {
+            $log[] = 'flush';
+        });
+        $accountApprover = $this->createMock(AccountApprover::class);
+        $accountApprover->method('isPending')->willReturn(true);
+        $accountApprover->expects($this->once())->method('notifyAdministrator')->with($user)->willReturnCallback(static function () use (&$log): bool {
+            $log[] = 'notify';
+
+            return true;
+        });
+
+        $emailVerifier = new EmailVerifier($this->createValidatingHelper($request, $user), $this->createStub(EmailService::class), $this->createStub(EmailTemplateRenderer::class), $this->createTranslator(), $entityManager, new ArrayAdapter(), $this->createEventDispatcher($dispatched), $accountApprover);
+        $emailVerifier->handleEmailConfirmation($request, $user);
+
+        // Welcomed by its approval, when it becomes usable (see AccountApprover::approve())
+        $this->assertSame([], $dispatched);
+        $this->assertTrue($user->isVerified());
+        $this->assertFalse($user->isEnabled());
+        $this->assertSame(['flush', 'notify'], $log);
+    }
+
     // A link clicked twice confirms nothing new, and must not welcome the same member twice
     public function testHandleEmailConfirmationOfAnAlreadyVerifiedAccountDispatchesNothing(): void
     {
@@ -271,7 +304,7 @@ class EmailVerifierTest extends TestCase
         $request = Request::create('/verification/email?id=42');
 
         $dispatched = [];
-        $emailVerifier = new EmailVerifier($this->createValidatingHelper($request, $user), $this->createStub(EmailService::class), $this->createStub(EmailTemplateRenderer::class), $this->createTranslator(), $this->createStub(EntityManagerInterface::class), new ArrayAdapter(), $this->createEventDispatcher($dispatched));
+        $emailVerifier = new EmailVerifier($this->createValidatingHelper($request, $user), $this->createStub(EmailService::class), $this->createStub(EmailTemplateRenderer::class), $this->createTranslator(), $this->createStub(EntityManagerInterface::class), new ArrayAdapter(), $this->createEventDispatcher($dispatched), $this->createStub(AccountApprover::class));
         $emailVerifier->handleEmailConfirmation($request, $user);
 
         $this->assertSame([], $dispatched);

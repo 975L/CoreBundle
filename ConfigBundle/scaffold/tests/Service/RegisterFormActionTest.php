@@ -5,6 +5,7 @@ namespace App\Tests\Service;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Service\RegisterFormAction;
+use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\EmailVerifier;
 use c975L\ConfigBundle\Service\UserRegistrar;
@@ -37,7 +38,7 @@ class RegisterFormActionTest extends TestCase
         return $translator;
     }
 
-    private function createAction(UserRepository $userRepository, UserRegistrar $userRegistrar, ?EmailVerifier $emailVerifier = null): RegisterFormAction
+    private function createAction(UserRepository $userRepository, UserRegistrar $userRegistrar, ?EmailVerifier $emailVerifier = null, ?AccountApprover $accountApprover = null): RegisterFormAction
     {
         return new RegisterFormAction(
             $userRepository,
@@ -45,7 +46,18 @@ class RegisterFormActionTest extends TestCase
             $emailVerifier ?? $this->createStub(EmailVerifier::class),
             $this->createConfigService(),
             $this->createTranslator(),
+            $accountApprover ?? $this->createStub(AccountApprover::class),
         );
+    }
+
+    // A new account is put on the list of those an administrator approves, under the name its visitor gave
+    public function testANewAccountAsksForApprovalUnderItsName(): void
+    {
+        $accountApprover = $this->createMock(AccountApprover::class);
+        $accountApprover->expects($this->once())->method('request')->with($this->isInstanceOf(User::class), 'Item One');
+        $action = $this->createAction($this->createStub(UserRepository::class), $this->createStub(UserRegistrar::class), null, $accountApprover);
+
+        $this->assertTrue($action->handle(new Form(), ['email' => 'new@example.test', 'plainPassword' => 'Str0ng!Password', 'firstname' => 'Item', 'lastname' => 'One']));
     }
 
     public function testGetKeyReturnsRegister(): void

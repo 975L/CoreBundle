@@ -1,5 +1,21 @@
 # ChangeLog
 
+## v1.108.0
+
+Registrations approved one by one, block 13000 for GenealogyBundle
+
+- `site-registration-approval`: an account stays closed once its address is confirmed, until an administrator approves it from the button of an email naming it, on a page whose button posts (30/11/2026)
+- A first sign-in through Google or Apple waits for the approval too, `OAuthResolution::REASON_APPROVAL_PENDING` (30/11/2026)
+- `UserCreatedEvent` dispatched at the approval of an account waiting for it (30/11/2026)
+- « Approve » row action of the Users screen and `config-user-approve` guided project (30/11/2026)
+- `AccountApprover`, `AccountApproval` (`site_account_approval`), `UserApprovedEvent` and the `account_approval_request` and `account_approved` email templates (30/11/2026)
+- Scaffold: `RegisterFormAction` reads the optional `firstname` and `lastname` fields, `UserChecker` tells an account waiting for approval so (30/11/2026)
+- The `config-registration` guided project tells of `site-registration-approval` (30/11/2026)
+- `GuidedProjectProviderInterface` names the 13000 block of GenealogyBundle (30/11/2026)
+- `pointer-sort.js` refuses the text selection while a gesture is armed, a mouse drag no longer highlighting the page (30/11/2026)
+- Added `ui_block_kinds`, `ui_blocks`, `ui_block_add`, `ui_block_edit`, `ui_block_move`, `ui_block_visibility` and `ui_block_delete`, the blocks of every owner composed by an agent through each kind's form (`Mcp\BlockTools`) (30/11/2026)
+- Added `BlockOwnerScreenInterface`, the role and block context an owner's screen asks, read by `BlockOwnerRegistry::roleKey()` and `context()`, an administrator's when a resolver does not tell (30/11/2026)
+
 ## v1.107.0
 
 Long press drag on touch screens, rate limit told to MCP agents

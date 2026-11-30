@@ -1,0 +1,19 @@
+{# Rendered by AccountApprovalController - the account named before an administrator lets it in, the form posting back to the very signed address it was opened at #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.account_approval_request_heading'|trans %}
+
+{% block content %}
+    <p class="text">{{ 'text.account_approve_confirm'|trans({'%email%': email}) }}</p>
+    {% if name is not empty %}
+        <p class="text"><strong>{{ name }}</strong></p>
+    {% endif %}
+
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('account_approve') }}">
+        <button class="btn btn-large btn-primary" type="submit">
+            {{ 'label.account_approval_request_button'|trans }}
+        </button>
+    </form>
+{% endblock %}

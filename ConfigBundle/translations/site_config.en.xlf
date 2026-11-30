@@ -270,6 +270,10 @@
                 <source>description.site_rate_limit</source>
                 <target>Answers 429 to bursts coming from one address (IPv6 counted on its /64): 60 requests per 10 seconds. Guards the database connection budget, which a scraping burst exhausts. The monitoring console's own probes are not counted.</target>
             </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>A new account stays closed once its address is confirmed: you receive an email with its name and a button approving it, then its holder is told. Add "firstname" and "lastname" fields to the registration form to read the name.</target>
+            </trans-unit>
             <trans-unit id="b8NL53A">
                 <source>description.site_role_admin</source>
                 <target>Role required for config access, e.g. ROLE_ADMIN (default)</target>
@@ -585,6 +589,10 @@
             <trans-unit id="9nIcPE9">
                 <source>label.site_rate_limit</source>
                 <target>Rate limiting</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registrations to approve</target>
             </trans-unit>
             <trans-unit id="z_rPP2B">
                 <source>label.site_role_admin</source>

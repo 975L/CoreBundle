@@ -3707,7 +3707,9 @@ Deliberately not a `HealthCheckProviderInterface`: those run from cron on the ma
 
 The media library brings its tools to the site's MCP endpoint, `/api/mcp`, which ConfigBundle serves and opens (see its README, "Opening the site to AI agents"): `Mcp\UiMcpProvider`, under the `ui` key of the agent tokens, for an account holding `site-role-editor` as on the library's screen. An agent reads the medias and writes their alt text and caption; nothing it does uploads, replaces or deletes a file, and a site graphic (logo, favicon...) is left to the Site graphics screen. The uploader's account is never given out, and the writes reach the activity log under the token's account, as every write through `/api/mcp` does.
 
-The same provider joins the tools of the shared blocks (`Mcp\SharedBlockTools`) and the reviews (`Mcp\ReviewTools`) for `site-role-editor`, and those of the e-mail templates (`Mcp\EmailTemplateTools`) and the forms (`Mcp\FormTools`) for `site-role-admin`, each the role of its screen, checked with ConfigBundle's `McpGuard`. An agent reads them all and writes words and moderation decisions; creating, deleting, composing blocks or fields, markup, links, a form's action and what visitors sent stay a human's. A review never gives its author's address, a form never its action's settings.
+The same provider joins the tools of the shared blocks (`Mcp\SharedBlockTools`) and the reviews (`Mcp\ReviewTools`) for `site-role-editor`, and those of the e-mail templates (`Mcp\EmailTemplateTools`) and the forms (`Mcp\FormTools`) for `site-role-admin`, each the role of its screen, checked with ConfigBundle's `McpGuard`. An agent reads them all and writes words and moderation decisions; creating, deleting, composing fields, markup, links, a form's action and what visitors sent stay a human's.
+
+The blocks of every owner a bundle declares — a page, a menu, a shared run, a book, a gallery, a product... — are composed by `Mcp\BlockTools` under the rules of the owner's own screen: its `BlockOwnerResolverInterface` implements `BlockOwnerScreenInterface` to tell the role that screen asks (`getBlockRoleKey()`) and the context its block picker is built with (`getBlockContext()`); a resolver telling nothing has its owners composed by `site-role-admin` only, in no context. A kind's data goes through the kind's own form type, so its fields, defaults and constraints apply as in the back office; a kind needing a file (`mediaRequired`) is refused, its file being uploaded on the back office. Showing, hiding and deleting a block also ask `site-role-admin`. A review never gives its author's address, a form never its action's settings.
 
 | Tool | Does |
 | --- | --- |
@@ -3726,6 +3728,13 @@ The same provider joins the tools of the shared blocks (`Mcp\SharedBlockTools`) 
 | `ui_form_list` | The forms by name, each with whether it is open and seeded |
 | `ui_form_get` | A `form` field by field: label, name, type, placeholder, required |
 | `ui_form_field_edit` | The `label` or `placeholder` given of a form `field`, the names derived again (`FormFieldNamer`) and the whole form validated, a formula losing its variable refused |
+| `ui_block_kinds` | The kinds the picker of an `ownerType`/`ownerId` offers (`BlockRegistry::isAllowedInContext()`), each with its label, description, category, the fields of its data form and their types, whether it holds slots and whether it needs a file |
+| `ui_blocks` | The blocks of an owner in their order, each with its kind, data, hidden flag, file count and slots |
+| `ui_block_add` | A block of a `kind` added with its `data` submitted through the kind's form, at a `position` or last, at the top or in the slots of a `container` block |
+| `ui_block_edit` | Only the `data` fields given of a `block` changed, through its kind's form |
+| `ui_block_move` | A `block` moved to a `position`, at the top or into a `container`'s slots (`BlockRelocator`), the container refusing a kind its slot context does not take |
+| `ui_block_visibility` | Admin: a `block` shown or `hidden` |
+| `ui_block_delete` | Admin: a `block` deleted with its slots and files, the others closing up |
 
 ---
 

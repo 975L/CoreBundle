@@ -11,7 +11,9 @@
 namespace c975L\UiBundle\Tests\Registry;
 
 use c975L\UiBundle\Contract\BlockOwnerResolverInterface;
+use c975L\UiBundle\Contract\BlockOwnerScreenInterface;
 use c975L\UiBundle\Contract\HasBlocksInterface;
+use c975L\UiBundle\Entity\SharedBlock;
 use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use PHPUnit\Framework\TestCase;
 
@@ -75,5 +77,48 @@ class BlockOwnerRegistryTest extends TestCase
         $this->expectException(\LogicException::class);
 
         $registry->find('page', 1);
+    }
+
+    // A resolver not telling its screen has its owners composed by an administrator, in no context
+    public function testScreenFallsBackOnTheAdministrator(): void
+    {
+        $resolver = $this->createStub(BlockOwnerResolverInterface::class);
+        $resolver->method('supports')->willReturn(true);
+        $registry = new BlockOwnerRegistry();
+        $registry->addProvider($resolver);
+
+        $this->assertSame('site-role-admin', $registry->roleKey('item'));
+        $this->assertNull($registry->context('item', new SharedBlock()));
+    }
+
+    // A resolver telling its screen gives its role and its picker's context
+    public function testScreenToldByTheResolver(): void
+    {
+        $resolver = new class implements BlockOwnerResolverInterface, BlockOwnerScreenInterface {
+            public function supports(string $ownerType): bool
+            {
+                return true;
+            }
+
+            public function find(string $ownerType, int $ownerId): ?HasBlocksInterface
+            {
+                return null;
+            }
+
+            public function getBlockRoleKey(string $ownerType): string
+            {
+                return 'site-role-editor';
+            }
+
+            public function getBlockContext(string $ownerType, HasBlocksInterface $owner): string
+            {
+                return 'page';
+            }
+        };
+        $registry = new BlockOwnerRegistry();
+        $registry->addProvider($resolver);
+
+        $this->assertSame('site-role-editor', $registry->roleKey('item'));
+        $this->assertSame('page', $registry->context('item', new SharedBlock()));
     }
 }

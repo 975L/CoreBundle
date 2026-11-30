@@ -270,6 +270,10 @@
                 <source>description.site_rate_limit</source>
                 <target>Refuse en 429 les rafales venant d'une même adresse (IPv6 comptée sur son /64) : 60 requêtes par tranche de 10 secondes. Protège le nombre de connexions à la base, qu'une rafale de moissonnage épuise. Les sondes de la console de surveillance ne sont pas comptées.</target>
             </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Un nouveau compte reste fermé après la confirmation de son adresse : vous recevez un email avec son nom et un bouton pour le valider, puis son titulaire est prévenu. Ajoutez au formulaire d'inscription des champs « firstname » et « lastname » pour lire le nom.</target>
+            </trans-unit>
             <trans-unit id="b8NL53A">
                 <source>description.site_role_admin</source>
                 <target>Rôle requis pour la configuration, ex. ROLE_ADMIN (par défaut)</target>
@@ -585,6 +589,10 @@
             <trans-unit id="9nIcPE9">
                 <source>label.site_rate_limit</source>
                 <target>Limitation du débit</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Inscriptions à valider</target>
             </trans-unit>
             <trans-unit id="z_rPP2B">
                 <source>label.site_role_admin</source>

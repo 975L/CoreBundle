@@ -37,6 +37,7 @@ class OAuthUserResolver
         private readonly FormRepository $formRepository,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly FormActionRegistry $formActionRegistry,
+        private readonly AccountApprover $accountApprover,
     ) {
     }
 
@@ -86,9 +87,9 @@ class OAuthUserResolver
             return $this->createAnswered($identity->email, $answered, $submittedData);
         }
 
-        // Confirmed once and disabled since: that is a ban, the only way an account loses "enabled" after it verified its address (isVerified is the confirmation e-mail's own answer and no screen edits it, isEnabled is what the Users screen switches off). Refused here rather than left to UserChecker, which would say it after the password was already replaced below
+        // Confirmed and disabled: an account waiting for an administrator (AccountApprover), else a ban (isVerified is the confirmation e-mail's own answer and no screen edits it, isEnabled is what the Users screen switches off). Refused here rather than left to UserChecker, which would say it after the password was already replaced below
         if ($user->isVerified() && !$user->isEnabled()) {
-            return OAuthResolution::refused(OAuthResolution::REASON_ACCOUNT_DISABLED);
+            return OAuthResolution::refused($this->accountApprover->isPending($user) ? OAuthResolution::REASON_APPROVAL_PENDING : OAuthResolution::REASON_ACCOUNT_DISABLED);
         }
 
         // An account that confirmed its email is its owner's: it's logged in as it stands, its password and roles untouched, so both ways in keep working
@@ -96,7 +97,7 @@ class OAuthUserResolver
             return new OAuthResolution($user);
         }
 
-        return new OAuthResolution($this->takeOver($user), true);
+        return $this->opened($this->takeOver($user), true);
     }
 
     // Registered, never confirmed - which is exactly the account anyone can create with someone else's address at the public registration form. It's blocked today (never having confirmed, it is disabled, and UserChecker refuses that before even checking the password), and enabling it as it stands would hand it over along with the password whoever created it chose.
@@ -104,15 +105,17 @@ class OAuthUserResolver
     // The provider just proved the address, so it becomes the only authority on that account: the existing password is replaced by one nobody holds, and the real owner gives themselves a new one through "forgot password" if they want one
     private function takeOver(User $user): User
     {
+        // Registered while approvals are on, it stays closed until an administrator lets it in, written to now that the address is proven
+        $awaitsApproval = $this->accountApprover->isPending($user);
         $user->setPassword($this->hashRandomPassword($user));
         $user->setIsVerified(true);
-        $user->setIsEnabled(true);
+        $user->setIsEnabled(!$awaitsApproval);
         $user->setModification(new \DateTime());
 
         $this->entityManager->flush();
 
-        // The real owner arrives here, the account becoming usable only now: the squatter who created it never had a welcome to be given
-        $this->eventDispatcher->dispatch(new UserCreatedEvent($user));
+        // The real owner arrives here, the account becoming usable only now (or at its approval, see AccountApprover::approve()): the squatter who created it never had a welcome to be given
+        $this->welcome($user, $awaitsApproval);
 
         return $user;
     }
@@ -124,22 +127,41 @@ class OAuthUserResolver
         $user = new User()->setEmail($email);
         // Pending as soon as the action names a field, even one its Form lost since: the questions page then refuses, never an account created without them
         if (!$answered) {
-            return [] === ($this->signUpAction()?->getOAuthFieldNames() ?? []) ? new OAuthResolution($this->create($user)) : OAuthResolution::refused(OAuthResolution::REASON_SIGN_UP_PENDING);
+            return [] === ($this->signUpAction()?->getOAuthFieldNames() ?? []) ? $this->opened($this->create($user, '')) : OAuthResolution::refused(OAuthResolution::REASON_SIGN_UP_PENDING);
         }
 
         $redirect = $this->signUpAction()?->prepareOAuthUser($user, $submittedData);
 
-        return null === $redirect ? new OAuthResolution($this->create($user)) : OAuthResolution::redirected($redirect);
+        return null === $redirect ? $this->opened($this->create($user, AccountApprover::nameFrom($submittedData))) : OAuthResolution::redirected($redirect);
     }
 
-    // The address is verified and belongs to nobody here yet. Verified and enabled straight away: the provider did what the confirmation email exists to do, and UserChecker would otherwise refuse the account on the very login that created it
-    private function create(User $user): User
+    // The account logged in once open, else told that it waits for an administrator
+    private function opened(User $user, bool $passwordReset = false): OAuthResolution
+    {
+        return $user->isEnabled() ? new OAuthResolution($user, $passwordReset) : OAuthResolution::refused(OAuthResolution::REASON_APPROVAL_PENDING);
+    }
+
+    // The account welcomed by UserCreatedEvent once usable; one waiting for approval is put before the administrator instead, the address being already proven
+    private function welcome(User $user, bool $awaitsApproval): void
+    {
+        if ($awaitsApproval) {
+            $this->accountApprover->notifyAdministrator($user);
+
+            return;
+        }
+
+        $this->eventDispatcher->dispatch(new UserCreatedEvent($user));
+    }
+
+    // The address is verified and belongs to nobody here yet. Verified and enabled straight away: the provider did what the confirmation email exists to do, and UserChecker would otherwise refuse the account on the very login that created it - unless the site approves its registrations one by one, the account then put on the list under $name
+    private function create(User $user, string $name): User
     {
         $now = new \DateTime();
+        $awaitsApproval = $this->accountApprover->isRequired();
 
         $user->setPassword($this->hashRandomPassword($user));
         $user->setIsVerified(true);
-        $user->setIsEnabled(true);
+        $user->setIsEnabled(!$awaitsApproval);
         $user->setCreation($now);
         $user->setModification($now);
 
@@ -149,8 +171,12 @@ class OAuthUserResolver
         // Same notification any registration sends (see UserRegistrar): an account is an account whichever door it came through, and the owner has as much reason to hear about this one. Its result is dropped on purpose, a notification the visitor knows nothing about having no business turning their sign-in into a failure
         $this->userCreationNotifier->notify($user);
 
+        if ($awaitsApproval) {
+            $this->accountApprover->request($user, $name);
+        }
+
         // Last, so a listener that throws can't keep the notification from going out
-        $this->eventDispatcher->dispatch(new UserCreatedEvent($user));
+        $this->welcome($user, $awaitsApproval);
 
         return $user;
     }

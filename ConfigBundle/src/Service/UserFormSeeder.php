@@ -138,6 +138,17 @@ class UserFormSeeder implements EmailTemplateProviderInterface
                 [EmailBlock::TYPE_TEXT, null, null, $this->trans('label.login_code_text', $locale), null, null],
                 [EmailBlock::TYPE_HEADING, '{{ code }}', EmailBlock::LEVEL_H2, null, null, null],
             ];
+            $blocks[AccountApprover::REQUEST_TEMPLATE][$locale] = [
+                [EmailBlock::TYPE_HEADING, $this->trans('label.account_approval_request_heading', $locale), EmailBlock::LEVEL_H1, null, null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->trans('label.account_approval_request_text', $locale), null, null],
+                [EmailBlock::TYPE_TEXT, null, null, '{{ name }} - {{ email }}', null, null],
+                [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.account_approval_request_button', $locale), '{{ approve_url }}'],
+            ];
+            $blocks[AccountApprover::APPROVED_TEMPLATE][$locale] = [
+                [EmailBlock::TYPE_HEADING, $this->trans('label.account_approved_heading', $locale), EmailBlock::LEVEL_H1, null, null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->trans('label.account_approved_text', $locale), null, null],
+                [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.account_approved_button', $locale), '{{ login_url }}'],
+            ];
             $blocks[UsersCleanupCommand::EMAIL_TEMPLATE][$locale] = [
                 [EmailBlock::TYPE_HEADING, $this->trans('label.account_inactivity_heading', $locale), EmailBlock::LEVEL_H1, null, null, null],
                 [EmailBlock::TYPE_TEXT, null, null, $this->trans('label.account_inactivity_text', $locale), null, null],

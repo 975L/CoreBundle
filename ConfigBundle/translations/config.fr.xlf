@@ -6,6 +6,10 @@
                 <source>action.anonymize</source>
                 <target>Anonymiser</target>
             </trans-unit>
+            <trans-unit id="eXcdCeC">
+                <source>action.approve</source>
+                <target>Valider</target>
+            </trans-unit>
             <trans-unit id="svdf7gF">
                 <source>action.config_prune_delete</source>
                 <target>Supprimer les entrées sélectionnées</target>
@@ -57,6 +61,10 @@
             <trans-unit id="1RI0n59">
                 <source>confirm.apply_preset</source>
                 <target>Appliquer ce thème ? Il change la forme visuelle du site (arrondis, ombres, navigation...) - vos couleurs et polices ne sont pas modifiées.</target>
+            </trans-unit>
+            <trans-unit id="iS01azY">
+                <source>confirm.approve</source>
+                <target>Valider ce compte ? Il pourra se connecter et en sera prévenu par email.</target>
             </trans-unit>
             <trans-unit id="BTepaai">
                 <source>description.backup_alert</source>
@@ -165,6 +173,10 @@
             <trans-unit id="dO1ZAjz">
                 <source>description.guided_project_config_user_anonymize</source>
                 <target>Effacer l'identité d'un compte à la demande de son titulaire, sans perdre ce qu'il a publié sur le site.</target>
+            </trans-unit>
+            <trans-unit id="5JakjPH">
+                <source>description.guided_project_config_user_approve</source>
+                <target>Sur un site qui valide ses inscriptions une à une, laisser entrer un compte en attente depuis l'écran Utilisateurs, quand l'email reçu s'est perdu ou que son bouton a expiré.</target>
             </trans-unit>
             <trans-unit id="xi28kgp">
                 <source>description.guided_project_config_user_role</source>
@@ -390,6 +402,10 @@
                 <source>description.guided_step_config_redirect_to</source>
                 <target>La page qui la remplace, sur ce site ou ailleurs.</target>
             </trans-unit>
+            <trans-unit id="9M8rHji">
+                <source>description.guided_step_config_registration_approval</source>
+                <target>Sur un site privé, cochez aussi « Inscriptions à valider » dans Paramètres, groupe Sécurité : chaque compte confirmé attend alors votre validation, donnée depuis le bouton de l'email que vous recevez.</target>
+            </trans-unit>
             <trans-unit id="W.D1lDM">
                 <source>description.guided_step_config_registration_done</source>
                 <target>Les comptes existants se connectent toujours : seules les nouvelles inscriptions sont concernées.</target>
@@ -498,6 +514,18 @@
                 <source>description.guided_step_config_user_anonymize_open</source>
                 <target>Tous les comptes inscrits sur le site, membres compris.</target>
             </trans-unit>
+            <trans-unit id="bXASqjE">
+                <source>description.guided_step_config_user_approve_button</source>
+                <target>Ce bouton n'apparaît que sur un compte en attente de validation : il l'ouvre, prévient son titulaire par email, comme le bouton de l'email reçu.</target>
+            </trans-unit>
+            <trans-unit id="ZDn7nuz">
+                <source>description.guided_step_config_user_approve_done</source>
+                <target>Le compte validé peut se connecter : son titulaire en a reçu l'avis.</target>
+            </trans-unit>
+            <trans-unit id="GlAirAO">
+                <source>description.guided_step_config_user_approve_open</source>
+                <target>La liste de tous les comptes du site.</target>
+            </trans-unit>
             <trans-unit id="zZfuwmE">
                 <source>description.guided_step_config_user_role_done</source>
                 <target>Vérifiez ce qu'il voit désormais avec « Voir en tant que », depuis votre propre menu.</target>
@@ -553,6 +581,14 @@
             <trans-unit id="t2I77Fh">
                 <source>description.whatsnew</source>
                 <target>Ce qui a changé récemment sur ce tableau de bord et dans tous les bundles installés.</target>
+            </trans-unit>
+            <trans-unit id="ZXinMyB">
+                <source>flash.account_already_approved</source>
+                <target>Le compte %email% était déjà validé.</target>
+            </trans-unit>
+            <trans-unit id="mSUi3oj">
+                <source>flash.account_approved</source>
+                <target>Le compte %email% est validé, un email l'en a informé.</target>
             </trans-unit>
             <trans-unit id="1IMEbQm">
                 <source>flash.account_deleted</source>
@@ -722,6 +758,10 @@
                 <source>flash.oauth_account_disabled</source>
                 <target>Ce compte a été désactivé : la connexion ne peut pas être établie.</target>
             </trans-unit>
+            <trans-unit id="HmSYhLw">
+                <source>flash.oauth_approval_pending</source>
+                <target>Votre compte attend la validation d'un administrateur : vous recevrez un email dès qu'il sera validé.</target>
+            </trans-unit>
             <trans-unit id="OJfchXg">
                 <source>flash.oauth_email_not_verified</source>
                 <target>Votre fournisseur ne confirme pas que cette adresse email est bien la vôtre : la connexion ne peut pas être établie.</target>
@@ -785,6 +825,38 @@
             <trans-unit id="iL.nOO8">
                 <source>help.value_translation</source>
                 <target>La valeur dans cette langue seulement — celle qui a été saisie reste intacte.</target>
+            </trans-unit>
+            <trans-unit id="ZmiyUvA">
+                <source>label.account_approval_request_button</source>
+                <target>Valider le compte</target>
+            </trans-unit>
+            <trans-unit id="ZheGj6M">
+                <source>label.account_approval_request_heading</source>
+                <target>Une demande de compte</target>
+            </trans-unit>
+            <trans-unit id="QFLQVKy">
+                <source>label.account_approval_request_subject</source>
+                <target>Demande de compte</target>
+            </trans-unit>
+            <trans-unit id="hMmdknh">
+                <source>label.account_approval_request_text</source>
+                <target>Quelqu'un a créé un compte et confirmé son adresse. Il attend votre validation pour accéder au site :</target>
+            </trans-unit>
+            <trans-unit id="eUjLIos">
+                <source>label.account_approved_button</source>
+                <target>Se connecter</target>
+            </trans-unit>
+            <trans-unit id="wXNx641">
+                <source>label.account_approved_heading</source>
+                <target>Bienvenue !</target>
+            </trans-unit>
+            <trans-unit id="biU.aam">
+                <source>label.account_approved_subject</source>
+                <target>Votre compte est validé</target>
+            </trans-unit>
+            <trans-unit id="1bR9G7p">
+                <source>label.account_approved_text</source>
+                <target>Votre compte vient d'être validé : vous pouvez maintenant vous connecter.</target>
             </trans-unit>
             <trans-unit id="O_dwBKY">
                 <source>label.account_created</source>
@@ -1386,6 +1458,10 @@
                 <source>label.guided_project_config_user_anonymize</source>
                 <target>Anonymiser un compte</target>
             </trans-unit>
+            <trans-unit id="aGk7hu6">
+                <source>label.guided_project_config_user_approve</source>
+                <target>Valider une inscription</target>
+            </trans-unit>
             <trans-unit id="Qg9lboT">
                 <source>label.guided_project_config_user_role</source>
                 <target>Donner ses rôles à un compte</target>
@@ -1670,6 +1746,10 @@
                 <source>label.guided_step_config_redirect_to</source>
                 <target>Dire où elle mène</target>
             </trans-unit>
+            <trans-unit id="35LGx8J">
+                <source>label.guided_step_config_registration_approval</source>
+                <target>Valider chaque inscription</target>
+            </trans-unit>
             <trans-unit id="MOhGlWi">
                 <source>label.guided_step_config_registration_done</source>
                 <target>Maintenant vous savez</target>
@@ -1785,6 +1865,18 @@
             <trans-unit id="M3zXXj4">
                 <source>label.guided_step_config_user_anonymize_open</source>
                 <target>Ouvrir les comptes</target>
+            </trans-unit>
+            <trans-unit id="b.DoGTl">
+                <source>label.guided_step_config_user_approve_button</source>
+                <target>Valider le compte</target>
+            </trans-unit>
+            <trans-unit id="yMzP7pB">
+                <source>label.guided_step_config_user_approve_done</source>
+                <target>Maintenant vous savez</target>
+            </trans-unit>
+            <trans-unit id="fVwJ7tM">
+                <source>label.guided_step_config_user_approve_open</source>
+                <target>Ouvrir les utilisateurs</target>
             </trans-unit>
             <trans-unit id="vxKkoqU">
                 <source>label.guided_step_config_user_role_done</source>
@@ -3077,6 +3169,10 @@
             <trans-unit id="bjdEET4">
                 <source>label.whatsnew_see_all</source>
                 <target>Voir toutes les notes de version</target>
+            </trans-unit>
+            <trans-unit id="TPrp5Nc">
+                <source>text.account_approve_confirm</source>
+                <target>Valider le compte %email% ? Il pourra se connecter et en sera prévenu par email.</target>
             </trans-unit>
             <trans-unit id="t.3NeWs">
                 <source>text.account_delete_accounting</source>

@@ -6,6 +6,10 @@
                 <source>action.anonymize</source>
                 <target>Anonimizar</target>
             </trans-unit>
+            <trans-unit id="eXcdCeC">
+                <source>action.approve</source>
+                <target>Validar</target>
+            </trans-unit>
             <trans-unit id="svdf7gF">
                 <source>action.config_prune_delete</source>
                 <target>Eliminar las entradas seleccionadas</target>
@@ -57,6 +61,10 @@
             <trans-unit id="1RI0n59">
                 <source>confirm.apply_preset</source>
                 <target>¿Aplicar este tema? Cambia la forma visual del sitio (bordes, sombras, navegación...) - tus colores y fuentes no se ven afectados.</target>
+            </trans-unit>
+            <trans-unit id="iS01azY">
+                <source>confirm.approve</source>
+                <target>¿Validar esta cuenta? Podrá conectarse y será avisada por email.</target>
             </trans-unit>
             <trans-unit id="BTepaai">
                 <source>description.backup_alert</source>
@@ -165,6 +173,10 @@
             <trans-unit id="dO1ZAjz">
                 <source>description.guided_project_config_user_anonymize</source>
                 <target>Borrar la identidad de una cuenta a petición de su titular, sin perder lo que publicó en el sitio.</target>
+            </trans-unit>
+            <trans-unit id="5JakjPH">
+                <source>description.guided_project_config_user_approve</source>
+                <target>En un sitio que valida sus registros uno a uno, dejar entrar una cuenta en espera desde la pantalla Usuarios, cuando el email recibido se perdió o su botón caducó.</target>
             </trans-unit>
             <trans-unit id="xi28kgp">
                 <source>description.guided_project_config_user_role</source>
@@ -390,6 +402,10 @@
                 <source>description.guided_step_config_redirect_to</source>
                 <target>La página que la sustituye, en este sitio o en otro.</target>
             </trans-unit>
+            <trans-unit id="9M8rHji">
+                <source>description.guided_step_config_registration_approval</source>
+                <target>En un sitio privado, marque también « Inscripciones por validar » en Parámetros, grupo Seguridad: cada cuenta confirmada espera entonces su validación, dada desde el botón del email que recibe.</target>
+            </trans-unit>
             <trans-unit id="W.D1lDM">
                 <source>description.guided_step_config_registration_done</source>
                 <target>Las cuentas existentes siguen conectándose: solo afecta a los nuevos registros.</target>
@@ -498,6 +514,18 @@
                 <source>description.guided_step_config_user_anonymize_open</source>
                 <target>Todas las cuentas registradas en el sitio, miembros incluidos.</target>
             </trans-unit>
+            <trans-unit id="bXASqjE">
+                <source>description.guided_step_config_user_approve_button</source>
+                <target>Este botón solo aparece en una cuenta en espera de validación: la abre y avisa a su titular por email, como el botón del email recibido.</target>
+            </trans-unit>
+            <trans-unit id="ZDn7nuz">
+                <source>description.guided_step_config_user_approve_done</source>
+                <target>La cuenta validada puede conectarse: su titular ha sido avisado.</target>
+            </trans-unit>
+            <trans-unit id="GlAirAO">
+                <source>description.guided_step_config_user_approve_open</source>
+                <target>La lista de todas las cuentas del sitio.</target>
+            </trans-unit>
             <trans-unit id="zZfuwmE">
                 <source>description.guided_step_config_user_role_done</source>
                 <target>Compruebe lo que ve ahora con «Ver como», desde su propio menú.</target>
@@ -553,6 +581,14 @@
             <trans-unit id="t2I77Fh">
                 <source>description.whatsnew</source>
                 <target>Lo que ha cambiado recientemente en este panel y en todos los bundles instalados.</target>
+            </trans-unit>
+            <trans-unit id="ZXinMyB">
+                <source>flash.account_already_approved</source>
+                <target>La cuenta %email% ya estaba validada.</target>
+            </trans-unit>
+            <trans-unit id="mSUi3oj">
+                <source>flash.account_approved</source>
+                <target>La cuenta %email% está validada, un email se lo ha comunicado.</target>
             </trans-unit>
             <trans-unit id="1IMEbQm">
                 <source>flash.account_deleted</source>
@@ -722,6 +758,10 @@
                 <source>flash.oauth_account_disabled</source>
                 <target>Esta cuenta ha sido desactivada: no se puede completar el inicio de sesión.</target>
             </trans-unit>
+            <trans-unit id="HmSYhLw">
+                <source>flash.oauth_approval_pending</source>
+                <target>Su cuenta espera la validación de un administrador: recibirá un email en cuanto se valide.</target>
+            </trans-unit>
             <trans-unit id="OJfchXg">
                 <source>flash.oauth_email_not_verified</source>
                 <target>Su proveedor no confirma que esta dirección de email sea suya: no se puede completar el inicio de sesión.</target>
@@ -785,6 +825,38 @@
             <trans-unit id="iL.nOO8">
                 <source>help.value_translation</source>
                 <target>El valor solo en este idioma: el que se escribió permanece intacto.</target>
+            </trans-unit>
+            <trans-unit id="ZmiyUvA">
+                <source>label.account_approval_request_button</source>
+                <target>Validar la cuenta</target>
+            </trans-unit>
+            <trans-unit id="ZheGj6M">
+                <source>label.account_approval_request_heading</source>
+                <target>Una solicitud de cuenta</target>
+            </trans-unit>
+            <trans-unit id="QFLQVKy">
+                <source>label.account_approval_request_subject</source>
+                <target>Solicitud de cuenta</target>
+            </trans-unit>
+            <trans-unit id="hMmdknh">
+                <source>label.account_approval_request_text</source>
+                <target>Alguien ha creado una cuenta y confirmado su dirección. Espera su validación para acceder al sitio:</target>
+            </trans-unit>
+            <trans-unit id="eUjLIos">
+                <source>label.account_approved_button</source>
+                <target>Iniciar sesión</target>
+            </trans-unit>
+            <trans-unit id="wXNx641">
+                <source>label.account_approved_heading</source>
+                <target>¡Bienvenido!</target>
+            </trans-unit>
+            <trans-unit id="biU.aam">
+                <source>label.account_approved_subject</source>
+                <target>Su cuenta está validada</target>
+            </trans-unit>
+            <trans-unit id="1bR9G7p">
+                <source>label.account_approved_text</source>
+                <target>Su cuenta acaba de ser validada: ya puede iniciar sesión.</target>
             </trans-unit>
             <trans-unit id="O_dwBKY">
                 <source>label.account_created</source>
@@ -1386,6 +1458,10 @@
                 <source>label.guided_project_config_user_anonymize</source>
                 <target>Anonimizar una cuenta</target>
             </trans-unit>
+            <trans-unit id="aGk7hu6">
+                <source>label.guided_project_config_user_approve</source>
+                <target>Validar un registro</target>
+            </trans-unit>
             <trans-unit id="Qg9lboT">
                 <source>label.guided_project_config_user_role</source>
                 <target>Asignar sus roles a una cuenta</target>
@@ -1670,6 +1746,10 @@
                 <source>label.guided_step_config_redirect_to</source>
                 <target>Decir adónde lleva</target>
             </trans-unit>
+            <trans-unit id="35LGx8J">
+                <source>label.guided_step_config_registration_approval</source>
+                <target>Validar cada registro</target>
+            </trans-unit>
             <trans-unit id="MOhGlWi">
                 <source>label.guided_step_config_registration_done</source>
                 <target>Ahora ya lo sabe</target>
@@ -1785,6 +1865,18 @@
             <trans-unit id="M3zXXj4">
                 <source>label.guided_step_config_user_anonymize_open</source>
                 <target>Abrir las cuentas</target>
+            </trans-unit>
+            <trans-unit id="b.DoGTl">
+                <source>label.guided_step_config_user_approve_button</source>
+                <target>Validar la cuenta</target>
+            </trans-unit>
+            <trans-unit id="yMzP7pB">
+                <source>label.guided_step_config_user_approve_done</source>
+                <target>Ahora ya lo sabe</target>
+            </trans-unit>
+            <trans-unit id="fVwJ7tM">
+                <source>label.guided_step_config_user_approve_open</source>
+                <target>Abrir los usuarios</target>
             </trans-unit>
             <trans-unit id="vxKkoqU">
                 <source>label.guided_step_config_user_role_done</source>
@@ -3077,6 +3169,10 @@
             <trans-unit id="bjdEET4">
                 <source>label.whatsnew_see_all</source>
                 <target>Ver todas las notas de versión</target>
+            </trans-unit>
+            <trans-unit id="TPrp5Nc">
+                <source>text.account_approve_confirm</source>
+                <target>¿Validar la cuenta %email%? Podrá conectarse y será avisada por email.</target>
             </trans-unit>
             <trans-unit id="t.3NeWs">
                 <source>text.account_delete_accounting</source>

@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\MediaUsageProviderInterface;
 use c975L\UiBundle\Entity\Media;
+use c975L\UiBundle\Mcp\BlockTools;
 use c975L\UiBundle\Mcp\EmailTemplateTools;
 use c975L\UiBundle\Mcp\FormTools;
 use c975L\UiBundle\Mcp\ReviewTools;
@@ -254,6 +255,7 @@ class UiMcpProviderTest extends TestCase
             new ReviewTools($this->createStub(ReviewRepository::class), $this->createStub(ReviewService::class), $this->createStub(FavoriteItemRegistry::class), $this->createStub(McpGuard::class)),
             new EmailTemplateTools($this->createStub(EmailTemplateRepository::class), $this->createStub(EmailBlockRepository::class), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
             new FormTools($this->createStub(FormRepository::class), $this->createStub(FormFieldRepository::class), new FormFieldNamer(new AsciiSlugger()), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
+            $this->createStub(BlockTools::class),
         );
     }
 }
