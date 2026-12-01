@@ -3,6 +3,10 @@
 {% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
 
 {% block content %}
-    {# Inherits the current context, so the wrapped template reads "uiForm"/"form" as it does when rendered on its own #}
-    {{ include(innerTemplate) }}
+    {# Inherits the current context, so the wrapped template reads "uiForm"/"form" as it does when rendered on its own; a <div> rather than a headingless <section>, so the form keeps the page's step under the navbar instead of touching it #}
+    <div class="block-section ui-form-page">
+        <div class="section-wrap">
+            {{ include(innerTemplate) }}
+        </div>
+    </div>
 {% endblock %}

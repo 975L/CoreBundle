@@ -143,7 +143,8 @@ one of them.
   without PaymentBundle renders nothing and no site layout has to add it. It mounts the `basket` Stimulus
   controller itself and stays hidden while the basket is empty.
 - **A page of short sections rather than a composed one** (ConfigBundle's `/account`) puts `.blocks--tight`
-  on its `.blocks` wrapper - the tight step between sections, its tables flush left - and a form standing
+  on its `.blocks` wrapper - the tight step between sections, the room under each title tightened from
+  `--section-title-gap` to `--section-title-gap-tight`, its tables flush left - and a form standing
   inside a section takes `.form--section`, flush with the section's edge, its button sized to its label.
 - **A confirmation is `<twig:c975LUi:Dialog:Dialog id="..." title="...">`**, a native `<dialog>` opened by
   `<button type="button" commandfor="<id>" command="show-modal">`: no script, the focus kept inside, Escape

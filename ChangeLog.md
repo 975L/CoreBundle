@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.109.1
+
+Section title gap as a token, form page in a section
+
+- Room under a section's title read from `--section-title-gap` (48px), tightened to 16px on a page of `blocks--tight`, both offered in the scaffolded `ui.css` (01/12/2026)
+- Standalone form page (`/form/{slug}`) drawn in a section, no longer touching the navbar (01/12/2026)
+
 ## v1.109.0
 
 MCP tools for accounts, tokens, log, configuration and AI answers

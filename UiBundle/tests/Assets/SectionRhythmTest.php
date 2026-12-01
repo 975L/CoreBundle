@@ -267,6 +267,15 @@ class SectionRhythmTest extends TestCase
         return trim((string) preg_replace('/^.*[ >+~]/', '', trim($last, ', ')));
     }
 
+    // The room under a section's title is read from a token, tightened on a page of short sections along with its step
+    public function testTheTitleGapIsATokenTightenedWithTheStep(): void
+    {
+        $css = $this->normalize('styles.min.css');
+
+        $this->assertMatchesRegularExpression('/\.section-title\{[^}]*margin:00var\(--section-title-gap,48px\)/', $css);
+        $this->assertMatchesRegularExpression('/\.blocks--tight\{[^}]*--section-title-gap:var\(--section-title-gap-tight,16px\)/', $css);
+    }
+
     // Normalized so the same assertions hold whatever the compiler wrapped
     private function normalize(string $file): string
     {

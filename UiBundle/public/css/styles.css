@@ -2790,7 +2790,7 @@ img.white {
   letter-spacing: -0.01em;
   font-size: calc(min(7vw, clamp(30px, 4.4vw, 42px)) * var(--font-size-title-scale, 1));
   line-height: 1.1;
-  margin: 0 0 48px;
+  margin: 0 0 var(--section-title-gap, 48px);
   color: var(--text);
   text-align: start;
   padding-inline-start: var(--section-head-indent, 32px);
@@ -2834,6 +2834,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-section,
 
 .blocks--tight {
   --section-space: var(--section-space-tight, clamp(24px, 4vw, 48px));
+  --section-title-gap: var(--section-title-gap-tight, 16px);
 }
 
 .blocks--tight table {
