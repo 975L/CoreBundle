@@ -94,6 +94,7 @@ class PaginatorTest extends TestCase
         $this->assertSame(1, $paginator->getPage(new InputBag()));
         $this->assertSame(1, $paginator->getPage(new InputBag(['p' => 'deux'])));
         $this->assertSame(1, $paginator->getPage(new InputBag(['p' => '-2'])));
+        $this->assertSame(1, $paginator->getPage(new InputBag(['p' => ['2']])));
     }
 
     // A listing that read its page and its total in SQL hands both over as they are - nothing is cut again

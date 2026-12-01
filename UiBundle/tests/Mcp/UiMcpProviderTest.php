@@ -14,8 +14,10 @@ use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\MediaUsageProviderInterface;
 use c975L\UiBundle\Entity\Media;
+use c975L\UiBundle\Mcp\AiAnswerTools;
 use c975L\UiBundle\Mcp\BlockTools;
 use c975L\UiBundle\Mcp\EmailTemplateTools;
+use c975L\UiBundle\Mcp\FieldTemplateTools;
 use c975L\UiBundle\Mcp\FormTools;
 use c975L\UiBundle\Mcp\ReviewTools;
 use c975L\UiBundle\Mcp\SharedBlockTools;
@@ -52,9 +54,9 @@ class UiMcpProviderTest extends TestCase
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
         $this->assertSame('ui', $this->provider()->getMcpKey());
-        $this->assertSame(['ui_media_list', 'ui_media_get', 'ui_media_edit', 'ui_shared_block_list', 'ui_shared_block_get', 'ui_shared_block_edit', 'ui_review_list', 'ui_review_decide', 'ui_review_reply', 'ui_email_template_list', 'ui_email_template_get', 'ui_email_block_edit', 'ui_form_list', 'ui_form_get', 'ui_form_field_edit'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['ui_media_list', 'ui_media_get', 'ui_media_edit', 'ui_shared_block_list', 'ui_shared_block_get', 'ui_shared_block_edit', 'ui_review_list', 'ui_review_decide', 'ui_review_reply', 'ui_email_template_list', 'ui_email_template_get', 'ui_email_block_edit', 'ui_form_list', 'ui_form_get', 'ui_form_field_edit', 'ui_ai_answers', 'ui_ai_answer_delete', 'ui_field_templates', 'ui_field_template_save', 'ui_field_template_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
         $this->assertSame([false, false, true], array_map(static fn ($tool): bool => $tool->writes, \array_slice($tools, 0, 3)));
-        $this->assertSame([], array_filter(array_map(static fn ($tool): bool => $tool->destroys, $tools)));
+        $this->assertSame(['ui_ai_answer_delete', 'ui_field_template_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
     }
 
     // The medias the repository finds, each with its url and where it is used, the limit kept within its bounds
@@ -256,6 +258,8 @@ class UiMcpProviderTest extends TestCase
             new EmailTemplateTools($this->createStub(EmailTemplateRepository::class), $this->createStub(EmailBlockRepository::class), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
             new FormTools($this->createStub(FormRepository::class), $this->createStub(FormFieldRepository::class), new FormFieldNamer(new AsciiSlugger()), $this->createStub(EntityManagerInterface::class), $this->createStub(McpGuard::class)),
             $this->createStub(BlockTools::class),
+            new AiAnswerTools($this->createStub(McpGuard::class), $this->createStub(EntityManagerInterface::class)),
+            new FieldTemplateTools($this->createStub(McpGuard::class), $this->createStub(EntityManagerInterface::class)),
         );
     }
 }

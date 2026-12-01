@@ -44,6 +44,8 @@ class UiMcpProvider implements McpToolProviderInterface
         private readonly EmailTemplateTools $emailTemplateTools,
         private readonly FormTools $formTools,
         private readonly BlockTools $blockTools,
+        private readonly AiAnswerTools $aiAnswerTools,
+        private readonly FieldTemplateTools $fieldTemplateTools,
     ) {
     }
 
@@ -54,7 +56,7 @@ class UiMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The media library holds every file of the site: images, documents, videos. An agent reads it and writes a media\'s alt text and caption; uploading, replacing and deleting a file stay a human\'s, from the back office, and a site graphic (logo, favicon...) is edited on its own screen. An alt text or a caption written shows on the site at once. Shared blocks are runs of blocks shown wherever a page places them: an agent reads their texts and renames them. The blocks of every owner (a page, a menu, a shared run, a book, a gallery...) are composed with the ui_block tools under the role of the owner\'s screen: read ui_block_kinds for what its picker offers and the fields of each kind, a block needing a file being added on the back office; showing, hiding and deleting a block are an administrator\'s. Reviews are read without their author\'s address: an agent publishes or turns down those written on the site and answers them, at once, an imported review and deleting staying a human\'s. The e-mails the site sends and its forms are an administrator\'s: an agent reads them and writes the words of an e-mail\'s blocks and the label and placeholder of a form\'s fields, markup, links, fields, settings and what visitors sent staying on the back office.';
+        return 'The media library holds every file of the site: images, documents, videos. An agent reads it and writes a media\'s alt text and caption; uploading, replacing and deleting a file stay a human\'s, from the back office, and a site graphic (logo, favicon...) is edited on its own screen. An alt text or a caption written shows on the site at once. Shared blocks are runs of blocks shown wherever a page places them: an agent reads their texts and renames them. The blocks of every owner (a page, a menu, a shared run, a book, a gallery...) are composed with the ui_block tools under the role of the owner\'s screen: read ui_block_kinds for what its picker offers and the fields of each kind, a block needing a file being added on the back office; showing, hiding and deleting a block are an administrator\'s. Reviews are read without their author\'s address: an agent publishes or turns down those written on the site and answers them, at once, an imported review and deleting staying a human\'s. The e-mails the site sends and its forms are an administrator\'s: an agent reads them and writes the words of an e-mail\'s blocks and the label and placeholder of a form\'s fields, markup, links, fields, settings and what visitors sent staying on the back office. An editor reads the answers the AI search kept, an administrator deletes one to have it written again and keeps the form field templates, a seeded one never deleted. The site graphics and the fonts are uploaded on the back office.';
     }
 
     public function getMcpTools(): iterable
@@ -67,6 +69,8 @@ class UiMcpProvider implements McpToolProviderInterface
         yield from $this->emailTemplateTools->getMcpTools();
         yield from $this->formTools->getMcpTools();
         yield from $this->blockTools->getMcpTools();
+        yield from $this->aiAnswerTools->getMcpTools();
+        yield from $this->fieldTemplateTools->getMcpTools();
     }
 
     // The medias whose texts hold the words, every one without them, the latest first, each with where it is used

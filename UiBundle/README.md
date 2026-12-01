@@ -3735,6 +3735,10 @@ The blocks of every owner a bundle declares — a page, a menu, a shared run, a 
 | `ui_block_move` | A `block` moved to a `position`, at the top or into a `container`'s slots (`BlockRelocator`), the container refusing a kind its slot context does not take |
 | `ui_block_visibility` | Admin: a `block` shown or `hidden` |
 | `ui_block_delete` | Admin: a `block` deleted with its slots and files, the others closing up |
+| `ui_ai_answers` | The answers the AI search kept, the latest first, with their sources and hits (`Mcp\AiAnswerTools`) |
+| `ui_ai_answer_delete` | Admin: a kept answer deleted, the next visitor asking it having it written again |
+| `ui_field_templates`, `ui_field_template_save` | Admin: the form field templates, added or changed in what is given (`Mcp\FieldTemplateTools`) |
+| `ui_field_template_delete` | Admin: a field template deleted, one the site seeded refused |
 
 ---
 

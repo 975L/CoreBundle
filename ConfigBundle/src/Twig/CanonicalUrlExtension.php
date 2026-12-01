@@ -21,6 +21,7 @@ class CanonicalUrlExtension
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly RequestStack $requestStack,
+        private readonly Paginator $paginator,
     ) {
     }
 
@@ -38,7 +39,7 @@ class CanonicalUrlExtension
         $path = rtrim($request->getPathInfo(), '/');
 
         // A further page of a listing (the one UiBundle's infinite scroll fetches through its "next" link) holds items the first one doesn't, so it is canonical to itself - pointed at page 1, Google overrides it and reports "duplicate, Google chose a different canonical"
-        $page = (int) $request->query->get(Paginator::PAGE_PARAMETER);
+        $page = $this->paginator->getPage($request->query);
         $query = $page > 1 ? '?' . Paginator::PAGE_PARAMETER . '=' . $page : '';
 
         return rtrim((string) $siteUrl, '/') . ('' === $path ? '/' : $path) . $query;

@@ -1,5 +1,14 @@
 # ChangeLog
 
+## v1.109.0
+
+MCP tools for accounts, tokens, log, configuration and AI answers
+
+- Added `config_accounts`, `config_account_approve`, `config_tokens`, `config_token_revoke` and `config_activity_log` (`Mcp\AccountTools`), the accounts read and approved only (30/11/2026)
+- Added `config_entries` and `config_entry_edit` (`Mcp\ConfigEntryTools`), secrets and the entries deciding who may do what never written by an agent (30/11/2026)
+- Added `ui_ai_answers`, `ui_ai_answer_delete` (`Mcp\AiAnswerTools`), `ui_field_templates`, `ui_field_template_save` and `ui_field_template_delete` (`Mcp\FieldTemplateTools`) (30/11/2026)
+- Fixed a page number sent as an array (`?p[0]=1`) throwing in `Paginator::getPage()` and the canonical url, which reuses it (01/12/2026)
+
 ## v1.108.0
 
 Registrations approved one by one, block 13000 for GenealogyBundle

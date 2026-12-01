@@ -57,7 +57,11 @@ class MapBehaviourTest extends JsCase
     public function testAMapOverOpenStreetMapIsDrawnWithoutAskingAnything(): void
     {
         $drawn = $this->map(
-            'return {
+            // The drawn map is waited for rather than timed: under load, the library loads after a fixed settle
+            'for (let i = 0; i < 60 && root.querySelectorAll(".ui-map__pin").length < 2; i++) {
+                 await new Promise((r) => setTimeout(r, 50));
+             }
+             return {
                  hidden: root.querySelector("[data-ui-map-target=canvas]").hidden,
                  container: root.querySelector(".leaflet-container") !== null,
                  pins: root.querySelectorAll(".ui-map__pin").length,

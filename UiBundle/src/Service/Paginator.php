@@ -61,9 +61,11 @@ class Paginator
         );
     }
 
-    // The page a request asks for, 1 when it asks for none or for something that is not a page number
+    // The page a request asks for, 1 when it asks for none or for something that is not a page number, an array ("?p[0]=1") included
     public function getPage(InputBag $query): int
     {
-        return max(1, (int) $query->get(self::PAGE_PARAMETER));
+        $page = $query->all()[self::PAGE_PARAMETER] ?? null;
+
+        return \is_scalar($page) ? max(1, (int) $page) : 1;
     }
 }

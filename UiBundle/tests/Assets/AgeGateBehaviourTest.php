@@ -127,7 +127,8 @@ class AgeGateBehaviourTest extends JsCase
             </div>', $count),
             ['age-gate' => 'age-gate'],
             $probe,
-            ['before' => self::SEAM . 'document.querySelectorAll(".age-gate__frame").forEach((frame) => frame.remove());', 'settle' => 60]
+            // The frame is laid only once the go.cam driver module is imported, which a loaded machine (the CI replay beside the suite) delays past the default five seconds
+            ['before' => self::SEAM . 'document.querySelectorAll(".age-gate__frame").forEach((frame) => frame.remove());', 'settle' => 60, 'timeout' => 15000]
         );
     }
 }

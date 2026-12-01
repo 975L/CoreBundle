@@ -3,6 +3,16 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "An AI agent connected with an administrator's token now reads the accounts and approves the registrations waiting, reads the activity log and writes the configuration, secrets and the settings deciding who may do what excepted. Every account lists and revokes its own agent tokens.",
+                "fr": "Un agent IA connecté avec le jeton d'un administrateur lit désormais les comptes et approuve les inscriptions en attente, lit le journal d'activité et écrit la configuration, hors secrets et réglages qui décident des droits. Chaque compte liste et révoque ses propres jetons d'agent.",
+                "es": "Un agente de IA conectado con el token de un administrador lee ahora las cuentas y aprueba los registros pendientes, lee el registro de actividad y escribe la configuración, salvo los secretos y los ajustes que deciden los permisos. Cada cuenta lista y revoca sus propios tokens de agente."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "A private site can approve its registrations one by one: once their address is confirmed, the administrator receives an email naming the new member with a button letting them in, and the member is told as soon as it is done. An email lost, the Users screen approves a waiting account too, and a sign-up through Google or Apple waits the same way.",
                 "fr": "Un site privé peut valider ses inscriptions une à une : une fois l'adresse confirmée, l'administrateur reçoit un email nommant le nouveau membre avec un bouton pour le valider, et le membre est prévenu dès que c'est fait. Si l'email se perd, l'écran Utilisateurs valide aussi un compte en attente, et une inscription par Google ou Apple attend de la même façon.",
                 "es": "Un sitio privado puede validar sus inscripciones una a una: una vez confirmada la dirección, el administrador recibe un email que nombra al nuevo miembro con un botón para validarlo, y el miembro es avisado en cuanto se hace. Si el email se pierde, la pantalla Usuarios también valida una cuenta en espera, y un registro con Google o Apple espera del mismo modo."

@@ -22,9 +22,14 @@ class SliderStartAlignedRowTest extends JsCase
             scroll: Math.round(list.scrollLeft),
             dot: [...root.querySelectorAll(".slider-dot")].findIndex((d) => d.classList.contains("current")),
         });
-        const next = async () => { root.querySelector(".slider-next").click(); await new Promise((r) => setTimeout(r, 400)); };';
+        const next = async () => {
+            const ended = new Promise((r) => { list.addEventListener("scrollend", r, { once: true }); setTimeout(r, 3000); });
+            root.querySelector(".slider-next").click();
+            await ended;
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        };';
 
-    // Each turn moves the row by one slide, the slide asked for landing on the left edge
+    // Each turn moves the row by one slide, the slide asked for landing on the left edge once its scroll has ended, not after a fixed delay a loaded machine overruns
     public function testEachTurnBringsTheNextSlideToTheLeftEdge(): void
     {
         $state = $this->row('await next(); return state();');

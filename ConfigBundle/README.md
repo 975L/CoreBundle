@@ -858,6 +858,13 @@ This bundle brings its own tools under the `config` key (`Mcp\ConfigMcpProvider`
 | `config_redirect_delete` | A redirect removed; `site-role-admin`, destructive |
 | `config_url_metadata_list` | The url descriptions whose path or title holds the `search` words, only those without a description with `withoutDescription`, by path, the share image by its media id; `site-role-editor` |
 | `config_url_metadata_edit` | The `title` or `description` given of an `urlMetadata`, an empty one clearing it; its path and share image stay the back office's; `site-role-editor` |
+| `config_accounts` | The accounts the administrator may manage (`UserManagementVoter`), the latest first, with their identifier, roles and whether they wait for approval; `site-role-admin`. Roles, switching an account off and anonymizing it stay on the back office |
+| `config_account_approve` | An account waiting for approval let in through `AccountApprover::approve()`, its holder told; `site-role-admin` |
+| `config_tokens` | The agent tokens of the token's own account, never their secret; `site-role-contributor`. A token is made on the back office only, signed in with the password |
+| `config_token_revoke` | One of the token's own account's tokens revoked, this very one included; `site-role-contributor` |
+| `config_activity_log` | The latest writes of the back office and the agents, of one `type` or of all; `site-role-admin` |
+| `config_entries` | The configuration entries, a secret or `site-maintenance-hash` saying only whether it is set, an entry restricted to the super admin shown to them alone; `site-role-admin` |
+| `config_entry_edit` | The value of a configuration entry written, `true` or `false` for a switch and a whole number for a number, the cache emptied as the screen does; a secret, a restricted entry, the `site-role-*` entries, `user-roles-available`, `mcp-enabled`, `site-maintenance`, `site-maintenance-hash`, `login-admin-code` and `site-registration-approval` refused, so no agent grants itself more than its token gives nor opens or closes the site; `site-role-admin` |
 
 ### Approving registrations one by one
 

@@ -3,6 +3,16 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "An AI agent connected to the site now reads the answers the AI search kept, and with an administrator's token deletes one to have it written again and keeps the form field templates, a template the site seeded never deleted.",
+                "fr": "Un agent IA connecté au site lit désormais les réponses gardées par la recherche IA et, avec le jeton d'un administrateur, en supprime une pour la faire réécrire et gère les modèles de champs de formulaire, un modèle installé par le site n'étant jamais supprimé.",
+                "es": "Un agente de IA conectado al sitio lee ahora las respuestas que guardó la búsqueda con IA y, con el token de un administrador, elimina una para que se vuelva a escribir y gestiona las plantillas de campos de formulario, sin eliminar nunca una plantilla instalada por el sitio."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "An AI agent connected to the site now composes the blocks of pages, menus, shared blocks, books, galleries and products, as their screens do: it adds, writes and moves blocks, each kind checked by its own form. Showing, hiding and deleting a block need an administrator's token.",
                 "fr": "Un agent IA connecté au site compose désormais les blocs des pages, menus, blocs partagés, livres, galeries et produits, comme leurs écrans : il ajoute, écrit et déplace des blocs, chaque type vérifié par son propre formulaire. Montrer, cacher et supprimer un bloc demandent le jeton d'un administrateur.",
                 "es": "Un agente de IA conectado al sitio compone ahora los bloques de las páginas, menús, bloques compartidos, libros, galerías y productos, como sus pantallas: añade, escribe y mueve bloques, cada tipo comprobado por su propio formulario. Mostrar, ocultar y eliminar un bloque requieren el token de un administrador."

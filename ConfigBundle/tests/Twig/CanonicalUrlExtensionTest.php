@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Twig;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Twig\CanonicalUrlExtension;
+use c975L\UiBundle\Service\Paginator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -30,7 +31,7 @@ class CanonicalUrlExtensionTest extends TestCase
             $requestStack->push(Request::create($requestUri));
         }
 
-        return new CanonicalUrlExtension($configService, $requestStack);
+        return new CanonicalUrlExtension($configService, $requestStack, new Paginator($requestStack));
     }
 
     public function testCanonicalUrlOfAPageIsTheConfiguredHostPlusItsPath(): void
@@ -53,6 +54,14 @@ class CanonicalUrlExtensionTest extends TestCase
         $extension = $this->createExtension('https://example.com/photos/vehicules?p=2&fbclid=abc');
 
         $this->assertSame('https://example.com/photos/vehicules?p=2', $extension->getCanonicalUrl());
+    }
+
+    // A page number sent as an array is no page number, never a 400 thrown while the error page renders
+    public function testCanonicalUrlIgnoresAnArrayPageNumber(): void
+    {
+        $extension = $this->createExtension('https://example.com/catalog?p%5B0%5D=2');
+
+        $this->assertSame('https://example.com/catalog', $extension->getCanonicalUrl());
     }
 
     // Page 1, or anything that is not a page number, is the listing itself
