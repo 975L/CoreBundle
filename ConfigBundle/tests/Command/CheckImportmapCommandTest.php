@@ -342,6 +342,24 @@ class CheckImportmapCommandTest extends TestCase
         }
     }
 
+    // A stylesheet autoimported from JavaScript is a "data:" module the CSP refuses, stopping every controller; one switched off, or a script, says nothing
+    public function testExecuteWarnsWhenControllersJsonAutoimportsAStylesheet(): void
+    {
+        new Filesystem()->dumpFile($this->importmapFile, "<?php\n\nreturn [];\n");
+
+        foreach (['item-1/dist/item-1.css' => [true, true], 'item-2/dist/item-2.css' => [false, false], 'item-3/dist/item-3.js' => [true, false]] as $path => [$on, $warns]) {
+            new Filesystem()->dumpFile($this->projectDir . '/assets/controllers.json', json_encode([
+                'controllers' => ['@item/package' => ['item' => ['enabled' => true, 'fetch' => 'lazy', 'autoimport' => [$path => $on]]]],
+            ]));
+
+            $tester = $this->createTester([]);
+            $tester->execute([]);
+
+            $this->assertSame($warns, str_contains($tester->getDisplay(), $path), $path);
+            $this->assertSame(Command::SUCCESS, $tester->getStatusCode(), $path);
+        }
+    }
+
     public function testExecuteDoesNotWarnWhenControllersJsonIsMissing(): void
     {
         new Filesystem()->dumpFile($this->importmapFile, "<?php\n\nreturn [];\n");

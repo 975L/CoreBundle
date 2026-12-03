@@ -1,5 +1,15 @@
 # ChangeLog
 
+## v1.109.2
+
+Progress track following dark mode
+
+- Progress bar track drawn from the text and page colours, a quiet groove in dark mode instead of a bright bar (03/12/2026)
+- Added `SECURITY.md`, vulnerabilities reported privately through GitHub (03/12/2026)
+- CI actions pinned by SHA, kept up to date by Dependabot (03/12/2026)
+- Text of a `cta_band` in the full ink of the band, no longer softened under the WCAG AA contrast (03/12/2026)
+- `c975l:config:check-importmap` warns about a stylesheet autoimported by `assets/controllers.json`, which the CSP refuses and which stops every Stimulus controller (03/12/2026)
+
 ## v1.109.1
 
 Section title gap as a token, form page in a section

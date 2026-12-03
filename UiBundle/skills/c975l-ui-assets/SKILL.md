@@ -41,6 +41,8 @@ through `sass/management.scss` instead.
 **Never import a stylesheet from `assets/app.js`**: AssetMapper addresses a CSS entry by a
 `data:application/javascript,` url, which a site's CSP blocks — taking the whole entrypoint down with
 it. Symfony's own recipe writes exactly that import.
+The same goes for a stylesheet a recipe autoimports in `assets/controllers.json` (`live.min.css` of
+`symfony/ux-live-component`): set it to `false`, `c975l:config:check-importmap` warns about one left on.
 
 Importmap entries come from `ImportmapProviderInterface` (ConfigBundle) and are written on the first
 `composer update` after installing a bundle; `c975l:config:check-importmap` reports a missing one.

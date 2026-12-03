@@ -159,7 +159,7 @@ class CheckImportmapCommand extends Command
         return $added;
     }
 
-    // Two Flex recipes enable their controller in assets/controllers.json in a way that costs every front-end page. Only warns - rewriting the app's controllers.json isn't this command's job
+    // Flex recipes write assets/controllers.json in ways that cost every front-end page, or break it. Only warns - rewriting the app's controllers.json isn't this command's job
     private function warnOnControllersJson(SymfonyStyle $io): void
     {
         $file = $this->projectDir . '/assets/controllers.json';
@@ -181,6 +181,28 @@ class CheckImportmapCommand extends Command
         $live = $config['controllers']['@symfony/ux-live-component']['live'] ?? [];
         if (true === ($live['enabled'] ?? false) && 'lazy' !== ($live['fetch'] ?? 'eager')) {
             $io->warning('assets/controllers.json fetches "@symfony/ux-live-component" eagerly: its controller is loaded on every page of the site. Set "fetch" to "lazy" - it is then loaded on the pages holding a live component only.');
+        }
+
+        $this->warnOnAutoimportedCss($config, $io);
+    }
+
+    // A stylesheet a recipe autoimports is served as a "data:" module, which a CSP without "data:" in script-src refuses: the module importing it fails, and with it every Stimulus controller of the site
+    /** @param array<mixed> $config */
+    private function warnOnAutoimportedCss(array $config, SymfonyStyle $io): void
+    {
+        $stylesheets = [];
+        foreach ((array) ($config['controllers'] ?? []) as $controllers) {
+            foreach ((array) $controllers as $controller) {
+                foreach ((array) ($controller['autoimport'] ?? []) as $path => $on) {
+                    if (true === $on && str_ends_with((string) $path, '.css')) {
+                        $stylesheets[] = $path;
+                    }
+                }
+            }
+        }
+
+        if ($stylesheets) {
+            $io->warning(sprintf('assets/controllers.json autoimports %s: a stylesheet imported from JavaScript is served as a "data:" module that the Content Security Policy refuses, which stops every Stimulus controller of the site. Set it to false, and style what needs it in the site\'s own CSS.', implode(', ', $stylesheets)));
         }
     }
 }
