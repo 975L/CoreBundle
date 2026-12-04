@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.110.1
+
+Rector and PHPStan pinned, mind map colour in the scaffolded theme
+
+- `--mind-map-color` offered in the scaffolded `themes/ui.css` (04/12/2026)
+- Rector and PHPStan pinned in require-dev to the versions checked on every c975L bundle, Rector no longer installed by the CI (04/12/2026)
+- `QUALITY_TOOLS` in `bin/ci.sh`, the CI replayed with other versions of the pinned tools (04/12/2026)
+
 ## v1.110.0
 
 Children's profiles, read aloud, mind map, file drawer, MCP tools

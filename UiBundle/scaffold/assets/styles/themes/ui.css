@@ -387,4 +387,6 @@
     /* --comparison-table-highlight: #2e7d32; */
     /* --comparison-table-yes: #2e7d32; */
     /* --comparison-table-no: #c62828; */
+    /* The mind_map block: its star, the brand colour unless the site points it elsewhere */
+    /* --mind-map-color: var(--primary-ink); */
 }
