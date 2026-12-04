@@ -6,6 +6,10 @@
                 <source>description.app_connect_schemes</source>
                 <target>URL scheme of the site's mobile app (for instance "papacalin"), which a member's connection code is sent back to. Several separated by commas. Leave empty if the site has no app: connecting an app is then refused.</target>
             </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>A member creates from their account the profiles of their children under 15 (parental consent, article 45 of the French Data Protection Act): a pseudo and a password the child signs in with on their own, on the kids' sign-in page.</target>
+            </trans-unit>
             <trans-unit id="ZwY3EOi">
                 <source>description.display_hosted_by</source>
                 <target>What the "Hosted by" credit shows in the footer: none, logo, name or logo-name</target>
@@ -325,6 +329,10 @@
             <trans-unit id="iiMWjku">
                 <source>label.app_connect_schemes</source>
                 <target>URL schemes of the mobile apps</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Children's profiles</target>
             </trans-unit>
             <trans-unit id="xVF9T4p">
                 <source>label.display_hosted_by</source>

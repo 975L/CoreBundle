@@ -1,0 +1,23 @@
+{# The drawer game: the reader renames a file and watches it jump to its place among the others, sorted as a computer sorts them (ui-file-drawer). Without JavaScript the drawer shows the file under its starting name, in its place #}
+{% set files = files|default('')|split("\n")|map(f => f|trim)|filter(f => f) %}
+{% set name = name|default('')|trim %}
+{% set extension = name|split('.')|last|lower %}
+{% if files is not empty and name %}
+    {% set inputId = 'file-drawer-' ~ block.id|default('x') %}
+    <section class="block-section file-drawer" data-controller="ui-file-drawer" data-ui-file-drawer-date-value="{{ date|default('') }}" data-ui-file-drawer-extension-value="{{ extension }}" data-ui-file-drawer-hint-date-value="{{ 'label.file_drawer_hint_date'|trans({}, 'ui') }}" data-ui-file-drawer-hint-characters-value="{{ 'label.file_drawer_hint_characters'|trans({}, 'ui') }}" data-ui-file-drawer-hint-extension-value="{{ 'label.file_drawer_hint_extension'|trans({'%extension%': extension}, 'ui') }}" data-ui-file-drawer-done-value="{{ 'label.file_drawer_done'|trans({}, 'ui') }}"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+        <div class="section-wrap file-drawer__grid">
+            <div class="file-drawer__play">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: title|default(''), eyebrow: ''}) }}
+                <p>{{ instructions|default('') }}</p>
+                <label class="file-drawer__label" for="{{ inputId }}">{{ 'label.file_drawer_rename'|trans({'%name%': name}, 'ui') }}</label>
+                <input class="file-drawer__input" id="{{ inputId }}" type="text" value="{{ name }}" autocomplete="off" autocapitalize="off" spellcheck="false" data-ui-file-drawer-target="input" data-action="ui-file-drawer#sort">
+                <p class="file-drawer__status" role="status" data-ui-file-drawer-target="status"></p>
+            </div>
+            <ul class="file-drawer__files" data-ui-file-drawer-target="list" aria-label="{{ 'label.file_drawer_list'|trans({}, 'ui') }}">
+                {% for file in (files|merge([name]))|sort %}
+                    <li class="file-drawer__file{{ file == name ? ' is-mine' }}" data-ui-file-drawer-target="file"{% if file == name %} data-mine{% endif %}>{{ file }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+{% endif %}

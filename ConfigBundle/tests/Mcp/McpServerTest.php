@@ -138,6 +138,14 @@ class McpServerTest extends TestCase
         $this->assertSame(['item-1'], json_decode($result['content'][0]['text'], true));
     }
 
+    // A request past the SDK's 4 MB, a file sent in base64, is read and answered
+    public function testALargeRequestIsAnswered(): void
+    {
+        $result = $this->call(['jsonrpc' => '2.0', 'id' => 3, 'method' => 'tools/call', 'params' => ['name' => 'catalog_list', 'arguments' => ['search' => str_repeat('item-1', 1024 * 1024)]]])['result'];
+
+        $this->assertSame([], json_decode($result['content'][0]['text'], true));
+    }
+
     // The tools a tools/list answers
     /** @return list<array<string, mixed>> */
     private function tools(): array

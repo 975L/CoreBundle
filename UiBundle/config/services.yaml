@@ -791,3 +791,33 @@ services:
               priority: 55
               pickable: true
               cacheable: true
+
+    # Ideas in a star around a centre, laid out by MindMapLayout and opened over the page by the ui-mind-map-zoom controller
+    ui.block.mind_map:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: mind_map
+              label: "label.block_mind_map"
+              description: "label.block_mind_map_description"
+              form: c975L\UiBundle\Form\Block\MindMapType
+              translatable: 'title, root, branches[].label, branches[].leaves'
+              template: '@c975LUi/blocks/MindMap.html.twig'
+              category: 'label.category_sections'
+              pickable: true
+              cacheable: true
+
+    # The drawer game, played in the page by the ui-file-drawer controller
+    ui.block.file_drawer:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: file_drawer
+              label: "label.block_file_drawer"
+              description: "label.block_file_drawer_description"
+              form: c975L\UiBundle\Form\Block\FileDrawerType
+              translatable: 'title, instructions, files, name'
+              template: '@c975LUi/blocks/FileDrawer.html.twig'
+              category: 'label.category_sections'
+              pickable: true
+              cacheable: true

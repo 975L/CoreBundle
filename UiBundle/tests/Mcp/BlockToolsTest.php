@@ -21,6 +21,7 @@ use c975L\UiBundle\Mcp\BlockTools;
 use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
+use c975L\UiBundle\Service\ContentTranslator;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\TestCase;
@@ -120,8 +121,8 @@ class BlockToolsTest extends TestCase
     {
         $tools = iterator_to_array($this->tools()->getMcpTools(), false);
 
-        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame([false, false, true, true, true, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
+        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_translation', 'ui_block_translate', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame([false, false, true, true, true, true, false, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
         $this->assertSame(['ui_block_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
     }
 
@@ -148,9 +149,32 @@ class BlockToolsTest extends TestCase
         $this->assertSame(['title' => 'text', 'subtitle' => 'text'], $kinds[0]['fields']);
     }
 
+    // A block's words read with their source and their text in another language, only those its kind translates
+    public function testTranslation(): void
+    {
+        $contentTranslator = $this->createStub(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
+        $contentTranslator->method('values')->willReturn(['title' => 'item-en']);
+
+        $this->assertSame(['id' => 1, 'locale' => 'en', 'fields' => ['title' => ['source' => 'item-1', 'translation' => 'item-en']]], $this->tools(contentTranslator: $contentTranslator)->translation('item', 1, 1, 'en'));
+    }
+
+    // A block's words written in another language, a word its kind does not translate or a language the site does not offer refused
+    public function testTranslate(): void
+    {
+        $contentTranslator = $this->createMock(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
+        $contentTranslator->expects($this->once())->method('store')->with('ui_block', 1, 'en', ['title' => 'item-en']);
+        $tools = $this->tools(contentTranslator: $contentTranslator);
+
+        $this->assertSame(['id' => 1, 'locale' => 'en', 'fields' => ['title']], $tools->translate('item', 1, 1, 'en', ['title' => 'item-en']));
+        $this->assertStringContainsString('translates no "subtitle"', $this->refusal(static fn (): array => $tools->translate('item', 1, 1, 'en', ['subtitle' => 'subtitle-en'])));
+        $this->assertStringContainsString('not translated in "es"', $this->refusal(static fn (): array => $tools->translate('item', 1, 1, 'es', ['title' => 'item-es'])));
+    }
+
     // The tools for an account holding the role entries given, over an owner whose screen asks the role entry given
     /** @param list<string> $roles */
-    private function tools(array $roles = ['site-role-editor', 'site-role-admin'], string $ownerRole = 'site-role-editor', ?BlockOwnerRegistry $ownerRegistry = null): BlockTools
+    private function tools(array $roles = ['site-role-editor', 'site-role-admin'], string $ownerRole = 'site-role-editor', ?BlockOwnerRegistry $ownerRegistry = null, ?ContentTranslator $contentTranslator = null): BlockTools
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturnCallback(static fn (string $key): string => 'ROLE_' . $key);
@@ -161,7 +185,7 @@ class BlockToolsTest extends TestCase
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('find')->willReturnCallback(fn (string $class, mixed $id): ?Block => $this->blocks[$id] ?? null);
 
-        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security);
+        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class));
     }
 
     // Owners of the type "item" whose screen asks the role entry given and offers the "page" context
@@ -197,11 +221,11 @@ class BlockToolsTest extends TestCase
         return $registry;
     }
 
-    // A text kind with a required title, a container, and a navbar link offered in a navbar only
+    // A text kind with a required title, the one word it translates, a container, and a navbar link offered in a navbar only
     private function blockRegistry(): BlockRegistry
     {
         $registry = new BlockRegistry($this->createStub(TranslatorInterface::class));
-        $registry->register('text', 'label.text', BlockToolsTextType::class, 'text.html.twig');
+        $registry->register('text', 'label.text', BlockToolsTextType::class, 'text.html.twig', translatable: ['title']);
         $registry->register('columns', 'label.columns', BlockToolsTextType::class, 'columns.html.twig', container: true);
         $registry->register('navbar_link', 'label.navbar_link', BlockToolsTextType::class, 'link.html.twig', contexts: [BlockRegistry::MENU_NAVBAR_CONTEXT]);
 

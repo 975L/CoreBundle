@@ -1,0 +1,69 @@
+// Children's profiles of a member (ConfigBundle templates/account/children.html.twig): one row per child, who they are, then their actions, the invitation and the deletion folding open on a line of their own
+.children__list {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.children__item {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    background: var(--surface-alt);
+}
+
+.children__who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin: 0 0 12px;
+}
+
+.children__who strong {
+    font-size: 1.2rem;
+}
+
+.children__parents {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+}
+
+.children__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.children__actions .btn {
+    margin: 0;
+}
+
+// A fold's summary is a button: no marker, its form taking a line of its own once open
+.children__fold > summary,
+.children__new > summary {
+    display: inline-block;
+    list-style: none;
+    cursor: pointer;
+}
+
+.children__fold > summary::-webkit-details-marker,
+.children__new > summary::-webkit-details-marker {
+    display: none;
+}
+
+.children__fold[open] {
+    flex-basis: 100%;
+}
+
+.children__fold > form {
+    margin-top: 12px;
+}
+
+// The button unfolding a new profile's form, gone once the form shows
+.children__new[open] > summary {
+    display: none;
+}

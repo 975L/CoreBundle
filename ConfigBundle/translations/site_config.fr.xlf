@@ -6,6 +6,10 @@
                 <source>description.app_connect_schemes</source>
                 <target>Schéma d'URL de l'application mobile du site (par exemple « papacalin »), auquel est renvoyé le code de connexion d'un membre. Plusieurs séparés par des virgules. Laisser vide si le site n'a pas d'application : la connexion d'une application est alors refusée.</target>
             </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Un membre crée depuis son compte le profil de ses enfants de moins de 15 ans (consentement parental, article 45 de la loi Informatique et libertés) : un pseudo et un mot de passe avec lesquels l'enfant se connecte seul, sur la page de connexion des enfants.</target>
+            </trans-unit>
             <trans-unit id="ZwY3EOi">
                 <source>description.display_hosted_by</source>
                 <target>Ce que le crédit « Hébergé par » affiche dans le pied de page : none, logo, name ou logo-name</target>
@@ -325,6 +329,10 @@
             <trans-unit id="iiMWjku">
                 <source>label.app_connect_schemes</source>
                 <target>Schémas d'URL des applications mobiles</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Profils enfants</target>
             </trans-unit>
             <trans-unit id="xVF9T4p">
                 <source>label.display_hosted_by</source>

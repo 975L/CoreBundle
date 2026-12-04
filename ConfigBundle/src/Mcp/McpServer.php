@@ -29,6 +29,9 @@ class McpServer
 {
     public const string NAME = 'c975l';
 
+    // The largest request an agent may send, far above the SDK's 4 MB: a tool receiving a file takes it in base64, a third bigger than the file itself, a few minutes of video included
+    public const int MAX_BODY_BYTES = 80 * 1024 * 1024;
+
     /** @param iterable<McpToolProviderInterface> $providers */
     public function __construct(
         private readonly iterable $providers = [],
@@ -48,6 +51,7 @@ class McpServer
             $factory,
             $this->logger,
             [new CorsMiddleware()],
+            self::MAX_BODY_BYTES,
         );
         $response = $this->server($agentToken)->run($transport);
 

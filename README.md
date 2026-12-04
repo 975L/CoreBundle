@@ -4,6 +4,7 @@
 [![Packagist Version](https://img.shields.io/packagist/v/c975l/core-bundle)](https://packagist.org/packages/c975l/core-bundle)
 [![PHP Version](https://img.shields.io/packagist/php-v/c975l/core-bundle)](https://packagist.org/packages/c975l/core-bundle)
 [![Codacy Grade](https://app.codacy.com/project/badge/Grade/2237035a504b4374a606d49bf6b02dcc)](https://app.codacy.com/gh/975L/CoreBundle/dashboard)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/975L/CoreBundle/badge)](https://scorecard.dev/viewer/?uri=github.com/975L/CoreBundle)
 
 <p align="center"><img src=".github/images/CoreBundle.svg" alt="CoreBundle"></p>
 

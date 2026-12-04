@@ -65,13 +65,18 @@ class ImportmapProviderTest extends TestCase
             '@c975l/ui-bundle/handlers.js' => [
                 'path' => 'assets/js/handlers.js',
             ],
+            '@c975l/ui-bundle/speech.js' => [
+                'path' => 'assets/js/speech.js',
+            ],
         ], $entries);
     }
 
-    // The language reading and the translation are imported by name from PaymentBundle's basket handlers, so they need an entry of their own - but not an entrypoint: nothing loads them as a script tag
-    public function testHandlersAreDeclaredWithoutBeingAnEntrypoint(): void
+    // The language reading and the translation, imported by name from PaymentBundle's basket handlers, and the voice of the browser, imported by an app's controller, need an entry of their own - but not an entrypoint: nothing loads them as a script tag
+    #[\PHPUnit\Framework\Attributes\TestWith(['@c975l/ui-bundle/handlers.js'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['@c975l/ui-bundle/speech.js'])]
+    public function testHandlersAreDeclaredWithoutBeingAnEntrypoint(string $name): void
     {
-        $entry = new ImportmapProvider()->getImportmapEntries()['@c975l/ui-bundle/handlers.js'] ?? null;
+        $entry = new ImportmapProvider()->getImportmapEntries()[$name] ?? null;
 
         $this->assertNotNull($entry, 'The handlers module is no longer importable from outside UiBundle.');
         $this->assertArrayNotHasKey('entrypoint', $entry, 'The handlers module is declared as an entrypoint, which would have the front layout load it as a script of its own.');

@@ -35,6 +35,8 @@ class CodeRulesTest extends CodeRulesTestCase
                 'c975L\ConfigBundle\Repository\AgentTokenRepository::deleteOfUser' => 'Agent tokens are read live at each MCP request, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteOfUser' => 'App tokens are read live at each authentication, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteExpiredCodes' => 'App tokens are read live at each authentication, never cached',
+                'c975L\ConfigBundle\Repository\ChildRepository::handOver' => 'Children\'s profiles are account data, read live by their parents\' pages and at each sign-in, never cached',
+                'c975L\ConfigBundle\Repository\ChildRepository::removeForParent' => 'Children\'s profiles are account data, read live by their parents\' pages and at each sign-in, never cached',
                 'c975L\ConfigBundle\Repository\HealthCheckResultRepository::deleteOlderThan' => 'Health check rows are read live by the dashboard and the status report, never cached',
                 'c975L\ConfigBundle\Repository\HealthCheckResultRepository::deleteByKindNotInUrls' => 'Health check rows are read live by the dashboard and the status report, never cached',
                 'c975L\ConfigBundle\Repository\NotFoundRepository::record' => 'The 404 log is read live by its back-office list, never cached (RedirectSubscriber caches the redirects, not this table)',

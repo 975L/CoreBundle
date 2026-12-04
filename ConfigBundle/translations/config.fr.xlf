@@ -54,6 +54,18 @@
                 <source>action.translate</source>
                 <target>Traduire</target>
             </trans-unit>
+            <trans-unit id="kLHlwTt">
+                <source>child.pseudo_adjectives</source>
+                <target>acrobate,agile,aimable,alerte,artiste,brave,calme,capable,celebre,chic,comique,cosmique,docile,drole,dynamique,ecarlate,efficace,electrique,energique,enorme,epique,espiegle,exemplaire,fantastique,fiable,fidele,flexible,formidable,galactique,habile,heroique,hilare,honnete,humble,immense,impeccable,incroyable,infatigable,insolite,intrepide,invincible,invisible,irresistible,jaune,juste,legendaire,libre,lucide,magique,magnifique,mauve,mobile,moderne,modeste,mystique,noble,nomade,olympique,optimiste,orange,pacifique,paisible,poetique,polyglotte,pratique,precoce,prodige,pourpre,rapide,rebelle,robuste,romantique,rose,rouge,sage,sauvage,simple,sincere,sociable,solide,souple,splendide,stable,sublime,superbe,sympa,sympathique,tenace,tendre,titanesque,tonique,tranquille,turquoise,unique,utile,vaste,veloce,zen</target>
+            </trans-unit>
+            <trans-unit id="1M1Yh6i">
+                <source>child.pseudo_animals</source>
+                <target>abeille,aigle,alpaga,antilope,autruche,baleine,blaireau,bison,bouquetin,castor,caribou,chamois,chat,chaton,cheval,chevreuil,chien,chinchilla,chouette,cigogne,coccinelle,colibri,condor,corbeau,coyote,crabe,criquet,crocodile,cygne,dauphin,dromadaire,ecureuil,elan,elephant,escargot,faucon,flamant,fourmi,furet,gazelle,gecko,girafe,gorille,grenouille,grillon,guepard,hamster,herisson,hermine,heron,hibou,hippocampe,hippopotame,homard,husky,iguane,jaguar,kangourou,koala,lama,lapin,lemurien,leopard,lezard,libellule,lion,loup,loutre,lynx,macareux,manchot,marmotte,merle,mesange,mouette,narval,orque,otarie,ours,panda,panthere,papillon,paon,pelican,perroquet,phoque,pieuvre,pingouin,poney,puma,raton,renard,requin,rhinoceros,rossignol,salamandre,scarabee,suricate,tapir,tigre,tortue,toucan,triton,zebre</target>
+            </trans-unit>
+            <trans-unit id="WWAT8J3">
+                <source>child.pseudo_order</source>
+                <target>animal-adjective</target>
+            </trans-unit>
             <trans-unit id="bngVOLL">
                 <source>confirm.anonymize</source>
                 <target>Anonymiser ce compte ? Son adresse e-mail et son mot de passe sont remplacés définitivement, ce qu’il possède en est détaché et il ne peut plus se connecter. Cette action est irréversible.</target>
@@ -806,6 +818,14 @@
                 <source>flash.user_registration_enabled</source>
                 <target>Inscription des utilisateurs activée</target>
             </trans-unit>
+            <trans-unit id="mgteKSx">
+                <source>help.child_password</source>
+                <target>8 caractères au moins, avec une majuscule, une minuscule et un chiffre, que votre enfant retiendra ; vous pourrez le changer ici, pas le relire.</target>
+            </trans-unit>
+            <trans-unit id="egzvnW7">
+                <source>help.child_pseudo</source>
+                <target>Proposé au hasard, à changer si vous voulez : des lettres, des chiffres et des tirets.</target>
+            </trans-unit>
             <trans-unit id="NbIpWIT">
                 <source>help.value</source>
                 <target>Seule cette valeur est modifiable (le reste vient des bundles). Chiffrée si sensible.</target>
@@ -1149,6 +1169,130 @@
             <trans-unit id="WJF9KOe">
                 <source>label.change_password</source>
                 <target>Changer de mot de passe</target>
+            </trans-unit>
+            <trans-unit id="wAPuXPj">
+                <source>label.child_add_other</source>
+                <target>Ajouter un autre enfant</target>
+            </trans-unit>
+            <trans-unit id="B1CRAw0">
+                <source>label.child_age</source>
+                <target>%age% ans</target>
+            </trans-unit>
+            <trans-unit id="xTsgLy7">
+                <source>label.child_back</source>
+                <target>Retour aux profils</target>
+            </trans-unit>
+            <trans-unit id="E27lGIw">
+                <source>label.child_birth_year</source>
+                <target>Année de naissance</target>
+            </trans-unit>
+            <trans-unit id="NoM46mh">
+                <source>label.child_change_password</source>
+                <target>Changer le mot de passe</target>
+            </trans-unit>
+            <trans-unit id="O2F4p26">
+                <source>label.child_create</source>
+                <target>Créer le profil</target>
+            </trans-unit>
+            <trans-unit id="shvpNen">
+                <source>label.child_delete</source>
+                <target>Supprimer…</target>
+            </trans-unit>
+            <trans-unit id="fet8.GL">
+                <source>label.child_delete_confirm</source>
+                <target>Supprimer le profil</target>
+            </trans-unit>
+            <trans-unit id="nE77Bpy">
+                <source>label.child_detach</source>
+                <target>Retirer de mon compte…</target>
+            </trans-unit>
+            <trans-unit id="EqrP9NR">
+                <source>label.child_detach_confirm</source>
+                <target>Retirer</target>
+            </trans-unit>
+            <trans-unit id="oFgjZME">
+                <source>label.child_invitation_accept</source>
+                <target>Rattacher à mon compte</target>
+            </trans-unit>
+            <trans-unit id="F1ACyMd">
+                <source>label.child_invitation_button</source>
+                <target>Suivre le profil</target>
+            </trans-unit>
+            <trans-unit id="L.49bpz">
+                <source>label.child_invitation_subject</source>
+                <target>Suivre %pseudo% sur %site%</target>
+            </trans-unit>
+            <trans-unit id="7O.dWdT">
+                <source>label.child_invitation_title</source>
+                <target>Invitation à suivre un enfant</target>
+            </trans-unit>
+            <trans-unit id="9q47E3M">
+                <source>label.child_invite</source>
+                <target>Inviter l'autre parent</target>
+            </trans-unit>
+            <trans-unit id=".tRfX5V">
+                <source>label.child_invite_email</source>
+                <target>Adresse e-mail de l'autre parent</target>
+            </trans-unit>
+            <trans-unit id="ZuwB33t">
+                <source>label.child_invite_send</source>
+                <target>Envoyer l'invitation</target>
+            </trans-unit>
+            <trans-unit id="C5KYrAE">
+                <source>label.child_last_login</source>
+                <target>Dernière connexion le %date%</target>
+            </trans-unit>
+            <trans-unit id="55QxA_S">
+                <source>label.child_login_grown_up</source>
+                <target>15 ans ou plus ? Connexion des membres</target>
+            </trans-unit>
+            <trans-unit id="yoCCLrX">
+                <source>label.child_login_title</source>
+                <target>Moins de 15 ans</target>
+            </trans-unit>
+            <trans-unit id="zvKvK74">
+                <source>label.child_never</source>
+                <target>Jamais connecté</target>
+            </trans-unit>
+            <trans-unit id="5j9LpRD">
+                <source>label.child_new</source>
+                <target>Créer le profil d'un enfant</target>
+            </trans-unit>
+            <trans-unit id="y.sXgbS">
+                <source>label.child_parent_sign_up</source>
+                <target>Créer le compte parent</target>
+            </trans-unit>
+            <trans-unit id="2y8iGG_">
+                <source>label.child_parents</source>
+                <target>Suivi aussi par %emails%</target>
+            </trans-unit>
+            <trans-unit id="kOGdoI.">
+                <source>label.child_password</source>
+                <target>Mot de passe</target>
+            </trans-unit>
+            <trans-unit id="j869Ecp">
+                <source>label.child_password_repeat</source>
+                <target>Confirmer le mot de passe</target>
+            </trans-unit>
+            <trans-unit id="UdqGqbg">
+                <source>label.child_password_suggest</source>
+                <target>Proposer un mot de passe</target>
+            </trans-unit>
+            <trans-unit id="y6qumFx">
+                <source>label.child_pseudo</source>
+                <target>Pseudo</target>
+            </trans-unit>
+            <trans-unit id="y0S1AEY">
+                <source>label.child_pseudo_other</source>
+                <target>Un autre pseudo ?</target>
+            </trans-unit>
+            <trans-unit id="67ymnAc">
+                <source>label.children_manage</source>
+                <target>Gérer les profils enfants</target>
+            </trans-unit>
+            <trans-unit id="e9MpCr3">
+                <source>label.children_title</source>
+                <target>Mes enfants</target>
             </trans-unit>
             <trans-unit id="fqXGPNB">
                 <source>label.config</source>
@@ -3233,6 +3377,86 @@
             <trans-unit id="8vMGysP">
                 <source>text.app_connect_password</source>
                 <target>Elle ne connaîtra jamais votre mot de passe, et vous pourrez la déconnecter à tout moment depuis l'application.</target>
+            </trans-unit>
+            <trans-unit id="XdQpjRI">
+                <source>text.child_created</source>
+                <target>Le profil est créé : donnez à votre enfant son pseudo et son mot de passe.</target>
+            </trans-unit>
+            <trans-unit id="TIpNA.C">
+                <source>text.child_delete_confirm</source>
+                <target>Le profil %pseudo% sera supprimé, avec tout ce que le site garde de lui.</target>
+            </trans-unit>
+            <trans-unit id="adMLRhV">
+                <source>text.child_deleted</source>
+                <target>Le profil est supprimé.</target>
+            </trans-unit>
+            <trans-unit id="e1ZpQLJ">
+                <source>text.child_detach_confirm</source>
+                <target>Retirer %pseudo% de votre compte ? Son profil et son parcours restent chez son autre parent.</target>
+            </trans-unit>
+            <trans-unit id="O2MK1Rm">
+                <source>text.child_detached</source>
+                <target>Le profil est retiré de votre compte.</target>
+            </trans-unit>
+            <trans-unit id="3Cup47e">
+                <source>text.child_invitation_accepted</source>
+                <target>%pseudo% est rattaché à votre compte.</target>
+            </trans-unit>
+            <trans-unit id="r88cLmr">
+                <source>text.child_invitation_confirm</source>
+                <target>Rattacher le profil %pseudo% à votre compte ? Vous le suivrez et pourrez changer son mot de passe.</target>
+            </trans-unit>
+            <trans-unit id="Ps6ChAt">
+                <source>text.child_invitation_how</source>
+                <target>Connectez-vous, ou créez votre compte avec cette adresse, puis ouvrez ce lien dans les 7 jours.</target>
+            </trans-unit>
+            <trans-unit id="q79fdLX">
+                <source>text.child_invitation_intro</source>
+                <target>%parent% vous invite à suivre le profil de %pseudo%.</target>
+            </trans-unit>
+            <trans-unit id="v9Jm7ns">
+                <source>text.child_invitation_invalid</source>
+                <target>Ce lien d'invitation n'est plus valable : demandez-en un nouveau.</target>
+            </trans-unit>
+            <trans-unit id="kphMwdC">
+                <source>text.child_invitation_other</source>
+                <target>Cette invitation a été envoyée à une autre adresse que celle de votre compte.</target>
+            </trans-unit>
+            <trans-unit id="8qbJABH">
+                <source>text.child_invitation_parent</source>
+                <target>Ce profil est déjà rattaché à votre compte.</target>
+            </trans-unit>
+            <trans-unit id="TkQ0ifd">
+                <source>text.child_invite_invalid</source>
+                <target>Cette adresse ne peut pas être invitée.</target>
+            </trans-unit>
+            <trans-unit id="J8u8U.u">
+                <source>text.child_invite_limit</source>
+                <target>Trop d'invitations aujourd'hui, réessayez demain.</target>
+            </trans-unit>
+            <trans-unit id="oDogaEI">
+                <source>text.child_invited</source>
+                <target>Invitation envoyée à %email%.</target>
+            </trans-unit>
+            <trans-unit id="TcOUdts">
+                <source>text.child_login</source>
+                <target>Connecte-toi avec le pseudo et le mot de passe que ton parent t'a donnés.</target>
+            </trans-unit>
+            <trans-unit id="nGAoaEt">
+                <source>text.child_login_no_profile</source>
+                <target>Pas encore de profil ? Un parent crée son compte, puis ton profil, à la suite.</target>
+            </trans-unit>
+            <trans-unit id="UIwuRPk">
+                <source>text.child_password_changed</source>
+                <target>Le mot de passe est changé : votre enfant le tapera à sa prochaine connexion.</target>
+            </trans-unit>
+            <trans-unit id="wm4sYq4">
+                <source>text.children_intro</source>
+                <target>Un enfant de moins de 15 ans ne crée pas de compte : vous créez son profil, avec un pseudo et un mot de passe que vous choisissez, et il se connecte seul depuis la connexion des enfants. Ce qu'il fait sur le site reste rattaché à votre compte.</target>
+            </trans-unit>
+            <trans-unit id="OeJ9Gav">
+                <source>text.children_none</source>
+                <target>Aucun profil enfant pour l'instant.</target>
             </trans-unit>
             <trans-unit id="JWtDMh7">
                 <source>text.email_change</source>

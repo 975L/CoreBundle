@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Management\BackupPathCollector;
 use c975L\ConfigBundle\Management\ByteFormatter;
 use c975L\ConfigBundle\Management\OffsiteState;
 use c975L\ConfigBundle\Management\OffsiteSynchronizer;
+use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -60,6 +61,7 @@ class BackupOffsiteCommand extends Command
         private readonly OffsiteSynchronizer $offsiteSynchronizer,
         private readonly OffsiteState $offsiteState,
         private readonly ?LoggerInterface $logger = null,
+        private readonly ?Connection $connection = null,
     ) {
         parent::__construct();
     }
@@ -109,6 +111,9 @@ class BackupOffsiteCommand extends Command
                 $io->error(sprintf('Mirroring %s failed: %s', $path, $result['error']));
             }
         }
+
+        // A mirror may outlast wait_timeout, and the error mail goes through the Doctrine transport: the connection is forced back up first
+        $this->connection?->close();
 
         if (!empty($failures)) {
             $this->offsiteState->recordFailure($projectDir, implode(' | ', $failures), 'mirror');

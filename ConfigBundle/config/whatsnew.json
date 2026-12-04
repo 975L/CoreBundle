@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-04",
+        "description": [
+            {
+                "en": "A site can let parents create profiles for their children under 15, with the \"Children's profiles\" setting: a pseudo and a password chosen from their account, which the child signs in with alone on the children's page and stays signed in on their device. A parent can invite another to follow a profile by email.",
+                "fr": "Un site peut laisser les parents créer des profils pour leurs enfants de moins de 15 ans, avec le réglage « Profils enfants » : un pseudo et un mot de passe choisis depuis leur compte, avec lesquels l'enfant se connecte seul sur la page des enfants et reste connecté sur son appareil. Un parent peut inviter un autre parent à suivre un profil par e-mail.",
+                "es": "Un sitio puede permitir que los padres creen perfiles para sus hijos menores de 15 años, con el ajuste «Perfiles de niños»: un seudónimo y una contraseña elegidos desde su cuenta, con los que el niño inicia sesión solo en la página de los niños y sigue conectado en su dispositivo. Un padre puede invitar a otro a seguir un perfil por correo electrónico."
+            }
+        ]
+    },
+    {
         "date": "2026-11-30",
         "description": [
             {

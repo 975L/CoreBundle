@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle;
 use c975L\ConfigBundle\Account\AccountDataProviderInterface;
 use c975L\ConfigBundle\Account\AccountSectionProviderInterface;
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\DependencyInjection\Compiler\ChildUserProviderPass;
 use c975L\ConfigBundle\DependencyInjection\Compiler\DeclaredUrlsHealthCheckPass;
 use c975L\ConfigBundle\DependencyInjection\Compiler\RolePreviewRoleVoterPass;
 use c975L\ConfigBundle\DependencyInjection\Compiler\TaggedInterfacePass;
@@ -96,6 +97,26 @@ class c975LConfigBundle extends AbstractBundle
                     'interval' => '24 hours',
                     'cache_pool' => 'c975l.rate_limiter',
                 ],
+                // 5 wrong passwords per child's pseudo and address in 15 minutes, then 25 per pseudo whatever the address, as the login_throttling of a members' firewall, the children signing in through a form of their own (see ChildLoginController)
+                'c975l_child_login' => [
+                    'policy' => 'sliding_window',
+                    'limit' => 5,
+                    'interval' => '15 minutes',
+                    'cache_pool' => 'c975l.rate_limiter',
+                ],
+                'c975l_child_login_pseudo' => [
+                    'policy' => 'sliding_window',
+                    'limit' => 25,
+                    'interval' => '15 minutes',
+                    'cache_pool' => 'c975l.rate_limiter',
+                ],
+                // 10 invitations per parent and per day to follow their children's profiles, each one an email to an address they typed (see ChildInvitationController)
+                'c975l_child_invitation' => [
+                    'policy' => 'sliding_window',
+                    'limit' => 10,
+                    'interval' => '1 day',
+                    'cache_pool' => 'c975l.rate_limiter',
+                ],
             ],
         ]);
 
@@ -169,6 +190,9 @@ class c975LConfigBundle extends AbstractBundle
 
         // Nor this one: which role voter RolePreviewRoleVoter decorates is only known once the security configuration is merged
         $container->addCompilerPass(new RolePreviewRoleVoterPass());
+
+        // Nor this one: which user providers hold the site's users is only known once the security configuration is merged
+        $container->addCompilerPass(new ChildUserProviderPass());
     }
 
     public function loadExtension(array $config, ContainerConfigurator $containerConfigurator, ContainerBuilder $containerBuilder): void

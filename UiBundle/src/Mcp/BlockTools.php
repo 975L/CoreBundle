@@ -15,16 +15,18 @@ use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\UiBundle\Contract\HasBlocksInterface;
 use c975L\UiBundle\Entity\Block;
+use c975L\UiBundle\Entity\Translation;
 use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
+use c975L\UiBundle\Service\ContentTranslator;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 
-// The blocks of every owner a bundle declares (a page, a menu, a book, a gallery, a shared run...), composed as on its screen: the role and the block picker's context the owner's resolver tells, each kind's data submitted through its own form type so its fields, defaults and constraints apply; showing, hiding and deleting a block an administrator's
+// The blocks of every owner a bundle declares (a page, a menu, a book, a gallery, a shared run...), composed as on its screen: the role and the block picker's context the owner's resolver tells, each kind's data submitted through its own form type so its fields, defaults and constraints apply, its words read and written in the other languages of the site as on its language screen; showing, hiding and deleting a block an administrator's
 class BlockTools
 {
     public function __construct(
@@ -35,6 +37,7 @@ class BlockTools
         private readonly EntityManagerInterface $entityManager,
         private readonly McpGuard $guard,
         private readonly Security $security,
+        private readonly ContentTranslator $contentTranslator,
     ) {
     }
 
@@ -47,6 +50,8 @@ class BlockTools
         yield new McpTool('ui_block_edit', 'Write a block', 'Changes only the data fields given of a block, through its kind\'s own form; seen at once on an owner already shown.', $this->edit(...), true);
         yield new McpTool('ui_block_move', 'Move a block', 'Moves a block to a position, at the top of its owner or into the slots of one of its container blocks.', $this->move(...), true);
         yield new McpTool('ui_block_visibility', 'Show or hide a block', 'For the role that publishes: shows or hides a block on its owner.', $this->visibility(...), true);
+        yield new McpTool('ui_block_translation', 'Read a block\'s translation', 'The words of a block a translation covers, each with its source text and what it says in a language of the site other than the one it is written in, null where nobody wrote it.', $this->translation(...));
+        yield new McpTool('ui_block_translate', 'Translate a block', 'Writes what a block says in another language of the site, its words named as ui_block_translation lists them ("title", "cards.0.text"), an empty one falling back on the source; seen at once on an owner already shown.', $this->translate(...), true);
         yield new McpTool('ui_block_delete', 'Delete a block', 'For the role that publishes: deletes a block, its slots and files with it.', $this->delete(...), true, true);
     }
 
@@ -168,6 +173,51 @@ class BlockTools
         return $this->describe($found);
     }
 
+    // The words of a block a translation covers, with their source and their text in the language given
+    /**
+     * @param string $ownerType the owner type, as ui_blocks names it
+     * @param int    $ownerId   id of the owner
+     * @param int    $block     id of the block
+     * @param string $locale    a language of the site other than the one it is written in
+     *
+     * @return array{id: int, locale: string, fields: array<string, array{source: mixed, translation: ?string}>}
+     */
+    public function translation(string $ownerType, int $ownerId, int $block, string $locale): array
+    {
+        $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
+        $this->locale($locale);
+        $stored = $this->contentTranslator->values(Translation::OWNER_BLOCK, (int) $found->getId(), $locale);
+        $fields = [];
+        foreach ($this->translatable($found) as $field) {
+            $fields[$field] = ['source' => ContentTranslator::read($found->getData(), $field), 'translation' => $stored[$field] ?? null];
+        }
+
+        return ['id' => (int) $found->getId(), 'locale' => $locale, 'fields' => $fields];
+    }
+
+    // A block's words written in another language, those it does not translate refused
+    /**
+     * @param string                $ownerType the owner type, as ui_blocks names it
+     * @param int                   $ownerId   id of the owner
+     * @param int                   $block     id of the block
+     * @param string                $locale    a language of the site other than the one it is written in
+     * @param array<string, string> $fields    word => text, as ui_block_translation names them, an empty text removing the translation
+     *
+     * @return array{id: int, locale: string, fields: list<string>}
+     */
+    public function translate(string $ownerType, int $ownerId, int $block, string $locale, array $fields): array
+    {
+        $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
+        $this->locale($locale);
+        $unknown = array_diff(array_keys($fields), $this->translatable($found));
+        if ([] !== $unknown) {
+            throw new ToolCallException(sprintf('The block %d translates no "%s": read ui_block_translation.', $block, implode('", "', $unknown)));
+        }
+        $this->contentTranslator->store(Translation::OWNER_BLOCK, (int) $found->getId(), $locale, array_map(strval(...), $fields));
+
+        return ['id' => (int) $found->getId(), 'locale' => $locale, 'fields' => array_map(strval(...), array_keys($fields))];
+    }
+
     // A block shown or hidden, as its eye button does
     /**
      * @param string $ownerType the owner type, as ui_blocks names it
@@ -236,6 +286,24 @@ class BlockTools
         }
 
         return $block;
+    }
+
+    // A language a translation may be written in, refused otherwise
+    private function locale(string $locale): void
+    {
+        $locales = $this->contentTranslator->getTranslatableLocales();
+        if (!\in_array($locale, $locales, true)) {
+            throw new ToolCallException(sprintf('The site is not translated in "%s": %s.', $locale, [] === $locales ? 'it offers no other language' : implode(', ', $locales)));
+        }
+    }
+
+    // The words of a block a translation covers, the entries of its collections each named
+    /** @return list<string> */
+    private function translatable(Block $block): array
+    {
+        $kind = (string) $block->getKind();
+
+        return ContentTranslator::expand($block->getData(), $this->blockRegistry->getTranslatable($kind), $this->blockRegistry->getTranslatableCollections($kind));
     }
 
     // Whether the owner's picker offers a kind; an owner telling no context is offered only the kinds offered everywhere, a menu's link never reaching a page that way

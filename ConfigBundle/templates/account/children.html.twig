@@ -1,0 +1,71 @@
+{# Rendered by ChildController - a parent's profiles for their children under 15: each with its pseudo, age and last sign-in, its password changed, another parent invited or the profile deleted, then the form creating one, folded once a profile exists #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.children_title'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    <section class="block-section children">
+        <div class="section-wrap">
+            <p class="text">{{ 'text.children_intro'|trans }}</p>
+            {% if children is not empty %}
+                <ul class="children__list">
+                    {% for child in children %}
+                        <li class="children__item">
+                            <p class="children__who">
+                                <strong>{{ child.pseudo }}</strong>
+                                <span>{{ 'label.child_age'|trans({'%age%': child.age}) }}</span>
+                                <span>{{ child.lastLogin ? 'label.child_last_login'|trans({'%date%': child.lastLogin|format_date('medium')}) : 'label.child_never'|trans }}</span>
+                            </p>
+                            {# The other parents following the profile, the one reading left out #}
+                            {% set others = child.parents|filter(p => p != app.user)|map(p => p.userIdentifier) %}
+                            {% if others is not empty %}
+                                <p class="children__parents">{{ 'label.child_parents'|trans({'%emails%': others|join(', ')}) }}</p>
+                            {% endif %}
+                            <div class="children__actions">
+                                {# What the site adds for each profile (its progress...), in its "templates/child/_profile_actions.html.twig", nothing while it has none #}
+                                {{ include('child/_profile_actions.html.twig', {child: child}, ignore_missing: true) }}
+                                <a class="btn btn-secondary" href="{{ localized_path('config_child_password', {pseudo: child.pseudo}) }}">{{ 'label.child_change_password'|trans }}</a>
+                                {# Another parent invited by the address they sign in with #}
+                                <details class="children__fold children__invite">
+                                    <summary class="btn btn-secondary">{{ 'label.child_invite'|trans }}</summary>
+                                    <form method="post" action="{{ localized_path('config_child_invite', {pseudo: child.pseudo}) }}" class="form--section">
+                                        <label for="child-invite-{{ child.id }}" class="required">{{ 'label.child_invite_email'|trans }}</label>
+                                        <input type="email" id="child-invite-{{ child.id }}" name="email" autocomplete="off" maxlength="180" required>
+                                        <input type="hidden" name="_token" value="{{ csrf_token('child-invite-' ~ child.id) }}">
+                                        <button class="btn btn-primary" type="submit">{{ 'label.child_invite_send'|trans }}</button>
+                                    </form>
+                                </details>
+                                {# Deleting takes two gestures, the second one saying what goes with the profile; another parent only takes it off their account #}
+                                {% set created = child.parent == app.user %}
+                                <details class="children__fold children__delete">
+                                    <summary class="btn btn-danger">{{ (created ? 'label.child_delete' : 'label.child_detach')|trans }}</summary>
+                                    <form method="post" action="{{ localized_path('config_child_delete', {pseudo: child.pseudo}) }}" class="form--section">
+                                        <p class="text">{{ (created ? 'text.child_delete_confirm' : 'text.child_detach_confirm')|trans({'%pseudo%': child.pseudo}) }}</p>
+                                        <input type="hidden" name="_token" value="{{ csrf_token('child-delete-' ~ child.id) }}">
+                                        <button class="btn btn-danger" type="submit">{{ (created ? 'label.child_delete_confirm' : 'label.child_detach_confirm')|trans }}</button>
+                                    </form>
+                                </details>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {# The form unfolded by a button once a profile exists, and open again when a submission it holds was refused #}
+            <details class="children__new"{{ children is empty or form.vars.submitted ? ' open' : '' }}>
+                <summary class="btn btn-primary">{{ 'label.child_add_other'|trans }}</summary>
+                <h2>{{ 'label.child_new'|trans }}</h2>
+                {# The pseudo drawn again and a password offered by the buttons under their fields (the "ui-suggest" controller of UiBundle) #}
+                {{ form_start(form, {attr: {'data-controller': 'ui-suggest', 'data-ui-suggest-url-value': localized_path('config_children_suggest')}}) }}
+                    {{ form_row(form.pseudo) }}
+                    <p><button class="btn btn-secondary" type="button" data-action="ui-suggest#fill" data-ui-suggest-key-param="pseudo">{{ 'label.child_pseudo_other'|trans }}</button></p>
+                    {{ form_row(form.birthYear) }}
+                    {{ form_rest(form) }}
+                    <p><button class="btn btn-secondary" type="button" data-action="ui-suggest#fill" data-ui-suggest-key-param="password">{{ 'label.child_password_suggest'|trans }}</button></p>
+                    <button class="btn btn-primary" type="submit">{{ 'label.child_create'|trans }}</button>
+                {{ form_end(form) }}
+            </details>
+        </div>
+    </section>
+{% endblock %}

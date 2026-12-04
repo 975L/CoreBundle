@@ -1,0 +1,64 @@
+// Drawer game (templates/blocks/FileDrawer.html.twig): the name typed above the drawer on a phone, beside it from tablet width; the file being renamed stands out wherever it lands
+.file-drawer__grid {
+    display: grid;
+    gap: 16px;
+}
+
+.file-drawer__label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+// File names in a monospace font, as a file manager would show them
+.file-drawer__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-btn, 12px);
+    font: 0.9375rem ui-monospace, monospace;
+}
+
+.file-drawer__input:focus-visible {
+    border-color: var(--primary-ink);
+    outline: 3px solid color-mix(in srgb, var(--primary-ink) 25%, transparent);
+}
+
+// Its room kept while empty, so the drawer does not jump at the first key
+.file-drawer__status {
+    min-height: 1.5em;
+    margin: 8px 0 0;
+    font-weight: 600;
+}
+
+.file-drawer__files {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.file-drawer__file {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card, 10px);
+    background: var(--background);
+    font: 0.8125rem ui-monospace, monospace;
+    overflow-wrap: anywhere;
+}
+
+.file-drawer__file.is-mine {
+    border-color: var(--primary-ink);
+    background: var(--surface-accent);
+    color: var(--primary-ink);
+    font-weight: 700;
+}
+
+@media (min-width: 48em) {
+    .file-drawer__grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}

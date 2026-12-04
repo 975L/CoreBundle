@@ -124,6 +124,12 @@ They are deliberately discreet: `--back-pull-size` (44px, the comfortable touch 
 
 The `videoIframe` controller never injects its iframe before consent has been given, and then only once the element nears the viewport. It looks for a consent banner registered as either `cookie-consent` (what this bundle's `<twig:c975LUi:Cookie:Consent />` writes) or `cookieConsent`; with no banner in the page at all it still shows its prompt, and `consent.js` keeps the accord given there for the visit (`sessionStorage`), so a site without a banner never loads a platform unasked.
 
+The `ui-read-aloud` controller reads a text aloud with the voice of the browser, in the language of the page (`<html lang>`), for a young reader or one who reads with difficulty: `data-ui-read-aloud-target="text"` on each element to read, in order, and a `<button hidden>` carrying `data-ui-read-aloud-target="button"` and `data-action="ui-read-aloud#toggle"`, the words of the button given by `data-ui-read-aloud-listen-value` and `data-ui-read-aloud-stop-value`. The button shows only in a browser that speaks, a second press stops the voice, and leaving the page silences it. The voice itself is `assets/js/speech.js` (`canSpeak()`, `speak(text, done)`, `silence()`), imported by name as `@c975l/ui-bundle/speech.js` by an app's own controller reading something aloud.
+
+The `ui-mind-map-zoom` controller opens the star of a `mind_map` block over the page on a click or Enter, in a full-screen `<dialog>` where the wheel, a pinch or the buttons zoom it and a drag moves it around, a phone included. It copies the drawing in on the first opening and moves it through a rule of a nonced `<style>` element, an inline style being dropped by a nonced `style-src`. The `ui-file-drawer` controller plays the `file_drawer` game: the name typed takes its place among the other files at every key, sorted by name as a computer sorts them, and the status under the field says the first rule it still breaks (the date first, then the extension, then accents, spaces and punctuation), from the four messages the template hands it as `data-ui-file-drawer-*-value`.
+
+The `ui-suggest` controller fills fields with what a url suggests: `data-ui-suggest-url-value` on the element holding the form, each field marked `data-ui-suggest-key="<key>"`, and a button carrying `data-action="ui-suggest#fill"` and `data-ui-suggest-key-param="<key>"` fills them with that key of the JSON the url answers. A password field filled turns to plain text so that whoever drew it reads it, and nothing changes when the url does not answer. ConfigBundle's children's profiles draw a pseudo and a password this way.
+
 #### The `password` controller
 
 Put `password` in the `data-controller` of any element wrapping your forms — the `<body>` is the usual place — and every `<input type="password">` under it gets a show/hide eye (the `.has-toggle` wrapper and its icon are built client-side, styled by `sass/_forms.scss`, icons served from `public/icons/`). Revealing a password sets its `autocomplete` to `off`, so no password manager writes into a field shown in clear; hiding it back restores whatever the form declared — the `new-password` a sign-up form sets to keep managers from offering the existing credentials is not clobbered.
@@ -560,6 +566,7 @@ The bundle ships the following kinds out of the box (see `config/services.yaml` 
 | `comparison_table` | Page sections | `ComparisonTableType` | `blocks/ComparisonTable.html.twig` |
 | `feature_bar` | Page sections | `FeatureBarType` | `blocks/FeatureBar.html.twig` |
 | `favorite_link` | Navigation | `FavoriteLinkType` | `blocks/FavoriteLink.html.twig` |
+| `file_drawer` | Page sections | `FileDrawerType` | `blocks/FileDrawer.html.twig` |
 | `flip_card` | Elements | `FlipCardType` | `blocks/FlipCard.html.twig` |
 | `faq` | Page sections | `FaqType` | `blocks/Faq.html.twig` |
 | `form` | Forms | `FormPickerType` | `components/Form/FormBlock.html.twig` |
@@ -568,6 +575,7 @@ The bundle ships the following kinds out of the box (see `config/services.yaml` 
 | `image_compare` | Media | `ImageCompareType` | `blocks/ImageCompare.html.twig` |
 | `legal_model` | Legal | `LegalModelType` | `blocks/LegalModel.html.twig` |
 | `map` | Media | `MapType` | `blocks/Map.html.twig` |
+| `mind_map` | Page sections | `MindMapType` | `blocks/MindMap.html.twig` |
 | `portfolio_grid` | Page sections | `PortfolioGridType` | `blocks/PortfolioGrid.html.twig` |
 | `process_steps` | Page sections | `ProcessStepsType` | `blocks/ProcessSteps.html.twig` |
 | `progress_bar` | Elements | `ProgressBarType` | `blocks/ProgressBar.html.twig` |
@@ -586,6 +594,16 @@ The bundle ships the following kinds out of the box (see `config/services.yaml` 
 | `video_iframe` | Media | `VideoIframeType` | `blocks/VideoIframe.html.twig` |
 
 > **Maintenance note:** update this table whenever a kind is added, renamed, or removed in `config/services.yaml`.
+
+### The mind map (`mind_map`)
+
+A centre, up to eight branches and up to six leaves per branch, one per line, drawn as a star by `MindMapLayout`: the branches on an inner ring, their leaves fanned out beyond them, each text leaning away from the centre and wrapped so it stays inside the drawing. Twig reads that layout through `ui_mind_map_layout(branches)` and `ui_mind_map_root_lines(root)`, so another drawing of the same map - a slide, a printed sheet - lays it out the same way.
+
+The SVG is drawn in `currentColor`, with its fills written as attributes rather than classes so that a PDF engine applying no stylesheet to an inline SVG (WeasyPrint) still draws it; on screen `sass/_mind-map.scss` repaints it from the theme (`--text`, `--background`, `--font-family-body`, `--font-family-title`) in `--mind-map-color`, `--primary-ink` unless a site points it elsewhere. Each node carries its place in reading order in `data-order`, turned into `--order` by the stylesheet, for a site drawing the nodes one by one with an `animation-delay` of its own. A click on the star opens it over the page (`ui-mind-map-zoom`, see above).
+
+### The drawer game (`file_drawer`)
+
+Files already well named, one per line, a file to rename (its starting name, with its extension) and the date its new name has to start with, written `YYYY-MM-DD`. The reader types a new name and watches the file jump to its place among the others, sorted by name as a computer sorts them (`ui-file-drawer`, see above). Without javascript the drawer shows the file under its starting name, in its place.
 
 ### Contact details (`contact_details`)
 
@@ -2110,6 +2128,8 @@ of the site and opens a screen where the site's owner can, section by section:
 - **rewrite** its wording, and retitle it,
 - **move** it, by dragging its card,
 - **add** sections of their own, at the top level or nested under one of the model's, and remove them again.
+
+An agent does the same through the MCP tools `ui_legal_models`, `ui_legal_model_get` and `ui_legal_model_customize` (`Mcp\LegalModelTools`), which can also place a top-level section of the site's own ahead of the model's (a negative `positions` entry, kept when the screen is saved again) - an "About us" naming who "we" are, as some platforms reviewing an app ask the terms to open with.
 
 Its first column says where each document sits, which only the bundle owning the block can tell: implement
 `BlockLocationProviderInterface` (SiteBundle does, for its pages) and the column fills in, along with the
@@ -3718,6 +3738,7 @@ The blocks of every owner a bundle declares — a page, a menu, a shared run, a 
 | `ui_media_edit` | The `alt` text or `caption` given of a `media` changed, only those given, an empty one clearing it, each refused by the entity's own constraints (`Assert\Length(max: 255)`) before any is written; a site graphic is refused |
 | `ui_shared_block_list` | The shared blocks by name, each with how many pointers show it (`SharedBlockUsage::countBySlug()`) |
 | `ui_shared_block_get` | A `sharedBlock` with the texts of its blocks (`BlockTextCollector`) |
+| `ui_shared_block_create` | An empty shared block named `name`, under the `slug` a template places it by (`render_shared_block()`), else one built from the name as the back office does (`UniqueSlug`), a slug already held refused; its blocks composed with the `ui_block` tools, owner type `shared_block` |
 | `ui_shared_block_edit` | A `sharedBlock` renamed, its slug kept for the pages pointing at it |
 | `ui_review_list` | The reviews, the latest written first, only those of a `status` (pending, published, rejected), `limit` of them (50 by default, 200 at most), each with its source, author name, score, text, answer and owner named through `FavoriteItemRegistry` |
 | `ui_review_decide` | A `review` written on the site published or rejected through `ReviewService::decide()`, the moderation screen's own rule; an imported review is refused |
@@ -3734,11 +3755,16 @@ The blocks of every owner a bundle declares — a page, a menu, a shared run, a 
 | `ui_block_edit` | Only the `data` fields given of a `block` changed, through its kind's form |
 | `ui_block_move` | A `block` moved to a `position`, at the top or into a `container`'s slots (`BlockRelocator`), the container refusing a kind its slot context does not take |
 | `ui_block_visibility` | Admin: a `block` shown or `hidden` |
+| `ui_block_translation` | The words of a `block` a translation covers (`title`, `cards.0.text`), each with its source and its text in `locale`, null where nobody wrote it |
+| `ui_block_translate` | Writes those words of a `block` in `locale`, a language of the site other than its default one, an empty text falling back on the source; a word the kind does not translate refused |
 | `ui_block_delete` | Admin: a `block` deleted with its slots and files, the others closing up |
 | `ui_ai_answers` | The answers the AI search kept, the latest first, with their sources and hits (`Mcp\AiAnswerTools`) |
 | `ui_ai_answer_delete` | Admin: a kept answer deleted, the next visitor asking it having it written again |
 | `ui_field_templates`, `ui_field_template_save` | Admin: the form field templates, added or changed in what is given (`Mcp\FieldTemplateTools`) |
 | `ui_field_template_delete` | Admin: a field template deleted, one the site seeded refused |
+| `ui_legal_models` | The `legal_model` blocks, each with its location, model and how many sections are hidden, rewritten, added or drifted (`Mcp\LegalModelTools`) |
+| `ui_legal_model_get` | A legal document in one `locale`, section by section as its screen lists them, its sections of the site's own and the `%markers%` a text may use |
+| `ui_legal_model_customize` | Sections hidden, shown, rewritten or restored, sections of the site's own added, rewritten, placed `first` or removed, through `LegalModelCustomizer` as the screen stores them |
 
 ---
 

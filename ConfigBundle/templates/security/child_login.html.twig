@@ -1,0 +1,49 @@
+{# Rendered by ChildLoginController - the sign-in of a child, with the pseudo and the password of the profile a parent created from their account, and the way to the members' form for a grown-up #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.child_login_title'|trans %}
+
+{# A sign-in form has nothing to offer a search result #}
+{% set robots = 'noindex, follow' %}
+
+{% block content %}
+    {% if app.user %}
+        <div class="alert alert-info text text-center">
+            {{ 'text.logged_in_as'|trans({'%user%': app.user.userIdentifier}) }} <a href="{{ logout_path() }}" rel="nofollow">{{ 'label.signout'|trans }}</a>
+        </div>
+    {% else %}
+        {# What the site says to a child arriving here, composed in the back office as the shared block "child-login-intro", nothing at all while it does not exist #}
+        {{ render_shared_block('child-login-intro') }}
+
+        {# What the site adds above the form (its own pictures...), in its "templates/child/_login.html.twig", nothing while it has none #}
+        {{ include('child/_login.html.twig', ignore_missing: true) }}
+
+        <section class="block-section child-login-section">
+            <div class="section-wrap">
+                <form method="post" action="{{ localized_path('config_child_login') }}" class="child-login">
+                    <p class="text">{{ 'text.child_login'|trans }}</p>
+                    {% if error %}
+                        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                    {% endif %}
+                    <div>
+                        <label for="pseudo" class="required">{{ 'label.child_pseudo'|trans }}</label>
+                        <input type="text" value="{{ last_username }}" name="pseudo" id="pseudo" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required autofocus>
+                    </div>
+                    <div>
+                        <label for="password" class="required">{{ 'label.child_password'|trans }}</label>
+                        <input type="password" name="password" id="password" autocomplete="current-password" maxlength="64" required>
+                    </div>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('config_child_login') }}">
+                    <button class="btn btn-large btn-primary" type="submit">{{ 'label.sign_in'|trans }}</button>
+                    <p class="text text-center">{{ 'text.child_login_no_profile'|trans }}</p>
+                    <p class="text text-center">
+                        <a href="{{ localized_path('config_child_sign_up') }}">{{ 'label.child_parent_sign_up'|trans }}</a>
+                        -
+                        <a href="{{ path('app_login') }}">{{ 'label.child_login_grown_up'|trans }}</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

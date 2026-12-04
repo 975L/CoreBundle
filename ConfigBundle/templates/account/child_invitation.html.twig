@@ -1,0 +1,23 @@
+{# Rendered by ChildInvitationController - the link of an invitation to follow a child's profile: the profile attached to the account once confirmed, or why it cannot be #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.child_invitation_title'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    <section class="block-section children">
+        <div class="section-wrap">
+            {% if 'valid' == state %}
+                <p class="text">{{ 'text.child_invitation_confirm'|trans({'%pseudo%': child.pseudo}) }}</p>
+                <form method="post" class="form--section">
+                    <input type="hidden" name="_token" value="{{ csrf_token('child-invitation') }}">
+                    <button class="btn btn-primary" type="submit">{{ 'label.child_invitation_accept'|trans }}</button>
+                </form>
+            {% else %}
+                <p class="text">{{ ('text.child_invitation_' ~ state)|trans }}</p>
+                <p><a class="btn btn-primary" href="{{ localized_path('config_children') }}">{{ 'label.children_title'|trans }}</a></p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

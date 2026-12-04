@@ -1462,6 +1462,14 @@
                 <source>label.block_feature_bar_description</source>
                 <target>Fila de argumentos breves (título + leyenda)</target>
             </trans-unit>
+            <trans-unit id="dgqasDb">
+                <source>label.block_file_drawer</source>
+                <target>Cajón de archivos</target>
+            </trans-unit>
+            <trans-unit id="A.rMeCw">
+                <source>label.block_file_drawer_description</source>
+                <target>Un archivo que renombrar, que salta a su lugar entre los demás ordenados por nombre como lo hace un ordenador</target>
+            </trans-unit>
             <trans-unit id="HukIExg">
                 <source>label.block_flex_column</source>
                 <target>Columna</target>
@@ -1545,6 +1553,14 @@
             <trans-unit id="Ju.U9cR">
                 <source>label.block_map_description</source>
                 <target>Un mapa de los lugares que enumera, cada uno con su marcador</target>
+            </trans-unit>
+            <trans-unit id="uzoZNpQ">
+                <source>label.block_mind_map</source>
+                <target>Mapa mental</target>
+            </trans-unit>
+            <trans-unit id="s0Wp55w">
+                <source>label.block_mind_map_description</source>
+                <target>Ideas en estrella alrededor de un centro, abiertas en grande con un clic para hacer zoom y moverse, también en el móvil</target>
             </trans-unit>
             <trans-unit id="zClb.Hs">
                 <source>label.block_portfolio_grid</source>
@@ -2417,6 +2433,62 @@
             <trans-unit id="DmcAvc0">
                 <source>label.file</source>
                 <target>Archivo</target>
+            </trans-unit>
+            <trans-unit id="vOoAmjR">
+                <source>label.file_drawer_date</source>
+                <target>Fecha del archivo</target>
+            </trans-unit>
+            <trans-unit id="Bl6EVZ1">
+                <source>label.file_drawer_date_help</source>
+                <target>Escrita AAAA-MM-DD: el nuevo nombre tiene que empezar por ella.</target>
+            </trans-unit>
+            <trans-unit id="UQjAsPI">
+                <source>label.file_drawer_date_placeholder</source>
+                <target>AAAA-MM-DD</target>
+            </trans-unit>
+            <trans-unit id="zZVUvRC">
+                <source>label.file_drawer_done</source>
+                <target>Bravo: se ha colocado en su lugar y su nombre respeta las reglas.</target>
+            </trans-unit>
+            <trans-unit id="Rw1adMD">
+                <source>label.file_drawer_files</source>
+                <target>Archivos que ya están en el cajón</target>
+            </trans-unit>
+            <trans-unit id="Rd32FT2">
+                <source>label.file_drawer_files_help</source>
+                <target>Uno por línea, ya bien nombrados.</target>
+            </trans-unit>
+            <trans-unit id="BGxJWJo">
+                <source>label.file_drawer_hint_characters</source>
+                <target>¡Bien colocado! Falta quitar tildes, espacios y puntuación.</target>
+            </trans-unit>
+            <trans-unit id="yvn3FZE">
+                <source>label.file_drawer_hint_date</source>
+                <target>Pista: empiece por la fecha, el año primero.</target>
+            </trans-unit>
+            <trans-unit id="VYk9TIW">
+                <source>label.file_drawer_hint_extension</source>
+                <target>Conserve la extensión .%extension% al final del nombre.</target>
+            </trans-unit>
+            <trans-unit id=".loNjdX">
+                <source>label.file_drawer_instructions</source>
+                <target>Instrucciones</target>
+            </trans-unit>
+            <trans-unit id="4aEnc.i">
+                <source>label.file_drawer_list</source>
+                <target>El cajón, ordenado por nombre</target>
+            </trans-unit>
+            <trans-unit id="JNI9BCz">
+                <source>label.file_drawer_name</source>
+                <target>Archivo que renombrar</target>
+            </trans-unit>
+            <trans-unit id="SC41oYz">
+                <source>label.file_drawer_name_help</source>
+                <target>Su nombre inicial, con su extensión.</target>
+            </trans-unit>
+            <trans-unit id="uz5CmBl">
+                <source>label.file_drawer_rename</source>
+                <target>Nuevo nombre de %name%</target>
             </trans-unit>
             <trans-unit id="hYgYtv3">
                 <source>label.file_name</source>
@@ -3918,6 +3990,26 @@
                 <source>label.members_only_help</source>
                 <target>El archivo deja su dirección pública: solo los visitantes conectados pueden abrirlo y ver su miniatura, los demás ven un candado. Sin efecto en un archivo que no sea PDF.</target>
             </trans-unit>
+            <trans-unit id="zsmR8I5">
+                <source>label.mind_map_branch</source>
+                <target>Rama</target>
+            </trans-unit>
+            <trans-unit id="mJYMFj2">
+                <source>label.mind_map_branches</source>
+                <target>Ramas</target>
+            </trans-unit>
+            <trans-unit id="T.pCp.P">
+                <source>label.mind_map_leaves</source>
+                <target>Hojas</target>
+            </trans-unit>
+            <trans-unit id="A4g6vuE">
+                <source>label.mind_map_leaves_help</source>
+                <target>Una por línea, seis como máximo.</target>
+            </trans-unit>
+            <trans-unit id="wU3iXUd">
+                <source>label.mind_map_root</source>
+                <target>Centro del mapa</target>
+            </trans-unit>
             <trans-unit id="rfS8Ak_">
                 <source>label.mobile</source>
                 <target>Móvil</target>
@@ -5005,6 +5097,18 @@
             <trans-unit id="RSovaRz">
                 <source>label.yes</source>
                 <target>Sí</target>
+            </trans-unit>
+            <trans-unit id="nSM6J7t">
+                <source>label.zoom_in</source>
+                <target>Acercar</target>
+            </trans-unit>
+            <trans-unit id="9s.buQq">
+                <source>label.zoom_out</source>
+                <target>Alejar</target>
+            </trans-unit>
+            <trans-unit id="5tHZuYh">
+                <source>label.zoom_reset</source>
+                <target>Tamaño original</target>
             </trans-unit>
             <trans-unit id="WLPk5w2">
                 <source>review.anonymous_author</source>

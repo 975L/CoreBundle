@@ -155,6 +155,12 @@ class UserFormSeeder implements EmailTemplateProviderInterface
                 [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.account_inactivity_button', $locale), '{{ login_url }}'],
                 [EmailBlock::TYPE_TEXT, null, null, '{{ deadline }}', null, null],
             ];
+            $blocks[ChildInvitationService::EMAIL_TEMPLATE][$locale] = [
+                [EmailBlock::TYPE_HEADING, $this->trans('label.child_invitation_title', $locale), EmailBlock::LEVEL_H1, null, null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->translator->trans('text.child_invitation_intro', ['%pseudo%' => '{{ pseudo }}', '%parent%' => '{{ parent }}'], 'config', $locale), null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->trans('text.child_invitation_how', $locale), null, null],
+                [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.child_invitation_button', $locale), '{{ invitation_url }}'],
+            ];
         }
 
         return $blocks;

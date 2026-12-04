@@ -17,6 +17,7 @@ use c975L\ConfigBundle\Management\BackupPathProviderInterface;
 use c975L\ConfigBundle\Management\OffsiteState;
 use c975L\ConfigBundle\Management\OffsiteSynchronizer;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
@@ -45,6 +46,7 @@ class BackupOffsiteCommandTest extends TestCase
         ?\ArrayObject $calls = null,
         bool $ok = true,
         ?LoggerInterface $logger = null,
+        ?Connection $connection = null,
     ): BackupOffsiteCommand {
         $bag = $this->createStub(ParameterBagInterface::class);
         $bag->method('get')->willReturn($this->projectDir);
@@ -73,6 +75,7 @@ class BackupOffsiteCommandTest extends TestCase
                 : $this->createRecordingSynchronizer($configService, $bag, $calls, $ok),
             new OffsiteState(),
             $logger,
+            $connection,
         );
     }
 
@@ -105,7 +108,7 @@ class BackupOffsiteCommandTest extends TestCase
             }
 
             // The binary is never run here, but the command refuses to send anything when it can't be found - so a host without rclone, CI being one, would see this test assert on a command that was never built
-            protected function findRclone(): ?string
+            protected function findRclone(): string
             {
                 return '/usr/bin/rclone';
             }
@@ -200,6 +203,27 @@ class BackupOffsiteCommandTest extends TestCase
             new \ArrayObject(),
             false,
             $logger
+        ));
+        $tester->execute([]);
+
+        $this->assertSame(Command::FAILURE, $tester->getStatusCode());
+    }
+
+    // A mirror outlasting wait_timeout left the error mail on a dead connection ("MySQL server has gone away"): it is closed after the transfer, so the next query opens a fresh one
+    public function testTheConnectionIsForcedBackUpAfterTheMirror(): void
+    {
+        mkdir($this->projectDir . '/public/medias', 0775, true);
+
+        $connection = $this->createMock(Connection::class);
+        $connection->expects($this->once())->method('close');
+
+        $tester = new CommandTester($this->createCommand(
+            'storagebox:example.com',
+            [new BackupPath('public/medias', BackupPath::MODE_MIRROR)],
+            new \ArrayObject(),
+            false,
+            null,
+            $connection
         ));
         $tester->execute([]);
 

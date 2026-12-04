@@ -44,6 +44,10 @@ class ImportmapProvider implements ImportmapProviderInterface
             '@c975l/ui-bundle/handlers.js' => [
                 'path' => 'assets/js/handlers.js',
             ],
+            // No entrypoint, same as handlers.js: the voice of the browser, imported by name from an app's own controller reading a text aloud
+            '@c975l/ui-bundle/speech.js' => [
+                'path' => 'assets/js/speech.js',
+            ],
         ];
     }
 }

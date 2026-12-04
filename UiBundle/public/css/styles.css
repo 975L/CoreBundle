@@ -1400,6 +1400,73 @@ h2.card-header {
   white-space: nowrap;
 }
 
+.children__list {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.children__item {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+}
+
+.children__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0 0 12px;
+}
+
+.children__who strong {
+  font-size: 1.2rem;
+}
+
+.children__parents {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+.children__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.children__actions .btn {
+  margin: 0;
+}
+
+.children__fold > summary,
+.children__new > summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.children__fold > summary::-webkit-details-marker,
+.children__new > summary::-webkit-details-marker {
+  display: none;
+}
+
+.children__fold[open] {
+  flex-basis: 100%;
+}
+
+.children__fold > form {
+  margin-top: 12px;
+}
+
+.children__new[open] > summary {
+  display: none;
+}
+
 /* COLORS */
 .primary {
   color: var(--primary-ink);
@@ -1628,6 +1695,67 @@ label[for=contact_form_username],
   .faq--cols2 .faq__items {
     grid-template-columns: repeat(2, 1fr);
     /* Each question keeps its own height: stretched to an open neighbour, a closed one grew an empty area its summary did not cover, so a click there did nothing */
+    align-items: start;
+  }
+}
+.file-drawer__grid {
+  display: grid;
+  gap: 16px;
+}
+
+.file-drawer__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.file-drawer__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-btn, 12px);
+  font: 0.9375rem ui-monospace, monospace;
+}
+
+.file-drawer__input:focus-visible {
+  border-color: var(--primary-ink);
+  outline: 3px solid color-mix(in srgb, var(--primary-ink) 25%, transparent);
+}
+
+.file-drawer__status {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.file-drawer__files {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-drawer__file {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card, 10px);
+  background: var(--background);
+  font: 0.8125rem ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.file-drawer__file.is-mine {
+  border-color: var(--primary-ink);
+  background: var(--surface-accent);
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+
+@media (min-width: 48em) {
+  .file-drawer__grid {
+    grid-template-columns: 1fr 1fr;
     align-items: start;
   }
 }
@@ -2764,6 +2892,324 @@ img.white {
     display: none !important;
   }
 }
+.mind-map {
+  --mind-map-color: var(--primary-ink);
+}
+
+.mind-map__star {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--mind-map-color);
+  cursor: zoom-in;
+}
+
+.mind-map__node[data-order="1"] {
+  --order: 1;
+}
+
+.mind-map__node[data-order="2"] {
+  --order: 2;
+}
+
+.mind-map__node[data-order="3"] {
+  --order: 3;
+}
+
+.mind-map__node[data-order="4"] {
+  --order: 4;
+}
+
+.mind-map__node[data-order="5"] {
+  --order: 5;
+}
+
+.mind-map__node[data-order="6"] {
+  --order: 6;
+}
+
+.mind-map__node[data-order="7"] {
+  --order: 7;
+}
+
+.mind-map__node[data-order="8"] {
+  --order: 8;
+}
+
+.mind-map__node[data-order="9"] {
+  --order: 9;
+}
+
+.mind-map__node[data-order="10"] {
+  --order: 10;
+}
+
+.mind-map__node[data-order="11"] {
+  --order: 11;
+}
+
+.mind-map__node[data-order="12"] {
+  --order: 12;
+}
+
+.mind-map__node[data-order="13"] {
+  --order: 13;
+}
+
+.mind-map__node[data-order="14"] {
+  --order: 14;
+}
+
+.mind-map__node[data-order="15"] {
+  --order: 15;
+}
+
+.mind-map__node[data-order="16"] {
+  --order: 16;
+}
+
+.mind-map__node[data-order="17"] {
+  --order: 17;
+}
+
+.mind-map__node[data-order="18"] {
+  --order: 18;
+}
+
+.mind-map__node[data-order="19"] {
+  --order: 19;
+}
+
+.mind-map__node[data-order="20"] {
+  --order: 20;
+}
+
+.mind-map__node[data-order="21"] {
+  --order: 21;
+}
+
+.mind-map__node[data-order="22"] {
+  --order: 22;
+}
+
+.mind-map__node[data-order="23"] {
+  --order: 23;
+}
+
+.mind-map__node[data-order="24"] {
+  --order: 24;
+}
+
+.mind-map__node[data-order="25"] {
+  --order: 25;
+}
+
+.mind-map__node[data-order="26"] {
+  --order: 26;
+}
+
+.mind-map__node[data-order="27"] {
+  --order: 27;
+}
+
+.mind-map__node[data-order="28"] {
+  --order: 28;
+}
+
+.mind-map__node[data-order="29"] {
+  --order: 29;
+}
+
+.mind-map__node[data-order="30"] {
+  --order: 30;
+}
+
+.mind-map__node[data-order="31"] {
+  --order: 31;
+}
+
+.mind-map__node[data-order="32"] {
+  --order: 32;
+}
+
+.mind-map__node[data-order="33"] {
+  --order: 33;
+}
+
+.mind-map__node[data-order="34"] {
+  --order: 34;
+}
+
+.mind-map__node[data-order="35"] {
+  --order: 35;
+}
+
+.mind-map__node[data-order="36"] {
+  --order: 36;
+}
+
+.mind-map__node[data-order="37"] {
+  --order: 37;
+}
+
+.mind-map__node[data-order="38"] {
+  --order: 38;
+}
+
+.mind-map__node[data-order="39"] {
+  --order: 39;
+}
+
+.mind-map__node[data-order="40"] {
+  --order: 40;
+}
+
+.mind-map__node[data-order="41"] {
+  --order: 41;
+}
+
+.mind-map__node[data-order="42"] {
+  --order: 42;
+}
+
+.mind-map__node[data-order="43"] {
+  --order: 43;
+}
+
+.mind-map__node[data-order="44"] {
+  --order: 44;
+}
+
+.mind-map__node[data-order="45"] {
+  --order: 45;
+}
+
+.mind-map__node[data-order="46"] {
+  --order: 46;
+}
+
+.mind-map__node[data-order="47"] {
+  --order: 47;
+}
+
+.mind-map__node[data-order="48"] {
+  --order: 48;
+}
+
+.mind-map__node[data-order="49"] {
+  --order: 49;
+}
+
+.mind-map__node[data-order="50"] {
+  --order: 50;
+}
+
+.mind-map__node[data-order="51"] {
+  --order: 51;
+}
+
+.mind-map__node[data-order="52"] {
+  --order: 52;
+}
+
+.mind-map__node[data-order="53"] {
+  --order: 53;
+}
+
+.mind-map__node[data-order="54"] {
+  --order: 54;
+}
+
+.mind-map__node[data-order="55"] {
+  --order: 55;
+}
+
+.mind-map__node[data-order="56"] {
+  --order: 56;
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__leaf,
+:is(.mind-map__star, .mind-map__stage) .mind-map__branch-label {
+  font-family: var(--font-family-body);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__leaf {
+  fill: var(--text);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__branch-label {
+  fill: var(--background);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__root {
+  fill: var(--background);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__root-label {
+  fill: currentColor;
+  font-family: var(--font-family-title);
+  font-weight: var(--font-title-weight);
+}
+
+.mind-map__dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--background);
+  color: var(--mind-map-color);
+}
+
+.mind-map__dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mind-map__dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.mind-map__tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--background);
+}
+
+.mind-map__tools .btn {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 48px;
+  margin: 0;
+}
+
+.mind-map__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.mind-map__stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  cursor: grab;
+}
+
 /* PAGE SECTIONS */
 .section-wrap {
   box-sizing: border-box;

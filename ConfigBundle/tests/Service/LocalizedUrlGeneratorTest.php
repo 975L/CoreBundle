@@ -62,6 +62,13 @@ class LocalizedUrlGeneratorTest extends TestCase
         $this->assertSame('/shop', $this->generator('en')->path('shop_index', locale: 'fr'));
     }
 
+    // An email's link is absolute and in the language the email is written in, wherever the request sending it was read
+    public function testAnEmailLinkIsAbsoluteInTheLanguageAsked(): void
+    {
+        $this->assertSame('https://example.com/en/shop', $this->generator(null)->path('shop_index', locale: 'en', referenceType: UrlGeneratorInterface::ABSOLUTE_URL));
+        $this->assertSame('https://example.com/shop', $this->generator('en')->path('shop_index', locale: 'fr', referenceType: UrlGeneratorInterface::ABSOLUTE_URL));
+    }
+
     // A bare url answering in the language it negotiated, a JSON feed, links in that language with nothing to pass: its twin says it answers in it
     public function testABareUrlLinksInTheLanguageItNegotiated(): void
     {
@@ -150,7 +157,7 @@ class LocalizedUrlGeneratorTest extends TestCase
         // Only "shop_index" and "product_display" are declared twice; "basket_display" is the route a bundle answers once, "preview" says its language in its own path, accepting "fr" and "en" only, "legal" is declared per language by Symfony, and "about" only has "fr" as a default
         $router = $this->createStub(UrlGeneratorInterface::class);
         $router->method('generate')->willReturnCallback(
-            static function (string $route, array $parameters = []): string {
+            static function (string $route, array $parameters = [], int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH): string {
                 $path = match ($route) {
                     'shop_index' => '/shop',
                     'shop_index_localized' => '/' . $parameters['_locale'] . '/shop',
@@ -165,7 +172,7 @@ class LocalizedUrlGeneratorTest extends TestCase
 
                 unset($parameters['_locale'], $parameters['slug'], $parameters['short']);
 
-                return $path . ([] === $parameters ? '' : '?' . http_build_query($parameters));
+                return (UrlGeneratorInterface::ABSOLUTE_URL === $referenceType ? 'https://example.com' : '') . $path . ([] === $parameters ? '' : '?' . http_build_query($parameters));
             }
         );
 

@@ -1,5 +1,25 @@
 [
     {
+        "date": "2026-12-04",
+        "description": [
+            {
+                "en": "An AI agent connected to the site now customizes the legal documents section by section, as their screen does: it hides, rewrites or restores the sections, and adds sections of the site's own, one of which can open the document. A section placed first stays first when the screen is saved again.",
+                "fr": "Un agent IA connecté au site personnalise désormais les documents légaux section par section, comme leur écran : il masque, réécrit ou rétablit les sections et ajoute des sections propres au site, dont une peut ouvrir le document. Une section placée en tête y reste quand l'écran est de nouveau enregistré.",
+                "es": "Un agente de IA conectado al sitio personaliza ahora los documentos legales sección por sección, como su pantalla: oculta, reescribe o restablece las secciones y añade secciones propias del sitio, una de las cuales puede abrir el documento. Una sección colocada al principio se queda ahí cuando la pantalla se vuelve a guardar."
+            },
+            {
+                "en": "The agent also writes the words of a block in the other languages of the site, and creates an empty shared block under the slug a template places it by, its blocks then composed as on any page.",
+                "fr": "L'agent écrit aussi les textes d'un bloc dans les autres langues du site, et crée un bloc partagé vide sous le slug par lequel un modèle le place, ses blocs se composant ensuite comme sur n'importe quelle page.",
+                "es": "El agente también escribe los textos de un bloque en los demás idiomas del sitio, y crea un bloque compartido vacío con el slug con el que una plantilla lo coloca, sus bloques componiéndose después como en cualquier página."
+            },
+            {
+                "en": "Two new blocks for the pages: a mind map, ideas in a star around a centre that opens full screen on a click to zoom and move around, and a file drawer, a game where a file to rename jumps to its place among the others sorted by name.",
+                "fr": "Deux nouveaux blocs pour les pages : une carte mentale, des idées en étoile autour d'un centre qui s'ouvre en grand d'un clic pour zoomer et s'y déplacer, et un tiroir à fichiers, un jeu où un fichier à renommer saute à sa place parmi les autres triés par nom.",
+                "es": "Dos bloques nuevos para las páginas: un mapa mental, ideas en estrella alrededor de un centro que se abre en grande con un clic para hacer zoom y moverse, y un cajón de archivos, un juego en el que un archivo que renombrar salta a su lugar entre los demás ordenados por nombre."
+            }
+        ]
+    },
+    {
         "date": "2026-11-30",
         "description": [
             {

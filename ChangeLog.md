@@ -1,5 +1,29 @@
 # ChangeLog
 
+## v1.110.0
+
+Children's profiles, read aloud, mind map, file drawer, MCP tools
+
+- `ui-read-aloud` controller and `@c975l/ui-bundle/speech.js`, a text read aloud with the voice of the browser (04/12/2026)
+- `mind_map` block kind, ideas in a star around a centre laid out by `MindMapLayout`, opened full screen to zoom by the `ui-mind-map-zoom` controller (04/12/2026)
+- `file_drawer` block kind, a file to rename jumping to its place among the others sorted by name, played by the `ui-file-drawer` controller (04/12/2026)
+- `ui_legal_models`, `ui_legal_model_get` and `ui_legal_model_customize` MCP tools: a legal document customized section by section as on its screen (04/12/2026)
+- Section of the site's own placed ahead of a legal model's, kept when the customization screen is saved again (04/12/2026)
+- `ui_shared_block_create` MCP tool: an empty shared block under the slug a template places it by (04/12/2026)
+- `ui_block_translation` and `ui_block_translate` MCP tools: the words of a block read and written in another language of the site (04/12/2026)
+- MCP endpoint reading requests up to 80 MB instead of the SDK's 4 MB, a file sent in base64 included (04/12/2026)
+- OpenSSF Scorecard run weekly, its badge in the README (04/12/2026)
+- `c975l:config:backup:offsite` reopens the database connection after the transfer (04/12/2026)
+- Children's profiles under 15, created by a parent with a pseudo and a password, behind the `child-profiles` setting (04/12/2026)
+- Children's sign-in page (`/kid-sign-in`), throttled, the child kept signed in through the site's own user provider (04/12/2026)
+- Another parent invited to follow a child's profile through the editable `child_invitation` email (04/12/2026)
+- `ChildHandedOverEvent` dispatched when a profile goes to another parent as its creator's account leaves (04/12/2026)
+- `config_account_children` MCP tool: an administrator reads the children's profiles of an account (04/12/2026)
+- Children's profiles page offered as a menu target while the setting is on (04/12/2026)
+- `ui-suggest` controller filling fields from a JSON suggestion (04/12/2026)
+- Children's profiles styled by UiBundle's stylesheet (04/12/2026)
+- `LocalizedUrlGenerator::path()` takes a reference type (04/12/2026)
+
 ## v1.109.3
 
 CI actions bumped, Dependabot grouped in one pull request

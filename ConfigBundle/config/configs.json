@@ -88,6 +88,17 @@
         "description": "description.site_registration_approval"
     },
     {
+        "label": "label.child_profiles",
+        "slug": "child-profiles",
+        "sensitive": false,
+        "restricted": false,
+        "value": "false",
+        "kind": "bool",
+        "group": "security",
+        "severity": null,
+        "description": "description.child_profiles"
+    },
+    {
         "label": "label.site_maintenance",
         "slug": "site-maintenance",
         "sensitive": false,

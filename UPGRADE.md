@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.110.0
+
+**Children's profiles** (off by default, `child-profiles`): new tables `site_child_profile`, `site_child_profile_co_parent` and `site_child_invitation` (**needs db update**, `doctrine:migrations:diff` on each site), the setting and the `child_invitation` email template loaded by `c975l:config:load-all`. A site that built its own children's profiles renames its tables in the migration to keep its rows, and drops its own authenticator and user provider: `ChildUserProviderPass` decorates the site's `entity` provider. **Every site** with an `entity` user provider of `App\Entity\User` now has it decorated by `ChildUserProvider`, which answers exactly as before while the feature is off.
+
 ## v1.96.0
 
 **Agent tokens live in `site_agent_token`** (**needs db update**). To open the MCP endpoint on a site: check `mcp-enabled`, open `^/api/mcp$` to `PUBLIC_ACCESS` and add a stateless firewall before `main` (see ConfigBundle's README, "Opening the site to AI agents"). **Constructor**: `AppTokenSubscriber` and `PasswordResetter` also take `AgentTokenRepository`: nothing to do with autowiring.

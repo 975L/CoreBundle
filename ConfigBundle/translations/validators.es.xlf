@@ -2,6 +2,26 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="es" datatype="plaintext" original="validators.en.xlf">
         <body>
+            <trans-unit id="kwKBmBM">
+                <source>child.age_range</source>
+                <target>Un perfil de niño es para un niño de %min% a %max% años; a los 15 puede abrir su propia cuenta.</target>
+            </trans-unit>
+            <trans-unit id="N0rSe8C">
+                <source>child.password_mismatch</source>
+                <target>Las dos contraseñas no coinciden.</target>
+            </trans-unit>
+            <trans-unit id="3ipO4hl">
+                <source>child.password_strength</source>
+                <target>La contraseña debe contener una mayúscula, una minúscula y una cifra.</target>
+            </trans-unit>
+            <trans-unit id="vsnNyzJ">
+                <source>child.pseudo_format</source>
+                <target>Solo letras, cifras y guiones.</target>
+            </trans-unit>
+            <trans-unit id="o8oS.Rr">
+                <source>child.pseudo_taken</source>
+                <target>Este seudónimo ya está cogido, pruebe otro.</target>
+            </trans-unit>
             <trans-unit id=".FEManO">
                 <source>label.invalid_choice</source>
                 <target>Este valor debe ser uno de: %choices%</target>

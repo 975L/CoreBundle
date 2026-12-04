@@ -167,6 +167,18 @@ class LegalModelRendererTest extends TestCase
         $this->assertStringContainsString('<p>Our clause</p>', $html);
     }
 
+    // A negative position puts an added section ahead of every unit, the untagged paragraph left where it was
+    public function testAddedSectionPlacedFirstComesBeforeTheBundleUnits(): void
+    {
+        $html = $this->renderer()->render(self::MODEL, null, [
+            'extra' => [['id' => 'x1', 'parent' => '', 'title' => 'Ours', 'content' => '<p>Our clause</p>']],
+            'positions' => ['x1' => -1],
+        ], 'fr');
+
+        $this->assertLessThan(strpos($html, 'data-legal-id="intro"'), strpos($html, 'data-legal-id="x1"'));
+        $this->assertLessThan(strpos($html, 'data-legal-id="x1"'), strpos($html, 'Updated:'));
+    }
+
     public function testAddedSubSectionLandsInsideItsParentSection(): void
     {
         $html = $this->renderer()->render(self::MODEL, null, [

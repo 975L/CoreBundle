@@ -2,6 +2,26 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="fr" datatype="plaintext" original="validators.en.xlf">
         <body>
+            <trans-unit id="kwKBmBM">
+                <source>child.age_range</source>
+                <target>Un profil enfant est pour un enfant de %min% à %max% ans ; à 15 ans, il peut créer son propre compte.</target>
+            </trans-unit>
+            <trans-unit id="N0rSe8C">
+                <source>child.password_mismatch</source>
+                <target>Les deux mots de passe ne sont pas identiques.</target>
+            </trans-unit>
+            <trans-unit id="3ipO4hl">
+                <source>child.password_strength</source>
+                <target>Le mot de passe doit contenir une majuscule, une minuscule et un chiffre.</target>
+            </trans-unit>
+            <trans-unit id="vsnNyzJ">
+                <source>child.pseudo_format</source>
+                <target>Des lettres, des chiffres et des tirets seulement.</target>
+            </trans-unit>
+            <trans-unit id="o8oS.Rr">
+                <source>child.pseudo_taken</source>
+                <target>Ce pseudo est déjà pris, essayez-en un autre.</target>
+            </trans-unit>
             <trans-unit id=".FEManO">
                 <source>label.invalid_choice</source>
                 <target>Cette valeur doit être l'une des suivantes : %choices%</target>

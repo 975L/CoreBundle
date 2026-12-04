@@ -79,13 +79,20 @@ class LegalModelCustomizer
 
         $overrides = LegalModelRenderer::overridesByLocale((array) ($current['overrides'] ?? []));
         $overrides[$locale] = $localOverrides;
+        $extra = $this->submittedExtra($formData, (array) ($current['extra'] ?? []), $locale);
 
         return array_filter([
             'hidden' => $hidden,
-            'positions' => $this->reorderedScopes($units, $submitted),
+            'positions' => [...$this->reorderedScopes($units, $submitted), ...$this->extraPositions($current, $extra)],
             'overrides' => array_filter($overrides),
-            'extra' => $this->submittedExtra($formData, (array) ($current['extra'] ?? []), $locale),
+            'extra' => $extra,
         ]);
+    }
+
+    // The positions an added section was given (see LegalModelTools::customize()), kept while it stands: the screen ranks the bundle's units only, and saving it must not send a section placed first back to the end
+    private function extraPositions(array $current, array $extra): array
+    {
+        return array_intersect_key((array) ($current['positions'] ?? []), array_flip(array_column($extra, 'id')));
     }
 
     // The model's own units as the screen sends them back: what was hidden, what was rewritten, and where each was ranked

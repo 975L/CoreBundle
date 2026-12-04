@@ -1462,6 +1462,14 @@
                 <source>label.block_feature_bar_description</source>
                 <target>Row of short arguments (title + caption)</target>
             </trans-unit>
+            <trans-unit id="dgqasDb">
+                <source>label.block_file_drawer</source>
+                <target>File drawer</target>
+            </trans-unit>
+            <trans-unit id="A.rMeCw">
+                <source>label.block_file_drawer_description</source>
+                <target>A file to rename, which jumps to its place among the others sorted by name as a computer does</target>
+            </trans-unit>
             <trans-unit id="HukIExg">
                 <source>label.block_flex_column</source>
                 <target>Column</target>
@@ -1545,6 +1553,14 @@
             <trans-unit id="Ju.U9cR">
                 <source>label.block_map_description</source>
                 <target>A map of the places you list, each with its own marker</target>
+            </trans-unit>
+            <trans-unit id="uzoZNpQ">
+                <source>label.block_mind_map</source>
+                <target>Mind map</target>
+            </trans-unit>
+            <trans-unit id="s0Wp55w">
+                <source>label.block_mind_map_description</source>
+                <target>Ideas in a star around a centre, opened full screen on a click to zoom and move around, on a phone too</target>
             </trans-unit>
             <trans-unit id="zClb.Hs">
                 <source>label.block_portfolio_grid</source>
@@ -2417,6 +2433,62 @@
             <trans-unit id="DmcAvc0">
                 <source>label.file</source>
                 <target>File</target>
+            </trans-unit>
+            <trans-unit id="vOoAmjR">
+                <source>label.file_drawer_date</source>
+                <target>Date of the file</target>
+            </trans-unit>
+            <trans-unit id="Bl6EVZ1">
+                <source>label.file_drawer_date_help</source>
+                <target>Written YYYY-MM-DD: the new name has to start with it.</target>
+            </trans-unit>
+            <trans-unit id="UQjAsPI">
+                <source>label.file_drawer_date_placeholder</source>
+                <target>YYYY-MM-DD</target>
+            </trans-unit>
+            <trans-unit id="zZVUvRC">
+                <source>label.file_drawer_done</source>
+                <target>Well done: it went to its place, and its name follows the rules.</target>
+            </trans-unit>
+            <trans-unit id="Rw1adMD">
+                <source>label.file_drawer_files</source>
+                <target>Files already in the drawer</target>
+            </trans-unit>
+            <trans-unit id="Rd32FT2">
+                <source>label.file_drawer_files_help</source>
+                <target>One per line, already well named.</target>
+            </trans-unit>
+            <trans-unit id="BGxJWJo">
+                <source>label.file_drawer_hint_characters</source>
+                <target>Well placed! Now remove accents, spaces and punctuation.</target>
+            </trans-unit>
+            <trans-unit id="yvn3FZE">
+                <source>label.file_drawer_hint_date</source>
+                <target>Hint: start with the date, the year first.</target>
+            </trans-unit>
+            <trans-unit id="VYk9TIW">
+                <source>label.file_drawer_hint_extension</source>
+                <target>Keep the .%extension% extension at the end of the name.</target>
+            </trans-unit>
+            <trans-unit id=".loNjdX">
+                <source>label.file_drawer_instructions</source>
+                <target>Instructions</target>
+            </trans-unit>
+            <trans-unit id="4aEnc.i">
+                <source>label.file_drawer_list</source>
+                <target>The drawer, sorted by name</target>
+            </trans-unit>
+            <trans-unit id="JNI9BCz">
+                <source>label.file_drawer_name</source>
+                <target>File to rename</target>
+            </trans-unit>
+            <trans-unit id="SC41oYz">
+                <source>label.file_drawer_name_help</source>
+                <target>Its starting name, with its extension.</target>
+            </trans-unit>
+            <trans-unit id="uz5CmBl">
+                <source>label.file_drawer_rename</source>
+                <target>New name of %name%</target>
             </trans-unit>
             <trans-unit id="hYgYtv3">
                 <source>label.file_name</source>
@@ -3918,6 +3990,26 @@
                 <source>label.members_only_help</source>
                 <target>The file leaves its public address: only signed-in visitors can open it and see its thumbnail, anybody else sees a lock. No effect on anything but a PDF.</target>
             </trans-unit>
+            <trans-unit id="zsmR8I5">
+                <source>label.mind_map_branch</source>
+                <target>Branch</target>
+            </trans-unit>
+            <trans-unit id="mJYMFj2">
+                <source>label.mind_map_branches</source>
+                <target>Branches</target>
+            </trans-unit>
+            <trans-unit id="T.pCp.P">
+                <source>label.mind_map_leaves</source>
+                <target>Leaves</target>
+            </trans-unit>
+            <trans-unit id="A4g6vuE">
+                <source>label.mind_map_leaves_help</source>
+                <target>One per line, six at most.</target>
+            </trans-unit>
+            <trans-unit id="wU3iXUd">
+                <source>label.mind_map_root</source>
+                <target>Centre of the map</target>
+            </trans-unit>
             <trans-unit id="rfS8Ak_">
                 <source>label.mobile</source>
                 <target>Mobile</target>
@@ -5005,6 +5097,18 @@
             <trans-unit id="RSovaRz">
                 <source>label.yes</source>
                 <target>Yes</target>
+            </trans-unit>
+            <trans-unit id="nSM6J7t">
+                <source>label.zoom_in</source>
+                <target>Zoom in</target>
+            </trans-unit>
+            <trans-unit id="9s.buQq">
+                <source>label.zoom_out</source>
+                <target>Zoom out</target>
+            </trans-unit>
+            <trans-unit id="5tHZuYh">
+                <source>label.zoom_reset</source>
+                <target>Original size</target>
             </trans-unit>
             <trans-unit id="WLPk5w2">
                 <source>review.anonymous_author</source>

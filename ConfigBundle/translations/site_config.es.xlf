@@ -6,6 +6,10 @@
                 <source>description.app_connect_schemes</source>
                 <target>Esquema de URL de la aplicación móvil del sitio (por ejemplo «papacalin»), al que se devuelve el código de conexión de un miembro. Varios separados por comas. Dejar vacío si el sitio no tiene aplicación: la conexión de una aplicación se rechaza.</target>
             </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Un miembro crea desde su cuenta el perfil de sus hijos menores de 15 años (consentimiento parental, artículo 45 de la ley francesa de protección de datos): un seudónimo y una contraseña con los que el niño se conecta solo, en la página de acceso de niños.</target>
+            </trans-unit>
             <trans-unit id="ZwY3EOi">
                 <source>description.display_hosted_by</source>
                 <target>Lo que muestra el crédito «Hospedado por» en el pie de página: none, logo, name o logo-name</target>
@@ -325,6 +329,10 @@
             <trans-unit id="iiMWjku">
                 <source>label.app_connect_schemes</source>
                 <target>Esquemas de URL de las aplicaciones móviles</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Perfiles de niños</target>
             </trans-unit>
             <trans-unit id="xVF9T4p">
                 <source>label.display_hosted_by</source>

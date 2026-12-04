@@ -1,0 +1,53 @@
+{# A mind map drawn as a star, its centre in the middle and its branches around it (see MindMapLayout), opened over the page on a click to zoom and move around, a phone included (ui-mind-map-zoom) #}
+{% set branches = ui_mind_map_layout(branches|default([])) %}
+{% if branches is not empty %}
+    <section class="block-section mind-map" data-controller="ui-mind-map-zoom"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+        <div class="section-wrap">
+            {{ include('@c975LUi/components/Section/_head.html.twig', {title: title|default(''), eyebrow: ''}) }}
+            {% set labelId = 'mind-map-' ~ block.id|default('x') %}
+            <svg class="mind-map__star" data-action="click->ui-mind-map-zoom#open keydown.enter->ui-mind-map-zoom#open" tabindex="0" viewBox="-130 -30 1220 690" role="img" aria-labelledby="{{ labelId }}">
+                <title id="{{ labelId }}">{{ root|default('') }}</title>
+                {# Drawn in currentColor with fills written as attributes rather than classes, so a PDF engine that applies no stylesheet to an inline SVG (WeasyPrint) still draws it; on screen sass/_mind-map.scss repaints it from the theme #}
+                {# Each node numbered in reading order, a branch then its leaves, in data-order rather than a style attribute a nonced style-src drops, sass/_mind-map.scss turning it into --order for a site drawing the nodes one by one #}
+                {% set lineHeight = constant('c975L\\UiBundle\\Service\\MindMapLayout::LINE_HEIGHT') %}
+                {% set order = 0 %}
+                {% for branch in branches %}
+                    {% set order = order + 1 %}
+                    {% set branchOrder = order %}
+                    <g>
+                        <path class="mind-map__trunk mind-map__node" data-order="{{ branchOrder }}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M480 300 Q{{ (480 + branch.x) / 2 }} {{ 300 + (branch.y - 300) / 4 }} {{ branch.x }} {{ branch.y }}"/>
+                        {% for leaf in branch.leaves %}
+                            {% set order = order + 1 %}
+                            <g class="mind-map__node" data-order="{{ order }}">
+                                <path class="mind-map__twig" stroke="currentColor" stroke-width="3" opacity="0.6" d="M{{ branch.x }} {{ branch.y }} L{{ leaf.x }} {{ leaf.y }}"/>
+                                <circle class="mind-map__dot" fill="currentColor" cx="{{ leaf.x }}" cy="{{ leaf.y }}" r="6"/>
+                                <text class="mind-map__leaf" fill="#222" font-size="21" x="{{ leaf.textX }}" y="{{ leaf.textY }}" text-anchor="{{ leaf.anchor }}">{% for line in leaf.lines %}<tspan x="{{ leaf.textX }}"{% if not loop.first %} dy="{{ lineHeight }}"{% endif %}>{{ line }}</tspan>{% endfor %}</text>
+                            </g>
+                        {% endfor %}
+                        <g class="mind-map__node" data-order="{{ branchOrder }}">
+                            <rect class="mind-map__branch" fill="currentColor" x="{{ branch.x - 80 }}" y="{{ branch.y - 23 }}" width="160" height="46" rx="23"/>
+                            <text class="mind-map__branch-label" fill="#fff" font-size="19" font-weight="700" x="{{ branch.x }}" y="{{ branch.y + 7 }}" text-anchor="middle">{{ branch.label }}</text>
+                        </g>
+                    </g>
+                {% endfor %}
+                {# The centre as wide as its longest line, a long subject wrapped so its pill never reaches the branches beside it #}
+                {% set rootLines = ui_mind_map_root_lines(root|default('')) %}
+                {% set rootLineHeight = constant('c975L\\UiBundle\\Service\\MindMapLayout::ROOT_LINE_HEIGHT') %}
+                {% set rootWidth = max(240, max(rootLines|map(line => line|length)|merge([0])) * 15 + 56) %}
+                {% set rootHeight = 38 + rootLines|length * rootLineHeight %}
+                <rect class="mind-map__root" fill="#fff" stroke="currentColor" stroke-width="3" x="{{ 480 - rootWidth / 2 }}" y="{{ 300 - rootHeight / 2 }}" width="{{ rootWidth }}" height="{{ rootHeight }}" rx="34"/>
+                <text class="mind-map__root-label" fill="currentColor" font-size="26" x="480" y="{{ 309 - (rootLines|length - 1) * rootLineHeight / 2 }}" text-anchor="middle">{% for line in rootLines %}<tspan x="480"{% if not loop.first %} dy="{{ rootLineHeight }}"{% endif %}>{{ line }}</tspan>{% endfor %}</text>
+            </svg>
+            {# The star over the page, to zoom and move around: the controller copies the drawing in on the first opening #}
+            <dialog class="mind-map__dialog" data-ui-mind-map-zoom-target="dialog" aria-label="{{ root|default('') }}">
+                <div class="mind-map__tools">
+                    <button type="button" class="btn btn-secondary" data-action="ui-mind-map-zoom#zoomOut" aria-label="{{ 'label.zoom_out'|trans({}, 'ui') }}">−</button>
+                    <button type="button" class="btn btn-secondary" data-action="ui-mind-map-zoom#reset" aria-label="{{ 'label.zoom_reset'|trans({}, 'ui') }}">1:1</button>
+                    <button type="button" class="btn btn-secondary" data-action="ui-mind-map-zoom#zoomIn" aria-label="{{ 'label.zoom_in'|trans({}, 'ui') }}">+</button>
+                    <button type="button" class="btn btn-primary" data-action="ui-mind-map-zoom#close">{{ 'label.close'|trans({}, 'ui') }}</button>
+                </div>
+                <div class="mind-map__stage" data-ui-mind-map-zoom-target="stage" data-action="wheel->ui-mind-map-zoom#wheel pointerdown->ui-mind-map-zoom#down pointermove->ui-mind-map-zoom#move pointerup->ui-mind-map-zoom#up pointercancel->ui-mind-map-zoom#up"></div>
+            </dialog>
+        </div>
+    </section>
+{% endif %}

@@ -1,0 +1,105 @@
+// Mind map (templates/blocks/MindMap.html.twig): the star in --mind-map-color, the brand colour unless a site points it elsewhere
+.mind-map {
+    --mind-map-color: var(--primary-ink);
+}
+
+.mind-map__star {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--mind-map-color);
+    cursor: zoom-in;
+}
+
+// Each node's place in reading order as --order, read off the data-order the template writes since a nonced style-src drops a style attribute: eight branches of a centre and six leaves at most, for a site drawing the nodes one by one
+@for $order from 1 through 56 {
+    .mind-map__node[data-order="#{$order}"] {
+        --order: #{$order};
+    }
+}
+
+// The fills and fonts the template writes as attributes for a PDF engine, repainted from the theme on screen so they follow its fonts and its dark mode
+:is(.mind-map__star, .mind-map__stage) .mind-map__leaf,
+:is(.mind-map__star, .mind-map__stage) .mind-map__branch-label {
+    font-family: var(--font-family-body);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__leaf {
+    fill: var(--text);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__branch-label {
+    fill: var(--background);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__root {
+    fill: var(--background);
+}
+
+:is(.mind-map__star, .mind-map__stage) .mind-map__root-label {
+    fill: currentColor;
+    font-family: var(--font-family-title);
+    font-weight: var(--font-title-weight);
+}
+
+// The star over the page, filling the screen, zoomed and moved by the ui-mind-map-zoom controller
+.mind-map__dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--background);
+    color: var(--mind-map-color);
+}
+
+.mind-map__dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.mind-map__dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+// The buttons above the drawing, kept over it when it is zoomed under them
+.mind-map__tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--background);
+}
+
+.mind-map__tools .btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 48px;
+    margin: 0;
+}
+
+// The fingers move and pinch the drawing rather than the page
+.mind-map__stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+}
+
+.mind-map__stage svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    cursor: grab;
+}

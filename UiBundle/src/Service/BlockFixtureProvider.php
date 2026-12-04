@@ -390,6 +390,27 @@ class BlockFixtureProvider implements BlockFixtureProviderInterface
                     'columns' => 1,
                 ],
             ],
+            'mind_map' => [
+                '' => [
+                    'title' => 'Le titre de la carte',
+                    'root' => 'Le sujet au centre',
+                    'branches' => [
+                        ['label' => 'Première idée', 'leaves' => "Un détail\nUn autre détail"],
+                        ['label' => 'Deuxième idée', 'leaves' => "Un détail\nUn autre détail\nUn troisième"],
+                        ['label' => 'Troisième idée', 'leaves' => "Un détail\nUn autre détail"],
+                        ['label' => 'Quatrième idée', 'leaves' => "Un détail\nUn autre détail"],
+                    ],
+                ],
+            ],
+            'file_drawer' => [
+                '' => [
+                    'title' => 'Le tiroir qui se range tout seul',
+                    'instructions' => 'Le tiroir trie ses fichiers par nom. Renommez le fichier en mettant sa date en tête, et regardez-le sauter à sa place.',
+                    'files' => "2026-01-15-item-1.odt\n2026-03-02-item-2.ods\n2026-09-20-item-3.png\nitem-4.jpg",
+                    'name' => 'item 5 du 14 juillet 2026.jpg',
+                    'date' => '2026-07-14',
+                ],
+            ],
             'portfolio_grid' => [
                 'Par défaut' => [
                     'eyebrow' => 'Surtitre de la grille',

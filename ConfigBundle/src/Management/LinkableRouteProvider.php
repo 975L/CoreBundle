@@ -10,18 +10,21 @@
 
 namespace c975L\ConfigBundle\Management;
 
+use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\SiteLocales;
 
 // Exposes the backoffice dashboard's own route, so it can be picked as a SiteBundle Menu item (navbar/footer) - e.g. a small "Admin" link, and the member's own page. Access to either stays gated by its controller, the menu link is just a shortcut to it
 class LinkableRouteProvider implements LinkableRouteProviderInterface
 {
-    public function __construct(private readonly SiteLocales $siteLocales)
-    {
+    public function __construct(
+        private readonly SiteLocales $siteLocales,
+        private readonly ChildProfileLoader $childProfileLoader,
+    ) {
     }
 
     public function getLinkableRoutes(): array
     {
-        return [
+        $routes = [
             'management' => [
                 'label' => 'label.dashboard',
                 'translation_domain' => 'config',
@@ -33,5 +36,16 @@ class LinkableRouteProvider implements LinkableRouteProviderInterface
                 'locales' => $this->siteLocales->all(),
             ],
         ];
+
+        // The parent's page of their children's profiles, on a site offering them only (see ChildController)
+        if ($this->childProfileLoader->isEnabled()) {
+            $routes['config_children'] = [
+                'label' => 'label.children_title',
+                'translation_domain' => 'config',
+                'locales' => $this->siteLocales->all(),
+            ];
+        }
+
+        return $routes;
     }
 }

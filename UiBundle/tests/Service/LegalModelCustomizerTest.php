@@ -229,6 +229,21 @@ class LegalModelCustomizerTest extends TestCase
         $this->assertSame('one', $delta['extra'][0]['parent']);
     }
 
+    // Saving the screen keeps an added section where it was placed, and forgets the place of one removed
+    public function testAnAddedSectionKeepsItsPositionAcrossASave(): void
+    {
+        $customizer = $this->customizer(self::TEMPLATE);
+        $units = $customizer->units(self::MODEL, 'fr');
+        $current = [
+            'extra' => [['id' => 'item-1', 'parent' => '', 'title' => ['fr' => 'Ours'], 'content' => ['fr' => '<p>Added</p>']]],
+            'positions' => ['item-1' => -1, 'item-2' => -1],
+        ];
+
+        $delta = $customizer->toCustomization($customizer->toFormData($units, $current, 'fr'), $units, 'fr', $current);
+
+        $this->assertSame(['item-1' => -1], $delta['positions']);
+    }
+
     // A row pointing at a unit the model no longer has is dropped rather than stored against a dead identifier
     public function testRowsForVanishedUnitsAreDropped(): void
     {

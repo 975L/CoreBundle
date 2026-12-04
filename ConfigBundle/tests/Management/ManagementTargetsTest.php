@@ -16,6 +16,8 @@ use c975L\ConfigBundle\Management\ConfigShortcutProvider;
 use c975L\ConfigBundle\Management\LinkableRouteProvider;
 use c975L\ConfigBundle\Management\MenuProvider;
 use c975L\ConfigBundle\Management\SocialMenuProvider;
+use c975L\ConfigBundle\Repository\ChildRepository;
+use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\ConfigBundle\Test\ManagementTargetsTestCase;
@@ -33,7 +35,7 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
             new ConfigEssentialActionProvider($this->createConfigService(), $this->adminUrlGenerator()),
             new ConfigGuidedProjectProvider($this->adminUrlGenerator(), $this->createConfigService(), $this->urlGenerator(), new SiteLocales(['fr', 'en'], 'fr')),
             new SocialMenuProvider($this->createConfigService()),
-            new LinkableRouteProvider(new SiteLocales(['fr', 'en'], 'fr')),
+            new LinkableRouteProvider(new SiteLocales(['fr', 'en'], 'fr'), $this->childProfileLoader()),
         ];
     }
 
@@ -52,6 +54,15 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
         );
 
         return $configService;
+    }
+
+    // The children's profiles switched on, so that their page is offered as a menu target and checked to resolve
+    private function childProfileLoader(): ChildProfileLoader
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('getBool')->willReturn(true);
+
+        return new ChildProfileLoader($this->createStub(ChildRepository::class), $configService);
     }
 
     private function createTranslator(): TranslatorInterface

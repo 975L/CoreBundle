@@ -1,0 +1,8 @@
+{# The profiles of the member's children on their own page, a section given its "title" and "anchor_id" by AccountController (see ChildrenAccountProvider), linked to the screen managing them #}
+<section class="block-section account-children" id="{{ anchor_id }}">
+    <div class="section-wrap">
+        {{ include('@c975LUi/components/Section/_head.html.twig') }}
+        <p class="text">{{ children is empty ? 'text.children_none'|trans({}, 'config') : children|map(c => c.pseudo)|join(', ') }}</p>
+        <p><a class="btn btn-primary" href="{{ localized_path('config_children') }}">{{ 'label.children_manage'|trans({}, 'config') }}</a></p>
+    </div>
+</section>

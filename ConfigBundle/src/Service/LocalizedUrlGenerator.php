@@ -28,23 +28,23 @@ class LocalizedUrlGenerator
     ) {
     }
 
-    // The route's own url, or its localised twin's when there is one and the language being read answers for it: "$locales" names the languages the target really answers in, for a twin that exists but 404s where a row is not translated yet, and left null the twin is taken whenever it exists. "$locale" overrides the language being read
+    // The route's own url, or its localised twin's when there is one and the language being read answers for it: "$locales" names the languages the target really answers in, for a twin that exists but 404s where a row is not translated yet, and left null the twin is taken whenever it exists. "$locale" overrides the language being read, "$referenceType" gives an email its absolute url
     /**
      * @param array<string, mixed> $parameters
      * @param list<string>|null    $locales
      */
-    public function path(string $route, array $parameters = [], ?array $locales = null, ?string $locale = null): string
+    public function path(string $route, array $parameters = [], ?array $locales = null, ?string $locale = null, int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH): string
     {
         $locale = $this->readingLocale($locale);
         if (null === $locale || (null !== $locales && !\in_array($locale, $locales, true))) {
-            return $this->urlGenerator->generate($route, $parameters);
+            return $this->urlGenerator->generate($route, $parameters, $referenceType);
         }
 
         try {
-            return $this->urlGenerator->generate($route . self::LOCALIZED_SUFFIX, $parameters + ['_locale' => $locale]);
+            return $this->urlGenerator->generate($route . self::LOCALIZED_SUFFIX, $parameters + ['_locale' => $locale], $referenceType);
         } catch (RoutingExceptionInterface) {
             // No localised twin, or none answering for these parameters: the bare url is what this link has always been
-            return $this->urlGenerator->generate($route, $parameters);
+            return $this->urlGenerator->generate($route, $parameters, $referenceType);
         }
     }
 

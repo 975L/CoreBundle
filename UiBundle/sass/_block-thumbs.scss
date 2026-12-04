@@ -227,6 +227,78 @@
     }
 }
 
+/* Carte mentale: the centre in its pill, crossed by the branches running out to both sides */
+.ui-block-thumb--mind_map {
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+
+    .ui-block-thumb__media {
+        display: none;
+    }
+
+    .ui-block-thumb__title {
+        order: 1;
+        width: 40%;
+        height: .625rem;
+        border: 1px solid currentcolor;
+        border-radius: 1rem;
+        background: none;
+        opacity: .8;
+    }
+
+    .ui-block-thumb__line {
+        width: 90%;
+        height: 1px;
+        opacity: .5;
+    }
+
+    .ui-block-thumb__line + .ui-block-thumb__line {
+        order: 2;
+        margin-top: .25rem;
+    }
+
+    .ui-block-thumb__action {
+        display: none;
+    }
+}
+
+/* Tiroir à fichiers: a field to type the name in, then the files stacked, the one being renamed standing out */
+.ui-block-thumb--file_drawer {
+    justify-content: center;
+    gap: .1875rem;
+
+    .ui-block-thumb__media {
+        display: none;
+    }
+
+    .ui-block-thumb__title {
+        width: 50%;
+        height: .375rem;
+        border: 1px solid currentcolor;
+        border-radius: 2px;
+        background: none;
+    }
+
+    .ui-block-thumb__line {
+        height: .25rem;
+        border: 1px solid currentcolor;
+        background: none;
+    }
+
+    .ui-block-thumb__action {
+        display: block;
+        order: 1;
+        width: 100%;
+        height: .25rem;
+        opacity: .65;
+    }
+
+    .ui-block-thumb__line + .ui-block-thumb__line {
+        order: 2;
+    }
+}
+
 /* Étapes de méthode: numbered markers on the rule that runs through them */
 .ui-block-thumb--process_steps {
     .ui-block-thumb__title {
