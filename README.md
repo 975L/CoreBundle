@@ -140,13 +140,7 @@ A development machine's `vendor/` stays at the versions of its `composer.lock`, 
 bin/ci.sh
 ```
 
-Rector and PHPStan are pinned in `require-dev`, to the versions checked on every c975L bundle, so that a release of either can no longer break the CI of unchanged code. The other quality tools are not dependencies of the bundle: the CI installs them with `setup-php`, which always takes the latest release, where a development machine keeps whatever it installed the day it installed it. `bin/ci.sh` installs them fresh too, and prints the versions it ran with, Lizard included, taking a tool from `vendor/bin` when `require-dev` carries it, as `composer qa` does: a rule removed upstream since is otherwise still enforced here, and a rule added since is missed.
-
-A release of a pinned tool is tried before it is adopted, by naming the versions to replay the CI with:
-
-```bash
-QUALITY_TOOLS="rector/rector:2.9.3 phpstan/phpstan:2.3.8" bin/ci.sh
-```
+The quality tools themselves are not dependencies of the bundle — PHPStan aside, which `require-dev` carries for its deprecation rules: the CI installs them with `setup-php`, which always takes the latest release, where a development machine keeps whatever it installed the day it installed it. `bin/ci.sh` installs them fresh too, and prints the versions it ran with, Lizard included, taking a tool from `vendor/bin` when `require-dev` carries it, as `composer qa` does: a rule removed upstream since is otherwise still enforced here, and a rule added since is missed.
 
 ## Migrating from `c975l/config-bundle` / `c975l/ui-bundle`
 

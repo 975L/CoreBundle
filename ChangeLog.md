@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.112.0
+
+Sections added by providers drawn on pages holding no list of their own
+
+- Added `ui_page_sections(page, subject, after)` Twig function drawing the sections providers add at the slots a page names (05/12/2026)
+- Rector and PHPStan no longer pinned, the CI installing Rector in its latest release again (05/12/2026)
+- Same-page anchor replacing the address instead of pushing an entry, Turbo no longer restoring the next page under it on back (05/12/2026)
+
 ## v1.111.0
 
 Visitors report a problem on a page, a book or a film step

@@ -1,0 +1,8 @@
+{# One section a provider added to a page (see PageSectionRuntime): its anchor, its name, its sentence, then its own fragment with the thing the page shows and the variables the provider gave #}
+<section id="{{ section.anchor ?? section.key }}" class="toc-target block-section page-section page-section--{{ section.key }}">
+    <h2 class="page-section__title">{{ section.label }}</h2>
+    {% if section.intro %}
+        <p class="page-section__intro">{{ section.intro }}</p>
+    {% endif %}
+    {{ include(section.template, {subject: subject, section: section}|merge(section.context)) }}
+</section>

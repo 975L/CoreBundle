@@ -61,13 +61,23 @@ class ScrollButtonsControllerTest extends TestCase
         );
     }
 
-    // Every page carries a <base href>, against which a relative url resolves: pushing the hash alone left the address at the root of the site, path and query gone
-    public function testTheWholeAddressIsPushed(): void
+    // Every page carries a <base href>, against which a relative url resolves: writing the hash alone left the address at the root of the site, path and query gone
+    public function testTheWholeAddressIsWritten(): void
     {
         $controller = $this->read(self::CONTROLLER_JS);
 
-        $this->assertStringContainsString('history.pushState(null, "", url.href);', $controller);
-        $this->assertStringNotContainsString('history.pushState(null, "", url.hash);', $controller);
+        $this->assertStringContainsString('history.replaceState(history.state, "", url.href);', $controller);
+        $this->assertStringNotContainsString('url.hash);', $controller);
+    }
+
+    // An entry pushed without Turbo's state, gone back to from the next page, had Turbo cache that page under the anchored one: the story came back showing its game
+    public function testTheAnchorKeepsTurboStateAndPushesNoEntry(): void
+    {
+        $this->assertStringNotContainsString(
+            'history.pushState(',
+            $this->read(self::CONTROLLER_JS),
+            'The controller pushes an entry of its own again, without the state Turbo restores pages by.'
+        );
     }
 
     // A listing growing on scroll pushes the bottom of the page away from the scroll heading for it, and the button pulling down landed in the middle of it
