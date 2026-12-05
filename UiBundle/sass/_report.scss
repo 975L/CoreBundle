@@ -4,7 +4,9 @@
     font-size: var(--report-size, 0.875em);
 }
 
+// Set at the bottom right of the thing it is about, the opened form keeping the whole width
 .report-fold-summary {
+    text-align: end;
     cursor: pointer;
     color: var(--report-color, var(--bs-secondary-color, #6c757d));
 }

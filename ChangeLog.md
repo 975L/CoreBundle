@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.112.2
+
+Report link set at the bottom right of what it is about
+
+- "Report a problem" link aligned to the end of its line, the opened form keeping the whole width (05/12/2026)
+
 ## v1.112.1
 
 Report setting field no longer breaking the edit screen it sits on

@@ -5886,6 +5886,7 @@ a.pullDown.fade-out {
 }
 
 .report-fold-summary {
+  text-align: end;
   cursor: pointer;
   color: var(--report-color, var(--bs-secondary-color, #6c757d));
 }
