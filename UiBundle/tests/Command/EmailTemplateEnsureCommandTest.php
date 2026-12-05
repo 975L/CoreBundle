@@ -18,6 +18,8 @@ use c975L\UiBundle\Repository\EmailTemplateRepository;
 use c975L\UiBundle\Service\EmailTemplateFactory;
 use c975L\UiBundle\Service\FormSeeder;
 use c975L\UiBundle\Service\FormTranslator;
+use c975L\UiBundle\Service\ReportFormSeeder;
+use c975L\UiBundle\Service\ReviewFormSeeder;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -113,11 +115,14 @@ class EmailTemplateEnsureCommandTest extends TestCase
 
         $entityManager = $this->createStub(EntityManagerInterface::class);
 
+        $formSeeder = new FormSeeder($entityManager, $this->createStub(\c975L\UiBundle\Repository\FormRepository::class), $repository, new EmailTemplateFactory(), new FormTranslator(), 'fr');
         $tester = new CommandTester(new EmailTemplateEnsureCommand(
             $registry,
             $repository,
             $entityManager,
-            new FormSeeder($entityManager, $this->createStub(\c975L\UiBundle\Repository\FormRepository::class), $repository, new EmailTemplateFactory(), new FormTranslator(), 'fr'),
+            $formSeeder,
+            new ReportFormSeeder($formSeeder),
+            new ReviewFormSeeder($formSeeder),
             'fr'
         ));
         $tester->execute([]);

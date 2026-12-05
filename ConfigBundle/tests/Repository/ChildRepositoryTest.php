@@ -36,7 +36,7 @@ class ChildRepositoryTest extends TestCase
         $queryBuilder->expects($this->once())->method('leftJoin')->with('c.coParents', 'cp')->willReturnSelf();
         $queryBuilder->expects($this->once())->method('where')->with('c.parent = :parent OR cp = :parent')->willReturnSelf();
         $queryBuilder->expects($this->once())->method('setParameter')->with('parent', $parent)->willReturnSelf();
-        $queryBuilder->expects($this->once())->method('orderBy')->with('c.pseudo', 'ASC')->willReturnSelf();
+        $queryBuilder->expects($this->once())->method('orderBy')->with('c.pseudo', \SortDirection::Ascending)->willReturnSelf();
         $queryBuilder->method('getQuery')->willReturn($query);
 
         $repository = $this->createPartialMock(ChildRepository::class, ['createQueryBuilder']);

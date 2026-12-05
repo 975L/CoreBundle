@@ -145,49 +145,7 @@ class c975LUiBundle extends AbstractBundle
                 'sanitizers' => self::HTML_SANITIZERS,
             ],
             // The limiter every generic Form shares, declared here rather than left to the consuming app: a Form built in the back office has no dedicated service of its own to bind a named limiter to, and FormController takes "@?limiter.ui_form" optionally, so a site that never declared it served its public forms - registration and password reset among them - with no limit at all, and nothing said so. An app declaring its own "ui_form" still decides, its config being merged over this one. Unguarded on purpose: symfony/rate-limiter is a hard dependency of this package, and an app that strips it anyway must fail on an unknown "rate_limiter" key rather than quietly lose the protection again
-            'rate_limiter' => [
-                'ui_form' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 5,
-                    'interval' => '10 minutes',
-                ],
-                // The public vote route (see RatingController), declared here for the same reason: it is served by this bundle and no site wires anything for it. Roomier than the form's - correcting a score, then rating the next book, is ordinary browsing, whereas five contact e-mails in ten minutes is not
-                'ui_rating' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 30,
-                    'interval' => '10 minutes',
-                ],
-                // The wishlist's own routes (see FavoriteController), declared for the same reason. Roomier still than the vote's: putting five things aside, then coming back to the list, is one page of ordinary browsing
-                'ui_favorite' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 60,
-                    'interval' => '10 minutes',
-                ],
-                // The site search (see AiSearchController), per caller: a visitor asks a handful of questions, not one every ten seconds
-                'ui_ai_search' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 10,
-                    'interval' => '10 minutes',
-                ],
-                // And for the whole site, whatever the address: what bounds the bill of the site's own key when a crowd of addresses asks at once. A site expecting more raises it in its own config
-                'ui_ai_search_site' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'fixed_window',
-                    'limit' => 300,
-                    'interval' => '1 day',
-                ],
-                // The public review form (see ReviewController), declared for the same reason. Far tighter than the three above: writing a review is a rare, deliberate act, and three an hour from one caller is already more than anyone has to say
-                'ui_review' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 3,
-                    'interval' => '1 hour',
-                ],
-                // The acknowledgement a form sends to the address a visitor typed (see SendEmailFormAction), per address whoever types it: an address nobody proved to own is not sent more than a few a day
-                'ui_form_acknowledgement' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'fixed_window',
-                    'limit' => 3,
-                    'interval' => '1 day',
-                ],
-            ],
+            'rate_limiter' => self::rateLimiters($testEnvironment),
         ]);
 
         // The admin form themes are NOT registered here: EasyAdmin renders every CRUD form with "... only", which ignores this config entirely (see FormThemeProviderInterface) - they are instead contributed to FormThemeRegistry via UiFormThemeProvider and picked up by ConfigBundle's DashboardController::configureCrud(). CaptchaType only ever appears in public forms, which are rendered by plain Twig, so the app-wide config is the right place for it (and what karser/karser-recaptcha3-bundle did for the widget this one replaces)
@@ -254,5 +212,63 @@ class c975LUiBundle extends AbstractBundle
     public function getPath(): string
     {
         return \dirname(__DIR__);
+    }
+
+    // The limiters of the public routes this bundle serves, lifted under "test" where a functional suite drives its whole run from one address
+    /** @return array<string, array{policy: string, limit: int, interval: string}> */
+    private static function rateLimiters(bool $testEnvironment): array
+    {
+        $sliding = $testEnvironment ? 'no_limit' : 'sliding_window';
+        $fixed = $testEnvironment ? 'no_limit' : 'fixed_window';
+
+        return [
+            'ui_form' => [
+                'policy' => $sliding,
+                'limit' => 5,
+                'interval' => '10 minutes',
+            ],
+            // The public vote route (see RatingController), declared here for the same reason: it is served by this bundle and no site wires anything for it. Roomier than the form's - correcting a score, then rating the next book, is ordinary browsing, whereas five contact e-mails in ten minutes is not
+            'ui_rating' => [
+                'policy' => $sliding,
+                'limit' => 30,
+                'interval' => '10 minutes',
+            ],
+            // The wishlist's own routes (see FavoriteController), declared for the same reason. Roomier still than the vote's: putting five things aside, then coming back to the list, is one page of ordinary browsing
+            'ui_favorite' => [
+                'policy' => $sliding,
+                'limit' => 60,
+                'interval' => '10 minutes',
+            ],
+            // The site search (see AiSearchController), per caller: a visitor asks a handful of questions, not one every ten seconds
+            'ui_ai_search' => [
+                'policy' => $sliding,
+                'limit' => 10,
+                'interval' => '10 minutes',
+            ],
+            // And for the whole site, whatever the address: what bounds the bill of the site's own key when a crowd of addresses asks at once. A site expecting more raises it in its own config
+            'ui_ai_search_site' => [
+                'policy' => $fixed,
+                'limit' => 300,
+                'interval' => '1 day',
+            ],
+            // The public review form (see ReviewController), declared for the same reason. Far tighter than the three above: writing a review is a rare, deliberate act, and three an hour from one caller is already more than anyone has to say
+            'ui_review' => [
+                'policy' => $sliding,
+                'limit' => 3,
+                'interval' => '1 hour',
+            ],
+            // The public report form (see ReportController), declared for the same reason. A little roomier than the review's: a visitor reading a whole film may stop at several steps
+            'ui_report' => [
+                'policy' => $sliding,
+                'limit' => 5,
+                'interval' => '1 hour',
+            ],
+            // The acknowledgement a form sends to the address a visitor typed (see SendEmailFormAction), per address whoever types it: an address nobody proved to own is not sent more than a few a day
+            'ui_form_acknowledgement' => [
+                'policy' => $fixed,
+                'limit' => 3,
+                'interval' => '1 day',
+            ],
+        ];
     }
 }

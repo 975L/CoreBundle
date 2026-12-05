@@ -1,5 +1,25 @@
 # ChangeLog
 
+## v1.111.0
+
+Visitors report a problem on a page, a book or a film step
+
+- `Contract\ReportTargetProviderInterface`, a bundle offering its kinds of things to visitors' reports, each open or closed by default (04/12/2026)
+- `ui_report()` Twig function, a discreet "report a problem" fold under a thing or one of its steps, its form fetched on opening (04/12/2026)
+- `ui_report_new` route serving the seeded `report` form, editable at the back office, with honeypot, captcha and `ui_report` rate limiter, the report sent to the site by e-mail (04/12/2026)
+- `FormSubmissionLabeller`, a submission read as label and value, shared by `SendEmailFormAction` and the reports (04/12/2026)
+- `FormSeeder` takes an optional field, and the form block no longer offers a form with neither action nor outputs (04/12/2026)
+- `ui-enable-reports` setting and `ReportSettingCrudController`, reports opened or closed by kind of thing and thing by thing (04/12/2026)
+- `review` form seeded and editable at the back office, read by `ReviewType` with the captcha, fields added by the administrator going to the site's notification (04/12/2026)
+- `ReportStateField`, a thing's own report level on its back-office edit screen (04/12/2026)
+- `ReportCrudController`, the reports received read and deleted, purged after a year by `c975l:ui:report:purge` (04/12/2026)
+- `/status/reports` route, the reports handed to a console behind the site's status key (04/12/2026)
+- `ui_report_list`, `ui_report_settings` and `ui_report_setting_edit` MCP tools (04/12/2026)
+- `Security\StatusKeyGuard`, the status key check shared by the status report and the reports (04/12/2026)
+- `VideoIframeType` completing an address typed without its scheme with `https://` (04/12/2026)
+- `Contract\PageSectionProviderInterface` and `PageSectionRegistry`, a section of one's own added to another bundle's display page, thing by thing (04/12/2026)
+- Rector 2.9.3 and PHPStan 2.4.0 pinned in require-dev (04/12/2026)
+
 ## v1.110.1
 
 Rector and PHPStan pinned, mind map colour in the scaffolded theme

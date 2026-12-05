@@ -11,10 +11,12 @@
 namespace c975L\UiBundle\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\UiBundle\Entity\Form;
 use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Enum\ReviewStatus;
 use c975L\UiBundle\Registry\ReviewReplyRegistry;
 use c975L\UiBundle\Registry\ReviewVerifierRegistry;
+use c975L\UiBundle\Repository\FormRepository;
 use c975L\UiBundle\Repository\ReviewRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -32,6 +34,8 @@ class ReviewService
         private readonly EntityManagerInterface $entityManager,
         private readonly ConfigServiceInterface $configService,
         private readonly ReviewNotifier $reviewNotifier,
+        private readonly FormRepository $formRepository,
+        private readonly FormSubmissionLabeller $labeller,
         // Optional so an app wiring this by hand keeps working - without it, no address is proven and no review is verified
         private readonly ?CurrentAccountAddress $currentAccountAddress = null,
     ) {
@@ -44,8 +48,43 @@ class ReviewService
             && $this->configService->getBool($this->configService->get('ui-enable-reviews'));
     }
 
+    // The review form the visitors fill (see ReviewFormSeeder), null when it is missing or switched off, the fold and its route then offering nothing to write
+    public function form(): ?Form
+    {
+        return $this->formRepository->findEnabledByName(ReviewFormSeeder::FORM_NAME);
+    }
+
+    // Stores what a visitor typed in the review form: the three fields a review reads, every field an administrator added going to the site in the notification, never published
+    public function submitForm(Review $review, Form $form, array $data): void
+    {
+        $review
+            ->setAuthorName(self::text($data[ReviewFormSeeder::NAME_FIELD] ?? null))
+            ->setAuthorEmail(self::text($data[ReviewFormSeeder::EMAIL_FIELD] ?? null))
+            ->setComment(self::text($data[ReviewFormSeeder::COMMENT_FIELD] ?? null))
+            ->setRating(\is_int($data['rating'] ?? null) ? $data['rating'] : null)
+        ;
+
+        $extra = [];
+        foreach ($this->labeller->labelledFields($form, $data, [ReviewFormSeeder::NAME_FIELD, ReviewFormSeeder::EMAIL_FIELD, ReviewFormSeeder::COMMENT_FIELD]) as $label => $value) {
+            if (\is_scalar($value) && '' !== trim((string) $value)) {
+                $extra[$label] = trim((string) $value);
+            }
+        }
+
+        $this->submit($review, $extra);
+    }
+
+    // A submitted value as the column keeps it, trimmed, null when nothing was typed
+    private static function text(mixed $value): ?string
+    {
+        $value = \is_scalar($value) ? trim((string) $value) : '';
+
+        return '' === $value ? null : $value;
+    }
+
     // Stores what a visitor just wrote, born pending and vouched for by nobody but a verifier whatever the form sent. Verified is a snapshot settled here once, an order archived later must not un-verify a review, and only for the address of the account signing it, anyone being able to type a customer's
-    public function submit(Review $review): void
+    /** @param array<string, string> $extra the fields an administrator added to the form, label => value, told to the site and never stored */
+    public function submit(Review $review, array $extra = []): void
     {
         $review
             ->setSource(Review::SOURCE_SITE)
@@ -59,7 +98,7 @@ class ReviewService
         $this->entityManager->flush();
 
         // After the flush and its result ignored: what the visitor wrote is stored whatever the mailer answers, and a site with no "email-to" seeded still collects reviews
-        $this->reviewNotifier->notify($review);
+        $this->reviewNotifier->notify($review, $extra);
     }
 
     // A moderator's decision on a review written here, the moderation screen and the agents alike: its status written, then its score put into the owner's average or taken back out

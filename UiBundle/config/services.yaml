@@ -74,6 +74,11 @@ services:
         arguments:
             $reviewLimiterFactory: '@?limiter.ui_review'
 
+    # Same reading again for the public report form
+    c975L\UiBundle\Controller\ReportController:
+        arguments:
+            $reportLimiterFactory: '@?limiter.ui_report'
+
     # Same reading for the acknowledgement a form sends to the address a visitor typed, counted per address rather than per caller
     c975L\UiBundle\Service\SendEmailFormAction:
         arguments:

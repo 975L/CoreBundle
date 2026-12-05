@@ -23,4 +23,12 @@ class FormRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Form::class);
     }
+
+    // The form of that name when it exists and is switched on, as the forms served by a route of their own read theirs (reports, reviews)
+    public function findEnabledByName(string $name): ?Form
+    {
+        $form = $this->findOneBy(['name' => $name]);
+
+        return null !== $form && $form->isEnabled() ? $form : null;
+    }
 }

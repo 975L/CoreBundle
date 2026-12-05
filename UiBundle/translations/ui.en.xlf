@@ -106,6 +106,14 @@
                 <source>description.guided_project_ui_pwa_setup</source>
                 <target>Make the site installable on a phone or a computer, with no store involved.</target>
             </trans-unit>
+            <trans-unit id="slhw3eP">
+                <source>description.guided_project_ui_report</source>
+                <target>The problems visitors reported, with the page and step concerned.</target>
+            </trans-unit>
+            <trans-unit id="B5sabHW">
+                <source>description.guided_project_ui_report_setting</source>
+                <target>Choose where the "Report a problem" link shows: by type of page, or page by page.</target>
+            </trans-unit>
             <trans-unit id="m0_DD2W">
                 <source>description.guided_project_ui_review</source>
                 <target>Publish, turn down, hide or answer what your readers wrote — and what the platforms sent back.</target>
@@ -541,6 +549,22 @@
             <trans-unit id=".P5FcW.">
                 <source>description.guided_step_ui_pwa_setup_value</source>
                 <target>Tick it to switch it on.</target>
+            </trans-unit>
+            <trans-unit id="T8VoJ5d">
+                <source>description.guided_step_ui_report_detail</source>
+                <target>The whole message, the address left for an answer and the link to the page concerned.</target>
+            </trans-unit>
+            <trans-unit id="9AOxdfL">
+                <source>description.guided_step_ui_report_list</source>
+                <target>The latest first, with what they are about and the start of the message.</target>
+            </trans-unit>
+            <trans-unit id="JkHzRTA">
+                <source>description.guided_step_ui_report_setting_new</source>
+                <target>Pick a type, leave the item empty for the whole type or give the id of one page, then allow or close reports.</target>
+            </trans-unit>
+            <trans-unit id="xxE7nrg">
+                <source>description.guided_step_ui_report_settings</source>
+                <target>Once the "Visitors' reports" setting is on, every type is open to reports, unless a row here says otherwise.</target>
             </trans-unit>
             <trans-unit id="aCD7FM2">
                 <source>description.guided_step_ui_review_decide</source>
@@ -2870,6 +2894,14 @@
                 <source>label.guided_project_ui_pwa_setup</source>
                 <target>Make the site installable</target>
             </trans-unit>
+            <trans-unit id="UaHxMtA">
+                <source>label.guided_project_ui_report</source>
+                <target>Read the visitors' reports</target>
+            </trans-unit>
+            <trans-unit id="cB3m3mR">
+                <source>label.guided_project_ui_report_setting</source>
+                <target>Let visitors report a problem</target>
+            </trans-unit>
             <trans-unit id="PyQTwnL">
                 <source>label.guided_project_ui_review</source>
                 <target>Moderate the reviews</target>
@@ -3374,6 +3406,22 @@
                 <source>label.guided_step_ui_pwa_setup_value</source>
                 <target>Switch it on</target>
             </trans-unit>
+            <trans-unit id="fO6_6N_">
+                <source>label.guided_step_ui_report_detail</source>
+                <target>Read a report</target>
+            </trans-unit>
+            <trans-unit id="ozGLhE9">
+                <source>label.guided_step_ui_report_list</source>
+                <target>Open the reports received</target>
+            </trans-unit>
+            <trans-unit id="x_hjTmO">
+                <source>label.guided_step_ui_report_setting_new</source>
+                <target>Add a setting</target>
+            </trans-unit>
+            <trans-unit id="07L4Akn">
+                <source>label.guided_step_ui_report_settings</source>
+                <target>Open the report settings</target>
+            </trans-unit>
             <trans-unit id="s83P7sF">
                 <source>label.guided_step_ui_review_decide</source>
                 <target>Publish it, or turn it down</target>
@@ -3637,6 +3685,14 @@
             <trans-unit id="Rj7vT.7">
                 <source>label.info_media</source>
                 <target>All uploaded media (pages, blocks, site graphics). Edit a media's caption, alt text or credits; site-wide graphics (favicon, logo...) stay read-only here and are managed from Site graphics.</target>
+            </trans-unit>
+            <trans-unit id="T1ubdJt">
+                <source>label.info_report_settings</source>
+                <target>Where visitors may report a problem. A type or an item with no row follows the level above; the main switch is the "Visitors' reports" setting.</target>
+            </trans-unit>
+            <trans-unit id="i4bnwrx">
+                <source>label.info_reports</source>
+                <target>The problems visitors reported on the site, with the page and step concerned. Each one was also sent by e-mail; they are deleted after a year.</target>
             </trans-unit>
             <trans-unit id="zkQpL1I">
                 <source>label.info_reviews</source>
@@ -4390,6 +4446,118 @@
                 <source>label.region</source>
                 <target>Region / county</target>
             </trans-unit>
+            <trans-unit id="teZ3V.F">
+                <source>label.report</source>
+                <target>Report</target>
+            </trans-unit>
+            <trans-unit id="OhxMqSI">
+                <source>label.report_created_at</source>
+                <target>Received on</target>
+            </trans-unit>
+            <trans-unit id="6qgVzkX">
+                <source>label.report_email</source>
+                <target>E-mail</target>
+            </trans-unit>
+            <trans-unit id="bWeBxuW">
+                <source>label.report_form_error</source>
+                <target>The form could not be loaded. Open it again to retry.</target>
+            </trans-unit>
+            <trans-unit id="VXRXFXS">
+                <source>label.report_form_title</source>
+                <target>Report a problem: %name%</target>
+            </trans-unit>
+            <trans-unit id="0BR0.n3">
+                <source>label.report_form_where</source>
+                <target>Step concerned: %where%</target>
+            </trans-unit>
+            <trans-unit id="hWOcjjJ">
+                <source>label.report_label</source>
+                <target>About</target>
+            </trans-unit>
+            <trans-unit id="4HCy.QS">
+                <source>label.report_locale</source>
+                <target>Language</target>
+            </trans-unit>
+            <trans-unit id="jBNq8yv">
+                <source>label.report_message</source>
+                <target>Message</target>
+            </trans-unit>
+            <trans-unit id="GgV3DE2">
+                <source>label.report_problem</source>
+                <target>Report a problem</target>
+            </trans-unit>
+            <trans-unit id="Fukn.mS">
+                <source>label.report_problem_step</source>
+                <target>Report a problem with this step</target>
+            </trans-unit>
+            <trans-unit id="n2G4XdO">
+                <source>label.report_setting</source>
+                <target>Report setting</target>
+            </trans-unit>
+            <trans-unit id="oO8Fl8N">
+                <source>label.report_setting_enabled</source>
+                <target>Reports allowed</target>
+            </trans-unit>
+            <trans-unit id="oRQDZoz">
+                <source>label.report_setting_key</source>
+                <target>Item</target>
+            </trans-unit>
+            <trans-unit id="3A5pcrX">
+                <source>label.report_setting_key_help</source>
+                <target>The id or slug of one item. Leave empty to set the whole type.</target>
+            </trans-unit>
+            <trans-unit id="ps7DE0B">
+                <source>label.report_setting_type</source>
+                <target>Type</target>
+            </trans-unit>
+            <trans-unit id="1TlrJpC">
+                <source>label.report_setting_whole_type</source>
+                <target>Whole type</target>
+            </trans-unit>
+            <trans-unit id="Z6A5Bwz">
+                <source>label.report_settings</source>
+                <target>Report settings</target>
+            </trans-unit>
+            <trans-unit id="P3DEf02">
+                <source>label.report_state</source>
+                <target>Report a problem</target>
+            </trans-unit>
+            <trans-unit id="7ylhNbd">
+                <source>label.report_state_help</source>
+                <target>The "Report a problem" link under this item: as the general setting of its type says, or forced here.</target>
+            </trans-unit>
+            <trans-unit id="Yw79Q2o">
+                <source>label.report_state_inherit</source>
+                <target>As the general setting (%state%)</target>
+            </trans-unit>
+            <trans-unit id="6pDV5TI">
+                <source>label.report_state_off</source>
+                <target>Not offered</target>
+            </trans-unit>
+            <trans-unit id="MNVxi6E">
+                <source>label.report_state_on</source>
+                <target>Offered</target>
+            </trans-unit>
+            <trans-unit id="FhgBgJW">
+                <source>label.report_submitted_notification</source>
+                <target>New report</target>
+            </trans-unit>
+            <trans-unit id="fDkSyA.">
+                <source>label.report_url</source>
+                <target>Page</target>
+            </trans-unit>
+            <trans-unit id="wKLpIWD">
+                <source>label.report_view_on_site</source>
+                <target>View the page</target>
+            </trans-unit>
+            <trans-unit id="fDp9xtj">
+                <source>label.report_where</source>
+                <target>Step</target>
+            </trans-unit>
+            <trans-unit id="6HHjm3r">
+                <source>label.reports</source>
+                <target>Reports</target>
+            </trans-unit>
             <trans-unit id="_iSWIYI">
                 <source>label.restricted</source>
                 <target>Restricted</target>
@@ -4414,18 +4582,6 @@
                 <source>label.review_displayed</source>
                 <target>Displayed</target>
             </trans-unit>
-            <trans-unit id="FyZPljX">
-                <source>label.review_form_comment</source>
-                <target>Your review</target>
-            </trans-unit>
-            <trans-unit id="JOiqYxH">
-                <source>label.review_form_email</source>
-                <target>Your e-mail</target>
-            </trans-unit>
-            <trans-unit id="m.D_ui7">
-                <source>label.review_form_email_help</source>
-                <target>Never displayed: it is only used to answer you.</target>
-            </trans-unit>
             <trans-unit id="UYY05R8">
                 <source>label.review_form_error</source>
                 <target>The form could not be loaded. Use the link above.</target>
@@ -4438,10 +4594,6 @@
                 <source>label.review_form_moderation_notice</source>
                 <target>Every review is approved before it is published, then shown with its date. A review is marked "verified" when it is written from a signed-in account whose e-mail matches a purchase. No review is paid for, and a review is only turned down when it is abusive, off topic or plainly false - never for being unfavourable.</target>
             </trans-unit>
-            <trans-unit id="MceC1MW">
-                <source>label.review_form_name</source>
-                <target>Your name</target>
-            </trans-unit>
             <trans-unit id="b3bJ_Xc">
                 <source>label.review_form_rating</source>
                 <target>Your rating</target>
@@ -4449,10 +4601,6 @@
             <trans-unit id="6SRcZW8">
                 <source>label.review_form_rating_none</source>
                 <target>No rating</target>
-            </trans-unit>
-            <trans-unit id="EDbGxsf">
-                <source>label.review_form_submit</source>
-                <target>Send my review</target>
             </trans-unit>
             <trans-unit id="pfnCf5f">
                 <source>label.review_form_submit_link</source>
@@ -5205,6 +5353,21 @@
             <trans-unit id="4__qeS6">
                 <source>text.pwa_ios_install</source>
                 <target>In Safari, tap the Share button, then “Add to Home Screen”.</target>
+            </trans-unit>
+            <trans-unit id="audxeD6">
+                <source>text.report_submitted</source>
+                <target>Thank you, your report has been sent.</target>
+            </trans-unit>
+            <trans-unit id="JK8oe_1">
+                <source>text.report_submitted_notification</source>
+                <target>A visitor has just reported a problem.
+
+About: %label%
+Step: %where%
+Page: %url%
+E-mail: %email%
+
+%message%</target>
             </trans-unit>
             <trans-unit id="JdqcjEg">
                 <source>text.review_submitted</source>

@@ -510,6 +510,22 @@
                 <source>narration.guided_step_ui_pwa_setup_value</source>
                 <target>Tick this box to switch it on.</target>
             </trans-unit>
+            <trans-unit id="wvzr8g8">
+                <source>narration.guided_step_ui_report_detail</source>
+                <target>Open a report to read the whole message and go and see the page concerned.</target>
+            </trans-unit>
+            <trans-unit id="aEO6486">
+                <source>narration.guided_step_ui_report_list</source>
+                <target>Here are the reports received, the latest first.</target>
+            </trans-unit>
+            <trans-unit id="lg8aiYe">
+                <source>narration.guided_step_ui_report_setting_new</source>
+                <target>Add a row to close a whole type, or to open or close a single page.</target>
+            </trans-unit>
+            <trans-unit id="AwVFvTm">
+                <source>narration.guided_step_ui_report_settings</source>
+                <target>The panel takes you to the report settings. With no row, every type follows the site's main switch.</target>
+            </trans-unit>
             <trans-unit id="lv5yC9T">
                 <source>narration.guided_step_ui_review_decide</source>
                 <target>Back in the list, here are the two buttons this screen exists for: the tick on its row publishes the review, the cross turns it down.</target>
@@ -613,6 +629,14 @@
             <trans-unit id="Lq2heTn">
                 <source>narration.media_library</source>
                 <target>"Media library" gathers every uploaded picture, wherever it came from. The caption, the alternative text and the credits are written there once for every page using them.</target>
+            </trans-unit>
+            <trans-unit id="crVtWv4">
+                <source>narration.report_settings</source>
+                <target>Here you choose where visitors may report a problem: by type of page, or page by page.</target>
+            </trans-unit>
+            <trans-unit id="uEPh5rf">
+                <source>narration.reports</source>
+                <target>"Reports" gathers the problems visitors reported on a page, a book or a step of a film. Each one was also sent to you by e-mail.</target>
             </trans-unit>
             <trans-unit id="UkAKU5V">
                 <source>narration.reviews</source>

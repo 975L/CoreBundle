@@ -33,7 +33,8 @@ class ReviewNotifier
     }
 
     // Returns false when EmailService could not send it (no "email-from"/"email-to" seeded, mailer down) - a review is never worth failing over a notification its author knows nothing about, so the caller is free to ignore the result
-    public function notify(Review $review): bool
+    /** @param array<string, string> $extra the fields an administrator added to the review form, label => value, listed after the review */
+    public function notify(Review $review, array $extra = []): bool
     {
         return $this->emailService->send(new EmailSendRequest(
             subject: $this->subject(),
@@ -48,7 +49,7 @@ class ReviewNotifier
                 ],
                 'ui',
                 $this->defaultLocale,
-            ),
+            ) . self::extraLines($extra),
         ));
     }
 
@@ -59,6 +60,18 @@ class ReviewNotifier
         $siteName = (string) $this->configService->get('site-name');
 
         return '' === $siteName ? $label : $siteName . ' - ' . $label;
+    }
+
+    // The added fields, one per line after the text, nothing when the form has none
+    /** @param array<string, string> $extra */
+    private static function extraLines(array $extra): string
+    {
+        $lines = '';
+        foreach ($extra as $label => $value) {
+            $lines .= "\n" . $label . ': ' . $value;
+        }
+
+        return '' === $lines ? '' : "\n" . $lines;
     }
 
     private function excerpt(Review $review): string

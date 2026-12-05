@@ -58,6 +58,14 @@ class VideoIframeTypeTest extends TestCase
         $this->assertFalse($added['description']['required']);
     }
 
+    // An address typed without its scheme gets https, an http frame being blocked on an https page
+    public function testSrcDefaultsToHttps(): void
+    {
+        $added = $this->buildAddedFields();
+
+        $this->assertSame('https', $added['src']['default_protocol']);
+    }
+
     public function testNoCookieIsOptional(): void
     {
         $added = $this->buildAddedFields();

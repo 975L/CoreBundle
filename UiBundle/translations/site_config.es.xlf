@@ -166,6 +166,10 @@
                 <source>description.ui_domain_verifications</source>
                 <target>Etiquetas de propiedad que piden servicios de terceros (Pinterest, Meta, Bing…), en formato nombre=valor, varias separadas por comas, por ejemplo p:domain_verify=abc123. Cada una se publica como etiqueta meta en todas las páginas. Google se verifica mejor con un registro DNS, que cubre todo el dominio</target>
             </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Muestra el enlace «Informar de un problema» bajo las páginas, libros y pasos de películas que los ajustes de los avisos dejan abiertos. Cada aviso se envía por correo y se guarda un año. Dejar en false para no recibir ninguno.</target>
+            </trans-unit>
             <trans-unit id="5gWmNrB">
                 <source>description.ui_enable_reviews</source>
                 <target>Permite a los visitantes dejar una opinión y muestra las publicadas. El menú de moderación sigue disponible en todos los casos. Dejar en false mientras no se esperen opiniones.</target>
@@ -409,6 +413,10 @@
             <trans-unit id="XUOOvjg">
                 <source>label.ui_domain_verifications</source>
                 <target>Verificaciones de dominio</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Avisos de los visitantes</target>
             </trans-unit>
             <trans-unit id="xJvR5pw">
                 <source>label.ui_enable_reviews</source>

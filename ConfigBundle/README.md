@@ -2808,6 +2808,8 @@ It is meant for whoever maintains **several** sites: one console asking each of 
 | --- | --- |
 | `site-status-key` | Shared key a caller must present in the `X-Status-Key` header. Stored as a sensitive value. At least 32 characters, e.g. `openssl rand -hex 32` — below that, and empty (the default), the site answers nobody. |
 
+The same key and header open `/status/reports`, the visitors' reports UiBundle hands to a console (see `Security\StatusKeyGuard`, the one check both routes share).
+
 The key is read online, not merely presented in an outgoing report: a short one is guessable against a route that says nothing but 200 or 404. Rather than accept a weak key, anything under 32 characters is treated as **no key at all**, so a site configured with `abc` answers nobody instead of answering whoever tries a dictionary. Refusals are logged as warnings with the caller's IP, which is what a `fail2ban` jail or a supervision rule can act on.
 
 This route is declared by attribute, so the app has to import the bundle's controllers — an app that has never had a routed controller from ConfigBundle gets a 404 until it does:
@@ -2819,7 +2821,7 @@ c975l_config:
     type: attribute
 ```
 
-An app whose `access_control` covers more than `^/management` — a catch-all `^/` rule, say — also has to let the route through with `- { path: ^/status/report$, roles: PUBLIC_ACCESS }`, or its callers meet a login redirect, which says the url exists where a 404 would not.
+An app whose `access_control` covers more than `^/management` — a catch-all `^/` rule, say — also has to let the routes through with `- { path: ^/status/reports?$, roles: PUBLIC_ACCESS }`, or its callers meet a login redirect, which says the url exists where a 404 would not.
 
 ```bash
 # Read it as a console would

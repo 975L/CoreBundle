@@ -47,6 +47,7 @@ class CodeRulesTest extends CodeRulesTestCase
                 'management/legal_model_customize.html.twig: drifted[unit.id].html|raw' => 'The html of a legal model unit rendered by the bundle\'s own Twig template, never typed by an admin',
             ],
             self::BULK_QUERY => [
+                'c975L\UiBundle\Repository\ReportRepository::deleteOlderThan' => 'The visitors\' reports are read live on the back office and by the console, never cached',
                 'c975L\UiBundle\Repository\AiSearchAnswerRepository::deleteNotAskedSince' => 'Stored answers are read live for each question, never cached',
                 'c975L\UiBundle\Repository\FavoriteRepository::moveHolder' => 'Favorites belong to a visitor, which no cached fragment depends on',
                 'c975L\UiBundle\Repository\FavoriteRepository::deleteForOwners' => 'Favorites belong to a visitor, which no cached fragment depends on',

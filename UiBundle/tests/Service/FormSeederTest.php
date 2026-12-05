@@ -62,6 +62,15 @@ class FormSeederTest extends TestCase
         $this->assertSame([0, 1], array_map(static fn (FormField $f): int => $f->getPosition(), $fields));
     }
 
+    // A field is required unless its definition says otherwise, as an address asked only for an answer
+    public function testEnsureFormSeedsAnOptionalField(): void
+    {
+        $this->seeder('en')->ensureForm('contact', ['en' => ['email' => ['email', 'Your e-mail', null, false], 'message' => ['textarea', 'Your message', null]]]);
+
+        $required = array_map(static fn (FormField $f): bool => $f->isRequired(), $this->onlyPersisted(Form::class)->getFields()->toArray());
+        $this->assertSame([false, true], $required);
+    }
+
     // Form::$name is unique site-wide, so there is one "contact" Form, seeded in kernel.default_locale
     public function testEnsureFormSeedsTheLabelsOfTheDefaultLocale(): void
     {

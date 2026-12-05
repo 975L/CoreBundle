@@ -1,0 +1,11 @@
+{# The report form on its own, rendered inside report/new.html.twig and served alone to the fold under the thing reported (see ReportController::new()); its fields, button and notes those of the seeded "report" Form #}
+{% trans_default_domain 'ui' %}
+{% if target.where is not null %}
+    <p class="text text-muted">{{ 'label.report_form_where'|trans({'%where%': target.where}) }}</p>
+{% endif %}
+{{ form_start(form, {'attr': {'data-turbo': 'false'}}) }}
+    {# The errors bound to no field - an expired token, say - without which the page redisplays saying nothing #}
+    {{ form_errors(form) }}
+    {{ form_widget(form) }}
+    {% include '@c975LUi/components/Form/_submit.html.twig' %}
+{{ form_end(form) }}

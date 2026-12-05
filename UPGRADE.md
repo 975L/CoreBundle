@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.111.0
+
+**Visitors' reports** (off by default, `ui-enable-reports`): new tables `site_report` and `site_report_setting` (**needs db update**, `doctrine:migrations:diff` on each site), the setting loaded by `c975l:config:load-all` and the `report` form seeded by `c975l:ui:email-templates:ensure`. **Reviews**: `ReviewType` now builds on the seeded `review` Form, created by the same command; until it runs, the review fold is hidden and `/review/{token}` answers 404. The review form now carries the site's captcha. **Constructors**: `ReviewService` takes a `FormRepository` and a `FormSubmissionLabeller`, `ReviewType` nothing any more: nothing to do with autowiring. A site whose `access_control` opens `^/status/report$` alone opens `^/status/reports?$` instead, or the console reading the reports meets a login redirect. **Constructor**: `StatusController` takes `StatusKeyGuard` in place of `ConfigServiceInterface` and the logger: nothing to do with autowiring.
+
 ## v1.110.0
 
 **Children's profiles** (off by default, `child-profiles`): new tables `site_child_profile`, `site_child_profile_co_parent` and `site_child_invitation` (**needs db update**, `doctrine:migrations:diff` on each site), the setting and the `child_invitation` email template loaded by `c975l:config:load-all`. A site that built its own children's profiles renames its tables in the migration to keep its rows, and drops its own authenticator and user provider: `ChildUserProviderPass` decorates the site's `entity` provider. **Every site** with an `entity` user provider of `App\Entity\User` now has it decorated by `ChildUserProvider`, which answers exactly as before while the feature is off.

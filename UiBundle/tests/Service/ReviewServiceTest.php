@@ -11,18 +11,23 @@
 namespace c975L\UiBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\UiBundle\Entity\Form;
+use c975L\UiBundle\Entity\FormField;
 use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Enum\ReviewStatus;
 use c975L\UiBundle\Registry\ReviewReplyRegistry;
 use c975L\UiBundle\Registry\ReviewVerifierRegistry;
+use c975L\UiBundle\Repository\FormRepository;
 use c975L\UiBundle\Repository\ReviewRepository;
 use c975L\UiBundle\Service\CurrentAccountAddress;
+use c975L\UiBundle\Service\FormSubmissionLabeller;
 use c975L\UiBundle\Service\RatingService;
 use c975L\UiBundle\Service\ReviewNotifier;
 use c975L\UiBundle\Service\ReviewService;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 // What a review decides between being written and being read: what a submission is born as, what publishing it does to the owner's average, and where an answer goes
 #[AllowMockObjectsWithoutExpectations]
@@ -491,6 +496,31 @@ class ReviewServiceTest extends TestCase
         return $review;
     }
 
+    // The three fields a review reads go to the review, a field the administrator added only to the site's notification
+    public function testASubmittedFormFillsTheReviewAndTellsTheSiteTheRest(): void
+    {
+        $form = new Form()->setName('review');
+        foreach ([['authorName', FormField::TYPE_TEXT, 'Name'], ['authorEmail', FormField::TYPE_EMAIL, 'E-mail'], ['comment', FormField::TYPE_TEXTAREA, 'Review'], ['city', FormField::TYPE_TEXT, 'City']] as [$name, $type, $label]) {
+            $form->addField(new FormField()->setName($name)->setType($type)->setLabel($label));
+        }
+        $notifier = $this->createMock(ReviewNotifier::class);
+        $notifier->expects($this->once())->method('notify')->with($this->isInstanceOf(Review::class), ['City' => 'Annecy']);
+        $review = new Review();
+
+        $this->service(notifier: $notifier)->submitForm($review, $form, ['authorName' => ' Jane ', 'authorEmail' => 'jane@example.org', 'comment' => 'Fine', 'rating' => 4, 'city' => 'Annecy']);
+
+        $this->assertSame(['Jane', 'jane@example.org', 'Fine', 4], [$review->getAuthorName(), $review->getAuthorEmail(), $review->getComment(), $review->getRating()]);
+    }
+
+    // The review form is the enabled one named "review"
+    public function testTheFormIsTheEnabledReviewForm(): void
+    {
+        $formRepository = $this->createStub(FormRepository::class);
+        $formRepository->method('findEnabledByName')->willReturnCallback(static fn (string $name): ?Form => 'review' === $name ? new Form()->setName('review') : null);
+
+        $this->assertSame('review', $this->service(formRepository: $formRepository)->form()?->getName());
+    }
+
     /**
      * @param array<string, string> $configs
      */
@@ -503,6 +533,7 @@ class ReviewServiceTest extends TestCase
         ?ReviewNotifier $notifier = null,
         ?CurrentAccountAddress $currentAccountAddress = null,
         ?ReviewRepository $reviewRepository = null,
+        ?FormRepository $formRepository = null,
     ): ReviewService {
         $configService = $this->createMock(ConfigServiceInterface::class);
         $configService->method('hasParameter')->willReturnCallback(fn (string $key): bool => \array_key_exists($key, $configs));
@@ -520,6 +551,8 @@ class ReviewServiceTest extends TestCase
             $manager ?? $this->createMock(EntityManagerInterface::class),
             $configService,
             $notifier ?? $this->createMock(ReviewNotifier::class),
+            $formRepository ?? $this->createStub(FormRepository::class),
+            new FormSubmissionLabeller($this->createStub(TranslatorInterface::class)),
             $currentAccountAddress,
         );
     }

@@ -10,100 +10,62 @@
 
 namespace c975L\UiBundle\Tests\Form;
 
-use c975L\UiBundle\Entity\Review;
+use c975L\UiBundle\Form\FormSubmissionType;
 use c975L\UiBundle\Form\ReviewType;
-use c975L\UiBundle\Service\FormBotProtection;
+use c975L\UiBundle\Service\ReviewFormSeeder;
 use c975L\UiBundle\Service\ReviewService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Email;
+use Symfony\Component\Validator\Constraints\Collection;
 use Symfony\Component\Validator\Constraints\Length;
-use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Optional;
 
-// What a visitor fills to leave a review, and what the form refuses before anything is stored
+// What a visitor fills to leave a review: the seeded form's fields, plus the score this type adds
 class ReviewTypeTest extends TestCase
 {
-    public function testTheFormCarriesTheFourFieldsAReviewIsMadeOf(): void
+    // The fields, honeypot and captcha are the seeded form's, drawn by the type every editable form goes through
+    public function testTheFieldsAreThoseOfTheEditableForm(): void
     {
-        $fields = $this->buildFields();
-
-        $this->assertSame(TextType::class, $fields['authorName']['type']);
-        $this->assertSame(EmailType::class, $fields['authorEmail']['type']);
-        $this->assertSame(ChoiceType::class, $fields['rating']['type']);
-        $this->assertSame(TextareaType::class, $fields['comment']['type']);
+        $this->assertSame(FormSubmissionType::class, new ReviewType()->getParent());
     }
 
     // Someone who wants to say something without scoring anything is still leaving a review, and forcing a number would make them invent one
     public function testTheScoreIsOptionalAndOffersToLeaveNone(): void
     {
-        $rating = $this->buildFields()['rating'];
+        $rating = $this->rating();
 
+        $this->assertSame(ChoiceType::class, $rating['type']);
         $this->assertFalse($rating['options']['required']);
         $this->assertArrayHasKey('placeholder', $rating['options']);
     }
 
-    // Out of five and not on the site's ui-rating-scale, which belongs to the ratings: a form offering ten would store a score the template shows out of five, and an imported review beside it is on five whatever the site set
-    public function testTheScoreIsOfferedOutOfFive(): void
+    // Out of five and not on the site's ui-rating-scale, which belongs to the ratings, and above whatever field the administrator adds
+    public function testTheScoreIsOfferedOutOfFiveFirst(): void
     {
-        $this->assertSame([1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5], $this->buildFields()['rating']['options']['choices']);
-    }
+        $rating = $this->rating();
 
-    // A review with no name, no address or no text is not a review
-    public function testTheNameTheAddressAndTheTextAreAllRequired(): void
-    {
-        $fields = $this->buildFields();
-
-        foreach (['authorName', 'authorEmail', 'comment'] as $name) {
-            $this->assertNotBlankIsAmong($fields[$name]['options']['constraints'], $name);
-        }
-    }
-
-    // An address the site cannot answer is an address that carries no vote either (see ReviewService::voterFor())
-    public function testTheAddressIsCheckedAsOne(): void
-    {
-        $this->assertTrue($this->hasConstraint($this->buildFields()['authorEmail']['options']['constraints'], Email::class));
+        $this->assertSame([1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5], $rating['options']['choices']);
+        $this->assertSame(1, $rating['options']['priority']);
     }
 
     // A paste of a whole novel is refused before it reaches the database, the column being a TEXT and the limit therefore ours to set
     public function testTheTextIsBoundedByWhatTheServiceStates(): void
     {
-        $length = $this->constraint($this->buildFields()['comment']['options']['constraints'], Length::class);
-
-        $this->assertInstanceOf(Length::class, $length);
-        $this->assertSame(ReviewService::MAX_COMMENT_LENGTH, $length->max);
-    }
-
-    // The same honeypot every other public form of this bundle carries, rather than one of its own
-    public function testTheSharedHoneypotIsAddedAndNotOneOfItsOwn(): void
-    {
-        $botProtection = $this->createMock(FormBotProtection::class);
-        $botProtection->expects($this->once())->method('addHoneypotField');
-
-        $this->buildFields(botProtection: $botProtection);
-    }
-
-    // The form fills the entity itself, so what a controller stores is what was submitted and nothing it had to copy over
-    public function testTheFormIsBoundToTheReviewEntity(): void
-    {
         $resolver = new OptionsResolver();
-        $this->type()->configureOptions($resolver);
+        new ReviewType()->configureOptions($resolver);
+        $collection = $resolver->resolve()['constraints'][0];
 
-        $this->assertSame(Review::class, $resolver->resolve()['data_class']);
+        $this->assertInstanceOf(Collection::class, $collection);
+        $comment = $collection->fields[ReviewFormSeeder::COMMENT_FIELD];
+        $this->assertInstanceOf(Optional::class, $comment);
+        $this->assertInstanceOf(Length::class, $comment->constraints[0]);
+        $this->assertSame(ReviewService::MAX_COMMENT_LENGTH, $comment->constraints[0]->max);
     }
 
-    /**
-     * Records the fields buildForm() adds, keeping each one's type and options - a stubbed builder is enough, the type branching on nothing.
-     *
-     * @return array<string, array{type: ?string, options: array<string, mixed>}>
-     */
-    private function buildFields(?FormBotProtection $botProtection = null): array
+    /** @return array{type: ?string, options: array<string, mixed>} */
+    private function rating(): array
     {
         $added = [];
         $builder = $this->createStub(FormBuilderInterface::class);
@@ -113,45 +75,8 @@ class ReviewTypeTest extends TestCase
             return $builder;
         });
 
-        $this->type($botProtection)->buildForm($builder, []);
+        new ReviewType()->buildForm($builder, []);
 
-        return $added;
-    }
-
-    private function type(?FormBotProtection $botProtection = null): ReviewType
-    {
-        $requestStack = new RequestStack([new Request()]);
-
-        return new ReviewType($botProtection ?? $this->createStub(FormBotProtection::class), $requestStack);
-    }
-
-    /**
-     * @param object[] $constraints
-     */
-    private function assertNotBlankIsAmong(array $constraints, string $field): void
-    {
-        $this->assertTrue($this->hasConstraint($constraints, NotBlank::class), sprintf('"%s" accepts an empty submission', $field));
-    }
-
-    /**
-     * @param object[] $constraints
-     */
-    private function hasConstraint(array $constraints, string $class): bool
-    {
-        return null !== $this->constraint($constraints, $class);
-    }
-
-    /**
-     * @param object[] $constraints
-     */
-    private function constraint(array $constraints, string $class): ?object
-    {
-        foreach ($constraints as $constraint) {
-            if ($constraint instanceof $class) {
-                return $constraint;
-            }
-        }
-
-        return null;
+        return $added['rating'];
     }
 }

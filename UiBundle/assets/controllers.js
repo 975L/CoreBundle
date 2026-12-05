@@ -57,6 +57,8 @@ const LAZY_CONTROLLERS = {
     // Kebab-case identifier, same reason as cookie-consent above: the "data-ui-suggest-*" bindings are derived from it
     'ui-suggest': () => import('./js/suggest.js'),
     'ui-review-form': () => import('./js/review-form.js'),
+    // The same lazy fold as the review form's, registered under its own name the values and targets of the report fold are read by
+    'ui-report-form': () => import('./js/review-form.js'),
     'ui-favorite-count': () => import('./js/favorite-count.js'),
     'ui-favorites': () => import('./js/favorites.js'),
     // Kebab-case identifier, same reason as cookie-consent above: every "data-ui-play-count-*-value" binding is derived from it

@@ -510,6 +510,22 @@
                 <source>narration.guided_step_ui_pwa_setup_value</source>
                 <target>Marque esta casilla para activarla.</target>
             </trans-unit>
+            <trans-unit id="wvzr8g8">
+                <source>narration.guided_step_ui_report_detail</source>
+                <target>Abra un aviso para leer el mensaje completo y ver la página afectada.</target>
+            </trans-unit>
+            <trans-unit id="aEO6486">
+                <source>narration.guided_step_ui_report_list</source>
+                <target>Estos son los avisos recibidos, los más recientes primero.</target>
+            </trans-unit>
+            <trans-unit id="lg8aiYe">
+                <source>narration.guided_step_ui_report_setting_new</source>
+                <target>Añada una fila para cerrar un tipo entero, o para abrir o cerrar una sola página.</target>
+            </trans-unit>
+            <trans-unit id="AwVFvTm">
+                <source>narration.guided_step_ui_report_settings</source>
+                <target>El panel le lleva a los ajustes de los avisos. Sin fila, cada tipo sigue el interruptor general del sitio.</target>
+            </trans-unit>
             <trans-unit id="lv5yC9T">
                 <source>narration.guided_step_ui_review_decide</source>
                 <target>De vuelta en la lista, estos son los dos botones por los que existe esta pantalla: la marca de su fila publica la opinión, la cruz la rechaza.</target>
@@ -613,6 +629,14 @@
             <trans-unit id="Lq2heTn">
                 <source>narration.media_library</source>
                 <target>«Biblioteca de medios» reúne todas las imágenes subidas, vengan de donde vengan. El pie de foto, el texto alternativo y los créditos se escriben ahí una vez para todas las páginas que las utilizan.</target>
+            </trans-unit>
+            <trans-unit id="crVtWv4">
+                <source>narration.report_settings</source>
+                <target>Aquí elige dónde pueden los visitantes informar de un problema: por tipo de página o página por página.</target>
+            </trans-unit>
+            <trans-unit id="uEPh5rf">
+                <source>narration.reports</source>
+                <target>«Avisos de problemas» reúne lo que los visitantes han señalado en una página, un libro o un paso de una película. Cada aviso se le envió también por correo.</target>
             </trans-unit>
             <trans-unit id="UkAKU5V">
                 <source>narration.reviews</source>

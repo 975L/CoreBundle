@@ -107,6 +107,8 @@ class ReviewRuntime implements RuntimeExtensionInterface
             'reviews' => $this->reviews($ownerType, $ownerId),
             'ownerType' => $ownerType,
             'ownerId' => $ownerId,
+            // No fold while the review form is missing or switched off, the published reviews still shown
+            'formOpen' => null !== $this->reviewService->form(),
         ]);
     }
 }

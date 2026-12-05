@@ -30,6 +30,7 @@ class VideoIframeType extends AbstractType
             ->add('src', UrlType::class, [
                 'label' => 'label.video_url',
                 'constraints' => [new Url(protocols: ['http', 'https'], relativeProtocol: true)],
+                'default_protocol' => 'https',
             ])
             // Only rewrites the URL for a recognized YouTube host - see BlockVideoNoCookieListener, which performs the actual rewrite once on save, so the stored src (and the render template) never need to know about this checkbox
             ->add('noCookie', CheckboxType::class, [

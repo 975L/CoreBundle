@@ -109,6 +109,11 @@
     /* The date, the verified badge and the reply label, all secondary to the review itself */
     /* --review-secondary-size: 0.875em; */
 
+    /* The discreet "report a problem" fold under a page, a book or a step, smaller and quieter than the text it follows */
+    /* --report-gap: 0.5rem; */
+    /* --report-size: 0.875em; */
+    /* --report-color: var(--bs-secondary-color, #6c757d); */
+
     /* The wishlist heart - the same two-color reading as the rating row above: filled in the red a heart is read in once the visitor put the thing aside, a quarter of the page ink until then. Sized in em so it follows the type size of the card or the sheet it is dropped in */
     /* --favorite-on: #e60000; */
     /* --favorite-off: color-mix(in srgb, var(--text) 25%, var(--background)); */

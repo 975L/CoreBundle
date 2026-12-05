@@ -60,8 +60,8 @@ class FormSeeder
      * instead of left stale. Only touches a field's "url" when it's still null (its seeded default) - once an admin
      * has edited it (blank or otherwise), that edit is never overwritten, the Form's own "links" following the same rule.
      *
-     * @param array<string, array<string, array{0: string, 1: string, 2: ?string}>> $coreFieldsByLocale locale => field name => [type, label, url], the locale actually used being kernel.default_locale (falling back on "en"): Form::$name is unique site-wide, so there is one "contact" Form, not one per locale
-     * @param array<string, list<array{label: string, url: string}>>                $linksByLocale      locale => the links shown under the submit button (see Form::getLinks()), same locale resolution as the fields above
+     * @param array<string, array<string, array{0: string, 1: string, 2: ?string, 3?: bool}>> $coreFieldsByLocale locale => field name => [type, label, url, required (true when left out)], the locale actually used being kernel.default_locale (falling back on "en"): Form::$name is unique site-wide, so there is one "contact" Form, not one per locale
+     * @param array<string, list<array{label: string, url: string}>>                          $linksByLocale      locale => the links shown under the submit button (see Form::getLinks()), same locale resolution as the fields above
      */
     public function ensureForm(string $name, array $coreFieldsByLocale, ?string $action = null, ?array $actionConfig = null, array $linksByLocale = []): void
     {
@@ -360,14 +360,16 @@ class FormSeeder
             ->setActionConfig($actionConfig);
 
         $position = 0;
-        foreach ($fields as $fieldName => [$type, $label, $url]) {
+        foreach ($fields as $fieldName => $field) {
+            [$type, $label, $url] = $field;
             $form->addField(
                 new FormField()
                     ->setName($fieldName)
                     ->setLabel($label)
                     ->setType($type)
                     ->setUrl($url)
-                    ->setRequired(true)
+                    // Required unless the declaration says otherwise, an address asked only for an answer being optional
+                    ->setRequired($field[3] ?? true)
                     ->setPosition($position++)
                     ->setRestricted(true)
             );

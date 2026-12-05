@@ -99,7 +99,7 @@ class MenuProviderTest extends TestCase
     {
         $menus = new MenuProvider($this->createConfigService(), $this->createTranslator(), $this->createSiteSearchClient())->getMenus();
 
-        $this->assertSame(['media', 'form', 'shared_block', 'email_template', 'font', 'site_graphic', 'review'], array_keys($menus));
+        $this->assertSame(['media', 'form', 'shared_block', 'email_template', 'font', 'site_graphic', 'review', 'report', 'report_setting'], array_keys($menus));
         $this->assertSame(MediaCrudController::class, $menus['media']['controller']);
         $this->assertSame(FormCrudController::class, $menus['form']['controller']);
         $this->assertSame(SharedBlockCrudController::class, $menus['shared_block']['controller']);

@@ -20,10 +20,10 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class FormPickerTypeTest extends TestCase
 {
-    private function buildForm(string $name, bool $enabled = true): Form
+    private function buildForm(string $name, bool $enabled = true, ?string $action = 'send_email'): Form
     {
         $form = new Form();
-        $form->setName($name)->setEnabled($enabled);
+        $form->setName($name)->setEnabled($enabled)->setAction($action);
 
         return $form;
     }
@@ -84,5 +84,16 @@ class FormPickerTypeTest extends TestCase
         $added = $this->captureAddedFields(new FormPickerType($repository, $this->createTranslator()));
 
         $this->assertSame(['newsletter (disabled)' => 'newsletter'], $added['name']['options']['choices']);
+    }
+
+    // A Form with neither an action nor outputs is served only by its own route, the generic one answering 404: it is never offered as a block
+    public function testFormWithoutActionIsNotOffered(): void
+    {
+        $repository = $this->createStub(FormRepository::class);
+        $repository->method('findBy')->willReturn([$this->buildForm('contact'), $this->buildForm('report', action: null)]);
+
+        $added = $this->captureAddedFields(new FormPickerType($repository, $this->createTranslator()));
+
+        $this->assertSame(['contact' => 'contact'], $added['name']['options']['choices']);
     }
 }

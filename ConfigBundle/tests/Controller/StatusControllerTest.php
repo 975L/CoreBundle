@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Controller\StatusController;
 use c975L\ConfigBundle\Management\StatusReportBuilder;
+use c975L\ConfigBundle\Security\StatusKeyGuard;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -32,7 +33,7 @@ class StatusControllerTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturnMap([['site-status-key', $configuredKey]]);
 
-        return new StatusController($statusReportBuilder, $configService, $logger);
+        return new StatusController($statusReportBuilder, new StatusKeyGuard($configService, $logger));
     }
 
     private function createRequest(?string $givenKey): Request

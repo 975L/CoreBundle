@@ -16,6 +16,26 @@
                 "en": "Two new blocks for the pages: a mind map, ideas in a star around a centre that opens full screen on a click to zoom and move around, and a file drawer, a game where a file to rename jumps to its place among the others sorted by name.",
                 "fr": "Deux nouveaux blocs pour les pages : une carte mentale, des idées en étoile autour d'un centre qui s'ouvre en grand d'un clic pour zoomer et s'y déplacer, et un tiroir à fichiers, un jeu où un fichier à renommer saute à sa place parmi les autres triés par nom.",
                 "es": "Dos bloques nuevos para las páginas: un mapa mental, ideas en estrella alrededor de un centro que se abre en grande con un clic para hacer zoom y moverse, y un cajón de archivos, un juego en el que un archivo que renombrar salta a su lugar entre los demás ordenados por nombre."
+            },
+            {
+                "en": "Visitors can report a problem on a page, a book or a step of a film, through a discreet link that opens a short form protected like the other forms of the site. Each report is sent to the site by e-mail and listed on a new Reports screen.",
+                "fr": "Les visiteurs peuvent signaler un problème sur une page, un livre ou une étape de film, par un lien discret qui ouvre un court formulaire protégé comme les autres formulaires du site. Chaque signalement est envoyé au site par e-mail et listé sur un nouvel écran Signalements.",
+                "es": "Los visitantes pueden informar de un problema en una página, un libro o un paso de una película, mediante un enlace discreto que abre un breve formulario protegido como los demás formularios del sitio. Cada aviso se envía al sitio por correo y aparece en una nueva pantalla Avisos de problemas."
+            },
+            {
+                "en": "Where the link shows is set on three levels: the \"Visitors' reports\" setting for the whole site, then by type of page and page by page on the Report settings screen, an AI agent connected to the site doing the same.",
+                "fr": "L'endroit où le lien apparaît se règle sur trois niveaux : le paramètre « Signalements des visiteurs » pour tout le site, puis par type de page et page par page sur l'écran Réglages des signalements, ce que fait aussi un agent IA connecté au site.",
+                "es": "Dónde aparece el enlace se ajusta en tres niveles: el ajuste «Avisos de los visitantes» para todo el sitio, y luego por tipo de página y página por página en la pantalla Ajustes de los avisos, lo que también hace un agente de IA conectado al sitio."
+            },
+            {
+                "en": "The report form and the review form are now edited on the Forms screen like the contact form: their wording in each language, their button, and fields of your own, which reach you by e-mail and are never published. The review form now carries the site's anti-spam check.",
+                "fr": "Le formulaire de signalement et celui des avis se modifient désormais sur l'écran Formulaires comme le formulaire de contact : leurs libellés dans chaque langue, leur bouton et des champs à vous, qui vous parviennent par e-mail et ne sont jamais publiés. Le formulaire d'avis passe aussi par l'anti-spam du site.",
+                "es": "El formulario de avisos y el de opiniones se editan ahora en la pantalla Formularios como el de contacto: sus textos en cada idioma, su botón y campos propios, que le llegan por correo y nunca se publican. El formulario de opiniones pasa también por el antispam del sitio."
+            },
+            {
+                "en": "A page, a book or a product can now be offered or not offered to reports from its own edit screen, or follow the general setting.",
+                "fr": "Une page, un livre ou un produit peut désormais être proposé ou non aux signalements depuis son propre écran de modification, ou suivre le réglage général.",
+                "es": "Una página, un libro o un producto puede ahora ofrecerse o no a los avisos desde su propia pantalla de edición, o seguir el ajuste general."
             }
         ]
     },

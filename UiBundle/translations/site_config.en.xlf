@@ -166,6 +166,10 @@
                 <source>description.ui_domain_verifications</source>
                 <target>Ownership tags asked for by third-party services (Pinterest, Meta, Bing…), as name=value, several separated by commas, for instance p:domain_verify=abc123. Each one is published as a meta tag on every page. Google is better verified through a DNS record, which covers the whole domain</target>
             </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Shows the "Report a problem" link under the pages, books and film steps the report settings leave open. Each report is sent by e-mail and kept for a year. Leave at false to receive none.</target>
+            </trans-unit>
             <trans-unit id="5gWmNrB">
                 <source>description.ui_enable_reviews</source>
                 <target>Lets visitors submit a review and displays the published ones. The moderation menu stays available either way. Leave to false until reviews are expected.</target>
@@ -409,6 +413,10 @@
             <trans-unit id="XUOOvjg">
                 <source>label.ui_domain_verifications</source>
                 <target>Domain verifications</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Visitors' reports</target>
             </trans-unit>
             <trans-unit id="xJvR5pw">
                 <source>label.ui_enable_reviews</source>

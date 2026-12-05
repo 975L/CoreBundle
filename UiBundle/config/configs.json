@@ -641,6 +641,17 @@
         "description": "description.ui_enable_reviews"
     },
     {
+        "label": "label.ui_enable_reports",
+        "slug": "ui-enable-reports",
+        "sensitive": false,
+        "restricted": false,
+        "value": "false",
+        "kind": "bool",
+        "group": "ui",
+        "severity": null,
+        "description": "description.ui_enable_reports"
+    },
+    {
         "label": "label.ui_rating_scale",
         "slug": "ui-rating-scale",
         "sensitive": false,

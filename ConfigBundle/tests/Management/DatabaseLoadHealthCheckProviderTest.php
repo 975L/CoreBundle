@@ -17,7 +17,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Platforms\MariaDBPlatform;
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -95,7 +95,7 @@ class DatabaseLoadHealthCheckProviderTest extends TestCase
     public function testAnotherDatabasePlatformIsSkipped(): void
     {
         $connection = $this->createStub(Connection::class);
-        $connection->method('getDatabasePlatform')->willReturn(new SQLitePlatform());
+        $connection->method('getDatabasePlatform')->willReturn(new PostgreSQLPlatform());
 
         $rows = $this->createProvider($connection)->runChecks();
 

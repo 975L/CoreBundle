@@ -11,6 +11,7 @@
 namespace c975L\UiBundle\Tests\Listener;
 
 use c975L\ConfigBundle\Entity\Config;
+use c975L\UiBundle\Entity\Form;
 use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Listener\ReviewCacheInvalidationListener;
 use c975L\UiBundle\Service\ReviewCollectionSourceProvider;
@@ -118,6 +119,19 @@ class ReviewCacheInvalidationListenerTest extends TestCase
 
         $listener = new ReviewCacheInvalidationListener($cache);
         $listener->postUpdate(new PostUpdateEventArgs(new Config()->setSlug('site-name')->setValue('x'), $this->createEntityManager()));
+        $listener->postFlush(new PostFlushEventArgs($this->createEntityManager()));
+    }
+
+    // The review form switched on or off opens or hides the fold a cached section carries, another form costing nothing
+    public function testTheReviewFormAloneInvalidatesTheReviewsTag(): void
+    {
+        $cache = $this->createMock(TagAwareCacheInterface::class);
+        $cache->expects($this->once())->method('invalidateTags')->with([ReviewCollectionSourceProvider::CACHE_TAG]);
+
+        $listener = new ReviewCacheInvalidationListener($cache);
+        $listener->postUpdate(new PostUpdateEventArgs(new Form()->setName('contact'), $this->createEntityManager()));
+        $listener->postFlush(new PostFlushEventArgs($this->createEntityManager()));
+        $listener->postUpdate(new PostUpdateEventArgs(new Form()->setName('review'), $this->createEntityManager()));
         $listener->postFlush(new PostFlushEventArgs($this->createEntityManager()));
     }
 }

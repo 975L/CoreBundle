@@ -30,7 +30,7 @@ class ChildRepository extends ServiceEntityRepository
     /** @return list<Child> */
     public function findByParent(UserInterface $parent): array
     {
-        return $this->parentQuery($parent)->orderBy('c.pseudo', 'ASC')->getQuery()->getResult();
+        return $this->parentQuery($parent)->orderBy('c.pseudo', \SortDirection::Ascending)->getQuery()->getResult();
     }
 
     // One profile a parent follows, by its pseudo

@@ -20,6 +20,7 @@ use c975L\UiBundle\Mcp\EmailTemplateTools;
 use c975L\UiBundle\Mcp\FieldTemplateTools;
 use c975L\UiBundle\Mcp\FormTools;
 use c975L\UiBundle\Mcp\LegalModelTools;
+use c975L\UiBundle\Mcp\ReportTools;
 use c975L\UiBundle\Mcp\ReviewTools;
 use c975L\UiBundle\Mcp\SharedBlockTools;
 use c975L\UiBundle\Mcp\UiMcpProvider;
@@ -262,6 +263,7 @@ class UiMcpProviderTest extends TestCase
             new AiAnswerTools($this->createStub(McpGuard::class), $this->createStub(EntityManagerInterface::class)),
             new FieldTemplateTools($this->createStub(McpGuard::class), $this->createStub(EntityManagerInterface::class)),
             $this->createStub(LegalModelTools::class),
+            $this->createStub(ReportTools::class),
         );
     }
 }

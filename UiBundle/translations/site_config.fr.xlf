@@ -166,6 +166,10 @@
                 <source>description.ui_domain_verifications</source>
                 <target>Balises de propriété demandées par des services tiers (Pinterest, Meta, Bing…), au format nom=valeur, plusieurs séparées par des virgules, par exemple p:domain_verify=abc123. Chacune est publiée en balise meta sur toutes les pages. Google se vérifie plutôt par un enregistrement DNS, qui couvre tout le domaine</target>
             </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Affiche le lien « Signaler un problème » sous les pages, livres et étapes de films que les réglages des signalements laissent ouverts. Chaque signalement est envoyé par e-mail et gardé un an. Laisser à false pour n'en recevoir aucun.</target>
+            </trans-unit>
             <trans-unit id="5gWmNrB">
                 <source>description.ui_enable_reviews</source>
                 <target>Permet aux visiteurs de déposer un avis et affiche les avis publiés. Le menu de modération reste disponible dans tous les cas. Laisser à false tant qu'aucun avis n'est attendu.</target>
@@ -409,6 +413,10 @@
             <trans-unit id="XUOOvjg">
                 <source>label.ui_domain_verifications</source>
                 <target>Vérifications de domaine</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Signalements des visiteurs</target>
             </trans-unit>
             <trans-unit id="xJvR5pw">
                 <source>label.ui_enable_reviews</source>

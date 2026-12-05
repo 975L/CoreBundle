@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Tests\Twig;
 
+use c975L\UiBundle\Entity\Form;
 use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Model\CollectionItem;
 use c975L\UiBundle\Repository\ReviewRepository;
@@ -147,6 +148,20 @@ class ReviewRuntimeTest extends TestCase
         );
 
         $this->assertSame('', (string) $runtime->section('book', 12));
+    }
+
+    // The fold is drawn only while the review form exists and is switched on, the published reviews shown either way
+    public function testTheFoldFollowsTheReviewForm(): void
+    {
+        foreach ([true, false] as $open) {
+            $reviewService = $this->createStub(ReviewService::class);
+            $reviewService->method('isEnabled')->willReturn(true);
+            $reviewService->method('form')->willReturn($open ? new Form() : null);
+            $twig = $this->createMock(Environment::class);
+            $twig->expects($this->once())->method('render')->with($this->anything(), $this->callback(static fn (array $context): bool => $open === $context['formOpen']))->willReturn('');
+
+            new ReviewRuntime($this->createStub(ReviewRepository::class), $reviewService, $this->signer(), $this->urlGenerator(), $twig, $this->createStub(TagAwareCacheInterface::class), new RequestStack())->section('book', 12);
+        }
     }
 
     private function enabledService(bool $enabled): ReviewService

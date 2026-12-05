@@ -11,6 +11,7 @@
 namespace c975L\UiBundle\Tests\Controller;
 
 use c975L\UiBundle\Controller\ReviewController;
+use c975L\UiBundle\Entity\Form;
 use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Model\CollectionItem;
 use c975L\UiBundle\Registry\FavoriteItemRegistry;
@@ -39,8 +40,8 @@ class ReviewControllerTest extends TestCase
     #[DataProvider('prefilledAddresses')]
     public function testTheFormIsPrefilledWithTheAddressOfTheAccount(?string $address): void
     {
-        $captured = (object) ['review' => null];
-        $controller = new class ($this->createConfiguredStub(ReviewService::class, ['isEnabled' => true]), self::signer(), $this->createConfiguredStub(FavoriteItemRegistry::class, ['resolve' => [['ownerType' => 'book', 'ownerId' => 12, 'item' => new CollectionItem(title: 'x')]]]), $this->createStub(FormBotProtection::class), $this->createStub(RateLimiterGuard::class), $this->createStub(TranslatorInterface::class), null, $this->createConfiguredStub(CurrentAccountAddress::class, ['address' => $address]), $captured, $this->createStub(FormInterface::class)) extends ReviewController {
+        $captured = (object) ['options' => []];
+        $controller = new class ($this->createConfiguredStub(ReviewService::class, ['isEnabled' => true, 'form' => self::reviewForm()]), self::signer(), $this->createConfiguredStub(FavoriteItemRegistry::class, ['resolve' => [['ownerType' => 'book', 'ownerId' => 12, 'item' => new CollectionItem(title: 'x')]]]), $this->createStub(FormBotProtection::class), $this->createStub(RateLimiterGuard::class), $this->createStub(TranslatorInterface::class), null, $this->createConfiguredStub(CurrentAccountAddress::class, ['address' => $address]), $captured, $this->createStub(FormInterface::class)) extends ReviewController {
             public function __construct(ReviewService $a, ReviewTokenSigner $b, FavoriteItemRegistry $c, FormBotProtection $d, RateLimiterGuard $e, TranslatorInterface $f, ?RateLimiterFactoryInterface $g, CurrentAccountAddress $h, private readonly object $captured, private readonly FormInterface $form)
             {
                 parent::__construct($a, $b, $c, $d, $e, $f, $g, $h);
@@ -48,7 +49,7 @@ class ReviewControllerTest extends TestCase
 
             protected function createForm(string $type, mixed $data = null, array $options = []): FormInterface
             {
-                $this->captured->review = $data;
+                $this->captured->options = $options;
 
                 return $this->form;
             }
@@ -66,7 +67,7 @@ class ReviewControllerTest extends TestCase
 
         $controller->new(self::token(), new Request());
 
-        $this->assertSame($address, $captured->review->getAuthorEmail());
+        $this->assertSame($address, $captured->options['prefill']['authorEmail'] ?? null);
     }
 
     // The timer is armed once the POST is checked, right before the render: a review corrected after a validation error is timed from the page showing the error, not from its own submission
@@ -82,7 +83,7 @@ class ReviewControllerTest extends TestCase
         $botProtection->method('startTimer')->willReturnCallback(static function () use ($calls): void {
             $calls[] = 'timer';
         });
-        $controller = new class ($this->createConfiguredStub(ReviewService::class, ['isEnabled' => true]), self::signer(), $this->createConfiguredStub(FavoriteItemRegistry::class, ['resolve' => [['ownerType' => 'book', 'ownerId' => 12, 'item' => new CollectionItem(title: 'x')]]]), $botProtection, $this->createStub(RateLimiterGuard::class), $this->createStub(TranslatorInterface::class), null, $this->createStub(CurrentAccountAddress::class), $this->createStub(FormInterface::class)) extends ReviewController {
+        $controller = new class ($this->createConfiguredStub(ReviewService::class, ['isEnabled' => true, 'form' => self::reviewForm()]), self::signer(), $this->createConfiguredStub(FavoriteItemRegistry::class, ['resolve' => [['ownerType' => 'book', 'ownerId' => 12, 'item' => new CollectionItem(title: 'x')]]]), $botProtection, $this->createStub(RateLimiterGuard::class), $this->createStub(TranslatorInterface::class), null, $this->createStub(CurrentAccountAddress::class), $this->createStub(FormInterface::class)) extends ReviewController {
             public function __construct(ReviewService $a, ReviewTokenSigner $b, FavoriteItemRegistry $c, FormBotProtection $d, RateLimiterGuard $e, TranslatorInterface $f, ?RateLimiterFactoryInterface $g, CurrentAccountAddress $h, private readonly FormInterface $form)
             {
                 parent::__construct($a, $b, $c, $d, $e, $f, $g, $h);
@@ -114,7 +115,8 @@ class ReviewControllerTest extends TestCase
     {
         $reviewService = $this->createMock(ReviewService::class);
         $reviewService->method('isEnabled')->willReturn(true);
-        $reviewService->expects($this->never())->method('submit');
+        $reviewService->method('form')->willReturn(self::reviewForm());
+        $reviewService->expects($this->never())->method('submitForm');
         $botProtection = $this->createConfiguredStub(FormBotProtection::class, ['isUntimed' => true]);
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
@@ -197,7 +199,7 @@ class ReviewControllerTest extends TestCase
         $rateLimiterGuard = $this->createMock(RateLimiterGuard::class);
         $rateLimiterGuard->expects($this->once())->method('isAcceptedForIp')->with($this->anything(), null)->willReturn(false);
         $reviewService = $this->createMock(ReviewService::class);
-        $reviewService->expects($this->never())->method('submit');
+        $reviewService->expects($this->never())->method('submitForm');
         $controller = new ReviewController($reviewService, self::signer(), $this->createStub(FavoriteItemRegistry::class), $this->createStub(FormBotProtection::class), $rateLimiterGuard, $this->createStub(TranslatorInterface::class));
 
         $request = new Request();
@@ -207,8 +209,21 @@ class ReviewControllerTest extends TestCase
         $container->set('request_stack', new RequestStack([$request]));
         $controller->setContainer($container);
 
-        $this->assertFalse(new \ReflectionMethod(ReviewController::class, 'acceptReview')->invoke($controller, new Review(), $request));
+        $this->assertFalse(new \ReflectionMethod(ReviewController::class, 'acceptReview')->invoke($controller, new Review(), self::reviewForm(), [], $request));
         $this->assertTrue($request->getSession()->getFlashBag()->has('warning'));
+    }
+
+    // With the review form deleted or switched off, the route answers as if it did not exist
+    public function testTheRouteIsNotServedWithoutItsForm(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+
+        $this->controller(form: null)->new(self::token(), new Request());
+    }
+
+    private static function reviewForm(): Form
+    {
+        return new Form()->setName('review')->setEnabled(true);
     }
 
     // A token this site signed, naming the book the three tests above ask for
@@ -229,9 +244,11 @@ class ReviewControllerTest extends TestCase
         bool $enabled = true,
         ?array $resolved = null,
         ?FormBotProtection $botProtection = null,
+        Form | false | null $form = false,
     ): ReviewController {
         $reviewService = $this->createStub(ReviewService::class);
         $reviewService->method('isEnabled')->willReturn($enabled);
+        $reviewService->method('form')->willReturn(false === $form ? self::reviewForm() : $form);
 
         $favoriteItemRegistry = $this->createStub(FavoriteItemRegistry::class);
         $favoriteItemRegistry->method('resolve')->willReturn($resolved ?? [

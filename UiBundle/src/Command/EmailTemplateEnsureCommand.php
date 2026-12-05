@@ -13,6 +13,8 @@ namespace c975L\UiBundle\Command;
 use c975L\UiBundle\Registry\EmailTemplateProviderRegistry;
 use c975L\UiBundle\Repository\EmailTemplateRepository;
 use c975L\UiBundle\Service\FormSeeder;
+use c975L\UiBundle\Service\ReportFormSeeder;
+use c975L\UiBundle\Service\ReviewFormSeeder;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -21,10 +23,10 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Seeds the e-mail every installed bundle says a site should be able to send, and only the ones it cannot yet. Safe on every deployment: a template already there, composed or emptied by an admin, is never touched
+// Seeds the e-mail every installed bundle says a site should be able to send, and only the ones it cannot yet, with the report and review forms the visitors fill - the one command every update and deployment already runs. Safe on every deployment: a template or a form already there, composed or emptied by an admin, is never touched
 #[AsCommand(
     name: 'c975l:ui:email-templates:ensure',
-    description: 'Creates the email templates the installed bundles declare and the site does not have yet',
+    description: 'Creates the email templates the installed bundles declare and the report and review forms, when the site does not have them yet',
 )]
 class EmailTemplateEnsureCommand extends Command
 {
@@ -33,6 +35,8 @@ class EmailTemplateEnsureCommand extends Command
         private readonly EmailTemplateRepository $emailTemplateRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly FormSeeder $formSeeder,
+        private readonly ReportFormSeeder $reportFormSeeder,
+        private readonly ReviewFormSeeder $reviewFormSeeder,
         #[Autowire(param: 'kernel.default_locale')]
         private readonly string $defaultLocale = 'en',
     ) {
@@ -52,7 +56,11 @@ class EmailTemplateEnsureCommand extends Command
             $backfilled += $this->formSeeder->ensureEmailTemplate($name, $blocksByLocale);
         }
 
+        $this->reportFormSeeder->ensure();
+        $this->reviewFormSeeder->ensure();
         $this->entityManager->flush();
+        // The labels in the site's other languages, once the form's fields have ids
+        $this->formSeeder->writeQueuedTranslations();
 
         $created = $this->emailTemplateRepository->count([]) - $before;
 

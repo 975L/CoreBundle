@@ -21,6 +21,8 @@ class UiMaintenanceTaskProvider implements MaintenanceTaskProviderInterface
         return [
             // Site search index, nightly once the sitemaps are written (0-2): it reads the urls they declare. A no-op on a site whose search isn't configured
             new MaintenanceTask('# #(3-5) * * *', 'c975l:ui:ai-search:index'),
+            // Visitors' reports past their retention, nightly
+            new MaintenanceTask('# #(3-5) * * *', 'c975l:ui:report:purge'),
         ];
     }
 }

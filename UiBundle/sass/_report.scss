@@ -1,0 +1,14 @@
+// The discreet fold a visitor reports a problem from, under the thing it is about
+.report-fold {
+    margin-block-start: var(--report-gap, 0.5rem);
+    font-size: var(--report-size, 0.875em);
+}
+
+.report-fold-summary {
+    cursor: pointer;
+    color: var(--report-color, var(--bs-secondary-color, #6c757d));
+}
+
+.report-fold[open] {
+    font-size: 1rem;
+}

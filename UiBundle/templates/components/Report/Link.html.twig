@@ -1,0 +1,11 @@
+{# The discreet "report a problem" fold under one thing, drawn by the "ui_report" Twig function only where the three levels allow it (see ReportPolicy). Its form is fetched once the fold opens, never printed with the page, as it carries a csrf token and a Set-Cookie (see ReportController); without javascript the summary is a plain link to that same url, which then answers with the whole page #}
+{% trans_default_domain 'ui' %}
+<details class="report-fold"
+         data-controller="ui-report-form"
+         data-ui-report-form-url-value="{{ url }}"
+         data-ui-report-form-error-label-value="{{ 'label.report_form_error'|trans }}">
+    <summary class="report-fold-summary">
+        <a href="{{ url }}" rel="nofollow" data-ui-report-form-target="link">{{ (step > 0 ? 'label.report_problem_step' : 'label.report_problem')|trans }}</a>
+    </summary>
+    <div data-ui-report-form-target="panel"></div>
+</details>

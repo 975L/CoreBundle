@@ -11,8 +11,7 @@
 namespace c975L\ConfigBundle\Controller;
 
 use c975L\ConfigBundle\Management\StatusReportBuilder;
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
-use Psr\Log\LoggerInterface;
+use c975L\ConfigBundle\Security\StatusKeyGuard;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,17 +25,12 @@ use Symfony\Component\Routing\Attribute\Route;
 // Read-only and side-effect free, StatusReportBuilder being built that way - it can be asked as often as wanted, and asking it twice costs twice nothing.
 class StatusController extends AbstractController
 {
-    // The key travels in a header, never in the query string: an url ends up in the access log and in the Referer of anything the site serves, a header does not
-    public const KEY_HEADER = 'X-Status-Key';
+    // Kept here for the consoles that read it off this class (see StatusKeyGuard, which now owns it)
+    public const KEY_HEADER = StatusKeyGuard::KEY_HEADER;
 
-    // Signing what left the site let a short key be merely weak; authenticating who may read it makes it guessable online, against a route that can be asked as often as wanted. Below this length a key is treated as no key at all, the site answering nobody rather than answering weakly
-    private const int MIN_KEY_LENGTH = 32;
-
-    // The logger is optional: an app without Monolog leaves it null and everything else works the same, only the refusals go unrecorded
     public function __construct(
         private readonly StatusReportBuilder $statusReportBuilder,
-        private readonly ConfigServiceInterface $configService,
-        private readonly ?LoggerInterface $logger = null,
+        private readonly StatusKeyGuard $statusKeyGuard,
     ) {
     }
 
@@ -44,20 +38,8 @@ class StatusController extends AbstractController
     #[Route('/status/report', name: 'config_status_report')]
     public function report(Request $request): Response
     {
-        $key = trim((string) $this->configService->get('site-status-key'));
-        $given = trim((string) $request->headers->get(self::KEY_HEADER));
-
-        // No usable key configured, no key given, wrong key - all the same answer, and none of them says which. An empty configured key is the default state and a legitimate one: installing the bundle must never make a site answer to a stranger, so it opts out by having nothing to compare rather than by a flag
-        if (\strlen($key) < self::MIN_KEY_LENGTH || '' === $given || !hash_equals($key, $given)) {
-            // The caller is told nothing, but the site's own log is where a campaign of attempts becomes visible to a fail2ban or a supervision - and where an admin finds out their key is simply too short to ever work.
-            // Only a presented key is logged: a bare request is any scanner walking urls, and logging those would bury the attempts that mean something under the noise
-            if ('' !== $given) {
-                $this->logger?->warning('Status report refused', [
-                    'reason' => \strlen($key) < self::MIN_KEY_LENGTH ? 'no usable key configured' : 'wrong key',
-                    'ip' => $request->getClientIp(),
-                ]);
-            }
-
+        // No usable key configured, no key given, wrong key - all the same answer, and none of them says which
+        if (!$this->statusKeyGuard->isGranted($request)) {
             throw $this->createNotFoundException();
         }
 

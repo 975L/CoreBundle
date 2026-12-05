@@ -86,6 +86,18 @@ class ReviewNotifierTest extends TestCase
         $notifier->notify($this->createReview());
     }
 
+    // A field the administrator added to the form is listed after the review, under its label
+    public function testTheAddedFieldsAreListedAfterTheReview(): void
+    {
+        $emailService = $this->createMock(EmailService::class);
+        $emailService->expects($this->once())
+            ->method('send')
+            ->with($this->callback(static fn (EmailSendRequest $request): bool => str_ends_with((string) $request->text, "\n\nCity: Annecy")))
+            ->willReturn(true);
+
+        new ReviewNotifier($emailService, $this->createConfigService(), $this->createTranslator(), 'fr')->notify($this->createReview(), ['City' => 'Annecy']);
+    }
+
     // Someone said something without scoring anything, which the notice says rather than printing a nought out of five
     public function testAReviewWithNoRatingIsNotifiedWithADash(): void
     {

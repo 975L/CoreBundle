@@ -19,6 +19,8 @@ use c975L\UiBundle\Controller\Management\FontCrudController;
 use c975L\UiBundle\Controller\Management\FormCrudController;
 use c975L\UiBundle\Controller\Management\LegalModelController;
 use c975L\UiBundle\Controller\Management\MediaCrudController;
+use c975L\UiBundle\Controller\Management\ReportCrudController;
+use c975L\UiBundle\Controller\Management\ReportSettingCrudController;
 use c975L\UiBundle\Controller\Management\ReviewCrudController;
 use c975L\UiBundle\Controller\Management\SharedBlockCrudController;
 use c975L\UiBundle\Controller\Management\SiteGraphicCrudController;
@@ -126,6 +128,7 @@ class MenuProvider implements MenuProviderInterface
                 'description' => 'label.info_reviews',
             ],
         ];
+        $menus += $this->reportMenus();
 
         // Only once the site search is configured, the screen listing what it was asked
         if ($this->aiSiteSearchClient->isEnabled()) {
@@ -177,6 +180,35 @@ class MenuProvider implements MenuProviderInterface
                 'role' => $this->configService->get('site-role-admin'),
                 // Same key as _ai_assistant_base.html.twig's own subtitle, right under its <h1>
                 'description' => 'label.ai_assistant_subtitle',
+            ],
+        ];
+    }
+
+    // The visitors' reports, and where they may be written
+    private function reportMenus(): array
+    {
+        return [
+            // Listed whatever "ui-enable-reports" says, like the reviews: a report taken in before the switch went off still needs reading
+            'report' => [
+                'controller' => ReportCrudController::class,
+                // Lists what happened rather than what an admin makes: empty, it is no feature left unused (see UnusedFeatureBuilder)
+                'creatable' => false,
+                'label' => 'label.reports',
+                'narration' => 'narration.reports',
+                'translation_domain' => 'ui',
+                'icon' => 'fas fa-flag',
+                'role' => $this->configService->get('site-role-editor'),
+                'description' => 'label.info_reports',
+            ],
+            'report_setting' => [
+                'controller' => ReportSettingCrudController::class,
+                'label' => 'label.report_settings',
+                'narration' => 'narration.report_settings',
+                'translation_domain' => 'ui',
+                'icon' => 'fas fa-flag-checkered',
+                'tier' => 'advanced',
+                'role' => $this->configService->get('site-role-admin'),
+                'description' => 'label.info_report_settings',
             ],
         ];
     }

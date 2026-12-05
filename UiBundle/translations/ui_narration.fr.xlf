@@ -510,6 +510,22 @@
                 <source>narration.guided_step_ui_pwa_setup_value</source>
                 <target>Cochez cette case pour l'activer.</target>
             </trans-unit>
+            <trans-unit id="wvzr8g8">
+                <source>narration.guided_step_ui_report_detail</source>
+                <target>Ouvrez un signalement pour lire le message entier et aller voir la page concernée.</target>
+            </trans-unit>
+            <trans-unit id="aEO6486">
+                <source>narration.guided_step_ui_report_list</source>
+                <target>Voici les signalements reçus, les plus récents en tête.</target>
+            </trans-unit>
+            <trans-unit id="lg8aiYe">
+                <source>narration.guided_step_ui_report_setting_new</source>
+                <target>Ajoutez une ligne pour fermer un type entier, ou pour ouvrir ou fermer une seule page.</target>
+            </trans-unit>
+            <trans-unit id="AwVFvTm">
+                <source>narration.guided_step_ui_report_settings</source>
+                <target>Le panneau vous emmène sur les réglages des signalements. Sans ligne, chaque type suit l'interrupteur général du site.</target>
+            </trans-unit>
             <trans-unit id="lv5yC9T">
                 <source>narration.guided_step_ui_review_decide</source>
                 <target>De retour dans la liste, voici les deux boutons pour lesquels cet écran existe : la coche de sa ligne publie l'avis, la croix le refuse.</target>
@@ -613,6 +629,14 @@
             <trans-unit id="Lq2heTn">
                 <source>narration.media_library</source>
                 <target>« Bibliothèque de médias » rassemble toutes les images téléversées, d'où qu'elles viennent. La légende, le texte alternatif et les crédits s'y écrivent une fois pour toutes les pages qui les utilisent.</target>
+            </trans-unit>
+            <trans-unit id="crVtWv4">
+                <source>narration.report_settings</source>
+                <target>Ici, vous choisissez où les visiteurs peuvent signaler un problème : par type de page ou page par page.</target>
+            </trans-unit>
+            <trans-unit id="uEPh5rf">
+                <source>narration.reports</source>
+                <target>« Signalements » rassemble les problèmes que les visiteurs ont signalés sur une page, un livre ou une étape de film. Chacun vous a aussi été envoyé par e-mail.</target>
             </trans-unit>
             <trans-unit id="UkAKU5V">
                 <source>narration.reviews</source>

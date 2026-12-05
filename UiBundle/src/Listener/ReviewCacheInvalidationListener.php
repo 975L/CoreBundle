@@ -11,8 +11,10 @@
 namespace c975L\UiBundle\Listener;
 
 use c975L\ConfigBundle\Entity\Config;
+use c975L\UiBundle\Entity\Form;
 use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Service\ReviewCollectionSourceProvider;
+use c975L\UiBundle\Service\ReviewFormSeeder;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
@@ -63,11 +65,18 @@ class ReviewCacheInvalidationListener
         $this->cache->invalidateTags([ReviewCollectionSourceProvider::CACHE_TAG]);
     }
 
-    // A review written or moderated, or the setting turning the reviews on and off
+    // A review written or moderated, the setting turning the reviews on and off, or the review form whose switch opens the fold
     private function markPending(object $entity): void
     {
-        if ($entity instanceof Review || ($entity instanceof Config && self::ENABLE_SLUG === $entity->getSlug())) {
+        if ($entity instanceof Review || $this->isSwitch($entity)) {
             $this->pending = true;
         }
+    }
+
+    // What turns the reviews or their fold on and off
+    private function isSwitch(object $entity): bool
+    {
+        return ($entity instanceof Config && self::ENABLE_SLUG === $entity->getSlug())
+            || ($entity instanceof Form && ReviewFormSeeder::FORM_NAME === $entity->getName());
     }
 }

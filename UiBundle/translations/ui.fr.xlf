@@ -106,6 +106,14 @@
                 <source>description.guided_project_ui_pwa_setup</source>
                 <target>Rendre le site installable sur un téléphone ou un ordinateur, sans passer par un store.</target>
             </trans-unit>
+            <trans-unit id="slhw3eP">
+                <source>description.guided_project_ui_report</source>
+                <target>Les problèmes que les visiteurs ont signalés, avec la page et l'étape concernées.</target>
+            </trans-unit>
+            <trans-unit id="B5sabHW">
+                <source>description.guided_project_ui_report_setting</source>
+                <target>Choisir où le lien « Signaler un problème » apparaît : par type de page ou page par page.</target>
+            </trans-unit>
             <trans-unit id="m0_DD2W">
                 <source>description.guided_project_ui_review</source>
                 <target>Publier, écarter, masquer ou répondre à ce que vos lecteurs ont écrit — et à ce que les plateformes vous ont renvoyé.</target>
@@ -541,6 +549,22 @@
             <trans-unit id=".P5FcW.">
                 <source>description.guided_step_ui_pwa_setup_value</source>
                 <target>Cochez-la pour l'activer.</target>
+            </trans-unit>
+            <trans-unit id="T8VoJ5d">
+                <source>description.guided_step_ui_report_detail</source>
+                <target>Le message entier, l'adresse laissée pour la réponse et le lien vers la page concernée.</target>
+            </trans-unit>
+            <trans-unit id="9AOxdfL">
+                <source>description.guided_step_ui_report_list</source>
+                <target>Les plus récents en tête, avec ce qu'ils concernent et le début du message.</target>
+            </trans-unit>
+            <trans-unit id="JkHzRTA">
+                <source>description.guided_step_ui_report_setting_new</source>
+                <target>Choisissez un type, laissez l'élément vide pour tout le type ou donnez l'identifiant d'une page précise, puis permettez ou fermez les signalements.</target>
+            </trans-unit>
+            <trans-unit id="xxE7nrg">
+                <source>description.guided_step_ui_report_settings</source>
+                <target>Une fois le paramètre « Signalements des visiteurs » activé, chaque type est ouvert aux signalements, sauf si une ligne dit le contraire ici.</target>
             </trans-unit>
             <trans-unit id="aCD7FM2">
                 <source>description.guided_step_ui_review_decide</source>
@@ -2870,6 +2894,14 @@
                 <source>label.guided_project_ui_pwa_setup</source>
                 <target>Rendre le site installable</target>
             </trans-unit>
+            <trans-unit id="UaHxMtA">
+                <source>label.guided_project_ui_report</source>
+                <target>Lire les signalements des visiteurs</target>
+            </trans-unit>
+            <trans-unit id="cB3m3mR">
+                <source>label.guided_project_ui_report_setting</source>
+                <target>Laisser les visiteurs signaler un problème</target>
+            </trans-unit>
             <trans-unit id="PyQTwnL">
                 <source>label.guided_project_ui_review</source>
                 <target>Modérer les avis</target>
@@ -3374,6 +3406,22 @@
                 <source>label.guided_step_ui_pwa_setup_value</source>
                 <target>Activer</target>
             </trans-unit>
+            <trans-unit id="fO6_6N_">
+                <source>label.guided_step_ui_report_detail</source>
+                <target>Lire un signalement</target>
+            </trans-unit>
+            <trans-unit id="ozGLhE9">
+                <source>label.guided_step_ui_report_list</source>
+                <target>Ouvrir les signalements reçus</target>
+            </trans-unit>
+            <trans-unit id="x_hjTmO">
+                <source>label.guided_step_ui_report_setting_new</source>
+                <target>Ajouter un réglage</target>
+            </trans-unit>
+            <trans-unit id="07L4Akn">
+                <source>label.guided_step_ui_report_settings</source>
+                <target>Ouvrir les réglages des signalements</target>
+            </trans-unit>
             <trans-unit id="s83P7sF">
                 <source>label.guided_step_ui_review_decide</source>
                 <target>La publier, ou la refuser</target>
@@ -3637,6 +3685,14 @@
             <trans-unit id="Rj7vT.7">
                 <source>label.info_media</source>
                 <target>Tous les médias téléversés (pages, blocks, graphismes du site). Modifiez la légende, le texte alternatif ou les crédits d'un média ; les graphiques globaux du site (favicon, logo...) restent en lecture seule ici et se gèrent depuis Graphiques du site.</target>
+            </trans-unit>
+            <trans-unit id="T1ubdJt">
+                <source>label.info_report_settings</source>
+                <target>Où les visiteurs peuvent signaler un problème. Un type ou un élément sans ligne suit le niveau au-dessus ; l'interrupteur général est le paramètre « Signalements des visiteurs ».</target>
+            </trans-unit>
+            <trans-unit id="i4bnwrx">
+                <source>label.info_reports</source>
+                <target>Les problèmes que les visiteurs ont signalés sur le site, avec la page et l'étape concernées. Chacun a aussi été envoyé par e-mail ; ils sont supprimés au bout d'un an.</target>
             </trans-unit>
             <trans-unit id="zkQpL1I">
                 <source>label.info_reviews</source>
@@ -4390,6 +4446,118 @@
                 <source>label.region</source>
                 <target>Région / département</target>
             </trans-unit>
+            <trans-unit id="teZ3V.F">
+                <source>label.report</source>
+                <target>Signalement</target>
+            </trans-unit>
+            <trans-unit id="OhxMqSI">
+                <source>label.report_created_at</source>
+                <target>Reçu le</target>
+            </trans-unit>
+            <trans-unit id="6qgVzkX">
+                <source>label.report_email</source>
+                <target>E-mail</target>
+            </trans-unit>
+            <trans-unit id="bWeBxuW">
+                <source>label.report_form_error</source>
+                <target>Le formulaire n'a pas pu être chargé. Rouvrez-le pour réessayer.</target>
+            </trans-unit>
+            <trans-unit id="VXRXFXS">
+                <source>label.report_form_title</source>
+                <target>Signaler un problème : %name%</target>
+            </trans-unit>
+            <trans-unit id="0BR0.n3">
+                <source>label.report_form_where</source>
+                <target>Étape concernée : %where%</target>
+            </trans-unit>
+            <trans-unit id="hWOcjjJ">
+                <source>label.report_label</source>
+                <target>Concerne</target>
+            </trans-unit>
+            <trans-unit id="4HCy.QS">
+                <source>label.report_locale</source>
+                <target>Langue</target>
+            </trans-unit>
+            <trans-unit id="jBNq8yv">
+                <source>label.report_message</source>
+                <target>Message</target>
+            </trans-unit>
+            <trans-unit id="GgV3DE2">
+                <source>label.report_problem</source>
+                <target>Signaler un problème</target>
+            </trans-unit>
+            <trans-unit id="Fukn.mS">
+                <source>label.report_problem_step</source>
+                <target>Signaler un problème sur cette étape</target>
+            </trans-unit>
+            <trans-unit id="n2G4XdO">
+                <source>label.report_setting</source>
+                <target>Réglage des signalements</target>
+            </trans-unit>
+            <trans-unit id="oO8Fl8N">
+                <source>label.report_setting_enabled</source>
+                <target>Signalements permis</target>
+            </trans-unit>
+            <trans-unit id="oRQDZoz">
+                <source>label.report_setting_key</source>
+                <target>Élément</target>
+            </trans-unit>
+            <trans-unit id="3A5pcrX">
+                <source>label.report_setting_key_help</source>
+                <target>L'identifiant ou le slug d'un élément. Laisser vide pour régler tout le type.</target>
+            </trans-unit>
+            <trans-unit id="ps7DE0B">
+                <source>label.report_setting_type</source>
+                <target>Type</target>
+            </trans-unit>
+            <trans-unit id="1TlrJpC">
+                <source>label.report_setting_whole_type</source>
+                <target>Tout le type</target>
+            </trans-unit>
+            <trans-unit id="Z6A5Bwz">
+                <source>label.report_settings</source>
+                <target>Réglages des signalements</target>
+            </trans-unit>
+            <trans-unit id="P3DEf02">
+                <source>label.report_state</source>
+                <target>Signaler un problème</target>
+            </trans-unit>
+            <trans-unit id="7ylhNbd">
+                <source>label.report_state_help</source>
+                <target>Le lien « Signaler un problème » sous cette fiche : comme le réglage général du type, ou forcé ici.</target>
+            </trans-unit>
+            <trans-unit id="Yw79Q2o">
+                <source>label.report_state_inherit</source>
+                <target>Comme le réglage général (%state%)</target>
+            </trans-unit>
+            <trans-unit id="6pDV5TI">
+                <source>label.report_state_off</source>
+                <target>Non proposé</target>
+            </trans-unit>
+            <trans-unit id="MNVxi6E">
+                <source>label.report_state_on</source>
+                <target>Proposé</target>
+            </trans-unit>
+            <trans-unit id="FhgBgJW">
+                <source>label.report_submitted_notification</source>
+                <target>Nouveau signalement</target>
+            </trans-unit>
+            <trans-unit id="fDkSyA.">
+                <source>label.report_url</source>
+                <target>Page</target>
+            </trans-unit>
+            <trans-unit id="wKLpIWD">
+                <source>label.report_view_on_site</source>
+                <target>Voir la page</target>
+            </trans-unit>
+            <trans-unit id="fDp9xtj">
+                <source>label.report_where</source>
+                <target>Étape</target>
+            </trans-unit>
+            <trans-unit id="6HHjm3r">
+                <source>label.reports</source>
+                <target>Signalements</target>
+            </trans-unit>
             <trans-unit id="_iSWIYI">
                 <source>label.restricted</source>
                 <target>Restreint</target>
@@ -4414,18 +4582,6 @@
                 <source>label.review_displayed</source>
                 <target>Affiché</target>
             </trans-unit>
-            <trans-unit id="FyZPljX">
-                <source>label.review_form_comment</source>
-                <target>Votre avis</target>
-            </trans-unit>
-            <trans-unit id="JOiqYxH">
-                <source>label.review_form_email</source>
-                <target>Votre courriel</target>
-            </trans-unit>
-            <trans-unit id="m.D_ui7">
-                <source>label.review_form_email_help</source>
-                <target>Jamais affiché : il sert uniquement à vous répondre.</target>
-            </trans-unit>
             <trans-unit id="UYY05R8">
                 <source>label.review_form_error</source>
                 <target>Le formulaire n'a pas pu être chargé. Utilisez le lien ci-dessus.</target>
@@ -4438,10 +4594,6 @@
                 <source>label.review_form_moderation_notice</source>
                 <target>Chaque avis est approuvé avant d'être publié, puis affiché avec sa date. Un avis est marqué « vérifié » lorsqu'il est écrit depuis un compte connecté dont le courriel correspond à un achat. Aucun avis n'est rémunéré, et un avis n'est écarté que s'il est injurieux, hors sujet ou manifestement faux - jamais parce qu'il est négatif.</target>
             </trans-unit>
-            <trans-unit id="MceC1MW">
-                <source>label.review_form_name</source>
-                <target>Votre nom</target>
-            </trans-unit>
             <trans-unit id="b3bJ_Xc">
                 <source>label.review_form_rating</source>
                 <target>Votre note</target>
@@ -4449,10 +4601,6 @@
             <trans-unit id="6SRcZW8">
                 <source>label.review_form_rating_none</source>
                 <target>Sans note</target>
-            </trans-unit>
-            <trans-unit id="EDbGxsf">
-                <source>label.review_form_submit</source>
-                <target>Envoyer mon avis</target>
             </trans-unit>
             <trans-unit id="pfnCf5f">
                 <source>label.review_form_submit_link</source>
@@ -5205,6 +5353,21 @@
             <trans-unit id="4__qeS6">
                 <source>text.pwa_ios_install</source>
                 <target>Dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».</target>
+            </trans-unit>
+            <trans-unit id="audxeD6">
+                <source>text.report_submitted</source>
+                <target>Merci, votre signalement a bien été envoyé.</target>
+            </trans-unit>
+            <trans-unit id="JK8oe_1">
+                <source>text.report_submitted_notification</source>
+                <target>Un visiteur vient de signaler un problème.
+
+Sur : %label%
+Étape : %where%
+Page : %url%
+E-mail : %email%
+
+%message%</target>
             </trans-unit>
             <trans-unit id="JdqcjEg">
                 <source>text.review_submitted</source>

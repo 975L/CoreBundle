@@ -1,0 +1,15 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'ui' %}
+
+{# Defines specific variables #}
+{% set title = 'label.report_form_title'|trans({'%name%': target.label}) %}
+
+{# Nothing here is worth finding through a search engine, and the page carries a session-bound form #}
+{% set robots = 'noindex, follow' %}
+
+{% block content %}
+    <p class="text lead"><a href="{{ target.url }}">{{ target.label }}</a></p>
+
+    {# The same fragment the fold under the thing reported loads, so the two never drift apart #}
+    {{ include('@c975LUi/report/_form.html.twig') }}
+{% endblock %}

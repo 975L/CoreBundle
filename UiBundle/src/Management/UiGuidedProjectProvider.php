@@ -23,6 +23,8 @@ use c975L\UiBundle\Controller\Management\FormCrudController;
 use c975L\UiBundle\Controller\Management\FormFieldTemplateCrudController;
 use c975L\UiBundle\Controller\Management\LegalModelController;
 use c975L\UiBundle\Controller\Management\MediaCrudController;
+use c975L\UiBundle\Controller\Management\ReportCrudController;
+use c975L\UiBundle\Controller\Management\ReportSettingCrudController;
 use c975L\UiBundle\Controller\Management\ReviewCrudController;
 use c975L\UiBundle\Controller\Management\SharedBlockCrudController;
 use c975L\UiBundle\Controller\Management\SiteGraphicCrudController;
@@ -32,7 +34,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// This bundle's guided projects, running the 3000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. They open on the media library first, the one screen of this bundle the sidebar keeps essential, then the three a site puts in place as it opens (its graphics, its legal documents, the key its rephrasing runs on), the occasional ones after, the site search's setup, the installable app and its Play Store twin, the theme colours, then the third-party services each plugged in (age verification, captcha, audience, map). Each carries the role its own screen is gated by, so a parcours is never offered to someone its very first step turns away. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see ConfigBundle's assets/js/guided-project.js)
+// This bundle's guided projects, running the 3000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. They open on the media library first, the one screen of this bundle the sidebar keeps essential, then the three a site puts in place as it opens (its graphics, its legal documents, the key its rephrasing runs on), the occasional ones after, the site search's setup, the installable app and its Play Store twin, the theme colours, then the third-party services each plugged in (age verification, captcha, audience, map), and last the visitors' reports, where they may be written then what they said. Each carries the role its own screen is gated by, so a parcours is never offered to someone its very first step turns away. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see ConfigBundle's assets/js/guided-project.js)
 // No parcours teaches a block kind, however much one asks for beforehand (the "map" one wants its provider picked in Configuration first): a block is composed inside a page, and a page belongs to SiteBundle, which is where that parcours goes. What is walked here is this bundle's own screens.
 class UiGuidedProjectProvider implements GuidedProjectProviderInterface
 {
@@ -86,6 +88,8 @@ class UiGuidedProjectProvider implements GuidedProjectProviderInterface
         $projects[] = $this->captchaSetupProject();
         $projects[] = $this->analyticsSetupProject();
         $projects[] = $this->mapSetupProject();
+        $projects[] = $this->reportSettingProject();
+        $projects[] = $this->reportProject();
 
         return $projects;
     }
@@ -285,6 +289,60 @@ class UiGuidedProjectProvider implements GuidedProjectProviderInterface
                     'label' => 'label.guided_step_ui_shared_block_done',
                     'description' => 'description.guided_step_ui_shared_block_done',
                     'narration' => 'narration.guided_step_ui_shared_block_done',
+                ],
+            ],
+        ];
+    }
+
+    // Where visitors may report a problem, by kind of thing or thing by thing - the site's switch living in the settings
+    private function reportSettingProject(): array
+    {
+        return [
+            'slug' => 'ui-report-setting',
+            'label' => 'label.guided_project_ui_report_setting',
+            'description' => 'description.guided_project_ui_report_setting',
+            'translation_domain' => 'ui',
+            'order' => 3240,
+            'role' => $this->configService->get('site-role-admin'),
+            'steps' => [
+                [
+                    'label' => 'label.guided_step_ui_report_settings',
+                    'description' => 'description.guided_step_ui_report_settings',
+                    'narration' => 'narration.guided_step_ui_report_settings',
+                    'url' => $this->indexUrl(ReportSettingCrudController::class),
+                ],
+                [
+                    'label' => 'label.guided_step_ui_report_setting_new',
+                    'description' => 'description.guided_step_ui_report_setting_new',
+                    'narration' => 'narration.guided_step_ui_report_setting_new',
+                    'highlight' => '.action-new',
+                ],
+            ],
+        ];
+    }
+
+    // What visitors reported, read where it was taken in
+    private function reportProject(): array
+    {
+        return [
+            'slug' => 'ui-report',
+            'label' => 'label.guided_project_ui_report',
+            'description' => 'description.guided_project_ui_report',
+            'translation_domain' => 'ui',
+            'order' => 3250,
+            'role' => $this->configService->get('site-role-editor'),
+            'steps' => [
+                [
+                    'label' => 'label.guided_step_ui_report_list',
+                    'description' => 'description.guided_step_ui_report_list',
+                    'narration' => 'narration.guided_step_ui_report_list',
+                    'url' => $this->indexUrl(ReportCrudController::class),
+                ],
+                [
+                    'label' => 'label.guided_step_ui_report_detail',
+                    'description' => 'description.guided_step_ui_report_detail',
+                    'narration' => 'narration.guided_step_ui_report_detail',
+                    'highlight' => '.action-detail',
                 ],
             ],
         ];
