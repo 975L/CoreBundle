@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.112.1
+
+Report setting field no longer breaking the edit screen it sits on
+
+- `ReportStateType` leaving only its choices untranslated, `ReportStateField`'s translatable label no longer failing the EasyAdmin form (05/12/2026)
+
 ## v1.112.0
 
 Sections added by providers drawn on pages holding no list of their own

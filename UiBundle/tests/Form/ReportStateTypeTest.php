@@ -81,6 +81,15 @@ class ReportStateTypeTest extends TypeTestCase
         };
     }
 
+    // The choices are shown as written, the label left to the form's translation so a translatable one (ReportStateField's) renders
+    public function testOnlyTheChoicesAreLeftUntranslated(): void
+    {
+        $view = $this->form($this->entity(12))->get('reportState')->createView();
+
+        $this->assertFalse($view->vars['choice_translation_domain']);
+        $this->assertNotFalse($view->vars['translation_domain']);
+    }
+
     // The thing's own row is shown, none reading as "as the general setting"
     public function testTheStoredStateIsShown(): void
     {

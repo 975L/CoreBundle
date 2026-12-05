@@ -61,7 +61,8 @@ class ReportStateType extends AbstractType
         $resolver->setAllowedTypes('report_type', 'string');
         $resolver->setAllowedTypes('key_property', 'string');
         $resolver->setDefaults([
-            'translation_domain' => false,
+            // The choices come translated, the label and the help staying the field's own translatable messages
+            'choice_translation_domain' => false,
             'placeholder' => false,
             'choices' => fn (Options $options): array => $this->choices($options['report_type']),
         ]);
