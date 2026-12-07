@@ -10,7 +10,7 @@ description: "Use this skill when a stylesheet, a script, a font or a design tok
 **Package:** `c975l/core-bundle` · **Bundle:** `c975L\UiBundle\` · **Twig namespace:** `@c975LUi`
 
 **Key source paths** (relative to this bundle's directory inside the package):
-`src/Contract/BundleStylesheetProviderInterface.php`, `src/Contract/BundleScriptProviderInterface.php`, `src/Contract/FontProviderInterface.php`, `src/Service/FontFilenameParser.php`, `src/Service/StylesheetCacheWarmer.php`, `src/Service/BuildFileWriter.php`, `src/Service/UniqueSlug.php`, `src/Service/BlockFocusUrl.php`, `src/Service/Paginator.php`, `src/Model/Pagination.php`, `src/Listener/ThemeVariablesCssListener.php`, `src/Service/StylesheetProvider.php`, `sass/_tokens.scss`, `sass/_block-thumbs.scss`, `scaffold/assets/styles/themes/ui.css`, `assets/js/`, `assets/controllers.js`, `assets/controllers-admin.js`, `templates/layout.html.twig`
+`src/Contract/BundleStylesheetProviderInterface.php`, `src/Contract/BundleScriptProviderInterface.php`, `src/Contract/FontProviderInterface.php`, `src/Service/FontFilenameParser.php`, `src/CacheWarmer/StylesheetCacheWarmer.php`, `src/Service/BuildFileWriter.php`, `src/Service/UniqueSlug.php`, `src/Service/BlockFocusUrl.php`, `src/Service/Paginator.php`, `src/Model/Pagination.php`, `src/Listener/ThemeVariablesCssListener.php`, `src/Listener/BuildDirRestoreListener.php`, `src/Service/StylesheetProvider.php`, `sass/_tokens.scss`, `sass/_block-thumbs.scss`, `scaffold/assets/styles/themes/ui.css`, `assets/js/`, `assets/controllers.js`, `assets/controllers-admin.js`, `templates/layout.html.twig`
 
 **Related skills:** `c975l-blocks`, `c975l-media`, `c975l-forms-emails`, `c975l-js-testing` in this same bundle, and `c975l-config` in ConfigBundle beside it.
 
@@ -28,6 +28,8 @@ site's front-end stylesheet out of EasyAdmin.
 `bundles/build/` is linked with its own mtime as `?v=`, that directory being served immutable for a
 year. The directory is the `c975l_ui.build_dir` parameter (relative to `public/`, edge slashes
 trimmed at compile time): a demo context sets its own so its flushes don't overwrite the site's.
+`assets:install` empties it with the rest of `public/bundles/`, so `BuildDirRestoreListener` writes
+it again once that command succeeds.
 
 **An app** implements the same interface and tags nothing. The scaffolded
 `App\Service\ThemeStylesheetProvider` contributes the whole `assets/styles/themes/` directory plus the

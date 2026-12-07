@@ -3413,6 +3413,8 @@ A sheet generated under `public/bundles/build/` — the compiled theme variables
 
 That directory is the `c975l_ui.build_dir` parameter, `bundles/build` by default and relative to `public/`: an app running a second context against its own database (a demo) sets its own in `config/services.yaml`, or each context's flush overwrites the other's theme and fonts. Its edge slashes are trimmed at compile time, and an empty value fails the container build.
 
+That directory sits under `public/bundles/`, which `assets:install` empties of every folder that is not a bundle's - and a `composer update` runs it right after the `cache:clear` that had just filled it. `Listener\BuildDirRestoreListener` writes it again once a successful `assets:install` ends (theme variables, uploaded fonts, then `site.css` and `admin.css`), so a site keeps its colours and fonts across an update.
+
 A **"Recompile stylesheets"** dashboard tile (`ROLE_SUPER_ADMIN`, Maintenance) rebuilds that file on demand. Saving a `theme-` config already rebuilds it, but an edit to a site's own `assets/styles/themes/*.css` is a file change no entity event reports — without the tile it would only reach the compiled sheet at the next `cache:warmup`, which on a managed host with no console never comes.
 
 ### Where the form layer lives

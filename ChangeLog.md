@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.114.1
+
+Theme colours kept after a composer update
+
+- `BuildDirRestoreListener` writing the build directory again after `assets:install`, which removed it (07/12/2026)
+
 ## v1.114.0
 
 Mobile app updates backed up
