@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.114.0
+
+Mobile app updates backed up
+
+- `public/app-updates` declared for the backup by ConfigBundle, mirrored (07/12/2026)
+- `BackupPath` `uploads` argument keeping a folder filled by a deployment script off the intrusion check (07/12/2026)
+
 ## v1.113.0
 
 Throwaway sender domains refused, AI crawler list updated nightly

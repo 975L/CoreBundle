@@ -54,6 +54,8 @@ class IntrusionHealthCheckProviderTest extends TestCase
             new BackupPath('public/medias'),
             // A declared path that is not deployed here: dropped rather than reported, a directory that does not exist holding nothing
             new BackupPath('private/invoices'),
+            // Filled by a deployment script, its .htaccess legitimate
+            new BackupPath('public/app-updates', BackupPath::MODE_MIRROR, false),
         ]);
 
         $previousRow = null;
@@ -151,6 +153,15 @@ class IntrusionHealthCheckProviderTest extends TestCase
 
         $this->assertSame(HealthCheckResult::STATUS_ERROR, $row['status']);
         $this->assertCount(2, $row['details']['files']);
+    }
+
+    // A folder declared for the backup but not written by visitors is not walked, its own .htaccess no trace of anyone
+    public function testAFolderThatIsNotAnUploadIsNotWalked(): void
+    {
+        new Filesystem()->dumpFile($this->projectDir . '/public/app-updates/.htaccess', 'Header set Cache-Control');
+        $rows = $this->createProvider(['photo.webp' => 'binary'])->runChecks();
+
+        $this->assertSame(HealthCheckResult::STATUS_OK, $this->rowFor($rows, '#uploads')['status']);
     }
 
     // Reporting it clean would be a lie about a check that never ran

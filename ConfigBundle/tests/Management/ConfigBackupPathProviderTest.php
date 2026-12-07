@@ -30,6 +30,16 @@ class ConfigBackupPathProviderTest extends TestCase
         $this->assertSame(BackupPath::MODE_ARCHIVE, $this->paths()['.env.local']);
     }
 
+    // Read by the installed apps where they are, mirrored like any large file written once, and filled by a script rather than uploaded
+    public function testTheAppUpdatesAreMirroredButNotTakenForUploads(): void
+    {
+        $declared = array_values(array_filter(new ConfigBackupPathProvider()->getBackupPaths(), static fn (BackupPath $path): bool => 'public/app-updates' === $path->path));
+
+        $this->assertCount(1, $declared);
+        $this->assertSame(BackupPath::MODE_MIRROR, $declared[0]->mode);
+        $this->assertFalse($declared[0]->uploads);
+    }
+
     // Declaring them from here would cover every other bundle's uploads under this bundle's name - the very habit the provider interface exists to break
     public function testItClaimsNoUploadFolderOfAnotherBundle(): void
     {

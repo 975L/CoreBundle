@@ -289,6 +289,8 @@ A declared path is in one of two modes: **`archive`** for something small wanted
 with every photo and no `APP_SECRET` does not start), or **`mirror`** for something large written once
 — uploads. A mirror is copied as-is, never tarred, never compressed, never dated: a photo does not
 need a version history, it needs a copy.
+Its third argument `uploads` (default `true`) marks a folder visitors and editors write to, the only ones the
+intrusion check walks: `public/app-updates`, filled by the apps' deployment script, is declared with `false`.
 
 Everything is configured in the `backup` config group, all of it `restricted`.
 

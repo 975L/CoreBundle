@@ -216,7 +216,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
             foreach ($provider->getBackupPaths() as $backupPath) {
                 $absolute = $this->projectDir . '/' . trim($backupPath->path, '/');
 
-                if (is_dir($absolute)) {
+                if ($backupPath->uploads && is_dir($absolute)) {
                     $directories[] = $absolute;
                 }
             }

@@ -27,6 +27,8 @@ class BackupPath
         // Relative to the project directory ('public/medias'), which is what the archive stores, what the manifest publishes and what a restore has to name
         public readonly string $path,
         public readonly string $mode = self::MODE_ARCHIVE,
+        // Written by visitors and editors, so walked by the intrusion check; false for a folder a deployment script fills, whose own .htaccess is no trace of anyone
+        public readonly bool $uploads = true,
     ) {
     }
 }
