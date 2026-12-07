@@ -448,7 +448,7 @@
             </trans-unit>
             <trans-unit id="Ni9TkWg">
                 <source>description.guided_step_config_seo_crawlers</source>
-                <target>Añade al ajuste de los rastreadores de IA los que aparecieron en la lista comunitaria. Nada lo hace automáticamente.</target>
+                <target>Añade al ajuste de los rastreadores de IA los que aparecieron en la lista comunitaria, sin esperar a la noche.</target>
             </trans-unit>
             <trans-unit id="ExhqJEA">
                 <source>description.guided_step_config_seo_files</source>

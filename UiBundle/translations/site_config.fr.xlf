@@ -114,6 +114,14 @@
                 <source>description.email_debug</source>
                 <target>Si activé, un ROLE_SUPER_ADMIN voit un aperçu au lieu de l'envoi réel</target>
             </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Domaines d'e-mail refusés par les formulaires publics, en plus de la liste communautaire, sous forme de tableau JSON. Un domaine refuse aussi ses sous-domaines : « my.id » refuse « exemple.my.id ».</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>La liste communautaire des domaines d'e-mail jetables, téléchargée chaque nuit et refusée par les formulaires publics. Mettez « none » pour ne garder que votre liste : rien n'est alors téléchargé. Laissée vide, l'entrée est réécrite avec la source par défaut au prochain chargement des configurations.</target>
+            </trans-unit>
             <trans-unit id="_IvRuw9">
                 <source>description.site_enable_cookie_consent</source>
                 <target>Activer l'utilisation de cookie consent</target>
@@ -313,6 +321,14 @@
             <trans-unit id=".HY9J1w">
                 <source>label.email_debug</source>
                 <target>Email - Mode debug</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Formulaires publics : domaines d'e-mail refusés</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Formulaires publics : source des domaines jetables</target>
             </trans-unit>
             <trans-unit id="VkhtV_A">
                 <source>label.site_enable_cookie_consent</source>

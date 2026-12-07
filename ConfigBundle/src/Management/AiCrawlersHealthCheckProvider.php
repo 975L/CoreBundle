@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Reports the AI crawlers that appeared in the community list since this site last updated its own (see AiCrawlerListUpdater) - the one thing about robots.txt that goes stale on its own, nothing in the site itself changing meanwhile. Monthly: that list gains a handful of names every few months, and a weekly call to a third party for it would be noise. Exhaustive, so turning "seo-robots-block-ai" off or naming no source drops the last row
+// Reports the AI crawlers that appeared in the community list and that the nightly update has not merged in, a run that keeps failing (see AiCrawlerListUpdater) - the one thing about robots.txt that goes stale on its own, nothing in the site itself changing meanwhile. Monthly: that list gains a handful of names every few months, and a weekly call to a third party for it would be noise. Exhaustive, so turning "seo-robots-block-ai" off or naming no source drops the last row
 #[AsHealthCheck(frequency: AsHealthCheck::FREQUENCY_MONTHLY)]
 class AiCrawlersHealthCheckProvider implements HealthCheckExhaustiveInterface
 {

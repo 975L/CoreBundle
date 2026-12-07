@@ -16,13 +16,14 @@ use PHPUnit\Framework\TestCase;
 
 class UiMaintenanceTaskProviderTest extends TestCase
 {
-    // The site search index and the reports' purge, each once
+    // The site search index, the reports' purge and the sender denylist, each once
     public function testItDeclaresThisBundlesOwnCommandsOnce(): void
     {
         $commands = array_map(static fn (MaintenanceTask $task): string => $task->command, new UiMaintenanceTaskProvider()->getMaintenanceTasks());
 
         $this->assertContains('c975l:ui:ai-search:index', $commands);
         $this->assertContains('c975l:ui:report:purge', $commands);
+        $this->assertContains('c975l:ui:sender-denylist:update', $commands);
         $this->assertSame($commands, array_unique($commands));
     }
 }

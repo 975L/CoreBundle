@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Service\AiCrawlerListClient;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Keeps the "seo-robots-ai-crawlers" config in step with the community list at "seo-robots-ai-crawlers-source" (ai.robots.txt), which gains a handful of names every few months - a list nobody remembers to review is a robots.txt that quietly stops covering what it was written for. Never applies anything on its own: AiCrawlersHealthCheckProvider reports what appeared upstream, and the c975l:seo:crawlers:update command (or its dashboard tile) is what merges it in, because deciding what a site blocks is not a third party's call
+// Keeps the "seo-robots-ai-crawlers" config in step with the community list at "seo-robots-ai-crawlers-source" (ai.robots.txt), which gains a handful of names every few months - a list nobody remembers to review is a robots.txt that quietly stops covering what it was written for. Merged in nightly by the scheduled c975l:seo:crawlers:update (or its dashboard tile on demand), the answer engines never imported and a site naming no source keeping its list by hand; AiCrawlersHealthCheckProvider reports what a failed run left behind
 class AiCrawlerListUpdater
 {
     // What "seo-robots-ai-crawlers-source" holds to say this site reviews its list itself, see compare()

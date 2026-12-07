@@ -39,6 +39,7 @@ class FormBotProtection
 
     public function __construct(
         private readonly ConfigServiceInterface $configService,
+        private readonly ?SenderDenylist $senderDenylist = null,
     ) {
     }
 
@@ -118,8 +119,8 @@ class FormBotProtection
         return $request->hasPreviousSession() && null === $request->getSession()->get($sessionKey);
     }
 
-    // Bot detection: a POST with no session cookie and no form displayed, honeypot field filled, or form submitted faster than a human could fill it (site-form-delay, in seconds). Reads the honeypot straight off the raw request, so the caller checks this before handleRequest() and skips validation entirely for a suspicious submission - silently, with no hint to the bot. The timer is consumed, the honeypot stays the same for the whole session so a form re-displayed after an error keeps its field. $minDelay overrides site-form-delay for a form filled in faster than most by design (a single url pasted in)
-    public function isSuspicious(Request $request, string $formName, string $sessionKey, ?int $minDelay = null): bool
+    // Bot detection: a POST with no session cookie and no form displayed, honeypot field filled, form submitted faster than a human could fill it (site-form-delay, in seconds), or an e-mail address of a domain SenderDenylist refuses - $checkSender false for a form whose address is an existing account's (the password reset request), a domain denied since never locking its owner out. Reads the honeypot straight off the raw request, so the caller checks this before handleRequest() and skips validation entirely for a suspicious submission - silently, with no hint to the bot. The timer is consumed, the honeypot stays the same for the whole session so a form re-displayed after an error keeps its field. $minDelay overrides site-form-delay for a form filled in faster than most by design (a single url pasted in)
+    public function isSuspicious(Request $request, string $formName, string $sessionKey, ?int $minDelay = null, bool $checkSender = true): bool
     {
         $session = $request->getSession();
         $startedAt = $session->get($sessionKey);
@@ -130,12 +131,31 @@ class FormBotProtection
             return true;
         }
 
-        $honeypotValue = $request->request->all($formName)[$this->honeypotFieldName($request)] ?? null;
+        $submitted = $request->request->all($formName);
+        $honeypotValue = $submitted[$this->honeypotFieldName($request)] ?? null;
 
         // Whatever "site-form-delay" holds, unless the form sets its own: the entry ships with its own value, an empty one leaves the honeypot alone to answer
         $formDelay = $minDelay ?? (int) $this->configService->get('site-form-delay');
 
         return !empty($honeypotValue)
-            || (time() - (int) $startedAt) < $formDelay;
+            || (time() - (int) $startedAt) < $formDelay
+            || ($checkSender && $this->hasDeniedSender($submitted));
+    }
+
+    // Whether a submitted value is an address of a denied domain, read off the raw values like the honeypot: the field's type is the form's business, an address is recognised by its shape
+    private function hasDeniedSender(array $submitted): bool
+    {
+        if (null === $this->senderDenylist) {
+            return false;
+        }
+
+        foreach ($submitted as $value) {
+            $address = is_string($value) ? trim($value) : '';
+            if (false !== filter_var($address, FILTER_VALIDATE_EMAIL) && $this->senderDenylist->isDenied(substr($address, strrpos($address, '@') + 1))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

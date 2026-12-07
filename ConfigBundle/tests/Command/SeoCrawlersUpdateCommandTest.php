@@ -50,6 +50,18 @@ class SeoCrawlersUpdateCommandTest extends TestCase
         $this->assertStringContainsString('Claude-User', $commandTester->getDisplay());
     }
 
+    // Scheduled nightly, so a third party's outage only warns
+    public function testExecuteOnlyWarnsWhenTheSourceIsDown(): void
+    {
+        $updater = $this->createStub(AiCrawlerListUpdater::class);
+        $updater->method('compare')->willThrowException(new \RuntimeException('Source down.'));
+
+        $commandTester = new CommandTester(new SeoCrawlersUpdateCommand($updater));
+
+        $this->assertSame(Command::SUCCESS, $commandTester->execute([]));
+        $this->assertStringContainsString('Source down.', $commandTester->getDisplay());
+    }
+
     public function testExecuteWritesNothingWhenTheListIsUpToDate(): void
     {
         $updater = $this->createUpdater([]);

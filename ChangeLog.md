@@ -1,5 +1,15 @@
 # ChangeLog
 
+## v1.113.0
+
+Throwaway sender domains refused, AI crawler list updated nightly
+
+- `FormBotProtection::isSuspicious()` silently dropping a submission whose address is of a denied domain or one of its subdomains, the password reset request exempted (07/12/2026)
+- `form-sender-denylist` config holding the site's own denied domains, `my.id` seeded (07/12/2026)
+- `form-sender-denylist-source` config naming the community list of throwaway domains, `none` keeping the site's own list alone (07/12/2026)
+- `c975l:ui:sender-denylist:update` command downloading that list into `var/SenderDenylist.txt`, scheduled nightly (07/12/2026)
+- `c975l:seo:crawlers:update` scheduled nightly before `c975l:seo:files:create`, an unreachable source only warning (07/12/2026)
+
 ## v1.112.2
 
 Report link set at the bottom right of what it is about

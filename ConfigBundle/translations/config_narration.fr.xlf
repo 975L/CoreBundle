@@ -296,7 +296,7 @@
             </trans-unit>
             <trans-unit id="os2sDgK">
                 <source>narration.guided_step_config_seo_crawlers</source>
-                <target>La tuile des robots d'IA ajoute à leur réglage ceux apparus dans la liste communautaire. Rien ne le fait automatiquement : pensez-y de temps en temps.</target>
+                <target>La tuile des robots d'IA ajoute à leur réglage ceux apparus dans la liste communautaire. C'est fait chaque nuit de toute façon : la tuile vous évite seulement d'attendre.</target>
             </trans-unit>
             <trans-unit id="4fMHHkW">
                 <source>narration.guided_step_config_seo_files</source>

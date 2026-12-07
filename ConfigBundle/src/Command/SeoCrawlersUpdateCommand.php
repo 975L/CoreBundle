@@ -18,7 +18,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Deliberately not scheduled, unlike every other command of this bundle: what a site blocks is its own call, and the monthly AiCrawlersHealthCheckProvider is what says when there is something to run here. Run c975l:seo:files:create afterwards for the new list to reach the deployed robots.txt
+// Scheduled nightly by ConfigMaintenanceTaskProvider, ahead of c975l:seo:files:create which carries the new list into the deployed robots.txt - run by hand, the same follow-up applies. --dry-run lists what would be added
 #[AsCommand(
     name: 'c975l:seo:crawlers:update',
     description: 'Adds to the "seo-robots-ai-crawlers" config the AI crawlers that appeared in the community list since it was last updated'
@@ -41,7 +41,14 @@ class SeoCrawlersUpdateCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $dryRun = (bool) $input->getOption('dry-run');
 
-        $comparison = $this->aiCrawlerListUpdater->compare();
+        // The source down is a warning rather than a failed scheduled run, the monthly health check reporting it if it lasts
+        try {
+            $comparison = $this->aiCrawlerListUpdater->compare();
+        } catch (\Throwable $e) {
+            $io->warning($e->getMessage());
+
+            return Command::SUCCESS;
+        }
 
         if (null === $comparison['source']) {
             $io->note('The "seo-robots-ai-crawlers-source" config names no source, so this site keeps its list by hand - nothing to do.');

@@ -114,6 +114,14 @@
                 <source>description.email_debug</source>
                 <target>When enabled, a ROLE_SUPER_ADMIN sees a preview instead of a real send</target>
             </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>E-mail domains the public forms refuse, on top of the community list, as a JSON array. A domain also refuses its subdomains: "my.id" refuses "example.my.id".</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>The community list of throwaway e-mail domains, downloaded every night and refused by the public forms. Set "none" to keep only your own list: nothing is downloaded then. Left empty, the entry is written back with the default source on the next configs load.</target>
+            </trans-unit>
             <trans-unit id="_IvRuw9">
                 <source>description.site_enable_cookie_consent</source>
                 <target>Enable the use of cookie consent</target>
@@ -313,6 +321,14 @@
             <trans-unit id=".HY9J1w">
                 <source>label.email_debug</source>
                 <target>Email - Debug mode</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Public forms: refused e-mail domains</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Public forms: throwaway domains source</target>
             </trans-unit>
             <trans-unit id="VkhtV_A">
                 <source>label.site_enable_cookie_consent</source>

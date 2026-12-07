@@ -296,7 +296,7 @@
             </trans-unit>
             <trans-unit id="os2sDgK">
                 <source>narration.guided_step_config_seo_crawlers</source>
-                <target>The AI crawlers tile adds to their setting the ones that appeared in the community list. Nothing does it automatically: think of it from time to time.</target>
+                <target>The AI crawlers tile adds to their setting the ones that appeared in the community list. It is done every night anyway: the tile only saves you the wait.</target>
             </trans-unit>
             <trans-unit id="4fMHHkW">
                 <source>narration.guided_step_config_seo_files</source>

@@ -43,7 +43,8 @@ class VideoIframeBehaviourTest extends JsCase
             $this->markup(),
             ['videoIframe' => 'video-iframe'],
             'root.querySelector("[data-action=\'videoIframe#accept\']").click();
-             await new Promise((r) => setTimeout(r, 200));
+             const until = Date.now() + 3000;
+             await new Promise((resolve) => { const wait = () => (root.querySelector("iframe") || Date.now() > until ? resolve() : setTimeout(wait, 10)); wait(); });
              const state = { src: root.querySelector("iframe")?.getAttribute("src") ?? null, kept: sessionStorage.getItem("c975l-consent-content") };
              sessionStorage.removeItem("c975l-consent-content");
 

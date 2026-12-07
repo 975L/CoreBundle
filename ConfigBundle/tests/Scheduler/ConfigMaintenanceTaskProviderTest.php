@@ -35,6 +35,7 @@ class ConfigMaintenanceTaskProviderTest extends TestCase
 
         $this->assertContains('c975l:sitemaps:create', $commands);
         $this->assertContains('c975l:seo:files:create', $commands);
+        $this->assertContains('c975l:seo:crawlers:update', $commands);
         $this->assertContains('c975l:config:backup', $commands);
         $this->assertContains('c975l:config:backup:offsite', $commands);
         $this->assertContains('c975l:config:backup:digest', $commands);

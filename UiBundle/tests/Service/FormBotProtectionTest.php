@@ -12,6 +12,7 @@ namespace c975L\UiBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Service\FormBotProtection;
+use c975L\UiBundle\Service\SenderDenylist;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -271,5 +272,43 @@ class FormBotProtectionTest extends TestCase
         $request->getSession()->set('test_started_at', time() - 10);
 
         $this->assertFalse($botProtection->isSuspicious($request, 'test_form', 'test_started_at'));
+    }
+
+    // A legitimate submission in every other respect, carrying the given address
+    private function submissionWithAddress(string $address): Request
+    {
+        $request = $this->requestWithSession();
+        $request->getSession()->set('test_started_at', time() - 60);
+        $request->getSession()->set('ui_honeypot_field', 'website');
+        $request->request->set('test_form', ['website' => '', 'email' => $address, 'message' => 'Hello']);
+
+        return $request;
+    }
+
+    private function protectionDenying(string $domain): FormBotProtection
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnMap([['site-form-delay', 3]]);
+        $senderDenylist = $this->createStub(SenderDenylist::class);
+        $senderDenylist->method('isDenied')->willReturnCallback(static fn (string $denied): bool => $domain === $denied);
+
+        return new FormBotProtection($configService, $senderDenylist);
+    }
+
+    // An address of a denied domain is dropped like a filled honeypot, the sender never told to try another
+    public function testIsSuspiciousWhenAnAddressIsOfADeniedDomain(): void
+    {
+        $botProtection = $this->protectionDenying('lemail.my.id');
+
+        $this->assertTrue($botProtection->isSuspicious($this->submissionWithAddress(' someone@lemail.my.id '), 'test_form', 'test_started_at'));
+        $this->assertFalse($botProtection->isSuspicious($this->submissionWithAddress('someone@example.com'), 'test_form', 'test_started_at'));
+    }
+
+    // The password reset request asks for an existing account's address, which a domain denied since must not lock out
+    public function testADeniedAddressPassesWhenTheSenderIsNotChecked(): void
+    {
+        $botProtection = $this->protectionDenying('lemail.my.id');
+
+        $this->assertFalse($botProtection->isSuspicious($this->submissionWithAddress('someone@lemail.my.id'), 'test_form', 'test_started_at', checkSender: false));
     }
 }

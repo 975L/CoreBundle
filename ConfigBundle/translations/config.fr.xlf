@@ -448,7 +448,7 @@
             </trans-unit>
             <trans-unit id="Ni9TkWg">
                 <source>description.guided_step_config_seo_crawlers</source>
-                <target>Ajoute au réglage des robots d'IA ceux apparus dans la liste communautaire. Rien ne le fait automatiquement.</target>
+                <target>Ajoute au réglage des robots d'IA ceux apparus dans la liste communautaire, sans attendre la nuit.</target>
             </trans-unit>
             <trans-unit id="ExhqJEA">
                 <source>description.guided_step_config_seo_files</source>

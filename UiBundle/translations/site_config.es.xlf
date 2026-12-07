@@ -114,6 +114,14 @@
                 <source>description.email_debug</source>
                 <target>Si activado, ROLE_SUPER_ADMIN ve una vista previa en vez de un envío real</target>
             </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Dominios de correo rechazados por los formularios públicos, además de la lista comunitaria, como array JSON. Un dominio rechaza también sus subdominios: «my.id» rechaza «ejemplo.my.id».</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>La lista comunitaria de dominios de correo desechables, descargada cada noche y rechazada por los formularios públicos. Ponga «none» para conservar solo su lista: entonces no se descarga nada. Vacía, la entrada se reescribe con la fuente por defecto en la próxima carga de configuraciones.</target>
+            </trans-unit>
             <trans-unit id="_IvRuw9">
                 <source>description.site_enable_cookie_consent</source>
                 <target>Activar el uso de consentimiento de cookies</target>
@@ -313,6 +321,14 @@
             <trans-unit id=".HY9J1w">
                 <source>label.email_debug</source>
                 <target>Email - Modo depuración</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Formularios públicos: dominios de correo rechazados</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Formularios públicos: fuente de dominios desechables</target>
             </trans-unit>
             <trans-unit id="VkhtV_A">
                 <source>label.site_enable_cookie_consent</source>

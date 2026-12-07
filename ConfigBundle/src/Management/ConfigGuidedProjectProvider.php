@@ -831,7 +831,7 @@ class ConfigGuidedProjectProvider implements GuidedProjectProviderInterface
                     'highlight' => 'form[action$="/config/sitemaps-create"] button',
                 ],
                 [
-                    // Not scheduled, unlike the sitemaps and the files: the list it reads changes when new crawlers appear, not every night
+                    // Scheduled nightly like the sitemaps and the files, the tile merging in a crawler that just appeared without waiting
                     'label' => 'label.guided_step_config_seo_crawlers',
                     'description' => 'description.guided_step_config_seo_crawlers',
                     'narration' => 'narration.guided_step_config_seo_crawlers',

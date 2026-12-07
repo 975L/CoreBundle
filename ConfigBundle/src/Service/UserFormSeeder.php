@@ -22,6 +22,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // The "register" and "reset_password_request" Forms and the two emails they send, seeded here rather than by SiteBundle's DefaultPagesImporter as they used to be: an app running Config+Ui plus a satellite bundle but no site foundation still needs an account to be creatable. Idempotent, so calling it again on an existing site is a no-op
 class UserFormSeeder implements EmailTemplateProviderInterface
 {
+    // The action of the "I forgot my password" Form, whose address belongs to an existing account: FormController lets it through SenderDenylist, a domain denied after the account was opened never locking its owner out
+    public const string RESET_PASSWORD_REQUEST_ACTION = 'reset_password_request';
+
     // name => [type, label, url], one set per locale - FormSubmissionType renders FormField labels as literal text (translation_domain: false, an admin is expected to type real text, not a key), so these have to be actual words, picked once for kernel.default_locale since Form::$name is unique site-wide. "cgu"'s url points at that locale's own terms-of-use legal page, kept as a plain relative "/pages/{slug}" path (no router involved) since it's only ever read back once by FormSubmissionType - a site without those pages simply shows the label without a link
     private const array REGISTER_CORE_FIELDS = [
         'fr' => [
@@ -195,7 +198,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
 
     public function ensureResetPasswordRequestForm(): void
     {
-        $this->formSeeder->ensureForm('reset_password_request', self::RESET_PASSWORD_REQUEST_CORE_FIELDS, 'reset_password_request', linksByLocale: self::RESET_PASSWORD_REQUEST_LINKS);
+        $this->formSeeder->ensureForm('reset_password_request', self::RESET_PASSWORD_REQUEST_CORE_FIELDS, self::RESET_PASSWORD_REQUEST_ACTION, linksByLocale: self::RESET_PASSWORD_REQUEST_LINKS);
         $this->formSeeder->ensureEmailTemplate('password_reset', $this->accountEmailBlocks()['password_reset']);
     }
 

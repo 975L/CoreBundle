@@ -296,7 +296,7 @@
             </trans-unit>
             <trans-unit id="os2sDgK">
                 <source>narration.guided_step_config_seo_crawlers</source>
-                <target>El mosaico de los rastreadores de IA añade a su ajuste los que aparecieron en la lista comunitaria. Nada lo hace automáticamente: piense en ello de vez en cuando.</target>
+                <target>El mosaico de los rastreadores de IA añade a su ajuste los que aparecieron en la lista comunitaria. Se hace cada noche de todos modos: el mosaico solo le ahorra la espera.</target>
             </trans-unit>
             <trans-unit id="4fMHHkW">
                 <source>narration.guided_step_config_seo_files</source>

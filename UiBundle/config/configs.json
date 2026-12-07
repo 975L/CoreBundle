@@ -327,6 +327,28 @@
         "description": "description.site_form_delay"
     },
     {
+        "label": "label.form_sender_denylist",
+        "slug": "form-sender-denylist",
+        "sensitive": false,
+        "restricted": true,
+        "value": "[\"my.id\"]",
+        "kind": "json",
+        "group": "form",
+        "severity": null,
+        "description": "description.form_sender_denylist"
+    },
+    {
+        "label": "label.form_sender_denylist_source",
+        "slug": "form-sender-denylist-source",
+        "sensitive": false,
+        "restricted": true,
+        "value": "https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf",
+        "kind": "text",
+        "group": "form",
+        "severity": null,
+        "description": "description.form_sender_denylist_source"
+    },
+    {
         "label": "label.theme_color_primary",
         "slug": "theme-color-primary",
         "sensitive": false,

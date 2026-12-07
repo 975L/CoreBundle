@@ -23,6 +23,8 @@ class UiMaintenanceTaskProvider implements MaintenanceTaskProviderInterface
             new MaintenanceTask('# #(3-5) * * *', 'c975l:ui:ai-search:index'),
             // Visitors' reports past their retention, nightly
             new MaintenanceTask('# #(3-5) * * *', 'c975l:ui:report:purge'),
+            // Throwaway e-mail domains the public forms refuse, nightly: the community list gains new ones every day, the spam campaigns using them as fast
+            new MaintenanceTask('# #(1-4) * * *', 'c975l:ui:sender-denylist:update'),
         ];
     }
 }

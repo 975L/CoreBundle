@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Controller;
 
+use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\UiBundle\Contract\FormActionInterface;
 use c975L\UiBundle\Contract\RequiresAnonymousInterface;
 use c975L\UiBundle\Contract\SuccessUrlFormActionInterface;
@@ -257,7 +258,7 @@ class FormController extends AbstractController
             return [true, false];
         }
 
-        return [false, $this->botProtection->isSuspicious($request, $symfonyForm->getName(), $sessionKey, $this->minDelay($uiForm))];
+        return [false, $this->botProtection->isSuspicious($request, $symfonyForm->getName(), $sessionKey, $this->minDelay($uiForm), UserFormSeeder::RESET_PASSWORD_REQUEST_ACTION !== $uiForm->getAction())];
     }
 
     #[Route('/form/{name}', name: 'ui_form_submit', methods: ['GET', 'POST'])]

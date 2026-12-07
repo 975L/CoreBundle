@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-07",
+        "description": [
+            {
+                "en": "The AI crawlers blocked by robots.txt are now updated every night from the community list, the answer engines that cite your pages always left out.",
+                "fr": "Les robots IA bloqués par robots.txt sont désormais mis à jour chaque nuit depuis la liste communautaire, les moteurs de réponse qui citent vos pages étant toujours laissés de côté.",
+                "es": "Los robots de IA bloqueados por robots.txt se actualizan ahora cada noche desde la lista comunitaria, dejando siempre de lado los motores de respuesta que citan sus páginas."
+            }
+        ]
+    },
+    {
         "date": "2026-12-04",
         "description": [
             {

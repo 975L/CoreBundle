@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-07",
+        "description": [
+            {
+                "en": "The public forms, contact form included, now refuse e-mail addresses from throwaway domains: a community list of several thousand domains, updated every night, plus the domains of your own you list in the \"Public forms: refused e-mail domains\" setting.",
+                "fr": "Les formulaires publics, dont le formulaire de contact, refusent désormais les adresses e-mail des domaines jetables : une liste communautaire de plusieurs milliers de domaines, mise à jour chaque nuit, plus les domaines que vous listez vous-même dans le paramètre « Formulaires publics : domaines d'e-mail refusés ».",
+                "es": "Los formularios públicos, incluido el de contacto, rechazan ahora las direcciones de correo de dominios desechables: una lista comunitaria de varios miles de dominios, actualizada cada noche, más los dominios que usted mismo indique en el ajuste «Formularios públicos: dominios de correo rechazados»."
+            }
+        ]
+    },
+    {
         "date": "2026-12-04",
         "description": [
             {
