@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Turns an uploaded SVG into a PNG the GD-based icon pipeline can consume (see VichImageResizeListener), GD having no SVG decoder of its own. Optional by design: without ext-imagick every method here answers "not an SVG I can handle", and the SVG is simply refused at validation time (see FixedIconFormatValidator) instead of being stored as a silently broken icon
+// Turns an SVG into a PNG the GD-based pipelines can consume (the icons, see VichImageResizeListener, and SocialBundle's network copies), GD having no SVG decoder of its own. Optional by design: without ext-imagick every method here answers "not an SVG I can handle", and the SVG is simply refused at validation time (see FixedIconFormatValidator) instead of being stored as a silently broken icon
 class SvgRasterizer
 {
     // Rendered well above any target size (48px favicon, 114px apple-touch-icon), the icon pipeline then downscaling it with its own filtering - rasterizing straight at the target size leaves ImageMagick's scaler alone in charge, and it is visibly rougher at icon sizes
@@ -42,8 +42,8 @@ class SvgRasterizer
         return null !== $this->rasterize($absolutePath);
     }
 
-    // Null for anything that is not an SVG this can turn into pixels - callers hand it any upload and keep their own handling for the rest
-    private function rasterize(string $absolutePath, int $size = self::RENDER_SIZE): ?string
+    // The PNG rendering of an SVG, $size pixels wide, null for anything that is not an SVG this can turn into pixels - callers hand it any file and keep their own handling for the rest
+    public function rasterize(string $absolutePath, int $size = self::RENDER_SIZE): ?string
     {
         // Long enough a slice to clear an xml declaration, a doctype and an editor's comment header before the root tag - a document whose root tag doesn't even fit in there is left to the caller's own handling rather than rendered on a guess
         $head = (string) file_get_contents($absolutePath, false, null, 0, 8192);

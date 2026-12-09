@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.115.0
+
+SVG rendered as PNG for other bundles
+
+- `SvgRasterizer::rasterize()` public, answering the PNG of an SVG at the width asked without touching the file (09/12/2026)
+
 ## v1.114.1
 
 Theme colours kept after a composer update

@@ -259,6 +259,10 @@ when the server can't render it. The flag is transient: **an import provider bui
 itself must call `markAsOgImage()` before the flush**, as SiteBundle's `PageImportProvider` and
 ConfigBundle's `UrlMetadataImportProvider` do, or its SVG is stored as SVG.
 
+A bundle needing the PNG of an SVG without storing it calls `SvgRasterizer::rasterize($path, $width)`:
+the PNG at that width, the file untouched, null for anything that is not an SVG it can render - never a
+second ImageMagick pipeline of its own.
+
 Two contributions worth knowing: `MediaUsageProviderInterface` tells the media library where a media
 is used inside your own entities — without it the library cannot warn before a deletion — and
 `PlaceholderMediaProviderInterface` offers stand-in images. `Contract\PickableMediaProviderInterface`

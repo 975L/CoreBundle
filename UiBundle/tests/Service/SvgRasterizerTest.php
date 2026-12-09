@@ -136,6 +136,28 @@ class SvgRasterizerTest extends TestCase
         $this->assertSame($broken, file_get_contents($path));
     }
 
+    // A caller keeping its file (SocialBundle's network copies) gets the PNG at the width asked, the SVG left as it is
+    public function testRasterizeAnswersThePngAndLeavesTheFile(): void
+    {
+        $this->skipWithoutImagick();
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect width="100" height="50" fill="#e63946"/></svg>';
+        $path = $this->writeFile('item-1.svg', $svg);
+
+        $png = new SvgRasterizer()->rasterize($path, 800);
+
+        $this->assertNotNull($png);
+        $dimensions = getimagesizefromstring($png);
+        $this->assertSame([800, 400, IMAGETYPE_PNG], [$dimensions[0], $dimensions[1], $dimensions[2]]);
+        $this->assertSame($svg, file_get_contents($path));
+    }
+
+    // Anything else is no business of the rasterizer, the caller keeping its own handling
+    public function testRasterizeAnswersNullForANonSvgFile(): void
+    {
+        $this->assertNull(new SvgRasterizer()->rasterize($this->writeFile('item-1.png', 'not-an-svg-at-all')));
+    }
+
     // Without the extension nothing can be rasterized, and the caller has to keep refusing SVG uploads for icon roles (see FixedIconFormatValidator)
     public function testIsSupportedFollowsTheImagickExtension(): void
     {
