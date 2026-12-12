@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.115.1
+
+Email refused for its Reply-To on a RBL dropped with a warning
+
+- `RejectedRecipientMessageHandler` also dropping an email whose Reply-To, a visitor's address on a form, is refused for its reputation, unless it is the site's own sender (12/12/2026)
+- `easycorp/easyadmin-bundle` ^5.11 required (12/12/2026)
+
 ## v1.115.0
 
 SVG rendered as PNG for other bundles

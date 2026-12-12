@@ -347,8 +347,8 @@ at `ROLE_SUPER_ADMIN` because an admin is only shown the failure there — the b
 carry `data-messenger-retry`, `data-messenger-delete` and `data-messenger-delete-group`, the walk
 closing on the "Purge now" form.
 
-An email refused for good because of its recipient for its reputation (`5.7.1` naming the address
-with a keyword of `MessengerFailedMessageService::isMinor()`, such as a bot's address on a RBL)
+An email refused for good because of its recipient or its Reply-To (the visitor's address on a form,
+never the site's own sender) for its reputation (`5.7.1` naming the address with a keyword of `MessengerFailedMessageService::isMinor()`, such as a bot's address on a RBL)
 never lands there: `RejectedRecipientMessageHandler`, decorating `mailer.messenger.message_handler`,
 drops it with a warning instead of a CRITICAL. Any other SMTP failure, a relay denied included, is
 still retried, then failed.

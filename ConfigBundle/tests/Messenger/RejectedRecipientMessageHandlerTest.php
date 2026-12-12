@@ -51,6 +51,25 @@ class RejectedRecipientMessageHandlerTest extends TestCase
         $this->assertNull($this->handler('554 5.7.1 item-1@example.com is rbl blacklisted', $logger)($this->message()));
     }
 
+    // A Reply-To refused for its reputation (a visitor's address on a form) is dropped with a warning as well
+    public function testPolicyRejectionOfTheReplyToIsDroppedWithAWarning(): void
+    {
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->once())->method('warning')->with($this->anything(), $this->callback(fn (array $context) => 'item-2@example.com' === $context['recipient']));
+        $message = new SendEmailMessage(new Email()->from('sender@example.com')->to('item-1@example.com')->replyTo('item-2@example.com')->text('Body'));
+
+        $this->assertNull($this->handler('554 5.7.1 item-2@example.com is rbl blacklisted', $logger)($message));
+    }
+
+    // A Reply-To set to the site's own sender does not hide the sender's rejection
+    public function testPolicyRejectionOfTheSenderTypedAsReplyToStillFails(): void
+    {
+        $this->expectException(UnexpectedResponseException::class);
+        $message = new SendEmailMessage(new Email()->from('sender@example.com')->to('item-1@example.com')->replyTo('Sender@example.com')->text('Body'));
+
+        $this->handler('554 5.7.1 sender@example.com is rbl blacklisted', $this->createStub(LoggerInterface::class))($message);
+    }
+
     // A 5.7.1 that names no recipient (sender refused, relay denied) still fails, being the site's own problem
     public function testPolicyRejectionNamingNoRecipientStillFails(): void
     {
