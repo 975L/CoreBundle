@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.116.0
+
+Media library offered to be picked by other bundles
+
+- `MediaPickableMediaProvider` offers the media library's public pictures and videos, neither SVG nor rights reserved, through `PickableMediaProviderInterface`, a social post taking them as a gallery's (12/12/2026)
+
 ## v1.115.1
 
 Email refused for its Reply-To on a RBL dropped with a warning

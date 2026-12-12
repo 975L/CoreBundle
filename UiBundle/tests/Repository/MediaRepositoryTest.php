@@ -39,6 +39,26 @@ class MediaRepositoryTest extends TestCase
         $this->assertSame([], $wheres);
     }
 
+    // A public picture or video naming a file, free of reserved rights, no SVG, the search words escaped and at least one row asked
+    public function testThePickableMediasLeaveOutTheSvgs(): void
+    {
+        $parameters = $this->capture(static fn (MediaRepository $repository): array => $repository->findPickable(' 50%_off ', 0), $wheres, $limit);
+
+        $this->assertSame(['empty' => '', 'image' => 'image/%', 'svg' => 'image/svg+xml', 'video' => 'video/%', 'words' => '%50\%\_off%'], $parameters);
+        $this->assertContains('(m.mimeType LIKE :image AND m.mimeType <> :svg) OR m.mimeType LIKE :video', $wheres);
+        $this->assertContains('m.membersOnly = false AND m.rightsReserved = false', $wheres);
+        $this->assertCount(4, $wheres);
+        $this->assertSame(1, $limit);
+    }
+
+    // No search condition when the words are blank
+    public function testThePickableMediasWithoutSearch(): void
+    {
+        $this->assertArrayNotHasKey('words', $this->capture(static fn (MediaRepository $repository): array => $repository->findPickable('  ', 48), $wheres, $limit));
+        $this->assertCount(3, $wheres);
+        $this->assertSame(48, $limit);
+    }
+
     // The parameters findForAgents() sets, its conditions and limit given back by reference
     /**
      * @param-out list<string> $wheres
@@ -47,6 +67,20 @@ class MediaRepositoryTest extends TestCase
      * @return array<string, mixed>
      */
     private function find(?string $search, bool $withoutAlt, int $max, ?array &$wheres, ?int &$limit): array
+    {
+        return $this->capture(static fn (MediaRepository $repository): array => $repository->findForAgents($search, $withoutAlt, $max), $wheres, $limit);
+    }
+
+    // The parameters the finder called sets, its conditions and limit given back by reference
+    /**
+     * @param \Closure(MediaRepository): array<mixed> $finder
+     *
+     * @param-out list<string> $wheres
+     * @param-out ?int         $limit
+     *
+     * @return array<string, mixed>
+     */
+    private function capture(\Closure $finder, ?array &$wheres, ?int &$limit): array
     {
         $wheres = [];
         $parameters = [];
@@ -62,11 +96,13 @@ class MediaRepositoryTest extends TestCase
 
             return $queryBuilder;
         });
-        $queryBuilder->method('andWhere')->willReturnCallback(static function (string $where) use ($queryBuilder, &$wheres): QueryBuilder {
-            $wheres[] = $where;
+        foreach (['where', 'andWhere'] as $method) {
+            $queryBuilder->method($method)->willReturnCallback(static function (string $where) use ($queryBuilder, &$wheres): QueryBuilder {
+                $wheres[] = $where;
 
-            return $queryBuilder;
-        });
+                return $queryBuilder;
+            });
+        }
         $queryBuilder->method('setParameter')->willReturnCallback(static function (string $name, mixed $value) use ($queryBuilder, &$parameters): QueryBuilder {
             $parameters[$name] = $value;
 
@@ -77,7 +113,7 @@ class MediaRepositoryTest extends TestCase
         $repository = $this->createPartialMock(MediaRepository::class, ['createQueryBuilder']);
         $repository->expects($this->once())->method('createQueryBuilder')->with('m')->willReturn($queryBuilder);
 
-        $this->assertSame([], $repository->findForAgents($search, $withoutAlt, $max));
+        $this->assertSame([], $finder($repository));
 
         return $parameters;
     }

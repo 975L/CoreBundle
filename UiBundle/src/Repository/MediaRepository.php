@@ -12,6 +12,7 @@ namespace c975L\UiBundle\Repository;
 
 use c975L\UiBundle\Entity\Media;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -102,17 +103,42 @@ class MediaRepository extends ServiceEntityRepository
             ->orderBy('m.id', \SortDirection::Descending)
             ->setMaxResults($limit);
 
-        if ('' !== trim((string) $search)) {
-            $builder
-                ->andWhere('m.alt LIKE :words OR m.label LIKE :words OR m.name LIKE :words OR m.filename LIKE :words')
-                ->setParameter('words', '%' . addcslashes(trim((string) $search), '%_\\') . '%');
-        }
+        $this->searchWords($builder, (string) $search);
 
         if ($withoutAlt) {
             $builder->andWhere('m.alt IS NULL OR m.alt = :empty')->setParameter('empty', '');
         }
 
         return $builder->getQuery()->getResult();
+    }
+
+    // @return Media[] The pictures and videos MediaPickableMediaProvider offers, the latest first: a file named, public and free of reserved rights, no SVG the picker could not turn into a JPEG, the words looked for in the alt text, caption, name and file name, their wildcards escaped
+    public function findPickable(string $search, int $limit): array
+    {
+        $builder = $this->createQueryBuilder('m')
+            ->where('m.filename IS NOT NULL AND m.filename <> :empty')
+            ->andWhere('(m.mimeType LIKE :image AND m.mimeType <> :svg) OR m.mimeType LIKE :video')
+            ->andWhere('m.membersOnly = false AND m.rightsReserved = false')
+            ->setParameter('empty', '')
+            ->setParameter('image', 'image/%')
+            ->setParameter('svg', 'image/svg+xml')
+            ->setParameter('video', 'video/%')
+            ->orderBy('m.id', \SortDirection::Descending)
+            ->setMaxResults(max(1, $limit));
+
+        $this->searchWords($builder, $search);
+
+        return $builder->getQuery()->getResult();
+    }
+
+    // Looks for the words in the alt text, caption, name and file name, their wildcards escaped, nothing when they are blank
+    private function searchWords(QueryBuilder $builder, string $search): void
+    {
+        if ('' !== trim($search)) {
+            $builder
+                ->andWhere('m.alt LIKE :words OR m.label LIKE :words OR m.name LIKE :words OR m.filename LIKE :words')
+                ->setParameter('words', '%' . addcslashes(trim($search), '%_\\') . '%');
+        }
     }
 
     // @return Media[] Rows whose width or height is still unset - what MediaDimensionsCommand backfills. An empty string counts as unset: the admin form (see MediaUploadType) submits one for a field left blank, where an untouched row holds null

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-12",
+        "description": [
+            {
+                "en": "A social network post now also takes its pictures and videos from the media library, next to those of the galleries: search them by their alt text, caption or name, then tick the ones to attach.",
+                "fr": "Une publication pour les réseaux sociaux prend désormais aussi ses images et vidéos dans la médiathèque, à côté de celles des galeries : cherchez-les par leur texte alternatif, leur légende ou leur nom, puis cochez celles à joindre.",
+                "es": "Una publicación para las redes sociales toma ahora también sus imágenes y vídeos de la mediateca, junto a las de las galerías: búsquelas por su texto alternativo, su leyenda o su nombre y marque las que desee adjuntar."
+            }
+        ]
+    },
+    {
         "date": "2026-12-07",
         "description": [
             {
