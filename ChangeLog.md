@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.116.1
+
+Texts read aloud in their own language
+
+- Read aloud controller following the closest `lang` of a text, `speak()` taking a language (13/12/2026)
+
 ## v1.116.0
 
 Media library offered to be picked by other bundles

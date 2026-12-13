@@ -49,4 +49,22 @@ class ReadAloudBehaviourTest extends JsCase
         $this->assertSame('false', $read['pressed'], 'A second press leaves the button pressed.');
         $this->assertSame('Écouter', $read['label']);
     }
+
+    // A text marked with another language than the page's, around the controller or on the text itself, is read in its own
+    public function testATextIsReadInItsOwnLanguage(): void
+    {
+        $langs = $this->observe(
+            self::MARKUP . '<div lang="en">' . self::MARKUP . '</div>' . str_replace('target="text">', 'target="text" lang="es">', self::MARKUP),
+            ['ui-read-aloud' => 'read-aloud'],
+            'document.documentElement.lang = "fr";
+             const spoken = [];
+             window.speechSynthesis.speak = (utterance) => spoken.push(utterance.lang);
+             window.speechSynthesis.cancel = () => {};
+             root.querySelectorAll("button").forEach((button) => button.click());
+
+             return spoken;'
+        );
+
+        $this->assertSame(['fr', 'en', 'es'], $langs);
+    }
 }

@@ -1,16 +1,16 @@
-// The voice of the browser in the language of the page, shared by the read-aloud controller and any app's own controller reading a text aloud (imported by name, @c975l/ui-bundle/speech.js)
+// The voice of the browser in the language of the text, shared by the read-aloud controller and any app's own controller reading a text aloud (imported by name, @c975l/ui-bundle/speech.js)
 
 // Whether the browser can speak at all
 export function canSpeak() {
     return 'speechSynthesis' in window;
 }
 
-// Says a text, calling done once it has ended or failed; whatever was being said is stopped first
-export function speak(text, done = () => {}) {
+// Says a text in its language, the one of the page by default, calling done once it has ended or failed; whatever was being said is stopped first
+export function speak(text, done = () => {}, lang = '') {
     const synth = window.speechSynthesis;
     synth.cancel();
     const utterance = new window.SpeechSynthesisUtterance(text);
-    utterance.lang = document.documentElement.lang || 'fr';
+    utterance.lang = lang || document.documentElement.lang || 'fr';
     utterance.rate = 0.9;
     utterance.voice = voice(utterance.lang);
     utterance.onend = done;
@@ -25,7 +25,7 @@ export function silence() {
     }
 }
 
-// The first voice of the language of the page, or the browser's own choice when none matches
+// The first voice of a language, or the browser's own choice when none matches
 function voice(lang) {
     const prefix = lang.slice(0, 2).toLowerCase();
 

@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 import { canSpeak, silence, speak } from './speech.js';
 
-// Reads the visible text of its "text" targets aloud with the voice of the browser, in the language of the page: the button, hidden in the markup, shows only where the browser can speak, and a second press stops it
+// Reads the visible text of its "text" targets aloud with the voice of the browser, in the language the text is marked with (its closest "lang"): the button, hidden in the markup, shows only where the browser can speak, and a second press stops it
 export default class extends Controller {
     static targets = ['button', 'text'];
     static values = { listen: String, stop: String };
@@ -33,7 +33,7 @@ export default class extends Controller {
             return;
         }
 
-        speak(text, () => this.done());
+        speak(text, () => this.done(), this.textTargets[0].closest('[lang]')?.lang);
         this.buttonTarget.setAttribute('aria-pressed', 'true');
         this.buttonTarget.textContent = this.stopValue;
     }
