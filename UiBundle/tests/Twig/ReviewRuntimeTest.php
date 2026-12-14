@@ -19,6 +19,7 @@ use c975L\UiBundle\Service\ReviewService;
 use c975L\UiBundle\Service\ReviewTokenSigner;
 use c975L\UiBundle\Twig\ReviewRuntime;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,6 +27,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
 
 // What a page asks for to draw the reviews of the thing it is about
 class ReviewRuntimeTest extends TestCase
@@ -162,6 +165,20 @@ class ReviewRuntimeTest extends TestCase
 
             new ReviewRuntime($this->createStub(ReviewRepository::class), $reviewService, $this->signer(), $this->urlGenerator(), $twig, $this->createStub(TagAwareCacheInterface::class), new RequestStack())->section('book', 12);
         }
+    }
+
+    // The form page is never indexed, so the link to it is not one for a search engine to follow
+    public function testTheLinkToTheFormIsNotFollowed(): void
+    {
+        $loader = new FilesystemLoader();
+        $loader->addPath(\dirname(__DIR__, 2) . '/templates', 'c975LUi');
+        $twig = new Environment($loader, ['strict_variables' => true]);
+        $twig->addExtension(new TranslationExtension());
+        $twig->addFunction(new TwigFunction('ui_review_url', static fn (string $ownerType, int $ownerId): string => '/review/a-token'));
+
+        $html = $twig->render('@c975LUi/components/Review/List.html.twig', ['reviews' => [], 'formOpen' => true, 'ownerType' => 'book', 'ownerId' => 12]);
+
+        $this->assertStringContainsString('<a href="/review/a-token" rel="nofollow"', $html);
     }
 
     private function enabledService(bool $enabled): ReviewService

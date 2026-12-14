@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.116.2
+
+Link to the review form no longer followed by search engines
+
+- `rel="nofollow"` on the "leave a review" link, its page being noindex (14/12/2026)
+
 ## v1.116.1
 
 Texts read aloud in their own language
