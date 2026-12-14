@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.116.4
+
+PDF no longer refused when WeasyPrint is slow to answer
+
+- `WeasyPrintGenerator::isAvailable()` takes a binary timing out on `--version` as available instead of throwing (14/12/2026)
+
 ## v1.116.3
 
 vanilla-cookieconsent 3.3.1

@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Process\Exception\ProcessFailedException;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 use Twig\Environment;
 
@@ -45,6 +46,7 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         private readonly ConfigServiceInterface $configService,
         #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
+        private readonly float $probeTimeout = 10,
     ) {
     }
 
@@ -78,12 +80,17 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return $process->getOutput();
     }
 
-    // Whether the binary answers at all, which is what decides between the two engines (see PdfGenerator)
+    // Whether the binary is there, which is what decides between the two engines (see PdfGenerator): one too slow to answer did start, so a loaded server neither fails here nor falls back to the other engine
     public function isAvailable(): bool
     {
         $process = new Process([$this->binary(), '--version']);
-        $process->setTimeout(10);
-        $process->run();
+        $process->setTimeout($this->probeTimeout);
+
+        try {
+            $process->run();
+        } catch (ProcessTimedOutException) {
+            return true;
+        }
 
         return $process->isSuccessful();
     }

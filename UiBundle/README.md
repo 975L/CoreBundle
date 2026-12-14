@@ -2866,7 +2866,7 @@ is resolved against, `public/` by default).
 
 **`ui-pdf-engine`** takes `auto` (the default), `dompdf` or `weasyprint`:
 
-- **`auto`** asks the binary, not the configuration: WeasyPrint where it answers, Dompdf everywhere else. One
+- **`auto`** asks the binary, not the configuration: WeasyPrint where it answers (or is only too slow to), Dompdf everywhere else. One
   codebase deployed across a fleet then renders as well as each server allows, **with nothing to wire site by
   site** - which is the whole reason the setting exists.
 - **`dompdf`** pins the engine this bundle ships, so every environment draws the same document, a developer's

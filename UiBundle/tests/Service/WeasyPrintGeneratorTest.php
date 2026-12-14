@@ -93,17 +93,25 @@ class WeasyPrintGeneratorTest extends TestCase
         $this->assertFalse($this->generator('/does/not/exist/weasyprint')->isAvailable());
     }
 
+    // A loaded server makes the binary slow to answer, which is not the binary missing
+    public function testABinaryTooSlowToAnswerIsStillAvailable(): void
+    {
+        file_put_contents($this->binary, "#!/bin/sh\nexec sleep 5\n");
+
+        $this->assertTrue($this->generator(probeTimeout: 0.2)->isAvailable());
+    }
+
     // A setting and not a container parameter: on a managed host the command commonly sits in a virtual environment of its own, and an admin typing its path is entitled to a stray space around it
     public function testThePathReadFromTheSettingIsTrimmed(): void
     {
         $this->assertTrue($this->generator('  ' . $this->binary . '  ')->isAvailable());
     }
 
-    private function generator(?string $binary = null): WeasyPrintGenerator
+    private function generator(?string $binary = null, float $probeTimeout = 10): WeasyPrintGenerator
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn($binary ?? $this->binary);
 
-        return new WeasyPrintGenerator($this->createStub(Environment::class), $configService, sys_get_temp_dir());
+        return new WeasyPrintGenerator($this->createStub(Environment::class), $configService, sys_get_temp_dir(), $probeTimeout);
     }
 }
