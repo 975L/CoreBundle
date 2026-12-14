@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\HealthCheck;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class HealthCheckTest extends TestCase
 {
@@ -40,5 +41,22 @@ class HealthCheckTest extends TestCase
         $this->assertFalse(HealthCheck::isProbe(null));
         $this->assertFalse(HealthCheck::isProbe(''));
         $this->assertFalse(HealthCheck::isProbe('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'));
+    }
+
+    // A 429 is the front proxy's answer, never the site's
+    public function testAThrottledAnswerIsRejected(): void
+    {
+        $this->expectException(TooManyRequestsHttpException::class);
+        HealthCheck::rejectThrottled(429);
+    }
+
+    // Every other status, an error one included, is an answer of the site the check reads
+    public function testAnyOtherStatusIsLetThrough(): void
+    {
+        foreach ([200, 301, 404, 500, 503] as $statusCode) {
+            HealthCheck::rejectThrottled($statusCode);
+        }
+
+        $this->addToAssertionCount(5);
     }
 }

@@ -16,6 +16,7 @@ use c975L\ConfigBundle\Service\DeploymentClient;
 use c975L\ConfigBundle\Service\HostResolver;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use c975L\ConfigBundle\Service\SslCertificateClient;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // Three site-wide deployment checks nothing else covers, all silent when they break: that http:// actually redirects to https:// (a vhost/proxy setting no page-level check can see - the site itself answers perfectly well over https meanwhile), that an unknown url answers a real 404 carrying the site's own error page (a soft 404 answering 200 has search engines index every typo as a page), and that the site isn't served a second time under the other spelling of its host (www vs apex). All three are asked of urls nobody visits - which is precisely why nothing else reports them
@@ -71,6 +72,8 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
 
         try {
             $response = $this->deploymentClient->fetchWithoutRedirect($url);
+        } catch (TooManyRequestsHttpException $e) {
+            return [$this->errorRow($url, $label, $e)];
         } catch (\Throwable $e) {
             return [$this->judgeUnreachableVariant($url, $label, $variantHost, $e)];
         }
@@ -141,7 +144,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         try {
             $response = $this->deploymentClient->fetchWithoutRedirect($url);
         } catch (\Throwable $e) {
-            return $this->errorRow($url, $label, $e->getMessage());
+            return $this->errorRow($url, $label, $e);
         }
 
         if ($response['statusCode'] < 300 || $response['statusCode'] >= 400) {
@@ -165,7 +168,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         try {
             $file = $this->deploymentClient->fetch($url);
         } catch (\Throwable $e) {
-            return $this->errorRow($url, $label, $e->getMessage());
+            return $this->errorRow($url, $label, $e);
         }
 
         if (404 !== $file['statusCode']) {
@@ -192,12 +195,15 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         ];
     }
 
-    private function errorRow(string $url, string $label, string $message): array
+    // A throttled call is a warning: the check has no verdict, where any other failure is one
+    private function errorRow(string $url, string $label, \Throwable $exception): array
     {
+        $message = $exception->getMessage();
+
         return [
             'url' => $url,
             'label' => $label,
-            'status' => HealthCheckResult::STATUS_ERROR,
+            'status' => $exception instanceof TooManyRequestsHttpException ? HealthCheckResult::STATUS_WARNING : HealthCheckResult::STATUS_ERROR,
             'summary' => $this->translator->trans('label.health_check_deployment_call_failed', ['%message%' => $message], 'config'),
             'details' => ['error' => $message],
         ];

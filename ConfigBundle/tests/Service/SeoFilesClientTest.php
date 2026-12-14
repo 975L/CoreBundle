@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class SeoFilesClientTest extends TestCase
 {
@@ -90,5 +91,14 @@ class SeoFilesClientTest extends TestCase
 
         $client = new SeoFilesClient($httpClient);
         $client->fetch('https://example.com/robots.txt');
+    }
+
+    // The front proxy's answer, not the site's
+    public function testFetchThrowsWhenThrottled(): void
+    {
+        $client = new SeoFilesClient(new MockHttpClient(new MockResponse('', ['http_code' => 429])));
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $client->fetch('https://example.com/');
     }
 }

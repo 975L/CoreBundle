@@ -234,6 +234,11 @@ longer returns. Without it a url carrying a generated filename keeps its last er
 retention purge preserving the latest row of each (url, kind). Never put it on a provider checking a
 fixed set of urls: an empty run clears the kind.
 
+A 429 on a site-wide probe comes from the hosting's front proxy, not from the site: call
+`HealthCheck::rejectThrottled($statusCode)` in a client probing the site, and report the
+`TooManyRequestsHttpException` it throws as a warning, or let it through from an exhaustive provider
+so the runner keeps the kind's rows.
+
 Checks run from `c975l:health-check:run` only, never from a controller, so a slow or paid API call
 never blocks a request. **Run them against production's own database**: the url list comes from
 whichever database is connected, while the urls always point at `site-url`.

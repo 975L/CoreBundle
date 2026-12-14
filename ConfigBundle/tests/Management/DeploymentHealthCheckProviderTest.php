@@ -18,6 +18,7 @@ use c975L\ConfigBundle\Service\HostResolver;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use c975L\ConfigBundle\Service\SslCertificateClient;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DeploymentHealthCheckProviderTest extends TestCase
@@ -331,5 +332,25 @@ class DeploymentHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_ERROR, $results[2]['status']);
         $this->assertSame('host-variant-unreachable', $results[2]['details']['issue']);
         $this->assertSame('SSL: certificate verify failed', $results[2]['details']['error']);
+    }
+
+    // A 429 from the front proxy is no verdict: neither a missing redirect, a wrong 404 nor an absent variant
+    public function testRunChecksReturnsOnlyWarningsWhenThrottled(): void
+    {
+        $configService = $this->createConfigService('https://example.com');
+        $client = $this->createStub(DeploymentClient::class);
+        $client->method('fetchWithoutRedirect')->willThrowException(new TooManyRequestsHttpException(message: 'HTTP 429'));
+        $client->method('fetch')->willThrowException(new TooManyRequestsHttpException(message: 'HTTP 429'));
+
+        $rows = new DeploymentHealthCheckProvider(
+            $configService,
+            new SiteUrlResolver($configService),
+            $client,
+            $this->createTranslator(),
+            $this->createHostResolver(),
+            $this->createSslCertificateClient(),
+        )->runChecks();
+
+        $this->assertSame(array_fill(0, 3, HealthCheckResult::STATUS_WARNING), array_column($rows, 'status'));
     }
 }

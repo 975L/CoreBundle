@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.116.5
+
+Health check no longer reporting a throttled site as broken
+
+- A 429 from the hosting's front proxy is a warning without verdict in `deployment`, `security-headers`, `security-misconfig`, `map-csp` and `seo-files`, `sitemap-robots` keeping its previous rows (14/12/2026)
+- `HealthCheck::rejectThrottled()` called by the clients probing the site (14/12/2026)
+
 ## v1.116.4
 
 PDF no longer refused when WeasyPrint is slow to answer

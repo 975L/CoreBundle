@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SeoFilesClient;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // Checks robots.txt and the sitemaps are actually reachable and sane - both are silent, easy-to-forget deployment steps (eg. a fresh environment never running c975l:sitemaps:create, or an app-level robots.txt left blocking everything from a staging config). The robots.txt "blocks everything" check is a heuristic, not a full parser - it only catches the single most damaging misconfiguration (a global "Disallow: /" under "User-agent: *"), not every possible robots.txt edge case. The sitemaps are read off sitemap-index.xml (written by ConfigBundle's SitemapWriter, declaring every bundle's own sub-sitemap), each child it references getting its own row: SitemapWriter writes no file for a provider declaring nothing, so a sitemap-site.xml the index does not declare is not missing, and a missing index is an error only when a provider declares urls. Exhaustive, the files it reads depending on the site - no sitemap once it is private, no llms.txt while none is deployed - so a file it no longer reads has its last row dropped
@@ -68,7 +69,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         try {
             $file = $this->seoFilesClient->fetch($url);
         } catch (\Throwable $e) {
-            return $this->errorRow($url, 'humans.txt', 'label.health_check_seo_files_call_failed', $e->getMessage());
+            return $this->errorRow($url, 'humans.txt', $e);
         }
 
         if ($file['statusCode'] >= 400 || '' === trim($file['content'])) {
@@ -88,6 +89,8 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
     {
         try {
             $file = $this->seoFilesClient->fetch($url);
+        } catch (TooManyRequestsHttpException $e) {
+            return [$this->errorRow($url, 'llms.txt', $e)];
         } catch (\Throwable) {
             return [];
         }
@@ -109,7 +112,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         try {
             $file = $this->seoFilesClient->fetch($url);
         } catch (\Throwable $e) {
-            return $this->errorRow($url, 'robots.txt', 'label.health_check_seo_files_call_failed', $e->getMessage());
+            return $this->errorRow($url, 'robots.txt', $e);
         }
 
         if ($file['statusCode'] >= 400 || '' === trim($file['content'])) {
@@ -137,7 +140,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         try {
             $file = $this->seoFilesClient->fetch($url);
         } catch (\Throwable $e) {
-            return $this->errorRow($url, $label, 'label.health_check_seo_files_call_failed', $e->getMessage());
+            return $this->errorRow($url, $label, $e);
         }
 
         if ($file['statusCode'] >= 400) {
@@ -187,7 +190,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         try {
             $file = $this->seoFilesClient->fetch($url);
         } catch (\Throwable $e) {
-            return $this->declaresUrls() ? [$this->errorRow($url, 'sitemap-index.xml', 'label.health_check_seo_files_call_failed', $e->getMessage())] : [];
+            return $this->declaresUrls() ? [$this->errorRow($url, 'sitemap-index.xml', $e)] : [];
         }
 
         if ($file['statusCode'] >= 400) {
@@ -282,13 +285,16 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         ];
     }
 
-    private function errorRow(string $url, string $label, string $translationId, string $message): array
+    // A throttled call is a warning: nothing was read of the file, where any other failure is one a crawler meets too
+    private function errorRow(string $url, string $label, \Throwable $exception): array
     {
+        $message = $exception->getMessage();
+
         return [
             'url' => $url,
             'label' => $label,
-            'status' => HealthCheckResult::STATUS_ERROR,
-            'summary' => $this->translator->trans($translationId, ['%message%' => $message], 'config'),
+            'status' => $exception instanceof TooManyRequestsHttpException ? HealthCheckResult::STATUS_WARNING : HealthCheckResult::STATUS_ERROR,
+            'summary' => $this->translator->trans('label.health_check_seo_files_call_failed', ['%message%' => $message], 'config'),
             'details' => ['error' => $message],
         ];
     }

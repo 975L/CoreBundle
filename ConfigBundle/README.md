@@ -2127,6 +2127,8 @@ It only ever **creates**: a row already written is left untouched, and a row who
 
 Every client probing a site on the console's behalf sends the same `User-Agent`, `c975L\ConfigBundle\Service\HealthCheck::USER_AGENT` — so a run is readable in an access log, a WAF operator can look the checker up and allow it, and the site's own [rate limiter](#rate-limiting-the-front) lets it through rather than reporting an outage the button just caused.
 
+A site answering **429** to these site-wide probes is the hosting's front proxy limiting the server's own address: the clients throw Symfony's `TooManyRequestsHttpException` (`HealthCheck::rejectThrottled()`), and the row is a **warning** saying the check got no verdict, never a missing file, header or redirect. `sitemap-robots` keeps its previous rows instead.
+
 This bundle's own providers:
 
 | Provider | `getKind()` | Checks |

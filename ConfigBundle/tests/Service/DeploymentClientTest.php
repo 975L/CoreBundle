@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\DeploymentClient;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class DeploymentClientTest extends TestCase
 {
@@ -80,5 +81,23 @@ class DeploymentClientTest extends TestCase
 
         $this->assertSame(500, $result['statusCode']);
         $this->assertSame('<html><body>Server error</body></html>', $result['content']);
+    }
+
+    // The front proxy's answer, not the site's
+    public function testFetchThrowsWhenThrottled(): void
+    {
+        $client = new DeploymentClient(new MockHttpClient(new MockResponse('', ['http_code' => 429])));
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $client->fetch('https://example.com/');
+    }
+
+    // The front proxy's answer, not the site's
+    public function testFetchWithoutRedirectThrowsWhenThrottled(): void
+    {
+        $client = new DeploymentClient(new MockHttpClient(new MockResponse('', ['http_code' => 429])));
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $client->fetchWithoutRedirect('https://example.com/');
     }
 }

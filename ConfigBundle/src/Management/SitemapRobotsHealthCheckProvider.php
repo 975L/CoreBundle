@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\RobotsTxtMatcher;
 use c975L\ConfigBundle\Service\SeoFilesClient;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // Cross-checks what the site hands to search engines against what it forbids them: every url its sitemaps declare, tested against the robots.txt actually deployed. SeoFilesHealthCheckProvider only catches the blanket "Disallow: /" under "User-agent: *" - a rule scoped to a path keeps declared urls out of the results just as effectively, and silently, which is what Search Console reports as "Blocked by robots.txt" on urls the sitemap itself declares. A contradiction the site states about itself, like the noindex ContentQualityAnalyzer looks for, and one nothing else can see: the page answers 200 and reads perfectly well to anyone but a crawler
@@ -54,6 +55,9 @@ class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
 
         try {
             $file = $this->seoFilesClient->fetch($robotsUrl);
+        } catch (TooManyRequestsHttpException $e) {
+            // Left to HealthCheckRunner, which keeps the rows of a run that threw: an answer without the blocked urls would drop them all
+            throw $e;
         } catch (\Throwable $e) {
             return [$this->errorRow($robotsUrl, 'label.health_check_sitemap_robots_call_failed', ['%message%' => $e->getMessage()])];
         }

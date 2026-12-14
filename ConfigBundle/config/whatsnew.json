@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-14",
+        "description": [
+            {
+                "en": "The health check no longer reports missing files, headers or redirects when the hosting is only limiting its requests: the line says the check could not be made.",
+                "fr": "Le contrôle de santé ne signale plus de fichiers, d'en-têtes ou de redirections manquants quand l'hébergeur limite simplement ses requêtes : la ligne indique que la vérification n'a pas pu se faire.",
+                "es": "El control de salud ya no señala archivos, cabeceras o redirecciones ausentes cuando el alojamiento solo limita sus peticiones: la línea indica que la comprobación no se pudo hacer."
+            }
+        ]
+    },
+    {
         "date": "2026-12-07",
         "description": [
             {

@@ -18,6 +18,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SeoFilesClient;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SeoFilesHealthCheckProviderTest extends TestCase
@@ -575,5 +576,17 @@ class SeoFilesHealthCheckProviderTest extends TestCase
         $provider = $this->createProvider($this->createSiteUrlResolver('https://example.com'), $client);
 
         return $provider->runChecks()[2];
+    }
+
+    // A 429 from the front proxy says nothing of the files, llms.txt keeping a row too
+    public function testRunChecksReturnsOnlyWarningsWhenThrottled(): void
+    {
+        $client = $this->createStub(SeoFilesClient::class);
+        $client->method('fetch')->willThrowException(new TooManyRequestsHttpException(message: 'HTTP 429'));
+
+        $rows = $this->createProvider($this->createSiteUrlResolver('https://example.com'), $client)->runChecks();
+
+        $this->assertSame(['robots.txt', 'humans.txt', 'llms.txt', 'sitemap-index.xml'], array_column($rows, 'label'));
+        $this->assertSame(array_fill(0, 4, HealthCheckResult::STATUS_WARNING), array_column($rows, 'status'));
     }
 }

@@ -10,6 +10,9 @@
 
 namespace c975L\ConfigBundle\Service;
 
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
+
 // The one identity every health-check request carries, whichever bundle issues it. Three different strings used to travel under this name - one per client class, plus the HttpClient default on those that set none - which made a run impossible to read in an access log and impossible to exempt from anything
 final class HealthCheck
 {
@@ -20,5 +23,13 @@ final class HealthCheck
     public static function isProbe(?string $userAgent): bool
     {
         return null !== $userAgent && str_contains($userAgent, 'c975LHealthCheck');
+    }
+
+    // Refuses a 429 as an answer of the site: it comes from the hosting's front proxy limiting the server's own address, and read as an answer it is a missing file, a missing header or a wrong status
+    public static function rejectThrottled(int $statusCode): void
+    {
+        if (Response::HTTP_TOO_MANY_REQUESTS === $statusCode) {
+            throw new TooManyRequestsHttpException(message: 'HTTP ' . $statusCode);
+        }
     }
 }

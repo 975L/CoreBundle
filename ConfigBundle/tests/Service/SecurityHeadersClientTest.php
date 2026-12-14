@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class SecurityHeadersClientTest extends TestCase
 {
@@ -62,5 +63,14 @@ class SecurityHeadersClientTest extends TestCase
 
         $client = new SecurityHeadersClient($httpClient);
         $client->fetchHeaders('https://example.com/pages/home/');
+    }
+
+    // The front proxy's answer, not the site's
+    public function testFetchHeadersThrowsWhenThrottled(): void
+    {
+        $client = new SecurityHeadersClient(new MockHttpClient(new MockResponse('', ['http_code' => 429])));
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $client->fetchHeaders('https://example.com/');
     }
 }

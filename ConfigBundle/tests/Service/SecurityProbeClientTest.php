@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class SecurityProbeClientTest extends TestCase
 {
@@ -80,5 +81,14 @@ class SecurityProbeClientTest extends TestCase
         );
 
         new SecurityProbeClient($httpClient)->probe('https://example.com/');
+    }
+
+    // The front proxy's answer, not the site's
+    public function testProbeThrowsWhenThrottled(): void
+    {
+        $client = new SecurityProbeClient(new MockHttpClient(new MockResponse('', ['http_code' => 429])));
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $client->probe('https://example.com/');
     }
 }

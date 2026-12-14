@@ -18,6 +18,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SeoFilesClient;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SitemapRobotsHealthCheckProviderTest extends TestCase
@@ -249,5 +250,23 @@ class SitemapRobotsHealthCheckProviderTest extends TestCase
         ]);
 
         $this->assertSame(['checked' => 1, 'blocked' => 0], $provider->runChecks()[0]['details']);
+    }
+
+    // Thrown so the runner keeps the rows already recorded, the kind being exhaustive
+    public function testRunChecksThrowsWhenThrottled(): void
+    {
+        $client = $this->createStub(SeoFilesClient::class);
+        $client->method('fetch')->willThrowException(new TooManyRequestsHttpException(message: 'HTTP 429'));
+
+        $provider = new SitemapRobotsHealthCheckProvider(
+            $this->createSiteUrlResolver('https://example.com'),
+            $client,
+            $this->createTranslator(),
+            $this->createStub(ConfigServiceInterface::class),
+            [],
+        );
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $provider->runChecks();
     }
 }
