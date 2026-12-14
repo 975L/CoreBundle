@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.116.3
+
+vanilla-cookieconsent 3.3.1
+
+- `vanilla-cookieconsent` updated to 3.3.1 (14/12/2026)
+
 ## v1.116.2
 
 Link to the review form no longer followed by search engines
