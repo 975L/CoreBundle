@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.117.1
+
+Block added by an agent no longer missing its kind's fields
+
+- `ui_block_add` and `ui_block_edit` store every field of the kind, the ones not given left empty, so its template no longer fails on an absent variable (16/12/2026)
+
 ## v1.117.0
 
 Search dialog handed to a page's own route

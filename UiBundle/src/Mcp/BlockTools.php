@@ -338,7 +338,8 @@ class BlockTools
         }
         $data = $form->getData();
 
-        return \is_array($data) ? $data : [];
+        // Every field of the kind kept as a key, the ones never given left empty, so the kind's template finds each variable it reads
+        return (\is_array($data) ? $data : []) + array_map(static fn (FormInterface $child): mixed => $child->getData(), $form->all());
     }
 
     // The names and types of the fields of a kind's data

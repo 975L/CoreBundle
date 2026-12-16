@@ -69,25 +69,27 @@ class BlockToolsTest extends TestCase
         $this->assertStringContainsString('may not compose', $this->refusal(fn (): array => $this->tools(['site-role-editor'], 'site-role-admin')->blocks('item', 1)));
     }
 
-    // A block added through its kind's form at the position given, the others moving down, a kind outside the picker or an empty title refused
+    // A block added through its kind's form at the position given, every field of the kind kept, the others moving down, a kind outside the picker or an empty title refused
     public function testAdd(): void
     {
         $added = $this->tools()->add('item', 1, 'text', ['title' => ' item-4 '], 0);
 
         $this->assertSame('text', $added['kind']);
         $this->assertSame(0, $added['position']);
-        $this->assertSame('item-4', $added['data']['title']);
+        $this->assertSame(['title' => 'item-4', 'subtitle' => null], $added['data']);
         $this->assertSame([1, 2, 3], [$this->blocks[1]->getPosition(), $this->blocks[2]->getPosition(), $this->blocks[3]->getPosition()]);
         $this->assertStringContainsString('not offered here', $this->refusal(fn (): array => $this->tools()->add('item', 1, 'navbar_link')));
         $this->assertStringContainsString('title', $this->refusal(fn (): array => $this->tools()->add('item', 1, 'text', ['title' => ''])));
     }
 
-    // Only the fields given change, a block of another owner is unknown
+    // Only the fields given change, a field the stored data lacks added empty, a block of another owner is unknown
     public function testEdit(): void
     {
         $edited = $this->tools()->edit('item', 1, 2, ['title' => 'item-5']);
 
         $this->assertSame(['title' => 'item-5', 'subtitle' => 'subtitle-2'], $edited['data']);
+        $this->blocks[1]->setData(['title' => 'item-1']);
+        $this->assertSame(['title' => 'item-6', 'subtitle' => null], $this->tools()->edit('item', 1, 1, ['title' => 'item-6'])['data']);
         $this->assertStringContainsString('no block 9', $this->refusal(fn (): array => $this->tools()->edit('item', 1, 9, [])));
     }
 

@@ -3773,7 +3773,7 @@ The blocks of every owner a bundle declares — a page, a menu, a shared run, a 
 | `ui_block_kinds` | The kinds the picker of an `ownerType`/`ownerId` offers (`BlockRegistry::isAllowedInContext()`), each with its label, description, category, the fields of its data form and their types, whether it holds slots and whether it needs a file |
 | `ui_blocks` | The blocks of an owner in their order, each with its kind, data, hidden flag, file count and slots |
 | `ui_block_add` | A block of a `kind` added with its `data` submitted through the kind's form, at a `position` or last, at the top or in the slots of a `container` block |
-| `ui_block_edit` | Only the `data` fields given of a `block` changed, through its kind's form |
+| `ui_block_edit` | Only the `data` fields given of a `block` changed, through its kind's form, a field of the kind its data lacks stored empty |
 | `ui_block_move` | A `block` moved to a `position`, at the top or into a `container`'s slots (`BlockRelocator`), the container refusing a kind its slot context does not take |
 | `ui_block_visibility` | Admin: a `block` shown or `hidden` |
 | `ui_block_translation` | The words of a `block` a translation covers (`title`, `cards.0.text`), each with its source and its text in `locale`, null where nobody wrote it |
