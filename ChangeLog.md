@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.117.0
+
+Search dialog handed to a page's own route
+
+- `Model\AiSearchScope`: a page hands the Ctrl/Cmd+K dialog its own route, placeholder and suggestions (15/12/2026)
+- `ai_search_scope()` Twig function, the dialog and the magnifier drawn for a scoped page even while the site search is off (15/12/2026)
+
 ## v1.116.5
 
 Health check no longer reporting a throttled site as broken

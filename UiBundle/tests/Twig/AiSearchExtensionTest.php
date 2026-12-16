@@ -11,10 +11,13 @@
 namespace c975L\UiBundle\Tests\Twig;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\UiBundle\Model\AiSearchScope;
 use c975L\UiBundle\Service\AiSiteSearch;
 use c975L\UiBundle\Service\AiSiteSearchClient;
 use c975L\UiBundle\Twig\AiSearchExtension;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 class AiSearchExtensionTest extends TestCase
 {
@@ -28,7 +31,7 @@ class AiSearchExtensionTest extends TestCase
 
         $functions = $this->functions($search, $client, $this->createStub(ConfigServiceInterface::class));
 
-        $this->assertSame(['ai_search_enabled', 'ai_search_configured', 'ai_search_label'], array_keys($functions));
+        $this->assertSame(['ai_search_enabled', 'ai_search_configured', 'ai_search_label', 'ai_search_scope'], array_keys($functions));
         $this->assertFalse($functions['ai_search_enabled']());
         $this->assertTrue($functions['ai_search_configured']());
     }
@@ -53,11 +56,31 @@ class AiSearchExtensionTest extends TestCase
         $this->assertSame('', $functions['ai_search_label']());
     }
 
+    // The scope a page set on its main request, none outside a request or for a page that set none
+    public function testScopeReadsTheMainRequest(): void
+    {
+        $this->assertNull($this->scopeFunction(new RequestStack())());
+
+        $request = new Request();
+        $scope = $this->scopeFunction(new RequestStack([$request]));
+        $this->assertNull($scope());
+
+        $set = new AiSearchScope('/catalog/item-1/ask', 'A question about item-1?');
+        $set->applyTo($request);
+        $this->assertSame($set, $scope());
+    }
+
+    // The ai_search_scope() function read on the request stack given
+    private function scopeFunction(RequestStack $requestStack): callable
+    {
+        return $this->functions($this->createStub(AiSiteSearch::class), $this->createStub(AiSiteSearchClient::class), $this->createStub(ConfigServiceInterface::class), $requestStack)['ai_search_scope'];
+    }
+
     /** @return array<string, callable> */
-    private function functions(AiSiteSearch $search, AiSiteSearchClient $client, ConfigServiceInterface $config): array
+    private function functions(AiSiteSearch $search, AiSiteSearchClient $client, ConfigServiceInterface $config, RequestStack $requestStack = new RequestStack()): array
     {
         $functions = [];
-        foreach (new AiSearchExtension($search, $client, $config)->getFunctions() as $function) {
+        foreach (new AiSearchExtension($search, $client, $config, $requestStack)->getFunctions() as $function) {
             $functions[$function->getName()] = $function->getCallable();
         }
 
