@@ -202,6 +202,8 @@ class DashboardController extends AbstractDashboardController
             ->setPaginatorPageSize($this->paginatorPageSize->resolve())
             // Row actions inline, where IconOnlyRowActionsExtension turns them into icons - a CRUD still free to ask for its dropdown back
             ->showEntityActionsInlined()
+            // A list with no order of its own pages through rows the database returns in any order, the same row showing on two pages or on none: the order rows were created in, which is the one lists show today, a CRUD's own setDefaultSort() replacing it
+            ->setDefaultSort(['id' => 'ASC'])
             ->overrideTemplate('crud/paginator', '@c975LUi/management/paginator.html.twig');
 
         foreach ($this->formThemeRegistry->all() as $formTheme) {

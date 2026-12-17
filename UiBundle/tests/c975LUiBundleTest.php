@@ -12,6 +12,7 @@ namespace c975L\UiBundle\Tests;
 
 use c975L\UiBundle\c975LUiBundle;
 use c975L\UiBundle\DependencyInjection\Compiler\PlaceholderMediaProviderPass;
+use c975L\UiBundle\Migrations\Version20261217100000;
 use c975L\UiBundle\Service\MapProviderResolver;
 use c975L\UiBundle\Video\VideoPlatform;
 use PHPUnit\Framework\TestCase;
@@ -77,6 +78,28 @@ class c975LUiBundleTest extends TestCase
         new c975LUiBundle()->prependExtension($this->createStub(ContainerConfigurator::class), $container);
 
         $this->assertSame([], $container->getExtensionConfig('twig'));
+    }
+
+    // The price conversion is played by every site's migrate, one class named rather than a directory that would have make:migration ask for a namespace
+    public function testPrependExtensionRegistersTheDataMigrations(): void
+    {
+        $container = new ContainerBuilder();
+        $container->registerExtension($this->extension('doctrine_migrations'));
+
+        new c975LUiBundle()->prependExtension($this->createStub(ContainerConfigurator::class), $container);
+
+        $this->assertSame([Version20261217100000::class], $container->getExtensionConfig('doctrine_migrations')[0]['migrations']);
+        $this->assertArrayNotHasKey('migrations_paths', $container->getExtensionConfig('doctrine_migrations')[0]);
+    }
+
+    // A site without DoctrineMigrationsBundle must still boot
+    public function testPrependExtensionSkipsTheMigrationsWithoutDoctrineMigrations(): void
+    {
+        $container = new ContainerBuilder();
+
+        new c975LUiBundle()->prependExtension($this->createStub(ContainerConfigurator::class), $container);
+
+        $this->assertSame([], $container->getExtensionConfig('doctrine_migrations'));
     }
 
     // The names other bundles' templates call |sanitize_html() with: a contract, declared where every site gets it

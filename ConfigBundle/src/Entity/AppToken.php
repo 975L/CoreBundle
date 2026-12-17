@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\AppTokenRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// What lets a mobile app act as a member without ever holding their password: a one-time code first, handed to the app through the browser the member signed in with, then the token the app trades it for (see AppTokenManager). Neither is stored, only their sha256: a copy of the table opens no account
+// What lets a mobile app act as a member, or a child on the profile a parent created, without ever holding their password: a one-time code first, handed to the app through the browser the member signed in with, then the token the app trades it for (see AppTokenManager). Neither is stored, only their sha256: a copy of the table opens no account
 #[ORM\Entity(repositoryClass: AppTokenRepository::class)]
 #[ORM\Table(name: 'site_app_token')]
 class AppToken
@@ -25,10 +25,15 @@ class AppToken
     #[ORM\Column]
     private ?int $id = null;
 
-    // "CASCADE": a token is nothing without its account. An account anonymized rather than deleted loses its tokens through AppTokenSubscriber
+    // "CASCADE": a token is nothing without its account. An account anonymized rather than deleted loses its tokens through AppTokenSubscriber. Null for a child's token
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
     private ?UserInterface $user = null;
+
+    // The child's profile the token acts for, signed in on the children's door, null for a member's token; "CASCADE": a profile deleted takes its tokens along
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    private ?Child $child = null;
 
     // Null until the code is traded
     #[ORM\Column(length: 64, unique: true, nullable: true)]
@@ -79,6 +84,24 @@ class AppToken
         $this->user = $user;
 
         return $this;
+    }
+
+    public function getChild(): ?Child
+    {
+        return $this->child;
+    }
+
+    public function setChild(Child $child): static
+    {
+        $this->child = $child;
+
+        return $this;
+    }
+
+    // Whoever the token acts for: the member, or the child
+    public function getHolder(): UserInterface | Child | null
+    {
+        return $this->user ?? $this->child;
     }
 
     public function getTokenHash(): ?string

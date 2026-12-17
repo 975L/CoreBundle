@@ -46,6 +46,7 @@ use c975L\UiBundle\DependencyInjection\Compiler\StylesheetManagementRegistryPass
 use c975L\UiBundle\DependencyInjection\Compiler\StylesheetRegistryPass;
 use c975L\UiBundle\DependencyInjection\Compiler\TwigCachePoolPass;
 use c975L\UiBundle\DependencyInjection\Compiler\WhatsNewProviderPass;
+use c975L\UiBundle\Migrations\Version20261217100000;
 use c975L\UiBundle\Namer\UiMediaNamer;
 use c975L\UiBundle\Service\MapProviderResolver;
 use c975L\UiBundle\Storage\NestedFileSystemStorage;
@@ -165,6 +166,13 @@ class c975LUiBundle extends AbstractBundle
                     __DIR__ . '/../public/css' => 'c975LUiCss',
                     ...$errorPaths,
                 ],
+            ]);
+        }
+
+        // The data migrations a generated diff cannot write, named one class at a time rather than as a directory: a second migrations directory would have every site's make:migration ask which namespace to write into
+        if ($container->hasExtension('doctrine_migrations')) {
+            $container->prependExtensionConfig('doctrine_migrations', [
+                'migrations' => [Version20261217100000::class],
             ]);
         }
 

@@ -56,16 +56,15 @@ class OwnedBlocksExtension
         $ownerTag = self::ownerTag($owner);
         $request = $this->requestStack->getCurrentRequest();
         if (null === $request || $this->renderContext->isCacheDisabled() || $this->isEditor()) {
+            $this->preload($owner);
+
             return $this->render($owner);
         }
 
         return $this->blockExtension->renderNested(fn (): string => $this->cache->get(
             $ownerTag . '_' . $request->getLocale(),
             function (ItemInterface $item, bool &$save) use ($owner, $ownerTag): string {
-                $this->blockRepository->preloadTree($owner->getBlocks());
-
-                // The translations of the whole tree just hydrated, slots and medias included, in two queries rather than one per block rendered - here and not in the run's template, which the footer and the navbar render with no entry around it: a page read from this one then pays nothing
-                $this->contentTranslator->preloadBlocks($owner->getBlocks());
+                $this->preload($owner);
 
                 $tags = $this->tags($owner, $ownerTag);
                 if (null === $tags) {
@@ -102,6 +101,13 @@ class OwnedBlocksExtension
         }
 
         return array_values(array_unique($tags));
+    }
+
+    // The whole tree, slots and medias included, then its translations, in a few queries rather than one per block rendered - here and not in the run's template, which the footer and the navbar render with no entry around it: a page read from this one then pays nothing
+    private function preload(HasBlocksInterface $owner): void
+    {
+        $this->blockRepository->preloadTree($owner->getBlocks());
+        $this->contentTranslator->preloadBlocks($owner->getBlocks());
     }
 
     private function render(HasBlocksInterface $owner): string

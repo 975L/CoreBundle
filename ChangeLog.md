@@ -1,5 +1,29 @@
 # ChangeLog
 
+## v1.118.0
+
+Form field prices held in cents, fewer queries, app connected by a child
+
+- [BC-Break] `FormField::$price` held in cents in an int, `getPrice()`/`setPrice()` taking cents (17/12/2026)
+- `FormField::getPriceAmount()` reading the price in euros for the formulas and the labels (17/12/2026)
+- Price typed in euros through a `MoneyType` in the form field editor (17/12/2026)
+- `Migrations\Version20261217100000` converting the stored euros to cents, registered on every site by `c975LUiBundle` (17/12/2026)
+- Form export carrying `priceCents`, an older archive's `price` in euros still imported (17/12/2026)
+- `money_float` rule in `CodeRulesTestCase`, refusing money held in a float (17/12/2026)
+- `bulk_query` rule leaving out the data migrations (17/12/2026)
+- `idx_health_check_kind_date` index on `site_health_check_result`, for the health history read by kind and date (17/12/2026)
+- Sensitive textarea setting edited in a multi-line field (17/12/2026)
+- Every back-office list sorted by id by default, so a page of results no longer shifts from one to the next (17/12/2026)
+- Email template index reading each template's blocks with it (17/12/2026)
+- `BlockOwnerEditPreloadListener` reading the whole block tree of an owner opened for editing in a few queries (17/12/2026)
+- Blocks of an owner read ahead for an editor too, served live (17/12/2026)
+- Site graphics alerts reading every uploaded graphic in one query (17/12/2026)
+- AI search answers screen no longer failing on the sources of an answer (17/12/2026)
+- Mobile app connected by a child signed in on the children's door, its token held by their profile (17/12/2026)
+- `/app/api/me` saying whether the app is connected to a child's profile (17/12/2026)
+- Child's app token closed with their parent's account or the children's profiles (17/12/2026)
+- Child's app tokens revoked when a parent changes their password (17/12/2026)
+
 ## v1.117.1
 
 Block added by an agent no longer missing its kind's fields

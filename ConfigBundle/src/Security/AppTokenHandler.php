@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 use Symfony\Component\Security\Http\AccessToken\AccessTokenHandlerInterface;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 
-// Tells Symfony's own "access_token" authenticator whose token a mobile app sent ("Authorization: Bearer ..."). The application names it as the token_handler of a stateless firewall over "^/app/api/" (see README): a request carrying no token goes through as a visitor, one carrying a token nobody issued is turned away
+// Tells Symfony's own "access_token" authenticator whose token a mobile app sent, a member's or a child's (loaded by pseudo through ChildUserProvider) ("Authorization: Bearer ..."). The application names it as the token_handler of a stateless firewall over "^/app/api/" (see README): a request carrying no token goes through as a visitor, one carrying a token nobody issued is turned away
 class AppTokenHandler implements AccessTokenHandlerInterface
 {
     public function __construct(
@@ -25,7 +25,7 @@ class AppTokenHandler implements AccessTokenHandlerInterface
 
     public function getUserBadgeFrom(#[\SensitiveParameter] string $accessToken): UserBadge
     {
-        $user = $this->appTokenManager->find($accessToken)?->getUser();
+        $user = $this->appTokenManager->find($accessToken)?->getHolder();
         if (null === $user) {
             throw new BadCredentialsException('Invalid credentials.');
         }

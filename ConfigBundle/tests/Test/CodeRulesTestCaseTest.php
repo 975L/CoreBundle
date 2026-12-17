@@ -53,6 +53,9 @@ class CodeRulesTestCaseTest extends CodeRulesTestCase
             self::BOUNDED_NUMBER => [
                 self::FIXTURES . '\Entity\Item::stock' => 'fixture: no bound',
             ],
+            self::MONEY_FLOAT => [
+                self::FIXTURES . '\Entity\Item::shippingFee' => 'fixture: money in a float',
+            ],
             self::PRE_FLUSH => [
                 self::FIXTURES . '\Listener\ItemPreFlushListener' => 'fixture: preFlush',
             ],

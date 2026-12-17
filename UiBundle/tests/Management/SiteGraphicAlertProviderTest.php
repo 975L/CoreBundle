@@ -21,13 +21,11 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SiteGraphicAlertProviderTest extends TestCase
 {
-    // Builds a MediaRepository double whose findOneByRole() answers according to $existingRoles
+    // Builds a MediaRepository double whose findBySingletonRoles() holds one row per role of $existingRoles
     private function createMediaRepository(array $existingRoles = []): MediaRepository
     {
         $repository = $this->createStub(MediaRepository::class);
-        $repository->method('findOneByRole')->willReturnCallback(
-            static fn (string $role): ?Media => \in_array($role, $existingRoles, true) ? new Media() : null
-        );
+        $repository->method('findBySingletonRoles')->willReturn(array_map(static fn (string $role): Media => new Media()->setRole($role), $existingRoles));
 
         return $repository;
     }

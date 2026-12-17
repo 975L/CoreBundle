@@ -103,8 +103,8 @@ class ExpressionEvaluatorTest extends TestCase
     // A price is typed once, on the field: a ticked box reads its price, a number its quantity times its price, and a field without one is left as it is
     public function testAPricedFieldReadsItsValueTimesItsPrice(): void
     {
-        $logo = $this->createField('logo', FormField::TYPE_CHECKBOX, '1')->setPrice(400.0);
-        $illustrations = $this->createField('illustrations', FormField::TYPE_NUMBER, '3')->setPrice(40.0);
+        $logo = $this->createField('logo', FormField::TYPE_CHECKBOX, '1')->setPrice(40000);
+        $illustrations = $this->createField('illustrations', FormField::TYPE_NUMBER, '3')->setPrice(4000);
         $pages = $this->createField('pages', FormField::TYPE_NUMBER, '100');
 
         $form = new Form();

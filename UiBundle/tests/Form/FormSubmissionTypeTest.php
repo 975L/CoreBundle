@@ -402,7 +402,7 @@ class FormSubmissionTypeTest extends TestCase
     // A priced field shows its price after its label, the visitor then reading what each option adds
     public function testAPricedFieldShowsItsPriceAfterItsLabel(): void
     {
-        $field = $this->buildField('logo', FormField::TYPE_CHECKBOX, false)->setPrice(400.0);
+        $field = $this->buildField('logo', FormField::TYPE_CHECKBOX, false)->setPrice(40000);
 
         $this->assertSame("Logo (400\u{00A0}€)", $this->buildAddedFields([$field])['logo']['options']['label']);
     }
@@ -423,7 +423,7 @@ class FormSubmissionTypeTest extends TestCase
 
     public function testAPricedChoiceShowsWhatEachOptionAdds(): void
     {
-        $field = $this->buildField('type', FormField::TYPE_CHOICE, false)->setPrice(1.0)->setOptions([['label' => 'Vitrine', 'value' => '1490']]);
+        $field = $this->buildField('type', FormField::TYPE_CHOICE, false)->setPrice(100)->setOptions([['label' => 'Vitrine', 'value' => '1490']]);
 
         $this->assertSame(["Vitrine (1\u{202F}490\u{00A0}€)" => '1490'], $this->buildAddedFields([$field])['type']['options']['choices']);
     }

@@ -132,7 +132,7 @@ any other form.
   `COMPUTED` control leaves its default, and puts every control and the query string back to the defaults.
 - A `checkbox` is a numeric type (`FormField::NUMERIC_TYPES`): a yes/no switch reading `1` ticked and
   `0` otherwise, sent by its state even unticked, its default applying only when nothing was sent.
-- A field given a `price` (`FormField::$price`) reads as its value times that price in a formula — a
+- A field given a `price` (`FormField::$price`, in cents, read in euros by `getPriceAmount()`) reads as its value times that price in a formula — a
   ticked box reads its price — and shows it after its label, on the page and in the email, written by
   `Service\PriceFormatter`, the one writer of an amount. Never repeat that price inside a formula.
   A priced `choice` shows value × price after each option instead (`PriceFormatter::optionLabel()`),

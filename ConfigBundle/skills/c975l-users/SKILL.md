@@ -293,7 +293,9 @@ A site's app acts for a member without holding their password (RFC 8252, PKCE): 
 `/app/connect` (`config_app_connect`) in the browser with `redirect`, `challenge` (S256) and `state`, the
 member signs in and agrees (CSRF id `app_connect`), and the app gets a one-time code on its own url
 scheme, traded at `POST /app/api/token` (`config_app_token`, `{code, verifier}`) for a token sent as
-`Authorization: Bearer`. `DELETE /app/api/token` revokes it, `GET /app/api/me` names the account.
+`Authorization: Bearer`. `DELETE /app/api/token` revokes it, `GET /app/api/me` names the account and says
+whether it is a child's profile (`child`): a child signed in on `/kid-sign-in` connects the app too, the
+token held by their `Child` (`AppToken::getHolder()`), closed with the parent's account or `child-profiles`.
 `AppTokenManager` holds the logic; `site_app_token` stores sha256 hashes only, a code living two minutes.
 The `app-connect-schemes` slug lists the schemes a code may be sent to (`http`, `https`, `javascript`, `data`,
 `file`, `vbscript` and `blob` ignored): empty, every route is a 404. A token left unused a year

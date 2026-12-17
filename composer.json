@@ -73,6 +73,7 @@
     "require-dev": {
         "chrome-php/chrome": "^1.16",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
         "phpstan/phpstan": "^2.2",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpunit/phpunit": "^13.2",

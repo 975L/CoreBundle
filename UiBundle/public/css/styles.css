@@ -842,7 +842,7 @@ button.btn {
   .ui-calculator > p,
   .ui-calculator-form > p,
   .ui-calculator-submit {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
   }
 }
 .ui-calculator-form {
@@ -873,7 +873,7 @@ button.btn {
 }
 
 .ui-calculator-fields div:has(> input, > select, > textarea) > * {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 
 .ui-calculator-fields div:has(> input, > select, > textarea) > label {
@@ -1260,7 +1260,7 @@ h2.card-header {
 }
 
 .card-stats-item--wide {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   justify-content: center;
 }
 
@@ -1611,7 +1611,7 @@ label[for=contact_form_username],
 .document-download__thumb {
   width: 100%;
   height: auto;
-  aspect-ratio: 1/1.414;
+  aspect-ratio: 1 / 1.414;
   object-fit: contain;
   border-radius: calc(var(--radius-card) / 2);
 }
@@ -1898,7 +1898,7 @@ label[for=contact_form_username],
   box-shadow: var(--block-shadow, var(--box-shadow));
   padding-bottom: 0.5em;
   text-align: start;
-  grid-area: 1/1;
+  grid-area: 1 / 1;
   pointer-events: auto;
   backface-visibility: hidden;
 }
@@ -1991,7 +1991,7 @@ label[for=contact_form_username],
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: var(--flip-card-ratio, 3/2);
+  aspect-ratio: var(--flip-card-ratio, 3 / 2);
   object-fit: cover;
   border-radius: calc(var(--block-radius, var(--flip-card-radius)) - var(--flip-card-border-width));
   box-shadow: var(--box-shadow);
@@ -2062,7 +2062,7 @@ label[for=contact_form_username],
 
 .flip-card-inner::before {
   content: "";
-  grid-area: 1/1;
+  grid-area: 1 / 1;
   align-self: start;
   aspect-ratio: var(--flip-card-ratio, auto);
 }
@@ -2380,7 +2380,7 @@ div:has(> input[type=date]:is(.success, :is([required], [pattern], [minlength], 
 iframe {
   width: 95vw;
   max-width: 400px;
-  aspect-ratio: 560/315;
+  aspect-ratio: 560 / 315;
   border-radius: 10px;
   margin: 0.5em auto 0.5em auto;
 }
@@ -2600,7 +2600,7 @@ img.white {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   text-align: center;
   padding: 1.5rem;
   background-color: var(--input-shadow-color);
@@ -3587,7 +3587,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-animation, .bl
   border-radius: var(--radius-panel);
   box-shadow: var(--box-shadow);
   border: 6px solid var(--card-background);
-  aspect-ratio: 4/3.2;
+  aspect-ratio: 4 / 3.2;
   object-fit: contain;
   background: var(--card-background);
   width: 100%;
@@ -3595,7 +3595,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-animation, .bl
 }
 
 .hero__media--slideshow {
-  aspect-ratio: 4/3.2;
+  aspect-ratio: 4 / 3.2;
 }
 
 .hero__media--slideshow img {
@@ -4270,7 +4270,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-animation, .bl
 }
 
 .portfolio-grid__project-img {
-  aspect-ratio: 16/10;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--surface-alt);
 }
@@ -6127,7 +6127,7 @@ span {
   position: relative;
   width: 100%;
   margin: var(--slider-margin-block, 3em) auto;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
 }
 
 .slider:not([class*=" width-"], .slider-freeflow) {
@@ -6204,35 +6204,35 @@ span {
 }
 
 .slider-ratio-2-3 {
-  aspect-ratio: 2/3;
+  aspect-ratio: 2 / 3;
 }
 
 .slider-ratio-3-4 {
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
 }
 
 .slider-ratio-1-1 {
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .slider-ratio-4-3 {
-  aspect-ratio: 4/3;
+  aspect-ratio: 4 / 3;
 }
 
 .slider-ratio-3-2 {
-  aspect-ratio: 3/2;
+  aspect-ratio: 3 / 2;
 }
 
 .slider-ratio-9-16 {
-  aspect-ratio: 9/16;
+  aspect-ratio: 9 / 16;
 }
 
 .slider-ratio-16-9 {
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
 }
 
 .slider-ratio-21-9 {
-  aspect-ratio: 21/9;
+  aspect-ratio: 21 / 9;
 }
 
 .slider-sized {
@@ -6485,7 +6485,7 @@ span {
   display: block;
   cursor: pointer;
   animation: none;
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
 }
 
 .slider-freeflow .slider-img,
@@ -6497,39 +6497,39 @@ span {
 
 @media (min-width: 768px) {
   .slider-freeflow .slider-item {
-    aspect-ratio: 16/9;
+    aspect-ratio: 16 / 9;
   }
 }
 .slider-freeflow.slider-ratio-2-3 .slider-item {
-  aspect-ratio: 2/3;
+  aspect-ratio: 2 / 3;
 }
 
 .slider-freeflow.slider-ratio-3-4 .slider-item {
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
 }
 
 .slider-freeflow.slider-ratio-1-1 .slider-item {
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .slider-freeflow.slider-ratio-4-3 .slider-item {
-  aspect-ratio: 4/3;
+  aspect-ratio: 4 / 3;
 }
 
 .slider-freeflow.slider-ratio-3-2 .slider-item {
-  aspect-ratio: 3/2;
+  aspect-ratio: 3 / 2;
 }
 
 .slider-freeflow.slider-ratio-9-16 .slider-item {
-  aspect-ratio: 9/16;
+  aspect-ratio: 9 / 16;
 }
 
 .slider-freeflow.slider-ratio-16-9 .slider-item {
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
 }
 
 .slider-freeflow.slider-ratio-21-9 .slider-item {
-  aspect-ratio: 21/9;
+  aspect-ratio: 21 / 9;
 }
 
 /* PAGINATION */

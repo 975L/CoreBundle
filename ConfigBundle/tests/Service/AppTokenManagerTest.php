@@ -13,7 +13,9 @@ namespace c975L\ConfigBundle\Tests\Service;
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Entity\AppToken;
+use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
+use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\AppTokenManager;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
@@ -28,7 +30,7 @@ class AppTokenManagerTest extends TestCase
     /** @var list<AppToken> the rows the manager persisted and did not remove */
     private array $rows = [];
 
-    private function createManager(string $schemes = 'papacalin'): AppTokenManager
+    private function createManager(string $schemes = 'papacalin', bool $childProfiles = true): AppTokenManager
     {
         $repository = $this->createStub(AppTokenRepository::class);
         $repository->method('findOneByCodeHash')->willReturnCallback(
@@ -49,7 +51,10 @@ class AppTokenManagerTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn($schemes);
 
-        return new AppTokenManager($repository, $entityManager, $configService);
+        $childProfileLoader = $this->createStub(ChildProfileLoader::class);
+        $childProfileLoader->method('isEnabled')->willReturn($childProfiles);
+
+        return new AppTokenManager($repository, $entityManager, $configService, $childProfileLoader);
     }
 
     private function code(AppTokenManager $manager): string
@@ -180,6 +185,38 @@ class AppTokenManagerTest extends TestCase
 
         $user->setIsEnabled(true);
         $this->assertNotNull($manager->find($token));
+    }
+
+    // A child's code is traded for a token that finds the child's profile, not their parent's account
+    public function testAChildCodeIsTradedForATokenThatFindsTheChild(): void
+    {
+        $parent = new UserStub();
+        $parent->setIsEnabled(true);
+        $child = new Child()->setPseudo('item-1')->setParent($parent);
+        $manager = $this->createManager();
+        $token = (string) $manager->exchange($manager->createCode($child, AppTokenManager::challengeOf(self::VERIFIER), 'Pixel'), self::VERIFIER);
+
+        $this->assertSame($child, $manager->find($token)?->getHolder());
+        $this->assertNull($this->rows[0]->getUser());
+    }
+
+    // A child's token opens nothing once their parent's account is switched off, nor while the profiles are off
+    public function testAChildTokenClosesWithTheParentOrTheProfiles(): void
+    {
+        $parent = new UserStub();
+        $child = new Child()->setPseudo('item-1')->setParent($parent);
+        $manager = $this->createManager();
+        $token = (string) $manager->exchange($manager->createCode($child, AppTokenManager::challengeOf(self::VERIFIER), 'Pixel'), self::VERIFIER);
+
+        $this->assertNull($manager->find($token));
+
+        $parent->setIsEnabled(true);
+        $this->assertNotNull($manager->find($token));
+
+        $this->rows = [];
+        $off = $this->createManager(childProfiles: false);
+        $token = (string) $off->exchange($off->createCode($child, AppTokenManager::challengeOf(self::VERIFIER), 'Pixel'), self::VERIFIER);
+        $this->assertNull($off->find($token));
     }
 
     // A token left unused for a year opens nothing, nor does one never used since it was made a year ago

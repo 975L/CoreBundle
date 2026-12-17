@@ -16,8 +16,10 @@ use c975L\UiBundle\Form\Util\FormTranslationBuilder;
 use c975L\UiBundle\Service\FormTranslator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Event\PreSetDataEvent;
+use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\Forms;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
 class FormFieldTypeTest extends TestCase
@@ -73,6 +75,17 @@ class FormFieldTypeTest extends TestCase
         $added = $this->buildStaticFields();
 
         $this->assertSame('', $added['label']['options']['empty_data']);
+    }
+
+    // Typed in euros, handed to setPrice() as cents in an int
+    public function testThePriceIsTypedInEurosAndStoredInCents(): void
+    {
+        $price = $this->buildStaticFields()['price'];
+        $form = Forms::createFormFactory()->create($price['type'], null, $price['options'] + ['translation_domain' => false]);
+        $form->submit('3.60');
+
+        $this->assertSame(MoneyType::class, $price['type']);
+        $this->assertSame(360, $form->getData());
     }
 
     public function testRestrictedMarkerIsAlwaysDisabled(): void

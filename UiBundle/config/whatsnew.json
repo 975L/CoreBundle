@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-17",
+        "description": [
+            {
+                "en": "A form field's price is now stored in cents, so amounts with cents such as 3.60 € are kept exactly. Nothing changes on your side: you still type it in euros, and existing prices are converted when the site is updated.",
+                "fr": "Le prix d'un champ de formulaire est désormais enregistré en centimes, ce qui garde exactement un montant comme 3,60 €. Rien ne change pour vous : vous le saisissez toujours en euros, et les prix existants sont convertis à la mise à jour du site.",
+                "es": "El precio de un campo de formulario se guarda ahora en céntimos, lo que conserva exactamente un importe como 3,60 €. Nada cambia para usted: lo sigue introduciendo en euros, y los precios existentes se convierten al actualizar el sitio."
+            }
+        ]
+    },
+    {
         "date": "2026-12-12",
         "description": [
             {

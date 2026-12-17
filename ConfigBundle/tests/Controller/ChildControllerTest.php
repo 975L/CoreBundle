@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Controller\ChildController;
 use c975L\ConfigBundle\Entity\Child;
+use c975L\ConfigBundle\Repository\AppTokenRepository;
 use c975L\ConfigBundle\Repository\ChildRepository;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\ChildProfileSuggester;
@@ -20,6 +21,8 @@ use c975L\ConfigBundle\Tests\Controller\Management\ControllerContainerTestTrait;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -78,6 +81,26 @@ class ChildControllerTest extends TestCase
     }
 
     // A profile the member does not follow answers 404, never telling it exists
+    // A new password signs the child out of the app too
+    public function testANewPasswordSignsTheChildOutOfTheApp(): void
+    {
+        $child = new Child()->setPseudo('item-1');
+        $password = $this->createStub(FormInterface::class);
+        $password->method('getData')->willReturn('NewPassword1');
+        $form = $this->createStub(FormInterface::class);
+        $form->method('isSubmitted')->willReturn(true);
+        $form->method('isValid')->willReturn(true);
+        $form->method('get')->willReturn($password);
+        $formFactory = $this->createStub(FormFactoryInterface::class);
+        $formFactory->method('create')->willReturn($form);
+        $appTokenRepository = $this->createMock(AppTokenRepository::class);
+        $appTokenRepository->expects($this->once())->method('deleteOfChild')->with($child);
+
+        $response = $this->controller(new UserStub(), $child, appTokenRepository: $appTokenRepository, formFactory: $formFactory)->password('item-1', $this->post());
+
+        $this->assertSame(Response::HTTP_SEE_OTHER, $response->getStatusCode());
+    }
+
     public function testAnotherAccountsProfileIsNotFound(): void
     {
         $this->expectException(NotFoundHttpException::class);
@@ -115,7 +138,7 @@ class ChildControllerTest extends TestCase
     }
 
     // The controller for the account signed in, the repository finding the profile given among those it follows
-    private function controller(UserStub | Child $user, ?Child $child, ?EntityManagerInterface $entityManager = null, bool $enabled = true, bool $csrfValid = true): ChildController
+    private function controller(UserStub | Child $user, ?Child $child, ?EntityManagerInterface $entityManager = null, bool $enabled = true, bool $csrfValid = true, ?AppTokenRepository $appTokenRepository = null, ?FormFactoryInterface $formFactory = null): ChildController
     {
         $loader = $this->createStub(ChildProfileLoader::class);
         $loader->method('isEnabled')->willReturn($enabled);
@@ -132,11 +155,12 @@ class ChildControllerTest extends TestCase
         $tokenStorage->setToken(new UsernamePasswordToken($user, 'main', $user->getRoles()));
         [$requestStack, $this->session] = $this->createRequestStackWithSession();
 
-        $controller = new ChildController($loader, $repository, $entityManager ?? $this->createStub(EntityManagerInterface::class), $this->createStub(UserPasswordHasherInterface::class), $translator, $suggester, $localizedUrl);
+        $controller = new ChildController($loader, $repository, $entityManager ?? $this->createStub(EntityManagerInterface::class), $this->createStub(UserPasswordHasherInterface::class), $translator, $suggester, $localizedUrl, $appTokenRepository ?? $this->createStub(AppTokenRepository::class));
         $controller->setContainer($this->createContainer([
             'security.token_storage' => $tokenStorage,
             'security.csrf.token_manager' => $this->createCsrfTokenManager($csrfValid),
             'request_stack' => $requestStack,
+            'form.factory' => $formFactory ?? $this->createStub(FormFactoryInterface::class),
         ]));
 
         return $controller;

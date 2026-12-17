@@ -122,10 +122,10 @@ class FormField implements \Stringable
     #[Assert\Positive]
     private ?float $stepValue = null;
 
-    // What one unit of this field costs, typed once: shown after its label ("Création du logo (400 €)", see PriceFormatter) and multiplied into the value a formula reads - a ticked box then reads 400, three illustrations at 40 € read 120
+    // What one unit of this field costs, in cents like every amount of the c975L bundles, typed once: shown after its label ("Création du logo (400 €)", see PriceFormatter) and multiplied into the value a formula reads, in euros (see getPriceAmount()) - a ticked box then reads 400, three illustrations at 40 € read 120
     #[ORM\Column(nullable: true)]
     #[Assert\PositiveOrZero]
-    private ?float $price = null;
+    private ?int $price = null;
 
     // Value the field starts with, so a calculator shows a meaningful result before the visitor touches anything - kept as text, a choice field's default being one of its own option values
     #[ORM\Column(length: 255, nullable: true)]
@@ -278,16 +278,22 @@ class FormField implements \Stringable
         return $this;
     }
 
-    public function getPrice(): ?float
+    public function getPrice(): ?int
     {
         return $this->price;
     }
 
-    public function setPrice(?float $price): static
+    public function setPrice(?int $price): static
     {
         $this->price = $price;
 
         return $this;
+    }
+
+    // The price in the currency a formula and a label read, 400.0 for 40000 cents
+    public function getPriceAmount(): ?float
+    {
+        return null === $this->price ? null : $this->price / 100;
     }
 
     public function getStepValue(): ?float

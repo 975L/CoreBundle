@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Controller;
 use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Form\Type\ChildPasswordType;
 use c975L\ConfigBundle\Form\Type\ChildType;
+use c975L\ConfigBundle\Repository\AppTokenRepository;
 use c975L\ConfigBundle\Repository\ChildRepository;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\ChildProfileSuggester;
@@ -43,6 +44,7 @@ class ChildController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly ChildProfileSuggester $suggester,
         private readonly LocalizedUrlGenerator $localizedUrl,
+        private readonly AppTokenRepository $appTokenRepository,
     ) {
     }
 
@@ -94,7 +96,7 @@ class ChildController extends AbstractController
         ]);
     }
 
-    // A new password for a profile, the child signed out of their devices until they type it
+    // A new password for a profile, the child signed out of their devices and of the app until they type it
     #[Route('/{_locale}/account/children/{pseudo}/password', name: 'config_child_password_localized', requirements: ['_locale' => '%c975l_config.locales_pattern%', 'pseudo' => Child::PSEUDO_PATTERN], methods: ['GET', 'POST'])]
     #[Route('/account/children/{pseudo}/password', name: 'config_child_password', requirements: ['pseudo' => Child::PSEUDO_PATTERN], methods: ['GET', 'POST'])]
     public function password(string $pseudo, Request $request): Response
@@ -106,6 +108,7 @@ class ChildController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->setPassword($child, (string) $form->get('password')->getData());
             $this->entityManager->flush();
+            $this->appTokenRepository->deleteOfChild($child);
 
             return $this->back('text.child_password_changed');
         }

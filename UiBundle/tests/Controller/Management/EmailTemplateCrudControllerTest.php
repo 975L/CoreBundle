@@ -19,9 +19,16 @@ use c975L\UiBundle\Form\EmailBlockType;
 use c975L\UiBundle\Registry\EmailAttachmentRegistry;
 use c975L\UiBundle\Service\EmailTemplateRenderer;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\QueryBuilder;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Contracts\Orm\EntityRepositoryInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Provider\AdminContextProvider;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\TestCase;
@@ -126,6 +133,29 @@ class EmailTemplateCrudControllerTest extends TestCase
             new EmailAttachmentRegistry(),
             $adminUrlGenerator ?? $this->createStub(AdminUrlGeneratorInterface::class),
             $this->createStub(TranslatorInterface::class),
+        );
+    }
+
+    // The index reads each template's blocks with it, its preview action asking whether it has any
+    public function testTheIndexReadsTheBlocksWithTheTemplates(): void
+    {
+        $queryBuilder = $this->createMock(QueryBuilder::class);
+        $queryBuilder->method('getRootAliases')->willReturn(['entity']);
+        $queryBuilder->expects($this->once())->method('leftJoin')->with('entity.blocks', 'indexBlocks')->willReturnSelf();
+        $queryBuilder->expects($this->once())->method('addSelect')->with('indexBlocks')->willReturnSelf();
+        $repository = $this->createStub(EntityRepositoryInterface::class);
+        $repository->method('createQueryBuilder')->willReturn($queryBuilder);
+
+        $controller = $this->createController();
+        $container = new Container();
+        $container->set(EntityRepositoryInterface::class, $repository);
+        $controller->setContainer($container);
+
+        $controller->createIndexQueryBuilder(
+            new SearchDto(new Request(), null, null, [], [], null),
+            new EntityDto(EmailTemplate::class, new ClassMetadata(EmailTemplate::class)),
+            new FieldCollection([]),
+            new FilterCollection([]),
         );
     }
 

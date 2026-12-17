@@ -1402,6 +1402,25 @@ class ConfigCrudControllerTest extends TestCase
         $this->assertSame("{\n    \"token\": \"abc\"\n}", $valueField->getAsDto()->getFormTypeOptions()['data']);
     }
 
+    // A sensitive textarea config (secret addresses one per line) keeps its multi-line widget, its lines read back as they were stored
+    public function testConfigureFieldsUsesTextareaForSensitiveTextareaValueOnEditPage(): void
+    {
+        $vaultEncryptor = new VaultEncryptor('a-test-vault-key');
+        $config = new Config()
+            ->setSlug('item-1')
+            ->setKind(Config::TYPE_TEXTAREA)
+            ->setIsSensitive(true)
+            ->setValue($vaultEncryptor->encrypt("https://example.test/a.ics\nhttps://example.test/b.ics"));
+
+        $controller = $this->createController(vaultEncryptor: $vaultEncryptor);
+        $this->setContextEntity($controller, $config);
+
+        $valueField = $this->findField($controller->configureFields('edit'), 'value');
+
+        $this->assertInstanceOf(TextareaField::class, $valueField);
+        $this->assertSame("https://example.test/a.ics\nhttps://example.test/b.ics", $valueField->getAsDto()->getFormTypeOptions()['data']);
+    }
+
     // Font kind renders a ChoiceField built from FontChoiceType/FontRegistry, always topped up with the 3 CSS generics
     public function testConfigureFieldsRendersChoiceFieldForFontKindWhenRegistryHasFonts(): void
     {

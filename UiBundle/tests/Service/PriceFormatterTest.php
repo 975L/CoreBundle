@@ -42,7 +42,7 @@ class PriceFormatterTest extends TestCase
 
     public function testALabelIsFollowedByItsPrice(): void
     {
-        $field = new FormField()->setType(FormField::TYPE_CHECKBOX)->setPrice(400);
+        $field = new FormField()->setType(FormField::TYPE_CHECKBOX)->setPrice(40000);
 
         $this->assertSame("Création du logo (400\u{00A0}€)", new PriceFormatter()->label($field, 'Création du logo', 'fr'));
     }
@@ -55,7 +55,7 @@ class PriceFormatterTest extends TestCase
     // A priced choice shows its amounts on its options, never a "(1 €)" after its own label
     public function testAPricedChoiceShowsWhatEachOptionAdds(): void
     {
-        $field = new FormField()->setType(FormField::TYPE_CHOICE)->setPrice(1);
+        $field = new FormField()->setType(FormField::TYPE_CHOICE)->setPrice(100);
         $formatter = new PriceFormatter();
 
         $this->assertSame('Type de site', $formatter->label($field, 'Type de site', 'fr'));

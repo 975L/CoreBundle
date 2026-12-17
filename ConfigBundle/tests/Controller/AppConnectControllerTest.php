@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Controller\AppConnectController;
+use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Service\AppTokenManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Container;
@@ -28,7 +29,7 @@ class AppConnectControllerTest extends TestCase
 {
     private const string CHALLENGE = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM';
 
-    private function createController(bool $signedIn = true, bool $allowed = true, ?string $token = 'the-token', bool $csrf = true): AppConnectController
+    private function createController(bool $signedIn = true, bool $allowed = true, ?string $token = 'the-token', bool $csrf = true, bool $child = false): AppConnectController
     {
         $manager = $this->createStub(AppTokenManager::class);
         $manager->method('schemes')->willReturn($allowed ? ['papacalin'] : []);
@@ -42,7 +43,7 @@ class AppConnectControllerTest extends TestCase
         if ($signedIn) {
             $user = $this->createStub(UserInterface::class);
             $user->method('getUserIdentifier')->willReturn('parent@example.com');
-            $tokenStorage->setToken(new UsernamePasswordToken($user, 'main'));
+            $tokenStorage->setToken(new UsernamePasswordToken($child ? new Child()->setPseudo('item-1') : $user, 'main'));
         }
 
         $twig = $this->createStub(Environment::class);
@@ -140,8 +141,17 @@ class AppConnectControllerTest extends TestCase
     {
         $response = $this->createController()->me();
 
-        $this->assertSame(['identifier' => 'parent@example.com'], json_decode((string) $response->getContent(), true));
+        $this->assertSame(['identifier' => 'parent@example.com', 'child' => false], json_decode((string) $response->getContent(), true));
         $this->assertSame(401, $this->createController(signedIn: false)->me()->getStatusCode());
+    }
+
+    // A child signed in on the children's door connects the app too, which is told it is a child's profile
+    public function testAChildConnectsTheAppOnTheirProfile(): void
+    {
+        $controller = $this->createController(child: true);
+
+        $this->assertSame('papacalin://connect?code=the-code&state=xyz', $controller->connect($this->connect('POST'))->headers->get('Location'));
+        $this->assertSame(['identifier' => 'item-1', 'child' => true], json_decode((string) $controller->me()->getContent(), true));
     }
 
     // A site with no app answers nothing under these addresses

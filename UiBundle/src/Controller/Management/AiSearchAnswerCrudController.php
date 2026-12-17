@@ -20,6 +20,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -57,8 +58,8 @@ class AiSearchAnswerCrudController extends AbstractCrudController
                 ->setLabel(t('label.ai_search_answer', [], 'ui'))
                 ->setMaxLength(Crud::PAGE_INDEX === $pageName ? 120 : 10000),
 
-            // The titles of the pages the answer was built from, the urls being on the detail page
-            TextField::new('sources')
+            // The titles of the pages the answer was built from, the urls being on the detail page - a plain Field, a TextField refusing the list it holds before formatValue() is reached
+            Field::new('sources')
                 ->setLabel(t('label.ai_search_sources', [], 'ui'))
                 ->formatValue(fn (mixed $value, AiSearchAnswer $answer): string => implode(', ', array_map(
                     fn (array $source): string => Crud::PAGE_DETAIL === $pageName ? $source['title'] . ' (' . $source['url'] . ')' : $source['title'],

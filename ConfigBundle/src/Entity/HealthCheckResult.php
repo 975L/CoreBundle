@@ -21,6 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'site_health_check_result')]
 #[ActivityLogIgnored]
 #[ORM\Index(columns: ['url', 'kind', 'checked_at'], name: 'idx_health_check_url_kind_date')]
+// The latest rows of one kind, read on every dashboard display (see BackupAlertProvider)
+#[ORM\Index(columns: ['kind', 'checked_at'], name: 'idx_health_check_kind_date')]
 class HealthCheckResult
 {
     public const STATUS_OK = 'ok';

@@ -361,7 +361,7 @@ class ConfigCrudController extends AbstractCrudController
             ->formatValue(fn (?string $value, Config $config): string => $config->getIsSensitive() && null !== $value && '' !== $value ? '••••••••' : htmlspecialchars($value ?? '', \ENT_NOQUOTES));
     }
 
-    // Sensitive fields are pre-filled with the decrypted raw string value in edit (must stay the raw string, not configService->get()'s kind-cast value, otherwise a sensitive bool/int/date config like site-maintenance renders as "1"/"" instead of "true"/"false") (no need to mask with a password widget, edit is the only page besides the masked index that ever shows this field). A sensitive json config (e.g. an authorized-tokens map) still needs a multi-line widget - the single-line TextField is fine for a sensitive string/key but unusable for json
+    // Sensitive fields are pre-filled with the decrypted raw string value in edit (must stay the raw string, not configService->get()'s kind-cast value, otherwise a sensitive bool/int/date config like site-maintenance renders as "1"/"" instead of "true"/"false") (no need to mask with a password widget, edit is the only page besides the masked index that ever shows this field). A sensitive json or textarea config (an authorized-tokens map, secret addresses one per line) still needs a multi-line widget - the single-line TextField is fine for a sensitive string/key but unusable for them
     private function sensitiveValueField(string $kind, ?string $rawValue): FieldInterface
     {
         $isJson = Config::TYPE_JSON === $kind;
@@ -377,7 +377,7 @@ class ConfigCrudController extends AbstractCrudController
             }
         }
 
-        $field = ($isJson ? TextareaField::new('value') : TextField::new('value'))
+        $field = ($isJson || Config::TYPE_TEXTAREA === $kind ? TextareaField::new('value') : TextField::new('value'))
             ->setLabel(t('label.value_sensitive', [], 'config'))
             ->setFormTypeOptions(['data' => $isJson ? $this->prettyJson($decryptedValue) : $decryptedValue])
             ->setRequired(false);

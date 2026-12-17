@@ -503,6 +503,14 @@ class DashboardControllerTest extends TestCase
         $this->assertSame(100, $crudDto->getPaginator()->getPageSize());
     }
 
+    // Every list pages through a stable order, the one its rows were created in, unless its CRUD sorts otherwise
+    public function testConfigureCrudSortsEveryListByIdByDefault(): void
+    {
+        $crudDto = $this->createController(false, [])->configureCrud()->getAsDto();
+
+        $this->assertSame(['id' => 'ASC'], $crudDto->getDefaultSort());
+    }
+
     // The sizes are offered by the overridden paginator, which is what makes the choice reachable at all - and it has to reach every CRUD, hence its place here rather than in each controller
     public function testConfigureCrudOverridesThePaginatorForEveryCrud(): void
     {

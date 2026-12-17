@@ -31,13 +31,13 @@ class PriceFormatter
     // A field's label followed by its price, "Création du logo (400 €)" - the label alone when the field has none, and for a choice, whose options carry the amounts instead (see optionLabel())
     public function label(FormField $field, string $label, string $locale): string
     {
-        return null === $field->getPrice() || FormField::TYPE_CHOICE === $field->getType() ? $label : $this->withAmount($label, $field->getPrice(), $locale);
+        return null === $field->getPriceAmount() || FormField::TYPE_CHOICE === $field->getType() ? $label : $this->withAmount($label, $field->getPriceAmount(), $locale);
     }
 
     // An option of a priced choice followed by what it adds, its value times the field's price - "Site vitrine (1 490 €)" for a price of 1. The label alone when the field has no price, the option no number, or when it adds nothing: "Thème adapté (0 €)" reads as a mistake
     public function optionLabel(FormField $field, string $label, string $value, string $locale): string
     {
-        $amount = null === $field->getPrice() || !is_numeric($value) ? 0.0 : (float) $value * $field->getPrice();
+        $amount = null === $field->getPriceAmount() || !is_numeric($value) ? 0.0 : (float) $value * $field->getPriceAmount();
 
         return 0.0 === $amount ? $label : $this->withAmount($label, $amount, $locale);
     }

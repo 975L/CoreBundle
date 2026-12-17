@@ -165,9 +165,19 @@ class FormImportProvider implements ImportProviderInterface
             ->setMinValue($data['minValue'] ?? null)
             ->setMaxValue($data['maxValue'] ?? null)
             ->setStepValue($data['stepValue'] ?? null)
-            ->setPrice($data['price'] ?? null)
+            ->setPrice(self::priceCents($data))
             ->setDefaultValue($data['defaultValue'] ?? null)
             ->setOptions($data['options'] ?? null);
+    }
+
+    // The price in cents, from "priceCents" or, in an archive exported before prices were held in cents, from "price" in euros
+    private static function priceCents(array $data): ?int
+    {
+        if (isset($data['priceCents'])) {
+            return (int) $data['priceCents'];
+        }
+
+        return isset($data['price']) ? (int) round((float) $data['price'] * 100) : null;
     }
 
     // Updated in place when it is already there, so the row a formula names keeps its identity instead of being dropped and re-inserted under the same name in the same flush

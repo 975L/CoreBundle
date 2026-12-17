@@ -795,7 +795,7 @@ Declare its two config keys in your own bundle's `configs.json` (the interface a
 
 ### Connecting the site's mobile app to an account
 
-A mobile app of the site can act for a member without ever holding their password (RFC 8252, with PKCE): it opens `/app/connect` in the browser, the member signs in by whatever means the site offers and agrees, the app is handed a one-time code through its own url scheme and trades it at `/app/api/token` for the token it then sends as `Authorization: Bearer ...`. See `AppTokenManager` and `AppConnectController`. A token has no fixed expiry: it goes when the app signs out, or when the account's password changes (`PasswordResetter`, which the "other devices" sign-out goes through too); it also opens nothing once left unused for a year (`AppTokenManager::IDLE_LIFETIME`, counted from its creation when it never served), nor while its account is disabled.
+A mobile app of the site can act for a member without ever holding their password (RFC 8252, with PKCE): it opens `/app/connect` in the browser, the member signs in by whatever means the site offers and agrees, the app is handed a one-time code through its own url scheme and trades it at `/app/api/token` for the token it then sends as `Authorization: Bearer ...`. See `AppTokenManager` and `AppConnectController`. A token has no fixed expiry: it goes when the app signs out, or when the account's password changes (`PasswordResetter`, which the "other devices" sign-out goes through too); it also opens nothing once left unused for a year (`AppTokenManager::IDLE_LIFETIME`, counted from its creation when it never served), nor while its account is disabled. A child signed in on the children's door (`/kid-sign-in`, see "Children's profiles") connects the app the same way, the token then held by their profile (`AppToken::getHolder()`) and closed with their parent's account or while `child-profiles` is off; `GET /app/api/me` answers `{"identifier": ..., "child": true}` for them, so the app offers a child nothing to buy or manage.
 
 Two things to set on a site that has an app, nothing on one that has none (every route then answers 404):
 
@@ -1933,6 +1933,7 @@ class CodeRulesTest extends CodeRulesTestCase
 |---|---|---|
 | `string_length` | A `string` column of an entity, mapped superclass or trait without `Assert\Length(max)`, or with a max longer than the column (255 when it names none); an enum column is left out | `Class::property` |
 | `bounded_number` | An `int` or `float` column named like an amount (`boundedPropertyNames()`: price, amount, vat, quantity, stock, weight, rate, value, cost, fee, total, discount, credits, matched on the end of the name) without `Positive`, `PositiveOrZero`, `GreaterThan`, `GreaterThanOrEqual` or `Range` | `Class::property` |
+| `money_float` | A `float` column named like money (`moneyPropertyNames()`: price, amount, cost, fee, total, discount, matched on the end of the name): money is held in cents, in an `int` | `Class::property` |
 | `pre_flush` | A class listening to `preFlush` (`Events::preFlush`, `'preFlush'`, `ORM\PreFlush`) | `Class` |
 | `form_value` | `'data' =>` or `'attr' => ['value' => …]` on a mapped field of a type in `src/Form/` (a type declaring `'data_class' => null` builds fresh data and is left out) | `FormType::field` |
 | `empty_data` | A text field (`TextType`, `TextareaType`, `EmailType`, `UrlType`, `TelType`, `SearchType`) whose `data_class` setter refuses null, without `empty_data` | `FormType::field` |
@@ -1940,7 +1941,7 @@ class CodeRulesTest extends CodeRulesTestCase
 | `test_mode` | A `*BasketItemProvider` whose non-empty `onBasketPaid()` never calls `isTestMode()` | `Class` |
 | `refundable` | The same provider not implementing `RefundableBasketItemProviderInterface` (`refundableInterface()`); skipped where PaymentBundle is not installed | `Class` |
 | `raw` | A `\|raw` in `templates/**` not coming right after `sanitize_html`, `json_encode` or `trans` of a quoted key (`RAW_SAFE_FILTERS`); a `{% set %}…{% endset %}` capture is already safe and needs no `\|raw` | `path: expression` |
-| `bulk_query` | A method running a DQL `->delete()`/`->update()` or an SQL `UPDATE`/`DELETE FROM` without invalidating the cache (`invalidateTags()`, `invalidate…()`, a cache `delete()`) | `Class::method` |
+| `bulk_query` | A method running a DQL `->delete()`/`->update()` or an SQL `UPDATE`/`DELETE FROM` without invalidating the cache (`invalidateTags()`, `invalidate…()`, a cache `delete()`); a data migration under `src/Migrations/` is left out, played at deploy before the cache is cleared | `Class::method` |
 
 A rule with nothing to inspect passes. A legitimate case is named and justified in `allowed()`, never silenced:
 

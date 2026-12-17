@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\EventSubscriber;
 
 use c975L\ConfigBundle\EventSubscriber\AppConnectCspSubscriber;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
+use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\AppTokenManager;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -127,6 +128,7 @@ class AppConnectCspSubscriberTest extends TestCase
             $this->createStub(AppTokenRepository::class),
             $this->createStub(EntityManagerInterface::class),
             $configService,
+            $this->createStub(ChildProfileLoader::class),
         ));
     }
 

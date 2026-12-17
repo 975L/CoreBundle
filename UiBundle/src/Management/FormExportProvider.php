@@ -75,7 +75,8 @@ class FormExportProvider implements ExportProviderInterface
             'minValue' => $field->getMinValue(),
             'maxValue' => $field->getMaxValue(),
             'stepValue' => $field->getStepValue(),
-            'price' => $field->getPrice(),
+            // In cents under a key of its own: an archive written before reads "price" in euros (see FormImportProvider)
+            'priceCents' => $field->getPrice(),
             'defaultValue' => $field->getDefaultValue(),
             'options' => $field->getOptions(),
         ];

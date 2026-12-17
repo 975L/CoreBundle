@@ -43,7 +43,17 @@ class Item
 
     #[ORM\Column]
     #[Assert\PositiveOrZero]
-    private float $price = 0;
+    private int $price = 0;
+
+    // Bad: money in a float
+    #[ORM\Column]
+    #[Assert\PositiveOrZero]
+    private float $shippingFee = 0;
+
+    // Not money, a float is fine
+    #[ORM\Column]
+    #[Assert\PositiveOrZero]
+    private float $vatRate = 0;
 
     // Bad: an amount without a bound
     #[ORM\Column]
@@ -99,9 +109,19 @@ class Item
         return $this->kind;
     }
 
-    public function getPrice(): float
+    public function getPrice(): int
     {
         return $this->price;
+    }
+
+    public function getShippingFee(): float
+    {
+        return $this->shippingFee;
+    }
+
+    public function getVatRate(): float
+    {
+        return $this->vatRate;
     }
 
     public function getStock(): int

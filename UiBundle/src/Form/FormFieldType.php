@@ -19,6 +19,7 @@ use Symfony\Component\Form\Event\PreSetDataEvent;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -90,12 +91,13 @@ class FormFieldType extends AbstractType
                 'html5' => true,
                 'scale' => 4,
             ])
-            ->add('price', NumberType::class, [
+            // Stored in cents, typed in the currency the visitor reads
+            ->add('price', MoneyType::class, [
                 'label' => 'label.field_price',
                 'required' => false,
                 'help' => 'label.field_price_help',
-                'html5' => true,
-                'scale' => 2,
+                'divisor' => 100,
+                'input' => 'integer',
             ])
             ->add('defaultValue', TextType::class, [
                 'label' => 'label.field_default',

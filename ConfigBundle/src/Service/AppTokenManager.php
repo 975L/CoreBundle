@@ -12,11 +12,13 @@ namespace c975L\ConfigBundle\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Entity\AppToken;
+use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
+use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Security\EnabledAccountTrait;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Connects a mobile app to a member's account the way a native app should (RFC 8252): the member signs in on the site, in their browser, by whatever means the site offers; the app is then handed a one-time code through its own url scheme and trades it, with the secret only it holds (PKCE), for the token it will send from then on. The app never sees a password, and another app registering the same scheme gets a code it cannot trade
+// Connects a mobile app to a member's account, or to a child's profile signed in on the children's door, the way a native app should (RFC 8252): the member signs in on the site, in their browser, by whatever means the site offers; the app is then handed a one-time code through its own url scheme and trades it, with the secret only it holds (PKCE), for the token it will send from then on. The app never sees a password, and another app registering the same scheme gets a code it cannot trade
 class AppTokenManager
 {
     use EnabledAccountTrait;
@@ -40,6 +42,7 @@ class AppTokenManager
         private readonly AppTokenRepository $appTokenRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly ConfigServiceInterface $configService,
+        private readonly ChildProfileLoader $childProfileLoader,
     ) {
     }
 
@@ -64,15 +67,15 @@ class AppTokenManager
         return \is_string($scheme) && \in_array(strtolower($scheme), $this->schemes(), true);
     }
 
-    // The one-time code for a member who agreed to connect their app, bound to the challenge the app sent
-    public function createCode(UserInterface $user, string $challenge, ?string $label): string
+    // The one-time code for a member, or a child, who agreed to connect their app, bound to the challenge the app sent
+    public function createCode(UserInterface | Child $holder, string $challenge, ?string $label): string
     {
         $now = new \DateTimeImmutable();
         $this->appTokenRepository->deleteExpiredCodes($now);
 
         $code = bin2hex(random_bytes(32));
-        $appToken = new AppToken()
-            ->setUser($user)
+        $appToken = $holder instanceof Child ? new AppToken()->setChild($holder) : new AppToken()->setUser($holder);
+        $appToken
             ->setCodeHash(self::hash($code))
             ->setChallenge($challenge)
             ->setCodeExpiration($now->modify(self::CODE_LIFETIME))
@@ -116,7 +119,7 @@ class AppTokenManager
     {
         $appToken = $this->appTokenRepository->findOneByTokenHash(self::hash($token));
         $now = new \DateTimeImmutable();
-        if (null === $appToken || !self::opens($appToken, $now)) {
+        if (null === $appToken || !$this->opens($appToken, $now)) {
             return null;
         }
 
@@ -129,13 +132,15 @@ class AppTokenManager
         return $appToken;
     }
 
-    // Whether the token still opens: its account there and enabled (a banned one losing its app too, the stateless firewall having no user checker), and used, or made, within IDLE_LIFETIME
-    private static function opens(AppToken $appToken, \DateTimeImmutable $now): bool
+    // Whether the token still opens: its account there and enabled (a banned one losing its app too, the stateless firewall having no user checker), a child's through their parent's while the profiles are on, and used, or made, within IDLE_LIFETIME
+    private function opens(AppToken $appToken, \DateTimeImmutable $now): bool
     {
-        $user = $appToken->getUser();
+        $child = $appToken->getChild();
+        $account = null === $child ? $appToken->getUser() : $child->getParent();
 
-        return null !== $user
-            && self::isEnabled($user)
+        return null !== $account
+            && self::isEnabled($account)
+            && (null === $child || $this->childProfileLoader->isEnabled())
             && ($appToken->getLastUse() ?? $appToken->getCreation()) >= $now->modify(self::IDLE_LIFETIME);
     }
 

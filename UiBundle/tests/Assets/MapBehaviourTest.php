@@ -302,7 +302,11 @@ class MapBehaviourTest extends JsCase
     public function testAMapThatCouldNotBeLoadedSaysWhyToWhoeverMayActOnIt(): void
     {
         $said = $this->map(
-            'return { text: root.querySelector("[data-ui-map-target=diagnostic]").textContent, hidden: root.querySelector("[data-ui-map-target=diagnostic]").hidden };',
+            // The failed load is waited for rather than timed: under load, the diagnostic is written after a fixed settle
+            'for (let i = 0; i < 60 && root.querySelector("[data-ui-map-target=diagnostic]").hidden; i++) {
+                 await new Promise((r) => setTimeout(r, 50));
+             }
+             return { text: root.querySelector("[data-ui-map-target=diagnostic]").textContent, hidden: root.querySelector("[data-ui-map-target=diagnostic]").hidden };',
             ['script' => 'http://127.0.0.1:1/leaflet.js', 'fresh' => true, 'diagnostic' => true]
         );
 

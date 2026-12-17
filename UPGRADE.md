@@ -1,5 +1,13 @@
 # UPGRADE
 
+## v1.118.0
+
+**Form field prices are held in cents** (`site_form_field.price`, **needs db update**, nothing to write by hand): the conversion is a migration of this bundle, `c975L\UiBundle\Migrations\Version20261217100000`, registered through `doctrine_migrations.migrations` and played by the site's `doctrine:migrations:migrate` before its diff, so 400 € stays 400 €; it writes nothing on a site whose table is not there yet or already holds cents. **`FormField::getPrice()` and `setPrice()` now take an `int` in cents**: code reading a price in euros calls `getPriceAmount()`. Formulas and choice option values stay in euros. A form export carries `priceCents`; an older archive's `price` in euros still imports. **CodeRulesTestCase**: a new rule, `money_float`, fails on a `float` column named like money (`moneyPropertyNames()`), and `bulk_query` leaves out the classes under `src/Migrations/`.
+
+**App tokens of children** (**needs db update**, played by the same `doctrine:migrations:diff`): `site_app_token.user_id` becomes nullable and `child_id` points at `site_child_profile`, so a child signed in on the children's door connects the mobile app too. `GET /app/api/me` answers `child` beside `identifier`. **Constructors**: `AppTokenManager` also takes `ChildProfileLoader`, `ChildController` `AppTokenRepository`: nothing to do with autowiring; `createCode()` takes a `Child` as well as a member.
+
+**Health check index** (**needs db update**, played by the same `doctrine:migrations:diff`): `idx_health_check_kind_date` on `site_health_check_result` (`kind`, `checked_at`). **Back-office lists** are sorted by id by default (`DashboardController::configureCrud()`); a CRUD setting its own default sort keeps it.
+
 ## v1.111.0
 
 **Visitors' reports** (off by default, `ui-enable-reports`): new tables `site_report` and `site_report_setting` (**needs db update**, `doctrine:migrations:diff` on each site), the setting loaded by `c975l:config:load-all` and the `report` form seeded by `c975l:ui:email-templates:ensure`. **Reviews**: `ReviewType` now builds on the seeded `review` Form, created by the same command; until it runs, the review fold is hidden and `/review/{token}` answers 404. The review form now carries the site's captcha. **Constructors**: `ReviewService` takes a `FormRepository` and a `FormSubmissionLabeller`, `ReviewType` nothing any more: nothing to do with autowiring. A site whose `access_control` opens `^/status/report$` alone opens `^/status/reports?$` instead, or the console reading the reports meets a login redirect. **Constructor**: `StatusController` takes `StatusKeyGuard` in place of `ConfigServiceInterface` and the logger: nothing to do with autowiring.

@@ -190,7 +190,7 @@ class SendEmailFormActionTest extends TestCase
         });
 
         $form = new Form()->setName('estimation');
-        $form->addField(new FormField()->setName('logo')->setLabel('Logo')->setType(FormField::TYPE_CHECKBOX)->setPrice(400.0));
+        $form->addField(new FormField()->setName('logo')->setLabel('Logo')->setType(FormField::TYPE_CHECKBOX)->setPrice(40000));
 
         $this->createAction($emailService)->handle($form, ['logo' => true]);
 
@@ -251,7 +251,7 @@ class SendEmailFormActionTest extends TestCase
         });
 
         $form = new Form()->setName('estimation');
-        $form->addField(new FormField()->setName('type')->setLabel('Type')->setType(FormField::TYPE_CHOICE)->setPrice(1.0)->setOptions([
+        $form->addField(new FormField()->setName('type')->setLabel('Type')->setType(FormField::TYPE_CHOICE)->setPrice(100)->setOptions([
             ['label' => 'Vitrine', 'value' => '1490'],
         ]));
 

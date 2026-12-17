@@ -49,11 +49,9 @@ class SiteGraphicAlertProvider implements AlertProviderInterface
             $roleLabels[Media::ROLE_APP_ICON] = 'label.app_icon';
         }
 
-        foreach ($roleLabels as $role => $labelKey) {
-            if (null !== $this->mediaRepository->findOneByRole($role)) {
-                continue;
-            }
-
+        // Every graphic uploaded read in one query rather than one per role
+        $uploaded = array_map(static fn (Media $media): ?string => $media->getRole(), $this->mediaRepository->findBySingletonRoles());
+        foreach (array_diff_key($roleLabels, array_flip(array_filter($uploaded))) as $role => $labelKey) {
             $alerts[] = [
                 'label' => $this->translator->trans($labelKey, [], 'ui'),
                 'description' => $this->translator->trans('label.site_graphic_missing', [], 'ui'),

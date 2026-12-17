@@ -166,7 +166,7 @@ class ExpressionEvaluator
         foreach ($form->getFields() as $field) {
             if ($field->isNumeric()) {
                 // A priced field reads as its value times its price, the price being typed once on the field rather than again in every formula
-                $variables[$field->getVariableName()] = $this->numeric($field, $inputs[(string) $field->getName()] ?? null) * ($field->getPrice() ?? 1.0);
+                $variables[$field->getVariableName()] = $this->numeric($field, $inputs[(string) $field->getName()] ?? null) * ($field->getPriceAmount() ?? 1.0);
             }
         }
 

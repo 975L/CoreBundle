@@ -47,7 +47,7 @@ class OwnedBlocksExtensionTest extends TestCase
     }
 
     /** @param array<int, string[]|null> $tagsById */
-    private function extension(Environment $twig, TagAwareAdapter $cache, array $tagsById = [], bool $editor = false, ?BlockRenderContext $context = null, ?ContentTranslator $translator = null): OwnedBlocksExtension
+    private function extension(Environment $twig, TagAwareAdapter $cache, array $tagsById = [], bool $editor = false, ?BlockRenderContext $context = null, ?ContentTranslator $translator = null, ?BlockRepository $blockRepository = null): OwnedBlocksExtension
     {
         $blockExtension = $this->createStub(BlockExtension::class);
         $blockExtension->method('renderNested')->willReturnCallback(static fn (callable $render): string => $render());
@@ -61,7 +61,7 @@ class OwnedBlocksExtensionTest extends TestCase
         $security = $this->createStub(Security::class);
         $security->method('isGranted')->willReturn($editor);
 
-        return new OwnedBlocksExtension($blockExtension, $resolver, $this->createStub(BlockRepository::class), $translator ?? $this->createStub(ContentTranslator::class), $context ?? new BlockRenderContext(), $cache, new RequestStack([new Request()]), $config, $twig, $security);
+        return new OwnedBlocksExtension($blockExtension, $resolver, $blockRepository ?? $this->createStub(BlockRepository::class), $translator ?? $this->createStub(ContentTranslator::class), $context ?? new BlockRenderContext(), $cache, new RequestStack([new Request()]), $config, $twig, $security);
     }
 
     // A hit reads nothing: the whole run is served from the one entry, until a block of it or the owner's own tag is emptied
@@ -133,6 +133,23 @@ class OwnedBlocksExtensionTest extends TestCase
         $extension = $this->extension($twig, new TagAwareAdapter(new ArrayAdapter()), editor: true);
         $owner = $this->owner($this->block(7));
 
+        $extension->renderOwnedBlocks($owner);
+        $extension->renderOwnedBlocks($owner);
+    }
+
+    // A live run reads its tree and translations ahead as a cached one does, every render of an editor paying a few queries rather than one per block
+    public function testAnEditorsLiveRunIsReadAheadEachTime(): void
+    {
+        $twig = $this->createStub(Environment::class);
+        $twig->method('render')->willReturn('');
+        $owner = $this->owner($this->block(7));
+
+        $blockRepository = $this->createMock(BlockRepository::class);
+        $blockRepository->expects($this->exactly(2))->method('preloadTree')->with($owner->getBlocks());
+        $translator = $this->createMock(ContentTranslator::class);
+        $translator->expects($this->exactly(2))->method('preloadBlocks')->with($owner->getBlocks());
+
+        $extension = $this->extension($twig, new TagAwareAdapter(new ArrayAdapter()), editor: true, translator: $translator, blockRepository: $blockRepository);
         $extension->renderOwnedBlocks($owner);
         $extension->renderOwnedBlocks($owner);
     }

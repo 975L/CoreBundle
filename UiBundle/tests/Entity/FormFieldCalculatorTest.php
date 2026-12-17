@@ -69,4 +69,12 @@ class FormFieldCalculatorTest extends TestCase
         $this->assertSame([], $field->getOptions());
         $this->assertNull($field->getOptionsText());
     }
+
+    // Held in cents, read in euros by the formulas and the labels
+    public function testThePriceAmountIsThePriceInEuros(): void
+    {
+        $this->assertSame(400.0, new FormField()->setPrice(40000)->getPriceAmount());
+        $this->assertSame(0.5, new FormField()->setPrice(50)->getPriceAmount());
+        $this->assertNull(new FormField()->getPriceAmount());
+    }
 }

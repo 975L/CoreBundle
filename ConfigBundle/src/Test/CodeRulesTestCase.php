@@ -24,6 +24,7 @@ abstract class CodeRulesTestCase extends TestCase
 {
     public const string STRING_LENGTH = 'string_length';
     public const string BOUNDED_NUMBER = 'bounded_number';
+    public const string MONEY_FLOAT = 'money_float';
     public const string PRE_FLUSH = 'pre_flush';
     public const string FORM_VALUE = 'form_value';
     public const string EMPTY_DATA = 'empty_data';
@@ -67,6 +68,15 @@ abstract class CodeRulesTestCase extends TestCase
     protected function boundedPropertyNames(): array
     {
         return ['price', 'amount', 'vat', 'quantity', 'stock', 'weight', 'rate', 'value', 'cost', 'fee', 'total', 'discount', 'credits'];
+    }
+
+    // The endings of a property holding money, held in cents in an int, matched case-insensitively ("unitPrice", "shippingCost")
+    /**
+     * @return list<string>
+     */
+    protected function moneyPropertyNames(): array
+    {
+        return ['price', 'amount', 'cost', 'fee', 'total', 'discount'];
     }
 
     // The interface a delivering basket provider implements, named as a string: PaymentBundle is not a dependency of every bundle
@@ -113,6 +123,20 @@ abstract class CodeRulesTestCase extends TestCase
         }
 
         $this->assertRule(self::BOUNDED_NUMBER, $found, 'Each of these amounts needs a bound (PositiveOrZero, Positive, Range, GreaterThan...)');
+    }
+
+    // Money in cents, in an int: a float drifts on sums and comparisons, 0.1 + 0.2 never reading 0.3
+    public function testNoAmountOfMoneyIsAFloat(): void
+    {
+        $found = [];
+
+        foreach ($this->entityProperties() as $id => $property) {
+            if (null !== $this->column($property) && 'float' === $this->phpType($property) && $this->endsWithAny($property->getName(), $this->moneyPropertyNames())) {
+                $found[$id] = 'float';
+            }
+        }
+
+        $this->assertRule(self::MONEY_FLOAT, $found, 'Each of these amounts of money needs to be held in cents, in an int');
     }
 
     // A preFlush listener runs on every flush, the visitors' ones included: prePersist and preUpdate on a real change set instead
@@ -255,6 +279,11 @@ abstract class CodeRulesTestCase extends TestCase
         $found = [];
 
         foreach ($this->sourceFiles($this->sourceDirectory()) as $file) {
+            // A data migration runs at deploy, before the cache is cleared
+            if (str_contains($file, '/Migrations/')) {
+                continue;
+            }
+
             foreach ($this->methodBodies($this->tokens($file)) as $method => $body) {
                 $bulk = preg_match('/->(?:delete|update)\(\s*(?:\)|[\w\\\\]+::class)|[\'"](?:UPDATE|DELETE FROM) /', $body);
                 if ($bulk && !preg_match('/invalidat|cache->delete\(|->deleteItems?\(/i', $body)) {
@@ -269,7 +298,7 @@ abstract class CodeRulesTestCase extends TestCase
     // A misspelled rule would never be checked, its exceptions staying forever
     public function testEveryAllowedExceptionNamesARule(): void
     {
-        $rules = [self::STRING_LENGTH, self::BOUNDED_NUMBER, self::PRE_FLUSH, self::FORM_VALUE, self::EMPTY_DATA, self::BATCH_DELETE, self::TEST_MODE, self::REFUNDABLE, self::RAW, self::BULK_QUERY];
+        $rules = [self::STRING_LENGTH, self::BOUNDED_NUMBER, self::MONEY_FLOAT, self::PRE_FLUSH, self::FORM_VALUE, self::EMPTY_DATA, self::BATCH_DELETE, self::TEST_MODE, self::REFUNDABLE, self::RAW, self::BULK_QUERY];
         $unknown = array_values(array_diff(array_keys($this->allowed()), $rules));
 
         $this->assertSame([], $unknown, sprintf('allowed() names unknown rules: %s', implode(', ', $unknown)));
@@ -411,7 +440,16 @@ abstract class CodeRulesTestCase extends TestCase
     // Whether the property is named like an amount (see boundedPropertyNames())
     private function isBoundedName(string $name): bool
     {
-        return array_any($this->boundedPropertyNames(), static fn (string $ending): bool => str_ends_with(strtolower($name), strtolower($ending)));
+        return $this->endsWithAny($name, $this->boundedPropertyNames());
+    }
+
+    // Whether a name ends with one of the endings, case left aside
+    /**
+     * @param list<string> $endings
+     */
+    private function endsWithAny(string $name, array $endings): bool
+    {
+        return array_any($endings, static fn (string $ending): bool => str_ends_with(strtolower($name), strtolower($ending)));
     }
 
     // The form types below src/Form, each with its code

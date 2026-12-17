@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Service\AppTokenManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Exception\JsonException;
@@ -20,7 +21,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// A member's account opened to the site's own mobile app (see AppTokenManager for the why of each step). One page in the browser, where the member is signed in and agrees; then three calls the app makes by itself under "/app/api/", the stateless firewall the application declares for it (see README). A site naming no url scheme in "app-connect-schemes" has no app, and answers 404 to all of it
+// A member's account, or a child's profile, opened to the site's own mobile app (see AppTokenManager for the why of each step). One page in the browser, where the member is signed in and agrees; then three calls the app makes by itself under "/app/api/", the stateless firewall the application declares for it (see README). A site naming no url scheme in "app-connect-schemes" has no app, and answers 404 to all of it
 class AppConnectController extends AbstractController
 {
     private const string CSRF_ID = 'app_connect';
@@ -30,7 +31,7 @@ class AppConnectController extends AbstractController
     ) {
     }
 
-    // The page the app opens in the browser: asks the member, signed in by whatever means the site offers, whether this app may act for them, then sends the app its one-time code
+    // The page the app opens in the browser: asks the member, signed in by whatever means the site offers, or the child signed in on the children's door, whether this app may act for them, then sends the app its one-time code
     #[Route('/app/connect', name: 'config_app_connect', methods: ['GET', 'POST'])]
     public function connect(Request $request): Response
     {
@@ -44,7 +45,7 @@ class AppConnectController extends AbstractController
 
         // Sent to the login form by the firewall's entry point, and brought back here once signed in
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof UserInterface && !$user instanceof Child) {
             throw $this->createAccessDeniedException();
         }
 
@@ -103,18 +104,18 @@ class AppConnectController extends AbstractController
         return new Response(null, Response::HTTP_NO_CONTENT);
     }
 
-    // Whose account the app is connected to, for it to say so
+    // Whose account the app is connected to, for it to say so, and whether it is a child's profile, which neither buys nor manages anything
     #[Route('/app/api/me', name: 'config_app_me', methods: ['GET'])]
     public function me(): Response
     {
         $this->denyUnlessOffered();
 
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof UserInterface && !$user instanceof Child) {
             return new JsonResponse(['error' => 'unauthorized'], Response::HTTP_UNAUTHORIZED);
         }
 
-        return self::private(new JsonResponse(['identifier' => $user->getUserIdentifier()]));
+        return self::private(new JsonResponse(['identifier' => $user->getUserIdentifier(), 'child' => $user instanceof Child]));
     }
 
     private function denyUnlessOffered(): void
