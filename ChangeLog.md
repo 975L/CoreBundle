@@ -1,5 +1,14 @@
 # ChangeLog
 
+## v1.118.1
+
+Child sign-up told in three steps, landing on the profiles after confirmation
+
+- Three steps told to a parent arriving from the children's door (17/12/2026)
+- `SignUpTargetPath` carrying the page a visitor was heading to through the signed confirmation link (17/12/2026)
+- Sign-in landing on the children's profiles after confirming the address, even from another device (17/12/2026)
+- Children's door wording mentioning the confirmation email (17/12/2026)
+
 ## v1.118.0
 
 Form field prices held in cents, fewer queries, app connected by a child

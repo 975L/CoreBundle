@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface as ContractUserInterface;
 use c975L\ConfigBundle\Event\UserCreatedEvent;
+use c975L\ConfigBundle\Security\SignUpTargetPath;
 use c975L\UiBundle\Model\EmailSendRequest;
 use c975L\UiBundle\Service\EmailService;
 use c975L\UiBundle\Service\EmailTemplateRenderer;
@@ -41,13 +42,21 @@ class EmailVerifier
         private readonly CacheItemPoolInterface $cache,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly AccountApprover $accountApprover,
+        private readonly SignUpTargetPath $signUpTargetPath,
     ) {
     }
 
     // Rendered here rather than from a Twig file: the layout wrapping it comes from whichever bundle registers an EmailLayoutProviderInterface (SiteBundle's branded one when installed, UiBundle's plain fallback otherwise), so this bundle sends the same email whether or not a site foundation sits on top of it. Through EmailService, so registration gets the same "email-debug" preview as every other email. False when the template was renamed or deleted from the back-office, an empty email being worse than none - and false too where the address was written to less than an hour ago
     public function sendEmailConfirmation(string $verifyEmailRouteName, UserInterface $user, string $subject, string $to): bool
     {
-        return $this->sendSignedLink(self::EMAIL_TEMPLATE, $verifyEmailRouteName, $user, ['id' => $this->getUserId($user)], $subject, $to);
+        // Where the visitor was heading travels in the link, so that signing in lands there whichever device opens it
+        $params = ['id' => $this->getUserId($user)];
+        $targetPath = $this->signUpTargetPath->current();
+        if (null !== $targetPath) {
+            $params[SignUpTargetPath::PARAMETER] = $targetPath;
+        }
+
+        return $this->sendSignedLink(self::EMAIL_TEMPLATE, $verifyEmailRouteName, $user, $params, $subject, $to);
     }
 
     // A signed link to that route, bound to the account's id and to $boundTo (its identifier by default), sent in that named template to that address - what the registration and the change of address (see EmailChanger) both send. $extraParams travel in the signed URL, so none of them can be altered on the way back. Same cooldown and same false as sendEmailConfirmation()
@@ -112,10 +121,13 @@ class EmailVerifier
         return 'c975l_email_confirmation_' . hash('xxh128', mb_strtolower(trim($to)));
     }
 
-    // Confirms the address from the signed link, and dispatches UserCreatedEvent the first time only: the account becomes usable here, so a link clicked twice welcomes nobody twice and an address never confirmed was never welcomed
+    // Confirms the address from the signed link, keeps the page it carries for the sign-in, and dispatches UserCreatedEvent the first time only: the account becomes usable here, so a link clicked twice welcomes nobody twice and an address never confirmed was never welcomed
     public function handleEmailConfirmation(Request $request, UserInterface $user): void
     {
         $this->verifyEmailHelper->validateEmailConfirmationFromRequest($request, (string) $this->getUserId($user), $user->getUserIdentifier());
+
+        // The page the link carries, signed with it, becomes the one signing in lands on
+        $this->signUpTargetPath->keep($request, $request->query->getString(SignUpTargetPath::PARAMETER));
 
         $wasVerified = method_exists($user, 'isVerified') && $user->isVerified();
 

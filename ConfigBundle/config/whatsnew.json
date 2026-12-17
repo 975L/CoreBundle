@@ -11,6 +11,11 @@
                 "en": "A child under 15 can now connect the site's mobile app with the username and password of the profile you created, and changing that password signs them out of the app.",
                 "fr": "Un enfant de moins de 15 ans peut désormais connecter l'application mobile du site avec le pseudo et le mot de passe du profil que vous avez créé, et changer ce mot de passe le déconnecte de l'application.",
                 "es": "Un niño menor de 15 años ya puede conectar la aplicación móvil del sitio con el seudónimo y la contraseña del perfil que usted creó, y cambiar esa contraseña lo desconecta de la aplicación."
+            },
+            {
+                "en": "A parent signing up their child is told the three steps (account, confirmation email, child's profile), and lands on the profiles after confirming the address, even from another device.",
+                "fr": "Un parent qui inscrit son enfant voit les trois étapes (compte, e-mail de confirmation, profil de l'enfant) et arrive sur les profils après avoir confirmé son adresse, même depuis un autre appareil.",
+                "es": "Un padre que inscribe a su hijo ve los tres pasos (cuenta, correo de confirmación, perfil del niño) y llega a los perfiles tras confirmar su dirección, incluso desde otro dispositivo."
             }
         ]
     },

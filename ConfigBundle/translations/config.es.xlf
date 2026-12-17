@@ -3444,11 +3444,15 @@
             </trans-unit>
             <trans-unit id="nGAoaEt">
                 <source>text.child_login_no_profile</source>
-                <target>¿Todavía no tienes perfil? Uno de tus padres crea su cuenta y, justo después, tu perfil.</target>
+                <target>¿Todavía no tienes perfil? Uno de tus padres crea su cuenta, confirma su dirección de correo y luego crea tu perfil.</target>
             </trans-unit>
             <trans-unit id="UIwuRPk">
                 <source>text.child_password_changed</source>
                 <target>La contraseña ha cambiado: su hijo la tecleará en su próxima conexión.</target>
+            </trans-unit>
+            <trans-unit id="dYalWsn">
+                <source>text.child_sign_up_steps</source>
+                <target>Inscribir a su hijo se hace en tres pasos: 1. cree su cuenta aquí abajo, 2. confirme su dirección desde el correo recibido, 3. inicie sesión, llegará a la creación del perfil de su hijo.</target>
             </trans-unit>
             <trans-unit id="wm4sYq4">
                 <source>text.children_intro</source>
