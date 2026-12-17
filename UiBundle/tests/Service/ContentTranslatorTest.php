@@ -70,6 +70,26 @@ class ContentTranslatorTest extends TestCase
         );
     }
 
+    // A text is offered between brackets, a link as it is since a url field refuses it bracketed, and either one sent back unchanged is no translation
+    public function testALinkIsOfferedAsItIsAndKeptWhenSentBackUnchanged(): void
+    {
+        $this->assertSame('[item-1]', ContentTranslator::prompt('item-1'));
+        $this->assertSame('https://example.com/item-1', ContentTranslator::prompt('https://example.com/item-1'));
+        $this->assertTrue(ContentTranslator::untouched('https://example.com/item-1', 'https://example.com/item-1'));
+        $this->assertFalse(ContentTranslator::untouched('https://example.com/item-2', 'https://example.com/item-1'));
+        $this->assertNull(ContentTranslator::prompt(''));
+    }
+
+    // A web link counts as one, protocol-relative too, any other scheme being words
+    public function testOnlyAWebLinkIsALink(): void
+    {
+        $this->assertTrue(ContentTranslator::isLink('//example.com/item-1'));
+        $this->assertSame('//example.com/item-1', ContentTranslator::prompt('//example.com/item-1'));
+        $this->assertFalse(ContentTranslator::isLink('javascript://%0Aalert(1)'));
+        $this->assertFalse(ContentTranslator::isLink('item-1'));
+        $this->assertFalse(ContentTranslator::isLink(null));
+    }
+
     // The no-regression contract: a site that has not declared several languages never reads this table, and renders what it always rendered
     public function testASiteWithOneLocaleReadsNothingAndChangesNothing(): void
     {

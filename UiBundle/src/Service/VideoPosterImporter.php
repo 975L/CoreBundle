@@ -35,6 +35,7 @@ class VideoPosterImporter
     public function __construct(
         private readonly HttpClientInterface $httpClient,
         private readonly ?LoggerInterface $logger = null,
+        private readonly ?MediaTranslator $mediaTranslator = null,
     ) {
     }
 
@@ -69,6 +70,26 @@ class VideoPosterImporter
         }
 
         $this->attach($block, $file);
+    }
+
+    // A language given a video of its own gets that video's still as its poster's file there, the other languages keeping the source poster; a language going back to the source video loses it. Only on a change of video, so a still replaced by hand in that language stays, and only over a poster the block already has
+    public function importTranslated(Block $block, string $locale, ?string $before, ?string $after): void
+    {
+        $media = $block->getMedias()->first() ?: null;
+        if ('video_iframe' !== $block->getKind() || null === $this->mediaTranslator || !$media instanceof Media || (string) $before === (string) $after) {
+            return;
+        }
+
+        if (null === $after || '' === trim($after)) {
+            $this->mediaTranslator->stageFile($media, $locale, null, true);
+
+            return;
+        }
+
+        $file = $this->fetch($after);
+        if (null !== $file) {
+            $this->mediaTranslator->stageFile($media, $locale, $file);
+        }
     }
 
     // Downloads the first candidate that answers, as a temporary file Vich then names, resizes and converts to webp like any upload (see UiMediaNamer / VichImageResizeListener) - null when the url belongs to no platform, the platform serves no guessable still, or none of its candidates answered

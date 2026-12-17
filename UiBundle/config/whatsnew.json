@@ -6,6 +6,11 @@
                 "en": "A form field's price is now stored in cents, so amounts with cents such as 3.60 € are kept exactly. Nothing changes on your side: you still type it in euros, and existing prices are converted when the site is updated.",
                 "fr": "Le prix d'un champ de formulaire est désormais enregistré en centimes, ce qui garde exactement un montant comme 3,60 €. Rien ne change pour vous : vous le saisissez toujours en euros, et les prix existants sont convertis à la mise à jour du site.",
                 "es": "El precio de un campo de formulario se guarda ahora en céntimos, lo que conserva exactamente un importe como 3,60 €. Nada cambia para usted: lo sigue introduciendo en euros, y los precios existentes se convierten al actualizar el sitio."
+            },
+            {
+                "en": "An external video block can show another video in each language: on the language screen, paste that language's own link, and its thumbnail is imported for you.",
+                "fr": "Un block vidéo externe peut montrer une autre vidéo dans chaque langue : sur l'écran de la langue, collez le lien de sa propre vidéo, et sa miniature est importée pour vous.",
+                "es": "Un bloque de vídeo externo puede mostrar otro vídeo en cada idioma: en la pantalla del idioma, pegue el enlace de su propio vídeo, y su miniatura se importa por usted."
             }
         ]
     },

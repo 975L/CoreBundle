@@ -269,10 +269,26 @@ class ContentTranslator
         unset($this->loaded[$ownerType][$locale][$ownerId]);
     }
 
-    // What a language screen offers in a field nobody has written yet: the source text between brackets, both the thing to translate and the mark of what is left to do
+    // What a language screen offers in a field nobody has written yet: the source text between brackets, both the thing to translate and the mark of what is left to do. A link is offered as it is, a url field refusing it between brackets, and kept as the source when it comes back unchanged
     public static function prompt(mixed $source): ?string
     {
-        return is_string($source) && '' !== $source ? '[' . $source . ']' : null;
+        if (!is_string($source) || '' === $source) {
+            return null;
+        }
+
+        return self::isLink($source) ? $source : '[' . $source . ']';
+    }
+
+    // Whether a text is a web link rather than words, protocol-relative as a pasted embed code gives it: a language changes it for another link, never by translating it
+    public static function isLink(mixed $text): bool
+    {
+        if (!\is_string($text)) {
+            return false;
+        }
+
+        $url = str_starts_with($text, '//') ? 'https:' . $text : $text;
+
+        return \in_array(strtolower((string) parse_url($url, \PHP_URL_SCHEME)), ['http', 'https'], true) && false !== filter_var($url, \FILTER_VALIDATE_URL);
     }
 
     // Whether what came back is still the prompt above rather than a translation, compared on the words alone: a rich text editor re-serialises what it was given

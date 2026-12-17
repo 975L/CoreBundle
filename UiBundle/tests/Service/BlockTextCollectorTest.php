@@ -55,6 +55,15 @@ class BlockTextCollectorTest extends TestCase
         $this->assertSame('Page test / Section texte', $rows[0]['label']);
     }
 
+    // A link is given per language by hand, never handed to the translation pass
+    public function testItLeavesTheLinksOut(): void
+    {
+        $rows = $this->collector(['src', 'title'], 'Vidéo externe')
+            ->collect([$this->block(7, 'video_iframe', ['src' => 'https://example.com/item-1', 'title' => 'item-1'])], 'Page test');
+
+        $this->assertSame(['title'], array_column($rows, 'field'));
+    }
+
     // A container's slots are walked too, and a block already seen is never walked again - the guard every walk of the blocks carries
     public function testItWalksTheSlotsAndPassesTwiceOverNoBlock(): void
     {

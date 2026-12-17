@@ -1,5 +1,15 @@
 # ChangeLog
 
+## v1.119.0
+
+External video given its own link and poster in each language
+
+- `video_iframe` translating its `src`, a language playing a video of its own (17/12/2026)
+- `VideoPosterImporter::importTranslated()` importing that video's still as the poster's file in its language, from the language screen and `ui_block_translate` (17/12/2026)
+- A link offered as it is on a language screen rather than between brackets, `ContentTranslator::isLink()` (17/12/2026)
+- `c975l:translate:content` leaving links out (17/12/2026)
+- `ui_block_translate` refusing a link that is no web one for a word whose source is a link (17/12/2026)
+
 ## v1.118.1
 
 Child sign-up told in three steps, landing on the profiles after confirmation

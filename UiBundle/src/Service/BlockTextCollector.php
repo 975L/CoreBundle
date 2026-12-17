@@ -67,7 +67,8 @@ class BlockTextCollector
             foreach ($fields as $field) {
                 $source = $this->read($data, $field);
 
-                if (\is_string($source) && '' !== trim($source)) {
+                // A link (a video's own address) is given per language by hand, nothing a translation pass has words to change in
+                if (\is_string($source) && '' !== trim($source) && !ContentTranslator::isLink($source)) {
                     $rows[] = ['owner' => Translation::OWNER_BLOCK, 'ownerId' => $id, 'field' => $field, 'source' => $source, 'label' => $blockLabel];
                 }
             }

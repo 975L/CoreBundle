@@ -667,6 +667,41 @@ class BlockTypeTest extends TestCase
         $this->invokePurge($translator, ['cards.0.title' => 'Premier', 'cards.1.title' => 'Second'], [['title' => 'Second']]);
     }
 
+    // A language screen giving the block another video hands the importer what that language showed before and what it shows now
+    public function testALanguageGivenAnotherVideoHasItsPosterImported(): void
+    {
+        $block = $this->createBlockWithId(7, ['src' => 'https://www.youtube.com/watch?v=item-1']);
+        $translator = $this->createStub(ContentTranslator::class);
+        $translator->method('values')->willReturn(['src' => 'https://www.youtube.com/watch?v=item-2']);
+        $importer = $this->createMock(VideoPosterImporter::class);
+        $importer->expects($this->once())->method('importTranslated')->with($block, 'en', 'https://www.youtube.com/watch?v=item-2', 'https://www.youtube.com/watch?v=item-3');
+
+        $this->invokeImportTranslatedPoster($importer, $translator, $block, ['src' => 'https://www.youtube.com/watch?v=item-3']);
+    }
+
+    // The source video typed again in a language means that language follows the source, its own poster taken away
+    public function testALanguageBackOnTheSourceVideoHandsNoVideoOver(): void
+    {
+        $block = $this->createBlockWithId(7, ['src' => 'https://www.youtube.com/watch?v=item-1']);
+        $importer = $this->createMock(VideoPosterImporter::class);
+        $importer->expects($this->once())->method('importTranslated')->with($block, 'en', null, null);
+
+        $this->invokeImportTranslatedPoster($importer, $this->createStub(ContentTranslator::class), $block, ['src' => 'https://www.youtube.com/watch?v=item-1']);
+    }
+
+    // Runs the language screen's poster import over a submission whose data holds $submitted
+    private function invokeImportTranslatedPoster(VideoPosterImporter $importer, ContentTranslator $translator, Block $block, array $submitted): void
+    {
+        $data = $this->createStub(FormInterface::class);
+        $data->method('getData')->willReturn($submitted);
+        $form = $this->createStub(FormInterface::class);
+        $form->method('has')->willReturnCallback(static fn (string $name): bool => 'data' === $name);
+        $form->method('get')->willReturn($data);
+
+        new \ReflectionMethod(BlockType::class, 'importTranslatedPoster')
+            ->invoke(new BlockType($this->createStub(BlockRegistry::class), $this->createRouter(), null, $importer, $translator), $form, $block, 'en');
+    }
+
     // Fires the purge on a block whose cards held $before and now hold $cards
     private function invokePurge(ContentTranslator $translator, array $before, array $cards): void
     {

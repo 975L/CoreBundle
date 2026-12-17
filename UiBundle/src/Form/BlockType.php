@@ -35,6 +35,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -306,6 +307,7 @@ class BlockType extends AbstractType
         }
 
         if (null !== $translationLocale) {
+            $this->importTranslatedPoster($event->getForm(), $block, $translationLocale);
             $this->stageTranslations($event->getForm(), $block, $translationLocale);
             $this->stageMediaTranslations($event->getForm(), $block, $translationLocale);
 
@@ -469,6 +471,34 @@ class BlockType extends AbstractType
         if ($rendered) {
             $form->add(self::MEDIA_TRANSLATIONS_RENDERED, HiddenType::class, ['mapped' => false, 'data' => '1']);
         }
+    }
+
+    // A language given another video has that video's still put over its poster there, unless this very submission uploads one by hand (see VideoPosterImporter::importTranslated)
+    private function importTranslatedPoster(FormInterface $form, Block $block, string $locale): void
+    {
+        $id = $block->getId();
+        $submitted = $form->has('data') ? $form->get('data')->getData() : null;
+        if (null === $id || null === $this->contentTranslator || null === $this->videoPosterImporter || !is_array($submitted) || !array_key_exists('src', $submitted) || $this->hasTranslatedFile($form, $block)) {
+            return;
+        }
+
+        $after = ContentTranslator::untouched($submitted['src'], $block->getData()['src'] ?? null) ? null : $submitted['src'];
+        $before = $this->contentTranslator->values(Translation::OWNER_BLOCK, $id, $locale)['src'] ?? null;
+        $this->videoPosterImporter->importTranslated($block, $locale, $before, $after);
+    }
+
+    // Whether this submission uploads a file of its own for one of the block's medias in that language
+    private function hasTranslatedFile(FormInterface $form, Block $block): bool
+    {
+        foreach ($block->getMedias() as $media) {
+            $name = self::MEDIA_TRANSLATION_PREFIX . $media->getId();
+            $submitted = $form->has($name) ? $form->get($name)->getData() : null;
+            if (is_array($submitted) && ($submitted['file'] ?? null) instanceof File) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Hands each media's submitted texts over to be stored on the flush that saves the block, the same way its own data is (see stageTranslations)

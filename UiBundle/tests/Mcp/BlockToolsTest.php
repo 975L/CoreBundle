@@ -22,6 +22,7 @@ use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
 use c975L\UiBundle\Service\ContentTranslator;
+use c975L\UiBundle\Service\VideoPosterImporter;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\TestCase;
@@ -147,7 +148,7 @@ class BlockToolsTest extends TestCase
     {
         $kinds = $this->tools()->kinds('item', 1);
 
-        $this->assertSame(['text', 'columns'], array_column($kinds, 'kind'));
+        $this->assertSame(['text', 'video', 'columns'], array_column($kinds, 'kind'));
         $this->assertSame(['title' => 'text', 'subtitle' => 'text'], $kinds[0]['fields']);
     }
 
@@ -174,9 +175,36 @@ class BlockToolsTest extends TestCase
         $this->assertStringContainsString('not translated in "es"', $this->refusal(static fn (): array => $tools->translate('item', 1, 1, 'es', ['title' => 'item-es'])));
     }
 
+    // A language given another video has its still imported over the poster, then written by a flush
+    public function testTranslatingTheVideoOfALanguageImportsItsPoster(): void
+    {
+        $this->blocks[2]->setKind('video');
+        $contentTranslator = $this->createStub(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
+        $contentTranslator->method('values')->willReturn(['src' => 'item-2']);
+        $importer = $this->createMock(VideoPosterImporter::class);
+        $importer->expects($this->once())->method('importTranslated')->with($this->blocks[2], 'en', 'item-2', 'item-3');
+
+        $this->tools(contentTranslator: $contentTranslator, videoPosterImporter: $importer)->translate('item', 1, 2, 'en', ['src' => 'item-3']);
+    }
+
+    // A language given back the source video keeps the source poster, and a link that is no web one is refused before anything is stored
+    public function testTranslatingTheVideoGuardsItsLink(): void
+    {
+        $this->blocks[2]->setKind('video')->setData(['src' => 'https://example.com/item-2']);
+        $contentTranslator = $this->createStub(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
+        $importer = $this->createMock(VideoPosterImporter::class);
+        $importer->expects($this->once())->method('importTranslated')->with($this->blocks[2], 'en', null, null);
+        $tools = $this->tools(contentTranslator: $contentTranslator, videoPosterImporter: $importer);
+
+        $tools->translate('item', 1, 2, 'en', ['src' => 'https://example.com/item-2']);
+        $this->assertStringContainsString('takes a link', $this->refusal(static fn (): array => $tools->translate('item', 1, 2, 'en', ['src' => 'javascript://%0Aalert(1)'])));
+    }
+
     // The tools for an account holding the role entries given, over an owner whose screen asks the role entry given
     /** @param list<string> $roles */
-    private function tools(array $roles = ['site-role-editor', 'site-role-admin'], string $ownerRole = 'site-role-editor', ?BlockOwnerRegistry $ownerRegistry = null, ?ContentTranslator $contentTranslator = null): BlockTools
+    private function tools(array $roles = ['site-role-editor', 'site-role-admin'], string $ownerRole = 'site-role-editor', ?BlockOwnerRegistry $ownerRegistry = null, ?ContentTranslator $contentTranslator = null, ?VideoPosterImporter $videoPosterImporter = null): BlockTools
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturnCallback(static fn (string $key): string => 'ROLE_' . $key);
@@ -187,7 +215,7 @@ class BlockToolsTest extends TestCase
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('find')->willReturnCallback(fn (string $class, mixed $id): ?Block => $this->blocks[$id] ?? null);
 
-        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class));
+        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class), $videoPosterImporter);
     }
 
     // Owners of the type "item" whose screen asks the role entry given and offers the "page" context
@@ -228,6 +256,7 @@ class BlockToolsTest extends TestCase
     {
         $registry = new BlockRegistry($this->createStub(TranslatorInterface::class));
         $registry->register('text', 'label.text', BlockToolsTextType::class, 'text.html.twig', translatable: ['title']);
+        $registry->register('video', 'label.video', BlockToolsTextType::class, 'video.html.twig', translatable: ['src']);
         $registry->register('columns', 'label.columns', BlockToolsTextType::class, 'columns.html.twig', container: true);
         $registry->register('navbar_link', 'label.navbar_link', BlockToolsTextType::class, 'link.html.twig', contexts: [BlockRegistry::MENU_NAVBAR_CONTEXT]);
 

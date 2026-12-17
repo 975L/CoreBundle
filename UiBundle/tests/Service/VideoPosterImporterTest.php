@@ -11,10 +11,13 @@
 namespace c975L\UiBundle\Tests\Service;
 
 use c975L\UiBundle\Entity\Block;
+use c975L\UiBundle\Entity\Media;
+use c975L\UiBundle\Service\MediaTranslator;
 use c975L\UiBundle\Service\VideoPosterImporter;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\HttpFoundation\File\File;
 
 class VideoPosterImporterTest extends TestCase
 {
@@ -188,5 +191,41 @@ class VideoPosterImporterTest extends TestCase
         $this->assertCount(1, $block->getMedias());
         $this->assertSame($first, $block->getMedias()->first());
         $this->temporaryFiles[] = $first->getFile()->getPathname();
+    }
+
+    // A language given a video of its own gets that video's still as its poster's file there
+    public function testImportTranslatedStagesTheStillOfTheLanguagesOwnVideo(): void
+    {
+        $block = $this->createBlock('video_iframe', ['src' => self::YOUTUBE_URL])->addMedia($media = new Media());
+        $mediaTranslator = $this->createMock(MediaTranslator::class);
+        $mediaTranslator->expects($this->once())->method('stageFile')->with($media, 'en', $this->callback(function (?File $file): bool {
+            $this->temporaryFiles[] = $file?->getPathname();
+
+            return $file instanceof File;
+        }));
+        $importer = new VideoPosterImporter(new MockHttpClient([new MockResponse($this->jpegBytes(), ['http_code' => 200])]), null, $mediaTranslator);
+
+        $importer->importTranslated($block, 'en', null, 'https://www.youtube.com/watch?v=item-2');
+    }
+
+    // A language back on the source video loses its own still, the source poster showing again
+    public function testImportTranslatedTakesTheStillAwayWhenTheLanguageFollowsTheSourceAgain(): void
+    {
+        $block = $this->createBlock('video_iframe', ['src' => self::YOUTUBE_URL])->addMedia($media = new Media());
+        $mediaTranslator = $this->createMock(MediaTranslator::class);
+        $mediaTranslator->expects($this->once())->method('stageFile')->with($media, 'en', null, true);
+
+        new VideoPosterImporter(new MockHttpClient([]), null, $mediaTranslator)->importTranslated($block, 'en', 'https://www.youtube.com/watch?v=item-2', null);
+    }
+
+    // An unchanged video keeps the still an editor may have replaced by hand, and a block with no poster gets none in a language
+    public function testImportTranslatedLeavesAnUnchangedVideoAndABlockWithoutPoster(): void
+    {
+        $mediaTranslator = $this->createMock(MediaTranslator::class);
+        $mediaTranslator->expects($this->never())->method('stageFile');
+        $importer = new VideoPosterImporter(new MockHttpClient([]), null, $mediaTranslator);
+
+        $importer->importTranslated($this->createBlock('video_iframe', [])->addMedia(new Media()), 'en', 'https://www.youtube.com/watch?v=item-2', 'https://www.youtube.com/watch?v=item-2');
+        $importer->importTranslated($this->createBlock('video_iframe', []), 'en', null, 'https://www.youtube.com/watch?v=item-2');
     }
 }

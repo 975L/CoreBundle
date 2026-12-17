@@ -20,6 +20,7 @@ use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
 use c975L\UiBundle\Service\ContentTranslator;
+use c975L\UiBundle\Service\VideoPosterImporter;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -38,6 +39,7 @@ class BlockTools
         private readonly McpGuard $guard,
         private readonly Security $security,
         private readonly ContentTranslator $contentTranslator,
+        private readonly ?VideoPosterImporter $videoPosterImporter = null,
     ) {
     }
 
@@ -51,7 +53,7 @@ class BlockTools
         yield new McpTool('ui_block_move', 'Move a block', 'Moves a block to a position, at the top of its owner or into the slots of one of its container blocks.', $this->move(...), true);
         yield new McpTool('ui_block_visibility', 'Show or hide a block', 'For the role that publishes: shows or hides a block on its owner.', $this->visibility(...), true);
         yield new McpTool('ui_block_translation', 'Read a block\'s translation', 'The words of a block a translation covers, each with its source text and what it says in a language of the site other than the one it is written in, null where nobody wrote it.', $this->translation(...));
-        yield new McpTool('ui_block_translate', 'Translate a block', 'Writes what a block says in another language of the site, its words named as ui_block_translation lists them ("title", "cards.0.text"), an empty one falling back on the source; seen at once on an owner already shown.', $this->translate(...), true);
+        yield new McpTool('ui_block_translate', 'Translate a block', 'Writes what a block says in another language of the site, its words named as ui_block_translation lists them ("title", "cards.0.text"), an empty one falling back on the source; the "src" of an external video gives that language a video of its own, the still of its poster following it; seen at once on an owner already shown.', $this->translate(...), true);
         yield new McpTool('ui_block_delete', 'Delete a block', 'For the role that publishes: deletes a block, its slots and files with it.', $this->delete(...), true, true);
     }
 
@@ -213,9 +215,37 @@ class BlockTools
         if ([] !== $unknown) {
             throw new ToolCallException(sprintf('The block %d translates no "%s": read ui_block_translation.', $block, implode('", "', $unknown)));
         }
+        $this->refuseNonWebLinks($found, $fields);
+        $before = $this->contentTranslator->values(Translation::OWNER_BLOCK, (int) $found->getId(), $locale)['src'] ?? null;
         $this->contentTranslator->store(Translation::OWNER_BLOCK, (int) $found->getId(), $locale, array_map(strval(...), $fields));
+        $this->translatePoster($found, $locale, $before, $fields);
 
         return ['id' => (int) $found->getId(), 'locale' => $locale, 'fields' => array_map(strval(...), array_keys($fields))];
+    }
+
+    // A language given another video has that video's still put over its poster there, as the language screen does (see VideoPosterImporter::importTranslated)
+    /** @param array<string, string> $fields */
+    private function translatePoster(Block $block, string $locale, ?string $before, array $fields): void
+    {
+        if (null === $this->videoPosterImporter || !\array_key_exists('src', $fields)) {
+            return;
+        }
+
+        // The source video given back is no video of its own, the language keeping the source poster as the language screen does
+        $after = '' === trim((string) $fields['src']) || (string) $fields['src'] === ($block->getData()['src'] ?? null) ? null : (string) $fields['src'];
+        $this->videoPosterImporter->importTranslated($block, $locale, $before, $after);
+        $this->entityManager->flush();
+    }
+
+    // A word whose source is a link only takes another web link, never a "javascript:" one the page would run, the form of the source holding it to the same rule
+    /** @param array<string, string> $fields */
+    private function refuseNonWebLinks(Block $block, array $fields): void
+    {
+        foreach ($fields as $field => $text) {
+            if ('' !== trim((string) $text) && ContentTranslator::isLink(ContentTranslator::read($block->getData(), $field)) && !ContentTranslator::isLink((string) $text)) {
+                throw new ToolCallException(sprintf('The "%s" of the block %d takes a link starting with "https://".', $field, (int) $block->getId()));
+            }
+        }
     }
 
     // A block shown or hidden, as its eye button does

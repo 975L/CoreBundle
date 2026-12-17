@@ -2,7 +2,8 @@
 {# The block's single media is the player's poster, either imported from the platform or uploaded by hand (see VideoPosterImporter) #}
 {% set posterMedia = block.media|first|default(null) %}
 {# "h2": a block's title is a section's title, the same rank as Card's - and what the page's <h1> is directly followed by when the block opens it #}
-<twig:c975LUi:Video:Iframe src="{{ src }}" title="{{ title|default('') }}" description="{{ description|default('') }}" poster="{{ posterMedia and posterMedia.filename ? vich_uploader_asset(posterMedia) : '' }}" width="{{ width }}" height="{{ height }}" class="{{ class }}" level="h2"/>
+{# A language's own video is stored as pasted, the nocookie rewrite done here as BlockVideoNoCookieListener does for the source #}
+<twig:c975LUi:Video:Iframe src="{{ noCookie|default(false) ? src|privacy_embed_url : src }}" title="{{ title|default('') }}" description="{{ description|default('') }}" poster="{{ posterMedia and posterMedia.filename ? vich_uploader_asset(posterMedia) : '' }}" width="{{ width }}" height="{{ height }}" class="{{ class }}" level="h2"/>
 {# A VideoObject only with the three things Google requires - a name, a thumbnail and the day the video went online on its platform (see VideoUploadDatesCommand) - never a date made up from the block's own. The title stands in for a missing description, which Search Console flags otherwise #}
 {% if title|default('') and posterMedia and posterMedia.filename and uploadDate|default('') %}
     {% set videoJsonLd = {

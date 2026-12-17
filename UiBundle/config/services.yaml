@@ -432,7 +432,8 @@ services:
               label: "label.block_video_iframe"
               description: "label.block_video_iframe_description"
               form: c975L\UiBundle\Form\Block\VideoIframeType
-              translatable: 'title, description'
+              # "src" too: a language may show a video of its own, its poster's still following it there (see VideoPosterImporter::importTranslated)
+              translatable: 'src, title, description'
               template: '@c975LUi/blocks/VideoIframe.html.twig'
               category: 'label.category_media'
               # The single media is the player's poster - either imported from the platform by ticking the block's own "importPoster" (see VideoPosterImporter) or uploaded here by hand. Its presence is also what turns the player into click-to-play (see assets/js/video-iframe.js)
