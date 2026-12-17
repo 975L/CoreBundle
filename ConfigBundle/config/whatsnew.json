@@ -16,6 +16,11 @@
                 "en": "A parent signing up their child is told the three steps (account, confirmation email, child's profile), and lands on the profiles after confirming the address, even from another device.",
                 "fr": "Un parent qui inscrit son enfant voit les trois étapes (compte, e-mail de confirmation, profil de l'enfant) et arrive sur les profils après avoir confirmé son adresse, même depuis un autre appareil.",
                 "es": "Un padre que inscribe a su hijo ve los tres pasos (cuenta, correo de confirmación, perfil del niño) y llega a los perfiles tras confirmar su dirección, incluso desde otro dispositivo."
+            },
+            {
+                "en": "Creating a child's profile now emails the parent a summary (username and children's sign-in, never the password), editable under the e-mails as \"child_created\", and tells the site as a new account does.",
+                "fr": "Créer un profil enfant envoie désormais au parent un récapitulatif (pseudo et connexion des enfants, jamais le mot de passe), modifiable dans les e-mails sous « child_created », et prévient le site comme pour un nouveau compte.",
+                "es": "Crear un perfil infantil envía ahora al padre un resumen (seudónimo y acceso de los niños, nunca la contraseña), editable en los correos como «child_created», y avisa al sitio como para una cuenta nueva."
             }
         ]
     },

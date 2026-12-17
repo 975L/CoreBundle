@@ -15,8 +15,11 @@ use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
 use c975L\ConfigBundle\Repository\ChildRepository;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
+use c975L\ConfigBundle\Service\ChildCreatedMailer;
 use c975L\ConfigBundle\Service\ChildProfileSuggester;
+use c975L\ConfigBundle\Service\LocalizedRouteNegotiator;
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\ConfigBundle\Tests\Controller\Management\ControllerContainerTestTrait;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
 use Doctrine\ORM\EntityManagerInterface;
@@ -101,6 +104,27 @@ class ChildControllerTest extends TestCase
         $this->assertSame(Response::HTTP_SEE_OTHER, $response->getStatusCode());
     }
 
+    // A profile created mails its summary to the parent, the site told too
+    public function testACreatedProfileIsMailedToTheParent(): void
+    {
+        $parent = new UserStub();
+        $password = $this->createStub(FormInterface::class);
+        $password->method('get')->willReturnSelf();
+        $password->method('getData')->willReturn('Password12');
+        $form = $this->createStub(FormInterface::class);
+        $form->method('isSubmitted')->willReturn(true);
+        $form->method('isValid')->willReturn(true);
+        $form->method('get')->willReturn($password);
+        $formFactory = $this->createStub(FormFactoryInterface::class);
+        $formFactory->method('create')->willReturn($form);
+        $mailer = $this->createMock(ChildCreatedMailer::class);
+        $mailer->expects($this->once())->method('send')->with($this->isInstanceOf(Child::class), $parent);
+
+        $response = $this->controller($parent, null, formFactory: $formFactory, childCreatedMailer: $mailer)->index($this->post(), $this->createStub(LocalizedRouteNegotiator::class), new SiteLocales(['fr'], 'fr'));
+
+        $this->assertSame(Response::HTTP_SEE_OTHER, $response->getStatusCode());
+    }
+
     public function testAnotherAccountsProfileIsNotFound(): void
     {
         $this->expectException(NotFoundHttpException::class);
@@ -138,7 +162,7 @@ class ChildControllerTest extends TestCase
     }
 
     // The controller for the account signed in, the repository finding the profile given among those it follows
-    private function controller(UserStub | Child $user, ?Child $child, ?EntityManagerInterface $entityManager = null, bool $enabled = true, bool $csrfValid = true, ?AppTokenRepository $appTokenRepository = null, ?FormFactoryInterface $formFactory = null): ChildController
+    private function controller(UserStub | Child $user, ?Child $child, ?EntityManagerInterface $entityManager = null, bool $enabled = true, bool $csrfValid = true, ?AppTokenRepository $appTokenRepository = null, ?FormFactoryInterface $formFactory = null, ?ChildCreatedMailer $childCreatedMailer = null): ChildController
     {
         $loader = $this->createStub(ChildProfileLoader::class);
         $loader->method('isEnabled')->willReturn($enabled);
@@ -155,7 +179,7 @@ class ChildControllerTest extends TestCase
         $tokenStorage->setToken(new UsernamePasswordToken($user, 'main', $user->getRoles()));
         [$requestStack, $this->session] = $this->createRequestStackWithSession();
 
-        $controller = new ChildController($loader, $repository, $entityManager ?? $this->createStub(EntityManagerInterface::class), $this->createStub(UserPasswordHasherInterface::class), $translator, $suggester, $localizedUrl, $appTokenRepository ?? $this->createStub(AppTokenRepository::class));
+        $controller = new ChildController($loader, $repository, $entityManager ?? $this->createStub(EntityManagerInterface::class), $this->createStub(UserPasswordHasherInterface::class), $translator, $suggester, $localizedUrl, $appTokenRepository ?? $this->createStub(AppTokenRepository::class), $childCreatedMailer ?? $this->createStub(ChildCreatedMailer::class));
         $controller->setContainer($this->createContainer([
             'security.token_storage' => $tokenStorage,
             'security.csrf.token_manager' => $this->createCsrfTokenManager($csrfValid),

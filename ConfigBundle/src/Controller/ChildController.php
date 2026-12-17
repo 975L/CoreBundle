@@ -16,6 +16,7 @@ use c975L\ConfigBundle\Form\Type\ChildType;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
 use c975L\ConfigBundle\Repository\ChildRepository;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
+use c975L\ConfigBundle\Service\ChildCreatedMailer;
 use c975L\ConfigBundle\Service\ChildProfileSuggester;
 use c975L\ConfigBundle\Service\LocalizedRouteNegotiator;
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
@@ -45,6 +46,7 @@ class ChildController extends AbstractController
         private readonly ChildProfileSuggester $suggester,
         private readonly LocalizedUrlGenerator $localizedUrl,
         private readonly AppTokenRepository $appTokenRepository,
+        private readonly ChildCreatedMailer $childCreatedMailer,
     ) {
     }
 
@@ -72,6 +74,7 @@ class ChildController extends AbstractController
             $this->setPassword($child, (string) $form->get('password')->get('password')->getData());
             $this->entityManager->persist($child);
             $this->entityManager->flush();
+            $this->childCreatedMailer->send($child, $parent);
 
             return $this->back('text.child_created');
         }

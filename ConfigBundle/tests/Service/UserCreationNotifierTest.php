@@ -10,6 +10,7 @@
 
 namespace c975L\ConfigBundle\Tests\Service;
 
+use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\UserCreationNotifier;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
@@ -112,5 +113,41 @@ class UserCreationNotifierTest extends TestCase
         );
 
         $this->assertFalse($notifier->notify(new UserStub('new-user@example.test')));
+    }
+
+    // A child's profile tells the site under the same switch, naming the pseudo and the parent's account
+    public function testNotifyChildNamesThePseudoAndTheParent(): void
+    {
+        $emailService = $this->createMock(EmailService::class);
+        $emailService->expects($this->once())
+            ->method('send')
+            ->with($this->callback(static fn (EmailSendRequest $request): bool => 'My Site - label.child_profile_created|fr|' === $request->subject
+                && 'text.child_profile_created|fr|item-1,parent@example.test' === $request->text
+                && null === $request->to))
+            ->willReturn(true);
+
+        $notifier = new UserCreationNotifier(
+            $this->createConfigService(['user-creation-notification' => 'true', 'site-name' => 'My Site']),
+            $emailService,
+            $this->createTranslator(),
+            'fr'
+        );
+
+        $this->assertTrue($notifier->notifyChild(new Child()->setPseudo('item-1'), new UserStub('parent@example.test')));
+    }
+
+    public function testNotifyChildSendsNothingWhenTheConfigIsOff(): void
+    {
+        $emailService = $this->createMock(EmailService::class);
+        $emailService->expects($this->never())->method('send');
+
+        $notifier = new UserCreationNotifier(
+            $this->createConfigService(['user-creation-notification' => 'false']),
+            $emailService,
+            $this->createTranslator(),
+            'fr'
+        );
+
+        $this->assertFalse($notifier->notifyChild(new Child()->setPseudo('item-1'), new UserStub('parent@example.test')));
     }
 }

@@ -882,6 +882,8 @@ The name comes from two optional fields an administrator adds to the « register
 
 Every account created through `UserRegistrar` also sends a short plain-text notification to the site itself, so the owner knows their site is being signed up to without having to watch the User screen. It goes to the site-wide `email-to` address (the one every other c975L email already goes to, see UiBundle's `EmailService`) — there's no separate address to keep in sync — and it's written in `kernel.default_locale`, not in whatever language the visitor was browsing in.
 
+A child's profile created by a parent sends the same notification (`UserCreationNotifier::notifyChild()`, pseudo and parent's address), and mails the parent a summary through `ChildCreatedMailer`: the `child_created` template (seeded by `UserFormSeeder`, editable in the back-office) gives the pseudo and a button to the children's sign-in, never the password.
+
 Uncheck the `user-creation-notification` config (`bool`, default `true`, `email` group) to turn it off:
 
 ```bash

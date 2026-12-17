@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.120.0
+
+Summary mailed to the parent on a child's profile, site notified
+
+- Summary mailed to the parent on a child's profile created, `child_created` template (17/12/2026)
+- Site notified of a child's profile created, as of a new account (17/12/2026)
+
 ## v1.119.0
 
 External video given its own link and poster in each language
