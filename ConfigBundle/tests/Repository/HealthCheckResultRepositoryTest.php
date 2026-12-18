@@ -87,6 +87,28 @@ class HealthCheckResultRepositoryTest extends TestCase
         $this->assertSame('2026-08-23', $counts[HealthCheckResult::STATUS_WARNING]['lastCheckedAt']->format('Y-m-d'));
     }
 
+    // The panel of one page, run on a real SQLite database: the latest row of each kind, sorted by kind, the older runs and the other pages left out
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindLatestByUrlKeepsTheLatestRowOfEachKind(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $older = $this->row('/a', 'urls-site', '2026-08-01');
+        $latest = $this->row('/a', 'urls-site', '2026-08-25');
+        $headers = $this->row('/a', 'security-headers', '2026-08-24');
+        $otherPage = $this->row('/b', 'urls-site', '2026-08-26');
+        foreach ([$older, $latest, $headers, $otherPage] as $row) {
+            $entityManager->persist($row);
+        }
+        $entityManager->flush();
+
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = new HealthCheckResultRepository($registry);
+
+        $this->assertSame([$headers, $latest], $repository->findLatestByUrl('/a'));
+        $this->assertSame([], $repository->findLatestByUrl('/c'));
+    }
+
     public function testFindLatestPerUrlAndKindInQueriesNothingOnAnEmptyList(): void
     {
         $repository = $this->createPartialMock(HealthCheckResultRepository::class, ['createQueryBuilder']);

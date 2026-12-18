@@ -68,25 +68,23 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         return $counts;
     }
 
-    // One row per kind for a single url, most recent checkedAt only - backs a per-page health check panel (e.g. c975l/site-bundle's Page edit screen), the same dedup rule as findLatestPerUrlAndKind() but scoped to one page instead of every page
+    // One row per kind for a single url, the most recent one only, sorted by kind - backs a per-page health check panel (e.g. c975l/site-bundle's Page edit screen), the same MAX(id) rule as findLatestPerUrlAndKind() but scoped to one page, bounded in SQL as the history of a page grows with every run
+    // @return HealthCheckResult[]
     public function findLatestByUrl(string $url): array
     {
-        $rows = $this->createQueryBuilder('h')
-            ->andWhere('h.url = :url')
+        $latestIds = $this->getEntityManager()->createQueryBuilder()
+            ->select('MAX(l.id)')
+            ->from(HealthCheckResult::class, 'l')
+            ->andWhere('l.url = :url')
+            ->groupBy('l.kind')
+            ->getDQL();
+
+        return $this->createQueryBuilder('h')
+            ->andWhere('h.id IN (' . $latestIds . ')')
             ->setParameter('url', $url)
-            ->orderBy('h.checkedAt', \SortDirection::Descending)
+            ->orderBy('h.kind', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
-
-        $latest = [];
-        foreach ($rows as $row) {
-            $latest[$row->getKind()] ??= $row;
-        }
-        $latest = array_values($latest);
-
-        usort($latest, static fn (HealthCheckResult $a, HealthCheckResult $b) => $a->getKind() <=> $b->getKind());
-
-        return $latest;
     }
 
     // The most recent row of each (url, kind) among the given urls - what a check reading back what the run before it recorded needs for a whole batch at once (see ExternalLinkCheckSchedule), one query rather than one per url. Per (url, kind) and not per url alone: the same url is checked by several providers, and keeping one row per url would hand back whichever kind ran last rather than the one carrying what the caller is looking for. Deduped in PHP the same way as findLatestPerUrlAndKind(), the rows of one run's urls being exactly the small dataset retention keeps

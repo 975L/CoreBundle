@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.120.2
+
+Page health check panel reading its latest rows only
+
+- `HealthCheckResultRepository::findLatestByUrl()` bounded in SQL instead of hydrating a page's whole history (18/12/2026)
+
 ## v1.120.1
 
 One sign-up form, whether a parent comes from the children's door or not
