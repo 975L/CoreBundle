@@ -50,6 +50,7 @@ const LAZY_CONTROLLERS = {
     'ui-favorite': () => import('./js/favorite.js'),
     // Kebab-case identifier, same reason as cookie-consent above: every "data-ui-file-drawer-*-value" binding is derived from it
     'ui-file-drawer': () => import('./js/file-drawer.js'),
+    'ui-login-door': () => import('./js/login-door.js'),
     'ui-mind-map-zoom': () => import('./js/mind-map-zoom.js'),
     // Kebab-case identifier, same reason as cookie-consent above: every "data-ui-ai-search-*-value" binding is derived from it
     'ui-ai-search': () => import('./js/ai-search.js'),
@@ -61,6 +62,8 @@ const LAZY_CONTROLLERS = {
     'ui-report-form': () => import('./js/review-form.js'),
     'ui-favorite-count': () => import('./js/favorite-count.js'),
     'ui-favorites': () => import('./js/favorites.js'),
+    // Kebab-case identifier, same reason as cookie-consent above: every "data-ui-passkey-*-value" binding is derived from it
+    'ui-passkey': () => import('./js/passkey.js'),
     // Kebab-case identifier, same reason as cookie-consent above: every "data-ui-play-count-*-value" binding is derived from it
     'ui-play-count': () => import('./js/play-count.js'),
     videoIframe: () => import('./js/video-iframe.js'),

@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Repository\AgentTokenRepository;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
+use c975L\ConfigBundle\Repository\PasskeyRepository;
 use c975L\UiBundle\Model\EmailSendRequest;
 use c975L\UiBundle\Service\EmailService;
 use c975L\UiBundle\Service\EmailTemplateRenderer;
@@ -35,6 +36,7 @@ class PasswordResetter
         private readonly TranslatorInterface $translator,
         private readonly AppTokenRepository $appTokenRepository,
         private readonly AgentTokenRepository $agentTokenRepository,
+        private readonly PasskeyRepository $passkeyRepository,
     ) {
     }
 
@@ -61,7 +63,16 @@ class PasswordResetter
         }
 
         if ($notify) {
+            $this->forgetPasskeys($user);
             $this->notify($user);
+        }
+    }
+
+    // A new password takes the passkeys away, one added by whoever held the former one opening the account still. Kept when the same password only signs the other devices out, the member's own fingerprint having nothing to do with it
+    private function forgetPasskeys(PasswordAuthenticatedUserInterface $user): void
+    {
+        if ($user instanceof UserInterface) {
+            $this->passkeyRepository->deleteOfUser($user);
         }
     }
 

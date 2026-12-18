@@ -1066,6 +1066,10 @@
                 <source>label.app_connect_cancel</source>
                 <target>Cancel</target>
             </trans-unit>
+            <trans-unit id="JBC_HNx">
+                <source>label.back_to_sign_in</source>
+                <target>Back to sign in</target>
+            </trans-unit>
             <trans-unit id="IDGH76b">
                 <source>label.backup_alert_error</source>
                 <target>The last backup failed</target>
@@ -1301,6 +1305,26 @@
             <trans-unit id="y0S1AEY">
                 <source>label.child_pseudo_other</source>
                 <target>Another pseudo?</target>
+            </trans-unit>
+            <trans-unit id="21GPhb5">
+                <source>label.child_recovery_email</source>
+                <target>Your parent's email</target>
+            </trans-unit>
+            <trans-unit id="4xxnYrq">
+                <source>label.child_recovery_heading</source>
+                <target>Getting your child signed in again</target>
+            </trans-unit>
+            <trans-unit id="iVATYk.">
+                <source>label.child_recovery_link</source>
+                <target>Forgot your pseudo or password?</target>
+            </trans-unit>
+            <trans-unit id="PJb8cFz">
+                <source>label.child_recovery_send</source>
+                <target>Send to my parent</target>
+            </trans-unit>
+            <trans-unit id="iUlSmJg">
+                <source>label.child_recovery_subject</source>
+                <target>%site%: your child's pseudo</target>
             </trans-unit>
             <trans-unit id="67ymnAc">
                 <source>label.children_manage</source>
@@ -2778,6 +2802,14 @@
                 <source>label.locale</source>
                 <target>Preferred language</target>
             </trans-unit>
+            <trans-unit id="Twf6uoh">
+                <source>label.login_child</source>
+                <target>I'm under 15</target>
+            </trans-unit>
+            <trans-unit id="UkoMQo8">
+                <source>label.login_choice</source>
+                <target>How old are you?</target>
+            </trans-unit>
             <trans-unit id="Dz6KAhK">
                 <source>label.login_code</source>
                 <target>Code received by email</target>
@@ -2805,6 +2837,10 @@
             <trans-unit id="kK5OjYB">
                 <source>label.login_code_text</source>
                 <target>Here is the code to complete your login. It is valid for 10 minutes. If you did not start this login, change your password.</target>
+            </trans-unit>
+            <trans-unit id="P9io1BA">
+                <source>label.login_member</source>
+                <target>I'm 15 or over</target>
             </trans-unit>
             <trans-unit id="dr1IC3R">
                 <source>label.login_password</source>
@@ -3033,6 +3069,38 @@
             <trans-unit id="c.FxBmU">
                 <source>label.or</source>
                 <target>or</target>
+            </trans-unit>
+            <trans-unit id="CLkV9vU">
+                <source>label.passkey_add</source>
+                <target>Turn on for this device</target>
+            </trans-unit>
+            <trans-unit id="nVTHWF1">
+                <source>label.passkey_added_heading</source>
+                <target>A device now opens your account</target>
+            </trans-unit>
+            <trans-unit id="DdIA4SF">
+                <source>label.passkey_delete</source>
+                <target>Remove</target>
+            </trans-unit>
+            <trans-unit id="yXNH4rk">
+                <source>label.passkey_device</source>
+                <target>Device</target>
+            </trans-unit>
+            <trans-unit id="Fbl9O8m">
+                <source>label.passkey_later</source>
+                <target>Later</target>
+            </trans-unit>
+            <trans-unit id="bxP_YXQ">
+                <source>label.passkey_login</source>
+                <target>Fingerprint or face</target>
+            </trans-unit>
+            <trans-unit id="jlf4AD5">
+                <source>label.passkey_offer</source>
+                <target>Sign in with your fingerprint or face?</target>
+            </trans-unit>
+            <trans-unit id="z6K2hUH">
+                <source>label.passkeys</source>
+                <target>Fingerprint or face</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3478,6 +3546,26 @@
                 <source>text.child_profile_created</source>
                 <target>A child profile "%pseudo%" has just been created by the account %email%.</target>
             </trans-unit>
+            <trans-unit id="h_VHLH6">
+                <source>text.child_recovery</source>
+                <target>Type your parent's email: we send them your pseudo and the way to give you a new password.</target>
+            </trans-unit>
+            <trans-unit id="i_fc6KA">
+                <source>text.child_recovery_how</source>
+                <target>The password cannot be read again, but you can give a new one from the children's profiles.</target>
+            </trans-unit>
+            <trans-unit id="vhoDANm">
+                <source>text.child_recovery_pseudos</source>
+                <target>Here is the sign-in pseudo of your children's profiles: %pseudos%</target>
+            </trans-unit>
+            <trans-unit id="_mu340f">
+                <source>text.child_recovery_sent</source>
+                <target>If this address has children's profiles, the email is on its way. Ask your parent to check their mailbox.</target>
+            </trans-unit>
+            <trans-unit id="9ONZvI0">
+                <source>text.child_recovery_throttled</source>
+                <target>Too many requests today, try again tomorrow.</target>
+            </trans-unit>
             <trans-unit id="wm4sYq4">
                 <source>text.children_intro</source>
                 <target>A child under 15 does not open an account: you create their profile, with a pseudo and a password you choose, and they sign in on their own from the kids' sign-in. What they do on the site stays attached to your account.</target>
@@ -3517,6 +3605,46 @@
             <trans-unit id="y08Z1DS">
                 <source>text.oauth_sign_up_intro</source>
                 <target>%provider% confirmed your address %email%. Answer these questions to create your account.</target>
+            </trans-unit>
+            <trans-unit id="ISZ5sfe">
+                <source>text.passkey_added</source>
+                <target>It's on: next time, one touch is enough.</target>
+            </trans-unit>
+            <trans-unit id="LhwONSo">
+                <source>text.passkey_added_email</source>
+                <target>A new device can sign in to your account with a fingerprint, a face or its code. If this was not you, remove it from your account and change your password.</target>
+            </trans-unit>
+            <trans-unit id="d2UqtoQ">
+                <source>text.passkey_dates</source>
+                <target>added on %creation%</target>
+            </trans-unit>
+            <trans-unit id="e6J5apu">
+                <source>text.passkey_failed</source>
+                <target>That did not work, please try again.</target>
+            </trans-unit>
+            <trans-unit id="1yFhKfw">
+                <source>text.passkey_known</source>
+                <target>This device is already on.</target>
+            </trans-unit>
+            <trans-unit id="dDN25xx">
+                <source>text.passkey_last_use</source>
+                <target>- last sign-in on %date%</target>
+            </trans-unit>
+            <trans-unit id="TtP_Cyp">
+                <source>text.passkey_offer</source>
+                <target>Next time, you sign in with one touch on this device, typing nothing. Your fingerprint and your face never leave the device.</target>
+            </trans-unit>
+            <trans-unit id="m7.ZWnm">
+                <source>text.passkey_removed</source>
+                <target>The device is removed.</target>
+            </trans-unit>
+            <trans-unit id="Kb3FY_M">
+                <source>text.passkey_unknown</source>
+                <target>This device opens no account here: sign in another way, then turn it on from your account.</target>
+            </trans-unit>
+            <trans-unit id="dNB_GyG">
+                <source>text.passkeys</source>
+                <target>Sign in with one touch, without a password, on the devices turned on here.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

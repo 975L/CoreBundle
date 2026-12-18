@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.121.0
+
+**Sign-in page and passkeys** (**needs db update**, `doctrine:migrations:diff` on each site): new table `site_passkey`, read by every password change and anonymization, the setting `login-passkeys` (off) loaded by `c975l:config:load-all`, the `passkey_added` and `child_recovery` templates created by `c975l:ui:email-templates:ensure`. New dependency: `web-auth/webauthn-lib`, installed with the bundle. **Scaffold**: `templates/security/login.html.twig` renders `<twig:c975LConfig:Security:Login>`: refresh it with `c975l:scaffold:install --path=templates/security/login.html.twig`, a site keeping its own page losing nothing but the new buttons. **Template** `security/child_login.html.twig` receives `state` instead of `error` and `last_username`. **Constructors**: `PasswordResetter` and `AppTokenSubscriber` also take `PasskeyRepository`, `ChildLoginController` `ChildLoginState`: nothing to do with autowiring.
+
 ## v1.118.0
 
 **Form field prices are held in cents** (`site_form_field.price`, **needs db update**, nothing to write by hand): the conversion is a migration of this bundle, `c975L\UiBundle\Migrations\Version20261217100000`, registered through `doctrine_migrations.migrations` and played by the site's `doctrine:migrations:migrate` before its diff, so 400 € stays 400 €; it writes nothing on a site whose table is not there yet or already holds cents. **`FormField::getPrice()` and `setPrice()` now take an `int` in cents**: code reading a price in euros calls `getPriceAmount()`. Formulas and choice option values stay in euros. A form export carries `priceCents`; an older archive's `price` in euros still imports. **CodeRulesTestCase**: a new rule, `money_float`, fails on a `float` column named like money (`moneyPropertyNames()`), and `bulk_query` leaves out the classes under `src/Migrations/`.

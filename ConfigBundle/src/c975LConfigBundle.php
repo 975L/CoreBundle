@@ -110,6 +110,19 @@ class c975LConfigBundle extends AbstractBundle
                     'interval' => '15 minutes',
                     'cache_pool' => 'c975l.rate_limiter',
                 ],
+                // 10 requests per visitor and per day for a child's lost pseudo or password, then 3 per parent's address whoever asks, each one an email to it (see ChildRecoveryController)
+                'c975l_child_recovery' => [
+                    'policy' => 'sliding_window',
+                    'limit' => 10,
+                    'interval' => '1 day',
+                    'cache_pool' => 'c975l.rate_limiter',
+                ],
+                'c975l_child_recovery_address' => [
+                    'policy' => 'sliding_window',
+                    'limit' => 3,
+                    'interval' => '1 day',
+                    'cache_pool' => 'c975l.rate_limiter',
+                ],
                 // 10 invitations per parent and per day to follow their children's profiles, each one an email to an address they typed (see ChildInvitationController)
                 'c975l_child_invitation' => [
                     'policy' => 'sliding_window',

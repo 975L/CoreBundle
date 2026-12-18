@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Repository\AgentTokenRepository;
 use c975L\ConfigBundle\Repository\AppTokenRepository;
+use c975L\ConfigBundle\Repository\PasskeyRepository;
 use c975L\ConfigBundle\Service\PasswordResetter;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
 use c975L\UiBundle\Model\EmailSendRequest;
@@ -73,6 +74,17 @@ class PasswordResetterTest extends TestCase
         $this->resetter(appTokenRepository: $tokens)->resetPassword($user, 'NewStr0ngPassword!', notify: false);
     }
 
+    // A fingerprint added by whoever held the former password goes with it, the member's own staying when the other devices only are signed out
+    public function testANewPasswordForgetsThePasskeysAndTheOtherDevicesSignOutKeepsThem(): void
+    {
+        $user = new UserStub('user@example.test');
+        $passkeys = $this->createMock(PasskeyRepository::class);
+        $passkeys->expects($this->once())->method('deleteOfUser')->with($user);
+
+        $this->resetter(passkeyRepository: $passkeys)->resetPassword($user, 'NewStr0ngPassword!');
+        $this->resetter(passkeyRepository: $passkeys)->resetPassword($user, 'NewStr0ngPassword!', notify: false);
+    }
+
     // The account's own address is told, so a password changed by somebody else does not go unnoticed
     public function testTheAccountIsToldItsPasswordChanged(): void
     {
@@ -103,7 +115,7 @@ class PasswordResetterTest extends TestCase
 
     // Collaborators stubbed to succeed, the emails leaving collected in $sent
     /** @param list<EmailSendRequest> $sent */
-    private function resetter(?UserPasswordHasherInterface $passwordHasher = null, ?EntityManagerInterface $entityManager = null, ?array &$sent = null, ?string $html = '<html>notice</html>', ?AppTokenRepository $appTokenRepository = null, ?AgentTokenRepository $agentTokenRepository = null): PasswordResetter
+    private function resetter(?UserPasswordHasherInterface $passwordHasher = null, ?EntityManagerInterface $entityManager = null, ?array &$sent = null, ?string $html = '<html>notice</html>', ?AppTokenRepository $appTokenRepository = null, ?AgentTokenRepository $agentTokenRepository = null, ?PasskeyRepository $passkeyRepository = null): PasswordResetter
     {
         $renderer = $this->createStub(EmailTemplateRenderer::class);
         $renderer->method('renderNamed')->willReturn($html);
@@ -126,6 +138,7 @@ class PasswordResetterTest extends TestCase
             $translator,
             $appTokenRepository ?? $this->createStub(AppTokenRepository::class),
             $agentTokenRepository ?? $this->createStub(AgentTokenRepository::class),
+            $passkeyRepository ?? $this->createStub(PasskeyRepository::class),
         );
     }
 }

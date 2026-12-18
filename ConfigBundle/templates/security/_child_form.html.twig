@@ -1,0 +1,33 @@
+{# The sign-in form of a child, shared by the children's own page (child_login.html.twig) and the members' one (components/Security/Login.html.twig), which says so by "from_login" for a refusal to come back to it. "state" is the sign-in just refused, null otherwise #}
+{% trans_default_domain 'config' %}
+<form method="post" action="{{ localized_path('config_child_login') }}" class="child-login">
+    <p class="text">{{ 'text.child_login'|trans }}</p>
+    {% if state %}
+        <div class="alert alert-danger" role="alert">{{ state.message|trans(state.data, 'security') }}</div>
+    {% endif %}
+    <div>
+        <label for="pseudo" class="required">{{ 'label.child_pseudo'|trans }}</label>
+        <input type="text" value="{{ state.pseudo ?? '' }}" name="pseudo" id="pseudo" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+    </div>
+    <div>
+        <label for="child-password" class="required">{{ 'label.child_password'|trans }}</label>
+        <input type="password" name="password" id="child-password" autocomplete="current-password" maxlength="64" required>
+    </div>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('config_child_login') }}">
+    {% if from_login %}
+        <input type="hidden" name="_from_login" value="1">
+    {% endif %}
+    {% if target_path %}
+        <input type="hidden" name="_target_path" value="{{ target_path }}">
+    {% endif %}
+    <button class="btn btn-large btn-primary" type="submit">{{ 'label.sign_in'|trans }}</button>
+    <p class="text text-center"><a href="{{ localized_path('config_child_recovery') }}">{{ 'label.child_recovery_link'|trans }}</a></p>
+    <p class="text text-center">{{ 'text.child_login_no_profile'|trans }}</p>
+    <p class="text text-center">
+        <a href="{{ localized_path('config_child_sign_up') }}">{{ 'label.child_parent_sign_up'|trans }}</a>
+        {% if not from_login %}
+            -
+            <a href="{{ path('app_login') }}">{{ 'label.child_login_grown_up'|trans }}</a>
+        {% endif %}
+    </p>
+</form>

@@ -170,6 +170,16 @@ class UserFormSeeder implements EmailTemplateProviderInterface
                 [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.child_created_button', $locale), '{{ login_url }}'],
                 [EmailBlock::TYPE_TEXT, null, null, $this->trans('text.child_created_follow', $locale), null, null],
             ];
+            $blocks[ChildRecoveryMailer::EMAIL_TEMPLATE][$locale] = [
+                [EmailBlock::TYPE_HEADING, $this->trans('label.child_recovery_heading', $locale), EmailBlock::LEVEL_H1, null, null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->translator->trans('text.child_recovery_pseudos', ['%pseudos%' => '{{ pseudos }}'], 'config', $locale), null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->trans('text.child_recovery_how', $locale), null, null],
+                [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.children_manage', $locale), '{{ children_url }}'],
+            ];
+            $blocks[PasskeyNotifier::EMAIL_TEMPLATE][$locale] = [
+                [EmailBlock::TYPE_HEADING, $this->trans('label.passkey_added_heading', $locale), EmailBlock::LEVEL_H1, null, null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->trans('text.passkey_added_email', $locale), null, null],
+            ];
         }
 
         return $blocks;

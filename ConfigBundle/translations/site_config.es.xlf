@@ -70,6 +70,10 @@
                 <source>description.login_google_oauth_client_secret</source>
                 <target>Secreto de cliente asociado al identificador anterior. No debe difundirse nunca: por sí solo permite hacerse pasar por este sitio ante Google.</target>
             </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Permite a los miembros conectarse con la huella, el rostro o el código de su dispositivo, además de los otros medios. El dispositivo lo guarda todo: el sitio no recibe ni huella ni rostro.</target>
+            </trans-unit>
             <trans-unit id="4mD1gVh">
                 <source>description.made_by_wording</source>
                 <target>Redacción del crédito en el pie de página: made («Hecho por») o powered («Impulsado por»), para un sitio que usa el sistema sin haber sido realizado por él</target>
@@ -393,6 +397,10 @@
             <trans-unit id="RXa3x8Q">
                 <source>label.login_google_oauth_client_secret</source>
                 <target>Secreto de cliente OAuth de Google (inicio de sesión)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Conexión con huella o rostro</target>
             </trans-unit>
             <trans-unit id="I_2UGaK">
                 <source>label.made_by_wording</source>

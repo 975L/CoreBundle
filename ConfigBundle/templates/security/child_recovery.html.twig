@@ -1,0 +1,25 @@
+{# Rendered by ChildRecoveryController - a child's lost pseudo or password: the parent's address typed, the answer sent there #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.child_recovery_link'|trans %}
+
+{# Nothing to offer a search result, as the sign-in form #}
+{% set robots = 'noindex, follow' %}
+
+{% block content %}
+    <section class="block-section child-recovery-section">
+        <div class="section-wrap">
+            <form method="post" action="{{ localized_path('config_child_recovery') }}" class="child-login">
+                <p class="text">{{ 'text.child_recovery'|trans }}</p>
+                <div>
+                    <label for="email" class="required">{{ 'label.child_recovery_email'|trans }}</label>
+                    <input type="email" name="email" id="email" autocomplete="email" maxlength="180" required>
+                </div>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('config_child_recovery') }}">
+                <button class="btn btn-large btn-primary" type="submit">{{ 'label.child_recovery_send'|trans }}</button>
+                <p class="text text-center"><a href="{{ path('app_login') }}">{{ 'label.back_to_sign_in'|trans }}</a></p>
+            </form>
+        </div>
+    </section>
+{% endblock %}

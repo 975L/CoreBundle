@@ -70,6 +70,10 @@
                 <source>description.login_google_oauth_client_secret</source>
                 <target>Client secret matching the id above. Never share it: on its own it lets anyone impersonate this site with Google.</target>
             </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Lets members sign in with their device's fingerprint, face or code, on top of the other ways. The device keeps everything: the site receives neither fingerprint nor face.</target>
+            </trans-unit>
             <trans-unit id="4mD1gVh">
                 <source>description.made_by_wording</source>
                 <target>Wording of the credit in the footer: made ("Made by") or powered ("Powered by"), for a site running the system without having been built by it</target>
@@ -393,6 +397,10 @@
             <trans-unit id="RXa3x8Q">
                 <source>label.login_google_oauth_client_secret</source>
                 <target>Google OAuth client secret (sign-in)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Fingerprint or face sign-in</target>
             </trans-unit>
             <trans-unit id="I_2UGaK">
                 <source>label.made_by_wording</source>

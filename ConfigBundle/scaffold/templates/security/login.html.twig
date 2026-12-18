@@ -14,38 +14,7 @@
         {# What the site says to whoever arrives here, composed in the back office as the shared block "login-intro": how to get an account, who approves it... Nothing at all while it does not exist #}
         {{ render_shared_block('login-intro') }}
 
-        <form method="post">
-            {% if error %}
-                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-            {% endif %}
-
-            <div>
-                <label for="username" class="required">{{ 'label.email'|trans({}, 'config') }}</label>
-                <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
-            </div>
-            <div>
-                <label for="password" class="required">{{ 'label.password'|trans({}, 'config') }}</label>
-                <input type="password" name="_password" id="password" autocomplete="current-password" required>
-            </div>
-            {# Read by the firewall's remember_me, which keeps the account signed in past the session; a login held for its emailed code gets it once the code is typed #}
-            <div>
-                <label for="remember_me"><input type="checkbox" name="_remember_me" id="remember_me"> {{ 'label.remember_me'|trans({}, 'config') }}</label>
-            </div>
-            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-
-            <button class="btn btn-large btn-primary" type="submit">
-                {{ 'label.sign_in'|trans({}, 'config') }}
-            </button>
-
-            {# form_url() resolves whatever really displays each Form: the SiteBundle Page carrying its "form" Block (an admin-editable, per-locale slug) when one exists, else UiBundle's own bare-form route - so this page works with or without a site foundation installed #}
-            <div class="text text-center">
-                <a href="{{ form_url('reset_password_request') }}">{{ 'label.forgot_password'|trans({}, 'config') }}</a>
-                -
-                <a href="{{ form_url('register') }}">{{ 'label.create_account'|trans({}, 'config') }}</a>
-            </div>
-        </form>
-
-        {# One button per login provider configured in the back office ("Google OAuth client id"…), and nothing at all when none is - see c975L\ConfigBundle\Twig\OAuthLoginExtension #}
-        <twig:c975LConfig:Security:OAuthLogin/>
+        {# The fingerprint or the face, the providers, the address and its password, and the children's side on a site that has one, all drawn by ConfigBundle #}
+        <twig:c975LConfig:Security:Login :error="error" :lastUsername="last_username"/>
     {% endif %}
 {% endblock %}

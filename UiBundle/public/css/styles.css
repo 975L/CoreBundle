@@ -2775,6 +2775,109 @@ img.white {
   text-align: justify;
 }
 
+.login {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.login-choice {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.login-choice legend {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.login-choice__tile {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 88px;
+  margin: 0;
+  padding: 16px;
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+  font-size: 1.2rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.login-choice__tile:hover,
+.login-choice__tile:has(:checked) {
+  border-color: var(--primary-ink);
+}
+
+.login-choice__tile:has(:focus-visible) {
+  outline: 3px solid var(--primary-ink);
+  outline-offset: 3px;
+}
+
+.login-choice__tile input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.login:has(.login-choice :checked) .login-choice {
+  grid-template-columns: 1fr 1fr;
+}
+
+.login:has(.login-choice):not(:has(.login-choice__tile--child :checked)) .login-panel--child,
+.login:has(.login-choice):not(:has(.login-choice__tile--member :checked)) .login-panel--member {
+  display: none;
+}
+
+.passkey {
+  width: min(var(--form-width), 100%);
+  margin: 0 auto 24px;
+}
+
+.passkey .btn {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.passkey__status:empty {
+  display: none;
+}
+
+.passkeys {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passkeys__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.passkeys__item form {
+  width: auto;
+  margin: 0;
+}
+
 .ui-map {
   max-width: var(--reading-max-width, min(75ch, 90vw));
   margin: var(--ui-map-margin-block, 3em) auto;

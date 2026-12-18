@@ -70,6 +70,10 @@
                 <source>description.login_google_oauth_client_secret</source>
                 <target>Secret client associé à l'identifiant ci-dessus. À ne jamais diffuser : il permet à lui seul de se faire passer pour ce site auprès de Google.</target>
             </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Propose aux membres de se connecter avec l'empreinte, le visage ou le code de leur appareil, en plus des autres moyens. L'appareil garde tout : le site ne reçoit ni empreinte ni visage.</target>
+            </trans-unit>
             <trans-unit id="4mD1gVh">
                 <source>description.made_by_wording</source>
                 <target>Formulation du crédit dans le pied de page : made (« Réalisé par ») ou powered (« Propulsé par »), pour un site qui utilise le système sans avoir été réalisé par lui</target>
@@ -393,6 +397,10 @@
             <trans-unit id="RXa3x8Q">
                 <source>label.login_google_oauth_client_secret</source>
                 <target>Secret client OAuth Google (connexion)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Connexion par empreinte ou visage</target>
             </trans-unit>
             <trans-unit id="I_2UGaK">
                 <source>label.made_by_wording</source>

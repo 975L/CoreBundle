@@ -1,0 +1,61 @@
+{# <twig:c975LConfig:Security:Login :error="error" :lastUsername="last_username"/> - the whole sign-in of a site: the fingerprint or the face, the providers, the address and its password; on a site with children's profiles, two big buttons first ("under 15", "15 or over"), each opening its own form. The buttons are radios, shown as tiles and read by the stylesheet alone (sass/_login.scss): without it, or in a browser not reading :has(), both forms stand one under the other. A site draws on its tiles in "templates/security/_login_child.html.twig" and "templates/security/_login_member.html.twig", phrasing content only, both standing in a <label> #}
+{% props error = null, lastUsername = '' %}
+{% trans_default_domain 'config' %}
+{% set with_children = child_profiles_enabled() %}
+{% set child_state = with_children ? child_login_state() : null %}
+{# The side just refused, else the one this device used last, kept by the script #}
+{% set door = child_state ? 'child' : (error ? 'member' : app.request.cookies.get('c975l_login_door')) %}
+<div class="login"{% if with_children %} data-controller="ui-login-door"{% endif %}>
+    {% if with_children %}
+        <fieldset class="login-choice" data-action="change->ui-login-door#keep">
+            <legend>{{ 'label.login_choice'|trans }}</legend>
+            {% for side in ['child', 'member'] %}
+                <label class="login-choice__tile login-choice__tile--{{ side }}">
+                    <input type="radio" name="login_door" value="{{ side }}"{% if side == door %} checked{% endif %}>
+                    {{ include('security/_login_' ~ side ~ '.html.twig', ignore_missing: true) }}
+                    <span>{{ ('label.login_' ~ side)|trans }}</span>
+                </label>
+            {% endfor %}
+        </fieldset>
+        <div class="login-panel login-panel--child">
+            {{ include('@c975LConfig/security/_child_form.html.twig', {state: child_state, from_login: true, target_path: app.request.query.get('_target_path', '')}, with_context = false) }}
+        </div>
+    {% endif %}
+    <div class="login-panel login-panel--member">
+        <twig:c975LConfig:Security:Passkey mode="login"/>
+
+        {# Posted to the very address being read, whose "_target_path" the firewall then follows #}
+        <form method="post">
+            {% if error %}
+                <div class="alert alert-danger" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+            <div>
+                <label for="username" class="required">{{ 'label.email'|trans }}</label>
+                <input type="email" value="{{ lastUsername }}" name="_username" id="username" autocomplete="username" required>
+            </div>
+            <div>
+                <label for="password" class="required">{{ 'label.password'|trans }}</label>
+                <input type="password" name="_password" id="password" autocomplete="current-password" required>
+            </div>
+            {# Read by the firewall's remember_me, which keeps the account signed in past the session; a login held for its emailed code gets it once the code is typed #}
+            <div>
+                <label for="remember_me"><input type="checkbox" name="_remember_me" id="remember_me"> {{ 'label.remember_me'|trans }}</label>
+            </div>
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+            {# Filled by the script on a device able to sign in with a fingerprint or a face, which is then offered (see PasskeyOffer) #}
+            {% if passkeys_enabled() %}
+                <input type="hidden" name="_passkey_capable" value="" data-passkey-capable>
+            {% endif %}
+            <button class="btn btn-large btn-primary" type="submit">{{ 'label.sign_in'|trans }}</button>
+            {# form_url() resolves whatever really displays each Form: the SiteBundle Page carrying its "form" Block when one exists, else UiBundle's own bare-form route #}
+            <div class="text text-center">
+                <a href="{{ form_url('reset_password_request') }}">{{ 'label.forgot_password'|trans }}</a>
+                -
+                <a href="{{ form_url('register') }}">{{ 'label.create_account'|trans }}</a>
+            </div>
+        </form>
+
+        {# One button per login provider configured in the back office, and nothing at all when none is #}
+        <twig:c975LConfig:Security:OAuthLogin/>
+    </div>
+</div>

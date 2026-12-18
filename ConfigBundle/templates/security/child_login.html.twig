@@ -21,28 +21,7 @@
 
         <section class="block-section child-login-section">
             <div class="section-wrap">
-                <form method="post" action="{{ localized_path('config_child_login') }}" class="child-login">
-                    <p class="text">{{ 'text.child_login'|trans }}</p>
-                    {% if error %}
-                        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                    {% endif %}
-                    <div>
-                        <label for="pseudo" class="required">{{ 'label.child_pseudo'|trans }}</label>
-                        <input type="text" value="{{ last_username }}" name="pseudo" id="pseudo" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required autofocus>
-                    </div>
-                    <div>
-                        <label for="password" class="required">{{ 'label.child_password'|trans }}</label>
-                        <input type="password" name="password" id="password" autocomplete="current-password" maxlength="64" required>
-                    </div>
-                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('config_child_login') }}">
-                    <button class="btn btn-large btn-primary" type="submit">{{ 'label.sign_in'|trans }}</button>
-                    <p class="text text-center">{{ 'text.child_login_no_profile'|trans }}</p>
-                    <p class="text text-center">
-                        <a href="{{ localized_path('config_child_sign_up') }}">{{ 'label.child_parent_sign_up'|trans }}</a>
-                        -
-                        <a href="{{ path('app_login') }}">{{ 'label.child_login_grown_up'|trans }}</a>
-                    </p>
-                </form>
+                {{ include('@c975LConfig/security/_child_form.html.twig', {state: state, from_login: false, target_path: app.request.query.get('_target_path', '')}, with_context = false) }}
             </div>
         </section>
     {% endif %}

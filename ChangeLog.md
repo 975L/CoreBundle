@@ -1,5 +1,17 @@
 # ChangeLog
 
+## v1.121.0
+
+Simpler sign-in page, passkeys, child's pseudo recovery
+
+- `<twig:c975LConfig:Security:Login>` drawing the whole sign-in page, two buttons by age showing the right form (18/12/2026)
+- Passkeys behind `login-passkeys`, off by default: sign-in, offer after a password, devices on the account page (18/12/2026)
+- `web-auth/webauthn-lib` required, `site_passkey` table added (18/12/2026)
+- Passkeys deleted on a password change and on an anonymized account, exported with the member's data (18/12/2026)
+- `/kid-sign-in/help` mailing a child's pseudo to their parent, `child_recovery` template (18/12/2026)
+- Child's sign-in refused kept apart from the members' error, sent back to the page it was typed on (18/12/2026)
+- Licence header aligned on every class (18/12/2026)
+
 ## v1.120.3
 
 Idle worker reconnection, dev profile without the profiler's own queries

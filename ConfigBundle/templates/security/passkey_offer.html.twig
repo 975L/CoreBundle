@@ -1,0 +1,21 @@
+{# Rendered by PasskeyController - the fingerprint or the face offered once, right after a password #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.passkey_offer'|trans %}
+
+{# A step of one login alone: nothing to offer a search result #}
+{% set robots = 'noindex, follow' %}
+
+{% block content %}
+    <section class="block-section passkey-offer">
+        <div class="section-wrap text-center">
+            <p class="text">{{ 'text.passkey_offer'|trans }}</p>
+            <twig:c975LConfig:Security:Passkey mode="add"/>
+            <form method="post" action="{{ path('config_passkey_offer') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('config_passkey') }}">
+                <button class="btn btn-secondary" type="submit">{{ 'label.passkey_later'|trans }}</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

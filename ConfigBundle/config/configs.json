@@ -99,6 +99,17 @@
         "description": "description.child_profiles"
     },
     {
+        "label": "label.login_passkeys",
+        "slug": "login-passkeys",
+        "sensitive": false,
+        "restricted": false,
+        "value": "false",
+        "kind": "bool",
+        "group": "security",
+        "severity": null,
+        "description": "description.login_passkeys"
+    },
+    {
         "label": "label.site_maintenance",
         "slug": "site-maintenance",
         "sensitive": false,

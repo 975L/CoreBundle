@@ -1,0 +1,26 @@
+{# The devices opening the account with a fingerprint or a face, a section given its "title" and "anchor_id" by AccountController (see PasskeyAccountProvider) #}
+{% trans_default_domain 'config' %}
+<section class="block-section account-passkeys" id="{{ anchor_id }}">
+    <div class="section-wrap">
+        {{ include('@c975LUi/components/Section/_head.html.twig') }}
+        <p class="text">{{ 'text.passkeys'|trans }}</p>
+        {% if passkeys is not empty %}
+            <ul class="passkeys">
+                {% for passkey in passkeys %}
+                    <li class="passkeys__item">
+                        <span>
+                            <strong>{{ passkey.label ?? 'label.passkey_device'|trans }}</strong>
+                            {{ 'text.passkey_dates'|trans({'%creation%': passkey.creation|format_datetime('medium', 'none')}) }}
+                            {% if passkey.lastUse %}{{ 'text.passkey_last_use'|trans({'%date%': passkey.lastUse|format_datetime('medium', 'none')}) }}{% endif %}
+                        </span>
+                        <form method="post" action="{{ path('config_passkey_delete', {id: passkey.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('config_passkey') }}">
+                            <button class="btn btn-small btn-danger" type="submit">{{ 'label.passkey_delete'|trans }}</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <twig:c975LConfig:Security:Passkey mode="add"/>
+    </div>
+</section>

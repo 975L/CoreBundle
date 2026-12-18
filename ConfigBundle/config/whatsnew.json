@@ -3,6 +3,21 @@
         "date": "2026-12-18",
         "description": [
             {
+                "en": "The sign-in page is simpler: on a site with children's profiles, two big buttons, \"I'm under 15\" and \"I'm 15 or over\", show the right form without changing page.",
+                "fr": "La page de connexion est plus simple : sur un site avec des profils enfants, deux grands boutons, « J'ai moins de 15 ans » et « J'ai 15 ans ou plus », affichent le bon formulaire sans changer de page.",
+                "es": "La página de conexión es más sencilla: en un sitio con perfiles de niños, dos grandes botones, «Tengo menos de 15 años» y «Tengo 15 años o más», muestran el formulario adecuado sin cambiar de página."
+            },
+            {
+                "en": "Members can sign in with the fingerprint or the face of their device, on top of the other ways: check \"Fingerprint or face sign-in\" in the security settings. They manage their devices on their account page.",
+                "fr": "Les membres peuvent se connecter avec l'empreinte ou le visage de leur appareil, en plus des autres moyens : cochez « Connexion par empreinte ou visage » dans les réglages de sécurité. Ils gèrent leurs appareils depuis leur compte.",
+                "es": "Los miembros pueden conectarse con la huella o el rostro de su dispositivo, además de los otros medios: marque «Conexión con huella o rostro» en los ajustes de seguridad. Gestionan sus dispositivos desde su cuenta."
+            },
+            {
+                "en": "A child who lost their username or password types their parent's email: the parent receives the username and the way to give a new password.",
+                "fr": "Un enfant qui a perdu son pseudo ou son mot de passe indique l'e-mail de son parent : le parent reçoit le pseudo et de quoi donner un nouveau mot de passe.",
+                "es": "Un niño que ha perdido su seudónimo o su contraseña indica el correo de su padre o su madre, que recibe el seudónimo y cómo dar una contraseña nueva."
+            },
+            {
                 "en": "A parent creating their account from the children's sign-in page now sees the same sign-up form as everyone else.",
                 "fr": "Un parent qui crée son compte depuis la page de connexion des enfants voit désormais le même formulaire d'inscription que tout le monde.",
                 "es": "Un padre o una madre que crea su cuenta desde la página de acceso de los niños ve ahora el mismo formulario de registro que todo el mundo."

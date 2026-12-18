@@ -1066,6 +1066,10 @@
                 <source>label.app_connect_cancel</source>
                 <target>Cancelar</target>
             </trans-unit>
+            <trans-unit id="JBC_HNx">
+                <source>label.back_to_sign_in</source>
+                <target>Volver al inicio de sesión</target>
+            </trans-unit>
             <trans-unit id="IDGH76b">
                 <source>label.backup_alert_error</source>
                 <target>La última copia de seguridad ha fallado</target>
@@ -1301,6 +1305,26 @@
             <trans-unit id="y0S1AEY">
                 <source>label.child_pseudo_other</source>
                 <target>¿Otro seudónimo?</target>
+            </trans-unit>
+            <trans-unit id="21GPhb5">
+                <source>label.child_recovery_email</source>
+                <target>Correo de tu padre o tu madre</target>
+            </trans-unit>
+            <trans-unit id="4xxnYrq">
+                <source>label.child_recovery_heading</source>
+                <target>Recuperar la conexión de su hijo</target>
+            </trans-unit>
+            <trans-unit id="iVATYk.">
+                <source>label.child_recovery_link</source>
+                <target>¿Has olvidado tu seudónimo o tu contraseña?</target>
+            </trans-unit>
+            <trans-unit id="PJb8cFz">
+                <source>label.child_recovery_send</source>
+                <target>Enviar a mi padre o mi madre</target>
+            </trans-unit>
+            <trans-unit id="iUlSmJg">
+                <source>label.child_recovery_subject</source>
+                <target>%site%: el seudónimo de su hijo</target>
             </trans-unit>
             <trans-unit id="67ymnAc">
                 <source>label.children_manage</source>
@@ -2778,6 +2802,14 @@
                 <source>label.locale</source>
                 <target>Idioma preferido</target>
             </trans-unit>
+            <trans-unit id="Twf6uoh">
+                <source>label.login_child</source>
+                <target>Tengo menos de 15 años</target>
+            </trans-unit>
+            <trans-unit id="UkoMQo8">
+                <source>label.login_choice</source>
+                <target>¿Qué edad tienes?</target>
+            </trans-unit>
             <trans-unit id="Dz6KAhK">
                 <source>label.login_code</source>
                 <target>Código recibido por email</target>
@@ -2805,6 +2837,10 @@
             <trans-unit id="kK5OjYB">
                 <source>label.login_code_text</source>
                 <target>Este es el código para completar su inicio de sesión. Es válido durante 10 minutos. Si no ha iniciado usted esta sesión, cambie su contraseña.</target>
+            </trans-unit>
+            <trans-unit id="P9io1BA">
+                <source>label.login_member</source>
+                <target>Tengo 15 años o más</target>
             </trans-unit>
             <trans-unit id="dr1IC3R">
                 <source>label.login_password</source>
@@ -3033,6 +3069,38 @@
             <trans-unit id="c.FxBmU">
                 <source>label.or</source>
                 <target>o</target>
+            </trans-unit>
+            <trans-unit id="CLkV9vU">
+                <source>label.passkey_add</source>
+                <target>Activar en este dispositivo</target>
+            </trans-unit>
+            <trans-unit id="nVTHWF1">
+                <source>label.passkey_added_heading</source>
+                <target>Un dispositivo abre ahora su cuenta</target>
+            </trans-unit>
+            <trans-unit id="DdIA4SF">
+                <source>label.passkey_delete</source>
+                <target>Quitar</target>
+            </trans-unit>
+            <trans-unit id="yXNH4rk">
+                <source>label.passkey_device</source>
+                <target>Dispositivo</target>
+            </trans-unit>
+            <trans-unit id="Fbl9O8m">
+                <source>label.passkey_later</source>
+                <target>Más tarde</target>
+            </trans-unit>
+            <trans-unit id="bxP_YXQ">
+                <source>label.passkey_login</source>
+                <target>Huella o rostro</target>
+            </trans-unit>
+            <trans-unit id="jlf4AD5">
+                <source>label.passkey_offer</source>
+                <target>¿Conectarse con la huella o el rostro?</target>
+            </trans-unit>
+            <trans-unit id="z6K2hUH">
+                <source>label.passkeys</source>
+                <target>Huella o rostro</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3478,6 +3546,26 @@
                 <source>text.child_profile_created</source>
                 <target>Se acaba de crear un perfil infantil «%pseudo%» desde la cuenta %email%.</target>
             </trans-unit>
+            <trans-unit id="h_VHLH6">
+                <source>text.child_recovery</source>
+                <target>Escribe el correo de tu padre o tu madre: le enviamos tu seudónimo y cómo darte una contraseña nueva.</target>
+            </trans-unit>
+            <trans-unit id="i_fc6KA">
+                <source>text.child_recovery_how</source>
+                <target>La contraseña no se puede volver a leer, pero puede dar una nueva desde los perfiles de los niños.</target>
+            </trans-unit>
+            <trans-unit id="vhoDANm">
+                <source>text.child_recovery_pseudos</source>
+                <target>Este es el seudónimo de conexión de los perfiles de sus hijos: %pseudos%</target>
+            </trans-unit>
+            <trans-unit id="_mu340f">
+                <source>text.child_recovery_sent</source>
+                <target>Si esta dirección tiene perfiles de niños, el correo ya ha salido. Pide a tu padre o tu madre que mire su buzón.</target>
+            </trans-unit>
+            <trans-unit id="9ONZvI0">
+                <source>text.child_recovery_throttled</source>
+                <target>Demasiadas solicitudes hoy, inténtalo mañana.</target>
+            </trans-unit>
             <trans-unit id="wm4sYq4">
                 <source>text.children_intro</source>
                 <target>Un niño menor de 15 años no abre una cuenta: usted crea su perfil, con un seudónimo y una contraseña que elige, y se conecta solo desde el acceso de niños. Lo que hace en el sitio queda vinculado a su cuenta.</target>
@@ -3517,6 +3605,46 @@
             <trans-unit id="y08Z1DS">
                 <source>text.oauth_sign_up_intro</source>
                 <target>%provider% ha confirmado tu dirección %email%. Responde a estas preguntas para crear tu cuenta.</target>
+            </trans-unit>
+            <trans-unit id="ISZ5sfe">
+                <source>text.passkey_added</source>
+                <target>Activado: la próxima vez basta un gesto.</target>
+            </trans-unit>
+            <trans-unit id="LhwONSo">
+                <source>text.passkey_added_email</source>
+                <target>Un nuevo dispositivo puede conectarse a su cuenta con una huella, un rostro o su código. Si no ha sido usted, quítelo desde su cuenta y cambie su contraseña.</target>
+            </trans-unit>
+            <trans-unit id="d2UqtoQ">
+                <source>text.passkey_dates</source>
+                <target>añadido el %creation%</target>
+            </trans-unit>
+            <trans-unit id="e6J5apu">
+                <source>text.passkey_failed</source>
+                <target>No ha funcionado, inténtelo de nuevo.</target>
+            </trans-unit>
+            <trans-unit id="1yFhKfw">
+                <source>text.passkey_known</source>
+                <target>Este dispositivo ya está activado.</target>
+            </trans-unit>
+            <trans-unit id="dDN25xx">
+                <source>text.passkey_last_use</source>
+                <target>- última conexión el %date%</target>
+            </trans-unit>
+            <trans-unit id="TtP_Cyp">
+                <source>text.passkey_offer</source>
+                <target>La próxima vez se conecta con un gesto en este dispositivo, sin escribir nada. Su huella y su rostro nunca salen del dispositivo.</target>
+            </trans-unit>
+            <trans-unit id="m7.ZWnm">
+                <source>text.passkey_removed</source>
+                <target>El dispositivo se ha quitado.</target>
+            </trans-unit>
+            <trans-unit id="Kb3FY_M">
+                <source>text.passkey_unknown</source>
+                <target>Este dispositivo no abre ninguna cuenta aquí: conéctese de otro modo y actívelo desde su cuenta.</target>
+            </trans-unit>
+            <trans-unit id="dNB_GyG">
+                <source>text.passkeys</source>
+                <target>Conéctese con un gesto, sin contraseña, en los dispositivos activados aquí.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

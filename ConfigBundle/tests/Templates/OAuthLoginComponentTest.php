@@ -22,12 +22,14 @@ class OAuthLoginComponentTest extends TestCase
         return (string) file_get_contents(\dirname(__DIR__, 2) . '/templates/components/Security/OAuthLogin.html.twig');
     }
 
-    // The scaffold is copied into every site, so this one line is the whole of what installing this feature changes there
+    // The scaffold is copied into every site, so its one line hands the whole sign-in to the bundle, whose component renders the buttons
     public function testTheScaffoldedLoginPageRendersTheComponent(): void
     {
-        $login = (string) file_get_contents(\dirname(__DIR__, 2) . '/scaffold/templates/security/login.html.twig');
+        $root = \dirname(__DIR__, 2);
+        $login = (string) file_get_contents($root . '/scaffold/templates/security/login.html.twig');
 
-        $this->assertStringContainsString(self::COMPONENT_TAG, $login);
+        $this->assertStringContainsString('<twig:c975LConfig:Security:Login :error="error" :lastUsername="last_username"/>', $login);
+        $this->assertStringContainsString(self::COMPONENT_TAG, (string) file_get_contents($root . '/templates/components/Security/Login.html.twig'));
     }
 
     // The register form offers the same buttons, an account being opened in one click too - and that form alone, a contact form having nothing to do with them

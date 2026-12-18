@@ -78,6 +78,8 @@ See it in action at [bundles.975l.com/pages/config-bundle](https://bundles.975l.
 - `c975l:deprecations:check`, grouping the deprecations Monolog logged and telling the ones your own code triggers from the ones a third-party package triggers on its own
 - The ecosystem's account layer: `User` CRUD, registration, email confirmation and password reset, on forms and emails seeded once and editable from the back-office afterwards
 - "Sign in with Google" and "Sign in with Apple" on the login page, each enabled by filling its config keys and nothing else — no new dependency, no migration, and extensible to other providers via `OAuthLoginProviderInterface`
+- Sign-in with the fingerprint, the face or the code of a device (passkeys), on top of the password and the providers, off until `login-passkeys` is checked
+- `<twig:c975LConfig:Security:Login>`, the whole sign-in page, two big buttons ("under 15", "15 or over") on a site with children's profiles
 - `c975l:skills:install`, linking the agent skills every registered bundle ships into `.claude/skills/`, where a coding agent actually reads them
 - `c975l:scaffold:install`, installing every installed c975L bundle's scaffold files into the app and backing up whatever it would replace, `c975l:scaffold:diff` telling the files this app customized on purpose from the ones whose scaffold has moved on since, and `c975l:config:user-create` to bootstrap the first admin on an app with no site foundation; `c975l:config:tutorial-account` opens (and `--close` removes) a throwaway, development-only account for whatever drives the back office in a browser - a tutorial recorder, an end-to-end run
 
@@ -712,6 +714,29 @@ This lets you disable a user from the backoffice (`isEnabled` isn't readonly, un
 
 The scaffolded `User` implements `EquatableInterface`: `isEqualTo()` compares the session's copy with the account reloaded on each request (identifier, the crc32c of the password `__serialize()` keeps, roles and `isEnabled`), so an account disabled from the back office loses the sessions it already had open at their next request, rather than only being refused at its next login.
 
+### The sign-in page
+
+The scaffolded `templates/security/login.html.twig` holds one component:
+
+```twig
+<twig:c975LConfig:Security:Login :error="error" :lastUsername="last_username"/>
+```
+
+It draws the fingerprint button, the address and password form, then the providers' buttons. On a site with [children's profiles](#childrens-profiles), it opens on two big buttons, "I'm under 15" and "I'm 15 or over", each showing its own form: no page to change. They are radios read by the stylesheet alone (`:has()`), so the page works without javascript, a browser too old showing both forms. The side picked is kept a year in the `c975l_login_door` cookie, which holds `child` or `member` and nothing else. A child refused comes back to this page, their error apart from the members'.
+
+A site draws on the two buttons in its own `templates/security/_login_child.html.twig` and `templates/security/_login_member.html.twig` (images and spans only, both standing in a `<label>`), and recolours `.login-choice__tile--child`, `.login-panel--child` and their `--member` twins.
+
+### Signing in with a fingerprint or a face (passkeys)
+
+Check `login-passkeys` (group *security*, off by default) once the site's database is up to date (`site_passkey`). Nothing to declare in `security.yaml`, no account to open anywhere: the device keeps the private half of a key behind its own lock, the site its public half only, and neither the fingerprint nor the face ever leaves the device.
+
+- **Turning it on.** After a password login, a device able to is offered it once (`/passkey/offer`), "Later" being remembered a year on that device (`c975l_passkey_offered`). A member adds and removes their devices on `/account`, and each one added is told by email (`passkey_added` template).
+- **Signing in.** The button shows on a device able to, and asks for no address: the device offers the accounts it holds. `PasskeyManager` checks the answer with `web-auth/webauthn-lib`, then `Security::login()` runs the firewall's own `UserChecker`.
+- **One key per domain.** A key made for the domain of `site-url` works on its subdomains, and on no other site. A browser refuses it on an IP address: try it on `https://localhost`, not on `https://127.0.0.1`.
+- **What takes it away.** A changed or reset password, and an anonymized account, delete every key. Signing the other devices out keeps them.
+- **The admins' emailed code is not asked**: a key proves the device and its holder at once. Nor is the session kept past its end, one touch opening it again.
+- A child's profile holds no key, and signs in with its pseudo and password.
+
 ### Signing in with Google (OAuth)
 
 Fill the `login-google-oauth-client-id` and `login-google-oauth-client-secret` configs (`security` group, both `restricted`, the secret `sensitive`) and a "Continue with Google" button appears on the login page. Leave them empty — which is how every site starts — and the login page stays exactly as it was: the component renders nothing at all, and `/connect/google` answers 404. The `connecter-google` procedure, readable from the back-office, walks through getting those two values from the Google Cloud console; the redirect uri to declare there is `https://your-site/connect/google/check`.
@@ -722,7 +747,7 @@ Use one Google project per site rather than one shared between several: the appl
 
 Both buttons carry `data-turbo="false"`: Turbo's `fetch()` can't follow the redirection to the provider, so an override of the component keeps it.
 
-Nothing has to be declared in an application's `security.yaml`: there is no custom authenticator, the account being logged in programmatically once the provider has answered (`Security::login()`), which runs the firewall's own `UserChecker` on the way. The only scaffold file this touches is `templates/security/login.html.twig`, which renders `<twig:c975LConfig:Security:OAuthLogin/>` — run `c975l:scaffold:install --path=templates/security/login.html.twig` on a site built before this existed.
+Nothing has to be declared in an application's `security.yaml`: there is no custom authenticator, the account being logged in programmatically once the provider has answered (`Security::login()`), which runs the firewall's own `UserChecker` on the way. The only scaffold file this touches is `templates/security/login.html.twig`, which renders `<twig:c975LConfig:Security:Login/>`, the buttons standing in it — run `c975l:scaffold:install --path=templates/security/login.html.twig` on a site built before this existed.
 
 Accounts are linked by email alone, so there is no per-provider column and no migration:
 
@@ -988,6 +1013,7 @@ Off by default: check **`child-profiles`** (security group) to open it. Until th
   - The member's page shows a **My children** section (position 30), and the data export lists the profiles.
 - **A second parent.** From a profile, a parent invites another by address (`config_child_invite`, 10 invitations a day per account, limiter `c975l_child_invitation`). The `child_invitation` email template, seeded and editable from the back office, carries a link valid 7 days (`config_child_invitation`, only the token's sha256 is kept). Only the account holding that very address can accept it. When the parent who created a profile leaves the site (anonymized or deleted), the profile is handed over to another parent following it, `ChildHandedOverEvent` telling the site so (child id, heir id); otherwise it goes with the account.
 - **The children's door.** `/kid-sign-in` (`config_child_login`) checks the pseudo and the password. It counts attempts per pseudo and address (`c975l_child_login`, 5 per 15 minutes) and per pseudo alone (`c975l_child_login_pseudo`, 25 per 15 minutes), and signs the child in through `Security::login()` with remember-me. The firewall's user checker, remember-me and success handler therefore apply as for a member, and a child may also type the pseudo in the regular login form. A child holds `ROLE_CHILD` and no `ROLE_USER`. A child's sign-in stops working once the feature is switched off or the parent's account is disabled. `/account/children/sign-up` (`config_child_sign_up`) sends a parent arriving from the children's door to the same registration form as every member, then back to the profiles. That page travels in the signed confirmation link (`SignUpTargetPath`, `next` parameter), so signing in lands on it even when the email is opened on another device; any page a visitor was heading to when signing up travels the same way.
+- **A lost pseudo or password.** `/kid-sign-in/help` (`config_child_recovery`) asks for the parent's address and mails that parent the pseudos of the profiles they follow, with the way to the screen giving a new password (`child_recovery` template). The page says the same whether the address is known or not; 10 requests per visitor and 3 per address a day (`c975l_child_recovery`, `c975l_child_recovery_address`).
 - **Nothing to declare in `security.yaml`.** `ChildUserProviderPass` decorates the site's Doctrine `entity` user provider (the one loading `App\Entity\User`), so the firewall reloads a child from the session and from the remember-me cookie. Give `ROLE_CHILD` its rights through `role_hierarchy` or `access_control` as the site needs.
 - **What the site adds.** The templates include `child/_login.html.twig` (above the children's form) and `child/_profile_actions.html.twig` (each profile, given `child`) from the site's `templates/` when they exist. The door's intro is the shared block `child-login-intro`. The pseudo words are the `child.pseudo_animals`, `child.pseudo_adjectives` and `child.pseudo_order` keys of the `config` catalogue: translate or override them to change the words or add a language. An agent with an administrator's token reads the profiles of an account (`config_account_children`), and only the parents ever write them.
 

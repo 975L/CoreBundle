@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Controller\ChildLoginController;
 use c975L\ConfigBundle\Entity\Child;
+use c975L\ConfigBundle\Security\ChildLoginState;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Security\SignUpTargetPath;
 use c975L\ConfigBundle\Service\LocalizedRouteNegotiator;
@@ -34,8 +35,6 @@ use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
-use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
-use Symfony\Component\Security\Http\SecurityRequestAttributes;
 
 // The children's door run on its own, the child's profile, the password check and the sign-in stubbed
 class ChildLoginControllerTest extends TestCase
@@ -63,7 +62,7 @@ class ChildLoginControllerTest extends TestCase
         $security = $this->createMock(Security::class);
         $security->expects($this->once())->method('login')->with($child, 'form_login')->willReturn(new Response('signed in'));
 
-        $response = $this->controller($child, security: $security)->login($this->post('Item-1 ', 'right'), $this->authenticationUtils());
+        $response = $this->controller($child, security: $security)->login($this->post('Item-1 ', 'right'));
 
         $this->assertSame('signed in', $response->getContent());
         $this->assertNotNull($child->getLastLogin());
@@ -74,9 +73,33 @@ class ChildLoginControllerTest extends TestCase
     {
         $child = new Child()->setPseudo('item-1');
 
-        $this->assertInstanceOf(BadCredentialsException::class, $this->refusal($this->controller($child), $this->post('item-1', 'wrong')));
-        $this->assertInstanceOf(BadCredentialsException::class, $this->refusal($this->controller(null), $this->post('item-2', 'right')));
-        $this->assertInstanceOf(InvalidCsrfTokenException::class, $this->refusal($this->controller($child, csrfValid: false), $this->post('item-1', 'right')));
+        $this->assertSame(new BadCredentialsException()->getMessageKey(), $this->refusal($this->controller($child), $this->post('item-1', 'wrong')));
+        $this->assertSame(new BadCredentialsException()->getMessageKey(), $this->refusal($this->controller(null), $this->post('item-2', 'right')));
+        $this->assertSame(new InvalidCsrfTokenException()->getMessageKey(), $this->refusal($this->controller($child, csrfValid: false), $this->post('item-1', 'right')));
+    }
+
+    // A child typing on the members' page is sent back there, their pseudo and the reason kept apart from the members' own
+    public function testARefusalFromTheMembersPageGoesBackThere(): void
+    {
+        $request = $this->post('item-1', 'wrong');
+        $request->request->set(ChildLoginController::FROM_LOGIN, '1');
+
+        $response = $this->controller(new Child()->setPseudo('item-1'))->login($request);
+
+        $this->assertSame('/login', $response->headers->get('Location'));
+        $this->assertSame(['config_child_login'], array_keys($request->getSession()->all()));
+        $this->assertSame('item-1', $request->getSession()->get('config_child_login')['pseudo']);
+    }
+
+    // The page asked for before signing in survives a refusal on the children's own page
+    public function testARefusalKeepsThePageAskedFor(): void
+    {
+        $request = $this->post('item-1', 'wrong');
+        $request->request->set('_target_path', '/catalog');
+
+        $response = $this->controller(new Child()->setPseudo('item-1'))->login($request);
+
+        $this->assertSame('/kid-sign-in?_target_path=%2Fcatalog', $response->headers->get('Location'));
     }
 
     // Past the attempts allowed, even the right password waits
@@ -86,7 +109,7 @@ class ChildLoginControllerTest extends TestCase
         $this->refusal($controller, $this->post('item-1', 'wrong'));
         $this->refusal($controller, $this->post('item-1', 'wrong'));
 
-        $this->assertInstanceOf(TooManyLoginAttemptsAuthenticationException::class, $this->refusal($controller, $this->post('item-1', 'right')));
+        $this->assertSame(new TooManyLoginAttemptsAuthenticationException(15)->getMessageKey(), $this->refusal($controller, $this->post('item-1', 'right')));
     }
 
     // Past the attempts allowed on a pseudo, from however many addresses, even the right password waits
@@ -96,24 +119,24 @@ class ChildLoginControllerTest extends TestCase
         $this->refusal($controller, $this->post('item-1', 'wrong', '192.0.2.1'));
         $this->refusal($controller, $this->post('item-1', 'wrong', '192.0.2.2'));
 
-        $this->assertInstanceOf(TooManyLoginAttemptsAuthenticationException::class, $this->refusal($controller, $this->post('item-1', 'right', '192.0.2.3')));
+        $this->assertSame(new TooManyLoginAttemptsAuthenticationException(15)->getMessageKey(), $this->refusal($controller, $this->post('item-1', 'right', '192.0.2.3')));
     }
 
     // A site without the children's profiles answers 404
     public function testDisabledAnswersNotFound(): void
     {
         $this->expectException(NotFoundHttpException::class);
-        $this->controller(null, enabled: false)->login(new Request(), $this->authenticationUtils());
+        $this->controller(null, enabled: false)->login(new Request());
     }
 
     // The refusal stored for the form once the request is sent back to it
-    private function refusal(ChildLoginController $controller, Request $request): mixed
+    private function refusal(ChildLoginController $controller, Request $request): ?string
     {
-        $response = $controller->login($request, $this->authenticationUtils());
+        $response = $controller->login($request);
         $this->assertSame(Response::HTTP_SEE_OTHER, $response->getStatusCode());
         $this->assertSame('/kid-sign-in', $response->headers->get('Location'));
 
-        return $request->getSession()->get(SecurityRequestAttributes::AUTHENTICATION_ERROR);
+        return $request->getSession()->get('config_child_login')['message'] ?? null;
     }
 
     // A sign-in posted with the pseudo and password given
@@ -126,11 +149,6 @@ class ChildLoginControllerTest extends TestCase
         return $request;
     }
 
-    private function authenticationUtils(): AuthenticationUtils
-    {
-        return new AuthenticationUtils(new RequestStack());
-    }
-
     // The controller over the profile found, the password "right" alone valid
     private function controller(?Child $child, bool $enabled = true, bool $csrfValid = true, ?Security $security = null, int $limit = 5, int $pseudoLimit = 25, ?RequestStack $requestStack = null): ChildLoginController
     {
@@ -140,12 +158,12 @@ class ChildLoginControllerTest extends TestCase
         $hasher = $this->createStub(UserPasswordHasherInterface::class);
         $hasher->method('isPasswordValid')->willReturnCallback(static fn ($user, string $password): bool => 'right' === $password);
         $localizedUrl = $this->createStub(LocalizedUrlGenerator::class);
-        $localizedUrl->method('path')->willReturn('/kid-sign-in');
+        $localizedUrl->method('path')->willReturnCallback(static fn (string $route, array $parameters = []): string => '/kid-sign-in' . ([] === $parameters ? '' : '?' . http_build_query($parameters)));
         $limiter = new RateLimiterFactory(['id' => 'child', 'policy' => 'sliding_window', 'limit' => $limit, 'interval' => '15 minutes'], new InMemoryStorage());
         $pseudoLimiter = new RateLimiterFactory(['id' => 'child_pseudo', 'policy' => 'sliding_window', 'limit' => $pseudoLimit, 'interval' => '15 minutes'], new InMemoryStorage());
 
-        $controller = new ChildLoginController($loader, $this->createStub(LocalizedRouteNegotiator::class), $localizedUrl, new SiteLocales(['fr', 'en'], 'fr'), $security ?? $this->createStub(Security::class), $hasher, $this->createStub(EntityManagerInterface::class), $limiter, $pseudoLimiter, new SignUpTargetPath(new RequestStack(), $security ?? $this->createStub(Security::class)));
-        $controller->setContainer($this->createContainer(['security.csrf.token_manager' => $this->createCsrfTokenManager($csrfValid), 'security.authorization_checker' => $this->createAuthorizationChecker(false), 'request_stack' => $requestStack ?? new RequestStack()]));
+        $controller = new ChildLoginController($loader, $this->createStub(LocalizedRouteNegotiator::class), $localizedUrl, new SiteLocales(['fr', 'en'], 'fr'), $security ?? $this->createStub(Security::class), $hasher, $this->createStub(EntityManagerInterface::class), $limiter, $pseudoLimiter, new SignUpTargetPath(new RequestStack(), $security ?? $this->createStub(Security::class)), new ChildLoginState(new RequestStack()));
+        $controller->setContainer($this->createContainer(['security.csrf.token_manager' => $this->createCsrfTokenManager($csrfValid), 'security.authorization_checker' => $this->createAuthorizationChecker(false), 'request_stack' => $requestStack ?? new RequestStack(), 'router' => $this->createRouter('/login')]));
 
         return $controller;
     }

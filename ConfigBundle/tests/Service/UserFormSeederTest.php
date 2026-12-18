@@ -10,6 +10,7 @@
 
 namespace c975L\ConfigBundle\Tests\Service;
 
+use c975L\ConfigBundle\Service\ChildRecoveryMailer;
 use c975L\ConfigBundle\Service\EmailVerifier;
 use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\UiBundle\Entity\EmailBlock;
@@ -81,6 +82,17 @@ class UserFormSeederTest extends TestCase
                     }
                 }
             }
+        }
+    }
+
+    // A child's lost pseudo mailed to the parent: the pseudos and the way to the profiles stay placeholders in every language
+    public function testTheChildRecoveryEmailNamesThePseudosAndTheProfiles(): void
+    {
+        $persisted = [];
+
+        foreach ($this->createSeeder($persisted)->getEmailTemplates()[ChildRecoveryMailer::EMAIL_TEMPLATE] as $locale => $blocks) {
+            $this->assertStringContainsString('{{ pseudos }}', (string) $blocks[1][3], $locale);
+            $this->assertSame('{{ children_url }}', $blocks[3][5], $locale);
         }
     }
 

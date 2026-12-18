@@ -68,7 +68,8 @@
         "twig/extra-bundle": "^3.29",
         "twig/intl-extra": "^3.26",
         "twig/twig": "^3.21",
-        "vich/uploader-bundle": "^3.0"
+        "vich/uploader-bundle": "^3.0",
+        "web-auth/webauthn-lib": "^5.3"
     },
     "require-dev": {
         "chrome-php/chrome": "^1.16",
