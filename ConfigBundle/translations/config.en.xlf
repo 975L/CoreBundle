@@ -3478,10 +3478,6 @@
                 <source>text.child_profile_created</source>
                 <target>A child profile "%pseudo%" has just been created by the account %email%.</target>
             </trans-unit>
-            <trans-unit id="dYalWsn">
-                <source>text.child_sign_up_steps</source>
-                <target>Signing up your child takes three steps: 1. create your account below, 2. confirm your address from the email you receive, 3. sign in, you land on the creation of your child's profile.</target>
-            </trans-unit>
             <trans-unit id="wm4sYq4">
                 <source>text.children_intro</source>
                 <target>A child under 15 does not open an account: you create their profile, with a pseudo and a password you choose, and they sign in on their own from the kids' sign-in. What they do on the site stays attached to your account.</target>

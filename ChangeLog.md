@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.120.1
+
+One sign-up form, whether a parent comes from the children's door or not
+
+- `config_child_sign_up` no longer adding the three steps above the sign-up form (18/12/2026)
+
 ## v1.120.0
 
 Summary mailed to the parent on a child's profile, site notified

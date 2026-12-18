@@ -356,7 +356,7 @@ template to the parent, pseudo and children's sign-in, never the password; `User
 the link for the address it was sent to only.
 `ChildLoginController` (`config_child_login`, `/kid-sign-in`) checks CSRF, consumes `c975l_child_login`
 (pseudo + IP) and `c975l_child_login_pseudo` (pseudo alone) through a `CompoundLimiter` reset on success, checks the hash, then calls `Security::login($child, 'form_login', badges: [RememberMeBadge])`.
-`config_child_sign_up` tells a parent the three steps (`text.child_sign_up_steps` flash) and keeps the profiles
+`config_child_sign_up` sends a parent to the members' sign-up form, unchanged, and keeps the profiles
 through `SignUpTargetPath`, which `EmailVerifier::sendEmailConfirmation()` carries in the signed link (`next`) and
 `handleEmailConfirmation()` keeps again, so signing in lands there whichever device opens the link.
 `ChildUserProviderPass` decorates every `security.user.provider.concrete.*` built from

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-18",
+        "description": [
+            {
+                "en": "A parent creating their account from the children's sign-in page now sees the same sign-up form as everyone else.",
+                "fr": "Un parent qui crée son compte depuis la page de connexion des enfants voit désormais le même formulaire d'inscription que tout le monde.",
+                "es": "Un padre o una madre que crea su cuenta desde la página de acceso de los niños ve ahora el mismo formulario de registro que todo el mundo."
+            }
+        ]
+    },
+    {
         "date": "2026-12-17",
         "description": [
             {

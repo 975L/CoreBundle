@@ -36,15 +36,14 @@ use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The children's door run on its own, the child's profile, the password check and the sign-in stubbed
 class ChildLoginControllerTest extends TestCase
 {
     use ControllerContainerTestTrait;
 
-    // A parent arriving from the children's door is told the three steps, then sent to the sign-up form with the profiles kept as the page signing in lands on
-    public function testSignUpTellsTheStepsAndKeepsTheProfilesForTheSignIn(): void
+    // A parent arriving from the children's door is sent to the same sign-up form as every member, with the profiles kept as the page signing in lands on
+    public function testSignUpKeepsTheProfilesForTheSignInWithoutABanner(): void
     {
         [$requestStack, $session] = $this->createRequestStackWithSession();
         $formUrl = $this->createStub(FormUrlExtension::class);
@@ -54,7 +53,7 @@ class ChildLoginControllerTest extends TestCase
 
         $this->assertSame('/register', $response->headers->get('Location'));
         $this->assertSame('/kid-sign-in', $session->get('_security.main.target_path'));
-        $this->assertSame(['text.child_sign_up_steps'], $session->getFlashBag()->get('info'));
+        $this->assertSame([], $session->getFlashBag()->get('info'));
     }
 
     // The right pseudo and password sign the child in, kept signed in on the device, and date the sign-in
@@ -135,8 +134,6 @@ class ChildLoginControllerTest extends TestCase
     // The controller over the profile found, the password "right" alone valid
     private function controller(?Child $child, bool $enabled = true, bool $csrfValid = true, ?Security $security = null, int $limit = 5, int $pseudoLimit = 25, ?RequestStack $requestStack = null): ChildLoginController
     {
-        $translator = $this->createStub(TranslatorInterface::class);
-        $translator->method('trans')->willReturnCallback(static fn (string $id): string => $id);
         $loader = $this->createStub(ChildProfileLoader::class);
         $loader->method('isEnabled')->willReturn($enabled);
         $loader->method('byPseudo')->willReturn($child);
@@ -147,7 +144,7 @@ class ChildLoginControllerTest extends TestCase
         $limiter = new RateLimiterFactory(['id' => 'child', 'policy' => 'sliding_window', 'limit' => $limit, 'interval' => '15 minutes'], new InMemoryStorage());
         $pseudoLimiter = new RateLimiterFactory(['id' => 'child_pseudo', 'policy' => 'sliding_window', 'limit' => $pseudoLimit, 'interval' => '15 minutes'], new InMemoryStorage());
 
-        $controller = new ChildLoginController($loader, $this->createStub(LocalizedRouteNegotiator::class), $localizedUrl, new SiteLocales(['fr', 'en'], 'fr'), $security ?? $this->createStub(Security::class), $hasher, $this->createStub(EntityManagerInterface::class), $limiter, $pseudoLimiter, new SignUpTargetPath(new RequestStack(), $security ?? $this->createStub(Security::class)), $translator);
+        $controller = new ChildLoginController($loader, $this->createStub(LocalizedRouteNegotiator::class), $localizedUrl, new SiteLocales(['fr', 'en'], 'fr'), $security ?? $this->createStub(Security::class), $hasher, $this->createStub(EntityManagerInterface::class), $limiter, $pseudoLimiter, new SignUpTargetPath(new RequestStack(), $security ?? $this->createStub(Security::class)));
         $controller->setContainer($this->createContainer(['security.csrf.token_manager' => $this->createCsrfTokenManager($csrfValid), 'security.authorization_checker' => $this->createAuthorizationChecker(false), 'request_stack' => $requestStack ?? new RequestStack()]));
 
         return $controller;

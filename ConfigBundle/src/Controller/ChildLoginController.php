@@ -33,7 +33,6 @@ use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthentication
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The children's door: a child signs in alone with the pseudo and the password of the profile a parent created, kept signed in on their device; a parent arriving here creates their account and lands on the profiles. No custom authenticator, as for "Sign in with Google": the password is checked here, the attempts counted per pseudo and address (c975l_child_login) and per pseudo alone (c975l_child_login_pseudo), then the child signed in through Security::login(), which runs the firewall's own user checker, remember-me and success handler
 class ChildLoginController extends AbstractController
@@ -58,7 +57,6 @@ class ChildLoginController extends AbstractController
         #[Autowire(service: 'limiter.c975l_child_login_pseudo')]
         private readonly RateLimiterFactoryInterface $childPseudoLimiter,
         private readonly SignUpTargetPath $signUpTargetPath,
-        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -80,7 +78,7 @@ class ChildLoginController extends AbstractController
         ]));
     }
 
-    // The parent's way in from the children's door: the profiles kept as the page after sign-in (see SignUpTargetPath), the three steps told, then the sign-up form, a member already signed in going straight to them
+    // The parent's way in from the children's door: the profiles kept as the page after sign-in (see SignUpTargetPath), then the same sign-up form as every member, a member already signed in going straight to them
     #[Route('/{_locale}/account/children/sign-up', name: 'config_child_sign_up_localized', requirements: ['_locale' => '%c975l_config.locales_pattern%'], methods: ['GET'])]
     #[Route('/account/children/sign-up', name: 'config_child_sign_up', methods: ['GET'])]
     public function signUp(Request $request, FormUrlExtension $formUrl): Response
@@ -92,9 +90,6 @@ class ChildLoginController extends AbstractController
         }
 
         $this->signUpTargetPath->keep($request, $children);
-
-        // The three steps told before the first, the parent reading next a form every member signs up with
-        $this->addFlash('info', $this->translator->trans('text.child_sign_up_steps', [], 'config'));
 
         return $this->redirect($formUrl->getFormUrl('register'), Response::HTTP_SEE_OTHER);
     }

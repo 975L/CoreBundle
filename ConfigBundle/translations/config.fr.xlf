@@ -3478,10 +3478,6 @@
                 <source>text.child_profile_created</source>
                 <target>Un profil enfant « %pseudo% » vient d'être créé par le compte %email%.</target>
             </trans-unit>
-            <trans-unit id="dYalWsn">
-                <source>text.child_sign_up_steps</source>
-                <target>Inscrire votre enfant se fait en trois étapes : 1. créez votre compte ci-dessous, 2. confirmez votre adresse depuis l'e-mail reçu, 3. connectez-vous, vous arrivez sur la création du profil de votre enfant.</target>
-            </trans-unit>
             <trans-unit id="wm4sYq4">
                 <source>text.children_intro</source>
                 <target>Un enfant de moins de 15 ans ne crée pas de compte : vous créez son profil, avec un pseudo et un mot de passe que vous choisissez, et il se connecte seul depuis la connexion des enfants. Ce qu'il fait sur le site reste rattaché à votre compte.</target>
