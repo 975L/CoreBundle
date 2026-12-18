@@ -23,6 +23,8 @@ use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 
 // What findLatestPerUrlAndKindIn() answers for: the row a run reads back for each (url, kind) of a whole batch of urls, in one query (see ExternalLinkCheckSchedule)
 class HealthCheckResultRepositoryTest extends TestCase
@@ -78,7 +80,7 @@ class HealthCheckResultRepositoryTest extends TestCase
 
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($entityManager);
-        $counts = new HealthCheckResultRepository($registry)->countLatestUnacknowledgedPerStatus();
+        $counts = new HealthCheckResultRepository($registry, $this->cache())->countLatestUnacknowledgedPerStatus();
 
         $this->assertSame([HealthCheckResult::STATUS_ERROR, HealthCheckResult::STATUS_WARNING], array_keys($counts));
         $this->assertSame(1, $counts[HealthCheckResult::STATUS_ERROR]['count']);
@@ -103,7 +105,7 @@ class HealthCheckResultRepositoryTest extends TestCase
 
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($entityManager);
-        $repository = new HealthCheckResultRepository($registry);
+        $repository = new HealthCheckResultRepository($registry, $this->cache());
 
         $this->assertSame([$headers, $latest], $repository->findLatestByUrl('/a'));
         $this->assertSame([], $repository->findLatestByUrl('/c'));
@@ -128,7 +130,7 @@ class HealthCheckResultRepositoryTest extends TestCase
 
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($entityManager);
-        $repository = new HealthCheckResultRepository($registry);
+        $repository = new HealthCheckResultRepository($registry, $this->cache());
 
         $this->assertSame([
             'dates' => ['2026-07-01', '2026-08-25'],
@@ -144,7 +146,34 @@ class HealthCheckResultRepositoryTest extends TestCase
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($this->createEntityManager());
 
-        $this->assertSame([], new HealthCheckResultRepository($registry)->findStatusCountsByDate()['dates']);
+        $this->assertSame([], new HealthCheckResultRepository($registry, $this->cache())->findStatusCountsByDate()['dates']);
+    }
+
+    // The trend is read once from the database, then again after a bulk delete that took rows away
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindStatusCountsByDateIsCachedUntilABulkDelete(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $entityManager->persist($this->row('/a', 'urls-site', '2026-07-01'));
+        $entityManager->persist($this->row('/b', 'urls-site', '2026-08-25'));
+        $entityManager->flush();
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = new HealthCheckResultRepository($registry, $this->cache());
+
+        $this->assertSame(['2026-07-01', '2026-08-25'], $repository->findStatusCountsByDate()['dates']);
+        $entityManager->persist($this->row('/c', 'files-ui', '2026-08-26'));
+        $entityManager->flush();
+        $this->assertSame(['2026-07-01', '2026-08-25'], $repository->findStatusCountsByDate()['dates']);
+
+        $this->assertSame(0, $repository->deleteOlderThan(new \DateTimeImmutable('2026-01-01')));
+        $this->assertSame(['2026-07-01', '2026-08-25'], $repository->findStatusCountsByDate()['dates']);
+
+        $this->assertSame(1, $repository->deleteOlderThan(new \DateTimeImmutable('2026-08-01')));
+        $this->assertSame(['2026-08-25', '2026-08-26'], $repository->findStatusCountsByDate()['dates']);
+
+        $this->assertSame(1, $repository->deleteByKindNotInUrls('files-ui', []));
+        $this->assertSame(['2026-08-25'], $repository->findStatusCountsByDate()['dates']);
     }
 
     public function testFindLatestPerUrlAndKindInQueriesNothingOnAnEmptyList(): void
@@ -153,6 +182,12 @@ class HealthCheckResultRepositoryTest extends TestCase
         $repository->expects($this->never())->method('createQueryBuilder');
 
         $this->assertSame([], $repository->findLatestPerUrlAndKindIn([]));
+    }
+
+    // A taggable cache living as long as the test
+    private function cache(): TagAwareAdapter
+    {
+        return new TagAwareAdapter(new ArrayAdapter());
     }
 
     // An in-memory SQLite database holding the health check table alone

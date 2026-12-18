@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.122.2
+
+Health check trend chart cached
+
+- Health check trend chart cached until a check is recorded or purged (18/12/2026)
+
 ## v1.122.1
 
 Sign-in by fingerprint in the privacy policy

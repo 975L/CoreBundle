@@ -25,7 +25,7 @@ class CodeRulesTest extends CodeRulesTestCase
         return 'c975L\ConfigBundle';
     }
 
-    // Bulk queries on tables no cached fragment reads: logs, tokens, queues and accounts, all read live
+    // Bulk queries on tables no cached fragment reads (logs, tokens, queues and accounts, all read live), or invalidating through a helper the rule does not follow
     protected function allowed(): array
     {
         return [
@@ -39,8 +39,8 @@ class CodeRulesTest extends CodeRulesTestCase
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteExpiredCodes' => 'App tokens are read live at each authentication, never cached',
                 'c975L\ConfigBundle\Repository\ChildRepository::handOver' => 'Children\'s profiles are account data, read live by their parents\' pages and at each sign-in, never cached',
                 'c975L\ConfigBundle\Repository\ChildRepository::removeForParent' => 'Children\'s profiles are account data, read live by their parents\' pages and at each sign-in, never cached',
-                'c975L\ConfigBundle\Repository\HealthCheckResultRepository::deleteOlderThan' => 'Health check rows are read live by the dashboard and the status report, never cached',
-                'c975L\ConfigBundle\Repository\HealthCheckResultRepository::deleteByKindNotInUrls' => 'Health check rows are read live by the dashboard and the status report, never cached',
+                'c975L\ConfigBundle\Repository\HealthCheckResultRepository::deleteOlderThan' => 'Invalidates through deleteInBulk(), which the rule does not follow',
+                'c975L\ConfigBundle\Repository\HealthCheckResultRepository::deleteByKindNotInUrls' => 'Invalidates through deleteInBulk(), which the rule does not follow',
                 'c975L\ConfigBundle\Repository\NotFoundRepository::record' => 'The 404 log is read live by its back-office list, never cached (RedirectSubscriber caches the redirects, not this table)',
                 'c975L\ConfigBundle\Repository\NotFoundRepository::purgeOlderThan' => 'The 404 log is read live by its back-office list, never cached (RedirectSubscriber caches the redirects, not this table)',
                 'c975L\ConfigBundle\Repository\NotFoundRepository::deleteByPaths' => 'The 404 log is read live by its back-office list, never cached (RedirectSubscriber caches the redirects, not this table)',

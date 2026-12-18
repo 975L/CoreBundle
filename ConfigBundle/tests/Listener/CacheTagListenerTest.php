@@ -11,10 +11,12 @@
 namespace c975L\ConfigBundle\Tests\Listener;
 
 use c975L\ConfigBundle\Entity\Config;
+use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Entity\Redirect;
 use c975L\ConfigBundle\Entity\UrlMetadata;
 use c975L\ConfigBundle\EventSubscriber\RedirectSubscriber;
 use c975L\ConfigBundle\Listener\CacheTagListener;
+use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\UrlMetadataResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\PostFlushEventArgs;
@@ -83,6 +85,17 @@ class CacheTagListenerTest extends TestCase
 
         $listener = new CacheTagListener($cache);
         $listener->postUpdate(new PostUpdateEventArgs(new Config()->setSlug('site-name'), $this->entityManager()));
+        $listener->postFlush(new PostFlushEventArgs($this->entityManager()));
+    }
+
+    // A check recorded empties the trend chart's counts
+    public function testACheckResultEmptiesTheHealthCheckTag(): void
+    {
+        $cache = $this->createMock(TagAwareCacheInterface::class);
+        $cache->expects($this->once())->method('invalidateTags')->with([HealthCheckResultRepository::CACHE_TAG]);
+
+        $listener = new CacheTagListener($cache);
+        $listener->postPersist(new PostPersistEventArgs(new HealthCheckResult(), $this->entityManager()));
         $listener->postFlush(new PostFlushEventArgs($this->entityManager()));
     }
 

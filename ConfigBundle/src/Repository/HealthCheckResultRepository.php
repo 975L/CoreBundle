@@ -13,15 +13,25 @@ namespace c975L\ConfigBundle\Repository;
 use c975L\ConfigBundle\Entity\HealthCheckResult;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ParameterType;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 /**
  * @extends \Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository<\c975L\ConfigBundle\Entity\HealthCheckResult>
  */
 class HealthCheckResultRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
-    {
+    // The tag of what is cached of this table, emptied by CacheTagListener on a row written through the ORM and here on a bulk delete
+    public const string CACHE_TAG = 'config_health_check_results';
+
+    private const string TREND_CACHE_KEY = 'c975l_health_check_trend_';
+
+    public function __construct(
+        ManagerRegistry $registry,
+        private readonly TagAwareCacheInterface $cache,
+    ) {
         parent::__construct($registry, HealthCheckResult::class);
     }
 
@@ -182,7 +192,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
                 ->setParameter('keep', $keepIds);
         }
 
-        return (int) $qb->getQuery()->execute();
+        return $this->deleteInBulk($qb);
     }
 
     // Deletes every row of one kind whose url is not in $urls - what an exhaustive provider's run leaves behind (see HealthCheckExhaustiveInterface): a url it no longer returns has nothing left to check, and its last row would otherwise stand as the dashboard's current state for good, the retention purge preserving the latest row of each (url, kind) whatever its age. An empty $urls clears the kind, that being what an exhaustive run returning nothing means. A bulk DQL delete for the same reason as deleteOlderThan(): none of these rows is of any use to the identity map afterwards
@@ -199,7 +209,18 @@ class HealthCheckResultRepository extends ServiceEntityRepository
                 ->setParameter('urls', array_values(array_unique($urls)));
         }
 
-        return (int) $qb->getQuery()->execute();
+        return $this->deleteInBulk($qb);
+    }
+
+    // Runs a bulk delete, which no Doctrine listener sees, and empties the cache when it took rows away
+    private function deleteInBulk(QueryBuilder $qb): int
+    {
+        $deleted = (int) $qb->getQuery()->execute();
+        if ($deleted > 0) {
+            $this->cache->invalidateTags([self::CACHE_TAG]);
+        }
+
+        return $deleted;
     }
 
     // The distinct kinds having recorded at least one row since a given moment - how the Health check page tells how many of a queued run's jobs have landed (see HealthCheckRunProgress), the jobs themselves running in a Messenger worker the web request knows nothing about. A DISTINCT aggregate rather than a hydration: the answer is a handful of strings whatever the number of rows behind them, and this is polled every few seconds
@@ -214,8 +235,18 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getSingleColumnResult();
     }
 
-    // Status counts (ok/warning/error) grouped by calendar day, across every kind/url - the "is our site's health improving or degrading" trend chart on the Health check page (see HealthCheckController), not a per-page breakdown. Capped to the last $maxDates distinct days so the chart stays readable as history accumulates. Aggregated in SQL rather than in PHP: the retention window holds hundreds of thousands of rows, and reading them all exhausted the memory limit
+    // Status counts (ok/warning/error) grouped by calendar day, across every kind/url - the "is our site's health improving or degrading" trend chart on the Health check page (see HealthCheckController), not a per-page breakdown. Capped to the last $maxDates distinct days so the chart stays readable as history accumulates. Aggregated in SQL rather than in PHP: the retention window holds hundreds of thousands of rows, and reading them all exhausted the memory limit. Cached until a check is recorded or removed, the aggregate still taking seconds on such a table
     public function findStatusCountsByDate(int $maxDates = 12): array
+    {
+        return $this->cache->get(self::TREND_CACHE_KEY . $maxDates, function (ItemInterface $item) use ($maxDates): array {
+            $item->tag(self::CACHE_TAG);
+
+            return $this->countStatusesByDate($maxDates);
+        });
+    }
+
+    // The counts findStatusCountsByDate() caches
+    private function countStatusesByDate(int $maxDates): array
     {
         $firstDay = $this->findFirstOfLastDays($maxDates);
         $rows = [];

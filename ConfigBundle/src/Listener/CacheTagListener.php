@@ -10,9 +10,11 @@
 
 namespace c975L\ConfigBundle\Listener;
 
+use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Entity\Redirect;
 use c975L\ConfigBundle\Entity\UrlMetadata;
 use c975L\ConfigBundle\EventSubscriber\RedirectSubscriber;
+use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\UrlMetadataResolver;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostFlushEventArgs;
@@ -22,7 +24,7 @@ use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Empties the tag this bundle caches a table under when one of its rows is written or removed: the url descriptions (UrlMetadataResolver, and every {% cache %} fragment printing them) and the redirects (RedirectSubscriber)
+// Empties the tag this bundle caches a table under when one of its rows is written or removed: the url descriptions (UrlMetadataResolver, and every {% cache %} fragment printing them), the redirects (RedirectSubscriber) and the health check results (HealthCheckResultRepository's trend)
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::postRemove)]
@@ -33,6 +35,7 @@ class CacheTagListener
     private const array TAGS = [
         UrlMetadata::class => UrlMetadataResolver::CACHE_TAG,
         Redirect::class => RedirectSubscriber::CACHE_TAG,
+        HealthCheckResult::class => HealthCheckResultRepository::CACHE_TAG,
     ];
 
     // The per-entity events only collect the tags: UrlMetadataSynchronizer or an import writes many rows in one flush, which would otherwise invalidate the same tag once per row
