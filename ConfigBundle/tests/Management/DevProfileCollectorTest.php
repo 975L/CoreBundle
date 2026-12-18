@@ -221,6 +221,39 @@ class DevProfileCollectorTest extends TestCase
         $this->assertSame('SELECT t0.id FROM site_block t0', $metrics['worstDuplicateQuery']['sql']);
     }
 
+    // Profiler-side tools introspect the server and the schema while the profile is collected, which is no n+1 of the page
+    public function testCollectKeepsTheIntrospectionOutOfTheDuplicateQueryCount(): void
+    {
+        $metrics = $this->createCollector($this->createProfiler($this->createProfile([
+            new DevProfileCollectorTestCollectorFixture('db', ['groupedQueries' => [[
+                ['sql' => 'SELECT DATABASE()', 'count' => 10],
+                ['sql' => 'SELECT c.TABLE_NAME FROM information_schema.COLUMNS c WHERE c.TABLE_SCHEMA = ?', 'count' => 5],
+                ['sql' => "SHOW VARIABLES LIKE 'sql_mode'", 'count' => 3],
+                ['sql' => 'SELECT @@collation_connection AS collation_connection', 'count' => 2],
+                ['sql' => 'SELECT t0.id FROM site_block t0', 'count' => 2],
+            ]]]),
+        ])))->collect('/');
+
+        $this->assertSame(1, $metrics['duplicateQueries']);
+        $this->assertSame('SELECT t0.id FROM site_block t0', $metrics['worstDuplicateQuery']['sql']);
+    }
+
+    // The same introspection is taken back out of the page's query count, whatever the connection it ran on
+    public function testCollectKeepsTheIntrospectionOutOfTheQueryCount(): void
+    {
+        $metrics = $this->createCollector($this->createProfiler($this->createProfile([
+            new DevProfileCollectorTestCollectorFixture('db', [
+                'queryCount' => 6,
+                'queries' => [
+                    'default' => [['sql' => 'SELECT DATABASE()'], ['sql' => 'SELECT t0.id FROM site_block t0'], ['sql' => 'PRAGMA foreign_keys']],
+                    'other' => [['sql' => 'SELECT TABLE_NAME FROM information_schema.STATISTICS'], ['sql' => 'SELECT t0.id FROM site_page t0'], ['sql' => 'SELECT 1']],
+                ],
+            ]),
+        ])))->collect('/');
+
+        $this->assertSame(3, $metrics['queries']);
+    }
+
     // The same deprecation is usually triggered on every call site of the deprecated code
     public function testCollectKeepsOnlyDistinctDeprecationMessages(): void
     {

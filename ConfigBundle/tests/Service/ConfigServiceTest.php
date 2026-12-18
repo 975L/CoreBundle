@@ -16,6 +16,7 @@ use c975L\ConfigBundle\Service\ConfigService;
 use c975L\ConfigBundle\Service\VaultEncryptor;
 use Doctrine\DBAL\Driver\PDO\Exception as PdoException;
 use Doctrine\DBAL\Exception as DBALException;
+use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\MappingException;
@@ -67,6 +68,12 @@ class ConfigServiceTest extends TestCase
         });
 
         return $repository;
+    }
+
+    // The exception DBAL throws on a connection the server closed
+    private function createConnectionLost(): ConnectionLost
+    {
+        return new ConnectionLost(PdoException::new(new \PDOException('MySQL server has gone away')), null);
     }
 
     // Builds a ConfigRepository double whose read fails the way an unmigrated schema does
@@ -281,6 +288,46 @@ class ConfigServiceTest extends TestCase
         $service = $this->createService($repository, logger: $logger);
 
         $this->assertSame(self::DEFAULT_ROLES, $service->loadAll());
+    }
+
+    // A worker left idle finds its connection closed by the server: the second read opens a new one, and nothing is logged
+    public function testLoadAllReadsAgainOnceTheConnectionIsLost(): void
+    {
+        $reads = 0;
+        $repository = $this->createStub(ConfigRepository::class);
+        $repository->method('findAllValues')->willReturnCallback(function () use (&$reads): array {
+            if (1 === ++$reads) {
+                throw $this->createConnectionLost();
+            }
+
+            return $this->rows([$this->createConfig('site-name', 'Example')]);
+        });
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->never())->method('error');
+
+        $service = $this->createService($repository, logger: $logger);
+
+        $this->assertSame('Example', $service->get('site-name'));
+        $this->assertSame(2, $reads);
+    }
+
+    // A server that is really down is read twice, no more, then the configuration is left empty with a single error
+    public function testLoadAllGivesUpWhenTheConnectionIsLostTwice(): void
+    {
+        $reads = 0;
+        $repository = $this->createStub(ConfigRepository::class);
+        $repository->method('findAllValues')->willReturnCallback(function () use (&$reads): array {
+            ++$reads;
+
+            throw $this->createConnectionLost();
+        });
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->once())->method('error');
+
+        $service = $this->createService($repository, logger: $logger);
+
+        $this->assertSame(self::DEFAULT_ROLES, $service->loadAll());
+        $this->assertSame(2, $reads);
     }
 
     // A schema still to be built has no table yet: the configuration is left empty with a notice, never an error

@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.120.3
+
+Idle worker reconnection, dev profile without the profiler's own queries
+
+- `ConfigService::loadAll()` reading a second time on a connection closed by the server (18/12/2026)
+- `c975l:dev-profile:run` leaving server and schema introspection out of the page's queries and n+1 (18/12/2026)
+
 ## v1.120.2
 
 Page health check panel reading its latest rows only

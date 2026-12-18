@@ -37,6 +37,9 @@ class DevProfileCollector
     // A transaction holding none of these wrote nothing - it was opened around reads, or around nothing at all
     private const array WRITE_STATEMENTS = ['INSERT', 'UPDATE', 'DELETE', 'REPLACE'];
 
+    // Server and schema introspection a page never needs, but that profiler-side tools (doctrine-doctor's analyzers, the migrations collector) run while the profile is collected and that the doctrine query log records alongside the page's own - left in, a new version of one of those tools is reported as an n+1 of the page
+    private const array INTROSPECTION_PATTERNS = ['/^SELECT\s+DATABASE\(\)/i', '/^SELECT\s+@@/i', '/^SHOW\s/i', '/^PRAGMA\s/i', '/\binformation_schema\./i'];
+
     public function __construct(
         private readonly KernelInterface $kernel,
         private readonly ?Profiler $profiler,
@@ -121,9 +124,10 @@ class DevProfileCollector
     private function readCollectors(Profile $profile): array
     {
         $totals = $this->read($profile, 'cache', 'getTotals', []);
+        $queriesByConnection = $this->read($profile, 'db', 'getQueries', []);
 
         return [
-            'queries' => $this->read($profile, 'db', 'getQueryCount', 0),
+            'queries' => max(0, $this->read($profile, 'db', 'getQueryCount', 0) - $this->countIntrospection($queriesByConnection)),
             'queryTime' => round((float) $this->read($profile, 'db', 'getTime', 0.0), 1),
             'deprecations' => $this->read($profile, 'logger', 'countDeprecations', 0),
             'logErrors' => $this->read($profile, 'logger', 'countErrors', 0),
@@ -140,7 +144,7 @@ class DevProfileCollector
             'duration' => round((float) $this->read($profile, 'time', 'getDuration', 0.0), 1),
             'memory' => $this->read($profile, 'memory', 'getMemory', 0),
         ] + $this->readDuplicateQueries($this->read($profile, 'db', 'getGroupedQueries', []))
-          + $this->readTransactions($this->read($profile, 'db', 'getQueries', []));
+          + $this->readTransactions($queriesByConnection);
     }
 
     // Profile::getCollector() only ever promises a DataCollectorInterface, every accessor read above belonging to a concrete collector shipped by an optional package (doctrine-bundle, twig-bridge, symfony/http-client...). Going through method_exists() rather than type-hinting those classes keeps ConfigBundle from requiring any of them, and keeps a version of one of them that renamed an accessor from fataling the whole run
@@ -165,8 +169,8 @@ class DevProfileCollector
             foreach ($queries as $query) {
                 $count = $query['count'] ?? 1;
                 $sql = (string) ($query['sql'] ?? '');
-                // Transactions are counted on their own (see readTransactions()), and repeating a transaction is not what an n+1 means
-                if ($count < 2 || $this->isTransactionStatement($sql)) {
+                // Transactions are counted on their own (see readTransactions()), and neither a repeated transaction nor the profiler's own introspection is what an n+1 means
+                if ($count < 2 || $this->isTransactionStatement($sql) || $this->isIntrospection($sql)) {
                     continue;
                 }
 
@@ -213,6 +217,26 @@ class DevProfileCollector
         }
 
         return ['transactions' => $transactions, 'emptyTransactions' => $empty];
+    }
+
+    // The profiler-side introspection queries, taken back out of the page's query count
+    private function countIntrospection(array $queriesByConnection): int
+    {
+        $count = 0;
+        foreach ($queriesByConnection as $queries) {
+            foreach ($queries as $query) {
+                $count += $this->isIntrospection((string) ($query['sql'] ?? '')) ? 1 : 0;
+            }
+        }
+
+        return $count;
+    }
+
+    private function isIntrospection(string $sql): bool
+    {
+        $sql = trim($sql);
+
+        return array_any(self::INTROSPECTION_PATTERNS, fn ($pattern) => 1 === preg_match($pattern, $sql));
     }
 
     private function isTransactionStatement(string $sql): bool
