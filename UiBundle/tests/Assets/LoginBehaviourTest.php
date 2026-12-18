@@ -19,7 +19,7 @@ class LoginBehaviourTest extends JsCase
 {
     private const string BUTTON = '<form><input type="hidden" data-passkey-capable></form>
         <div hidden data-controller="ui-passkey" data-ui-passkey-options-url-value="/options" data-ui-passkey-url-value="/send" data-ui-passkey-token-value="token"
-            data-ui-passkey-adding-value="%s" data-ui-passkey-error-label-value="failed" data-ui-passkey-known-label-value="known">
+            data-ui-passkey-adding-value="%s" data-ui-passkey-error-label-value="failed" data-ui-passkey-known-label-value="known" data-ui-passkey-unknown-label-value="unknown">
             <button type="button" data-action="ui-passkey#run" data-ui-passkey-target="button">Go</button><p data-ui-passkey-target="status"></p>
         </div>';
 
@@ -84,6 +84,15 @@ class LoginBehaviourTest extends JsCase
         $this->assertSame('known', $state['known']);
         $this->assertSame('', $state['closed']);
         $this->assertSame('failed', $state['broken']);
+    }
+
+    // A device never added answers as a closed window does: signing in says where to add it rather than nothing, the button back
+    public function testSigningInOnADeviceNeverAddedSaysSo(): void
+    {
+        $state = $this->passkey('await tick(); window.__device = async () => { throw new DOMException("", "NotAllowedError"); }; root.querySelector("button").click(); await tick(); await tick(); ' . self::STATE . ' return state;');
+
+        $this->assertSame('unknown', $state['said']);
+        $this->assertFalse($state['disabled']);
     }
 
     // The side picked is kept for the next visit

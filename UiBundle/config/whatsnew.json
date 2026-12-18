@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-18",
+        "description": [
+            {
+                "en": "Where sign-in by fingerprint or face is on, the privacy policy now says what the site keeps of a device, and says nothing of it otherwise.",
+                "fr": "Là où la connexion par empreinte ou visage est activée, la politique de confidentialité dit désormais ce que le site garde d'un appareil, et n'en parle pas sinon.",
+                "es": "Donde la conexión con huella o rostro está activada, la política de privacidad indica ahora lo que el sitio conserva de un dispositivo, y no lo menciona en caso contrario."
+            },
+            {
+                "en": "The button that shows a video or a map now works even when a visitor's ad blocker hides the cookie banner.",
+                "fr": "Le bouton qui affiche une vidéo ou une carte fonctionne désormais même quand le bloqueur de publicité d'un visiteur masque le bandeau des cookies.",
+                "es": "El botón que muestra un vídeo o un mapa funciona ahora incluso cuando el bloqueador de anuncios de un visitante oculta el aviso de cookies."
+            }
+        ]
+    },
+    {
         "date": "2026-12-17",
         "description": [
             {

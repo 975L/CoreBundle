@@ -3630,6 +3630,10 @@
                 <source>text.passkey_last_use</source>
                 <target>- última conexión el %date%</target>
             </trans-unit>
+            <trans-unit id="4Qsj5j8">
+                <source>text.passkey_not_added</source>
+                <target>¿Aún no está activado en este dispositivo? Inicie sesión de otra forma y active la huella o el rostro desde su cuenta.</target>
+            </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
                 <target>La próxima vez se conecta con un gesto en este dispositivo, sin escribir nada. Su huella y su rostro nunca salen del dispositivo.</target>

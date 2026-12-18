@@ -197,6 +197,17 @@ class LegalModelTemplatesTest extends TestCase
         }
     }
 
+    // What the site keeps of a device signing in by fingerprint is said as soon as it offers it, and never on a site that does not
+    public function testThePasskeysAreDescribedOnlyWhereTheyAreOffered(): void
+    {
+        foreach (self::LOCALES as $locale) {
+            $template = sprintf('@c975LUi/models/france/privacy-policy.%s.html.twig', $locale);
+
+            $this->assertStringContainsString('data-legal-id="passkeys"', $this->twig()->render($template, ['latestUpdate' => '2026-01-01']));
+            $this->assertStringNotContainsString('data-legal-id="passkeys"', $this->twig(passkeys: false)->render($template, ['latestUpdate' => '2026-01-01']));
+        }
+    }
+
     // The legal notice block is cached whoever renders it first: a member's view would list the pages kept for members to every anonymous visitor after them
     public function testTheLegalNoticeListsOnlyPublicPages(): void
     {
@@ -222,7 +233,7 @@ class LegalModelTemplatesTest extends TestCase
     }
 
     // The models' own Twig environment, with the handful of things they call that come from the app stubbed down to what the markup needs
-    private function twig(array $captchaProvider = self::PROVIDERS['captcha'], array $legalPages = [], array $map = ['provider' => 'google', 'usable' => true]): Environment
+    private function twig(array $captchaProvider = self::PROVIDERS['captcha'], array $legalPages = [], array $map = ['provider' => 'google', 'usable' => true], bool $passkeys = true): Environment
     {
         $placeholders = $this->placeholders();
 
@@ -241,6 +252,7 @@ class LegalModelTemplatesTest extends TestCase
         $twig->addFunction(new TwigFunction('analytics_provider', static fn (): array => self::PROVIDERS['analytics']));
         $twig->addFunction(new TwigFunction('age_verification_provider', static fn (): array => self::PROVIDERS['age-verification']));
         $twig->addFunction(new TwigFunction('oauth_login_providers', static fn (): array => [['name' => 'Google']]));
+        $twig->addFunction(new TwigFunction('passkeys_enabled', static fn (): bool => $passkeys));
         $twig->addFunction(new TwigFunction('ui_map_settings', static fn (): array => $map));
         $twig->addFunction(new TwigFunction('site_legal_pages', static fn (): array => $legalPages));
         $twig->addFunction(new TwigFunction('path', static fn (): string => '/'));

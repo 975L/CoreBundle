@@ -3630,6 +3630,10 @@
                 <source>text.passkey_last_use</source>
                 <target>- dernière connexion le %date%</target>
             </trans-unit>
+            <trans-unit id="4Qsj5j8">
+                <source>text.passkey_not_added</source>
+                <target>Pas encore activé sur cet appareil ? Connectez-vous autrement, puis activez l'empreinte ou le visage depuis votre compte.</target>
+            </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
                 <target>La prochaine fois, vous vous connectez d'un geste sur cet appareil, sans rien retaper. Votre empreinte et votre visage ne quittent jamais l'appareil.</target>

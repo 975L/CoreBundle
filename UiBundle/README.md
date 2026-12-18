@@ -2090,6 +2090,9 @@ route or a form, none of which would answer: the login page exists everywhere fo
 register form is seeded everywhere by `c975l:user:create`, and accounts outlive a closed registration. Only the
 `User` entity would really answer, and it lives in the site's own scaffold, out of a bundle's reach.
 
+The privacy policy also describes the sign-in by fingerprint or face (`data-legal-id="passkeys"`) as soon as
+`login-passkeys` is on, and says nothing of it otherwise.
+
 A rendered model is cached like any block, so `LegalPlaceholderCacheListener` drops it whenever an entry it reads changes: the placeholders, `site-has-accounts`, the site search entries, and every entry of the connectors the policies name (`captcha-*`, `analytics-*`, `age-verification-*`, `ui-map-*`, `login-*`). The legal notice lists the public legal pages only (`site_legal_pages()` filtered on `membersOnly`), whoever renders it first.
 
 **Feel free to contribute translations or add templates for other countries.**
@@ -2722,10 +2725,12 @@ lays out its own around it — the `title` still reaches the iframe, which is wh
 for the player's name.
 
 It has **no composer dependency on any consent-banner bundle**: it asks `assets/js/consent.js`, the
-consent connector the `map` block shares, which answers whether the page carries a banner (if not, it
-fails open and renders the iframe immediately — a site with no consent banner isn't blocked by this),
+consent connector the `map` block shares, which answers whether the page carries a banner (if not, the
+placeholder asks in place and the accord is kept for the visit),
 whether the `content` category is accepted, accepts it from the placeholder's button, and calls back
-when the choice is known or changes, so the placeholder upgrades to the real iframe live.
+when the choice is known or changes, so the placeholder upgrades to the real iframe live. A banner whose
+script never answers (an ad blocker, a failed load) leaves the button working: the accord is then kept
+in memory, for the page only, and the banner has the last word as soon as it answers.
 
 Its default adapter speaks [`vanilla-cookieconsent`](https://cookieconsent.orestbida.com/) v3, which
 this bundle's own `<twig:c975LUi:Cookie:Consent />` runs (see [Cookie banner](#cookie-banner)): a

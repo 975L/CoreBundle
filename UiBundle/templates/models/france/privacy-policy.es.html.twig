@@ -65,6 +65,15 @@
 			<strong>{{ legal_var('site-name') }}</strong>.
 		</div>
 	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Inicio de sesión con huella o rostro</h2>
+		<div>
+			Si activa la huella digital o el rostro en un dispositivo, conservamos la clave pública que este ha creado, el nombre del dispositivo, la fecha de activación y la del último uso. Su huella y su rostro nunca salen del dispositivo ni llegan a nosotros. Un dispositivo se retira desde su cuenta, y un cambio de contraseña los retira todos.
+		</div>
+	</section>
+	{% endif %}
 	{% endif %}
 
 	{# The providers some features hand data to, each named only when this site uses it - the payment one and the site's own coming from PaymentBundle and from the app's templates/legal/, when they exist. No section at all when none is used #}

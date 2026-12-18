@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.122.1
+
+Sign-in by fingerprint in the privacy policy
+
+- Privacy policy describing what is kept of a device signing in by fingerprint or face, where `login-passkeys` is on (18/12/2026)
+- Sign-in by fingerprint on a device never added telling where to turn it on, instead of nothing (18/12/2026)
+- Consent button of a video or a map working when an ad blocker keeps the cookie banner's script away (18/12/2026)
+
 ## v1.122.0
 
 Native sign-in of the site's mobile app

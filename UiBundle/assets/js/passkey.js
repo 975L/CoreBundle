@@ -37,6 +37,7 @@ export default class extends Controller {
         adding: Boolean,
         errorLabel: String,
         knownLabel: String,
+        unknownLabel: String,
     };
 
     // Hidden until the device says it can, and the password form told so beside it
@@ -123,10 +124,10 @@ export default class extends Controller {
         };
     }
 
-    // Closing the device's own window is no error, and a device already added says so
+    // A browser answers the same for its window closed and for a device never added: signing in says where to add it, adding says nothing, and a device already added says so
     reason(error) {
         if (["NotAllowedError", "AbortError"].includes(error.name)) {
-            return "";
+            return this.addingValue ? "" : this.unknownLabelValue;
         }
 
         return "InvalidStateError" === error.name ? this.knownLabelValue : error.said ?? this.errorLabelValue;

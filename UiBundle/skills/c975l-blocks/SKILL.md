@@ -443,7 +443,8 @@ in `map.js` nor in a template.** Google writes cookies and is billed per load, s
 `content` consent category as `video_iframe`; OpenStreetMap's tiles write none and are never gated.
 Both embeds ask **`assets/js/consent.js`**, the consent connector (vanilla-cookieconsent by default, a
 site's own banner through `window.c975lConsentAdapter`): never `window.CookieConsent` from an embed.
-A page with no banner still asks: `consent.js` keeps the accord given in place for the visit.
+A page with no banner still asks: `consent.js` keeps the accord given in place for the visit. A banner
+whose script is blocked keeps the button working too, the accord held in memory for the page only.
 The map block is cached under `MapCacheTagProvider::CACHE_TAG` (invalidated on any `ui-map-` entry by
 `MapSettingsCacheListener`), so it never carries who is looking: the editor's diagnostic sentences come
 from the layout's `components/Map/_diagnostic.html.twig` (`ui_map_diagnostic()`), read by `map.js`.

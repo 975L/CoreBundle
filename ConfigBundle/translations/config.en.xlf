@@ -3630,6 +3630,10 @@
                 <source>text.passkey_last_use</source>
                 <target>- last sign-in on %date%</target>
             </trans-unit>
+            <trans-unit id="4Qsj5j8">
+                <source>text.passkey_not_added</source>
+                <target>Not turned on for this device yet? Sign in another way, then turn on the fingerprint or face from your account.</target>
+            </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
                 <target>Next time, you sign in with one touch on this device, typing nothing. Your fingerprint and your face never leave the device.</target>

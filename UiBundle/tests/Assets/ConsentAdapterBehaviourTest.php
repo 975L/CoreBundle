@@ -90,6 +90,34 @@ class ConsentAdapterBehaviourTest extends JsCase
         $this->assertSame(['banner' => true, 'ready' => false, 'accepted' => false, 'later' => true], $state);
     }
 
+    // An ad blocker keeping the banner's script away leaves the in-place button working, for the page only, and the banner has the last word once it answers
+    public function testAnAccordGivenWithTheBannerScriptBlockedIsHeard(): void
+    {
+        // A category of its own: the module, and the accords it holds in memory, outlive a test
+        $state = $this->observe(
+            '<div data-controller="cookie-consent"></div>',
+            [],
+            'const consent = mod.consent;
+             delete window.CookieConsent;
+             sessionStorage.removeItem("c975l-consent-blocked");
+             let heard = 0;
+             const stop = consent.onChange(() => { heard += 1; });
+             const before = consent.isAccepted("blocked");
+             consent.accept("blocked");
+             stop();
+             const after = consent.isAccepted("blocked");
+             const kept = sessionStorage.getItem("c975l-consent-blocked");
+             window.CookieConsent = { acceptedCategory: () => false };
+             const refused = consent.isAccepted("blocked");
+             delete window.CookieConsent;
+
+             return { before, after, kept, heard, refused };',
+            ['modules' => ['consent' => 'consent']],
+        );
+
+        $this->assertSame(['before' => false, 'after' => true, 'kept' => null, 'heard' => 1, 'refused' => false], $state, 'The accept button does nothing once an ad blocker has kept the banner away.');
+    }
+
     // Accepting one category keeps the ones the visitor had already accepted in the banner, vanilla-cookieconsent replacing the set with whatever it is given
     public function testAcceptingACategoryKeepsTheOthersAccepted(): void
     {

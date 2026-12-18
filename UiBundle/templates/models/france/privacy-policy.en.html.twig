@@ -65,6 +65,15 @@
 			<strong>{{ legal_var('site-name') }}</strong>.
 		</div>
 	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Sign-in with a fingerprint or a face</h2>
+		<div>
+			If you turn on the fingerprint or the face on a device, we keep the public key it created, the name of the device, the date it was turned on and the date it was last used. Your fingerprint and your face never leave the device and never reach us. A device can be removed from your account, and a change of password removes them all.
+		</div>
+	</section>
+	{% endif %}
 	{% endif %}
 
 	{# The providers some features hand data to, each named only when this site uses it - the payment one and the site's own coming from PaymentBundle and from the app's templates/legal/, when they exist. No section at all when none is used #}

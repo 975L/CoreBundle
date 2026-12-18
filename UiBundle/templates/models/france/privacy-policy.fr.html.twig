@@ -65,6 +65,15 @@
 			<strong>{{ legal_var('site-name') }}</strong>.
 		</div>
 	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Connexion par empreinte ou visage</h2>
+		<div>
+			Si vous activez l'empreinte digitale ou le visage sur un appareil, nous conservons la clé publique qu'il a créée, le nom de l'appareil, la date d'activation et celle du dernier usage. Votre empreinte et votre visage ne quittent jamais l'appareil et ne nous parviennent pas. Un appareil se retire depuis votre compte, et un changement de mot de passe les retire tous.
+		</div>
+	</section>
+	{% endif %}
 	{% endif %}
 
 	{# The providers some features hand data to, each named only when this site uses it - the payment one and the site's own coming from PaymentBundle and from the app's templates/legal/, when they exist. No section at all when none is used #}

@@ -14,7 +14,8 @@ const BANNER_SELECTOR = '[data-controller~="cookie-consent"], [data-controller~=
 // vanilla-cookieconsent v3 (https://cookieconsent.orestbida.com/): its window.CookieConsent global and its cc:onConsent/cc:onChange events, the first one fired on every load once the choice is known
 const VANILLA = {
     present: () => null !== document.querySelector(BANNER_SELECTOR),
-    ready: () => Boolean(window.CookieConsent),
+    // An adapter answering for itself without a ready() of its own is taken as there
+    ready: () => Boolean(window.CookieConsent || window.c975lConsentAdapter?.accepted),
     accepted: (category) => Boolean(window.CookieConsent?.acceptedCategory(category)),
     // A single category given to acceptCategory() replaces the accepted set, so the ones already accepted are passed along; before the banner's script has set its global, a click is a no-op rather than a thrown error
     accept: (category) => {
@@ -29,6 +30,10 @@ const adapter = () => ({ ...VANILLA, ...(window.c975lConsentAdapter ?? {}) });
 // A page with no banner still asks before loading a third party: the accord is kept for the visit in sessionStorage, in memory only where storage is refused, and told through this event
 const LOCAL_EVENT = "c975l:consent";
 const localAccords = new Set();
+
+// The accord given while the banner's script has not answered - blocked by an ad blocker, failed or still loading. In memory only: kept any longer, it would load a third party before a refusal given in the banner since is known
+const pendingAccords = new Set();
+
 const storageKey = (category) => `c975l-consent-${category}`;
 
 // The accord given on a page with no banner, read back from the visit's storage
@@ -62,12 +67,24 @@ export function isReady() {
 }
 
 export function isAccepted(category) {
-    return hasBanner() ? adapter().accepted(category) : localAccepted(category);
+    if (!hasBanner()) {
+        return localAccepted(category);
+    }
+
+    return isReady() ? adapter().accepted(category) : pendingAccords.has(category);
 }
 
 export function accept(category) {
     if (!hasBanner()) {
         localAccept(category);
+
+        return;
+    }
+
+    // Nobody to pass the accord to: the click is an accord all the same, and a button doing nothing is what an ad blocker otherwise leaves
+    if (!isReady()) {
+        pendingAccords.add(category);
+        window.dispatchEvent(new Event(LOCAL_EVENT));
 
         return;
     }
