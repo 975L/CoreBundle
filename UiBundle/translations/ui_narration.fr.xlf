@@ -468,15 +468,15 @@
             </trans-unit>
             <trans-unit id="dA7AGPs">
                 <source>narration.guided_step_ui_pwa_play_store_entry</source>
-                <target>Cliquez sur le crayon de l'entrée « Paquet de l'application Android ».</target>
+                <target>Cliquez sur le crayon de l'entrée « Nom de paquet de l'application Android ».</target>
             </trans-unit>
             <trans-unit id="o8fR4PZ">
                 <source>narration.guided_step_ui_pwa_play_store_fingerprint</source>
-                <target>Faites de même pour l'empreinte, que la Play Console affiche sous Intégrité de l'application.</target>
+                <target>Faites de même pour les empreintes, une par ligne, que la Play Console affiche sous Intégrité de l'application.</target>
             </trans-unit>
             <trans-unit id="0Tu_vex">
                 <source>narration.guided_step_ui_pwa_play_store_open</source>
-                <target>Voici les réglages, ouverts sur le groupe Interface : deux entrées relient le site à son application Android, le paquet et l'empreinte.</target>
+                <target>Voici les réglages, ouverts sur le groupe Sécurité : deux entrées relient le site à son application Android, le paquet et l'empreinte.</target>
             </trans-unit>
             <trans-unit id="UKANhAT">
                 <source>narration.guided_step_ui_pwa_play_store_save</source>

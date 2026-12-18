@@ -468,15 +468,15 @@
             </trans-unit>
             <trans-unit id="dA7AGPs">
                 <source>narration.guided_step_ui_pwa_play_store_entry</source>
-                <target>Click the pencil of the "Android app package" entry.</target>
+                <target>Click the pencil of the "Android app package name" entry.</target>
             </trans-unit>
             <trans-unit id="o8fR4PZ">
                 <source>narration.guided_step_ui_pwa_play_store_fingerprint</source>
-                <target>Do the same for the fingerprint, which the Play Console shows under App integrity.</target>
+                <target>Do the same for the fingerprints, one per line, which the Play Console shows under App integrity.</target>
             </trans-unit>
             <trans-unit id="0Tu_vex">
                 <source>narration.guided_step_ui_pwa_play_store_open</source>
-                <target>Here are the settings, opened on the Interface group: two entries link the site to its Android app, the package and the fingerprint.</target>
+                <target>Here are the settings, opened on the Security group: two entries link the site to its Android app, the package and the fingerprint.</target>
             </trans-unit>
             <trans-unit id="UKANhAT">
                 <source>narration.guided_step_ui_pwa_play_store_save</source>

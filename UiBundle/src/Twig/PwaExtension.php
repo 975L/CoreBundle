@@ -34,7 +34,7 @@ class PwaExtension
     #[AsTwigFunction('pwa_play_store_url')]
     public function playStoreUrl(): ?string
     {
-        $package = trim((string) $this->configService->get('ui-pwa-android-package'));
+        $package = trim((string) $this->configService->get('app-android-package'));
 
         return '' === $package ? null : 'https://play.google.com/store/apps/details?id=' . rawurlencode($package);
     }

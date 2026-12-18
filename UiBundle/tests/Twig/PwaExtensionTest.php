@@ -46,7 +46,7 @@ class PwaExtensionTest extends TestCase
     private function extension(?string $package, array $medias = []): PwaExtension
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn($package);
+        $configService->method('get')->willReturnMap([['app-android-package', $package]]);
 
         $mediaRepository = $this->createStub(MediaRepository::class);
         $mediaRepository->method('findBy')->willReturn($medias);

@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.122.3
+
+**Android app settings merged**: `ui-pwa-android-package` and `ui-pwa-android-fingerprint` become `app-android-package` and `app-android-fingerprints`, their values carried over by `c975l:config:load-all`. The route `ui_pwa_asset_links` is gone, `config_app_association_android` serving `/.well-known/assetlinks.json`, whether or not `ui-pwa-enabled` is on.
+
 ## v1.122.0
 
 **Native sign-in of the mobile app**: nothing to do on a site without an app. With one, the `app_api` firewall over `^/app/api/` already there is enough; fill `app-ios-bundle-id`, `app-android-package`, `app-android-fingerprints` and `login-google-ios-client-id`, loaded by `c975l:config:load-all` (see the `connecter-application-mobile` procedure). An app already published keeps signing in through `/app/connect`. **Constructors**: `GoogleOAuthLoginProvider` and `AppleOAuthLoginProvider` also take `MobileApp`, `PasskeyManager` takes `MobileApp` and `OneTimeStore`, `LastLoginSubscriber` takes `LastLoginRecorder`, `ChildLoginController` takes `ChildAuthenticator`: nothing to do with autowiring.

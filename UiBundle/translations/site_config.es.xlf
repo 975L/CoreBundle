@@ -202,14 +202,6 @@
                 <source>description.ui_play_ratio</source>
                 <target>Porcentaje de una historia o película que debe haberse reproducido realmente, medido por el servidor, para contar una escucha (y ganar lo que el sitio da por ella). Saltar directamente al final no cuenta nada</target>
             </trans-unit>
-            <trans-unit id="FX2LelG">
-                <source>description.ui_pwa_android_fingerprint</source>
-                <target>Huella SHA-256 de la clave de firma de la aplicación Android, tal como la muestra Play Console (Integridad de la aplicación); varias separadas por comas. Publicada en /.well-known/assetlinks.json con el nombre del paquete</target>
-            </trans-unit>
-            <trans-unit id=".tcnyxU">
-                <source>description.ui_pwa_android_package</source>
-                <target>Nombre del paquete de la aplicación Android publicada en Play Store, por ejemplo com.ejemplo.app; ninguna aplicación vinculada si está vacío</target>
-            </trans-unit>
             <trans-unit id="R5vo1zh">
                 <source>description.ui_pwa_description</source>
                 <target>Una o dos frases que dicen lo que hace la aplicación, mostradas por Android en la ventana de instalación junto a las capturas de la aplicación (gráficos del sitio); 300 caracteres como máximo, ninguna si está vacío</target>
@@ -457,14 +449,6 @@
             <trans-unit id="wYWrBBa">
                 <source>label.ui_play_ratio</source>
                 <target>Parte escuchada para contar una escucha</target>
-            </trans-unit>
-            <trans-unit id="KVl4cje">
-                <source>label.ui_pwa_android_fingerprint</source>
-                <target>Huella de la aplicación Android</target>
-            </trans-unit>
-            <trans-unit id="YRjWeTQ">
-                <source>label.ui_pwa_android_package</source>
-                <target>Paquete de la aplicación Android</target>
             </trans-unit>
             <trans-unit id="YqeQIUh">
                 <source>label.ui_pwa_description</source>

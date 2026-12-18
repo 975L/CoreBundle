@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Makes the site an installable web app once "ui-pwa-enabled" is on: its manifest and icons, its service worker, the page shown when the network is gone and the proof linking it to its Play Store app. Everything but the worker answers 404 while it is off, the worker being replaced by one that unregisters itself, since a browser keeps a worker whose update fails
+// Makes the site an installable web app once "ui-pwa-enabled" is on: its manifest and icons, its service worker and the page shown when the network is gone. Everything but the worker answers 404 while it is off, the worker being replaced by one that unregisters itself, since a browser keeps a worker whose update fails
 class PwaController extends AbstractController
 {
     // The share of a maskable icon Android never crops, whatever shape the phone cuts it to
@@ -158,28 +158,6 @@ class PwaController extends AbstractController
         $response->headers->set('Content-Type', 'image/png');
 
         return $response;
-    }
-
-    // Proves the Play Store app and the site share an owner, without which the app shows Chrome's url bar: the package and its signing fingerprints as the Play Console lists them
-    #[Route('/.well-known/assetlinks.json', name: 'ui_pwa_asset_links', methods: ['GET'])]
-    public function assetLinks(): JsonResponse
-    {
-        $this->denyUnlessEnabled();
-
-        $package = trim((string) $this->configService->get('ui-pwa-android-package'));
-        $fingerprints = array_values(array_filter(array_map(trim(...), explode(',', (string) $this->configService->get('ui-pwa-android-fingerprint')))));
-        if ('' === $package || [] === $fingerprints) {
-            throw $this->createNotFoundException();
-        }
-
-        return new JsonResponse([[
-            'relation' => ['delegate_permission/common.handle_all_urls'],
-            'target' => [
-                'namespace' => 'android_app',
-                'package_name' => $package,
-                'sha256_cert_fingerprints' => $fingerprints,
-            ],
-        ]]);
     }
 
     // The three sizes Chrome asks for before offering the install, all drawn from the app icon

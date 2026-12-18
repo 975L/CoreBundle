@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.122.3
+
+Android app declared in one place
+
+- `/.well-known/assetlinks.json` answering again for a mobile app, a second route of the installable web app taking its place (18/12/2026)
+- `ui-pwa-android-package` and `ui-pwa-android-fingerprint` renamed `app-android-package` and `app-android-fingerprints`, their values kept (18/12/2026)
+
 ## v1.122.2
 
 Health check trend chart cached

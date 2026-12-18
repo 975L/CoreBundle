@@ -32,7 +32,7 @@ class AppInstallType extends AbstractType
                 'required' => false,
                 'attr' => ['rows' => 3],
             ])
-            // Ticked by hand rather than read off "ui-pwa-android-package": the package is set before the listing is public, and a link to it would lead nowhere until then
+            // Ticked by hand rather than read off "app-android-package": the package is set before the listing is public, and a link to it would lead nowhere until then
             ->add('playStore', CheckboxType::class, [
                 'label' => 'label.app_install_play_store',
                 'help' => 'label.app_install_play_store_help',

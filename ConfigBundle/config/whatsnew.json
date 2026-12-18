@@ -31,6 +31,11 @@
                 "en": "The \"Connect the mobile app\" procedure explains where to find each value to fill in.",
                 "fr": "La procédure « Connecter l'application mobile » explique où trouver chaque valeur à renseigner.",
                 "es": "El procedimiento «Conectar la aplicación móvil» explica dónde encontrar cada valor que hay que rellenar."
+            },
+            {
+                "en": "The Android app's package name and certificate fingerprints are now filled in once, in the security settings, their former entries of the interface group carried over.",
+                "fr": "Le nom de paquet et les empreintes de certificat de l'application Android se renseignent désormais une seule fois, dans les réglages de sécurité, leurs anciennes entrées du groupe Interface reprises.",
+                "es": "El nombre de paquete y las huellas de certificado de la aplicación Android se rellenan ahora una sola vez, en los ajustes de seguridad, retomando sus antiguas entradas del grupo Interfaz."
             }
         ]
     },

@@ -60,4 +60,17 @@ class AppAssociationControllerTest extends TestCase
 
         $this->controller(['app-android-package' => 'com.example.app'])->android();
     }
+
+    // A second controller on the same address answers in its place, a 404 as soon as its own settings are empty
+    public function testEachWellKnownAddressIsServedByASingleRoute(): void
+    {
+        $paths = [];
+        foreach (glob(\dirname(__DIR__, 3) . '/{ConfigBundle,UiBundle}/src/Controller/{,*/}*.php', \GLOB_BRACE) ?: [] as $file) {
+            preg_match_all("~#\[Route\('(/\.well-known/[^']+)'~", (string) file_get_contents($file), $matches);
+            $paths = [...$paths, ...$matches[1]];
+        }
+
+        $this->assertContains('/.well-known/assetlinks.json', $paths);
+        $this->assertSame(array_unique($paths), $paths);
+    }
 }

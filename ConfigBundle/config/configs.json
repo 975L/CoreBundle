@@ -996,6 +996,9 @@
     {
         "label": "label.app_android_package",
         "slug": "app-android-package",
+        "former_slugs": [
+            "ui-pwa-android-package"
+        ],
         "sensitive": false,
         "restricted": true,
         "value": null,
@@ -1007,6 +1010,9 @@
     {
         "label": "label.app_android_fingerprints",
         "slug": "app-android-fingerprints",
+        "former_slugs": [
+            "ui-pwa-android-fingerprint"
+        ],
         "sensitive": false,
         "restricted": true,
         "value": null,

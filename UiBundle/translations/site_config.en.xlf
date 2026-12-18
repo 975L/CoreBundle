@@ -202,14 +202,6 @@
                 <source>description.ui_play_ratio</source>
                 <target>Percentage of a story or film that must really have played, measured by the server, for a play to count (and earn whatever the site gives for it). Jumping straight to the end counts nothing</target>
             </trans-unit>
-            <trans-unit id="FX2LelG">
-                <source>description.ui_pwa_android_fingerprint</source>
-                <target>SHA-256 fingerprint of the Android app's signing key, as the Play Console shows it (App integrity); several separated by commas. Published in /.well-known/assetlinks.json with the package name</target>
-            </trans-unit>
-            <trans-unit id=".tcnyxU">
-                <source>description.ui_pwa_android_package</source>
-                <target>Package name of the Android app published on the Play Store, for example com.example.app; no linked app when empty</target>
-            </trans-unit>
             <trans-unit id="R5vo1zh">
                 <source>description.ui_pwa_description</source>
                 <target>One or two sentences saying what the app does, shown by Android in the install dialog next to the app screenshots (site graphics); 300 characters at most, none when empty</target>
@@ -457,14 +449,6 @@
             <trans-unit id="wYWrBBa">
                 <source>label.ui_play_ratio</source>
                 <target>Part played to count a play</target>
-            </trans-unit>
-            <trans-unit id="KVl4cje">
-                <source>label.ui_pwa_android_fingerprint</source>
-                <target>Android app fingerprint</target>
-            </trans-unit>
-            <trans-unit id="YRjWeTQ">
-                <source>label.ui_pwa_android_package</source>
-                <target>Android app package</target>
             </trans-unit>
             <trans-unit id="YqeQIUh">
                 <source>label.ui_pwa_description</source>

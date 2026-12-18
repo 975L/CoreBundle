@@ -138,25 +138,6 @@ class PwaControllerTest extends TestCase
         $this->controller()->icon('192', new Request());
     }
 
-    // The Play Store app is linked only once the site names its package and fingerprints
-    public function testTheAssetLinksNameThePackageAndItsFingerprints(): void
-    {
-        $links = json_decode((string) $this->controller([
-            'ui-pwa-android-package' => 'com.papacalin.app',
-            'ui-pwa-android-fingerprint' => 'AA:BB, CC:DD',
-        ])->assetLinks()->getContent(), true);
-
-        $this->assertSame('com.papacalin.app', $links[0]['target']['package_name']);
-        $this->assertSame(['AA:BB', 'CC:DD'], $links[0]['target']['sha256_cert_fingerprints']);
-    }
-
-    public function testTheAssetLinksAreNotFoundWithoutAPackage(): void
-    {
-        $this->expectException(NotFoundHttpException::class);
-
-        $this->controller()->assetLinks();
-    }
-
     // The larger install dialog needs both, each left out until the site fills it
     public function testTheDescriptionAndScreenshotsAreDeclaredOnlyWhenSet(): void
     {

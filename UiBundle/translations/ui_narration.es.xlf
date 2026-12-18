@@ -468,15 +468,15 @@
             </trans-unit>
             <trans-unit id="dA7AGPs">
                 <source>narration.guided_step_ui_pwa_play_store_entry</source>
-                <target>Haga clic en el lápiz de la entrada « Paquete de la aplicación Android ».</target>
+                <target>Haga clic en el lápiz de la entrada « Nombre de paquete de la aplicación Android ».</target>
             </trans-unit>
             <trans-unit id="o8fR4PZ">
                 <source>narration.guided_step_ui_pwa_play_store_fingerprint</source>
-                <target>Haga lo mismo con la huella, que Play Console muestra en Integridad de la aplicación.</target>
+                <target>Haga lo mismo con las huellas, una por línea, que Play Console muestra en Integridad de la aplicación.</target>
             </trans-unit>
             <trans-unit id="0Tu_vex">
                 <source>narration.guided_step_ui_pwa_play_store_open</source>
-                <target>Estos son los ajustes, abiertos en el grupo Interfaz: dos entradas vinculan el sitio con su aplicación Android, el paquete y la huella.</target>
+                <target>Estos son los ajustes, abiertos en el grupo Seguridad: dos entradas vinculan el sitio con su aplicación Android, el paquete y la huella.</target>
             </trans-unit>
             <trans-unit id="UKANhAT">
                 <source>narration.guided_step_ui_pwa_play_store_save</source>

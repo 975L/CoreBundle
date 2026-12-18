@@ -1157,7 +1157,7 @@ class UiGuidedProjectProvider implements GuidedProjectProviderInterface
                         ->unsetAll()
                         ->setController(ConfigCrudController::class)
                         ->setAction(Action::INDEX)
-                        ->set('group', 'ui')
+                        ->set('group', 'security')
                         ->generateUrl(),
                 ],
                 [

@@ -516,15 +516,15 @@
             </trans-unit>
             <trans-unit id="O0EG6hJ">
                 <source>description.guided_step_ui_pwa_play_store_entry</source>
-                <target>Start with "Android app package".</target>
+                <target>Start with "Android app package name".</target>
             </trans-unit>
             <trans-unit id="WAPi0Jt">
                 <source>description.guided_step_ui_pwa_play_store_fingerprint</source>
-                <target>Do the same for "Android app fingerprint": the Play Console shows it under App integrity. Both are published in /.well-known/assetlinks.json, which proves the site and the app belong together.</target>
+                <target>Do the same for "Android app certificate fingerprints", one per line: the Play Console shows them under App integrity. Both are published in /.well-known/assetlinks.json, which proves the site and the app belong together.</target>
             </trans-unit>
             <trans-unit id="RBIeZ_2">
                 <source>description.guided_step_ui_pwa_play_store_open</source>
-                <target>Two entries link the site to the app: "Android app package" and "Android app fingerprint". The site has to be made installable first.</target>
+                <target>Two entries link the site to the app: "Android app package name" and "Android app certificate fingerprints". The site has to be made installable first.</target>
             </trans-unit>
             <trans-unit id="3fKA2uY">
                 <source>description.guided_step_ui_pwa_play_store_screenshots</source>
@@ -3372,7 +3372,7 @@
             </trans-unit>
             <trans-unit id="ys84SzU">
                 <source>label.guided_step_ui_pwa_play_store_open</source>
-                <target>The Interface group of the settings</target>
+                <target>The Security group of the settings</target>
             </trans-unit>
             <trans-unit id="BQR5QYz">
                 <source>label.guided_step_ui_pwa_play_store_save</source>

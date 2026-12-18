@@ -516,15 +516,15 @@
             </trans-unit>
             <trans-unit id="O0EG6hJ">
                 <source>description.guided_step_ui_pwa_play_store_entry</source>
-                <target>Commencez par « Paquet de l'application Android ».</target>
+                <target>Commencez par « Nom de paquet de l'application Android ».</target>
             </trans-unit>
             <trans-unit id="WAPi0Jt">
                 <source>description.guided_step_ui_pwa_play_store_fingerprint</source>
-                <target>Faites de même pour « Empreinte de l'application Android » : la Play Console l'affiche sous Intégrité de l'application. Les deux sont publiées dans /.well-known/assetlinks.json, qui prouve que le site et l'application vont ensemble.</target>
+                <target>Faites de même pour « Empreintes de certificat de l'application Android », une par ligne : la Play Console les affiche sous Intégrité de l'application. Les deux sont publiées dans /.well-known/assetlinks.json, qui prouve que le site et l'application vont ensemble.</target>
             </trans-unit>
             <trans-unit id="RBIeZ_2">
                 <source>description.guided_step_ui_pwa_play_store_open</source>
-                <target>Deux entrées relient le site à l'application : « Paquet de l'application Android » et « Empreinte de l'application Android ». Le site doit d'abord être rendu installable.</target>
+                <target>Deux entrées relient le site à l'application : « Nom de paquet de l'application Android » et « Empreintes de certificat de l'application Android ». Le site doit d'abord être rendu installable.</target>
             </trans-unit>
             <trans-unit id="3fKA2uY">
                 <source>description.guided_step_ui_pwa_play_store_screenshots</source>
@@ -3372,7 +3372,7 @@
             </trans-unit>
             <trans-unit id="ys84SzU">
                 <source>label.guided_step_ui_pwa_play_store_open</source>
-                <target>Le groupe Interface des réglages</target>
+                <target>Le groupe Sécurité des réglages</target>
             </trans-unit>
             <trans-unit id="BQR5QYz">
                 <source>label.guided_step_ui_pwa_play_store_save</source>

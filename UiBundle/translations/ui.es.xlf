@@ -516,15 +516,15 @@
             </trans-unit>
             <trans-unit id="O0EG6hJ">
                 <source>description.guided_step_ui_pwa_play_store_entry</source>
-                <target>Empiece por « Paquete de la aplicación Android ».</target>
+                <target>Empiece por « Nombre de paquete de la aplicación Android ».</target>
             </trans-unit>
             <trans-unit id="WAPi0Jt">
                 <source>description.guided_step_ui_pwa_play_store_fingerprint</source>
-                <target>Haga lo mismo con « Huella de la aplicación Android »: Play Console la muestra en Integridad de la aplicación. Ambas se publican en /.well-known/assetlinks.json, que demuestra que el sitio y la aplicación van juntos.</target>
+                <target>Haga lo mismo con « Huellas de certificado de la aplicación Android », una por línea: Play Console las muestra en Integridad de la aplicación. Ambas se publican en /.well-known/assetlinks.json, que demuestra que el sitio y la aplicación van juntos.</target>
             </trans-unit>
             <trans-unit id="RBIeZ_2">
                 <source>description.guided_step_ui_pwa_play_store_open</source>
-                <target>Dos entradas vinculan el sitio con la aplicación: « Paquete de la aplicación Android » y « Huella de la aplicación Android ». Antes, el sitio debe hacerse instalable.</target>
+                <target>Dos entradas vinculan el sitio con la aplicación: « Nombre de paquete de la aplicación Android » y « Huellas de certificado de la aplicación Android ». Antes, el sitio debe hacerse instalable.</target>
             </trans-unit>
             <trans-unit id="3fKA2uY">
                 <source>description.guided_step_ui_pwa_play_store_screenshots</source>
@@ -3372,7 +3372,7 @@
             </trans-unit>
             <trans-unit id="ys84SzU">
                 <source>label.guided_step_ui_pwa_play_store_open</source>
-                <target>El grupo Interfaz de los ajustes</target>
+                <target>El grupo Seguridad de los ajustes</target>
             </trans-unit>
             <trans-unit id="BQR5QYz">
                 <source>label.guided_step_ui_pwa_play_store_save</source>
