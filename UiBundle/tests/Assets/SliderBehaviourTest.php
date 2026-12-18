@@ -27,6 +27,13 @@ class SliderBehaviourTest extends JsCase
         hidden: [...root.querySelectorAll(".slider-item")].map((s) => s.getAttribute("aria-hidden")),
     });';
 
+    // Waits for autoplay to turn a slide, up to two seconds: a fixed wait missed the timer when the whole suite loaded the machine
+    private const string PLAYED = 'for (let waited = 0; 0 === state().active && waited < 2000; waited += 20) {
+        await new Promise((r) => setTimeout(r, 20));
+    }
+
+    return state();';
+
     // The first slide is the one shown, and the only one not hidden from a screen reader
     public function testTheSliderOpensOnItsFirstSlideWithTheOthersHiddenFromScreenReaders(): void
     {
@@ -111,7 +118,7 @@ class SliderBehaviourTest extends JsCase
     // Autoplay turns the slides in silence, a live region speaking every few seconds talking over the page
     public function testAutoplayAnnouncesNothing(): void
     {
-        $played = $this->slider('await new Promise((r) => setTimeout(r, 260)); return state();', 120);
+        $played = $this->slider(self::PLAYED, 120);
 
         $this->assertGreaterThan(0, $played['active']);
         $this->assertSame('', $played['said'], 'Autoplay announces every slide it turns.');
@@ -128,7 +135,7 @@ class SliderBehaviourTest extends JsCase
     // Left alone it plays; hovered it stops, because a slide changing under a reader is the whole reason the pause exists
     public function testItPlaysOnItsOwnAndStopsUnderThePointer(): void
     {
-        $played = $this->slider('await new Promise((r) => setTimeout(r, 260)); return state();', 120);
+        $played = $this->slider(self::PLAYED, 120);
         $hovered = $this->slider(
             'root.querySelector(".slider").dispatchEvent(new MouseEvent("mouseenter"));
              await new Promise((r) => setTimeout(r, 260));

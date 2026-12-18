@@ -67,6 +67,16 @@ class AppTokenManager
         return \is_string($scheme) && \in_array(strtolower($scheme), $this->schemes(), true);
     }
 
+    // The token of a member, or a child, who signed in from the app's own screens (see AppLoginController), no browser to bring a code back from
+    public function open(UserInterface | Child $holder, ?string $label): string
+    {
+        $token = bin2hex(random_bytes(32));
+        $this->entityManager->persist(self::tokenOf($holder, $label)->setTokenHash(self::hash($token)));
+        $this->entityManager->flush();
+
+        return $token;
+    }
+
     // The one-time code for a member, or a child, who agreed to connect their app, bound to the challenge the app sent
     public function createCode(UserInterface | Child $holder, string $challenge, ?string $label): string
     {
@@ -74,12 +84,10 @@ class AppTokenManager
         $this->appTokenRepository->deleteExpiredCodes($now);
 
         $code = bin2hex(random_bytes(32));
-        $appToken = $holder instanceof Child ? new AppToken()->setChild($holder) : new AppToken()->setUser($holder);
-        $appToken
+        $appToken = self::tokenOf($holder, $label)
             ->setCodeHash(self::hash($code))
             ->setChallenge($challenge)
             ->setCodeExpiration($now->modify(self::CODE_LIFETIME))
-            ->setLabel(null === $label ? null : mb_substr(trim($label), 0, 100))
         ;
         $this->entityManager->persist($appToken);
         $this->entityManager->flush();
@@ -158,6 +166,15 @@ class AppTokenManager
     public static function challengeOf(string $verifier): string
     {
         return rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
+    }
+
+    // A row for that holder, under the name the app gives its phone
+    private static function tokenOf(UserInterface | Child $holder, ?string $label): AppToken
+    {
+        $label = mb_substr(trim((string) $label), 0, 100);
+        $appToken = $holder instanceof Child ? new AppToken()->setChild($holder) : new AppToken()->setUser($holder);
+
+        return $appToken->setLabel('' === $label ? null : $label);
     }
 
     private static function hash(string $secret): string

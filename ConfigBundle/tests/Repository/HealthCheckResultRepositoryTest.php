@@ -109,6 +109,44 @@ class HealthCheckResultRepositoryTest extends TestCase
         $this->assertSame([], $repository->findLatestByUrl('/c'));
     }
 
+    // The trend chart, run on a real SQLite database: the last days holding a check whatever the gap between them, a check run twice the same day counted once
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindStatusCountsByDateKeepsTheLastDaysHoldingACheck(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $rows = [
+            $this->row('/a', 'urls-site', '2026-06-01 10:00:00'),
+            $this->row('/a', 'urls-site', '2026-07-01 00:00:00')->setStatus(HealthCheckResult::STATUS_WARNING),
+            $this->row('/a', 'urls-site', '2026-08-25 08:00:00')->setStatus(HealthCheckResult::STATUS_ERROR),
+            $this->row('/a', 'urls-site', '2026-08-25 23:59:59'),
+            $this->row('/b', 'urls-site', '2026-08-25 09:00:00'),
+        ];
+        foreach ($rows as $row) {
+            $entityManager->persist($row);
+        }
+        $entityManager->flush();
+
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = new HealthCheckResultRepository($registry);
+
+        $this->assertSame([
+            'dates' => ['2026-07-01', '2026-08-25'],
+            'series' => [HealthCheckResult::STATUS_OK => [0, 2], HealthCheckResult::STATUS_WARNING => [1, 0], HealthCheckResult::STATUS_ERROR => [0, 0]],
+        ], $repository->findStatusCountsByDate(2));
+        $this->assertSame(['2026-06-01', '2026-07-01', '2026-08-25'], $repository->findStatusCountsByDate()['dates']);
+    }
+
+    // A site never checked yet draws an empty chart
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindStatusCountsByDateIsEmptyWithoutAnyCheck(): void
+    {
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($this->createEntityManager());
+
+        $this->assertSame([], new HealthCheckResultRepository($registry)->findStatusCountsByDate()['dates']);
+    }
+
     public function testFindLatestPerUrlAndKindInQueriesNothingOnAnEmptyList(): void
     {
         $repository = $this->createPartialMock(HealthCheckResultRepository::class, ['createQueryBuilder']);

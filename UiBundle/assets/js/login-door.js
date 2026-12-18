@@ -7,7 +7,8 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-const YEAR = 31536000;
+// One year in seconds, the cookie's max-age
+const YEAR = 60 * 60 * 24 * 365;
 
 // The side of the sign-in page this device uses ("child" or "member"), kept for its next visit to open on it. The stylesheet alone shows the form, so nothing here is needed to sign in
 export default class extends Controller {

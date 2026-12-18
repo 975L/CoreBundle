@@ -12,16 +12,19 @@ namespace c975L\ConfigBundle\Security;
 
 use c975L\ConfigBundle\Model\OAuthIdentity;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
 use Psr\Log\LoggerInterface;
 
 // "Sign in with Apple", required of an iPhone app offering Google's (App Review Guideline 4.8): its answer is posted back (see OAuthLoginController::checkPosted()), the address read from the id_token, and the client secret a token the site signs itself with the "login-apple-*" configs
-class AppleOAuthLoginProvider implements OAuthLoginProviderInterface
+class AppleOAuthLoginProvider implements NativeLoginProviderInterface
 {
     use OAuthCredentialTrait;
 
     public const string AUTHORIZATION_ENDPOINT = 'https://appleid.apple.com/auth/authorize';
 
     public const string TOKEN_ENDPOINT = 'https://appleid.apple.com/auth/token';
+
+    public const string KEYS_ENDPOINT = 'https://appleid.apple.com/auth/keys';
 
     // The issuer of the id_token, and the audience of the client secret
     public const string ISSUER = 'https://appleid.apple.com';
@@ -35,6 +38,7 @@ class AppleOAuthLoginProvider implements OAuthLoginProviderInterface
     // The logger is optional: an app without Monolog leaves it null and everything else works the same, only the refusals go unrecorded
     public function __construct(
         private readonly ConfigServiceInterface $configService,
+        private readonly MobileApp $mobileApp,
         private readonly ?LoggerInterface $logger = null,
     ) {
     }
@@ -124,6 +128,33 @@ class AppleOAuthLoginProvider implements OAuthLoginProviderInterface
             $claims['email'],
             true === filter_var($claims['email_verified'] ?? false, FILTER_VALIDATE_BOOL),
         );
+    }
+
+    public function getKeysEndpoint(): string
+    {
+        return self::KEYS_ENDPOINT;
+    }
+
+    public function getIssuers(): array
+    {
+        return [self::ISSUER];
+    }
+
+    // A token of the iPhone app is made for its bundle identifier, the Services ID being the web's
+    public function getNativeAudiences(): array
+    {
+        return array_filter([$this->mobileApp->iosBundleId()]);
+    }
+
+    public function getIosClientId(): ?string
+    {
+        return $this->mobileApp->iosBundleId();
+    }
+
+    // Apple has no window of its own on Android
+    public function isNativeOnAndroid(): bool
+    {
+        return false;
     }
 
     // What the id_token says, its signature left unread (see fetchIdentity())

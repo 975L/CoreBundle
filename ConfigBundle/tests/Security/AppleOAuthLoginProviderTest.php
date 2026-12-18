@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Security;
 
 use c975L\ConfigBundle\Security\AppleOAuthLoginProvider;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
 use PHPUnit\Framework\TestCase;
 
 class AppleOAuthLoginProviderTest extends TestCase
@@ -40,7 +41,7 @@ class AppleOAuthLoginProviderTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturnCallback(static fn (string $slug): ?string => $configs[$slug] ?? null);
 
-        return new AppleOAuthLoginProvider($configService);
+        return new AppleOAuthLoginProvider($configService, new MobileApp($configService));
     }
 
     /**

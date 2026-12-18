@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Controller\ChildLoginController;
 use c975L\ConfigBundle\Entity\Child;
+use c975L\ConfigBundle\Security\ChildAuthenticator;
 use c975L\ConfigBundle\Security\ChildLoginState;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Security\SignUpTargetPath;
@@ -162,7 +163,7 @@ class ChildLoginControllerTest extends TestCase
         $limiter = new RateLimiterFactory(['id' => 'child', 'policy' => 'sliding_window', 'limit' => $limit, 'interval' => '15 minutes'], new InMemoryStorage());
         $pseudoLimiter = new RateLimiterFactory(['id' => 'child_pseudo', 'policy' => 'sliding_window', 'limit' => $pseudoLimit, 'interval' => '15 minutes'], new InMemoryStorage());
 
-        $controller = new ChildLoginController($loader, $this->createStub(LocalizedRouteNegotiator::class), $localizedUrl, new SiteLocales(['fr', 'en'], 'fr'), $security ?? $this->createStub(Security::class), $hasher, $this->createStub(EntityManagerInterface::class), $limiter, $pseudoLimiter, new SignUpTargetPath(new RequestStack(), $security ?? $this->createStub(Security::class)), new ChildLoginState(new RequestStack()));
+        $controller = new ChildLoginController($loader, $this->createStub(LocalizedRouteNegotiator::class), $localizedUrl, new SiteLocales(['fr', 'en'], 'fr'), $security ?? $this->createStub(Security::class), new ChildAuthenticator($loader, $hasher, $this->createStub(EntityManagerInterface::class), $limiter, $pseudoLimiter), new SignUpTargetPath(new RequestStack(), $security ?? $this->createStub(Security::class)), new ChildLoginState(new RequestStack()));
         $controller->setContainer($this->createContainer(['security.csrf.token_manager' => $this->createCsrfTokenManager($csrfValid), 'security.authorization_checker' => $this->createAuthorizationChecker(false), 'request_stack' => $requestStack ?? new RequestStack(), 'router' => $this->createRouter('/login')]));
 
         return $controller;

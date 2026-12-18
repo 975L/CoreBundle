@@ -555,21 +555,7 @@ export default class extends Controller {
         });
 
         // Add animations if not initial display
-        if (currentSlide && currentSlide !== newSlide && direction !== "none") {
-            if (direction === "next") {
-                currentSlide.classList.add("slide-out-left");
-                newSlide.classList.add("slide-in-right");
-            } else {
-                currentSlide.classList.add("slide-out-right");
-                newSlide.classList.add("slide-in-left");
-            }
-
-            this.deactivateTimeout = setTimeout(() => {
-                currentSlide.classList.remove("slider-item-active");
-            }, 500);
-        } else if (currentSlide && currentSlide !== newSlide) {
-            currentSlide.classList.remove("slider-item-active");
-        }
+        this.leaveSlide(currentSlide, newSlide, direction);
 
         // Update dots
         this.markDots(sliderId, dots, index);
@@ -593,6 +579,30 @@ export default class extends Controller {
 
         // Whatever turned it (arrow, dot, tap, swipe, autoplay), told once to whoever follows the slider - "slider:changed", detail.page counted from 1
         this.dispatch("changed", { detail: { page: index } });
+    }
+
+    // Outgoing slide slid out with the incoming one slid in, then deactivated after the animation, or at once when there is none
+    leaveSlide(currentSlide, newSlide, direction) {
+        if (!currentSlide || currentSlide === newSlide) {
+            return;
+        }
+
+        if (direction === "none") {
+            currentSlide.classList.remove("slider-item-active");
+            return;
+        }
+
+        if (direction === "next") {
+            currentSlide.classList.add("slide-out-left");
+            newSlide.classList.add("slide-in-right");
+        } else {
+            currentSlide.classList.add("slide-out-right");
+            newSlide.classList.add("slide-in-left");
+        }
+
+        this.deactivateTimeout = setTimeout(() => {
+            currentSlide.classList.remove("slider-item-active");
+        }, 500);
     }
 
     // Freeflow layout: every slide stays visible side by side (no display none/block toggling), .slider-list scrolls natively (overflow-x: auto + scroll-snap, see _slider.scss) - this just drives that scroll and updates dots/video state, like the default slider's displaySlide

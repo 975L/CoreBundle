@@ -75,62 +75,7 @@ class c975LConfigBundle extends AbstractBundle
                     ],
                 ],
             ],
-            // 60 requests per 10 seconds, sliding: a page and the handful of dynamic sub-requests it pulls stay well under, while a catalogue scraper - the one measured ran at 13 req/s - is cut at its sixtieth. A per-minute ceiling loose enough for a human never catches a burst that is over in 16 seconds. Declared here rather than asked of the 18 sites installing the bundle, exactly as UiBundle declares its own; an application naming "c975l_front_request" itself still decides, its config being merged over this one
-            'rate_limiter' => [
-                'c975l_front_request' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 60,
-                    'interval' => '10 seconds',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                // 120 MCP requests per account and per minute, sliding: an agent working a task stays under, a loop or a leaked token is cut (see McpController)
-                'c975l_mcp' => [
-                    'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
-                    'limit' => 120,
-                    'interval' => '1 minute',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                // 20 wrong login codes per account and per day, whatever the number of password logins they were spread over (see LoginCode)
-                'c975l_login_code' => [
-                    'policy' => 'fixed_window',
-                    'limit' => 20,
-                    'interval' => '24 hours',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                // 5 wrong passwords per child's pseudo and address in 15 minutes, then 25 per pseudo whatever the address, as the login_throttling of a members' firewall, the children signing in through a form of their own (see ChildLoginController)
-                'c975l_child_login' => [
-                    'policy' => 'sliding_window',
-                    'limit' => 5,
-                    'interval' => '15 minutes',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                'c975l_child_login_pseudo' => [
-                    'policy' => 'sliding_window',
-                    'limit' => 25,
-                    'interval' => '15 minutes',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                // 10 requests per visitor and per day for a child's lost pseudo or password, then 3 per parent's address whoever asks, each one an email to it (see ChildRecoveryController)
-                'c975l_child_recovery' => [
-                    'policy' => 'sliding_window',
-                    'limit' => 10,
-                    'interval' => '1 day',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                'c975l_child_recovery_address' => [
-                    'policy' => 'sliding_window',
-                    'limit' => 3,
-                    'interval' => '1 day',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-                // 10 invitations per parent and per day to follow their children's profiles, each one an email to an address they typed (see ChildInvitationController)
-                'c975l_child_invitation' => [
-                    'policy' => 'sliding_window',
-                    'limit' => 10,
-                    'interval' => '1 day',
-                    'cache_pool' => 'c975l.rate_limiter',
-                ],
-            ],
+            'rate_limiter' => self::rateLimiters($testEnvironment),
         ]);
 
         // Then the user entity every c975L bundle relates to: they map against Contract\UserInterface, Doctrine resolves it to the application's own App\Entity\User. Guarded because a bundle checkout running its own tests has no DoctrineBundle registered
@@ -160,6 +105,81 @@ class c975LConfigBundle extends AbstractBundle
                 ],
             ]);
         }
+    }
+
+    // What each door of the site lets through, counted in the pool above
+    /** @return array<string, array<string, int|string>> */
+    private static function rateLimiters(bool $testEnvironment): array
+    {
+        return [
+            // 60 requests per 10 seconds, sliding: a page and the handful of dynamic sub-requests it pulls stay well under, while a catalogue scraper - the one measured ran at 13 req/s - is cut at its sixtieth. A per-minute ceiling loose enough for a human never catches a burst that is over in 16 seconds. Declared here rather than asked of the 18 sites installing the bundle, exactly as UiBundle declares its own; an application naming "c975l_front_request" itself still decides, its config being merged over this one
+            'c975l_front_request' => [
+                'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
+                'limit' => 60,
+                'interval' => '10 seconds',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            // 120 MCP requests per account and per minute, sliding: an agent working a task stays under, a loop or a leaked token is cut (see McpController)
+            'c975l_mcp' => [
+                'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
+                'limit' => 120,
+                'interval' => '1 minute',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            // 20 wrong login codes per account and per day, whatever the number of password logins they were spread over (see LoginCode)
+            'c975l_login_code' => [
+                'policy' => 'fixed_window',
+                'limit' => 20,
+                'interval' => '24 hours',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            // 5 wrong passwords per child's pseudo and address in 15 minutes, then 25 per pseudo whatever the address, as the login_throttling of a members' firewall, the children signing in through a form of their own (see ChildLoginController)
+            'c975l_child_login' => [
+                'policy' => 'sliding_window',
+                'limit' => 5,
+                'interval' => '15 minutes',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            'c975l_child_login_pseudo' => [
+                'policy' => 'sliding_window',
+                'limit' => 25,
+                'interval' => '15 minutes',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            // 5 wrong passwords per member's address and network address in 15 minutes, then 25 per member whatever the network address: the app's stateless firewall has no login_throttling (see MemberAuthenticator)
+            'c975l_app_login' => [
+                'policy' => 'sliding_window',
+                'limit' => 5,
+                'interval' => '15 minutes',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            'c975l_app_login_account' => [
+                'policy' => 'sliding_window',
+                'limit' => 25,
+                'interval' => '15 minutes',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            // 10 requests per visitor and per day for a child's lost pseudo or password, then 3 per parent's address whoever asks, each one an email to it (see ChildRecoveryController)
+            'c975l_child_recovery' => [
+                'policy' => 'sliding_window',
+                'limit' => 10,
+                'interval' => '1 day',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            'c975l_child_recovery_address' => [
+                'policy' => 'sliding_window',
+                'limit' => 3,
+                'interval' => '1 day',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+            // 10 invitations per parent and per day to follow their children's profiles, each one an email to an address they typed (see ChildInvitationController)
+            'c975l_child_invitation' => [
+                'policy' => 'sliding_window',
+                'limit' => 10,
+                'interval' => '1 day',
+                'cache_pool' => 'c975l.rate_limiter',
+            ],
+        ];
     }
 
     public function build(ContainerBuilder $container): void

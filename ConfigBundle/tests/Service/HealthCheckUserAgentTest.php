@@ -21,6 +21,7 @@ class HealthCheckUserAgentTest extends TestCase
     private const array NOT_PROBES = [
         'AiCrawlerListClient.php',
         'IndexNowClient.php',
+        'NativeIdentityVerifier.php',
         'OAuthLoginClient.php',
     ];
 

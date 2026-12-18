@@ -13,12 +13,15 @@ namespace c975L\ConfigBundle\Tests\Service;
 use c975L\ConfigBundle\Entity\Passkey;
 use c975L\ConfigBundle\Repository\PasskeyRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
+use c975L\ConfigBundle\Service\OneTimeStore;
 use c975L\ConfigBundle\Service\PasskeyManager;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use c975L\ConfigBundle\Tests\Fixtures\SoftAuthenticator;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -32,6 +35,9 @@ class PasskeyManagerTest extends TestCase
 
     /** @var array<string, Passkey> */
     private array $rows = [];
+
+    // What the app's challenges wait in, shared by every manager of a test as the site's own cache is
+    private ?ArrayAdapter $cache = null;
 
     // A device added then used: its account comes back, its use is dated, its name and the provider of the session kept
     public function testADeviceAddedSignsItsAccountIn(): void
@@ -118,6 +124,38 @@ class PasskeyManagerTest extends TestCase
         $this->assertSame([], $this->rows);
     }
 
+    // The site's app holds no session: its challenge is found again by the answer itself, whose origin is the site's domain on an iPhone and the app's certificate on Android
+    public function testTheAppAnswersWithoutASession(): void
+    {
+        $user = new UserStub()->withId(7);
+        $android = 'android:apk-key-hash:' . rtrim(strtr(base64_encode(str_repeat("\xAB", 32)), '+/', '-_'), '=');
+        foreach ([self::ORIGIN => 'iPhone', $android => 'Android'] as $origin => $phone) {
+            $device = new SoftAuthenticator($origin, 'example.test');
+            $options = $this->options($this->manager()->creationOptions($this->appRequest(), $user, true));
+            $this->assertNotSame('', $options['rp']['name']);
+            $passkey = $this->manager()->register($this->appRequest(), $user, $this->asTheAppSends($device->create($options)), 'Apple', $phone);
+            $this->assertSame($phone, $passkey?->getLabel());
+            $this->assertSame('Apple', $passkey->getProvider());
+
+            $answer = $this->asTheAppSends($device->sign($this->options($this->manager()->requestOptions($this->appRequest(), true)), $this->handle($user)));
+            $this->assertSame($user, $this->manager()->authenticate($this->appRequest(), $answer, true)?->getUser());
+            $this->assertNull($this->manager()->authenticate($this->appRequest(), $answer, true));
+        }
+    }
+
+    // Another app's certificate is no origin of the site's, and neither is the app's own on the site's page
+    public function testAnotherAppsCertificateIsRefused(): void
+    {
+        $user = new UserStub()->withId(7);
+        $other = new SoftAuthenticator('android:apk-key-hash:' . str_repeat('B', 43), 'example.test');
+        $options = $this->options($this->manager()->creationOptions($this->appRequest(), $user, true));
+        $this->assertNull($this->manager()->register($this->appRequest(), $user, $other->create($options), null, 'Android'));
+
+        $android = new SoftAuthenticator('android:apk-key-hash:' . rtrim(strtr(base64_encode(str_repeat("\xAB", 32)), '+/', '-_'), '='), 'example.test');
+        $this->assertNull($this->add($android, $user));
+        $this->assertNull($this->manager()->authenticate($this->appRequest(), 'nonsense', true));
+    }
+
     // The domain of "site-url" is shared with its subdomains, an address elsewhere (a local copy) using its own
     public function testTheKeysAreMadeForTheSitesDomain(): void
     {
@@ -147,6 +185,21 @@ class PasskeyManagerTest extends TestCase
         return json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
     }
 
+    // A call of the app, which has no session to read
+    private function appRequest(): Request
+    {
+        return Request::create(self::ORIGIN . '/app/api/login/passkey', 'POST');
+    }
+
+    // The answer as the app's native window writes it, with the members a browser leaves out
+    private function asTheAppSends(string $answer): string
+    {
+        $answer = $this->options($answer);
+        $answer['response'] += ['transports' => ['internal'], 'publicKey' => null, 'userHandle' => null];
+
+        return json_encode($answer + ['authenticatorAttachment' => 'platform', 'clientExtensionResults' => []], \JSON_THROW_ON_ERROR);
+    }
+
     private function request(string $url = self::ORIGIN . '/login'): Request
     {
         $request = Request::create($url, 'POST', server: ['HTTP_USER_AGENT' => self::PHONE]);
@@ -166,8 +219,8 @@ class PasskeyManagerTest extends TestCase
             $this->rows[(string) $passkey->getCredentialHash()] = $passkey;
         });
         $config = $this->createStub(ConfigServiceInterface::class);
-        $config->method('get')->willReturnMap([['site-url', self::ORIGIN]]);
+        $config->method('get')->willReturnMap([['site-url', self::ORIGIN], ['app-android-fingerprints', str_repeat('AB:', 31) . 'AB']]);
 
-        return new PasskeyManager($config, new SiteUrlResolver($config), $repository, $entityManager, 'secret');
+        return new PasskeyManager($config, new SiteUrlResolver($config), $repository, $entityManager, new MobileApp($config), new OneTimeStore($this->cache ??= new ArrayAdapter()), 'secret');
     }
 }

@@ -10,31 +10,21 @@
 
 namespace c975L\ConfigBundle\EventSubscriber;
 
-use c975L\ConfigBundle\Contract\InactivityAwareInterface;
-use Doctrine\ORM\EntityManagerInterface;
+use c975L\ConfigBundle\Service\LastLoginRecorder;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
-// Records every successful login, which restarts the inactivity clock of c975l:config:users-cleanup and withdraws a notice already sent
+// Every successful login recorded, whichever way it was made (see LastLoginRecorder)
 class LastLoginSubscriber
 {
     public function __construct(
-        private readonly EntityManagerInterface $entityManager,
+        private readonly LastLoginRecorder $lastLoginRecorder,
     ) {
     }
 
     #[AsEventListener(event: LoginSuccessEvent::class)]
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
-        // A site whose User doesn't track its inactivity yet, or a user coming from another provider (in-memory admin...)
-        $user = $event->getUser();
-        if (!$user instanceof InactivityAwareInterface) {
-            return;
-        }
-
-        $user
-            ->setLastLogin(new \DateTime())
-            ->setInactivityNoticeSentAt(null);
-        $this->entityManager->flush();
+        $this->lastLoginRecorder->record($event->getUser());
     }
 }

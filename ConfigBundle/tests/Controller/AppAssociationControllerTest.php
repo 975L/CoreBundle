@@ -1,0 +1,63 @@
+<?php
+
+/*
+ * (c) 2026: 975L
+ * (c) 2026: Laurent Marquet
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\ConfigBundle\Tests\Controller;
+
+use c975L\ConfigBundle\Controller\AppAssociationController;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
+// The two systems read which app is the site's, and nothing while none is declared
+class AppAssociationControllerTest extends TestCase
+{
+    /** @param array<string, string> $configs */
+    private function controller(array $configs): AppAssociationController
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnCallback(static fn (string $slug): ?string => $configs[$slug] ?? null);
+
+        return new AppAssociationController(new MobileApp($configService));
+    }
+
+    public function testAppleReadsTheAppAndItsTeam(): void
+    {
+        $response = $this->controller(['app-ios-bundle-id' => 'com.example.app', 'login-apple-team-id' => 'TEAM123456'])->apple();
+
+        $this->assertSame('{"webcredentials":{"apps":["TEAM123456.com.example.app"]}}', $response->getContent());
+        $this->assertSame('application/json', $response->headers->get('Content-Type'));
+        $this->assertSame('max-age=3600, public', $response->headers->get('Cache-Control'));
+    }
+
+    public function testAndroidReadsThePackageAndItsCertificates(): void
+    {
+        $response = $this->controller(['app-android-package' => 'com.example.app', 'app-android-fingerprints' => str_repeat('ab', 32)])->android();
+        $statement = json_decode((string) $response->getContent(), true)[0];
+
+        $this->assertContains('delegate_permission/common.get_login_creds', $statement['relation']);
+        $this->assertSame('com.example.app', $statement['target']['package_name']);
+        $this->assertSame([rtrim(str_repeat('AB:', 32), ':')], $statement['target']['sha256_cert_fingerprints']);
+    }
+
+    public function testAnUndeclaredIphoneAppIsNotFound(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+
+        $this->controller(['app-ios-bundle-id' => 'com.example.app'])->apple();
+    }
+
+    public function testAnAndroidAppWithoutCertificateIsNotFound(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+
+        $this->controller(['app-android-package' => 'com.example.app'])->android();
+    }
+}

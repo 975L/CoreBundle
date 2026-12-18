@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Repository;
 
 use c975L\ConfigBundle\Entity\HealthCheckResult;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -216,22 +217,28 @@ class HealthCheckResultRepository extends ServiceEntityRepository
     // Status counts (ok/warning/error) grouped by calendar day, across every kind/url - the "is our site's health improving or degrading" trend chart on the Health check page (see HealthCheckController), not a per-page breakdown. Capped to the last $maxDates distinct days so the chart stays readable as history accumulates. Aggregated in SQL rather than in PHP: the retention window holds hundreds of thousands of rows, and reading them all exhausted the memory limit
     public function findStatusCountsByDate(int $maxDates = 12): array
     {
+        $firstDay = $this->findFirstOfLastDays($maxDates);
+        $rows = [];
+
         // Only the latest run per (day, url, kind) is counted - a check re-run several times the same day (manual click + cron, or repeated testing) must not inflate that day's counts, same MAX(id) rule as findLatestIdPerUrlAndKind() applied per day. Native SQL because DQL has no DATE()
-        $table = $this->getClassMetadata()->getTableName();
-        $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
-            "SELECT DATE(h.checked_at) AS day, h.status, COUNT(*) AS total
-            FROM {$table} h
-            INNER JOIN (SELECT MAX(id) AS id FROM {$table} GROUP BY DATE(checked_at), url, kind) latest ON latest.id = h.id
-            GROUP BY day, h.status
-            ORDER BY day ASC"
-        );
+        if (null !== $firstDay) {
+            $table = $this->getClassMetadata()->getTableName();
+            $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
+                "SELECT DATE(h.checked_at) AS day, h.status, COUNT(*) AS total
+                FROM {$table} h
+                INNER JOIN (SELECT MAX(id) AS id FROM {$table} WHERE checked_at >= :firstDay GROUP BY DATE(checked_at), url, kind) latest ON latest.id = h.id
+                GROUP BY day, h.status
+                ORDER BY day ASC",
+                ['firstDay' => $firstDay]
+            );
+        }
 
         $byDate = [];
         foreach ($rows as $row) {
             $byDate[$row['day']][$row['status']] = (int) $row['total'];
         }
 
-        $dates = \array_slice(array_keys($byDate), -$maxDates);
+        $dates = array_keys($byDate);
 
         $series = [HealthCheckResult::STATUS_OK => [], HealthCheckResult::STATUS_WARNING => [], HealthCheckResult::STATUS_ERROR => []];
         foreach ($dates as $date) {
@@ -241,5 +248,18 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         }
 
         return ['dates' => $dates, 'series' => $series];
+    }
+
+    // The oldest of the last $maxDates days having recorded a check, null on an empty table - a number of days holding rows and not a period, the checks of a site running daily, weekly or monthly
+    private function findFirstOfLastDays(int $maxDates): ?string
+    {
+        $table = $this->getClassMetadata()->getTableName();
+        $day = $this->getEntityManager()->getConnection()->fetchOne(
+            "SELECT MIN(day) FROM (SELECT DISTINCT DATE(checked_at) AS day FROM {$table} ORDER BY day DESC LIMIT :maxDates) days",
+            ['maxDates' => $maxDates],
+            ['maxDates' => ParameterType::INTEGER]
+        );
+
+        return \is_string($day) ? $day : null;
     }
 }

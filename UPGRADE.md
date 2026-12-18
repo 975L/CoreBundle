@@ -1,5 +1,11 @@
 # UPGRADE
 
+## v1.122.0
+
+**Native sign-in of the mobile app**: nothing to do on a site without an app. With one, the `app_api` firewall over `^/app/api/` already there is enough; fill `app-ios-bundle-id`, `app-android-package`, `app-android-fingerprints` and `login-google-ios-client-id`, loaded by `c975l:config:load-all` (see the `connecter-application-mobile` procedure). An app already published keeps signing in through `/app/connect`. **Constructors**: `GoogleOAuthLoginProvider` and `AppleOAuthLoginProvider` also take `MobileApp`, `PasskeyManager` takes `MobileApp` and `OneTimeStore`, `LastLoginSubscriber` takes `LastLoginRecorder`, `ChildLoginController` takes `ChildAuthenticator`: nothing to do with autowiring.
+
+**Health check index** (**needs db update**, `doctrine:migrations:diff` on each site): `idx_health_check_date_url_kind` on `site_health_check_result`, nothing else to do.
+
 ## v1.121.0
 
 **Sign-in page and passkeys** (**needs db update**, `doctrine:migrations:diff` on each site): new table `site_passkey`, read by every password change and anonymization, the setting `login-passkeys` (off) loaded by `c975l:config:load-all`, the `passkey_added` and `child_recovery` templates created by `c975l:ui:email-templates:ensure`. New dependency: `web-auth/webauthn-lib`, installed with the bundle. **Scaffold**: `templates/security/login.html.twig` renders `<twig:c975LConfig:Security:Login>`: refresh it with `c975l:scaffold:install --path=templates/security/login.html.twig`, a site keeping its own page losing nothing but the new buttons. **Template** `security/child_login.html.twig` receives `state` instead of `error` and `last_username`. **Constructors**: `PasswordResetter` and `AppTokenSubscriber` also take `PasskeyRepository`, `ChildLoginController` `ChildLoginState`: nothing to do with autowiring.

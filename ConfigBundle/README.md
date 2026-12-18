@@ -842,6 +842,26 @@ On `/app/connect` only, the schemes are added to the `form-action` of the site's
 
 A call carrying no token goes through as a visitor, which is what lets UiBundle's `AppLibraryController` hold an app's favorites and plays under the device's own token until the member connects. The tokens live in `site_app_token` (**needs db update**), hashed, and are deleted with the account or when it is anonymized.
 
+### Signing in from the app's own screens
+
+Since a phone has its own Google, Apple and fingerprint windows, the app may sign a member in without opening the browser at all, under the same firewall. `GET /app/api/login` (`AppLoginOffer`) tells it what this site offers; every sign-in below takes a `label` naming the phone and answers `{token, identifier, child, notice, passkey}`:
+
+| Call | Body |
+|---|---|
+| `POST /app/api/login/password` | `email`, `password` |
+| `POST /app/api/login/child` | `pseudo`, `password` (see "Children's profiles") |
+| `POST /app/api/login/nonce` | none: the `nonce` to hand Google or Apple |
+| `POST /app/api/login/provider/{key}` | `token`, the id_token they answered |
+| `POST /app/api/login/passkey/options`, then `/app/api/login/passkey` | none, then `credential`, what the phone signed |
+| `POST /app/api/passkey/options`, then `/app/api/passkey` | `grant`, then `grant`, `credential` and `device` (`iPhone`, `iPad` or `Android`, its label on the account page): adds this phone |
+
+- **A refusal** answers 422 with a `message` to show as it is, in the language of the call. **`{"error": "browser"}`** (409) means that only the site can go on (the code emailed to an admin, the questions of a first sign-up): the app opens `/app/connect`.
+- **The id_token comes from the phone**, so `NativeIdentityVerifier` believes nothing of it before its signature (the provider's published keys), issuer, audience, expiry and single-use nonce are right. A provider of your own opts in with `NativeLoginProviderInterface`.
+- **The passwords** are counted like those of the site (`MemberAuthenticator`, `ChildAuthenticator`), and the firewall's own `UserChecker` is asked.
+- **A passkey is added with the `passkey` grant of the sign-in**, good once and for 15 minutes, never with the token alone: a phone stolen unlocked adds no key.
+
+Four settings declare the app (`app-ios-bundle-id`, `app-android-package`, `app-android-fingerprints`, `login-google-ios-client-id`), which also write the two files the systems read to trust it: `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`. Left empty, the password still works in the app, Google and Apple going through the browser. The `connecter-application-mobile` procedure walks through them. An app declared for children on Google Play must not embed Google's sign-in (Families policy): it leaves Google to the site's page.
+
 ### Opening the site to AI agents
 
 `/api/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server over Streamable HTTP, without sessions (`mcp/sdk`). An agent (Claude Code, Claude Desktop, any MCP client) sends an agent token as `Authorization: Bearer ...` and acts with the rights of the token's account, every check of the bundles (`is_granted`, their own access rules) applying as on the back office. Each account makes its tokens on the Agent tokens screen (`AgentTokenCrudController`), signed in with its password in this session (`IS_AUTHENTICATED_FULLY`, a remembered login making none): read only or writing, for every bundle or those chosen, until a day (that day included) or for good; the token shows once, only its sha256 is kept (`site_agent_token`, **needs db update**), deleting it revokes it, an account whose password changes or that is anonymized loses its tokens, and a disabled account's tokens open nothing until it is enabled again. The agents' writes go to the activity log under their account, with `/api/mcp` as their path; the endpoint is kept out of the front rate limiter, its own (`c975l_mcp`, 120 requests per account and per minute, sliding) answering 429 with `Retry-After` past it, every answer telling the budget left in `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. A request may weigh up to 80 MB (`McpServer::MAX_BODY_BYTES`, 413 past it), far above the SDK's 4 MB, so that a tool can take a file in base64.

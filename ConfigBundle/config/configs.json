@@ -915,6 +915,17 @@
         "description": "description.login_google_oauth_client_secret"
     },
     {
+        "label": "label.login_google_ios_client_id",
+        "slug": "login-google-ios-client-id",
+        "sensitive": false,
+        "restricted": true,
+        "value": null,
+        "kind": "text",
+        "group": "security",
+        "severity": null,
+        "description": "description.login_google_ios_client_id"
+    },
+    {
         "label": "label.login_apple_services_id",
         "slug": "login-apple-services-id",
         "feature": true,
@@ -970,6 +981,39 @@
         "group": "security",
         "severity": null,
         "description": "description.app_connect_schemes"
+    },
+    {
+        "label": "label.app_ios_bundle_id",
+        "slug": "app-ios-bundle-id",
+        "sensitive": false,
+        "restricted": true,
+        "value": null,
+        "kind": "text",
+        "group": "security",
+        "severity": null,
+        "description": "description.app_ios_bundle_id"
+    },
+    {
+        "label": "label.app_android_package",
+        "slug": "app-android-package",
+        "sensitive": false,
+        "restricted": true,
+        "value": null,
+        "kind": "text",
+        "group": "security",
+        "severity": null,
+        "description": "description.app_android_package"
+    },
+    {
+        "label": "label.app_android_fingerprints",
+        "slug": "app-android-fingerprints",
+        "sensitive": false,
+        "restricted": true,
+        "value": null,
+        "kind": "textarea",
+        "group": "security",
+        "severity": null,
+        "description": "description.app_android_fingerprints"
     },
     {
         "label": "label.mcp_enabled",

@@ -10,6 +10,7 @@
 
 namespace c975L\ConfigBundle\Controller;
 
+use c975L\ConfigBundle\Security\ChildAuthenticator;
 use c975L\ConfigBundle\Security\ChildLoginState;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Security\SignUpTargetPath;
@@ -17,23 +18,16 @@ use c975L\ConfigBundle\Service\LocalizedRouteNegotiator;
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
 use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Twig\FormUrlExtension;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\RateLimiter\CompoundLimiter;
-use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
-use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
-use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge;
 
-// The children's door: a child signs in alone with the pseudo and the password of the profile a parent created, kept signed in on their device; a parent arriving here creates their account and lands on the profiles. No custom authenticator, as for "Sign in with Google": the password is checked here, the attempts counted per pseudo and address (c975l_child_login) and per pseudo alone (c975l_child_login_pseudo), then the child signed in through Security::login(), which runs the firewall's own user checker, remember-me and success handler
+// The children's door: a child signs in alone with the pseudo and the password of the profile a parent created, kept signed in on their device; a parent arriving here creates their account and lands on the profiles. No firewall authenticator, as for "Sign in with Google": the password is checked by ChildAuthenticator, a plain service, then the child signed in through Security::login(), which runs the firewall's own user checker, remember-me and success handler
 class ChildLoginController extends AbstractController
 {
     use ChildProfilesTrait;
@@ -43,21 +37,13 @@ class ChildLoginController extends AbstractController
     // Posted by the form when it stands on the members' sign-in page (see the Security/Login component), where a refusal goes back to
     public const string FROM_LOGIN = '_from_login';
 
-    // The minutes a child waits once too many passwords were wrong, the window of c975l_child_login
-    private const int WAIT_MINUTES = 15;
-
     public function __construct(
         private readonly ChildProfileLoader $childProfileLoader,
         private readonly LocalizedRouteNegotiator $negotiator,
         private readonly LocalizedUrlGenerator $localizedUrl,
         private readonly SiteLocales $siteLocales,
         private readonly Security $security,
-        private readonly UserPasswordHasherInterface $hasher,
-        private readonly EntityManagerInterface $entityManager,
-        #[Autowire(service: 'limiter.c975l_child_login')]
-        private readonly RateLimiterFactoryInterface $childLoginLimiter,
-        #[Autowire(service: 'limiter.c975l_child_login_pseudo')]
-        private readonly RateLimiterFactoryInterface $childPseudoLimiter,
+        private readonly ChildAuthenticator $childAuthenticator,
         private readonly SignUpTargetPath $signUpTargetPath,
         private readonly ChildLoginState $childLoginState,
     ) {
@@ -96,29 +82,19 @@ class ChildLoginController extends AbstractController
         return $this->redirect($formUrl->getFormUrl('register'), Response::HTTP_SEE_OTHER);
     }
 
-    // The pseudo and the password checked, each attempt counted as the login_throttling of a firewall counts them, per pseudo and address then per pseudo alone, and the counts cleared once right, then the child signed in and sent where the firewall sends a member
+    // The child signed in once their pseudo and password are right, and sent where the firewall sends a member
     private function signIn(Request $request): Response
     {
         $pseudo = mb_strtolower(trim((string) $request->request->get('pseudo')));
-        $limiter = new CompoundLimiter([
-            $this->childLoginLimiter->create($pseudo . '-' . $request->getClientIp()),
-            $this->childPseudoLimiter->create($pseudo),
-        ]);
-        $child = $this->childProfileLoader->byPseudo($pseudo);
 
-        $error = match (true) {
-            !$this->isCsrfTokenValid(self::CSRF_ID, (string) $request->request->get('_csrf_token')) => new InvalidCsrfTokenException('Invalid CSRF token.'),
-            !$limiter->consume()->isAccepted() => new TooManyLoginAttemptsAuthenticationException(self::WAIT_MINUTES),
-            null === $child || !$this->hasher->isPasswordValid($child, (string) $request->request->get('password')) => new BadCredentialsException('Invalid credentials.'),
-            default => null,
-        };
-        if (null !== $error) {
-            return $this->refuse($request, $pseudo, $error);
+        try {
+            if (!$this->isCsrfTokenValid(self::CSRF_ID, (string) $request->request->get('_csrf_token'))) {
+                throw new InvalidCsrfTokenException('Invalid CSRF token.');
+            }
+            $child = $this->childAuthenticator->authenticate($pseudo, (string) $request->request->get('password'), $request->getClientIp());
+        } catch (AuthenticationException $exception) {
+            return $this->refuse($request, $pseudo, $exception);
         }
-
-        $limiter->reset();
-        $child->setLastLogin(new \DateTimeImmutable());
-        $this->entityManager->flush();
 
         return $this->security->login($child, 'form_login', badges: [new RememberMeBadge()->enable()]) ?? $this->redirect($request->getBasePath() . '/');
     }

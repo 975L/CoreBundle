@@ -21,6 +21,16 @@
                 "en": "A parent creating their account from the children's sign-in page now sees the same sign-up form as everyone else.",
                 "fr": "Un parent qui crée son compte depuis la page de connexion des enfants voit désormais le même formulaire d'inscription que tout le monde.",
                 "es": "Un padre o una madre que crea su cuenta desde la página de acceso de los niños ve ahora el mismo formulario de registro que todo el mundo."
+            },
+            {
+                "en": "Members can sign in to the site's mobile app without going through the browser: email, Google, Apple, fingerprint or face, and username for children. The app has to be declared in the security settings, and updated on the phones.",
+                "fr": "Les membres peuvent se connecter à l'application mobile du site sans passer par le navigateur : e-mail, Google, Apple, empreinte ou visage, et pseudo pour les enfants. L'application est à déclarer dans les réglages de sécurité, et à mettre à jour sur les téléphones.",
+                "es": "Los miembros pueden conectarse a la aplicación móvil del sitio sin pasar por el navegador: correo, Google, Apple, huella o rostro, y seudónimo para los niños. La aplicación se declara en los ajustes de seguridad y se actualiza en los teléfonos."
+            },
+            {
+                "en": "The \"Connect the mobile app\" procedure explains where to find each value to fill in.",
+                "fr": "La procédure « Connecter l'application mobile » explique où trouver chaque valeur à renseigner.",
+                "es": "El procedimiento «Conectar la aplicación móvil» explica dónde encontrar cada valor que hay que rellenar."
             }
         ]
     },

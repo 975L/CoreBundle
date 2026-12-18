@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Tests\Service;
 use c975L\ConfigBundle\Security\AppleOAuthLoginProvider;
 use c975L\ConfigBundle\Security\GoogleOAuthLoginProvider;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
 use c975L\ConfigBundle\Service\OAuthLoginClient;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -33,7 +34,9 @@ class OAuthLoginClientTest extends TestCase
 
     private function createProvider(?array $configs = null): GoogleOAuthLoginProvider
     {
-        return new GoogleOAuthLoginProvider(new MockHttpClient(), $this->createConfigService($configs ?? $this->credentials()));
+        $configService = $this->createConfigService($configs ?? $this->credentials());
+
+        return new GoogleOAuthLoginProvider(new MockHttpClient(), $configService, new MobileApp($configService));
     }
 
     private function credentials(): array
@@ -84,7 +87,8 @@ class OAuthLoginClientTest extends TestCase
     // What a provider adds of its own goes into the url too: Apple asking for its answer to be posted back
     public function testTheAuthorizationUrlCarriesTheProvidersOwnParameters(): void
     {
-        $provider = new AppleOAuthLoginProvider($this->createConfigService(['login-apple-services-id' => 'com.example.login']));
+        $configService = $this->createConfigService(['login-apple-services-id' => 'com.example.login']);
+        $provider = new AppleOAuthLoginProvider($configService, new MobileApp($configService));
 
         $url = new OAuthLoginClient(new MockHttpClient())->getAuthorizationUrl($provider, 'https://example.test/connect/apple/check', 'a-state');
 

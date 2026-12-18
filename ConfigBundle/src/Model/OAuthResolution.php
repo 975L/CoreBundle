@@ -48,6 +48,17 @@ readonly class OAuthResolution
         return new self(null, false, $reason);
     }
 
+    // What a refusal says to whoever tried, each said plainly: an address the provider would not vouch for, a site taking no new account, an account disabled or waiting for an administrator
+    public function refusalMessage(): string
+    {
+        return match ($this->reason) {
+            self::REASON_REGISTRATION_CLOSED => 'flash.oauth_registration_closed',
+            self::REASON_ACCOUNT_DISABLED => 'flash.oauth_account_disabled',
+            self::REASON_APPROVAL_PENDING => 'flash.oauth_approval_pending',
+            default => 'flash.oauth_email_not_verified',
+        };
+    }
+
     // The application turned the sign-up down and sends the visitor there
     public static function redirected(string $url): self
     {

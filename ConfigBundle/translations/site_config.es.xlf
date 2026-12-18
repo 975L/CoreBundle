@@ -2,9 +2,21 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="es" datatype="plaintext" original="site_config.es.xlf">
         <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Huellas SHA-256 de los certificados que firman la aplicación Android, una por línea: la de Play Console (Configuración, Firma de aplicaciones) y la de sus propias versiones de prueba. Una huella mal escrita se ignora.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Nombre de paquete de la aplicación del sitio en Google Play (por ejemplo «com.ejemplo.app»). Junto con sus huellas de certificado, permite que la aplicación abra ella misma la ventana de Google y use las huellas dactilares guardadas para el sitio.</target>
+            </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
                 <target>Esquema de URL de la aplicación móvil del sitio (por ejemplo «papacalin»), al que se devuelve el código de conexión de un miembro. Varios separados por comas. Dejar vacío si el sitio no tiene aplicación: la conexión de una aplicación se rechaza.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identificador de la aplicación del sitio en el App Store («Bundle ID», por ejemplo «com.ejemplo.app»). Junto con el identificador de equipo de Apple, permite que la aplicación abra ella misma la ventana de Apple y use las huellas y los rostros guardados para el sitio.</target>
             </trans-unit>
             <trans-unit id="h_mAw_9">
                 <source>description.child_profiles</source>
@@ -61,6 +73,10 @@
             <trans-unit id="ZOqqE0c">
                 <source>description.login_apple_team_id</source>
                 <target>Identificador de equipo («Team ID») de la cuenta Apple Developer, 10 caracteres, visible en su página «Membership details».</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identificador de un cliente OAuth de tipo «iOS» creado en la consola de Google Cloud, en el mismo proyecto que el del sitio. Dejar vacío si no hay aplicación para iPhone: el inicio de sesión con Google pasa entonces por el navegador.</target>
             </trans-unit>
             <trans-unit id="qsbLUOC">
                 <source>description.login_google_oauth_client_id</source>
@@ -330,9 +346,21 @@
                 <source>description.user_roles_available</source>
                 <target>Roles adicionales seleccionables (además de ROLE_USER), array JSON, ej. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
             </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Huellas de certificado de la aplicación Android</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Nombre de paquete de la aplicación Android</target>
+            </trans-unit>
             <trans-unit id="iiMWjku">
                 <source>label.app_connect_schemes</source>
                 <target>Esquemas de URL de las aplicaciones móviles</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Identificador de la aplicación para iPhone</target>
             </trans-unit>
             <trans-unit id="IX8ujZv">
                 <source>label.child_profiles</source>
@@ -389,6 +417,10 @@
             <trans-unit id="wwutQzw">
                 <source>label.login_apple_team_id</source>
                 <target>Team ID de Apple (inicio de sesión)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Identificador de cliente de Google de la aplicación para iPhone</target>
             </trans-unit>
             <trans-unit id=".GtjiDJ">
                 <source>label.login_google_oauth_client_id</source>

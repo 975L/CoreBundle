@@ -23,6 +23,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(columns: ['url', 'kind', 'checked_at'], name: 'idx_health_check_url_kind_date')]
 // The latest rows of one kind, read on every dashboard display (see BackupAlertProvider)
 #[ORM\Index(columns: ['kind', 'checked_at'], name: 'idx_health_check_kind_date')]
+// The last days of the trend chart (see HealthCheckResultRepository::findStatusCountsByDate())
+#[ORM\Index(columns: ['checked_at', 'url', 'kind'], name: 'idx_health_check_date_url_kind')]
 class HealthCheckResult
 {
     public const STATUS_OK = 'ok';

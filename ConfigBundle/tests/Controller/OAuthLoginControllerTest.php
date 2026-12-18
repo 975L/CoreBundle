@@ -17,6 +17,7 @@ use c975L\ConfigBundle\Security\OAuthLoginProviderInterface;
 use c975L\ConfigBundle\Security\OAuthLoginProviderRegistry;
 use c975L\ConfigBundle\Service\OAuthLoginClient;
 use c975L\ConfigBundle\Service\OAuthUserResolver;
+use c975L\ConfigBundle\Tests\Fixtures\UserStub;
 use c975L\UiBundle\Entity\FormField;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -30,6 +31,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The two rules of this controller worth testing on their own: where it agrees to send a visitor back to once the provider answered, and how Apple's posted answer is passed on. Reached without a kernel, the alternative being a firewall for a string check.
@@ -131,7 +134,7 @@ class OAuthLoginControllerTest extends TestCase
     }
 
     // A controller over a provider vouching for visitor@example.test, a router naming each route by its name, and the resolver given
-    private function createController(Request $request, OAuthUserResolver $resolver): OAuthLoginController
+    private function createController(Request $request, OAuthUserResolver $resolver, ?TokenStorage $tokenStorage = null): OAuthLoginController
     {
         $provider = $this->createStub(OAuthLoginProviderInterface::class);
         $provider->method('getKey')->willReturn('google');
@@ -145,12 +148,25 @@ class OAuthLoginControllerTest extends TestCase
         $router->method('generate')->willReturnCallback(static fn (string $name): string => '/' . $name);
         $container = new Container();
         $container->set('router', $router);
+        $container->set('security.token_storage', $tokenStorage ?? new TokenStorage());
         $container->set('request_stack', new RequestStack([$request]));
 
         $controller = new OAuthLoginController($registry, $client, $resolver, $this->createStub(TranslatorInterface::class));
         $controller->setContainer($container);
 
         return $controller;
+    }
+
+    // Already signed in, the visitor goes where they were heading, the page connecting the site's app say, and never off the site
+    public function testAMemberAlreadySignedInGoesWhereTheyWereHeading(): void
+    {
+        foreach (['/app/connect?state=xyz' => '/app/connect?state=xyz', 'https://example.invalid' => '/'] as $asked => $expected) {
+            $request = Request::create('/connect/google', 'GET', ['redirect' => $asked]);
+            $tokenStorage = new TokenStorage();
+            $tokenStorage->setToken(new UsernamePasswordToken(new UserStub(), 'main'));
+
+            $this->assertSame($expected, $this->createController($request, $this->createStub(OAuthUserResolver::class), $tokenStorage)->connect($request, 'google')->headers->get('Location'));
+        }
     }
 
     // An account held back for the application's questions is created nowhere yet: the vouched address waits in the session and the visitor is sent to the questions

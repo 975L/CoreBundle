@@ -37,7 +37,7 @@ use Webauthn\PublicKeyCredentialRequestOptions;
 use Webauthn\PublicKeyCredentialRpEntity;
 use Webauthn\PublicKeyCredentialUserEntity;
 
-// Signing in with a fingerprint or a face (WebAuthn, "passkeys"): the device makes a pair of keys for this site, keeps the private one behind its own lock and signs a challenge with it. Two round trips each, the options first, whose challenge waits in the session for one answer only, then that answer checked by web-auth/webauthn-lib
+// Signing in with a fingerprint or a face (WebAuthn, "passkeys"): the device makes a pair of keys for this site, keeps the private one behind its own lock and signs a challenge with it. Two round trips each, the options first, whose challenge waits for one answer only, in the session or, for the site's app which has none, in OneTimeStore, then that answer checked by web-auth/webauthn-lib
 class PasskeyManager
 {
     // The setting opening the feature, off until the site has its table
@@ -68,6 +68,8 @@ class PasskeyManager
         private readonly SiteUrlResolver $siteUrlResolver,
         private readonly PasskeyRepository $passkeyRepository,
         private readonly EntityManagerInterface $entityManager,
+        private readonly MobileApp $mobileApp,
+        private readonly OneTimeStore $oneTimeStore,
         #[Autowire(param: 'kernel.secret')]
         private readonly string $secret,
     ) {
@@ -80,7 +82,7 @@ class PasskeyManager
     }
 
     // What the browser is asked to make a key with: one the device finds by itself, so that signing in needs no address typed, those it already holds left out so none is added twice
-    public function creationOptions(Request $request, UserInterface $user): string
+    public function creationOptions(Request $request, UserInterface $user, bool $app = false): string
     {
         $name = $user->getUserIdentifier();
 
@@ -99,13 +101,14 @@ class PasskeyManager
             PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE,
             array_map(fn (Passkey $passkey) => $this->record($passkey)->getPublicKeyCredentialDescriptor(), $this->passkeyRepository->findByUser($user)),
             self::TTL * 1000,
-        ));
+        ), $app);
     }
 
-    // The device's key kept for the account, null when its answer is not the one asked for
-    public function register(Request $request, UserInterface $user, string $answer, ?string $provider): ?Passkey
+    // The device's key kept for the account, null when its answer is not the one asked for. "$device" is what the site's app says of its phone, its browser saying it otherwise
+    public function register(Request $request, UserInterface $user, string $answer, ?string $provider, ?string $device = null): ?Passkey
     {
-        $options = $this->claim($request, self::SESSION_CREATION, PublicKeyCredentialCreationOptions::class);
+        $app = null !== $device;
+        $options = $this->claim($request, self::SESSION_CREATION, PublicKeyCredentialCreationOptions::class, $app ? $answer : null);
         if (!$options instanceof PublicKeyCredentialCreationOptions || !hash_equals($this->userHandle($user), $options->user->id)) {
             return null;
         }
@@ -116,7 +119,7 @@ class PasskeyManager
             if (!$response instanceof AuthenticatorAttestationResponse) {
                 return null;
             }
-            $record = AuthenticatorAttestationResponseValidator::create($this->ceremonies($request)->creationCeremony())->check($response, $options, $request->getHost());
+            $record = AuthenticatorAttestationResponseValidator::create($this->ceremonies($request, $app)->creationCeremony())->check($response, $options, $request->getHost());
         } catch (\Throwable) {
             return null;
         }
@@ -130,7 +133,7 @@ class PasskeyManager
             ->setUser($user)
             ->setCredentialHash($hash)
             ->setRecord($this->serializer()->serialize($record, 'json'))
-            ->setLabel(self::deviceName((string) $request->headers->get('User-Agent')))
+            ->setLabel(self::deviceName($device ?? (string) $request->headers->get('User-Agent')))
             ->setProvider(null === $provider ? null : mb_substr($provider, 0, 50))
         ;
         $this->entityManager->persist($passkey);
@@ -140,7 +143,7 @@ class PasskeyManager
     }
 
     // What the browser is asked to sign, naming no account: the device offers those it holds for this site
-    public function requestOptions(Request $request): string
+    public function requestOptions(Request $request, bool $app = false): string
     {
         return $this->issue($request, self::SESSION_REQUEST, PublicKeyCredentialRequestOptions::create(
             random_bytes(32),
@@ -148,13 +151,13 @@ class PasskeyManager
             [],
             PublicKeyCredentialRequestOptions::USER_VERIFICATION_REQUIREMENT_REQUIRED,
             self::TTL * 1000,
-        ));
+        ), $app);
     }
 
     // The key that signed the challenge, its account being the one to sign in, null when the answer proves nothing
-    public function authenticate(Request $request, string $answer): ?Passkey
+    public function authenticate(Request $request, string $answer, bool $app = false): ?Passkey
     {
-        $options = $this->claim($request, self::SESSION_REQUEST, PublicKeyCredentialRequestOptions::class);
+        $options = $this->claim($request, self::SESSION_REQUEST, PublicKeyCredentialRequestOptions::class, $app ? $answer : null);
         if (!$options instanceof PublicKeyCredentialRequestOptions) {
             return null;
         }
@@ -166,7 +169,7 @@ class PasskeyManager
             if (!$response instanceof AuthenticatorAssertionResponse || null === $passkey) {
                 return null;
             }
-            $record = AuthenticatorAssertionResponseValidator::create($this->ceremonies($request)->requestCeremony())->check($this->record($passkey), $response, $options, $request->getHost(), null);
+            $record = AuthenticatorAssertionResponseValidator::create($this->ceremonies($request, $app)->requestCeremony())->check($this->record($passkey), $response, $options, $request->getHost(), null);
         } catch (\Throwable) {
             return null;
         }
@@ -184,36 +187,61 @@ class PasskeyManager
         $this->entityManager->flush();
     }
 
-    // The options sent to the browser, kept in the session until its answer
-    private function issue(Request $request, string $key, PublicKeyCredentialOptions $options): string
+    // The options sent to the device, kept until its answer: in the session, or under their own challenge for the app
+    private function issue(Request $request, string $key, PublicKeyCredentialOptions $options, bool $app): string
     {
         $json = $this->serializer()->serialize($options, 'json', [AbstractObjectNormalizer::SKIP_NULL_VALUES => true]);
+        if ($app) {
+            $this->oneTimeStore->keep($key, $json, self::TTL, $options->challenge);
+
+            return $json;
+        }
         $request->getSession()->set($key, ['options' => $json, 'expires' => time() + self::TTL]);
 
         return $json;
     }
 
-    // The options an answer is for, taken out of the session whatever comes next: a challenge is good for one try
+    // The options an answer is for, taken out whatever comes next: a challenge is good for one try. "$appAnswer" is the app's, which names the challenge it signed
     /** @param class-string<PublicKeyCredentialOptions> $class */
-    private function claim(Request $request, string $key, string $class): ?PublicKeyCredentialOptions
+    private function claim(Request $request, string $key, string $class, ?string $appAnswer): ?PublicKeyCredentialOptions
     {
-        $pending = $request->getSession()->remove($key);
-        if (!\is_array($pending) || time() > (int) ($pending['expires'] ?? 0)) {
+        $json = null === $appAnswer ? $this->pending($request, $key) : $this->oneTimeStore->take($key, $this->challengeOf($appAnswer));
+        if (null === $json) {
             return null;
         }
 
         // The library writes "rp.name" for the browsers, which require it, and deprecates reading it back
-        $options = json_decode((string) ($pending['options'] ?? ''), true, flags: \JSON_THROW_ON_ERROR);
+        $options = json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
         unset($options['rp']['name']);
 
         return $this->serializer()->deserialize(json_encode($options, \JSON_THROW_ON_ERROR), $class, 'json');
     }
 
-    // The steps of a ceremony, this very address being the only origin an answer may come from
-    private function ceremonies(Request $request): CeremonyStepManagerFactory
+    // What the session kept, still in time
+    private function pending(Request $request, string $key): ?string
+    {
+        $pending = $request->getSession()->remove($key);
+
+        return \is_array($pending) && time() <= (int) ($pending['expires'] ?? 0) ? (string) ($pending['options'] ?? '') : null;
+    }
+
+    // The challenge an answer says it signed, empty when it says nothing readable: finding it proves nothing, the ceremony does
+    private function challengeOf(string $answer): string
+    {
+        try {
+            return $this->credential($answer)->response->clientDataJSON->challenge;
+        } catch (\Throwable) {
+            return '';
+        }
+    }
+
+    // The steps of a ceremony, this very address being the only origin an answer may come from. The site's app answers from the domain of the keys on an iPhone, and from the certificate it is signed with on Android
+    private function ceremonies(Request $request, bool $app): CeremonyStepManagerFactory
     {
         $factory = new CeremonyStepManagerFactory();
-        $factory->setAllowedOrigins([$request->getSchemeAndHttpHost()]);
+        $factory->setAllowedOrigins($app
+            ? ['https://' . $this->relyingPartyId($request), ...$this->mobileApp->androidOrigins()]
+            : [$request->getSchemeAndHttpHost()]);
 
         return $factory;
     }

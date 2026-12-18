@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Security;
 
 use c975L\ConfigBundle\Security\GoogleOAuthLoginProvider;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -26,7 +27,7 @@ class GoogleOAuthLoginProviderTest extends TestCase
             'login-google-oauth-client-secret' => 'a-secret',
         ][$slug] ?? null);
 
-        return new GoogleOAuthLoginProvider($httpClient, $configService);
+        return new GoogleOAuthLoginProvider($httpClient, $configService, new MobileApp($configService));
     }
 
     private function userinfo(array $payload, int $status = 200): MockHttpClient

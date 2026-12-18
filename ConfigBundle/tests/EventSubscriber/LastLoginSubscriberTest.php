@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\EventSubscriber;
 
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\EventSubscriber\LastLoginSubscriber;
+use c975L\ConfigBundle\Service\LastLoginRecorder;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,7 +34,7 @@ class LastLoginSubscriberTest extends TestCase
         $entityManager = $this->createMock(EntityManagerInterface::class);
         $entityManager->expects($this->once())->method('flush');
 
-        new LastLoginSubscriber($entityManager)->onLoginSuccess($this->event($user));
+        new LastLoginSubscriber(new LastLoginRecorder($entityManager))->onLoginSuccess($this->event($user));
     }
 
     // A user that doesn't track its inactivity is left alone, nothing being flushed for it
@@ -42,7 +43,7 @@ class LastLoginSubscriberTest extends TestCase
         $entityManager = $this->createMock(EntityManagerInterface::class);
         $entityManager->expects($this->never())->method('flush');
 
-        new LastLoginSubscriber($entityManager)->onLoginSuccess($this->event($this->createStub(UserInterface::class)));
+        new LastLoginSubscriber(new LastLoginRecorder($entityManager))->onLoginSuccess($this->event($this->createStub(UserInterface::class)));
     }
 
     private function event(UserInterface $user): LoginSuccessEvent

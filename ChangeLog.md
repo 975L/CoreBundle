@@ -1,5 +1,19 @@
 # ChangeLog
 
+## v1.122.0
+
+Native sign-in of the site's mobile app
+
+- `/app/api/login` telling the app the ways the site offers, then password, child's pseudo, Google, Apple and passkey signing in without the browser (18/12/2026)
+- Google's and Apple's id_token checked against their published keys and a nonce of the site (18/12/2026)
+- Passkeys added from the app, right after a sign-in only (18/12/2026)
+- `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` written from the settings (18/12/2026)
+- Settings `app-ios-bundle-id`, `app-android-package`, `app-android-fingerprints`, `login-google-ios-client-id` and the `connecter-application-mobile` procedure (18/12/2026)
+- `/connect/{provider}?redirect=` followed when already signed in (18/12/2026)
+- Health check trend chart reading its last days only, `idx_health_check_date_url_kind` index added (18/12/2026)
+- Slider's outgoing slide handled by its own method (18/12/2026)
+- Sign-in page's cookie lifetime written as a product of units (18/12/2026)
+
 ## v1.121.0
 
 Simpler sign-in page, passkeys, child's pseudo recovery

@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Security\AppleOAuthLoginProvider;
 use c975L\ConfigBundle\Security\GoogleOAuthLoginProvider;
 use c975L\ConfigBundle\Security\OAuthLoginProviderRegistry;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
 use c975L\ConfigBundle\Service\OAuthLoginClient;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -29,7 +30,7 @@ class OAuthLoginProviderRegistryTest extends TestCase
         $configService->method('get')->willReturnCallback(static fn (string $slug): mixed => $configs[$slug] ?? null);
 
         return new OAuthLoginProviderRegistry(
-            [new GoogleOAuthLoginProvider(new MockHttpClient(), $configService), new AppleOAuthLoginProvider($configService)],
+            [new GoogleOAuthLoginProvider(new MockHttpClient(), $configService, new MobileApp($configService)), new AppleOAuthLoginProvider($configService, new MobileApp($configService))],
             new OAuthLoginClient(new MockHttpClient()),
         );
     }

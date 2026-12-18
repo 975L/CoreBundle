@@ -12,13 +12,14 @@ namespace c975L\ConfigBundle\Security;
 
 use c975L\ConfigBundle\Model\OAuthIdentity;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\MobileApp;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 // "Sign in with Google", the only provider this bundle ships - the first one worth having, most visitors holding a Google account already.
 //
 // Its credentials are the site's own (see the "login-google-oauth-*" configs and the "connecter-google" procedure): one Google project per site, so the consent screen carries the site's name rather than the agency's.
-class GoogleOAuthLoginProvider implements OAuthLoginProviderInterface
+class GoogleOAuthLoginProvider implements NativeLoginProviderInterface
 {
     use OAuthCredentialTrait;
 
@@ -28,6 +29,8 @@ class GoogleOAuthLoginProvider implements OAuthLoginProviderInterface
 
     public const string USERINFO_ENDPOINT = 'https://openidconnect.googleapis.com/v1/userinfo';
 
+    public const string KEYS_ENDPOINT = 'https://www.googleapis.com/oauth2/v3/certs';
+
     // "openid email" and nothing else: both are non-sensitive scopes, which Google publishes without any review - asking for a name or a picture on top would buy a verification dossier for data a login doesn't need
     public const string SCOPE = 'openid email';
 
@@ -35,6 +38,7 @@ class GoogleOAuthLoginProvider implements OAuthLoginProviderInterface
     public function __construct(
         private readonly HttpClientInterface $httpClient,
         private readonly ConfigServiceInterface $configService,
+        private readonly MobileApp $mobileApp,
         private readonly ?LoggerInterface $logger = null,
     ) {
     }
@@ -77,6 +81,36 @@ class GoogleOAuthLoginProvider implements OAuthLoginProviderInterface
     public function getClientSecret(): ?string
     {
         return $this->credential('login-google-oauth-client-secret');
+    }
+
+    public function getKeysEndpoint(): string
+    {
+        return self::KEYS_ENDPOINT;
+    }
+
+    // Google has signed under both over the years
+    public function getIssuers(): array
+    {
+        return ['https://accounts.google.com', 'accounts.google.com'];
+    }
+
+    // A token is made for the site's web client on Android, and for either on an iPhone; none while no app is declared
+    public function getNativeAudiences(): array
+    {
+        return null === $this->getIosClientId() && !$this->isNativeOnAndroid()
+            ? []
+            : array_values(array_filter([$this->getClientId(), $this->getIosClientId()]));
+    }
+
+    public function getIosClientId(): ?string
+    {
+        return $this->credential('login-google-ios-client-id');
+    }
+
+    // Google recognises the Android app by its package and its certificates, declared in its own console
+    public function isNativeOnAndroid(): bool
+    {
+        return null !== $this->mobileApp->androidPackage() && [] !== $this->mobileApp->androidFingerprints();
     }
 
     // Asks the standard OpenID Connect userinfo endpoint rather than reading the id_token, trusting nothing beyond the address and whether Google marks it verified

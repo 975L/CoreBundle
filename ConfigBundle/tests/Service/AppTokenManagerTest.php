@@ -112,6 +112,20 @@ class AppTokenManagerTest extends TestCase
         $this->assertNull($this->rows[0]->getCodeHash());
     }
 
+    // Signed in from the app's own screens, no code in between: the token opens its account, a phone unnamed being kept as such
+    public function testATokenOpenedDirectlyFindsItsAccount(): void
+    {
+        $manager = $this->createManager();
+        $token = $manager->open($this->createStub(UserInterface::class), ' Pixel ');
+
+        $this->assertSame('Pixel', $manager->find($token)?->getLabel());
+        $this->assertNotSame($token, $this->rows[0]->getTokenHash());
+        $this->assertNull($this->rows[0]->getCodeHash());
+
+        $manager->open($this->createStub(UserInterface::class), ' ');
+        $this->assertNull($this->rows[1]->getLabel());
+    }
+
     // Played once: the second try finds nothing
     public function testACodeWorksOnlyOnce(): void
     {

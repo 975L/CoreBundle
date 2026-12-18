@@ -60,12 +60,12 @@ class OAuthLoginController extends AbstractController
             throw $this->createNotFoundException();
         }
 
+        // Where the visitor was when they clicked, so they come back to it rather than to the home page - the order they just paid for, or the page connecting the site's app. Held in the session and never carried through the provider, which would take a tampered value straight to the callback
+        $redirect = $this->relativePath($request->query->get('redirect'));
         if ($this->getUser()) {
-            return $this->redirect($this->afterLoginUrl());
+            return $this->redirect($redirect ?? $this->afterLoginUrl());
         }
 
-        // Where the visitor was when they clicked, so they come back to it rather than to the home page - the order they just paid for, typically (see PaymentBundle's account invitation). Held in the session and never carried through the provider, which would take a tampered value straight to the callback
-        $redirect = $this->relativePath($request->query->get('redirect'));
         if (null === $redirect) {
             $request->getSession()->remove(self::SESSION_REDIRECT);
         } else {
@@ -174,14 +174,9 @@ class OAuthLoginController extends AbstractController
     {
         $session = $request->getSession();
 
-        // Nothing went wrong technically in any of these, so each is said plainly: an address the provider wouldn't vouch for, a site that isn't taking new accounts, an account this site has disabled, or one waiting for an administrator
+        // Nothing went wrong technically here, so the reason is said plainly
         if (null === $resolution->user) {
-            return $this->refuse(match ($resolution->reason) {
-                OAuthResolution::REASON_REGISTRATION_CLOSED => 'flash.oauth_registration_closed',
-                OAuthResolution::REASON_ACCOUNT_DISABLED => 'flash.oauth_account_disabled',
-                OAuthResolution::REASON_APPROVAL_PENDING => 'flash.oauth_approval_pending',
-                default => 'flash.oauth_email_not_verified',
-            });
+            return $this->refuse($resolution->refusalMessage());
         }
 
         if ($resolution->passwordReset) {

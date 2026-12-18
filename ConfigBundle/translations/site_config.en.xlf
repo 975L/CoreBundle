@@ -2,9 +2,21 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="en" datatype="plaintext" original="site_config.en.xlf">
         <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256 fingerprints of the certificates signing the Android app, one per line: the Play Console's (Setup, App signing) and the one of your own test builds. A fingerprint that is not well written is ignored.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Package name of the site's app on Google Play (for instance "com.example.app"). Together with its certificate fingerprints, it lets the app open Google's window itself and use the fingerprints saved for the site.</target>
+            </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
                 <target>URL scheme of the site's mobile app (for instance "papacalin"), which a member's connection code is sent back to. Several separated by commas. Leave empty if the site has no app: connecting an app is then refused.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identifier of the site's app on the App Store (the "Bundle ID", for instance "com.example.app"). Together with the Apple team ID, it lets the app open Apple's window itself and use the fingerprints and faces saved for the site.</target>
             </trans-unit>
             <trans-unit id="h_mAw_9">
                 <source>description.child_profiles</source>
@@ -61,6 +73,10 @@
             <trans-unit id="ZOqqE0c">
                 <source>description.login_apple_team_id</source>
                 <target>Team ID of the Apple Developer account, 10 characters, shown on its "Membership details" page.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>ID of an OAuth client of the "iOS" type created in the Google Cloud console, in the same project as the site's. Leave empty if there is no iPhone app: signing in with Google then goes through the browser.</target>
             </trans-unit>
             <trans-unit id="qsbLUOC">
                 <source>description.login_google_oauth_client_id</source>
@@ -330,9 +346,21 @@
                 <source>description.user_roles_available</source>
                 <target>Extra selectable roles (besides ROLE_USER), JSON array, e.g. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
             </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Android app certificate fingerprints</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Android app package name</target>
+            </trans-unit>
             <trans-unit id="iiMWjku">
                 <source>label.app_connect_schemes</source>
                 <target>URL schemes of the mobile apps</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>iPhone app identifier</target>
             </trans-unit>
             <trans-unit id="IX8ujZv">
                 <source>label.child_profiles</source>
@@ -389,6 +417,10 @@
             <trans-unit id="wwutQzw">
                 <source>label.login_apple_team_id</source>
                 <target>Apple Team ID (login)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Google client ID of the iPhone app</target>
             </trans-unit>
             <trans-unit id=".GtjiDJ">
                 <source>label.login_google_oauth_client_id</source>
