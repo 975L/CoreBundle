@@ -120,6 +120,22 @@ class MediaFigureMeasureTest extends TestCase
         $this->assertStringNotContainsString('video[width]', $css);
     }
 
+    // The play button sits in the middle of the poster: a "display: block" reaching the placeholder sends it back to the top edge
+    #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
+    public function testThePlaceholderKeepsCenteringItsPlayButton(string $file): void
+    {
+        $css = $this->normalize($file);
+        $placeholder = $this->declarationsOf($css, '.video-iframe-placeholder', $file);
+
+        foreach (['display:flex', 'align-items:center', 'justify-content:center'] as $needle) {
+            $this->assertStringContainsString($needle, $placeholder, sprintf('The video placeholder no longer reads "%s" in "%s".', $needle, $file));
+        }
+
+        $this->assertStringNotContainsString('display:', $this->declarationsOf($css, ':is(.video-figure,.video-iframe-figure):is(video,iframe,.video-iframe-placeholder)', $file));
+        $this->assertStringContainsString('display:block', $this->declarationsOf($css, ':is(.video-figure,.video-iframe-figure):is(video,iframe)', $file));
+        $this->assertStringNotContainsString('margin:', $this->declarationsOf($css, '.video-iframe-play::after', $file));
+    }
+
     // Strips comments and collapses whitespace, commas included, so the same assertions hold on the minified sheet
     private function normalize(string $file): string
     {

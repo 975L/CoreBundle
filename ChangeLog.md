@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.4
+
+Play button of an external video back in the middle of its poster
+
+- `.video-iframe-placeholder` staying a flex box inside its figure, its play button and consent prompt centred, the triangle centred in its button (19/12/2026)
+
 ## v1.123.3
 
 Standalone media title weight locked by the stylesheet test

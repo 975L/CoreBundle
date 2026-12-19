@@ -2652,7 +2652,7 @@ img.white {
   display: block;
   width: 0;
   height: 0;
-  margin: 20px 0 0 24px;
+  margin-inline-start: 24px;
   border-block: 10px solid transparent;
   border-inline-start: 17px solid var(--button-color);
 }
@@ -2668,12 +2668,15 @@ img.white {
 }
 
 :is(.video-figure, .video-iframe-figure) :is(video, iframe, .video-iframe-placeholder) {
-  display: block;
   box-sizing: border-box;
   max-width: min(100%, var(--video-max-width));
   margin-inline: auto;
   border: var(--video-border);
   border-radius: var(--radius-card);
+}
+
+:is(.video-figure, .video-iframe-figure) :is(video, iframe) {
+  display: block;
 }
 
 :is(.video-figure, .video-iframe-figure) :is(video:not([width]), iframe, .video-iframe-placeholder) {

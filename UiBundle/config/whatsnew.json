@@ -6,6 +6,11 @@
                 "en": "The title of a call to action, of an expertise banner and of a video or audio block now takes the same weight as your other section titles.",
                 "fr": "Le titre d'un appel à l'action, d'un bandeau d'expertise et d'un block vidéo ou audio prend désormais la même graisse que vos autres titres de section.",
                 "es": "El título de una llamada a la acción, de una banda de experiencia y de un bloque de vídeo o audio tiene ahora el mismo grosor que los demás títulos de sección."
+            },
+            {
+                "en": "The play button of an external video is back in the middle of its thumbnail.",
+                "fr": "Le bouton de lecture d'une vidéo externe est de nouveau au milieu de sa miniature.",
+                "es": "El botón de reproducción de un vídeo externo vuelve a estar en el centro de su miniatura."
             }
         ]
     },
