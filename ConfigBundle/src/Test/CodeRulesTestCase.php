@@ -153,13 +153,13 @@ abstract class CodeRulesTestCase extends TestCase
         $this->assertRule(self::PRE_FLUSH, $found, 'Each of these classes listens to preFlush');
     }
 
-    // "data" or attr "value" replaces the saved value on every edit: the default goes on the entity or in a PRE_SET_DATA listener. A type declaring "data_class" => null builds fresh data, with no saved value to replace
+    // "data" or attr "value" replaces the saved value on every edit: the default goes on the entity or in a PRE_SET_DATA listener. A type declaring "data_class" => null, or inheriting it as UiBundle's block forms do, builds fresh data, with no saved value to replace
     public function testNoMappedFormFieldOverridesItsValue(): void
     {
         $found = [];
 
         foreach ($this->formFiles() as $file => $code) {
-            if (preg_match('/\'data_class\'\s*=>\s*null\b/', $code)) {
+            if ($this->buildsFreshData($file, $code)) {
                 continue;
             }
 
@@ -357,6 +357,19 @@ abstract class CodeRulesTestCase extends TestCase
         $relative = substr($file, strlen(rtrim($this->sourceDirectory(), '/')) + 1, -4);
 
         return rtrim($this->sourceNamespace(), '\\') . '\\' . str_replace('/', '\\', $relative);
+    }
+
+    // Whether a form type, or one of its parents, declares "data_class" => null
+    private function buildsFreshData(string $file, string $code): bool
+    {
+        $codes = [$code];
+        $class = $this->className($file);
+        foreach (class_exists($class) ? class_parents($class) : [] as $parent) {
+            $parentFile = new \ReflectionClass($parent)->getFileName();
+            $codes[] = false === $parentFile ? '' : (string) file_get_contents($parentFile);
+        }
+
+        return array_any($codes, static fn (string $source): bool => 1 === preg_match('/\'data_class\'\s*=>\s*null\b/', $source));
     }
 
     // The ORM properties each entity, mapped superclass or trait declares itself, keyed "Class::property" - a property a class takes from a trait is checked once, on the trait

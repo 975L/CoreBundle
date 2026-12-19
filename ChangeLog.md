@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.1
+
+Block forms built on the shared base accepted by the code rules
+
+- `CodeRulesTestCase` no longer reporting the default value of a field in a form inheriting `"data_class" => null`, such as a block form extending `AbstractBlockType` (19/12/2026)
+
 ## v1.123.0
 
 Invitation of someone by email

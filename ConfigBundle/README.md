@@ -2055,7 +2055,7 @@ class CodeRulesTest extends CodeRulesTestCase
 | `bounded_number` | An `int` or `float` column named like an amount (`boundedPropertyNames()`: price, amount, vat, quantity, stock, weight, rate, value, cost, fee, total, discount, credits, matched on the end of the name) without `Positive`, `PositiveOrZero`, `GreaterThan`, `GreaterThanOrEqual` or `Range` | `Class::property` |
 | `money_float` | A `float` column named like money (`moneyPropertyNames()`: price, amount, cost, fee, total, discount, matched on the end of the name): money is held in cents, in an `int` | `Class::property` |
 | `pre_flush` | A class listening to `preFlush` (`Events::preFlush`, `'preFlush'`, `ORM\PreFlush`) | `Class` |
-| `form_value` | `'data' =>` or `'attr' => ['value' => …]` on a mapped field of a type in `src/Form/` (a type declaring `'data_class' => null` builds fresh data and is left out) | `FormType::field` |
+| `form_value` | `'data' =>` or `'attr' => ['value' => …]` on a mapped field of a type in `src/Form/` (a type declaring or inheriting `'data_class' => null`, as a block form does, builds fresh data and is left out) | `FormType::field` |
 | `empty_data` | A text field (`TextType`, `TextareaType`, `EmailType`, `UrlType`, `TelType`, `SearchType`) whose `data_class` setter refuses null, without `empty_data` | `FormType::field` |
 | `batch_delete` | A `*CrudController` overriding `delete()` without disabling (or removing) `Action::BATCH_DELETE` nor overriding `deleteEntity()` | `Class` |
 | `test_mode` | A `*BasketItemProvider` whose non-empty `onBasketPaid()` never calls `isTestMode()` | `Class` |
