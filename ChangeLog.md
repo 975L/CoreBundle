@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.2
+
+Banner, call to action and media titles in the section title weight
+
+- `cta_band`, `expertise_banner` and standalone `video`, `video_iframe` and `audio` titles reading `--section-title-weight`, 500 by default as before (19/12/2026)
+
 ## v1.123.1
 
 Block forms built on the shared base accepted by the code rules

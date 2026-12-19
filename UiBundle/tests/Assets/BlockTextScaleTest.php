@@ -55,6 +55,21 @@ class BlockTextScaleTest extends TestCase
         $this->assertGreaterThan(5, $checked, 'No body-font rule was checked at all - the stylesheet parser is not finding them any more.');
     }
 
+    // Each is a section's title under a class of its own, so a theme retuning --section-title-weight must not leave it behind
+    public function testTheBandsHeadedAsSectionsTakeTheSectionTitleWeight(): void
+    {
+        $headed = [];
+        foreach ($this->leafRules() as [$selector, $body]) {
+            if (str_contains($body, 'font-weight: var(--section-title-weight, 500)')) {
+                $headed[] = $selector;
+            }
+        }
+
+        foreach (['.section-title', '.expertise-banner__title', '.cta-band__title'] as $title) {
+            $this->assertContains($title, $headed);
+        }
+    }
+
     // The design's marks are the other half of the split, and they must not drift into em either: sized against the body copy, a title would grow with it, which is exactly what keeping them in their own lengths prevents
     public function testEveryTitleAndEyebrowInTheBlockLayerStaysPinned(): void
     {

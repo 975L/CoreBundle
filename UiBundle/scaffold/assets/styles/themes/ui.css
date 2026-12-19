@@ -63,7 +63,7 @@
 
     /* The measures of the section-level blocks */
     /* --section-head-max-width: 640px; */
-    /* The weight of a section's title - point it at --font-title-weight for sections headed like the page title */
+    /* The weight of a section's title, a call to action's, an expertise banner's and a video or audio block's included - point it at --font-title-weight for sections headed like the page title */
     /* --section-title-weight: 500; */
     /* The step a section's title starts in on, under its own eyebrow - 0 lines the two up */
     /* --section-head-indent: 32px; */

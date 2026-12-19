@@ -199,7 +199,7 @@ img.white {
 
 // Standing on its own in the page, a media title is a section's title and reads as one: same family (stated above), same scale, same staircase indent as ".section-title". Scoped to the standalone block alone - the very same title inside a "video_grid" cell keeps the quieter h3 look the cell has room for
 :is(.blocks, .block-animation, .block-editable) > :is(.video-figure, .video-iframe-figure, .audio-figure) > :is(.video-title, .video-iframe-title, .audio-title) {
-    font-weight: 500;
+    font-weight: var(--section-title-weight, 500);
     letter-spacing: -0.01em;
     font-size: calc(clamp(30px, 4.4vw, 42px) * var(--font-size-title-scale, 1));
     line-height: 1.1;

@@ -2709,7 +2709,7 @@ img.white {
 }
 
 :is(.blocks, .block-animation, .block-editable) > :is(.video-figure, .video-iframe-figure, .audio-figure) > :is(.video-title, .video-iframe-title, .audio-title) {
-  font-weight: 500;
+  font-weight: var(--section-title-weight, 500);
   letter-spacing: -0.01em;
   font-size: calc(clamp(30px, 4.4vw, 42px) * var(--font-size-title-scale, 1));
   line-height: 1.1;
@@ -4239,7 +4239,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-animation, .bl
 
 .expertise-banner__title {
   font-family: var(--font-family-title);
-  font-weight: 500;
+  font-weight: var(--section-title-weight, 500);
   letter-spacing: -0.01em;
   font-size: calc(clamp(28px, 3.8vw, 38px) * var(--font-size-title-scale, 1));
   line-height: 1.12;
@@ -4546,7 +4546,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-animation, .bl
 
 .cta-band__title {
   font-family: var(--font-family-title);
-  font-weight: 500;
+  font-weight: var(--section-title-weight, 500);
   letter-spacing: -0.01em;
   font-size: calc(clamp(32px, 5vw, 46px) * var(--font-size-title-scale, 1));
   line-height: 1.1;
