@@ -42,6 +42,14 @@
                 <source>action.health_check_run</source>
                 <target>Lancer le bilan de santé</target>
             </trans-unit>
+            <trans-unit id="0BJyVWu">
+                <source>action.invitation_resend</source>
+                <target>Renvoyer</target>
+            </trans-unit>
+            <trans-unit id="G22i9xl">
+                <source>action.invitation_send</source>
+                <target>Envoyer l'invitation</target>
+            </trans-unit>
             <trans-unit id="vUjYe27">
                 <source>action.move_to_trash</source>
                 <target>Mettre à la corbeille</target>
@@ -77,6 +85,10 @@
             <trans-unit id="iS01azY">
                 <source>confirm.approve</source>
                 <target>Valider ce compte ? Il pourra se connecter et en sera prévenu par email.</target>
+            </trans-unit>
+            <trans-unit id="nIStE11">
+                <source>confirm.invitation_resend</source>
+                <target>Envoyer un nouveau lien ? Le précédent ne fonctionnera plus.</target>
             </trans-unit>
             <trans-unit id="BTepaai">
                 <source>description.backup_alert</source>
@@ -137,6 +149,10 @@
             <trans-unit id="DJGspy9">
                 <source>description.guided_project_config_health_check</source>
                 <target>Faire vérifier le site de l'extérieur, lire ce qui est signalé et savoir par quoi commencer</target>
+            </trans-unit>
+            <trans-unit id="6g4omBX">
+                <source>description.guided_project_config_invitation</source>
+                <target>Faites entrer quelqu'un sur le site par un simple email, sans inscription ni validation.</target>
             </trans-unit>
             <trans-unit id="tMAPxLY">
                 <source>description.guided_project_config_login_code</source>
@@ -297,6 +313,22 @@
             <trans-unit id=".gWOAiY">
                 <source>description.guided_step_config_health_check_run</source>
                 <target>Une tâche part en file d'attente par famille de vérifications : la page n'attend rien, les résultats arrivent au fur et à mesure.</target>
+            </trans-unit>
+            <trans-unit id="C9GZF88">
+                <source>description.guided_step_config_invitation_done</source>
+                <target>La personne reçoit un lien valable 7 jours : elle choisit un mot de passe et entre. L'invitation quitte alors la liste ; d'ici là, renvoyez-la ou supprimez-la pour annuler son lien.</target>
+            </trans-unit>
+            <trans-unit id="MyVfIxb">
+                <source>description.guided_step_config_invitation_email</source>
+                <target>Saisissez l'adresse de la personne, puis envoyez : le compte s'ouvre pour cette adresse seule.</target>
+            </trans-unit>
+            <trans-unit id="W0cWxDn">
+                <source>description.guided_step_config_invitation_new</source>
+                <target>Ce bouton ouvre une nouvelle invitation.</target>
+            </trans-unit>
+            <trans-unit id="TioEy63">
+                <source>description.guided_step_config_invitation_open</source>
+                <target>Cet écran liste les invitations envoyées et pas encore acceptées.</target>
             </trans-unit>
             <trans-unit id="DooTrFo">
                 <source>description.guided_step_config_login_code_done</source>
@@ -713,6 +745,14 @@
             <trans-unit id="Adv4I1e">
                 <source>flash.health_check_run_invalid_token</source>
                 <target>Jeton de sécurité invalide, veuillez réessayer</target>
+            </trans-unit>
+            <trans-unit id="VtOLAfe">
+                <source>flash.invitation_not_sent</source>
+                <target>L'email d'invitation à %email% n'est pas parti : vérifiez les réglages d'email, puis renvoyez-la depuis la liste.</target>
+            </trans-unit>
+            <trans-unit id="z6.WwAX">
+                <source>flash.invitation_sent</source>
+                <target>Invitation envoyée à %email%.</target>
             </trans-unit>
             <trans-unit id="gg676Mr">
                 <source>flash.login_code_disabled</source>
@@ -1594,6 +1634,10 @@
                 <source>label.guided_project_config_health_check</source>
                 <target>Lancer un bilan de santé</target>
             </trans-unit>
+            <trans-unit id="mo9NBP6">
+                <source>label.guided_project_config_invitation</source>
+                <target>Inviter quelqu'un</target>
+            </trans-unit>
             <trans-unit id="LxPH_QZ">
                 <source>label.guided_project_config_login_code</source>
                 <target>Demander un code aux admins</target>
@@ -1801,6 +1845,22 @@
             <trans-unit id="AcvSEaZ">
                 <source>label.guided_step_config_health_check_run</source>
                 <target>Lancer le bilan maintenant</target>
+            </trans-unit>
+            <trans-unit id="zJ3AeFu">
+                <source>label.guided_step_config_invitation_done</source>
+                <target>Suivre l'invitation</target>
+            </trans-unit>
+            <trans-unit id="RR9lfPI">
+                <source>label.guided_step_config_invitation_email</source>
+                <target>Saisir l'adresse</target>
+            </trans-unit>
+            <trans-unit id="yn1bx2l">
+                <source>label.guided_step_config_invitation_new</source>
+                <target>Créer l'invitation</target>
+            </trans-unit>
+            <trans-unit id="XQHWOoG">
+                <source>label.guided_step_config_invitation_open</source>
+                <target>Ouvrir les invitations</target>
             </trans-unit>
             <trans-unit id="YEy0IBV">
                 <source>label.guided_step_config_login_code_done</source>
@@ -2718,6 +2778,14 @@
                 <source>label.info_agent_token_bundles</source>
                 <target>Aucun choisi : tous les bundles.</target>
             </trans-unit>
+            <trans-unit id="Oq1PtVk">
+                <source>label.info_invitation</source>
+                <target>Les invitations à entrer sur le site, envoyées par email et pas encore acceptées. Renvoyer une invitation crée un nouveau lien ; la supprimer annule son lien.</target>
+            </trans-unit>
+            <trans-unit id="Nvyv1nO">
+                <source>label.info_invitation_new</source>
+                <target>La personne reçoit un lien valable 7 jours. Elle choisit un mot de passe et entre : son compte est créé, confirmé et validé.</target>
+            </trans-unit>
             <trans-unit id="p4rGI4c">
                 <source>label.info_not_found</source>
                 <target>Liste des liens cassés : les URL qui n'existent plus et sur lesquelles quelqu'un est arrivé en suivant un lien. Seules les demandes venant d'un lien sont enregistrées, jamais les tentatives d'intrusion, qui n'en portent pas.</target>
@@ -2749,6 +2817,50 @@
             <trans-unit id="Puo8mCm">
                 <source>label.int</source>
                 <target>Entier (1, 2, 3, ...)</target>
+            </trans-unit>
+            <trans-unit id="2kylVal">
+                <source>label.invitation</source>
+                <target>Invitation</target>
+            </trans-unit>
+            <trans-unit id="IUgQ0Dw">
+                <source>label.invitation_button</source>
+                <target>Entrer</target>
+            </trans-unit>
+            <trans-unit id="oEde9Yk">
+                <source>label.invitation_creation</source>
+                <target>Créée le</target>
+            </trans-unit>
+            <trans-unit id="Lvl2x_A">
+                <source>label.invitation_email</source>
+                <target>Adresse email</target>
+            </trans-unit>
+            <trans-unit id="zBhrUKn">
+                <source>label.invitation_enter</source>
+                <target>Entrer</target>
+            </trans-unit>
+            <trans-unit id="ob6w19b">
+                <source>label.invitation_expires_at</source>
+                <target>Valable jusqu'au</target>
+            </trans-unit>
+            <trans-unit id="N_jn4rr">
+                <source>label.invitation_for</source>
+                <target>Pour</target>
+            </trans-unit>
+            <trans-unit id="qQSb67U">
+                <source>label.invitation_invited_by</source>
+                <target>Invité par</target>
+            </trans-unit>
+            <trans-unit id="WB.20JD">
+                <source>label.invitation_subject</source>
+                <target>Votre invitation à rejoindre %site%</target>
+            </trans-unit>
+            <trans-unit id="YJBCQdG">
+                <source>label.invitation_title</source>
+                <target>Votre invitation</target>
+            </trans-unit>
+            <trans-unit id="qbAvEW1">
+                <source>label.invitations</source>
+                <target>Invitations</target>
             </trans-unit>
             <trans-unit id="Tau.iPf">
                 <source>label.is_restricted</source>
@@ -3577,6 +3689,42 @@
             <trans-unit id="JWtDMh7">
                 <source>text.email_change</source>
                 <target>Un lien de confirmation est envoyé à la nouvelle adresse : elle ne remplace l'actuelle qu'une fois ce lien ouvert.</target>
+            </trans-unit>
+            <trans-unit id="fjGJ2rm">
+                <source>text.invitation_accept</source>
+                <target>Vous êtes invité à rejoindre %site% avec votre compte %email%.</target>
+            </trans-unit>
+            <trans-unit id="y5Aygx.">
+                <source>text.invitation_accepted</source>
+                <target>Bienvenue, votre invitation est acceptée.</target>
+            </trans-unit>
+            <trans-unit id="HIvrRUH">
+                <source>text.invitation_disabled</source>
+                <target>Le compte %email% est désactivé : contactez le site.</target>
+            </trans-unit>
+            <trans-unit id="nhCl49.">
+                <source>text.invitation_how</source>
+                <target>Suivez ce lien dans les 7 jours et choisissez un mot de passe : votre compte est prêt. Le lien vous est personnel, ne le transmettez pas.</target>
+            </trans-unit>
+            <trans-unit id="h9u6osd">
+                <source>text.invitation_intro</source>
+                <target>Vous êtes invité à rejoindre %site%.</target>
+            </trans-unit>
+            <trans-unit id="hRkmSXZ">
+                <source>text.invitation_invalid</source>
+                <target>Ce lien d'invitation n'est plus valable : s'il vous a déjà servi, connectez-vous, sinon demandez-en un nouveau.</target>
+            </trans-unit>
+            <trans-unit id="qcM7sZn">
+                <source>text.invitation_other</source>
+                <target>Cette invitation est destinée à %email%, pas au compte connecté : déconnectez-vous, puis rouvrez le lien.</target>
+            </trans-unit>
+            <trans-unit id="AiamQ7j">
+                <source>text.invitation_register</source>
+                <target>Bienvenue sur %site%. Choisissez un mot de passe pour entrer avec l'adresse %email%.</target>
+            </trans-unit>
+            <trans-unit id="nP23ciD">
+                <source>text.invitation_sign_in</source>
+                <target>Vous avez déjà un compte avec l'adresse %email% : connectez-vous pour accepter l'invitation.</target>
             </trans-unit>
             <trans-unit id="m3ORa7e">
                 <source>text.link_expires_in</source>

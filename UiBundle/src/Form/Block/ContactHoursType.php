@@ -11,14 +11,12 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\ContactSnippetBuilder;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // One entry of ContactDetailsType's "hours" collection - one row per time range, not per day, a business closing for lunch needing two ranges over the same days ("Mo-Fr 9:00-12:00" then "Mo-Fr 14:00-18:00"). A day no row names is closed.
-class ContactHoursType extends AbstractType
+class ContactHoursType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -49,13 +47,5 @@ class ContactHoursType extends AbstractType
             'with_seconds' => false,
             'required' => false,
         ];
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

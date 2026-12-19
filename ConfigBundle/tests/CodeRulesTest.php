@@ -33,6 +33,7 @@ class CodeRulesTest extends CodeRulesTestCase
                 'c975L\ConfigBundle\Command\SessionsCleanupCommand::execute' => 'The sessions table is read by the session handler only, never cached',
                 'c975L\ConfigBundle\Repository\ActivityLogRepository::purgeOlderThan' => 'The activity log is read live by its back-office list, never cached',
                 'c975L\ConfigBundle\Repository\AgentTokenRepository::deleteOfUser' => 'Agent tokens are read live at each MCP request, never cached',
+                'c975L\ConfigBundle\Repository\InvitationRepository::claim' => 'Invitations are read live by their page and their back-office list, never cached',
                 'c975L\ConfigBundle\Repository\PasskeyRepository::deleteOfUser' => 'Passkeys are read live at each sign-in, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteOfUser' => 'App tokens are read live at each authentication, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteOfChild' => 'App tokens are read live at each authentication, never cached',

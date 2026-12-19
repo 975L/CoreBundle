@@ -11,12 +11,10 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // A block of its own because Trix writes no class, so a set-apart paragraph can't come from a text block
-class TextHookType extends AbstractType
+class TextHookType extends AbstractBlockType
 {
     use HasCssClassesFieldTrait;
 
@@ -28,13 +26,5 @@ class TextHookType extends AbstractType
             ]);
 
         $this->addCssClassesField($builder);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

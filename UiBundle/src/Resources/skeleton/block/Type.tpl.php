@@ -8,13 +8,14 @@
  */
 namespace <?= $namespace ?>;
 
-use Symfony\Component\Form\AbstractType;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class <?= $class_name ?> extends AbstractType
+class <?= $class_name ?> extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'messages';
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -23,13 +24,5 @@ class <?= $class_name ?> extends AbstractType
             ])
             // Add the block's other fields here (see src/Form/Block/*.php for examples)
         ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class'         => null,
-            'translation_domain' => 'messages',
-        ]);
     }
 }

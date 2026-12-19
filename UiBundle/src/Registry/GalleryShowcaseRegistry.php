@@ -16,7 +16,7 @@ class GalleryShowcaseRegistry
 {
     private array $showcases = [];
 
-    // Called once per tagged provider by GalleryShowcaseProviderPass
+    // Called once per tagged provider by ProviderPass
     public function addProvider(GalleryShowcaseProviderInterface $provider): void
     {
         $this->showcases = array_merge($this->showcases, $provider->getShowcases());

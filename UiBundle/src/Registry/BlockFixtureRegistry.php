@@ -16,7 +16,7 @@ class BlockFixtureRegistry
 {
     private array $fixtures = [];
 
-    // Called once per tagged provider by BlockFixtureProviderPass
+    // Called once per tagged provider by ProviderPass
     public function addProvider(BlockFixtureProviderInterface $provider): void
     {
         $this->fixtures = array_merge($this->fixtures, $provider->getFixtures());

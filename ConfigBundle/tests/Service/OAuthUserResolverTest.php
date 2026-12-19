@@ -360,6 +360,16 @@ class OAuthUserResolverTest extends TestCase
         $this->assertSame(['birthDate'], array_map(static fn (FormField $field): ?string => $field->getName(), $resolver->signUpFields()));
     }
 
+    // An invitation asks for a password beside those fields, and hands the account to the same application hook
+    public function testAnInvitationAsksItsOwnFieldsAndTheApplicationHook(): void
+    {
+        $resolver = $this->createSignUpResolver('2020-01-01');
+
+        $this->assertEqualsCanonicalizing(['plainPassword', 'birthDate'], array_map(static fn (FormField $field): ?string => $field->getName(), $resolver->signUpFields('plainPassword')));
+        $this->assertNull($resolver->prepareSignUp(new User()->setEmail('visitor@example.test'), ['birthDate' => '1980-01-01']));
+        $this->assertSame('/item-1', $resolver->prepareSignUp(new User()->setEmail('visitor@example.test'), ['birthDate' => '2020-01-01']));
+    }
+
     // Answered, the account is created as any first sign-in
     public function testAnAnsweredSignUpCreatesTheAccount(): void
     {

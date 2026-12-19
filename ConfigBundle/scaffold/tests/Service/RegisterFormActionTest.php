@@ -125,6 +125,19 @@ class RegisterFormActionTest extends TestCase
         $this->assertTrue($action->handle(new Form(), ['email' => 'banned@example.test', 'plainPassword' => 'Str0ng!Password']));
     }
 
+    // An address filling its column exactly is accepted, one character more is refused, the insert failing on it otherwise
+    public function testHandleRefusesOnlyAnAddressLongerThanItsColumn(): void
+    {
+        $domain = '@example.test';
+        $longest = str_repeat('a', 180 - strlen($domain)) . $domain;
+        $userRegistrar = $this->createMock(UserRegistrar::class);
+        $userRegistrar->expects($this->once())->method('register');
+        $action = $this->createAction($this->createStub(UserRepository::class), $userRegistrar);
+
+        $this->assertTrue($action->handle(new Form(), ['email' => $longest, 'plainPassword' => 'Str0ng!Password']));
+        $this->assertFalse($action->handle(new Form(), ['email' => 'a' . $longest, 'plainPassword' => 'Str0ng!Password']));
+    }
+
     // A field renamed or deleted in the back-office is a configuration error, and it names itself instead of dying as an "Undefined array key" then a TypeError inside UserRegistrar
     public function testHandleThrowsWhenAnExpectedFieldIsMissing(): void
     {

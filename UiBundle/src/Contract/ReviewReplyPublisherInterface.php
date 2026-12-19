@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use c975L\UiBundle\Entity\Review;
 
-// Implement to carry an answer written in the back office back to the platform the review came from - auto-discovered by interface, no tag needed, see ReviewReplyPublisherPass
+// Implement to carry an answer written in the back office back to the platform the review came from - auto-discovered by interface, no tag needed, see ProviderPass
 // Declared here rather than where the platforms live because this bundle owns the review and its moderation screen: it has to be able to ask "can this one be answered?" on a site where no bundle brings any platform at all, and get "no" rather than a missing service
 interface ReviewReplyPublisherInterface
 {

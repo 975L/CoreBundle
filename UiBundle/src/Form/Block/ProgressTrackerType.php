@@ -10,15 +10,13 @@
 
 namespace c975L\UiBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The segmented sibling of ProgressBarType: where a bar reads a percentage off a continuous track, this one counts discrete things obtained out of a known total - volumes published, episodes released, milestones passed
-class ProgressTrackerType extends AbstractType
+class ProgressTrackerType extends AbstractBlockType
 {
     // Past a few dozen the segments are thinner than the gaps parting them and the row stops being readable, so the count is what carries the information - the template clamps to the same ceiling, a fixture or an import reaching it without passing through this form
     public const int MAX_SEGMENTS = 60;
@@ -54,13 +52,5 @@ class ProgressTrackerType extends AbstractType
                 // Opt-in marker read by the block form theme, which is what puts Donovan under a plain textarea
                 'attr' => ['data-ai-rephrase' => true],
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

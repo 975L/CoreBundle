@@ -3,8 +3,10 @@
 namespace App\Tests\Entity;
 
 use App\Entity\User;
+use Doctrine\ORM\Mapping\Column;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints\Length;
 
 class UserTest extends TestCase
 {
@@ -122,6 +124,17 @@ class UserTest extends TestCase
         $this->assertInstanceOf(\DateTimeImmutable::class, $user->getCreation());
         $this->assertSame('2026-01-15 10:00:00', $user->getCreation()->format('Y-m-d H:i:s'));
         $this->assertInstanceOf(\DateTimeImmutable::class, $user->getModification());
+    }
+
+    // An address longer than its column is refused by the validation, the insert failing on it otherwise
+    public function testTheEmailIsValidatedAgainstTheLengthOfItsColumn(): void
+    {
+        $email = new \ReflectionProperty(User::class, 'email');
+
+        $this->assertSame(
+            $email->getAttributes(Column::class)[0]->newInstance()->length,
+            $email->getAttributes(Length::class)[0]->newInstance()->max,
+        );
     }
 
     // An enabled admin account, as the database holds it

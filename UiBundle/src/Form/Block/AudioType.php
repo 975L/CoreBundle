@@ -12,13 +12,11 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\BlockClassChoiceType;
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The file and its format both come from the media uploaded on the block (see the "ui.block.audio" tag in config/services.yaml), so this form only carries the same title/description/class display fields as VideoType/VideoIframeType - no width/height, an <audio> element has no such attributes
-class AudioType extends AbstractType
+class AudioType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -32,13 +30,5 @@ class AudioType extends AbstractType
                 'required' => false,
             ])
             ->add('class', BlockClassChoiceType::class);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

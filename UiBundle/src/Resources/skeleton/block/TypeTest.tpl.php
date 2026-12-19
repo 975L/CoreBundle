@@ -38,7 +38,7 @@ class <?= $class_name ?> extends TestCase
         $this->assertArrayHasKey('title', $added);
     }
 
-    public function testConfigureOptionsDefaultsToNullDataClass(): void
+    public function testConfigureOptionsSetsTheDataClassAndTheDomain(): void
     {
         $type = new <?= $form_class_short_name ?>();
         $resolver = new OptionsResolver();
@@ -47,5 +47,6 @@ class <?= $class_name ?> extends TestCase
         $options = $resolver->resolve();
 
         $this->assertNull($options['data_class']);
+        $this->assertSame('messages', $options['translation_domain']);
     }
 }

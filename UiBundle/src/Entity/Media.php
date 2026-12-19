@@ -10,10 +10,10 @@
 
 namespace c975L\UiBundle\Entity;
 
-use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\UiBundle\Contract\DrawableMediaInterface;
 use c975L\UiBundle\Contract\VichImageResizableInterface;
 use c975L\UiBundle\Contract\VichMediaNamableInterface;
+use c975L\UiBundle\Entity\Trait\UserTrait;
 use c975L\UiBundle\Repository\MediaRepository;
 use c975L\UiBundle\Validator\FixedIconFormat;
 use Doctrine\DBAL\Types\Types;
@@ -28,6 +28,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[FixedIconFormat]
 class Media implements DrawableMediaInterface, VichImageResizableInterface, VichMediaNamableInterface
 {
+    use UserTrait;
+
     private const int IMAGE_WIDTH = 800;
 
     // Where a media reserved to members is moved, relative to the project root - the directory ShopBundle's paid downloads already live in, which the backup archives next to public/
@@ -174,11 +176,6 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     /** @var array<string, string|null>|null */
     private ?array $translated = null;
 
-    // "SET NULL" and not the default: this only records who last uploaded the file, and a media outlives whoever put it there - left restricting, an account that ever dropped one file could no longer be deleted at all
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?UserInterface $user = null;
-
     // Transient, never persisted - set by SiteBundle's BlockDataImporter when a Sync import's archive already carries a pre-generated PDF thumbnail, so VichPdfThumbnailListener can copy it as-is instead of re-running Ghostscript, unavailable on some hosts
     private ?string $importedThumbnailPath = null;
 
@@ -294,18 +291,6 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     public function setName(?string $name): self
     {
         $this->name = $name;
-
-        return $this;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): self
-    {
-        $this->user = $user;
 
         return $this;
     }

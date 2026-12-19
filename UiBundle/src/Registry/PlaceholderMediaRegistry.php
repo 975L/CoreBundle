@@ -20,7 +20,7 @@ class PlaceholderMediaRegistry
      */
     private array $media = [];
 
-    // Called once per provider by PlaceholderMediaProviderPass - a later provider overrides an earlier one key by key, an empty value never overriding anything (see the interface: a partial declaration is legitimate)
+    // Called once per provider by ProviderPass - a later provider overrides an earlier one key by key, an empty value never overriding anything (see the interface: a partial declaration is legitimate)
     public function addProvider(PlaceholderMediaProviderInterface $provider): void
     {
         $declared = array_filter($provider->getPlaceholderMedia());

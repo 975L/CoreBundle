@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Controller\Management\ActivityLogCrudController;
 use c975L\ConfigBundle\Controller\Management\AgentTokenCrudController;
 use c975L\ConfigBundle\Controller\Management\ConfigCrudController;
+use c975L\ConfigBundle\Controller\Management\InvitationCrudController;
 use c975L\ConfigBundle\Controller\Management\NotFoundCrudController;
 use c975L\ConfigBundle\Controller\Management\RedirectCrudController;
 use c975L\ConfigBundle\Controller\Management\UserCrudController;
@@ -57,6 +58,15 @@ class MenuProvider implements MenuProviderInterface
                 'icon' => 'fas fa-users',
                 // Same key as user_crud_index.html.twig/user_crud_edit.html.twig's own explanatory text - one text, reused, not a separate onboarding-only string (see MenuProviderInterface::getMenus())
                 'description' => 'label.info_user',
+            ],
+            'invitation' => [
+                'controller' => InvitationCrudController::class,
+                'label' => 'label.invitations',
+                'narration' => 'narration.invitations',
+                'translation_domain' => 'config',
+                'icon' => 'fas fa-envelope-open-text',
+                'role' => $this->configService->get('site-role-admin'),
+                'description' => 'label.info_invitation',
             ],
             // Sits next to the redirects and one tier down for the same reason: what the screen lists is the paths a redirect is missing on (see NotFoundCrudController), which is the same job seen from the other end
             'not_found' => [

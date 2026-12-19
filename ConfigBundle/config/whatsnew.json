@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-19",
+        "description": [
+            {
+                "en": "Invite someone by email from the new \"Invitations\" screen: the link, valid 7 days, opens their account in one page, with nothing to confirm nor approve. Send it again or cancel it from the list.",
+                "fr": "Invitez quelqu'un par email depuis le nouvel écran « Invitations » : le lien, valable 7 jours, ouvre son compte en une page, sans rien à confirmer ni à valider. Renvoyez-le ou annulez-le depuis la liste.",
+                "es": "Invite a alguien por correo desde la nueva pantalla «Invitaciones»: el enlace, válido 7 días, abre su cuenta en una página, sin nada que confirmar ni aprobar. Reenvíelo o cancélelo desde la lista."
+            }
+        ]
+    },
+    {
         "date": "2026-12-18",
         "description": [
             {

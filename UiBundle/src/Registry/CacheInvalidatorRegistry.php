@@ -17,7 +17,7 @@ class CacheInvalidatorRegistry
     /** @var CacheInvalidatorInterface[] */
     private array $invalidators = [];
 
-    // Called once per discovered implementation by CacheInvalidatorPass
+    // Called once per discovered implementation by ProviderPass
     public function addProvider(CacheInvalidatorInterface $invalidator): void
     {
         $this->invalidators[] = $invalidator;

@@ -11,13 +11,11 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class ProcessStepsType extends AbstractType
+class ProcessStepsType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -45,13 +43,5 @@ class ProcessStepsType extends AbstractType
                 'by_reference' => false,
                 'prototype' => true,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

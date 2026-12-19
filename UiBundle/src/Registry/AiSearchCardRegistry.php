@@ -19,7 +19,7 @@ class AiSearchCardRegistry
      */
     private array $providers = [];
 
-    // Called once per provider by AiSearchCardProviderPass
+    // Called once per provider by ProviderPass
     public function addProvider(AiSearchCardProviderInterface $provider): void
     {
         $this->providers[] = $provider;

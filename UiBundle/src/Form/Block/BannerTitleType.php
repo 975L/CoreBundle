@@ -10,13 +10,11 @@
 
 namespace c975L\UiBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class BannerTitleType extends AbstractType
+class BannerTitleType extends AbstractBlockType
 {
     // How tall the banner stands, on three fixed steps rather than the free pixel value this field used to take - the same reasoning as the corners and the shadow of a block (see BlockRadiusChoiceType): a length typed here is arbitrary CSS stored against the block, which no class can carry and which a nonce-based style-src then forces into a <style> element, invalid anywhere but the <head>.
     // Each step is a --banner-title-height-* token a site retunes from its own theme.css, so the value stored against a banner never changes with it. A floor rather than the cap this field was: a step is the height an editor asks the banner to stand at, and a title long enough to need more room gets it instead of being cropped
@@ -48,13 +46,5 @@ class BannerTitleType extends AbstractType
                 'placeholder' => 'label.banner_height_auto',
                 'required' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

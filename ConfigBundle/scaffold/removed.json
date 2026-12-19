@@ -1,0 +1,12 @@
+{
+    "src/Service/ResetPasswordRequestFormAction.php": [
+        "986a206d4493afefb1fdd2cfea8358f5d737a8d111e7ed073152f785bd7ba601",
+        "f4e0d71e74413da79da20fbc49f912709b8974811b798c44a2c84517daa3f17a"
+    ],
+    "tests/Service/ResetPasswordRequestFormActionTest.php": [
+        "ec8345e472dc738124a22961a36baad372a10f253d1d927cd9563f220f6dae69",
+        "9700ce92926e1d62f7ab907373847253f7412440707b4708df91cf08cea96300",
+        "3d1cd4102468541824135068a56b378851a4d924285710c1060f0919afbc9c5a",
+        "5c2c0325c0f179f09a72c241424b8a04eb91876aa4aef44f9fb5be8bbb7d52b1"
+    ]
+}

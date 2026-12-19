@@ -32,7 +32,8 @@ class ChildLoginController extends AbstractController
 {
     use ChildProfilesTrait;
 
-    public const string CSRF_ID = 'config_child_login';
+    // The members' own token, stateless in every application: one of its own would start a session for each visitor of the sign-in page
+    public const string CSRF_ID = 'authenticate';
 
     // Posted by the form when it stands on the members' sign-in page (see the Security/Login component), where a refusal goes back to
     public const string FROM_LOGIN = '_from_login';

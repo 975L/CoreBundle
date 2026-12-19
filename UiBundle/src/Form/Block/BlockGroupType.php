@@ -10,13 +10,11 @@
 
 namespace c975L\UiBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The "data" sub-form of the "block_group" container kind - it holds no content of its own, only how its "slots" line up
-class BlockGroupType extends AbstractType
+class BlockGroupType extends AbstractBlockType
 {
     // Matches the ".blocks-group--{direction}" modifiers styled in sass/_blocks-group.scss
     public const DIRECTIONS = ['row', 'column'];
@@ -46,13 +44,5 @@ class BlockGroupType extends AbstractType
                 ),
                 'placeholder' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

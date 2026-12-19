@@ -11,14 +11,12 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\IconPickerType;
 use c975L\UiBundle\Form\LinkTargetType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class ButtonType extends AbstractType
+class ButtonType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -68,13 +66,5 @@ class ButtonType extends AbstractType
     public function getBlockPrefix(): string
     {
         return 'ui_button';
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

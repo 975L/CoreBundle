@@ -12,13 +12,11 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\TrixEditorType;
 use c975L\UiBundle\Validator\SafeUrl;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The "collection_item" kind is never picked manually (see its "pickable: false" tag) - this form only documents the data contract CollectionExtension::renderItems() actually fills: the 6 fields a CollectionItem can carry, plus "detailUrl", the item's detail page link it computes from the item's own slug (see CollectionItem.html.twig)
-class CollectionItemType extends AbstractType
+class CollectionItemType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -54,13 +52,5 @@ class CollectionItemType extends AbstractType
                 'required' => false,
                 'constraints' => [new SafeUrl()],
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

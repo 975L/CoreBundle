@@ -54,17 +54,24 @@ class OAuthUserResolver
         return $this->resolveAs($identity, true, $submittedData);
     }
 
-    // The fields of the "register" Form a first sign-in through a provider answers before its account is created, in the Form's order; none when its action asks nothing (see OAuthSignUpInterface)
+    // The fields of the "register" Form a first sign-in through a provider answers before its account is created, in the Form's order; none when its action asks nothing (see OAuthSignUpInterface); an invitation adds the names it always asks
     /** @return list<FormField> */
-    public function signUpFields(): array
+    public function signUpFields(string ...$always): array
     {
-        $names = $this->signUpAction()?->getOAuthFieldNames() ?? [];
+        $names = [...$always, ...$this->signUpAction()?->getOAuthFieldNames() ?? []];
         $form = [] === $names ? null : $this->registerForm();
         if (null === $form) {
             return [];
         }
 
         return array_values(array_filter($form->getFields()->toArray(), static fn (FormField $field): bool => \in_array($field->getName(), $names, true)));
+    }
+
+    // The account handed to the application before it is written, with the answers to the fields asked: where to send a visitor it turns down, null otherwise
+    /** @param array<string, mixed> $submittedData */
+    public function prepareSignUp(User $user, array $submittedData): ?string
+    {
+        return $this->signUpAction()?->prepareOAuthUser($user, $submittedData);
     }
 
     // The decision shared by both doors, a new account waiting for its answers until $answered
@@ -130,7 +137,7 @@ class OAuthUserResolver
             return [] === ($this->signUpAction()?->getOAuthFieldNames() ?? []) ? $this->opened($this->create($user, '')) : OAuthResolution::refused(OAuthResolution::REASON_SIGN_UP_PENDING);
         }
 
-        $redirect = $this->signUpAction()?->prepareOAuthUser($user, $submittedData);
+        $redirect = $this->prepareSignUp($user, $submittedData);
 
         return null === $redirect ? $this->opened($this->create($user, AccountApprover::nameFrom($submittedData))) : OAuthResolution::redirected($redirect);
     }

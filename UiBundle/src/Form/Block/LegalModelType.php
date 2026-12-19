@@ -11,13 +11,11 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\LegalModelCatalog;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class LegalModelType extends AbstractType
+class LegalModelType extends AbstractBlockType
 {
     public function __construct(
         private readonly LegalModelCatalog $catalog,
@@ -41,13 +39,5 @@ class LegalModelType extends AbstractType
                 'required' => false,
             ])
         ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

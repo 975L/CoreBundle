@@ -12,13 +12,11 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\TrixEditorType;
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class ExpertiseBannerType extends AbstractType
+class ExpertiseBannerType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -50,13 +48,5 @@ class ExpertiseBannerType extends AbstractType
                 'allow_delete' => true,
                 'prototype' => true,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

@@ -10,13 +10,11 @@
 
 namespace c975L\UiBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // A column holds no content, only its width and its "slots"; a bare block used as a slot has nowhere to store that width
-class FlexColumnType extends AbstractType
+class FlexColumnType extends AbstractBlockType
 {
     // Twelfths, which divide by 2, 3, 4 and 6, so an editor can add a row up in their head
     public const WIDTHS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
@@ -33,14 +31,6 @@ class FlexColumnType extends AbstractType
             ),
             'placeholder' => 'label.column_width_auto',
             'required' => false,
-        ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
         ]);
     }
 }

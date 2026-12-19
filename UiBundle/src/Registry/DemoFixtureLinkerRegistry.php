@@ -18,7 +18,7 @@ class DemoFixtureLinkerRegistry
     /** @var list<DemoFixtureLinkerInterface> */
     private array $linkers = [];
 
-    // Called once per linker by DemoFixtureLinkerPass
+    // Called once per linker by ProviderPass
     public function addProvider(DemoFixtureLinkerInterface $linker): void
     {
         $this->linkers[] = $linker;

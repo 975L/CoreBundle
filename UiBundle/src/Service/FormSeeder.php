@@ -54,8 +54,8 @@ class FormSeeder
     /**
      * Idempotent - seeds a restricted Form (name/fields locked, label/placeholder/order still editable, see
      * FormCrudController) so a Block referencing it works right away. $action names the FormActionInterface key
-     * processing a submission (SendEmailFormAction for "contact", the scaffolded RegisterFormAction /
-     * ResetPasswordRequestFormAction for the other two). A Form seeded by an earlier version of the bundle that
+     * processing a submission (SendEmailFormAction for "contact", the scaffolded RegisterFormAction and
+     * ConfigBundle's ResetPasswordRequestFormAction for the other two). A Form seeded by an earlier version of the bundle that
      * declares it (e.g. before it gained its own action, or before FormField gained "url") is backfilled in place
      * instead of left stale. Only touches a field's "url" when it's still null (its seeded default) - once an admin
      * has edited it (blank or otherwise), that edit is never overwritten, the Form's own "links" following the same rule.

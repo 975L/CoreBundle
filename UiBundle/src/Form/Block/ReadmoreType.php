@@ -11,12 +11,10 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class ReadmoreType extends AbstractType
+class ReadmoreType extends AbstractBlockType
 {
     use HasCssClassesFieldTrait;
 
@@ -32,13 +30,5 @@ class ReadmoreType extends AbstractType
             ]);
 
         $this->addCssClassesField($builder);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

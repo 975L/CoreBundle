@@ -13,7 +13,6 @@ namespace c975L\UiBundle\Form\Block;
 use c975L\UiBundle\Form\TrixEditorType;
 use c975L\UiBundle\Service\BlockAnchorSlugger;
 use c975L\UiBundle\Service\ContactSnippetBuilder;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
@@ -21,12 +20,11 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Url;
 
 // Every field is optional: the template renders only what was filled in, and ContactSnippetBuilder drops the rest from the published graph rather than emitting it empty - which is what a microdata-based kind could not do.
-class ContactDetailsType extends AbstractType
+class ContactDetailsType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -135,13 +133,5 @@ class ContactDetailsType extends AbstractType
             'constraints' => [new Url(protocols: ['http', 'https'])],
             'required' => false,
         ];
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

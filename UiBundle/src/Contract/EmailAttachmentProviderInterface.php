@@ -21,7 +21,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
  * draw, and draws it when asked; it never decides that an order confirmation carries the terms of sale, because
  * that is a shopkeeper's decision about their own shop and it belongs in the database.
  *
- * Auto-discovered: implement it and the service is registered, no tag needed (see EmailAttachmentProviderPass).
+ * Auto-discovered: implement it and the service is registered, no tag needed (see ProviderPass).
  */
 interface EmailAttachmentProviderInterface
 {

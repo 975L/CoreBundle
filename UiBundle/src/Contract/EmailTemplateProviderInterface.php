@@ -18,7 +18,7 @@ namespace c975L\UiBundle\Contract;
  * to be able to send. A bundle that seeded its templates from inside its own installer would be invisible to the
  * other two, which is how a site ends up silently unable to send a password reset.
  *
- * Auto-discovered: implement it and the service is registered, no tag needed (see EmailTemplateProviderPass).
+ * Auto-discovered: implement it and the service is registered, no tag needed (see ProviderPass).
  */
 interface EmailTemplateProviderInterface
 {

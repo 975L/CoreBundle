@@ -345,7 +345,7 @@ class FormControllerTest extends TestCase
         $this->assertSame('<form></form>', $response->getContent());
     }
 
-    // RegisterFormAction/ResetPasswordRequestFormAction (scaffold) implement RequiresAnonymousInterface - an already-authenticated visitor gets a notice instead of the form, on both routes
+    // RegisterFormAction (scaffold) and ResetPasswordRequestFormAction (ConfigBundle) implement RequiresAnonymousInterface - an already-authenticated visitor gets a notice instead of the form, on both routes
     private function createRequiresAnonymousActionRegistry(string $key): FormActionRegistry
     {
         $action = new readonly class ($key) implements FormActionInterface, RequiresAnonymousInterface {

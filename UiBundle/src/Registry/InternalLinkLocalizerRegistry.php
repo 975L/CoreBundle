@@ -18,7 +18,7 @@ class InternalLinkLocalizerRegistry
     /** @var InternalLinkLocalizerInterface[] */
     private array $providers = [];
 
-    // Called once per provider by InternalLinkLocalizerPass
+    // Called once per provider by ProviderPass
     public function addProvider(InternalLinkLocalizerInterface $provider): void
     {
         $this->providers[] = $provider;

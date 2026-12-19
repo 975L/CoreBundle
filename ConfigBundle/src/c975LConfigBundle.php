@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle;
 
 use c975L\ConfigBundle\Account\AccountDataProviderInterface;
 use c975L\ConfigBundle\Account\AccountSectionProviderInterface;
+use c975L\ConfigBundle\Contract\InvitationTargetInterface;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\DependencyInjection\Compiler\ChildUserProviderPass;
 use c975L\ConfigBundle\DependencyInjection\Compiler\DeclaredUrlsHealthCheckPass;
@@ -211,6 +212,8 @@ class c975LConfigBundle extends AbstractBundle
         $container->addCompilerPass(new TaggedInterfacePass(AccountDataProviderInterface::class, 'c975l.account_data_provider'));
         // Collected by OAuthLoginProviderRegistry: a "sign in with X" shipped by another bundle or by an application is enabled by existing, with no list to edit here
         $container->addCompilerPass(new TaggedInterfacePass(OAuthLoginProviderInterface::class, 'c975l.oauth_login_provider'));
+        // Collected by InvitationTargetRegistry: what a bundle ties an invited account to
+        $container->addCompilerPass(new TaggedInterfacePass(InvitationTargetInterface::class, 'c975l.invitation_target'));
         // Collected by RateLimitListener: a bundle's own signed-in pages or machine API kept out of the front limiter
         $container->addCompilerPass(new TaggedInterfacePass(RateLimitExemptionInterface::class, 'c975l.rate_limit_exemption'));
         // Collected by McpServer: the tools each bundle hands the site's MCP endpoint

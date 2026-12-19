@@ -20,7 +20,7 @@ class PdfDocumentRegistry
      */
     private array $providers = [];
 
-    // Called once per provider by PdfDocumentSourcePass
+    // Called once per provider by ProviderPass
     public function addProvider(PdfDocumentSourceInterface $provider): void
     {
         $this->providers[] = $provider;

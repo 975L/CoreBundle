@@ -21,7 +21,7 @@ class ReviewReplyRegistry
      */
     private array $providers = [];
 
-    // Called once per publisher by ReviewReplyPublisherPass
+    // Called once per publisher by ProviderPass
     public function addProvider(ReviewReplyPublisherInterface $provider): void
     {
         $this->providers[] = $provider;

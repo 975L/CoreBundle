@@ -76,7 +76,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
     ];
 
-    // Same shape, for the "reset_password_request" Form - see the scaffolded App\Service\ResetPasswordRequestFormAction for the FormActionInterface key processing it
+    // Same shape, for the "reset_password_request" Form - see ResetPasswordRequestFormAction for the FormActionInterface key processing it
     private const array RESET_PASSWORD_REQUEST_CORE_FIELDS = [
         'fr' => [
             'email' => [FormField::TYPE_EMAIL, 'Email', null],
@@ -101,7 +101,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
      * admin rewrites afterwards is the seeded row, which neither this nor the catalogue ever overwrites.
      *
      * "{{ signed_url }}", "{{ reset_url }}" and "{{ expires_at }}" are resolved by EmailVerifier and by the
-     * scaffolded ResetPasswordRequestFormAction; the last one is a whole block of its own, holding a placeholder and
+     * ResetPasswordRequestFormAction; the last one is a whole block of its own, holding a placeholder and
      * no sentence, so it needs no key.
      *
      * @return array<string, array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>>
@@ -157,6 +157,12 @@ class UserFormSeeder implements EmailTemplateProviderInterface
                 [EmailBlock::TYPE_TEXT, null, null, $this->trans('label.account_inactivity_text', $locale), null, null],
                 [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.account_inactivity_button', $locale), '{{ login_url }}'],
                 [EmailBlock::TYPE_TEXT, null, null, '{{ deadline }}', null, null],
+            ];
+            $blocks[InvitationSender::EMAIL_TEMPLATE][$locale] = [
+                [EmailBlock::TYPE_HEADING, $this->trans('label.invitation_title', $locale), EmailBlock::LEVEL_H1, null, null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->translator->trans('text.invitation_intro', ['%site%' => '{{ site }}'], 'config', $locale), null, null],
+                [EmailBlock::TYPE_TEXT, null, null, $this->trans('text.invitation_how', $locale), null, null],
+                [EmailBlock::TYPE_BUTTON, null, null, null, $this->trans('label.invitation_button', $locale), '{{ invitation_url }}'],
             ];
             $blocks[ChildInvitationService::EMAIL_TEMPLATE][$locale] = [
                 [EmailBlock::TYPE_HEADING, $this->trans('label.child_invitation_title', $locale), EmailBlock::LEVEL_H1, null, null, null],

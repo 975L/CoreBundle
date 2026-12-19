@@ -14,7 +14,7 @@ use SymfonyCasts\Bundle\ResetPassword\Controller\ResetPasswordControllerTrait;
 use SymfonyCasts\Bundle\ResetPassword\Exception\ResetPasswordExceptionInterface;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 
-// The reset-password *request* ("reset_password_request" Form/FormField, honeypot, rate-limiting, sending the reset email) is now handled by the generic "form" Block/c975L\UiBundle\Controller\FormController + App\Service\ResetPasswordRequestFormAction, same mechanism as "contact" - this controller only keeps what a generic Form can't do: consuming the signed reset-token link and letting the visitor pick a new password.
+// The reset-password *request* ("reset_password_request" Form/FormField, honeypot, rate-limiting, sending the reset email) is now handled by the generic "form" Block/c975L\UiBundle\Controller\FormController + c975L\ConfigBundle\Service\ResetPasswordRequestFormAction, same mechanism as "contact" - this controller only keeps what a generic Form can't do: consuming the signed reset-token link and letting the visitor pick a new password.
 #[Route('/reset-password')]
 class ResetPasswordController extends AbstractController
 {

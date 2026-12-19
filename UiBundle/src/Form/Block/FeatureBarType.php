@@ -11,14 +11,12 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Count;
 
-class FeatureBarType extends AbstractType
+class FeatureBarType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
     use HasBackgroundFieldTrait;
@@ -56,14 +54,6 @@ class FeatureBarType extends AbstractType
             'prototype' => true,
             // Held on submit rather than by hiding EasyAdmin's "add" button, the cap being a layout limit
             'constraints' => [new Count(max: self::MAX_ITEMS, maxMessage: 'text.feature_bar_items_max')],
-        ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
         ]);
     }
 }

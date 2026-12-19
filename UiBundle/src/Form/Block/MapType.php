@@ -11,17 +11,15 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Range;
 
 // Which places a map shows, and how tall it stands. Which provider draws it is deliberately not a field here: an API key and a billing account are a site-wide decision, taken once in the settings ("ui-map-provider", "ui-map-google-api-key"), where a per-block choice would ask an editor composing a page to take it again on every map they place
-class MapType extends AbstractType
+class MapType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -72,13 +70,5 @@ class MapType extends AbstractType
                 'by_reference' => false,
                 'prototype' => true,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

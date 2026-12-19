@@ -13,18 +13,16 @@ namespace c975L\UiBundle\Form\Block;
 use c975L\UiBundle\Form\LinkTargetType;
 use c975L\UiBundle\Registry\CollectionSourceRegistry;
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Range;
 
 // Each item comes from the chosen source, rendered as a never-persisted "collection_item" Block - see Collection.html.twig. No item is entered here: source/limit only pick which external collection to pull from and how many of its items to show
-class CollectionType extends AbstractType
+class CollectionType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -138,14 +136,6 @@ class CollectionType extends AbstractType
             // A zero or negative limit would reach setMaxResults() or array_slice() and break the public page
             'constraints' => [new Range(min: 1)],
         ];
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 
     // Without this, the default block prefix derived from the class name ("CollectionType" -> "collection") collides with Symfony's own CollectionType (used by PageCrudController's "blocks" field), making EasyAdmin's collection_row/collection_widget form theme blocks wrongly apply here and blow up on "allow_add"/"allow_delete" - vars only a real CollectionType field populates

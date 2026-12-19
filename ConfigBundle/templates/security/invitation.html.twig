@@ -1,0 +1,33 @@
+{# Rendered by InvitationController - the link of an invitation to enter the site: the account to open, the one to sign in to, what is left to accept, or why nobody enters by it #}
+{% extends ['layout.html.twig', '@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig'] %}
+{% trans_default_domain 'config' %}
+
+{% set title = 'label.invitation_title'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    <section class="block-section invitation">
+        <div class="section-wrap">
+            <p class="text">{{ ('text.invitation_' ~ state)|trans({'%email%': email, '%site%': config('site-name')}) }}</p>
+            {% if 'register' == state %}
+                {{ form_start(form) }}
+                    {{ form_widget(form) }}
+                    {# Filled by the script on a device able to sign in with a fingerprint or a face, which is then offered (see PasskeyOffer) #}
+                    {% if passkeys_enabled() %}
+                        <input type="hidden" name="_passkey_capable" value="" data-passkey-capable>
+                    {% endif %}
+                    <button class="btn btn-large btn-primary" type="submit">{{ 'label.invitation_enter'|trans }}</button>
+                {{ form_end(form) }}
+            {% elseif 'accept' == state %}
+                <form method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('config_invitation') }}">
+                    <button class="btn btn-large btn-primary" type="submit">{{ 'label.invitation_enter'|trans }}</button>
+                </form>
+            {% elseif 'sign_in' == state %}
+                <p><a class="btn btn-large btn-primary" href="{{ path('app_login', {_target_path: app.request.requestUri}) }}">{{ 'label.sign_in'|trans }}</a></p>
+            {% elseif 'invalid' == state and app.user is null %}
+                <p><a class="btn btn-primary" href="{{ path('app_login') }}">{{ 'label.sign_in'|trans }}</a></p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

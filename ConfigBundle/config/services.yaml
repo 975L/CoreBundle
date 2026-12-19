@@ -21,6 +21,10 @@ services:
         arguments:
             $providers: !tagged_iterator c975l.oauth_login_provider
 
+    c975L\ConfigBundle\Service\InvitationTargetRegistry:
+        arguments:
+            $targets: !tagged_iterator c975l.invitation_target
+
     c975L\ConfigBundle\Management\WhatsNewBuilder:
         arguments:
             $whatsNewProviders: !tagged_iterator c975l.whatsnew_provider

@@ -17,7 +17,7 @@ class FormPageUrlRegistry
     /** @var FormPageUrlProviderInterface[] */
     private array $providers = [];
 
-    // Called once per provider by FormPageUrlProviderPass
+    // Called once per provider by ProviderPass
     public function addProvider(FormPageUrlProviderInterface $provider): void
     {
         $this->providers[] = $provider;

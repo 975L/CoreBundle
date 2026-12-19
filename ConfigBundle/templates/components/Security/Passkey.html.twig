@@ -1,4 +1,4 @@
-{# <twig:c975LConfig:Security:Passkey mode="login"/> signs in, <twig:c975LConfig:Security:Passkey mode="add"/> adds the device to the account signed in: one button, shown by the script on a device able to do it only (see UiBundle's assets/js/passkey.js), nothing at all while "login-passkeys" is off #}
+{# <twig:c975LConfig:Security:Passkey mode="login"/> signs in, <twig:c975LConfig:Security:Passkey mode="add"/> adds the device to the account signed in: one button, shown by the script on a device able to do it only (see UiBundle's assets/js/passkey.js), nothing at all while "login-passkeys" is off. The token goes with "add" only: it starts a session, which a visitor reading the sign-in page must not #}
 {% props mode = 'login' %}
 {% trans_default_domain 'config' %}
 {% if passkeys_enabled() %}
@@ -7,7 +7,7 @@
     <div class="passkey text-center" hidden data-controller="ui-passkey"
         data-ui-passkey-options-url-value="{{ path(adding ? 'config_passkey_add_options' : 'config_passkey_login_options') }}"
         data-ui-passkey-url-value="{{ adding ? path('config_passkey_add') : path('config_passkey_login', target_path ? {_target_path: target_path} : {}) }}"
-        data-ui-passkey-token-value="{{ csrf_token('config_passkey') }}"
+        data-ui-passkey-token-value="{{ adding ? csrf_token('config_passkey') }}"
         data-ui-passkey-adding-value="{{ adding ? 'true' : 'false' }}"
         data-ui-passkey-error-label-value="{{ 'text.passkey_failed'|trans }}"
         data-ui-passkey-known-label-value="{{ 'text.passkey_known'|trans }}"

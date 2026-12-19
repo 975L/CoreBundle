@@ -10,85 +10,49 @@
 
 namespace c975L\ConfigBundle\Tests\Translation;
 
-use PHPUnit\Framework\TestCase;
+use c975L\ConfigBundle\Test\NarrationCatalogueTestCase;
 
-// A narration is never drawn, so a key missing from its catalogue shows nowhere: the films read the fallback and nobody notices until one is filmed. Nothing else checks these - TranslationDomainTest only sees keys passed to trans(), where a narration is declared in an array
-class NarrationCatalogueTest extends TestCase
+// The bundle's narrations against its catalogues (see ConfigBundle's README, "NarrationCatalogueTestCase")
+class NarrationCatalogueTest extends NarrationCatalogueTestCase
 {
-    // The bundle's own narrations, resolved in its "config" domain suffixed "_narration" - spoken and never drawn, in every locale the rest of the bundle speaks
-    private const array LOCALES = ['en', 'fr', 'es'];
-
-    public function testEveryDeclaredNarrationIsShippedInEveryLocale(): void
-    {
-        $declared = $this->declared();
-        $this->assertNotEmpty($declared, 'No narration declared in "src/", the test itself is broken.');
-
-        foreach (self::LOCALES as $locale) {
-            $catalogue = $this->catalogue($locale);
-
-            foreach ($declared as $file => $keys) {
-                foreach ($keys as $key) {
-                    $this->assertContains($key, $catalogue, sprintf('"%s" declares "%s", which "config_narration.%s.xlf" does not ship.', $file, $key, $locale));
-                }
-            }
-        }
-    }
-
-    // The other way round: a narration nobody declares any more is dead weight in a catalogue written by hand
-    public function testNoNarrationIsShippedWithoutBeingDeclared(): void
-    {
-        $declared = array_merge(...array_values($this->declared()));
-
-        foreach ($this->catalogue('en') as $key) {
-            $this->assertContains($key, $declared, sprintf('"config_narration.en.xlf" ships "%s", which nothing in "src/" declares any more.', $key));
-        }
-    }
-
-    // Every narration key named in a menu entry or a guided project step, keyed by the file naming it
-    private function declared(): array
-    {
-        $declared = [];
-
-        foreach ($this->phpFiles() as $file) {
-            preg_match_all('/\'narration\'\s*=>\s*\'([a-z][a-zA-Z0-9_]*\.[a-zA-Z0-9_.-]+)\'/', (string) file_get_contents($file), $matches);
-
-            if ($matches[1]) {
-                $declared[substr($file, strlen($this->root()) + 1)] = $matches[1];
-            }
-        }
-
-        return $declared;
-    }
-
-    private function catalogue(string $locale): array
-    {
-        $path = $this->root() . '/translations/config_narration.' . $locale . '.xlf';
-        $this->assertFileExists($path);
-        $keys = [];
-
-        foreach (simplexml_load_file($path)->file->body->{'trans-unit'} as $unit) {
-            $keys[] = (string) $unit->source;
-        }
-
-        return $keys;
-    }
-
-    private function phpFiles(): array
-    {
-        $files = [];
-        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->root() . '/src'));
-
-        foreach ($iterator as $file) {
-            if ('php' === $file->getExtension()) {
-                $files[] = $file->getPathname();
-            }
-        }
-
-        return $files;
-    }
-
-    private function root(): string
+    protected function bundleDirectory(): string
     {
         return \dirname(__DIR__, 2);
+    }
+
+    protected function domain(): string
+    {
+        return 'config';
+    }
+
+    // Read off a source rather than off a provider: a step left out, or read twice, would pass the two tests above unseen
+    public function testTheKeysOfAProjectAreDerivedLikeTheProviderDoes(): void
+    {
+        $source = <<<'PHP'
+            private function first(): array
+            {
+                $steps = [['key' => 'open', 'url' => 'x'], ['key' => 'silent', 'narration' => null]];
+                $steps[] = ['key' => 'own', 'narration' => 'narration.written_out'];
+
+                return self::project('catalog', 10, null, $steps);
+            }
+
+            private function second(): array
+            {
+                return self::project('item', 20, null, [['key' => 'open']]);
+            }
+
+            private function menu(): array
+            {
+                return ['key' => 'elsewhere', 'narration' => 'narration.menu_item'];
+            }
+            PHP;
+
+        $this->assertSame([
+            'narration.written_out',
+            'narration.menu_item',
+            'narration.guided_step_catalog_open',
+            'narration.guided_step_item_open',
+        ], self::narrationKeys($source));
     }
 }

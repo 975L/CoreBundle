@@ -19,7 +19,7 @@ class CollectionSourceRegistry
     private array $providers = [];
     private ?array $sources = null;
 
-    // Called once per tagged provider by CollectionSourceProviderPass - just stores the provider, same as every other registry in this bundle (e.g. MediaUsageRegistry): calling getSources() here would run it (and any DB query behind it, e.g. CollectionEntrySourceProvider's) on every request that merely constructs this registry (PageController and CollectionType both inject it directly), not only requests that actually need a source's choices/items/detail
+    // Called once per tagged provider by ProviderPass - just stores the provider, same as every other registry in this bundle (e.g. MediaUsageRegistry): calling getSources() here would run it (and any DB query behind it, e.g. CollectionEntrySourceProvider's) on every request that merely constructs this registry (PageController and CollectionType both inject it directly), not only requests that actually need a source's choices/items/detail
     public function addProvider(CollectionSourceProviderInterface $provider): void
     {
         $this->providers[] = $provider;

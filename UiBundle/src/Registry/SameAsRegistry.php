@@ -19,7 +19,7 @@ class SameAsRegistry
      */
     private array $providers = [];
 
-    // Called once per provider by SameAsProviderPass
+    // Called once per provider by ProviderPass
     public function addProvider(SameAsProviderInterface $provider): void
     {
         $this->providers[] = $provider;

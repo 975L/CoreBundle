@@ -152,7 +152,7 @@ class ConfigCrudControllerTest extends TestCase
         );
     }
 
-    // A FontRegistry holding one stub provider, mirroring what FontProviderPass wires in a real app
+    // A FontRegistry holding one stub provider, mirroring what ProviderPass wires in a real app
     private function createFontRegistry(array $fonts): FontRegistry
     {
         $provider = $this->createStub(FontProviderInterface::class);

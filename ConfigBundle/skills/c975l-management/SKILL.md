@@ -17,7 +17,7 @@ never in `Admin/`.
 **Package:** `c975l/core-bundle` · **Bundle:** `c975L\ConfigBundle\` · **Twig namespace:** `@c975LConfig`
 
 **Key source paths** (relative to this bundle's directory inside the package):
-`src/Management/`, `src/Controller/Management/Trait/TrashBatchDeleteTrait.php`, `src/Scheduler/MaintenanceTaskProviderInterface.php`, `src/Test/ManagementTargetsTestCase.php`, `src/Test/CodeRulesTestCase.php`, `src/Service/Export/TableExporter.php`, `src/Service/Export/ContentExporter.php`, `src/DependencyInjection/`, `config/whatsnew.json`
+`src/Management/`, `src/Controller/Management/Trait/TrashBatchDeleteTrait.php`, `src/Scheduler/MaintenanceTaskProviderInterface.php`, `src/Test/ManagementTargetsTestCase.php`, `src/Test/CodeRulesTestCase.php`, `src/Test/NarrationCatalogueTestCase.php`, `src/Service/Export/TableExporter.php`, `src/Service/Export/ContentExporter.php`, `src/DependencyInjection/`, `config/whatsnew.json`
 
 **Related skills:** `c975l-config`, `c975l-users`, `c975l-operations` in this same bundle.
 
@@ -104,6 +104,10 @@ Two nuances that get lost:
   menus with nothing to declare (see `UnusedFeatureBuilder`). A CRUD listing what happened rather than
   what an admin makes (payments, 404s, imported reviews), or one filtering its entity down to a subset
   an alert already covers, sets `'creatable' => false` on its menu entry to stay out of it.
+- A bundle's provider extends `AbstractGuidedProjectProvider` and writes each project, one per method,
+  as `self::project('my_name', 11010, $role, [['key' => 'open', 'url' => …], …])` with its own
+  `TRANSLATION_DOMAIN`: slug, labels, descriptions and narrations are derived
+  (`label.guided_step_my_name_open`), a key set on the step wins, `null` drops it.
 - A guided project starts from any `[data-guided-project-slug]` button on the page, wherever it sits:
   `guided-project.js` delegates the click on the document, so a button appended after the page loaded
   works too (UiBundle's Donovan renders one when an answer cites a parcours). The list has a page of its
@@ -200,6 +204,12 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
 It lives in `src/` because a bundle cannot autoload another bundle's test files. **If your
 `services.yaml` scans `src/`, exclude any class extending `TestCase`** — PHPUnit is a dev dependency,
 and the container compilation of every production site breaks otherwise.
+
+## Narrations: NarrationCatalogueTestCase
+
+A bundle shipping a `<domain>_narration` catalogue extends `NarrationCatalogueTestCase` once, giving
+`bundleDirectory()` and `domain()`: a narration declared but not shipped in en, fr and es, or shipped
+but no longer declared, fails.
 
 ## The audit's rules: CodeRulesTestCase
 

@@ -25,6 +25,7 @@ class User implements InactivityAwareInterface, PasswordAuthenticatedUserInterfa
 
     #[ORM\Column(length: 180)]
     #[Assert\NotBlank(message: 'text.email_required')]
+    #[Assert\Length(max: 180)]
     #[Assert\Email(message: 'text.email_not_valid')]
     #[DnsEmail]
     private ?string $email = null;

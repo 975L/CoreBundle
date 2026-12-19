@@ -48,18 +48,18 @@ class StylesheetRegistryPass implements CompilerPassInterface
     private function tagUntaggedProviders(ContainerBuilder $container): void
     {
         foreach ($container->getDefinitions() as $definition) {
-            // Same rules as AbstractProviderPass: an abstract ".abstract.instanceof." parent is no service, and a provider matched by an instanceof conditional holds its class on that parent
+            // Same rules as ProviderPass: an abstract ".abstract.instanceof." parent is no service, and a provider matched by an instanceof conditional holds its class on that parent
             if ($definition->isAbstract() || $definition->hasTag('ui.stylesheet')) {
                 continue;
             }
 
-            $class = AbstractProviderPass::resolveClass($container, $definition);
+            $class = ProviderPass::resolveClass($container, $definition);
             if (!$class) {
                 continue;
             }
 
             try {
-                // Same guard as AbstractProviderPass: a vendor service may name a class whose interfaces come from a require-dev-only package, absent in a --no-dev install
+                // Same guard as ProviderPass: a vendor service may name a class whose interfaces come from a require-dev-only package, absent in a --no-dev install
                 if (is_subclass_of($class, BundleStylesheetProviderInterface::class)) {
                     $definition->addTag('ui.stylesheet', ['priority' => self::AUTO_TAG_PRIORITY]);
                 }

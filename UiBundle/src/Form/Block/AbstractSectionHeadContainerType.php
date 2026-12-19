@@ -11,13 +11,11 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // Shared eyebrow/title/anchor sub-form; the slots themselves are a Block relation, not part of this form
-abstract class AbstractSectionHeadContainerType extends AbstractType
+abstract class AbstractSectionHeadContainerType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -38,13 +36,5 @@ abstract class AbstractSectionHeadContainerType extends AbstractType
                 'label' => 'label.title',
                 'required' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

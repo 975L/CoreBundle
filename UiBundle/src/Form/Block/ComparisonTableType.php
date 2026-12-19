@@ -11,16 +11,14 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Range;
 
 // A comparison at a glance: what is compared down the first column, one column per offer, one of them set apart, each cell a tick, a cross or a few words
-class ComparisonTableType extends AbstractType
+class ComparisonTableType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -69,13 +67,5 @@ class ComparisonTableType extends AbstractType
                 'by_reference' => false,
                 'prototype' => true,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

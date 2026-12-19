@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Contract;
 
-// Implement to say whether the person leaving a review really got hold of what they are reviewing - auto-discovered by interface, no tag needed, see ReviewVerifierPass
+// Implement to say whether the person leaving a review really got hold of what they are reviewing - auto-discovered by interface, no tag needed, see ProviderPass
 // Declared here because this bundle owns the review and the "vérifié" badge it prints, and knows nothing of what is sold, lent or downloaded on the site: a bundle that does answers for its own kind of thing, and every other kind stays unverified
 interface ReviewVerifierInterface
 {

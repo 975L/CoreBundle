@@ -12,14 +12,12 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Registry\CollectionSourceRegistry;
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The singular of CollectionType: one item of a source instead of a listing of them - a book put forward on a home page, the latest release of a series. Nothing is entered here either, the item being picked out of the source rather than written down, which is what keeps the page in step with the entities behind it
-class CollectionEntryType extends AbstractType
+class CollectionEntryType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -74,14 +72,6 @@ class CollectionEntryType extends AbstractType
                 'help' => 'label.detail_page_help',
                 'required' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 
     // Same reason as CollectionType's own: the prefix derived from the class name would collide with Symfony's CollectionType inside PageCrudController's "blocks" field

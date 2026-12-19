@@ -18,7 +18,7 @@ class DemoFixtureRegistry
     /** @var list<DemoFixtureProviderInterface> */
     private array $providers = [];
 
-    // Called once per provider by DemoFixtureProviderPass
+    // Called once per provider by ProviderPass
     public function addProvider(DemoFixtureProviderInterface $provider): void
     {
         $this->providers[] = $provider;

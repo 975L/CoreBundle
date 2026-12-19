@@ -21,7 +21,7 @@ class ReviewVerifierRegistry
      */
     private array $providers = [];
 
-    // Called once per verifier by ReviewVerifierPass
+    // Called once per verifier by ProviderPass
     public function addProvider(ReviewVerifierInterface $provider): void
     {
         $this->providers[] = $provider;

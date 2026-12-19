@@ -20,11 +20,13 @@ use c975L\ConfigBundle\Service\PasskeyManager;
 use c975L\ConfigBundle\Service\PasskeyNotifier;
 use c975L\ConfigBundle\Tests\Controller\Management\ControllerContainerTestTrait;
 use c975L\ConfigBundle\Tests\Fixtures\UserStub;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -130,16 +132,50 @@ class PasskeyControllerTest extends TestCase
         $this->controller($this->manager(null, enabled: false))->loginOptions($this->request());
     }
 
-    // A call without the page's own token is another site's
-    public function testACallWithoutTheTokenIsDenied(): void
+    // A member's call without the page's own token is another site's
+    public function testAMembersCallWithoutTheTokenIsDenied(): void
     {
         $this->expectException(AccessDeniedException::class);
-        $this->controller($this->manager(null), csrfValid: false)->login($this->request(), $this->createStub(Security::class));
+        $this->controller($this->manager(null), csrfValid: false)->addOptions($this->request());
+    }
+
+    // A visitor holds no token, the page giving one starting a session for each of them
+    public function testSigningInAsksForNoToken(): void
+    {
+        $response = $this->controller($this->manager(null), csrfValid: false)->login($this->request(), $this->createStub(Security::class));
+
+        $this->assertSame(422, $response->getStatusCode());
+    }
+
+    // What another site's form is able to send is refused, for the challenge as for the answer
+    #[TestWith(['application/x-www-form-urlencoded'])]
+    #[TestWith(['text/plain'])]
+    #[TestWith([null])]
+    public function testSigningInFromAnotherSitesFormIsDenied(?string $contentType): void
+    {
+        $request = $this->request();
+        $request->headers->set('Content-Type', $contentType);
+        $controller = $this->controller($this->manager(new Passkey()->setUser(new UserStub())));
+        $calls = [
+            static fn (): Response => $controller->loginOptions($request),
+            fn (): Response => $controller->login($request, $this->createStub(Security::class)),
+        ];
+        $denied = 0;
+
+        foreach ($calls as $call) {
+            try {
+                $call();
+            } catch (AccessDeniedException) {
+                ++$denied;
+            }
+        }
+
+        $this->assertSame(2, $denied);
     }
 
     private function request(): Request
     {
-        $request = Request::create('/passkey/login', 'POST');
+        $request = Request::create('/passkey/login', 'POST', server: ['CONTENT_TYPE' => 'application/json']);
         $request->setSession(new Session(new MockArraySessionStorage()));
 
         return $request;

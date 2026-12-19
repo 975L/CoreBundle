@@ -21,7 +21,7 @@ class LinkTargetRegistry
     /** @var array<string, string>|null */
     private ?array $targets = null;
 
-    // Called once per provider by LinkTargetProviderPass
+    // Called once per provider by ProviderPass
     public function addProvider(LinkTargetProviderInterface $provider): void
     {
         $this->providers[] = $provider;

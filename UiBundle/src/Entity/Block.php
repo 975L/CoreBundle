@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Entity;
 
-use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\UiBundle\Entity\Trait\UserTrait;
 use c975L\UiBundle\Repository\BlockRepository;
 use c975L\UiBundle\Validator\RequiredMedia;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -24,6 +24,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[RequiredMedia]
 class Block implements \Stringable
 {
+    use UserTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -47,11 +49,6 @@ class Block implements \Stringable
     // Kept on the page, rendered nowhere: a block set aside to see the page without it, instead of being deleted and rebuilt (see block-hide.js and BlockExtension::renderBlock)
     #[ORM\Column(options: ['default' => false])]
     private bool $hidden = false;
-
-    // "SET NULL" and not the default: this only records who last changed the block, and a page outlives whoever edited it - left restricting, an account that ever touched one block could no longer be deleted at all
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?UserInterface $user = null;
 
     #[ORM\OneToMany(mappedBy: 'block', targetEntity: Media::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
@@ -170,18 +167,6 @@ class Block implements \Stringable
     public function setHidden(?bool $hidden): self
     {
         $this->hidden = $hidden ?? false;
-
-        return $this;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): self
-    {
-        $this->user = $user;
 
         return $this;
     }

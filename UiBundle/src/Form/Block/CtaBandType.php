@@ -13,12 +13,10 @@ namespace c975L\UiBundle\Form\Block;
 use c975L\UiBundle\Form\LinkTargetType;
 use c975L\UiBundle\Form\TrixEditorType;
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class CtaBandType extends AbstractType
+class CtaBandType extends AbstractBlockType
 {
     use HasBackgroundFieldTrait;
 
@@ -57,13 +55,5 @@ class CtaBandType extends AbstractType
 
         // A band sending the visitor to the other side of a site reads better in that side's own colors than in the ones around it - a scope class the site declares, which no list in the bundle could hold
         $this->addCssClassesField($builder);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

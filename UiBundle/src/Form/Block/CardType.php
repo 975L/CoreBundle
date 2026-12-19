@@ -17,13 +17,11 @@ use c975L\UiBundle\Form\BlockRadiusChoiceType;
 use c975L\UiBundle\Form\BlockShadowChoiceType;
 use c975L\UiBundle\Form\LinkTargetType;
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class CardType extends AbstractType
+class CardType extends AbstractBlockType
 {
     use HasCssClassesFieldTrait;
 
@@ -76,13 +74,5 @@ class CardType extends AbstractType
 
         // The four fields above are the surface the bundle knows how to draw; this one is the palette it cannot know - a card standing for one of the consuming site's own scopes, which no closed list could ever hold
         $this->addCssClassesField($builder);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

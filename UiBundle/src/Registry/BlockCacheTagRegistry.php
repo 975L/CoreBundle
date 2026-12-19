@@ -17,7 +17,7 @@ class BlockCacheTagRegistry
 {
     private array $resolvers = [];
 
-    // Called once per tagged provider by BlockCacheTagProviderPass
+    // Called once per tagged provider by ProviderPass
     public function addProvider(BlockCacheTagProviderInterface $provider): void
     {
         $this->resolvers = array_merge($this->resolvers, $provider->getCacheTagResolvers());

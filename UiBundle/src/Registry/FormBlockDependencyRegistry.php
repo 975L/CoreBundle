@@ -17,7 +17,7 @@ class FormBlockDependencyRegistry
     /** @var FormBlockDependencyProviderInterface[] */
     private array $providers = [];
 
-    // Called once per provider by FormBlockDependencyProviderPass
+    // Called once per provider by ProviderPass
     public function addProvider(FormBlockDependencyProviderInterface $provider): void
     {
         $this->providers[] = $provider;

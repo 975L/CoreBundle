@@ -12,16 +12,14 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\BlockClassChoiceType;
 use c975L\UiBundle\Form\Util\BlockIdGenerator;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Event\PreSetDataEvent;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class SliderType extends AbstractType
+class SliderType extends AbstractBlockType
 {
     // Values double as the CSS modifier suffix (slider-ratio-{value}), except "free" which applies none
     public const RATIO_CHOICES = [
@@ -80,13 +78,5 @@ class SliderType extends AbstractType
                 $event->setData($data);
             }
         );
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

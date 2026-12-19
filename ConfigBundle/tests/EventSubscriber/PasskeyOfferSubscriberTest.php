@@ -43,6 +43,17 @@ class PasskeyOfferSubscriberTest extends TestCase
         $this->assertSame('/catalog', $this->offer()->finish($event->getRequest()->getSession()));
     }
 
+    // So is whoever just chose their password on an invitation, in either of its urls
+    public function testAnInvitationIsOfferedIt(): void
+    {
+        foreach (['config_invitation', 'config_invitation_localized'] as $route) {
+            $event = $this->login($route);
+            $this->subscriber()->onLoginSuccess($event);
+
+            $this->assertSame('/passkey/offer', $event->getResponse()?->headers->get('Location'));
+        }
+    }
+
     /** @return iterable<string, array{0: array<string, mixed>, 1?: array<string, mixed>}> */
     public static function straightOn(): iterable
     {

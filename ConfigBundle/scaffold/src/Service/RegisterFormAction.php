@@ -13,9 +13,12 @@ use c975L\UiBundle\Contract\RequiresAnonymousInterface;
 use c975L\UiBundle\Entity\Form;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// FormActionInterface provider (key "register") for the generic "form" Block/c975L\UiBundle\Controller\FormController - register is now a plain c975L\UiBundle\Entity\Form row (site_form/site_form_field) processed the same way as any admin-built form like "contact", seeded by ConfigBundle's UserFormSeeder. Auto-registered by UiBundle's FormActionProviderPass (scans every service implementing FormActionInterface), nothing to wire in services.yaml. Also implements RequiresAnonymousInterface: an already-authenticated visitor gets an "already logged in" notice instead of the form.
+// FormActionInterface provider (key "register") for the generic "form" Block/c975L\UiBundle\Controller\FormController - register is now a plain c975L\UiBundle\Entity\Form row (site_form/site_form_field) processed the same way as any admin-built form like "contact", seeded by ConfigBundle's UserFormSeeder. Auto-registered by UiBundle's ProviderPass (scans every service implementing FormActionInterface), nothing to wire in services.yaml. Also implements RequiresAnonymousInterface: an already-authenticated visitor gets an "already logged in" notice instead of the form.
 class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterface
 {
+    // What the email column of App\Entity\User holds
+    private const int EMAIL_MAX_LENGTH = 180;
+
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly UserRegistrar $userRegistrar,
@@ -36,6 +39,11 @@ class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterf
     {
         $email = $this->requireField($submittedData, 'email');
         $plainPassword = $this->requireField($submittedData, 'plainPassword');
+
+        // The generic form checks the format of the address, not the length its column holds
+        if (mb_strlen($email) > self::EMAIL_MAX_LENGTH) {
+            return false;
+        }
 
         // Silently succeed without creating anything - same "never reveal" stance as password-reset, avoids leaking which emails are already registered
         $existing = $this->userRepository->findOneBy(['email' => $email]);

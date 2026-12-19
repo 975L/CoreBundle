@@ -10,13 +10,11 @@
 
 namespace c975L\UiBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The "data" sub-form of the "favorite_link" kind - there is no target to pick, the block only ever points at this bundle's own wishlist page, so its wording is the one thing left to say
-class FavoriteLinkType extends AbstractType
+class FavoriteLinkType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -25,14 +23,6 @@ class FavoriteLinkType extends AbstractType
             'label' => 'label.favorite_link_label',
             'help' => 'label.favorite_link_label_help',
             'required' => false,
-        ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
         ]);
     }
 }

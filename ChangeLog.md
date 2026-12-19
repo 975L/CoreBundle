@@ -1,5 +1,25 @@
 # ChangeLog
 
+## v1.123.0
+
+Invitation of someone by email
+
+- Invitations sent by email from the back office, the link opening a confirmed account in one page, with resend and cancel (19/12/2026)
+- `InvitationTargetInterface` for a bundle to tie the invited account to something of its own (19/12/2026)
+- MCP tools `config_invitations`, `config_invitation_send`, `config_invitation_resend` and `config_invitation_cancel` (19/12/2026)
+- Removed the MakerBundle sample queries left commented out in the scaffolded `UserRepository` (19/12/2026)
+- Email address over 180 characters refused by the scaffolded `User` and `RegisterFormAction` (19/12/2026)
+- Sign-in page starting no session for an anonymous visitor any more, with passkeys or children's profiles on (19/12/2026)
+- [BC-Break] 29 compiler passes replaced by `ProviderPass`, taking the interface and its registry (19/12/2026)
+- [BC-Break] First provider of a form action key winning in `FormActionRegistry`, so the application's goes before a bundle's (19/12/2026)
+- `ResetPasswordRequestFormAction` shipped by ConfigBundle and withdrawn from the scaffold (19/12/2026)
+- `AbstractGuidedProjectProvider` deriving a project's keys from its name and its steps (19/12/2026)
+- `AbstractRowTranslator` and `TranslatedRowInterface` for the translated entities of a bundle (19/12/2026)
+- `AbstractBlockType` holding the options every block form shares (19/12/2026)
+- `c975l:ui:block:create` generating a form type extending `AbstractBlockType` (19/12/2026)
+- `CreationTrait`, `ModificationTrait` and `UserTrait` for entities (19/12/2026)
+- `NarrationCatalogueTestCase` checking a bundle's narrations against its catalogues (19/12/2026)
+
 ## v1.122.3
 
 Android app declared in one place

@@ -11,13 +11,11 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // One entry of ProcessStepsType's "steps" collection - the step number itself isn't a field, it's computed from the entry's position in the collection (see templates/components/Process/Steps.html.twig)
-class ProcessStepItemType extends AbstractType
+class ProcessStepItemType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -28,13 +26,5 @@ class ProcessStepItemType extends AbstractType
             ->add('text', TrixEditorType::class, [
                 'label' => 'label.text',
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

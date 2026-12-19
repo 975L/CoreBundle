@@ -16,17 +16,15 @@ use c975L\UiBundle\Form\BlockClassChoiceType;
 use c975L\UiBundle\Form\BlockRadiusChoiceType;
 use c975L\UiBundle\Form\BlockShadowChoiceType;
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // A two-faced card: the front's fields are the generic title/content pair every other kind uses, the back's are their "back" counterparts. Both faces' images come from this block's medias (media_multi_upload on its tag): the first is the front's, the second the back's - see templates/blocks/FlipCard.html.twig.
 // No url/button pair on either face on purpose: both contents are Trix editors, which already write links
-class FlipCardType extends AbstractType
+class FlipCardType extends AbstractBlockType
 {
     // The slider's own list plus the one shape a slider has no use for: a card held in the hand, i.e. the ID-1 format a bank card and a gift card share (see sass/_flip-card.scss). Added here rather than in SliderType so a slider is never offered a ratio meaning nothing to a run of images
     public const RATIO_CHOICES = SliderType::RATIO_CHOICES + ['label.ratio_credit_card' => 'credit-card'];
@@ -87,13 +85,5 @@ class FlipCardType extends AbstractType
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
         $view->vars['media_after'] = 'content';
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

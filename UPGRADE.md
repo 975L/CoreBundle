@@ -1,5 +1,17 @@
 # UPGRADE
 
+## v1.123.0
+
+**Invitations** (**needs db update**, `doctrine:migrations:diff` on each site): new table `site_invitation`, the `invitation` template created by `c975l:ui:email-templates:ensure`. Someone entering by an invitation stays signed in only where the firewall declares `remember_me`. **Constructors**: `ConfigMcpProvider` also takes `InvitationTools`: nothing to do with autowiring.
+
+**Scaffold**: an email address longer than its column (180) is refused, by a `Length` constraint on `App\Entity\User::$email` and by `App\Service\RegisterFormAction`. `c975l:scaffold:install` brings both to a site that left them as delivered; a site that customized either file copies the check by hand.
+
+**[BC-Break] Compiler passes**: the 29 passes handing a registry its providers (`FormActionProviderPass`, `EmailTemplateProviderPass`, `BlockOwnerResolverPass`...) are gone, `c975L\UiBundle\DependencyInjection\Compiler\ProviderPass` doing it for all of them. Nothing to do on a site; code building one itself writes `new ProviderPass(TheInterface::class, TheRegistry::class)`.
+
+**[BC-Break] Form actions**: of two `FormActionProviderInterface` answering the same key, `FormActionRegistry` now keeps the first instead of the last. The application's services are read before the bundles', so a site's own action replaces a bundle's.
+
+**Scaffold**: `App\Service\ResetPasswordRequestFormAction` now lives in `c975L\ConfigBundle\Service`. `c975l:scaffold:install` removes the delivered copy and its test; a copy the site customized is reported, stays, and keeps answering in place of the bundle's.
+
 ## v1.122.3
 
 **Android app settings merged**: `ui-pwa-android-package` and `ui-pwa-android-fingerprint` become `app-android-package` and `app-android-fingerprints`, their values carried over by `c975l:config:load-all`. The route `ui_pwa_asset_links` is gone, `config_app_association_android` serving `/.well-known/assetlinks.json`, whether or not `ui-pwa-enabled` is on.

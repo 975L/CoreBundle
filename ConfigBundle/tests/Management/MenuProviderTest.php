@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\Tests\Management;
 
 use c975L\ConfigBundle\Controller\Management\ConfigCrudController;
+use c975L\ConfigBundle\Controller\Management\InvitationCrudController;
 use c975L\ConfigBundle\Controller\Management\RedirectCrudController;
 use c975L\ConfigBundle\Controller\Management\UserCrudController;
 use c975L\ConfigBundle\Management\MenuProvider;
@@ -71,6 +72,15 @@ class MenuProviderTest extends TestCase
         $this->assertArrayNotHasKey('tier', $menus['user']);
         // Same key as user_crud_index.html.twig's own explanatory text - one text, not a separate onboarding-only string
         $this->assertSame('label.info_user', $menus['user']['description']);
+    }
+
+    // The invitations are an administrator's, beside the accounts they open
+    public function testGetMenusExposesTheInvitations(): void
+    {
+        $menus = new MenuProvider($this->createConfigService())->getMenus();
+
+        $this->assertSame(InvitationCrudController::class, $menus['invitation']['controller']);
+        $this->assertSame('label.info_invitation', $menus['invitation']['description']);
     }
 
     // Also declared here rather than by SiteBundle: the rows answer before the router, so they never depended on page management - a shop-only site needs them just as much

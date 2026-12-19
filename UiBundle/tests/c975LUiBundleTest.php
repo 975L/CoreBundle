@@ -11,14 +11,16 @@
 namespace c975L\UiBundle\Tests;
 
 use c975L\UiBundle\c975LUiBundle;
-use c975L\UiBundle\DependencyInjection\Compiler\PlaceholderMediaProviderPass;
+use c975L\UiBundle\DependencyInjection\Compiler\ProviderPass;
 use c975L\UiBundle\Migrations\Version20261217100000;
 use c975L\UiBundle\Service\MapProviderResolver;
 use c975L\UiBundle\Video\VideoPlatform;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\DependencyInjection\Reference;
 
 class c975LUiBundleTest extends TestCase
 {
@@ -282,19 +284,39 @@ class c975LUiBundleTest extends TestCase
         $this->assertNotContains('c975L\UiBundle\DependencyInjection\Compiler\CspListenerPass', $passes);
     }
 
-    // A pass tested on its own but never registered here would leave PlaceholderMediaProviderInterface silently undiscovered
-    public function testBuildRegistersThePlaceholderMediaProviderPass(): void
+    // Every registry collecting providers, with the interface its addProvider() takes - the scripts' and stylesheets' have a tagged pass of their own
+    /** @return iterable<string, array{class-string, class-string}> */
+    public static function collectingRegistries(): iterable
+    {
+        foreach (glob(dirname(__DIR__) . '/src/Registry/*.php') ?: [] as $file) {
+            $name = basename($file, '.php');
+            $registry = 'c975L\UiBundle\Registry\\' . $name;
+            if (1 === preg_match('/^(Script|Stylesheet)/', $name) || !method_exists($registry, 'addProvider')) {
+                continue;
+            }
+
+            $type = new \ReflectionMethod($registry, 'addProvider')->getParameters()[0]->getType();
+
+            yield $name => [$registry, $type instanceof \ReflectionNamedType ? $type->getName() : ''];
+        }
+    }
+
+    // A registry left out of build() would leave its interface silently undiscovered
+    #[DataProvider('collectingRegistries')]
+    public function testBuildHandsEveryRegistryTheImplementationsOfItsInterface(string $registry, string $interface): void
     {
         $container = new ContainerBuilder();
+        $container->register($registry);
+        $container->register('app.provider', $this->createStub($interface)::class);
 
         new c975LUiBundle()->build($container);
+        foreach ($container->getCompiler()->getPassConfig()->getBeforeOptimizationPasses() as $pass) {
+            if ($pass instanceof ProviderPass) {
+                $pass->process($container);
+            }
+        }
 
-        $passes = array_map(
-            static fn (object $pass): string => $pass::class,
-            $container->getCompiler()->getPassConfig()->getBeforeOptimizationPasses()
-        );
-
-        $this->assertContains(PlaceholderMediaProviderPass::class, $passes);
+        $this->assertEquals([['addProvider', [new Reference('app.provider')]]], $container->getDefinition($registry)->getMethodCalls());
     }
 
     // A site builds its frame-src from this parameter rather than from a list copied out of the README, so declaring a platform never leaves it framed in development and blocked in production (see Video\VideoPlatform), and it is set while prepending so nelmio_security reads it even when bundles.php declares it before this bundle

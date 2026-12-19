@@ -12,15 +12,13 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\LinkTargetType;
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // Each project card itself comes from this block's medias (see MediaUploadType's "portfolio_grid" context: label = project title, description = project text, url = outbound link)
-class PortfolioGridType extends AbstractType
+class PortfolioGridType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -81,13 +79,5 @@ class PortfolioGridType extends AbstractType
                 'help' => 'label.image_zoom_help',
                 'required' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

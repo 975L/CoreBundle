@@ -134,6 +134,22 @@
                 <source>narration.guided_step_config_health_check_run</source>
                 <target>Run the check with the button at the top of the page. One job per family of checks is queued: the page waits for nothing, the results land as they come.</target>
             </trans-unit>
+            <trans-unit id="FqxX0td">
+                <source>narration.guided_step_config_invitation_done</source>
+                <target>They receive a link valid for seven days. They choose a password, and they are in. Until then, you can send the invitation again or delete it.</target>
+            </trans-unit>
+            <trans-unit id="kCyCxKv">
+                <source>narration.guided_step_config_invitation_email</source>
+                <target>Type the person's address, then send the invitation.</target>
+            </trans-unit>
+            <trans-unit id="b9gfOJa">
+                <source>narration.guided_step_config_invitation_new</source>
+                <target>This button opens a new invitation.</target>
+            </trans-unit>
+            <trans-unit id="HnXJGT0">
+                <source>narration.guided_step_config_invitation_open</source>
+                <target>Here are the invitations sent and not accepted yet.</target>
+            </trans-unit>
             <trans-unit id="xAO.F1b">
                 <source>narration.guided_step_config_login_code_done</source>
                 <target>Once the code is typed, the device is recognized for 30 days. Changing the password forgets every device at once.</target>
@@ -417,6 +433,10 @@
             <trans-unit id="2nHgm8X">
                 <source>narration.health_check</source>
                 <target>"Health check" combs through the site as seen from outside: performance, accessibility, console errors, page by page, on demand or periodically.</target>
+            </trans-unit>
+            <trans-unit id="htyuvrR">
+                <source>narration.invitations</source>
+                <target>Invitations let someone into the site with a simple email.</target>
             </trans-unit>
             <trans-unit id="zi68mlp">
                 <source>narration.messenger_failed</source>

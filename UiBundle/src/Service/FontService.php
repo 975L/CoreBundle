@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Service;
 use c975L\UiBundle\Contract\FontProviderInterface;
 use c975L\UiBundle\Repository\FontRepository;
 
-// Offers the uploaded fonts' family names to the theme-font-family-* configs, auto-discovered by FontProviderPass
+// Offers the uploaded fonts' family names to the theme-font-family-* configs, auto-discovered by ProviderPass
 class FontService implements FontProviderInterface
 {
     public function __construct(

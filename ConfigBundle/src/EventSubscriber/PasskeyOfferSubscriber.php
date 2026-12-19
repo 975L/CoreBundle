@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\EventSubscriber;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Controller\InvitationController;
 use c975L\ConfigBundle\Security\LoginCode;
 use c975L\ConfigBundle\Security\PasskeyOffer;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -21,8 +22,8 @@ use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 // Takes a member who just typed their password through the page offering their fingerprint or their face, on their way to where they were going
 class PasskeyOfferSubscriber
 {
-    // The password form only, the one sign-in it spares
-    private const string LOGIN_ROUTE = 'app_login';
+    // The password form, the one sign-in it spares, and the invitation whose password was just chosen
+    private const array LOGIN_ROUTES = ['app_login', InvitationController::ROUTE, InvitationController::ROUTE . '_localized'];
 
     // The page a mobile app waits behind, gone straight to: the browser it opened is not the one the member will come back with
     private const string APP_CONNECT_PATH = '/app/connect';
@@ -40,7 +41,7 @@ class PasskeyOfferSubscriber
     {
         $request = $event->getRequest();
         $user = $event->getUser();
-        if (self::LOGIN_ROUTE !== $request->attributes->get('_route') || !$request->hasSession() || !$user instanceof UserInterface) {
+        if (!\in_array($request->attributes->get('_route'), self::LOGIN_ROUTES, true) || !$request->hasSession() || !$user instanceof UserInterface) {
             return;
         }
 

@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ChildRecoveryMailer;
 use c975L\ConfigBundle\Service\EmailVerifier;
+use c975L\ConfigBundle\Service\InvitationSender;
 use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\UiBundle\Entity\EmailBlock;
 use c975L\UiBundle\Entity\EmailTemplate;
@@ -93,6 +94,17 @@ class UserFormSeederTest extends TestCase
         foreach ($this->createSeeder($persisted)->getEmailTemplates()[ChildRecoveryMailer::EMAIL_TEMPLATE] as $locale => $blocks) {
             $this->assertStringContainsString('{{ pseudos }}', (string) $blocks[1][3], $locale);
             $this->assertSame('{{ children_url }}', $blocks[3][5], $locale);
+        }
+    }
+
+    // The invitation names the site, which the sending fills in, and its button follows the link of the one invited
+    public function testTheInvitationEmailCarriesItsLink(): void
+    {
+        $persisted = [];
+
+        foreach ($this->createSeeder($persisted)->getEmailTemplates()[InvitationSender::EMAIL_TEMPLATE] as $locale => $blocks) {
+            $this->assertStringContainsString('{{ site }}', (string) $blocks[1][3], $locale);
+            $this->assertSame('{{ invitation_url }}', $blocks[3][5], $locale);
         }
     }
 

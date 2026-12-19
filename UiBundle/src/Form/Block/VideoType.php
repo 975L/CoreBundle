@@ -12,14 +12,12 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Form\BlockClassChoiceType;
 use c975L\UiBundle\Form\TrixEditorType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The video file and its optional cover image are uploaded as block medias (see the "ui.block.video" tag in config/services.yaml), so this form only carries the player's own display options - neither the file path nor the format is asked for anymore, blocks/Video.html.twig reads both back from the uploaded Media itself (its stored mimeType). The title/description/width/height/class fields are deliberately the same as VideoIframeType's, both kinds rendering the same <figure> structure
-class VideoType extends AbstractType
+class VideoType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -54,13 +52,5 @@ class VideoType extends AbstractType
                 'required' => false,
             ])
             ->add('class', BlockClassChoiceType::class);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

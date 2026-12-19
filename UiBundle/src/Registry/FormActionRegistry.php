@@ -17,10 +17,10 @@ class FormActionRegistry
     /** @var array<string, FormActionInterface> */
     private array $actions = [];
 
-    // Called once per tagged provider by FormActionProviderPass
+    // Called once per provider by ProviderPass, the first of a key keeping it: the container lists the app's services before the bundles', so an app's own action wins over the one a bundle ships
     public function addProvider(FormActionInterface $action): void
     {
-        $this->actions[$action->getKey()] = $action;
+        $this->actions[$action->getKey()] ??= $action;
     }
 
     public function has(string $key): bool

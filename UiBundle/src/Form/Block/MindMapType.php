@@ -12,15 +12,13 @@ namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
 use c975L\UiBundle\Service\MindMapLayout;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
 // A mind map written as a tree and laid out by the page (see MindMapLayout): its title, its centre and its branches, each holding its leaves
-class MindMapType extends AbstractType
+class MindMapType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -54,13 +52,5 @@ class MindMapType extends AbstractType
                 'prototype' => true,
                 'constraints' => [new Assert\Count(min: 1, max: MindMapLayout::MAX_BRANCHES)],
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

@@ -41,7 +41,7 @@ class PasskeyController extends AbstractController
     #[Route('/passkey/login/options', name: 'config_passkey_login_options', methods: ['POST'])]
     public function loginOptions(Request $request): Response
     {
-        $this->ensureCall($request);
+        $this->ensureLoginCall($request);
 
         return self::options($this->passkeyManager->requestOptions($request));
     }
@@ -50,7 +50,7 @@ class PasskeyController extends AbstractController
     #[Route('/passkey/login', name: 'config_passkey_login', methods: ['POST'])]
     public function login(Request $request, Security $security): Response
     {
-        $this->ensureCall($request);
+        $this->ensureLoginCall($request);
 
         $passkey = $this->passkeyManager->authenticate($request, $request->getContent());
         $user = $passkey?->getUser();
@@ -137,7 +137,17 @@ class PasskeyController extends AbstractController
         return $response;
     }
 
-    // A call from the site's own script only, another site being unable to read the token it carries
+    // A visitor's call carries no token, which would start a session on every sign-in page shown: JSON is what another site's form cannot send, and the key signs for this origin only
+    private function ensureLoginCall(Request $request): void
+    {
+        $this->ensureEnabled();
+
+        if ('json' !== $request->getContentTypeFormat()) {
+            throw $this->createAccessDeniedException();
+        }
+    }
+
+    // A member's call from the site's own script only, another site being unable to read the token it carries
     private function ensureCall(Request $request): void
     {
         $this->ensureEnabled();

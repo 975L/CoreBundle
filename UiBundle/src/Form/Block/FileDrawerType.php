@@ -11,15 +11,13 @@
 namespace c975L\UiBundle\Form\Block;
 
 use c975L\UiBundle\Service\BlockAnchorSlugger;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
 // The drawer game: files sorted by name as a computer sorts them, and one file to rename so that it jumps to its place, its date written YYYY-MM-DD at the head of the name
-class FileDrawerType extends AbstractType
+class FileDrawerType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
@@ -62,13 +60,5 @@ class FileDrawerType extends AbstractType
                 'attr' => ['placeholder' => 'label.file_drawer_date_placeholder', 'maxlength' => 10],
                 'constraints' => [new Assert\NotBlank(), new Assert\Regex('/^\d{4}-\d{2}-\d{2}$/')],
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'ui',
-        ]);
     }
 }

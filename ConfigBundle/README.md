@@ -79,6 +79,7 @@ See it in action at [bundles.975l.com/pages/config-bundle](https://bundles.975l.
 - The ecosystem's account layer: `User` CRUD, registration, email confirmation and password reset, on forms and emails seeded once and editable from the back-office afterwards
 - "Sign in with Google" and "Sign in with Apple" on the login page, each enabled by filling its config keys and nothing else — no new dependency, no migration, and extensible to other providers via `OAuthLoginProviderInterface`
 - Sign-in with the fingerprint, the face or the code of a device (passkeys), on top of the password and the providers, off until `login-passkeys` is checked
+- Invitations sent by email from the back office, the link opening a confirmed account tied to what it was sent for, any bundle adding its own through `InvitationTargetInterface`
 - `<twig:c975LConfig:Security:Login>`, the whole sign-in page, two big buttons ("under 15", "15 or over") on a site with children's profiles
 - `c975l:skills:install`, linking the agent skills every registered bundle ships into `.claude/skills/`, where a coding agent actually reads them
 - `c975l:scaffold:install`, installing every installed c975L bundle's scaffold files into the app and backing up whatever it would replace, `c975l:scaffold:diff` telling the files this app customized on purpose from the ones whose scaffold has moved on since, and `c975l:config:user-create` to bootstrap the first admin on an app with no site foundation; `c975l:config:tutorial-account` opens (and `--close` removes) a throwaway, development-only account for whatever drives the back office in a browser - a tutorial recorder, an end-to-end run
@@ -606,7 +607,7 @@ without `ROLE_SUPER_ADMIN` and demoted them, with neither of them seeing it.
 
 ### Disabling registration
 
-Registration/reset-password-request are plain `c975L\UiBundle\Entity\Form` rows ("register"/"reset_password_request"), processed by UiBundle's generic `c975L\UiBundle\Controller\FormController` exactly like "contact" - no dedicated `RegistrationController`/`ResetPasswordController` action builds or displays them anymore. To turn registration off without a deployment, uncheck the "register" Form's `enabled` field from the admin's Forms screen (or toggle it from the dashboard shortcut) - `FormController` then shows a generic "not available" notice instead of the form, on both the standalone `/form/register` route and the "form" Block wherever it's embedded.
+Registration/reset-password-request are plain `c975L\UiBundle\Entity\Form` rows ("register"/"reset_password_request"), processed by UiBundle's generic `c975L\UiBundle\Controller\FormController` exactly like "contact": `RegisterFormAction` is the app's own (scaffolded), `ResetPasswordRequestFormAction` this bundle's, replaced by writing an action under the same key in the app - no dedicated `RegistrationController`/`ResetPasswordController` action builds or displays them anymore. To turn registration off without a deployment, uncheck the "register" Form's `enabled` field from the admin's Forms screen (or toggle it from the dashboard shortcut) - `FormController` then shows a generic "not available" notice instead of the form, on both the standalone `/form/register` route and the "form" Block wherever it's embedded.
 
 The dashboard shortcut and the `registration` section of the [status report](#status-report--letting-another-system-read-what-this-site-runs) find that row by its **action** (`UserFormSeeder::REGISTER_ACTION`), not by its name: the name is editable from the Forms screen, and a site renaming it to "Inscription" would otherwise take the tile away with it while the site went on registering people.
 
@@ -617,6 +618,7 @@ Registration/reset-password-request reject bots at several layers, so a public f
 - **`Assert\Email` + `c975L\UiBundle\Validator\Constraints\DnsEmail`** on every email-typed field — format check, then a live MX/A DNS lookup (via `egulias/email-validator`) rejecting domains that can't receive mail at all (e.g. `something@dominatingkeywords.com`). Applies to any generic Form's email field (contact/register/reset-password-request alike), plus `User::$email` itself on every entity validation (including the User CRUD in the backoffice, which still carries its own `#[DnsEmail]`).
 - **Honeypot + minimum submit delay** — an invisible rotating-name field (hidden inline, no CSS dependency), and a minimum delay between displaying the form and submitting it, tracked in session. Either one failing silently redirects back (same "form_submitted" flash as a real submission) without creating an account or sending any email, giving no signal back to the bot. The delay is the shared `site-form-delay` ConfigBundle key (seconds, default `3`) - one setting for every public form (contact, register, reset-password-request) instead of one per bundle.
 - **GDPR information line** - shown under both forms (`text.gdpr_information`, linking to the page `url-privacy-policy` names, and skipped when that key is empty). No consent checkbox: answering a visitor rests on the site's legitimate interest, and a box they cannot refuse without giving up the form is no consent at all. The registration form does carry a `cgu` field (terms-of-use acceptance), which is contractual and enforced with `IsTrue`.
+- **Over-long email** - `RegisterFormAction` refuses an address longer than the 180 characters its column holds, the generic form checking the format only.
 - **Duplicate email** - `RegisterFormAction` silently succeeds (same flash, no account created) when the submitted email already has an account, same non-revealing stance `ResetPasswordRequestFormAction` already has for "no such account". An account left unverified gets a new confirmation email on the way out - the only way out of an undelivered or expired link, `UserChecker` refusing the login until it is followed. An account nobody confirmed is therefore deleted from the Users screen rather than disabled: the back office freezes `isEnabled` until the address is confirmed (`UserCrudController`), since disabled and unverified are the same state on a fresh sign-up and a new confirmation link would hand back the way in that was taken away.
 - **One confirmation email per hour and per address** — `EmailVerifier` holds an address for `EmailVerifier::COOLDOWN` (3600 seconds) in `cache.app` and answers `false` rather than sending a second one. The registration flash says so (`label.form_registered`, the wording `FormController` picks for the `register` action): the visitor is told a confirmation email is on its way *unless one already left less than an hour ago*, which is generic enough to reveal nothing about the address. The rate limiter below counts the caller, and a block of IPv6 addresses opens as many buckets as it holds: since anyone may post a stranger's address on a form that never says whether it is taken, the ceiling that matters is the one on the mailbox being written to - the same hour SymfonyCasts' `ResetPasswordHelper` already holds a reset request for.
 - **Rate limiting by IP** — shared with every other generic Form (`limiter.ui_form`), not a dedicated `registration`/`reset_password` limiter anymore. UiBundle prepends it itself (`sliding_window`, 5 attempts per 10 minutes), so there is nothing to add for it to apply; write this to decide otherwise:
@@ -918,6 +920,49 @@ Check `site-registration-approval` (`bool`, default `false`, `security` group) f
 A first sign-in through Google or Apple goes the same way: the account is created closed, put on the list under the `firstname` and `lastname` its sign-up answered, and the administrator written to at once, the provider having proven the address; the visitor reads `flash.oauth_approval_pending`, and so does a waiting account signing in that way again.
 
 The name comes from two optional fields an administrator adds to the « register » form, `firstname` and `lastname`, read by the scaffolded `RegisterFormAction` and kept in `site_account_approval` (`AccountApproval`, removed with the account). Meanwhile the scaffolded `UserChecker` tells a confirmed account waiting for approval so (« Your account is waiting for an administrator to approve it. », `security` catalogue) instead of « Account is disabled. ». Both templates are seeded by `UserFormSeeder` and brought to an older site by `c975l:ui:email-templates:ensure`; rerun `c975l:scaffold:install` for the two scaffold files.
+
+### Inviting someone by email
+
+**Invitations** (`site-role-admin`), beside the users, sends someone a link valid 7 days. It opens an account without the confirmation email nor the approval: the link proves the address, the administrator vouches for the person. It works while the registration form is closed (`site_invitation`, **needs db update**).
+
+- **The page** (`config_invitation`, `/invitation/{token}`) changes nothing when opened, mail scanners following every link: only its button, **Enter**, does. Someone new chooses a password and accepts the terms there, with the fields a first sign-in through Google asks (see [Asking a first sign-in what the provider can't answer](#asking-a-first-sign-in-what-the-provider-cant-answer)). Someone who has an account signs in, then accepts. An account switched off by an administrator stays so.
+- **The link works once.** Only the sha256 of its token is kept, and the first request to use it deletes the invitation. Sending it again, from the list, replaces the link and gives 7 more days; deleting it cancels the link.
+- **Staying signed in**: the account is signed in with remember-me when the firewall declares it (see [Staying signed in](#staying-signed-in)), and offered the fingerprint where `login-passkeys` is on.
+- **The email** is the `invitation` template, seeded by `c975l:ui:email-templates:ensure` and editable from the back office (variables `site` and `invitation_url`).
+- **Agents**: `config_invitations`, `config_invitation_send`, `config_invitation_resend` and `config_invitation_cancel`, for an administrator's token. None gives the link away.
+
+A bundle ties the account to something of its own by implementing `c975L\ConfigBundle\Contract\InvitationTargetInterface`, with nothing to register:
+
+```php
+class CatalogInvitationTarget implements InvitationTargetInterface
+{
+    public function getInvitationTargetKey(): string
+    {
+        return 'catalog';
+    }
+
+    // What the administrator reads on the form and in the list, null when the reference leads to nothing
+    public function getInvitationSubject(string $reference): ?string
+    {
+        return $this->itemRepository->findOneBySlug($reference)?->getTitle();
+    }
+
+    // Runs with the account's creation, in one transaction: where to land, null for the home page
+    public function acceptInvitation(string $reference, UserInterface $user): ?string
+    {
+        $this->itemRepository->findOneBySlug($reference)?->setOwner($user);
+
+        return $this->urlGenerator->generate('catalog_item', ['slug' => $reference]);
+    }
+}
+```
+
+Its own screen then links to the form, already tied to the item:
+
+```php
+$adminUrlGenerator->unsetAll()->setController(InvitationCrudController::class)->setAction(Action::NEW)
+    ->set('target', 'catalog')->set('reference', $item->getSlug())->generateUrl();
+```
 
 ### Welcoming new accounts
 
@@ -1664,7 +1709,7 @@ Declare your bundle's entries in a `config/whatsnew.json` file:
 ]
 ```
 
-Expose them via a `WhatsNewProvider` implementing `WhatsNewProviderInterface` — no manual service tagging needed, `WhatsNewProviderPass` auto-detects any class implementing it (same pattern as `MenuProviderInterface`):
+Expose them via a `WhatsNewProvider` implementing `WhatsNewProviderInterface` — no manual service tagging needed, `TaggedInterfacePass` auto-detects any class implementing it (same pattern as `MenuProviderInterface`):
 
 ```php
 namespace c975L\MyBundle\Management;
@@ -1849,6 +1894,29 @@ class MyGuidedProjectProvider implements GuidedProjectProviderInterface
 
 Make sure your bundle's `services.yaml` includes the `Management/` folder in its `src/` resource so the class is registered.
 
+**A bundle writing several projects extends `AbstractGuidedProjectProvider`** instead, and writes only what is a project's own: every label, description and narration key is derived from its name and its steps' keys.
+
+```php
+class MyGuidedProjectProvider extends AbstractGuidedProjectProvider
+{
+    protected const string TRANSLATION_DOMAIN = 'my_bundle';
+
+    public function getGuidedProjects(): array
+    {
+        return [
+            // Slug "my-page-creation", keys "label.guided_project_my_page_creation", "label.guided_step_my_page_creation_open"...
+            self::project('my_page_creation', 11010, null, [
+                ['key' => 'open', 'url' => '/management/page'],
+                ['key' => 'new', 'highlight' => '.action-new'],
+                ['key' => 'done', 'description' => null],
+            ]),
+        ];
+    }
+}
+```
+
+Each step reads `label.guided_step_…`, `description.guided_step_…` and, in the domain suffixed with `_narration`, `narration.guided_step_…`. A key the step sets itself wins over the derived one, and `null` drops it.
+
 An application contributes its own projects the same way, from one `src/Management/GuidedProjectProvider.php`: its `order` runs from 20000 up, after every bundle's, and its slugs start with a word naming no bundle.
 
 **`order`** decides the display order across every provider (low to high) — a deliberate sequence, the one the user is meant to follow, unlike menus/alerts which sort alphabetically. **`role`** is optional: a project needing a role the current user lacks is dropped, the screens it walks through being out of their reach anyway. It may list several roles, all required and each held outright (no `role_hierarchy` is shipped), for a parcours walking screens gated on different bars. To gate something else on the same bar — a project's film, say — ask `GuidedProjectBuilder::isGranted($slug)`: it answers without building any project, cheap enough for a check run on every request. **`slug`** must be unique across every bundle contributing projects.
@@ -1953,6 +2021,10 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
 That's the whole file — the case then checks your menu entries, links, shortcuts, essential actions, guided steps and linkable routes, and refuses to pass on an empty list should a stub end up too tight to make a provider return anything.
 
 It lives in `src/` rather than `tests/` because a bundle can't autoload another bundle's test files. If your bundle's `services.yaml` scans `src/` as a resource, exclude your `Tests` helpers the same way ConfigBundle excludes its `Test` folder — the scan reflects on every class it finds, and PHPUnit isn't installed in production.
+
+## Checking the narrations against their catalogues: `NarrationCatalogueTestCase`
+
+A narration is never drawn, so a key missing from `<domain>_narration.<locale>.xlf` shows nowhere until a film is made. `NarrationCatalogueTestCase` checks that every narration declared in `src/` is shipped in English, French and Spanish, and that none is shipped without being declared, reading the keys written out (menus, steps) as well as those `AbstractGuidedProjectProvider::project()` derives. Extend it once, giving `bundleDirectory()` (the folder holding `src/` and `translations/`) and `domain()`. It needs each step's `key` written first and as a literal, and one project per method.
 
 ## Checking the audit's rules on your code: `CodeRulesTestCase`
 
