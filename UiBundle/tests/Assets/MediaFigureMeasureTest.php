@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A "video", "video_iframe" or "audio" block dropped straight in a page has no ".section-wrap" around it: these rules are what put it on the page measure and its title at a section title's size, and dropping any of them sends the figure back to the full width of the screen
+// A "video", "video_iframe" or "audio" block dropped straight in a page has no ".section-wrap" around it: these rules are what put it on the page measure and its title at a section title's size and weight, and dropping any of them sends the figure back to the full width of the screen
 class MediaFigureMeasureTest extends TestCase
 {
     // The selectors as they read once normalized: no space around the combinators
@@ -30,8 +30,9 @@ class MediaFigureMeasureTest extends TestCase
         'padding-right:var(--section-wrap-gutter,clamp(20px,5vw,64px))',
     ];
 
-    // ".section-title"'s own scale and staircase indent, the multiplication written in two needles: sass keeps the spaces around its operator in the expanded sheet and drops them in the minified one
+    // ".section-title"'s own weight, scale and staircase indent, the multiplication written in two needles: sass keeps the spaces around its operator in the expanded sheet and drops them in the minified one
     private const array TITLE_SCALE = [
+        'font-weight:var(--section-title-weight,500)',
         'font-size:calc(clamp(30px,4.4vw,42px)',
         'var(--font-size-title-scale,1))',
         'padding-inline-start:var(--section-head-indent,32px)',

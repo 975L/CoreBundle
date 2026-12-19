@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.3
+
+Standalone media title weight locked by the stylesheet test
+
+- `MediaFigureMeasureTest` checking that standalone `video`, `video_iframe` and `audio` titles read `--section-title-weight` (19/12/2026)
+
 ## v1.123.2
 
 Banner, call to action and media titles in the section title weight
