@@ -15,6 +15,15 @@ class ManagementSmokeTest extends FunctionalTestCase
         return static::getContainer()->get('router')->generate('management');
     }
 
+    // The path and query of a link, a menu entry built with an absolute url ("http://localhost/management/...") included, so it is walked like a relative one
+    private function localPath(string $url): string
+    {
+        $path = (string) parse_url($url, \PHP_URL_PATH);
+        $query = parse_url($url, \PHP_URL_QUERY);
+
+        return null === $query ? $path : $path.'?'.$query;
+    }
+
     public function testTheDashboardRenders(): void
     {
         $client = $this->createAuthenticatedClient(['ROLE_SUPER_ADMIN']);
@@ -31,7 +40,7 @@ class ManagementSmokeTest extends FunctionalTestCase
         $this->assertResponseIsSuccessful();
 
         $dashboardPath = $this->dashboardPath();
-        $paths = array_unique($crawler->filter('a[href]')->each(static fn ($node) => $node->attr('href')));
+        $paths = array_unique($crawler->filter('a[href]')->each(fn ($node) => $this->localPath((string) $node->attr('href'))));
         // Only what stays inside the admin: the sidebar also links to the site itself, and a dead front page is another test's business
         $paths = array_filter($paths, static fn (string $path) => str_starts_with($path, $dashboardPath));
 
@@ -57,7 +66,7 @@ class ManagementSmokeTest extends FunctionalTestCase
         $dashboardPath = $this->dashboardPath();
         // Read off every form rather than filtered by a 'form[method="post"]' selector, which DomCrawler matches case-sensitively - EasyAdmin spells that attribute its own way
         $actions = $crawler->filter('form')->each(
-            static fn ($node) => 'post' === strtolower((string) $node->attr('method')) ? $node->attr('action') : null
+            fn ($node) => 'post' === strtolower((string) $node->attr('method')) ? $this->localPath((string) $node->attr('action')) : null
         );
         $actions = array_filter(array_unique($actions), static fn (?string $action) => \is_string($action) && str_starts_with($action, $dashboardPath));
 

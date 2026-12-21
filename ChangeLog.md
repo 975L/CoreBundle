@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.123.8
+
+Stable releases only when installing the bundle's own dependencies
+
+- `minimum-stability: dev` and `prefer-stable` removed from `composer.json`, every dependency resolving to a stable release (21/12/2026)
+- The scaffolded `ManagementSmokeTest` walks the dashboard links given as absolute urls too, which it skipped until now (21/12/2026)
+
 ## v1.123.7
 
 Images of a block with its zoom ticked stored at 1600 px
