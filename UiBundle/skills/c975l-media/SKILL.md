@@ -94,7 +94,9 @@ them: the entity reads their names back from its own filename.
 **The `-highres.webp` has a renderer**: `<twig:c975LUi:Image:Zoom src="..." highres="..."/>` shows the
 stored file and opens the heavy one over the page in a native `<dialog>`, fetching it only on the first
 opening. It is a real `<a>` toward the file, so the high resolution stays reachable without javascript.
-It also takes optional `width`/`height`, emitted on the `<img>` so a grid reserves its box. **A caller
+It also takes optional `width`/`height`, emitted on the `<img>` so a grid reserves its box. **A block
+with its `zoom` box ticked** (`true`, not a map's numeric level) stores its images `1600px` wide
+rather than `800px`, so a screenshot stays readable once opened. **A caller
 with no `-highres` sibling hands the same file twice** — `Media` does not implement
 `VichMultiSizeImageInterface` — and the link is then announced `label.enlarge_image` rather than
 `label.see_high_resolution`, which would promise a resolution that is not coming.

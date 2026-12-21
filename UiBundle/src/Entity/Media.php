@@ -87,6 +87,9 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         'hero' => 1200,
     ];
 
+    // A block whose images open over the page at their own size (its "zoom" box ticked, a portfolio grid's): wide enough for a screenshot's text to stay readable there
+    private const int ZOOM_WIDTH = 1600;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -497,6 +500,11 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
 
         if (null !== $this->role) {
             return self::MAX_WIDTHS[$this->role] ?? self::IMAGE_WIDTH;
+        }
+
+        // True only: a map block's "zoom" is its level, a number
+        if (true === ($this->block?->getData()['zoom'] ?? null)) {
+            return self::ZOOM_WIDTH;
         }
 
         return self::BLOCK_KIND_MAX_WIDTHS[$this->block?->getKind() ?? ''] ?? self::IMAGE_WIDTH;

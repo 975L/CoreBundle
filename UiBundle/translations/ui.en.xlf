@@ -3648,7 +3648,7 @@
             </trans-unit>
             <trans-unit id="nbVcFMW">
                 <source>label.image_zoom_help</source>
-                <target>Clicking an image opens it over the page. No effect on an image that already carries a link.</target>
+                <target>Clicking an image opens it over the page. No effect on an image that already carries a link. An image added once the box is ticked is kept twice as wide, to stay readable when enlarged.</target>
             </trans-unit>
             <trans-unit id="CXz2aot">
                 <source>label.info_ai_search_answers</source>

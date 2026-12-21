@@ -75,6 +75,14 @@ class MediaTest extends TestCase
         $this->assertSame(1200, $media->getImageWidth());
     }
 
+    // A block whose images open over the page keeps them wide, the others keeping the default - a map's zoom level included
+    public function testGetImageWidthStoresTheImagesOfAZoomingBlockWide(): void
+    {
+        $this->assertSame(1600, new Media()->setBlock(new Block()->setKind('portfolio_grid')->setData(['zoom' => true]))->getImageWidth());
+        $this->assertSame(800, new Media()->setBlock(new Block()->setKind('portfolio_grid')->setData(['zoom' => false]))->getImageWidth());
+        $this->assertSame(800, new Media()->setBlock(new Block()->setKind('map')->setData(['zoom' => 13]))->getImageWidth());
+    }
+
     // The overlay a render lays on: the three getters answer the language being rendered, the row itself untouched
     public function testTheThreeTextsAnswerWhatTheLanguageSaysOnceItIsLaidOn(): void
     {

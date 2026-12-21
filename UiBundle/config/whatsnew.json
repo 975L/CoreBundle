@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-21",
+        "description": [
+            {
+                "en": "When the image zoom of a grid of projects is ticked, its pictures are now kept twice as wide, so a screenshot stays readable once enlarged. A picture added before keeps its size: upload it again to benefit from it.",
+                "fr": "Quand le zoom des images d'une grille de projets est coché, ses images sont désormais conservées deux fois plus larges, si bien qu'une capture d'écran reste lisible une fois agrandie. Une image ajoutée avant garde sa taille : téléversez-la de nouveau pour en profiter.",
+                "es": "Cuando el zoom de las imágenes de una cuadrícula de proyectos está marcado, sus imágenes se conservan ahora el doble de anchas, de modo que una captura de pantalla sigue siendo legible una vez ampliada. Una imagen añadida antes conserva su tamaño: súbala de nuevo para aprovecharlo."
+            }
+        ]
+    },
+    {
         "date": "2026-12-19",
         "description": [
             {

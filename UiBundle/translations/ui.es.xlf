@@ -3648,7 +3648,7 @@
             </trans-unit>
             <trans-unit id="nbVcFMW">
                 <source>label.image_zoom_help</source>
-                <target>Al hacer clic en una imagen, se abre sobre la página. Sin efecto en una imagen que ya tiene un enlace.</target>
+                <target>Al hacer clic en una imagen, se abre sobre la página. Sin efecto en una imagen que ya tiene un enlace. Una imagen añadida con la casilla marcada se conserva el doble de ancha, para seguir siendo legible ampliada.</target>
             </trans-unit>
             <trans-unit id="CXz2aot">
                 <source>label.info_ai_search_answers</source>

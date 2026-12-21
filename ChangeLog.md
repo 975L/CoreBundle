@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.7
+
+Images of a block with its zoom ticked stored at 1600 px
+
+- Medias of a block whose `zoom` is ticked resized to 1600 px wide instead of 800, readable once opened over the page, every other block keeping 800 (21/12/2026)
+
 ## v1.123.6
 
 Video iframe uploadDate stated as a date and time with its offset
