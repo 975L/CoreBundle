@@ -44,8 +44,14 @@
 {% endif %}
 
 {% set siteName = config('site-name') %}
-{# The site's name is appended only while the whole stays within 65 characters (see ContentQualityAnalyzer::TITLE_MAX_LENGTH): past that a search engine cuts the title anyway, and it would rather cut the page's own words than the site's name #}
-{% set pageTitle = title is defined and title != '' ? (siteName and (title ~ ' - ' ~ siteName)|length <= 65 ? title ~ ' - ' ~ siteName : title) : siteName %}
+
+{# A listing's page past the first names its number in the title and the description: its canonical points at itself and its items differ, yet with page 1's wording a search engine folds it into page 1 as a duplicate. Read through all() as Paginator::getPage() does, query.get() throwing on "?p[0]=2" #}
+{% set listingPage = app.request ? app.request.query.all[constant('c975L\\UiBundle\\Service\\Paginator::PAGE_PARAMETER')]|default('') : '' %}
+{% set pageSuffix = listingPage is not iterable and listingPage matches '/^[1-9][0-9]*$/' and listingPage != '1' ? ' – ' ~ 'label.page_number'|trans({'%page%': listingPage}, 'ui') : '' %}
+
+{# The site's name is appended only while the whole stays within 65 characters (see ContentQualityAnalyzer::TITLE_MAX_LENGTH): past that a search engine cuts the title anyway, and it would rather cut the page's own words than the site's name. The page number joins the <title> alone, "title" being the h1 too #}
+{% set pageTitle = title is defined and title != '' ? title ~ pageSuffix : '' %}
+{% set pageTitle = pageTitle != '' ? (siteName and (pageTitle ~ ' - ' ~ siteName)|length <= 65 ? pageTitle ~ ' - ' ~ siteName : pageTitle) : siteName %}
 
 <!DOCTYPE html>
 {# "auto" leaves data-theme unset, so prefers-color-scheme takes over #}
@@ -88,8 +94,10 @@
                 {% endfor %}
 {# The page's own summary, stated by the template rendering it under this name and no other, reduced to plain text so a rich-text column never publishes escaped markup, then cut to 160 characters on a word as a search engine shows no more (see ContentQualityAnalyzer::DESCRIPTION_MAX_LENGTH) #}
                 {% if summarySocialNetwork is defined and summarySocialNetwork is not empty %}
-                    <meta name="description" content="{{ summarySocialNetwork|plain_text|excerpt(160) }}">
-                    <meta property="og:description" content="{{ summarySocialNetwork|plain_text|excerpt(160) }}">
+                    {# The page number is kept out of the cut, so a long summary never loses it #}
+                    {% set metaDescription = (summarySocialNetwork|plain_text|excerpt(160 - pageSuffix|length)) ~ pageSuffix %}
+                    <meta name="description" content="{{ metaDescription }}">
+                    <meta property="og:description" content="{{ metaDescription }}">
                 {% endif %}
                 {% if ogImage is defined %}
                     <meta property="og:image" content="{{ ogImage }}">

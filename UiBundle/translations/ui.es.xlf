@@ -4202,6 +4202,10 @@
                 <source>label.page</source>
                 <target>Página</target>
             </trans-unit>
+            <trans-unit id="ed0Z0SP">
+                <source>label.page_number</source>
+                <target>página %page%</target>
+            </trans-unit>
             <trans-unit id="eJLxUVx">
                 <source>label.pages_gallery</source>
                 <target>Galería de páginas</target>

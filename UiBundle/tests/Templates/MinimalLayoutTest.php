@@ -48,7 +48,7 @@ class MinimalLayoutTest extends TestCase
     // The site's name only follows a title short enough to keep it, a search engine cutting past 65 characters
     public function testTheSiteNameIsAppendedOnlyWithinTheTitleLength(): void
     {
-        $this->assertStringContainsString("siteName and (title ~ ' - ' ~ siteName)|length <= 65 ? title ~ ' - ' ~ siteName : title", $this->layout());
+        $this->assertStringContainsString("siteName and (pageTitle ~ ' - ' ~ siteName)|length <= 65 ? pageTitle ~ ' - ' ~ siteName : pageTitle", $this->layout());
     }
 
     // Without these a link shared on a social network renders as a bare url
@@ -101,8 +101,9 @@ class MinimalLayoutTest extends TestCase
     {
         $layout = $this->layout();
 
-        $this->assertStringContainsString('<meta name="description" content="{{ summarySocialNetwork|plain_text|excerpt(160) }}">', $layout);
-        $this->assertStringContainsString('<meta property="og:description" content="{{ summarySocialNetwork|plain_text|excerpt(160) }}">', $layout);
+        $this->assertStringContainsString('summarySocialNetwork|plain_text|excerpt(160 - pageSuffix|length)', $layout);
+        $this->assertStringContainsString('<meta name="description" content="{{ metaDescription }}">', $layout);
+        $this->assertStringContainsString('<meta property="og:description" content="{{ metaDescription }}">', $layout);
     }
 
     // A GDPR banner is not something a shop-only site may go without - the component carries its own enabled/disabled guard, so the layout only has to render it

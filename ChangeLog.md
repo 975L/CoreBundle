@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.5
+
+Listing pages past the first named by their number in title and description
+
+- `<title>`, `og:title`, `description` and `og:description` ending with "– page N" on `?p=N` past 1, so search engines stop folding them into page 1 as duplicates, the h1 unchanged (21/12/2026)
+
 ## v1.123.4
 
 Play button of an external video back in the middle of its poster
