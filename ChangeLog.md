@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.123.10
+
+Footer option for the generated PDFs
+
+- PDF `footer` option: a line centred at the bottom of every page, `{page}` and `{pages}` giving the page number and count, under Dompdf and WeasyPrint alike (21/12/2026)
+- Scaffold `RegisterFormAction`, `FunctionalTestCase` and `DeployWorkflowTest`: stacked comments merged into one line (21/12/2026)
+
 ## v1.123.9
 
 Dashboard counting each entity by its own entity manager

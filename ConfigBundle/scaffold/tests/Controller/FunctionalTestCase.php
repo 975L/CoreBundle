@@ -14,8 +14,7 @@ abstract class FunctionalTestCase extends WebTestCase
     // Exposed so a test can call $client->loginUser($this->authenticatedUser) again mid-scenario, after a route with a session side effect (e.g. app_logout) runs in the same test.
     protected ?User $authenticatedUser = null;
 
-    // The user needs a real id (EntityUserProvider::refreshUser() requires one to reload it from the session on the next request), so it's persisted - dama/doctrine-test-bundle rolls the whole test's transaction back, it never actually reaches the dev database.
-    // $extraRoles adds to the admin role rather than replacing it: a screen reserved to ROLE_SUPER_ADMIN isn't even rendered for a plain admin, so a test covering those needs to ask for it (see ManagementSmokeTest).
+    // The user needs a real id (EntityUserProvider::refreshUser() requires one to reload it from the session on the next request), so it's persisted - dama/doctrine-test-bundle rolls the whole test's transaction back, it never actually reaches the dev database. $extraRoles adds to the admin role rather than replacing it: a screen reserved to ROLE_SUPER_ADMIN isn't even rendered for a plain admin, so a test covering those needs to ask for it (see ManagementSmokeTest).
     /** @param list<string> $extraRoles */
     protected function createAuthenticatedClient(array $extraRoles = []): KernelBrowser
     {

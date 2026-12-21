@@ -34,7 +34,8 @@ interface PdfGeneratorInterface
      * @param array<string, mixed> $options 'paper' (a named size or [width, height] in millimetres),
      *                                      'orientation' ('portrait'|'landscape'), 'basePath' (the directory
      *                                      a relative image path is resolved against, defaulting to the
-     *                                      site's public directory)
+     *                                      site's public directory), 'footer' (a line centred at the bottom of
+     *                                      every page, {page} and {pages} replaced by the page number and count)
      */
     public function render(string $template, array $context = [], array $options = []): string;
 

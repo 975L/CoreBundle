@@ -63,9 +63,33 @@ class DompdfGeneratorTest extends TestCase
         $this->assertSame(['/srv/site/public/'], $options->getChroot());
     }
 
+    // The footer is drawn on every page with its number and the count, as this engine ignores the margin boxes of @page
+    public function testTheFooterCarriesThePageAndTheCount(): void
+    {
+        $html = '<html lang="en"><body><p>One</p><p style="page-break-before: always">Two</p></body></html>';
+        $text = $this->text($this->generator()->renderHtml($html, ['footer' => 'Catalog {page}/{pages}']));
+
+        $this->assertStringContainsString('Catalog 1/2', $text);
+        $this->assertStringContainsString('Catalog 2/2', $text);
+    }
+
+    // A document asking for no footer gets none
+    public function testNoFooterIsDrawnUnlessAskedFor(): void
+    {
+        $this->assertStringNotContainsString('Catalog', $this->text($this->generator()->renderHtml('<p>One</p>')));
+    }
+
     public function testItIsTheContractTheRestOfTheEcosystemAsksFor(): void
     {
         $this->assertInstanceOf(PdfGeneratorInterface::class, $this->generator());
+    }
+
+    // The page streams of a PDF, uncompressed, which is where the drawn text lives
+    private function text(string $pdf): string
+    {
+        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdf, $streams);
+
+        return implode("\n", array_map(static fn (string $stream): string => @gzuncompress($stream) ?: $stream, $streams[1]));
     }
 
     /** @param array<string, string> $templates */

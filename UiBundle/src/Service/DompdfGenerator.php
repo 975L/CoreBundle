@@ -11,7 +11,9 @@
 namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
+use Dompdf\Canvas;
 use Dompdf\Dompdf;
+use Dompdf\FontMetrics;
 use Dompdf\Options;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Environment;
@@ -31,6 +33,11 @@ class DompdfGenerator implements PdfGeneratorInterface
 {
     // Millimetres to the points a PDF is measured in, which is what a paper size stated as [width, height] is converted with
     private const float MM_TO_POINTS = 72 / 25.4;
+
+    // The footer's size in points, its distance to the bottom edge in points and its grey
+    private const float FOOTER_SIZE = 7.0;
+    private const float FOOTER_BOTTOM = 21.0;
+    private const array FOOTER_COLOR = [0.33, 0.33, 0.33];
 
     public function __construct(
         private readonly Environment $twig,
@@ -53,8 +60,25 @@ class DompdfGenerator implements PdfGeneratorInterface
         $dompdf->loadHtml($html, 'UTF-8');
         $dompdf->setPaper($this->paper($options['paper'] ?? 'A4'), $options['orientation'] ?? 'portrait');
         $dompdf->render();
+        $this->footer($dompdf, $options['footer'] ?? null);
 
         return (string) $dompdf->output();
+    }
+
+    // Draws the footer line centred at the bottom of every page, once the page count is known, as this engine ignores the margin boxes of @page
+    private function footer(Dompdf $dompdf, ?string $footer): void
+    {
+        if (null === $footer || '' === $footer) {
+            return;
+        }
+
+        $dompdf->getCanvas()->page_script(static function (int $page, int $pages, Canvas $canvas, FontMetrics $metrics) use ($footer): void {
+            $text = strtr($footer, ['{page}' => (string) $page, '{pages}' => (string) $pages]);
+            $font = $metrics->getFont('Helvetica');
+            $width = $metrics->getTextWidth($text, $font, self::FOOTER_SIZE);
+
+            $canvas->text(($canvas->get_width() - $width) / 2, $canvas->get_height() - self::FOOTER_BOTTOM, $text, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
+        });
     }
 
     private function options(array $options): Options

@@ -95,30 +95,55 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return $process->isSuccessful();
     }
 
-    /**
-     * Writes the page size asked for into the document, this engine reading it from CSS where the other takes it as an argument.
-     *
-     * Appended to the head rather than replacing what the template declares: a print template states its own
-     * margins, and only the size is being settled here.
-     *
-     * @param array<string, mixed> $options
-     */
+    // Writes the page size and the footer asked for into the head, this engine reading them from CSS where the other takes them as arguments, appended rather than replacing what the template declares as a print template states its own margins
+    /** @param array<string, mixed> $options */
     private function withPageRule(string $html, array $options): string
+    {
+        $rule = $this->sizeRule($options) . $this->footerRule($options['footer'] ?? null);
+
+        if ('' === $rule) {
+            return $html;
+        }
+
+        $rule = '<style>' . $rule . '</style>';
+
+        return str_contains($html, '</head>')
+            ? str_replace('</head>', $rule . '</head>', $html)
+            : $rule . $html;
+    }
+
+    // The @page size rule, empty when no paper is asked for
+    /** @param array<string, mixed> $options */
+    private function sizeRule(array $options): string
     {
         $paper = $options['paper'] ?? null;
 
         if (null === $paper) {
-            return $html;
+            return '';
         }
 
         $size = \is_array($paper)
             ? sprintf('%smm %smm', $paper[0], $paper[1])
             : $paper . ('landscape' === ($options['orientation'] ?? 'portrait') ? ' landscape' : '');
 
-        $rule = sprintf('<style>@page { size: %s; }</style>', $size);
+        return sprintf('@page { size: %s; }', $size);
+    }
 
-        return str_contains($html, '</head>')
-            ? str_replace('</head>', $rule . '</head>', $html)
-            : $rule . $html;
+    // The footer as a bottom margin box, its {page} and {pages} turned into the CSS page counters
+    private function footerRule(?string $footer): string
+    {
+        if (null === $footer || '' === $footer) {
+            return '';
+        }
+
+        $content = strtr($this->cssString($footer), ['{page}' => '" counter(page) "', '{pages}' => '" counter(pages) "']);
+
+        return sprintf('@page { @bottom-center { content: %s; font-size: 7pt; color: #555; } }', $content);
+    }
+
+    // A quoted CSS string, escaped so the text can neither close the string nor the style element
+    private function cssString(string $text): string
+    {
+        return '"' . strtr($text, ['\\' => '\\\\', '"' => '\\"', "\n" => ' ', "\r" => ' ', '<' => '\\3C ']) . '"';
     }
 }

@@ -351,7 +351,8 @@ $pdf = $this->pdfGenerator->render('@app/card.html.twig', ['card' => $card], ['p
 
 `options`: `paper` (a named size, or `[width, height]` **in millimetres** for a document that is an object rather
 than a page - a card, a ticket, a label), `orientation`, `basePath` (what a relative image path resolves against,
-`public/` by default).
+`public/` by default), `footer` (a line at the bottom of every page, `{page}` and `{pages}` as placeholders - the
+way to number pages, as Dompdf ignores the `@page` margin boxes).
 
 **Two engines, one setting.** `DompdfGenerator` is pure PHP and ships as a `require`, so it runs wherever Composer
 does; `WeasyPrintGenerator` shells out to the `weasyprint` binary and draws modern CSS. `ui-pdf-engine` picks:

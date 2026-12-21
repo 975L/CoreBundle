@@ -2865,8 +2865,9 @@ $pdf = $this->pdfGenerator->render('@app/card.html.twig', ['card' => $card], ['p
 ```
 
 `options` takes `paper` (a named size, or `[width, height]` **in millimetres** for a document that is an object
-rather than a page - a card, a ticket, a label), `orientation`, and `basePath` (the directory a relative image path
-is resolved against, `public/` by default).
+rather than a page - a card, a ticket, a label), `orientation`, `basePath` (the directory a relative image path
+is resolved against, `public/` by default), and `footer` (a line centred at the bottom of every page, `{page}` and
+`{pages}` replaced by the page number and count, drawn by both engines alike).
 
 ### Two engines, and one setting that picks
 

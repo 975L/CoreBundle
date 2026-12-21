@@ -86,6 +86,23 @@ class WeasyPrintGeneratorTest extends TestCase
         $this->assertStringNotContainsString('@page', $this->generator()->renderHtml('<p>x</p>'));
     }
 
+    // The footer becomes a bottom margin box, its placeholders the CSS page counters
+    public function testTheFooterIsWrittenAsABottomMarginBox(): void
+    {
+        $html = $this->generator()->renderHtml('<p>x</p>', ['footer' => 'Catalog {page}/{pages}']);
+
+        $this->assertStringContainsString('@bottom-center { content: "Catalog " counter(page) "/" counter(pages) "";', $html);
+    }
+
+    // A quote or a tag in the text can neither close the CSS string nor the style element
+    public function testTheFooterTextIsEscaped(): void
+    {
+        $html = $this->generator()->renderHtml('<p>x</p>', ['footer' => 'a"b</style>']);
+
+        $this->assertStringContainsString('content: "a\\"b\\3C /style>"', $html);
+        $this->assertSame(1, substr_count($html, '</style>'));
+    }
+
     // Whether the binary answers at all is what decides between the two engines
     public function testAvailabilityFollowsWhetherTheBinaryAnswers(): void
     {
