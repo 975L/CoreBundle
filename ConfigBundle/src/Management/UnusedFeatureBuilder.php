@@ -10,7 +10,8 @@
 
 namespace c975L\ConfigBundle\Management;
 
-use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use Psr\Clock\ClockInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -24,7 +25,7 @@ class UnusedFeatureBuilder
     public function __construct(
         private readonly MenuBuilder $menuBuilder,
         private readonly MenuEntryResolver $menuEntryResolver,
-        private readonly EntityManagerInterface $entityManager,
+        private readonly ManagerRegistry $managerRegistry,
         private readonly UnusedConfigFeatureReader $unusedConfigFeatureReader,
         private readonly TranslatorInterface $translator,
         private readonly ClockInterface $clock,
@@ -65,8 +66,9 @@ class UnusedFeatureBuilder
             return false;
         }
 
-        $entityFqcn = $controller::getEntityFqcn();
+        // Counted by the entity manager mapping the entity, which may not be the default one
+        $repository = $this->managerRegistry->getRepository($controller::getEntityFqcn());
 
-        return 0 === $this->entityManager->getRepository($entityFqcn)->count([]);
+        return $repository instanceof EntityRepository && 0 === $repository->count([]);
     }
 }

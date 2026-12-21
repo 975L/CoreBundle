@@ -14,8 +14,9 @@ use c975L\ConfigBundle\Management\MenuBuilder;
 use c975L\ConfigBundle\Management\MenuEntryResolver;
 use c975L\ConfigBundle\Management\UnusedConfigFeatureReader;
 use c975L\ConfigBundle\Management\UnusedFeatureBuilder;
-use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ObjectRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
@@ -67,7 +68,7 @@ class UnusedFeatureBuilderTest extends TestCase
         return array_merge(['controller' => $this->crud($entity), 'label' => 'label.' . $entity, 'translation_domain' => 'site', 'icon' => 'fa fa-star'], $extra);
     }
 
-    // Rows per entity, anything left out holding one
+    // Rows per entity, anything left out holding one, null for an entity another persistence than the ORM maps
     private function createBuilder(array $menus, array $counts, bool $isGranted = true, string $day = '2026-01-01', array $configFeatures = []): UnusedFeatureBuilder
     {
         $menuBuilder = $this->createStub(MenuBuilder::class);
@@ -77,10 +78,15 @@ class UnusedFeatureBuilderTest extends TestCase
         $resolver->method('isGranted')->willReturn($isGranted);
         $resolver->method('url')->willReturnCallback(fn (array $entry) => '/management/' . $entry['label']);
 
-        $entityManager = $this->createStub(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(function (string $fqcn) use ($counts) {
+        $managerRegistry = $this->createStub(ManagerRegistry::class);
+        $managerRegistry->method('getRepository')->willReturnCallback(function (string $fqcn) use ($counts) {
+            $entity = substr($fqcn, \strlen('App\Entity\\'));
+            if (\array_key_exists($entity, $counts) && null === $counts[$entity]) {
+                return $this->createStub(ObjectRepository::class);
+            }
+
             $repository = $this->createStub(EntityRepository::class);
-            $repository->method('count')->willReturn($counts[substr($fqcn, \strlen('App\Entity\\'))] ?? 1);
+            $repository->method('count')->willReturn($counts[$entity] ?? 1);
 
             return $repository;
         });
@@ -91,7 +97,7 @@ class UnusedFeatureBuilderTest extends TestCase
         $configReader = $this->createStub(UnusedConfigFeatureReader::class);
         $configReader->method('getFeatures')->willReturn($configFeatures);
 
-        return new UnusedFeatureBuilder($menuBuilder, $resolver, $entityManager, $configReader, $translator, new MockClock($day));
+        return new UnusedFeatureBuilder($menuBuilder, $resolver, $managerRegistry, $configReader, $translator, new MockClock($day));
     }
 
     public function testAnEmptyCrudIsAFeatureNotUsedYet(): void
@@ -119,6 +125,14 @@ class UnusedFeatureBuilderTest extends TestCase
     public function testAnEntryTheUserCannotOpenIsLeftOut(): void
     {
         $builder = $this->createBuilder([$this->menu('Gallery')], ['Gallery' => 0], false);
+
+        $this->assertSame([], $builder->getFeatures());
+    }
+
+    // A repository with no count to ask, from another persistence than the ORM, says nothing about its feature
+    public function testAnEntityTheOrmDoesNotMapIsLeftOut(): void
+    {
+        $builder = $this->createBuilder([$this->menu('Gallery')], ['Gallery' => null]);
 
         $this->assertSame([], $builder->getFeatures());
     }

@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.9
+
+Dashboard counting each entity by its own entity manager
+
+- Unused features of the dashboard counted by the entity manager mapping each entity, a site keeping some in a database of its own included (21/12/2026)
+
 ## v1.123.8
 
 Stable releases only when installing the bundle's own dependencies
