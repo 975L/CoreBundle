@@ -61,7 +61,7 @@ class VideoJsonLdTest extends TestCase
         $template = (string) file_get_contents($path);
 
         $this->assertStringContainsString("{% if title|default('') and posterMedia and posterMedia.filename and uploadDate|default('') %}", $template);
-        $this->assertStringContainsString("'uploadDate': uploadDate,", $template);
+        $this->assertStringContainsString("'uploadDate': uploadDate|date('c', false),", $template);
         $this->assertStringContainsString('{{ json_ld(videoJsonLd) }}', $template);
     }
 

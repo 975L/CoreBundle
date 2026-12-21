@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.6
+
+Video iframe uploadDate stated as a date and time with its offset
+
+- `video_iframe` VideoObject `uploadDate` written as ISO 8601 with its offset, the stored day kept, Search Console flagging a bare day (21/12/2026)
+
 ## v1.123.5
 
 Listing pages past the first named by their number in title and description
