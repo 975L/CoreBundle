@@ -51,11 +51,15 @@ class SiteGraphicAlertProvider implements AlertProviderInterface
 
         // Every graphic uploaded read in one query rather than one per role
         $uploaded = array_map(static fn (Media $media): ?string => $media->getRole(), $this->mediaRepository->findBySingletonRoles());
+
+        // Shown only to the role SiteGraphicCrudController asks for, its upload form answering 403 to anyone else
+        $editorRole = $this->configService->get('site-role-editor');
         foreach (array_diff_key($roleLabels, array_flip(array_filter($uploaded))) as $role => $labelKey) {
             $alerts[] = [
                 'label' => $this->translator->trans($labelKey, [], 'ui'),
                 'description' => $this->translator->trans('label.site_graphic_missing', [], 'ui'),
                 'severity' => Config::SEVERITY_WARNING,
+                'role' => $editorRole,
                 // Straight to the upload form with the role already picked, the same target as the index buttons
                 'url' => $this->adminUrlGenerator
                     ->unsetAll()

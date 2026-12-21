@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.123.11
+
+Site graphic alerts shown only to the editor role
+
+- `SiteGraphicAlertProvider`: each missing graphic alert carries the `site-role-editor` role, a user without it no longer sees a link to an upload form that answers 403 (22/12/2026)
+
 ## v1.123.10
 
 Footer option for the generated PDFs

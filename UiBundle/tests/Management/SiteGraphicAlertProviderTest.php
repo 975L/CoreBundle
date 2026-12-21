@@ -68,7 +68,7 @@ class SiteGraphicAlertProviderTest extends TestCase
     private function createConfigService(bool $pwaEnabled = false): ConfigServiceInterface
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn($pwaEnabled);
+        $configService->method('get')->willReturnMap([['ui-pwa-enabled', $pwaEnabled], ['site-role-editor', 'ROLE_EDITOR']]);
         $configService->method('getBool')->willReturnCallback(static fn (mixed $value): bool => (bool) $value);
 
         return $configService;
@@ -124,5 +124,14 @@ class SiteGraphicAlertProviderTest extends TestCase
         $alerts = new SiteGraphicAlertProvider($repository, $this->createAdminUrlGenerator(), $this->createTranslator(), $this->createConfigService(true))->getAlerts();
         $this->assertSame(['label.app_icon'], array_column($alerts, 'label'));
         $this->assertSame('/admin/site-graphic/new?graphicRole=app-icon', $alerts[0]['url']);
+    }
+
+    // Each alert carries the editor role, so a user who cannot open the upload form never sees it
+    public function testEveryAlertCarriesTheEditorRole(): void
+    {
+        $alerts = new SiteGraphicAlertProvider($this->createMediaRepository(), $this->createAdminUrlGenerator(), $this->createTranslator(), $this->createConfigService())->getAlerts();
+
+        $this->assertNotEmpty($alerts);
+        $this->assertSame(['ROLE_EDITOR'], array_values(array_unique(array_column($alerts, 'role'))));
     }
 }
