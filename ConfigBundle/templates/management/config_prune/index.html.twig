@@ -2,8 +2,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ 'label.config_prune'|trans({}, 'config') }}</h1>
-    <p>{{ 'description.config_prune'|trans({}, 'config') }}</p>
+    <twig:ea:PageHeader title="{{ 'label.config_prune'|trans({}, 'config') }}" description="{{ 'description.config_prune'|trans({}, 'config') }}" />
 
     {# Never offered for deletion: their bundle still declares them, this application just doesn't register it #}
     {% if unregistered is not empty %}

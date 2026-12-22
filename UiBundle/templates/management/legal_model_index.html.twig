@@ -1,9 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ ('label.legal_models'|trans({}, 'ui')) }}</h1>
-
-    <p>{{ ('label.info_legal_model'|trans({}, 'ui')) }}</p>
+    <twig:ea:PageHeader title="{{ 'label.legal_models'|trans({}, 'ui') }}" description="{{ 'label.info_legal_model'|trans({}, 'ui') }}" />
 
     {% if rows|length > 0 %}
         <div class="table-responsive">

@@ -1,9 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ 'label.content_import'|trans({}, 'config') }}</h1>
-
-    <p>{{ 'label.content_import_help'|trans({}, 'config') }}</p>
+    <twig:ea:PageHeader title="{{ 'label.content_import'|trans({}, 'config') }}" description="{{ 'label.content_import_help'|trans({}, 'config') }}" />
 
     <form method="post" enctype="multipart/form-data">
         <input type="hidden" name="_token" value="{{ csrf_token('management_content_import_index') }}">

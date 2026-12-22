@@ -2,23 +2,22 @@
 {% import '@c975LConfig/management/health_check/_macros.html.twig' as health_check %}
 
 {% block main %}
-    <h1>{{ ('label.health_check'|trans({}, 'config')) }}</h1>
-    <p>{{ ('description.health_check'|trans({}, 'config')) }}</p>
+    <twig:ea:PageHeader title="{{ 'label.health_check'|trans({}, 'config') }}" description="{{ 'description.health_check'|trans({}, 'config') }}">
+        <twig:block name="actions">
+            <form method="post" action="{{ path('management_health_check_run') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('management_health_check_run') }}">
+                <twig:ea:Button color="primary">{{ 'action.health_check_run'|trans({}, 'config') }}</twig:ea:Button>
+            </form>
+            <twig:ea:Button htmlElement="a" href="{{ path('management_health_check_export') }}">{{ 'action.health_check_export'|trans({}, 'config') }}</twig:ea:Button>
+            {# The diagnosis, where the export beside it is the dated audit trace: same run, every row needing action carrying the checkers' own details #}
+            <twig:ea:Button htmlElement="a" href="{{ path('management_health_check_report') }}">{{ 'action.health_check_report'|trans({}, 'config') }}</twig:ea:Button>
+        </twig:block>
+    </twig:ea:PageHeader>
 
     {{ include('@c975LConfig/management/_alerts.html.twig', {
         alerts: alerts,
         title: 'label.items_not_filled'|trans({}, 'config'),
     }) }}
-
-    <div class="mb-3 d-flex gap-2">
-        <form method="post" action="{{ path('management_health_check_run') }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('management_health_check_run') }}">
-            <twig:ea:Button color="primary">{{ 'action.health_check_run'|trans({}, 'config') }}</twig:ea:Button>
-        </form>
-        <twig:ea:Button htmlElement="a" href="{{ path('management_health_check_export') }}">{{ 'action.health_check_export'|trans({}, 'config') }}</twig:ea:Button>
-        {# The diagnosis, where the export beside it is the dated audit trace: same run, every row needing action carrying the checkers' own details #}
-        <twig:ea:Button htmlElement="a" href="{{ path('management_health_check_report') }}">{{ 'action.health_check_report'|trans({}, 'config') }}</twig:ea:Button>
-    </div>
 
     {% if runProgress %}
         <twig:ea:Alert variant="info" class="d-flex align-items-center gap-2"
@@ -26,7 +25,7 @@
              data-health-check-progress-url-value="{{ path('management_health_check_progress') }}"
              data-health-check-progress-done-value="{{ runProgress.done }}"
              data-health-check-progress-timed-out-message-value="{{ 'label.health_check_run_timed_out'|trans({}, 'config') }}">
-            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" data-health-check-progress-target="spinner"></span>
+            <twig:ea:Spinner size="sm" label="" data-health-check-progress-target="spinner" />
             <span aria-live="polite" data-health-check-progress-target="message">{{ 'label.health_check_run_progress'|trans({'%done%': runProgress.done, '%total%': runProgress.total}, 'config') }}</span>
         </twig:ea:Alert>
     {% endif %}

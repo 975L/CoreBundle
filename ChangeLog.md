@@ -1,5 +1,14 @@
 # ChangeLog
 
+## v1.123.12
+
+Back-office pages on EasyAdmin 5.12 components
+
+- `easycorp/easyadmin-bundle` required at `^5.12` (22/12/2026)
+- Dashboard, guided projects, what's new, config prune, health check, content import, config groups, failed messages, font bulk import, legal models, legal model customization and AI assistant pages: title and description rendered by `<twig:ea:PageHeader>`, the health check actions in its `actions` block (22/12/2026)
+- Health check progress: `<twig:ea:Spinner>` replaces the Bootstrap spinner (22/12/2026)
+- Donovan trigger: the `Ctrl K` shortcut rendered by `<twig:ea:Kbd>`, shown from 48rem up (22/12/2026)
+
 ## v1.123.11
 
 Site graphic alerts shown only to the editor role

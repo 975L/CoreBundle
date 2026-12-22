@@ -1,11 +1,10 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ ('label.messenger_failed'|trans({}, 'config')) }}</h1>
+    {# The description speaks of the purge only a super admin is shown #}
+    <twig:ea:PageHeader title="{{ 'label.messenger_failed'|trans({}, 'config') }}" description="{{ is_granted('ROLE_SUPER_ADMIN') ? 'description.messenger_failed'|trans({}, 'config') }}" />
 
     {% if is_granted('ROLE_SUPER_ADMIN') %}
-        <p>{{ ('description.messenger_failed'|trans({}, 'config')) }}</p>
-
         <form method="post" action="{{ path('management_config_messenger_failed_purge') }}" class="mb-3">
             <input type="hidden" name="_token" value="{{ csrf_token('management_config_messenger_failed_purge') }}">
             <twig:ea:Button>

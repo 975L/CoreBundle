@@ -1,8 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ ('label.whatsnew'|trans({}, 'config')) }}</h1>
-    <p>{{ ('description.whatsnew'|trans({}, 'config')) }}</p>
+    <twig:ea:PageHeader title="{{ 'label.whatsnew'|trans({}, 'config') }}" description="{{ 'description.whatsnew'|trans({}, 'config') }}" />
 
     {{ include('@c975LConfig/management/whatsnew/_table.html.twig', { entries: entries }) }}
 {% endblock main %}

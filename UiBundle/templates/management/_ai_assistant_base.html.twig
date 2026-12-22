@@ -1,8 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ assistantName }}</h1>
-    <p class="text-muted">{{ 'label.ai_assistant_subtitle'|trans({}, 'ui') }}</p>
+    <twig:ea:PageHeader title="{{ assistantName }}" description="{{ 'label.ai_assistant_subtitle'|trans({}, 'ui') }}" />
 
     <h2>{{ 'label.ai_rephrase_section_title'|trans({}, 'ui') }}</h2>
     {% if not rephraseEnabled %}

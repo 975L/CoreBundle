@@ -3,7 +3,7 @@
     {# Moved by ai-assistant.js into EasyAdmin's top bar, beside the user menu, which no bundle template reaches without overriding the whole layout #}
     <twig:ea:Button type="button" size="sm" icon="fas fa-robot" class="ai-assistant-trigger" data-ai-assistant-panel-open aria-expanded="false" aria-controls="ai-assistant-panel-body">
         {{ ai_assistant_name() }}
-        <kbd class="ai-assistant-trigger__shortcut" aria-hidden="true">Ctrl K</kbd>
+        <twig:ea:Kbd size="sm" class="ai-assistant-trigger__shortcut" aria-hidden="true">Ctrl K</twig:ea:Kbd>
     </twig:ea:Button>
     <aside class="ai-assistant-panel__body" id="ai-assistant-panel-body" aria-label="{{ ai_assistant_name() }}" hidden>
         <div class="ai-assistant-panel__header">

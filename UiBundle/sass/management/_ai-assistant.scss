@@ -73,20 +73,19 @@
     color: var(--bs-primary, #0d6efd);
 }
 
-// The shortcut, read by a keyboard user and hidden on a phone, which has none. Its own margin, sitting inside EasyAdmin's label span where the trigger's gap no longer reaches
-.ai-assistant-trigger__shortcut {
+// The shortcut, read by a keyboard user and hidden on a phone, which has none. EasyAdmin's key in the colours of the button around it, nested to outrank `.ea-kbd`, with its own margin inside EasyAdmin's label span where the trigger's gap no longer reaches
+.ai-assistant-trigger .ai-assistant-trigger__shortcut {
+    --kbd-bg: transparent;
+    --kbd-border-color: currentColor;
+    display: none;
     margin-inline-start: .4rem;
-    font-size: .7em;
-    padding: 0 .3em;
     color: inherit;
-    background: transparent;
-    border: 1px solid currentColor;
     opacity: .7;
 }
 
-@media (max-width: 47.99rem) {
-    .ai-assistant-trigger__shortcut {
-        display: none;
+@media (min-width: 48rem) {
+    .ai-assistant-trigger .ai-assistant-trigger__shortcut {
+        display: inline-flex;
     }
 }
 

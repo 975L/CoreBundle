@@ -1,8 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
-    <h1>{{ ('label.font_bulk_import'|trans({}, 'ui')) }}</h1>
-    <p>{{ ('label.font_bulk_import_help'|trans({}, 'ui')) }}</p>
+    <twig:ea:PageHeader title="{{ 'label.font_bulk_import'|trans({}, 'ui') }}" description="{{ 'label.font_bulk_import_help'|trans({}, 'ui') }}" />
 
     <form method="post" enctype="multipart/form-data">
         <input type="hidden" name="_token" value="{{ csrf_token('management_site_font_bulk_import') }}">

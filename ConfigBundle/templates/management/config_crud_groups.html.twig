@@ -2,9 +2,7 @@
 
 {# Intermediate "pick a group" screen, each row linking into the same index filtered to it #}
 {% block main %}
-    <h1>{{ ('label.config'|trans({}, 'config')) }}</h1>
-
-    <p>{{ ('description.config'|trans({}, 'config')) }}</p>
+    <twig:ea:PageHeader title="{{ 'label.config'|trans({}, 'config') }}" description="{{ 'description.config'|trans({}, 'config') }}" />
 
     {# The toggle EasyAdmin draws on its grid, which this screen has to draw itself since it replaces the index page and its global actions. Without it, a group holding only sensitive entries - the payment keys - was reachable only by showing them from another group's listing first #}
     {% if canShowSensitive|default(false) %}

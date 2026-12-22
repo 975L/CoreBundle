@@ -54,9 +54,7 @@
 {% import _self as macros %}
 
 {% block main %}
-    <h1>{{ (label|trans({}, 'ui')) }}</h1>
-
-    <p>{{ ('description.legal_customize'|trans({}, 'ui')) }}</p>
+    <twig:ea:PageHeader title="{{ label|trans({}, 'ui') }}" description="{{ 'description.legal_customize'|trans({}, 'ui') }}" />
 
     <p>
         {{ ('description.legal_placeholders'|trans({}, 'ui')) }}
