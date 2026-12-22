@@ -30,6 +30,10 @@
                 <source>label.url_scheme_not_allowed</source>
                 <target>Esta dirección no se acepta: utilice un enlace http o https, mailto, tel, o una ruta de este sitio.</target>
             </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>El fin de la visualización debe ser posterior a su inicio.</target>
+            </trans-unit>
             <trans-unit id="57FGRQf">
                 <source>text.captcha_failed</source>
                 <target>No se ha podido verificar que su envío proviene de una persona, inténtelo de nuevo</target>

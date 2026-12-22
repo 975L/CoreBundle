@@ -64,6 +64,8 @@ class BlockDataExporter
             'data' => $block->getData(),
             'animation' => $block->getAnimation(),
             'hidden' => $block->isHidden(),
+            'showFrom' => $block->getShowFrom()?->format(\DATE_ATOM),
+            'showUntil' => $block->getShowUntil()?->format(\DATE_ATOM),
             'medias' => $medias,
             'slots' => $slots,
         ], Translation::OWNER_BLOCK, $block->getId());

@@ -41,9 +41,23 @@ class BlockDataExporterTest extends TestCase
             'data' => ['content' => 'hello'],
             'animation' => 'fade-in',
             'hidden' => false,
+            'showFrom' => null,
+            'showUntil' => null,
             'medias' => [],
             'slots' => [],
         ]], $data);
+    }
+
+    // The dates a block is shown between travel with it, in the site's offset, an archive restoring the same schedule
+    public function testExportBlocksCarriesTheDatesOfABlock(): void
+    {
+        $block = new Block()->setKind('text')->setShowFrom(new \DateTimeImmutable('2026-12-25 08:00:00+01:00'))->setShowUntil(new \DateTimeImmutable('2027-01-06 00:00:00+01:00'));
+
+        $files = [];
+        $data = new BlockDataExporter(sys_get_temp_dir())->exportBlocks([$block], $files);
+
+        $this->assertSame('2026-12-25T08:00:00+01:00', $data[0]['showFrom']);
+        $this->assertSame('2027-01-06T00:00:00+01:00', $data[0]['showUntil']);
     }
 
     // What a block and its nested slot say in the other languages travel with them, the importing side knowing neither by id

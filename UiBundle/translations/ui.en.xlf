@@ -1642,6 +1642,22 @@
                 <source>label.block_shared_block_description</source>
                 <target>Shows a block written once under “Shared blocks”: editing it there updates every page showing it.</target>
             </trans-unit>
+            <trans-unit id="O_eviKV">
+                <source>label.block_show_from</source>
+                <target>Show from</target>
+            </trans-unit>
+            <trans-unit id="GceuOhK">
+                <source>label.block_show_from_help</source>
+                <target>Visitors see the block from this moment on, in the site's time. Empty: at once</target>
+            </trans-unit>
+            <trans-unit id="AsotJQd">
+                <source>label.block_show_until</source>
+                <target>Show until</target>
+            </trans-unit>
+            <trans-unit id="M9besQm">
+                <source>label.block_show_until_help</source>
+                <target>Visitors stop seeing the block at this moment, in the site's time. Empty: never</target>
+            </trans-unit>
             <trans-unit id="qY3htPq">
                 <source>label.block_slider</source>
                 <target>Image/video slider</target>

@@ -24,6 +24,8 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Attribute\AsTwigFunction;
 use Twig\Environment;
 
+use function Symfony\Component\Clock\now;
+
 // An owner's whole run of blocks (a page, a product sheet) as one cache entry, where render_block() keeps one per block: a hit then reads neither the blocks, their medias nor their slots, the owner's own row being all the request has to load. Tagged with every block's own tags and the owner's (ownerTag()), which OwnedBlocksCacheListener empties when a block is added, removed or moved
 class OwnedBlocksExtension
 {
@@ -66,11 +68,13 @@ class OwnedBlocksExtension
             function (ItemInterface $item, bool &$save) use ($owner, $ownerTag): string {
                 $this->preload($owner);
 
-                $tags = $this->tags($owner, $ownerTag);
+                // Until a block of the run appears or goes, forever when none is dated, computed before rendering as BlockExtension::renderHtml() does
+                $nextSwitch = null;
+                $tags = $this->tags($owner, $ownerTag, $nextSwitch);
                 if (null === $tags) {
                     $save = false;
                 } else {
-                    $item->expiresAfter(null);
+                    $item->expiresAt($nextSwitch);
                     $item->tag($tags);
                 }
 
@@ -79,20 +83,22 @@ class OwnedBlocksExtension
         ));
     }
 
-    // Every block's own tag and whatever its kind adds, null as soon as one of them refuses to be cached - a form and its csrf token, say: the run then falls back on render_block()'s own entries, block by block
+    // Every block's own tag and whatever its kind adds, null as soon as one of them refuses to be cached - a form and its csrf token, say: the run then falls back on render_block()'s own entries, block by block. $nextSwitch receives the earliest date ahead of the run's blocks, a block out of its dates counting by its own alone, as it renders nothing yet
     /** @return string[]|null */
-    private function tags(HasBlocksInterface $owner, string $ownerTag): ?array
+    private function tags(HasBlocksInterface $owner, string $ownerTag, ?\DateTimeImmutable &$nextSwitch): ?array
     {
         $tags = [$ownerTag, BlockCacheInvalidator::CACHE_TAG_ALL];
+        $now = now();
 
         foreach ($owner->getBlocks() as $block) {
-            if ($block->isHidden()) {
+            if (!$block->isShownAt($now)) {
                 $tags[] = 'block_' . $block->getId();
+                $nextSwitch = BlockCacheTagResolver::earliest($nextSwitch, $block->nextSwitchAfter($now));
 
                 continue;
             }
 
-            $extra = $this->cacheTagResolver->resolve($block);
+            $extra = $this->cacheTagResolver->resolve($block, $nextSwitch);
             if (null === $extra) {
                 return null;
             }

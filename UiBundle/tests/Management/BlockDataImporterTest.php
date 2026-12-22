@@ -87,6 +87,21 @@ class BlockDataImporterTest extends TestCase
         ], null);
     }
 
+    // The dates come back as they were exported, in the importing site's time since the column keeps no offset, and an archive written before them, or holding a broken one, lands without any
+    public function testBuildBlocksRestoresTheDatesOfABlock(): void
+    {
+        $em = $this->createStub(EntityManagerInterface::class);
+        $blocks = new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class))->buildBlocks([
+            ['kind' => 'text', 'position' => 0, 'showFrom' => '2026-12-25T08:00:00+01:00', 'showUntil' => 'tomorrow'],
+            ['kind' => 'text', 'position' => 1],
+        ], null);
+
+        $this->assertEquals(new \DateTimeImmutable('2026-12-25 08:00:00+01:00'), $blocks[0]->getShowFrom());
+        $this->assertSame(date_default_timezone_get(), $blocks[0]->getShowFrom()?->getTimezone()->getName());
+        $this->assertNull($blocks[0]->getShowUntil());
+        $this->assertNull($blocks[1]->getShowFrom());
+    }
+
     // A block set aside comes back set aside, an archive taken mid-redesign restoring the page in the very state it was exported from
     public function testBuildBlocksRestoresABlockAsHidden(): void
     {

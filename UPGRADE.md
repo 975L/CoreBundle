@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.124.0
+
+**Block display dates** (**needs db update**, `doctrine:migrations:diff` on each site): columns `show_from` and `show_until` on `site_block`, both nullable, nothing else to do. A site template filtering blocks with `not block.hidden` writes `block is block_shown` to also leave out a block out of its dates.
+
 ## v1.123.0
 
 **Invitations** (**needs db update**, `doctrine:migrations:diff` on each site): new table `site_invitation`, the `invitation` template created by `c975l:ui:email-templates:ensure`. Someone entering by an invitation stays signed in only where the firewall declares `remember_me`. **Constructors**: `ConfigMcpProvider` also takes `InvitationTools`: nothing to do with autowiring.

@@ -1,5 +1,19 @@
 # ChangeLog
 
+## v1.124.0
+
+Block display dates and MCP tools for a block's files
+
+- `Block::$showFrom` and `Block::$showUntil`: any block shown only from and until a date, in the site's time, on the block form, by `ui_block_add` and `ui_block_edit`, in `ui_blocks`, in exports and copies (22/12/2026) [DB-Migration]
+- Cache: an entry holding a block with a date to come expires at the closest one, out-of-window blocks included (22/12/2026)
+- `block_shown` Twig test and `Block::isShownAt()` replace `not block.hidden` wherever blocks are filtered (22/12/2026)
+
+- `ui_block_files`, `ui_block_file_add`, `ui_block_file_replace`, `ui_block_file_delete`: a block's files read and sent in base64 under the role of the owner's screen, held to the kind's accepted types and to 10 MB (22/12/2026)
+- `ui_block_add`: a kind needing a file takes its first one as `file` and `filename` (22/12/2026)
+- `MediaUploadType::fileConstraints()` public, shared by the upload form and `Mcp\BlockFileReceiver` (22/12/2026)
+- MCP server rule: only the files of the media library itself stay a human's (22/12/2026)
+- Essential actions: an optional `role` key leaves the action out, count included, for a user lacking it (22/12/2026)
+
 ## v1.123.12
 
 Back-office pages on EasyAdmin 5.12 components

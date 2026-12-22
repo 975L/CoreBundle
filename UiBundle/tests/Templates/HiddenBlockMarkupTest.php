@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Templates;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A hidden block renders nothing (BlockExtension::renderBlock, covered by its own test), but a page's own run has to drop it earlier than that: the card grouping around it counts kinds, not rendered html, so a hidden card left in the list opens a ".cards" row that then gets nothing to hold
+// A hidden block, or one out of its dates, renders nothing (BlockExtension::renderBlock, covered by its own test), but a page's own run has to drop it earlier than that: the card grouping around it counts kinds, not rendered html, so a hidden card left in the list opens a ".cards" row that then gets nothing to hold
 class HiddenBlockMarkupTest extends TestCase
 {
     private const string TEMPLATE = '/templates/components/Blocks/Blocks.html.twig';
@@ -21,7 +21,7 @@ class HiddenBlockMarkupTest extends TestCase
     public function testThePagesRunDropsTheBlocksItsEditorSetAside(): void
     {
         $this->assertStringContainsString(
-            '{% set blocks = []|merge(blocks|filter(b => not b.hidden)) %}',
+            '{% set blocks = []|merge(blocks|filter(b => b is block_shown)) %}',
             $this->template(),
             'A hidden block is rendered by the page again, so it reaches the card grouping and the edit-url query below.'
         );
@@ -64,7 +64,7 @@ class HiddenBlockMarkupTest extends TestCase
     public function testAContainerDropsTheSlotsItsEditorSetAside(string $file): void
     {
         $this->assertStringContainsString(
-            '{% set slots = []|merge(slots|filter(s => not s.hidden)) %}',
+            '{% set slots = []|merge(slots|filter(s => s is block_shown)) %}',
             $this->read($file),
             $file . ' lays out its slots without dropping the hidden ones, so one of them holds an empty cell open.'
         );

@@ -1,0 +1,66 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\UiBundle\Mcp;
+
+use c975L\UiBundle\Form\MediaUploadType;
+use c975L\UiBundle\Registry\BlockRegistry;
+use Mcp\Server\Exception\ToolCallException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\Validator\Constraints\File as FileConstraint;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+
+// A file an agent sends to a block, decoded from base64 into an upload held to the rules of the block's upload form (see MediaUploadType::fileConstraints()) and to a size of its own, that form leaning on php.ini alone
+class BlockFileReceiver
+{
+    // Largest file an agent sends, base64 growing it by a third on the way
+    public const string MAX_SIZE = '10M';
+
+    public function __construct(
+        private readonly BlockRegistry $blockRegistry,
+        private readonly ValidatorInterface $validator,
+    ) {
+    }
+
+    // The file decoded and checked against the types the kind accepts, refused with every message otherwise
+    public function receive(string $kind, string $content, string $filename): UploadedFile
+    {
+        if (!$this->blockRegistry->hasMediaTypes($kind)) {
+            throw new ToolCallException(sprintf('A "%s" block holds no file.', $kind));
+        }
+        $bytes = base64_decode($content, true);
+        if (false === $bytes || '' === $bytes) {
+            throw new ToolCallException('The file is no valid base64.');
+        }
+        $path = (string) tempnam(sys_get_temp_dir(), 'ui-block-file-');
+        file_put_contents($path, $bytes);
+        $file = new UploadedFile($path, basename($filename), null, null, true);
+        $constraints = [new FileConstraint(maxSize: self::MAX_SIZE), ...MediaUploadType::fileConstraints(implode(',', $this->blockRegistry->getMediaTypes($kind)))];
+        $messages = [];
+        foreach ($this->validator->validate($file, $constraints) as $violation) {
+            $messages[] = (string) $violation->getMessage();
+        }
+        if ([] !== $messages) {
+            unlink($path);
+
+            throw new ToolCallException(implode(' ', $messages));
+        }
+
+        return $file;
+    }
+
+    // The temporary file removed when the upload never moved it, a refused save leaving nothing behind
+    public static function discard(?UploadedFile $file): void
+    {
+        if (null !== $file && is_file($file->getPathname())) {
+            unlink($file->getPathname());
+        }
+    }
+}

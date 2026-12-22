@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-22",
+        "description": [
+            {
+                "en": "Any block can now be shown only from a date and until another, in your site's time, from its form: a video that appears at its release time, a seasonal notice that goes away by itself. Leave the dates empty to show it as before.",
+                "fr": "Tout block peut désormais n'être affiché qu'à partir d'une date et jusqu'à une autre, à l'heure de votre site, depuis son formulaire : une vidéo qui apparaît à l'heure de sa sortie, une annonce de saison qui s'en va d'elle-même. Laissez les dates vides pour l'afficher comme avant.",
+                "es": "Cualquier bloque puede ahora mostrarse solo a partir de una fecha y hasta otra, en la hora de su sitio, desde su formulario: un vídeo que aparece a la hora de su estreno, un aviso de temporada que desaparece solo. Deje las fechas vacías para mostrarlo como antes."
+            },
+            {
+                "en": "An AI agent allowed to compose your blocks can now add, replace and delete their files, a PDF to download for instance, with the same type checks as the back office and up to 10 MB per file.",
+                "fr": "Un agent IA autorisé à composer vos blocks peut désormais ajouter, remplacer et supprimer leurs fichiers, un PDF à télécharger par exemple, avec les mêmes contrôles de type qu'au back-office et jusqu'à 10 Mo par fichier.",
+                "es": "Un agente de IA autorizado a componer sus bloques puede ahora añadir, sustituir y eliminar sus archivos, un PDF para descargar por ejemplo, con los mismos controles de tipo que en el back-office y hasta 10 MB por archivo."
+            }
+        ]
+    },
+    {
         "date": "2026-12-21",
         "description": [
             {

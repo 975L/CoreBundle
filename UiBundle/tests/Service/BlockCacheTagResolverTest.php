@@ -16,10 +16,13 @@ use c975L\UiBundle\Registry\BlockCacheTagRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockCacheTagResolver;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class BlockCacheTagResolverTest extends TestCase
 {
+    use ClockSensitiveTrait;
+
     private function createRegistry(): BlockRegistry
     {
         $translator = $this->createStub(TranslatorInterface::class);
@@ -172,6 +175,32 @@ class BlockCacheTagResolverTest extends TestCase
         $resolver = new BlockCacheTagResolver($this->createRegistry(), new BlockCacheTagRegistry());
 
         $this->assertSame(['block_71', 'block_72'], $resolver->resolve($container));
+    }
+
+    // A container keeps its html until the closest date one of its slots appears or disappears at, a slot out of its dates still counting for the day it comes in
+    public function testAContainerGivesTheClosestSwitchOfItsSlots(): void
+    {
+        self::mockTime('2026-12-22 10:00');
+        $container = $this->createBlock('section_cards', 80)->setShowUntil(new \DateTimeImmutable('2027-02-01 00:00'));
+        $container->addSlot($this->createBlock('article', 81)->setShowFrom(new \DateTimeImmutable('2026-12-25 08:00')));
+        $container->addSlot($this->createBlock('article', 82)->setShowUntil(new \DateTimeImmutable('2026-12-31 00:00')));
+        $container->addSlot($this->createBlock('article', 83)->setShowUntil(new \DateTimeImmutable('2026-12-01 00:00')));
+        $nextSwitch = null;
+
+        $tags = new BlockCacheTagResolver($this->createRegistry(), new BlockCacheTagRegistry())->resolve($container, $nextSwitch);
+
+        $this->assertSame(['block_81', 'block_82', 'block_83'], $tags);
+        $this->assertEquals(new \DateTimeImmutable('2026-12-25 08:00'), $nextSwitch);
+    }
+
+    // No date to come, no expiry: the entry lives until a save empties it, as before
+    public function testABlockWithoutDatesGivesNoSwitch(): void
+    {
+        $nextSwitch = null;
+
+        new BlockCacheTagResolver($this->createRegistry(), new BlockCacheTagRegistry())->resolve($this->createBlock('article', 84), $nextSwitch);
+
+        $this->assertNull($nextSwitch);
     }
 
     /** @param array<string, callable> $resolvers */

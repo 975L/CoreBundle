@@ -17,11 +17,14 @@ use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 use c975L\UiBundle\Service\BlockCacheTagResolver;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // A "shared_block" pointer holds the html of the run it names: its entry has to be emptied whenever that run changes, and not kept at all when one of its blocks cannot be
 class SharedBlockCacheTagResolverTest extends TestCase
 {
+    use ClockSensitiveTrait;
+
     // The shared block's own tag (a block added or moved in it), each block's tag, and the slug's tag for a shared block created later
     public function testAPointerCarriesTheTagsOfTheRunItShows(): void
     {
@@ -62,6 +65,20 @@ class SharedBlockCacheTagResolverTest extends TestCase
         $resolver = new BlockCacheTagResolver($this->createRegistry(), new BlockCacheTagRegistry());
 
         $this->assertNull($resolver->resolve($this->createPointer(9, 'contact-banner')));
+    }
+
+    // A block of the run not shown yet puts nothing into the pointer's html, but its tag and the day it comes in still decide when that html expires
+    public function testAPointerExpiresWhenABlockOfItsRunComesIn(): void
+    {
+        self::mockTime('2026-12-22 10:00');
+        $comingIn = new \DateTimeImmutable('2026-12-25 08:00');
+        $shared = $this->createShared('advent', 4, [$this->createBlock('cta_band', 21), $this->createBlock('form', 22)->setShowFrom($comingIn)]);
+        $nextSwitch = null;
+
+        $tags = $this->createResolver(['advent' => $shared])->resolve($this->createPointer(9, 'advent'), $nextSwitch);
+
+        $this->assertSame(['shared_block_advent', 'owned_blocks_sharedblock_4', 'block_21', 'block_22'], $tags);
+        $this->assertSame($comingIn, $nextSwitch);
     }
 
     /** @param array<string, SharedBlock> $sharedBlocks */

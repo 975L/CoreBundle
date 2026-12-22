@@ -74,7 +74,7 @@ class MediaUploadType extends AbstractType
                     'download_label' => false,
                     'delete_label_translation_domain' => 'messages',
                     'attr' => array_filter(['accept' => $options['accept']]),
-                    'constraints' => [...$this->mimeTypeConstraints($options['accept']), new AllowedUploadExtension()],
+                    'constraints' => self::fileConstraints($options['accept']),
                 ]);
             }
         );
@@ -114,7 +114,7 @@ class MediaUploadType extends AbstractType
                 'download_label' => false,
                 'delete_label_translation_domain' => 'messages',
                 'attr' => array_filter(['accept' => $options['accept']]),
-                'constraints' => [...$this->mimeTypeConstraints($options['accept']), new AllowedUploadExtension()],
+                'constraints' => self::fileConstraints($options['accept']),
             ])
             ->add('position', HiddenType::class, [
                 'attr' => ['class' => 'ui-sort-position'],
@@ -216,12 +216,12 @@ class MediaUploadType extends AbstractType
         }
     }
 
-    // The "accept" attribute is a hint to the file dialog and nothing more - it never reached the server, and mobile-file-accept.js now drops it outright on touch devices, where an images-only list makes Android open its photo picker (gallery only, no Drive, no third-party storage provider). This is where the kind's declared media types are actually enforced, on both upload paths: the multi-file input is spliced into this same collection before mapping (see BlockType::mergeMultiUpload()). Symfony's File constraint reads the "image/*" wildcards the tags are written with as-is, so the tag's list is passed through untouched.
-    private function mimeTypeConstraints(?string $accept): array
+    // The "accept" attribute is a hint to the file dialog and nothing more - it never reached the server, and mobile-file-accept.js now drops it outright on touch devices, where an images-only list makes Android open its photo picker (gallery only, no Drive, no third-party storage provider). This is where the kind's declared media types are actually enforced, on both upload paths: the multi-file input is spliced into this same collection before mapping (see BlockType::mergeMultiUpload()). Symfony's File constraint reads the "image/*" wildcards the tags are written with as-is, so the tag's list is passed through untouched. Public for BlockFileReceiver, so a file an agent sends is held to the same rules
+    public static function fileConstraints(?string $accept): array
     {
         $declared = array_filter(array_map(trim(...), explode(',', (string) $accept)));
         if ([] === $declared) {
-            return [];
+            return [new AllowedUploadExtension()];
         }
 
         $mimeTypes = $declared;
@@ -229,7 +229,7 @@ class MediaUploadType extends AbstractType
             $mimeTypes = array_merge($mimeTypes, self::MIME_ALIASES[$mimeType] ?? []);
         }
 
-        return [new FileConstraint(mimeTypes: array_values(array_unique($mimeTypes)))];
+        return [new FileConstraint(mimeTypes: array_values(array_unique($mimeTypes))), new AllowedUploadExtension()];
     }
 
     // An entry submitted with both dimension inputs blank keeps the size auto-detected on upload instead of erasing it - see MediaDimensionsFiller, which the media library's own form (MediaCrudController) shares

@@ -17,6 +17,8 @@ use c975L\UiBundle\Repository\BlockRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Environment;
 
+use function Symfony\Component\Clock\now;
+
 // The site's own copy of a legal model (the "legal_model" block, else the model as shipped), its PDF cached under the kernel's cache directory and keyed by a hash of the rendered HTML
 class LegalDocument
 {
@@ -93,12 +95,12 @@ class LegalDocument
         return $this->renderer->render($model, $data['latestUpdate'] ?? null, (array) ($data['customization'] ?? []), $locale);
     }
 
-    // The block the site publishes that model with: a hidden one, or one on a page unpublished or in the trash, is not the text a customer reads - among the rest the oldest, stable between two requests; a block no provider locates (no page management installed) is kept, having no page to be unpublished
+    // The block the site publishes that model with: a hidden one or one out of its dates, or one on a page unpublished or in the trash, is not the text a customer reads - among the rest the oldest, stable between two requests; a block no provider locates (no page management installed) is kept, having no page to be unpublished
     private function block(string $model): ?Block
     {
         $candidates = array_values(array_filter(
             $this->blockRepository->findByKind(self::BLOCK_KIND),
-            static fn (Block $block): bool => !$block->isHidden() && ($block->getData()['model'] ?? null) === $model,
+            static fn (Block $block): bool => $block->isShownAt(now()) && ($block->getData()['model'] ?? null) === $model,
         ));
         if ([] === $candidates) {
             return null;

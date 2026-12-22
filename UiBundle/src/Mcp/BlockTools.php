@@ -15,21 +15,28 @@ use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\UiBundle\Contract\HasBlocksInterface;
 use c975L\UiBundle\Entity\Block;
+use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\Translation;
+use c975L\UiBundle\Form\BlockType;
 use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
 use c975L\UiBundle\Service\ContentTranslator;
 use c975L\UiBundle\Service\VideoPosterImporter;
+use c975L\UiBundle\Twig\MediaUrlExtension;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-// The blocks of every owner a bundle declares (a page, a menu, a book, a gallery, a shared run...), composed as on its screen: the role and the block picker's context the owner's resolver tells, each kind's data submitted through its own form type so its fields, defaults and constraints apply, its words read and written in the other languages of the site as on its language screen; showing, hiding and deleting a block an administrator's
+// The blocks of every owner a bundle declares (a page, a menu, a book, a gallery, a shared run...), composed as on its screen, their files included: the role and the block picker's context the owner's resolver tells, each kind's data submitted through its own form type so its fields, defaults and constraints apply, its words read and written in the other languages of the site as on its language screen; showing, hiding and deleting a block an administrator's
 class BlockTools
 {
+    // How a block's dates are read and written, in the site's time
+    private const string DATE_FORMAT = 'Y-m-d H:i';
+
     public function __construct(
         private readonly BlockOwnerRegistry $ownerRegistry,
         private readonly BlockRegistry $blockRegistry,
@@ -39,6 +46,8 @@ class BlockTools
         private readonly McpGuard $guard,
         private readonly Security $security,
         private readonly ContentTranslator $contentTranslator,
+        private readonly BlockFileReceiver $fileReceiver,
+        private readonly MediaUrlExtension $mediaUrl,
         private readonly ?VideoPosterImporter $videoPosterImporter = null,
     ) {
     }
@@ -46,14 +55,18 @@ class BlockTools
     /** @return iterable<McpTool> */
     public function getMcpTools(): iterable
     {
-        yield new McpTool('ui_block_kinds', 'Block kinds', 'The kinds of blocks an owner\'s picker offers, each with its label, description, category, the fields of its data, whether it holds slots and whether it needs a file uploaded on the back office.', $this->kinds(...));
-        yield new McpTool('ui_blocks', 'Blocks', 'The blocks of an owner, in their order, each with its kind, data, hidden flag and slots. Owner types: page, menu, shared_block, book, serie, strip, contributor, book_category, book_settings, gallery_category, product, product_category, shop, crowdfunding, as the installed bundles declare them.', $this->blocks(...));
-        yield new McpTool('ui_block_add', 'Add a block', 'Adds a block of a kind the owner\'s picker offers, its data submitted through the kind\'s own form, at a position or last, at the top or in the slots of a container block; seen at once on an owner already shown.', $this->add(...), true);
-        yield new McpTool('ui_block_edit', 'Write a block', 'Changes only the data fields given of a block, through its kind\'s own form; seen at once on an owner already shown.', $this->edit(...), true);
+        yield new McpTool('ui_block_kinds', 'Block kinds', 'The kinds of blocks an owner\'s picker offers, each with its label, description, category, the fields of its data, whether it holds slots and whether it needs a file, given to ui_block_add.', $this->kinds(...));
+        yield new McpTool('ui_blocks', 'Blocks', 'The blocks of an owner, in their order, each with its kind, data, hidden flag, the dates it is shown from and until and slots. Owner types: page, menu, shared_block, book, serie, strip, contributor, book_category, book_settings, gallery_category, product, product_category, shop, crowdfunding, as the installed bundles declare them.', $this->blocks(...));
+        yield new McpTool('ui_block_add', 'Add a block', 'Adds a block of a kind the owner\'s picker offers, its data submitted through the kind\'s own form, at a position or last, at the top or in the slots of a container block, with its first file in base64 when the kind needs one and the dates it is shown from and until, in the site\'s time; seen at once on an owner already shown, a visitor seeing it between its dates alone.', $this->add(...), true);
+        yield new McpTool('ui_block_edit', 'Write a block', 'Changes only the data fields given of a block, through its kind\'s own form, and the dates it is shown from and until when given, an empty one taking its date off; seen at once on an owner already shown.', $this->edit(...), true);
         yield new McpTool('ui_block_move', 'Move a block', 'Moves a block to a position, at the top of its owner or into the slots of one of its container blocks.', $this->move(...), true);
         yield new McpTool('ui_block_visibility', 'Show or hide a block', 'For the role that publishes: shows or hides a block on its owner.', $this->visibility(...), true);
         yield new McpTool('ui_block_translation', 'Read a block\'s translation', 'The words of a block a translation covers, each with its source text and what it says in a language of the site other than the one it is written in, null where nobody wrote it.', $this->translation(...));
         yield new McpTool('ui_block_translate', 'Translate a block', 'Writes what a block says in another language of the site, its words named as ui_block_translation lists them ("title", "cards.0.text"), an empty one falling back on the source; the "src" of an external video gives that language a video of its own, the still of its poster following it; seen at once on an owner already shown.', $this->translate(...), true);
+        yield new McpTool('ui_block_files', 'Files of a block', 'The files of a block, in their order, each with its id, stored file, url, type, size, readable name and whether only members download it.', $this->files(...));
+        yield new McpTool('ui_block_file_add', 'Add a file to a block', 'Adds a file sent in base64 last among a block\'s files, held to the types its kind accepts and to ' . BlockFileReceiver::MAX_SIZE . ', a PDF taking a readable name and a members-only flag; seen at once on an owner already shown.', $this->fileAdd(...), true);
+        yield new McpTool('ui_block_file_replace', 'Replace a file of a block', 'Puts a file sent in base64 in place of one of a block\'s files, the old one deleted, under the same rules as ui_block_file_add.', $this->fileReplace(...), true, true);
+        yield new McpTool('ui_block_file_delete', 'Delete a file of a block', 'Deletes one of a block\'s files, the last one of a kind that needs a file refused.', $this->fileDelete(...), true, true);
         yield new McpTool('ui_block_delete', 'Delete a block', 'For the role that publishes: deletes a block, its slots and files with it.', $this->delete(...), true, true);
     }
 
@@ -106,10 +119,14 @@ class BlockTools
      * @param array<string, mixed> $data      the fields of its data, as ui_block_kinds lists them
      * @param ?int                 $position  its rank from 0, last when none
      * @param ?int                 $container id of a container block of the owner whose slots it joins
+     * @param ?string              $file      its first file in base64, for a kind that needs one
+     * @param ?string              $filename  the name of that file, its extension telling its type
+     * @param ?string              $showFrom  shown from this moment on, in the site's time ("2026-12-25 08:00"), none for at once
+     * @param ?string              $showUntil shown until this moment, in the site's time, none for ever
      *
      * @return array<string, mixed>
      */
-    public function add(string $ownerType, int $ownerId, string $kind, array $data = [], ?int $position = null, ?int $container = null): array
+    public function add(string $ownerType, int $ownerId, string $kind, array $data = [], ?int $position = null, ?int $container = null, ?string $file = null, ?string $filename = null, ?string $showFrom = null, ?string $showUntil = null): array
     {
         $owner = $this->owner($ownerType, $ownerId);
         $parent = null === $container ? null : $this->ownedBlock($owner, $container);
@@ -118,13 +135,19 @@ class BlockTools
             throw new ToolCallException(sprintf('The kind "%s" is not offered here: read ui_block_kinds.', $kind));
         }
         $block = new Block()->setKind($kind)->setData($this->submitted($kind, [], $data));
+        self::schedule($block, $showFrom, $showUntil);
         $user = $this->security->getUser();
         $block->setUser($user instanceof UserInterface ? $user : null);
-        $this->guard->valid($block);
-        $parent?->addSlot($block) ?? $owner->addBlock($block);
-        $this->entityManager->persist($block);
-        $this->place($parent?->getSlots() ?? $owner->getBlocks(), $block, $position);
-        $this->entityManager->flush();
+        $upload = null === $file ? null : $this->attach($block, $file, $filename);
+        try {
+            $this->guard->valid($block);
+            $parent?->addSlot($block) ?? $owner->addBlock($block);
+            $this->entityManager->persist($block);
+            $this->place($parent?->getSlots() ?? $owner->getBlocks(), $block, $position);
+            $this->entityManager->flush();
+        } finally {
+            BlockFileReceiver::discard($upload);
+        }
 
         return $this->describe($block);
     }
@@ -135,13 +158,16 @@ class BlockTools
      * @param int                  $ownerId   id of the owner
      * @param int                  $block     id of the block
      * @param array<string, mixed> $data      the fields changed, as ui_block_kinds lists them
+     * @param ?string              $showFrom  shown from this moment on, in the site's time ("2026-12-25 08:00"), empty to take the date off, none to keep it
+     * @param ?string              $showUntil shown until this moment, in the site's time, empty to take the date off, none to keep it
      *
      * @return array<string, mixed>
      */
-    public function edit(string $ownerType, int $ownerId, int $block, array $data): array
+    public function edit(string $ownerType, int $ownerId, int $block, array $data = [], ?string $showFrom = null, ?string $showUntil = null): array
     {
         $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
         $found->setData($this->submitted((string) $found->getKind(), $found->getData(), $data));
+        self::schedule($found, $showFrom, $showUntil);
         $this->guard->valid($found);
         $this->entityManager->flush();
 
@@ -292,6 +318,164 @@ class BlockTools
         return ['id' => $block];
     }
 
+    // The files of a block in their order
+    /**
+     * @param string $ownerType the owner type, as ui_blocks names it
+     * @param int    $ownerId   id of the owner
+     * @param int    $block     id of the block
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function files(string $ownerType, int $ownerId, int $block): array
+    {
+        $medias = [...$this->ownedBlock($this->owner($ownerType, $ownerId), $block)->getMedias()];
+        usort($medias, static fn (Media $first, Media $second): int => $first->getPosition() <=> $second->getPosition());
+
+        return array_map($this->describeFile(...), $medias);
+    }
+
+    // A file added last among a block's files, as its upload form takes it
+    /**
+     * @param string  $ownerType   the owner type, as ui_blocks names it
+     * @param int     $ownerId     id of the owner
+     * @param int     $block       id of the block
+     * @param string  $file        the file in base64
+     * @param string  $filename    its name, its extension telling its type
+     * @param ?string $name        a PDF's readable name, its stored file named after it
+     * @param ?bool   $membersOnly true for a PDF only members download
+     *
+     * @return array<string, mixed>
+     */
+    public function fileAdd(string $ownerType, int $ownerId, int $block, string $file, string $filename, ?string $name = null, ?bool $membersOnly = null): array
+    {
+        $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
+        if ('hero' === $found->getKind() && $found->getMedias()->count() >= BlockType::HERO_MEDIA_MAX) {
+            throw new ToolCallException(sprintf('A hero block holds %d files at most.', BlockType::HERO_MEDIA_MAX));
+        }
+        $media = new Media();
+        $this->pdfFields($found, $media, $name, $membersOnly);
+        $upload = $this->attach($found, $file, $filename, $media);
+
+        return $this->saveFile($media, $upload);
+    }
+
+    // A file of a block put in place of another, the old one deleted with its row kept
+    /**
+     * @param string  $ownerType   the owner type, as ui_blocks names it
+     * @param int     $ownerId     id of the owner
+     * @param int     $block       id of the block
+     * @param int     $media       id of the file, as ui_block_files lists it
+     * @param string  $file        the new file in base64
+     * @param string  $filename    its name, its extension telling its type
+     * @param ?string $name        a PDF's readable name, an empty one clearing it
+     * @param ?bool   $membersOnly true for a PDF only members download
+     *
+     * @return array<string, mixed>
+     */
+    public function fileReplace(string $ownerType, int $ownerId, int $block, int $media, string $file, string $filename, ?string $name = null, ?bool $membersOnly = null): array
+    {
+        $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
+        $replaced = $this->ownedMedia($found, $media);
+        $this->pdfFields($found, $replaced, $name, $membersOnly);
+        $upload = $this->fileReceiver->receive((string) $found->getKind(), $file, $filename);
+        $replaced->setFile($upload);
+
+        return $this->saveFile($replaced, $upload);
+    }
+
+    // A file of a block deleted, the last one of a kind that needs one refused
+    /**
+     * @param string $ownerType the owner type, as ui_blocks names it
+     * @param int    $ownerId   id of the owner
+     * @param int    $block     id of the block
+     * @param int    $media     id of the file, as ui_block_files lists it
+     *
+     * @return array{id: int}
+     */
+    public function fileDelete(string $ownerType, int $ownerId, int $block, int $media): array
+    {
+        $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
+        $found->removeMedia($this->ownedMedia($found, $media));
+        $this->guard->valid($found);
+        $this->entityManager->flush();
+
+        return ['id' => $media];
+    }
+
+    // A file received and joined last to a block's files, on the media given or a new one
+    private function attach(Block $block, string $file, ?string $filename, ?Media $media = null): UploadedFile
+    {
+        $upload = $this->fileReceiver->receive((string) $block->getKind(), $file, $filename ?? 'file');
+        $media ??= new Media();
+        $media->setFile($upload);
+        $media->setPosition($block->getMedias()->count());
+        $block->addMedia($media);
+
+        return $upload;
+    }
+
+    // A file's row checked and saved, its temporary upload removed whatever happens
+    /** @return array<string, mixed> */
+    private function saveFile(Media $media, UploadedFile $upload): array
+    {
+        try {
+            $this->guard->valid($media);
+            $this->entityManager->persist($media);
+            $this->entityManager->flush();
+        } finally {
+            BlockFileReceiver::discard($upload);
+        }
+
+        return $this->describeFile($media);
+    }
+
+    // The readable name and members-only flag a PDF entry carries on its upload form, refused on a kind taking no PDF
+    private function pdfFields(Block $block, Media $media, ?string $name, ?bool $membersOnly): void
+    {
+        if (null === $name && null === $membersOnly) {
+            return;
+        }
+        if (!\in_array('application/pdf', $this->blockRegistry->getMediaTypes((string) $block->getKind()), true)) {
+            throw new ToolCallException('Only the files of a block taking PDFs have a name or are kept to members.');
+        }
+        if (null !== $name) {
+            $media->setName('' === trim($name) ? null : trim($name));
+        }
+        if (null !== $membersOnly) {
+            $media->setMembersOnly($membersOnly);
+        }
+    }
+
+    // A file of the block
+    private function ownedMedia(Block $block, int $id): Media
+    {
+        foreach ($block->getMedias() as $media) {
+            if ($id === $media->getId()) {
+                return $media;
+            }
+        }
+
+        throw new ToolCallException(sprintf('The block %d has no file %d: read ui_block_files.', (int) $block->getId(), $id));
+    }
+
+    // A file as the tools give it
+    /** @return array<string, mixed> */
+    private function describeFile(Media $media): array
+    {
+        $filename = $media->getUntranslated('filename');
+
+        return [
+            'id' => $media->getId(),
+            'position' => $media->getPosition(),
+            'file' => $filename,
+            'url' => null === $filename || '' === $filename ? null : $this->mediaUrl->getUrl($media),
+            'type' => $media->getMimeType(),
+            'size' => $media->getSize(),
+            'name' => $media->getName(),
+            'membersOnly' => $media->isMembersOnly(),
+        ];
+    }
+
     // The owner named, refused unless the account holds the role its screen asks, an administrator's for what publishes
     private function owner(string $ownerType, int $ownerId, bool $publishing = false): HasBlocksInterface
     {
@@ -405,10 +589,37 @@ class BlockTools
             'kind' => $block->getKind(),
             'position' => $block->getPosition(),
             'hidden' => $block->isHidden(),
+            'showFrom' => $block->getShowFrom()?->format(self::DATE_FORMAT),
+            'showUntil' => $block->getShowUntil()?->format(self::DATE_FORMAT),
             'data' => $block->getData(),
             'files' => $block->getMedias()->count(),
             'slots' => array_map($this->describe(...), self::sorted($block->getSlots())),
         ];
+    }
+
+    // The dates given to a block, one left out kept and an empty one taken off, the order of the two checked by the block's own constraint
+    private static function schedule(Block $block, ?string $showFrom, ?string $showUntil): void
+    {
+        if (null !== $showFrom) {
+            $block->setShowFrom(self::date($showFrom));
+        }
+        if (null !== $showUntil) {
+            $block->setShowUntil(self::date($showUntil));
+        }
+    }
+
+    // A moment written by the agent, in the site's time unless it names an offset, an empty one being none
+    private static function date(string $value): ?\DateTimeImmutable
+    {
+        if ('' === trim($value)) {
+            return null;
+        }
+
+        try {
+            return new \DateTimeImmutable($value)->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+        } catch (\Exception) {
+            throw new ToolCallException(sprintf('"%s" is not a date: write it as "2026-12-25 08:00".', $value));
+        }
     }
 
     // Blocks in their order

@@ -24,7 +24,10 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Attribute\AsTwigFunction;
+use Twig\Attribute\AsTwigTest;
 use Twig\Environment;
+
+use function Symfony\Component\Clock\now;
 
 class BlockExtension
 {
@@ -71,12 +74,19 @@ class BlockExtension
         $this->contentTranslator->defer(Translation::OWNER_BLOCK, $ids);
     }
 
+    // Whether a visitor sees the block now, neither set aside nor out of its dates - what every run of blocks filters on before grouping them (see components/Blocks/Blocks.html.twig), render_block() answering nothing for the rest
+    #[AsTwigTest('block_shown')]
+    public function isShown(Block $block): bool
+    {
+        return $block->isShownAt(now());
+    }
+
     // Every path goes through applyNonce, the early returns included, or an uncached block would leak the marker raw. $cacheKey/$cacheTags name the never-persisted blocks a caller builds itself (see CollectionRuntime). $priority marks the first block of a page's run, the likeliest LCP element, whose picture is fetched first
     #[AsTwigFunction('render_block', isSafe: ['html'])]
     public function renderBlock(Block $block, ?string $cacheKey = null, array $cacheTags = [], bool $priority = false): string
     {
-        // A block its editor set aside (see Block::$hidden) renders as nothing at all, wrappers included - the gate is here rather than in the callers, so a slot of a container and a page's own run are covered by the one check. Before the cache below and outside it, the same as the two wrappers: toggling the flag then changes the page with no entry to invalidate
-        if ($block->isHidden()) {
+        // A block its editor set aside (see Block::$hidden) or out of its dates renders as nothing at all, wrappers included - the gate is here rather than in the callers, so a slot of a container and a page's own run are covered by the one check. Before the cache below and outside it, the same as the two wrappers: toggling the flag or reaching a date then changes the page with no entry to invalidate, an entry holding it being one that expires at that date (see BlockCacheTagResolver::resolve())
+        if (!$this->isShown($block)) {
             return '';
         }
 
@@ -191,7 +201,8 @@ class BlockExtension
             $key . '_' . $locale,
             function (ItemInterface $item, bool &$save) use ($block, $cacheTags, $priority): string {
                 // The kind's own "cacheable", plus whatever its instance has to say about it and the tags that go with it - a container's slots included, its html holding theirs (see BlockCacheTagResolver). Null is the veto, and $save is how the contract says "render this one, store nothing"
-                $extraTags = $this->cacheTagResolver->resolve($block);
+                $nextSwitch = null;
+                $extraTags = $this->cacheTagResolver->resolve($block, $nextSwitch);
 
                 // Here rather than before the get(), for the very reason above: reading the translations of a container walks the same slot subtree resolve() just hydrated, and a page whose blocks are all cached would otherwise pay a query per container for a language it already holds rendered
                 $this->contentTranslator->preloadBlocks([$block]);
@@ -202,7 +213,8 @@ class BlockExtension
                     return $this->doRender($block, $priority);
                 }
 
-                $item->expiresAfter(null);
+                // Until a slot or a shared block it holds appears or goes, forever when none is dated - computed before rendering, so a date reached in between leaves a switch already past and an entry already expired, never one stored without it for good
+                $item->expiresAt($nextSwitch);
 
                 // No "block_{id}" for a transient block, which has none - what reaches its entry is the tags its caller declared instead
                 $own = null !== $block->getId() ? ['block_' . $block->getId()] : [];

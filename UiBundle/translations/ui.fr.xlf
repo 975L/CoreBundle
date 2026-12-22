@@ -1642,6 +1642,22 @@
                 <source>label.block_shared_block_description</source>
                 <target>Affiche un bloc écrit une seule fois dans « Blocs partagés » : le modifier là-bas le met à jour sur toutes les pages qui l'affichent.</target>
             </trans-unit>
+            <trans-unit id="O_eviKV">
+                <source>label.block_show_from</source>
+                <target>Afficher à partir du</target>
+            </trans-unit>
+            <trans-unit id="GceuOhK">
+                <source>label.block_show_from_help</source>
+                <target>Le bloc n'apparaît aux visiteurs qu'à partir de ce moment, à l'heure du site. Vide : tout de suite</target>
+            </trans-unit>
+            <trans-unit id="AsotJQd">
+                <source>label.block_show_until</source>
+                <target>Afficher jusqu'au</target>
+            </trans-unit>
+            <trans-unit id="M9besQm">
+                <source>label.block_show_until_help</source>
+                <target>Le bloc disparaît pour les visiteurs à ce moment, à l'heure du site. Vide : sans fin</target>
+            </trans-unit>
             <trans-unit id="qY3htPq">
                 <source>label.block_slider</source>
                 <target>Slider d'images/vidéos</target>

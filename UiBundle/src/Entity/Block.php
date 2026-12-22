@@ -50,6 +50,15 @@ class Block implements \Stringable
     #[ORM\Column(options: ['default' => false])]
     private bool $hidden = false;
 
+    // Rendered from this moment on, nothing before it - a block written ahead of its day (see isShownAt and BlockCacheTagResolver, whose entries expire at the next switch)
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $showFrom = null;
+
+    // Rendered until this moment, nothing from it on
+    #[ORM\Column(nullable: true)]
+    #[Assert\GreaterThan(propertyPath: 'showFrom', message: 'text.block_show_until_after_from')]
+    private ?\DateTimeImmutable $showUntil = null;
+
     #[ORM\OneToMany(mappedBy: 'block', targetEntity: Media::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     private Collection $medias;
@@ -169,6 +178,46 @@ class Block implements \Stringable
         $this->hidden = $hidden ?? false;
 
         return $this;
+    }
+
+    public function getShowFrom(): ?\DateTimeImmutable
+    {
+        return $this->showFrom;
+    }
+
+    public function setShowFrom(?\DateTimeImmutable $showFrom): self
+    {
+        $this->showFrom = $showFrom;
+
+        return $this;
+    }
+
+    public function getShowUntil(): ?\DateTimeImmutable
+    {
+        return $this->showUntil;
+    }
+
+    public function setShowUntil(?\DateTimeImmutable $showUntil): self
+    {
+        $this->showUntil = $showUntil;
+
+        return $this;
+    }
+
+    // Whether a visitor sees it at this moment: not set aside, and within its dates when it has some
+    public function isShownAt(\DateTimeInterface $at): bool
+    {
+        return !$this->hidden
+            && (null === $this->showFrom || $this->showFrom <= $at)
+            && (null === $this->showUntil || $at < $this->showUntil);
+    }
+
+    // The next of its dates after this moment, when it appears or goes, null once none is left to come
+    public function nextSwitchAfter(\DateTimeInterface $at): ?\DateTimeImmutable
+    {
+        $switches = array_filter([$this->showFrom, $this->showUntil], static fn (?\DateTimeImmutable $switch): bool => null !== $switch && $switch > $at);
+
+        return [] === $switches ? null : min($switches);
     }
 
     /** @return Collection<int, Media> */

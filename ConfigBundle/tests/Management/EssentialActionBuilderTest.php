@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Tests\Management;
 use c975L\ConfigBundle\Management\EssentialActionBuilder;
 use c975L\ConfigBundle\Management\EssentialActionProviderInterface;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\SecurityBundle\Security;
 
 class EssentialActionBuilderTest extends TestCase
 {
@@ -23,6 +24,15 @@ class EssentialActionBuilderTest extends TestCase
         $provider->method('getEssentialActions')->willReturn($actions);
 
         return $provider;
+    }
+
+    // Builds the builder under a user holding only the given roles
+    private function createBuilder(array $providers, array $grantedRoles = []): EssentialActionBuilder
+    {
+        $security = $this->createStub(Security::class);
+        $security->method('isGranted')->willReturnCallback(static fn (string $role) => \in_array($role, $grantedRoles, true));
+
+        return new EssentialActionBuilder($providers, $security);
     }
 
     private function createAction(string $slug, int $order, bool $isDone): array
@@ -45,7 +55,7 @@ class EssentialActionBuilderTest extends TestCase
             $this->createAction('first', 10, true),
             $this->createAction('second', 20, false),
         ]);
-        $builder = new EssentialActionBuilder([$providerA, $providerB]);
+        $builder = $this->createBuilder([$providerA, $providerB]);
 
         $actions = $builder->getActions();
 
@@ -59,15 +69,29 @@ class EssentialActionBuilderTest extends TestCase
             $this->createAction('b', 20, false),
             $this->createAction('c', 30, true),
         ]);
-        $builder = new EssentialActionBuilder([$provider]);
+        $builder = $this->createBuilder([$provider]);
 
         $this->assertSame(['done' => 2, 'total' => 3], $builder->getProgress());
     }
 
     public function testGetProgressWithNoProvidersIsZeroOfZero(): void
     {
-        $builder = new EssentialActionBuilder([]);
+        $builder = $this->createBuilder([]);
 
         $this->assertSame(['done' => 0, 'total' => 0], $builder->getProgress());
+    }
+
+    // A link to a screen the user cannot open is not drawn, and leaves the count with it - an action with no role is everyone's
+    public function testAnActionWhoseRoleIsNotGrantedIsLeftOut(): void
+    {
+        $provider = $this->createProvider([
+            $this->createAction('open', 10, false),
+            ['role' => 'ROLE_EDITOR'] + $this->createAction('editor', 20, true),
+            ['role' => 'ROLE_OTHER'] + $this->createAction('other', 30, true),
+        ]);
+        $builder = $this->createBuilder([$provider], ['ROLE_EDITOR']);
+
+        $this->assertSame(['open', 'editor'], array_column($builder->getActions(), 'slug'));
+        $this->assertSame(['done' => 1, 'total' => 2], $builder->getProgress());
     }
 }

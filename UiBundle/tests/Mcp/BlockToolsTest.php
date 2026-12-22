@@ -16,13 +16,16 @@ use c975L\UiBundle\Contract\BlockOwnerResolverInterface;
 use c975L\UiBundle\Contract\BlockOwnerScreenInterface;
 use c975L\UiBundle\Contract\HasBlocksInterface;
 use c975L\UiBundle\Entity\Block;
+use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\SharedBlock;
+use c975L\UiBundle\Mcp\BlockFileReceiver;
 use c975L\UiBundle\Mcp\BlockTools;
 use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
 use c975L\UiBundle\Service\ContentTranslator;
 use c975L\UiBundle\Service\VideoPosterImporter;
+use c975L\UiBundle\Twig\MediaUrlExtension;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\TestCase;
@@ -33,8 +36,10 @@ use Symfony\Component\Form\Extension\Csrf\CsrfExtension;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Forms;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\ConstraintViolation;
 use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\Validation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -94,6 +99,20 @@ class BlockToolsTest extends TestCase
         $this->assertStringContainsString('no block 9', $this->refusal(fn (): array => $this->tools()->edit('item', 1, 9, [])));
     }
 
+    // The dates a block is shown between, in the site's time: set on adding, kept by an edit naming none, taken off by an empty one, anything else than a date refused
+    public function testDates(): void
+    {
+        $added = $this->tools()->add('item', 1, 'text', ['title' => 'item-4'], showFrom: '2026-12-25 08:00');
+
+        $this->assertSame('2026-12-25 08:00', $added['showFrom']);
+        $this->assertNull($added['showUntil']);
+        $edited = $this->tools()->edit('item', 1, 2, showUntil: '2027-01-06 00:00');
+        $this->assertSame([null, '2027-01-06 00:00'], [$edited['showFrom'], $edited['showUntil']]);
+        $this->assertSame('2027-01-06 00:00', $this->tools()->edit('item', 1, 2, ['title' => 'item-5'])['showUntil']);
+        $this->assertNull($this->tools()->edit('item', 1, 2, showUntil: '')['showUntil']);
+        $this->assertStringContainsString('is not a date', $this->refusal(fn (): array => $this->tools()->edit('item', 1, 2, showFrom: 'christmas')));
+    }
+
     // A block moved into a container's slots then back to the top, a block holding no slots refused as a container
     public function testMove(): void
     {
@@ -119,14 +138,14 @@ class BlockToolsTest extends TestCase
         $this->assertSame(0, $this->blocks[2]->getPosition());
     }
 
-    // The tools named, those that write flagged, deleting the only destructive one
+    // The tools named, those that write flagged, replacing a file and deleting the destructive ones
     public function testTools(): void
     {
         $tools = iterator_to_array($this->tools()->getMcpTools(), false);
 
-        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_translation', 'ui_block_translate', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame([false, false, true, true, true, true, false, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
-        $this->assertSame(['ui_block_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
+        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_translation', 'ui_block_translate', 'ui_block_files', 'ui_block_file_add', 'ui_block_file_replace', 'ui_block_file_delete', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame([false, false, true, true, true, true, false, true, false, true, true, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
+        $this->assertSame(['ui_block_file_replace', 'ui_block_file_delete', 'ui_block_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
     }
 
     // An owner whose resolver tells no context is offered only the kinds offered everywhere
@@ -148,7 +167,8 @@ class BlockToolsTest extends TestCase
     {
         $kinds = $this->tools()->kinds('item', 1);
 
-        $this->assertSame(['text', 'video', 'columns'], array_column($kinds, 'kind'));
+        $this->assertSame(['text', 'video', 'columns', 'download', 'picture'], array_column($kinds, 'kind'));
+        $this->assertTrue($kinds[3]['needsFile']);
         $this->assertSame(['title' => 'text', 'subtitle' => 'text'], $kinds[0]['fields']);
     }
 
@@ -202,6 +222,74 @@ class BlockToolsTest extends TestCase
         $this->assertStringContainsString('takes a link', $this->refusal(static fn (): array => $tools->translate('item', 1, 2, 'en', ['src' => 'javascript://%0Aalert(1)'])));
     }
 
+    // A kind needing a file added with its first one, refused without it, its temporary upload removed once saved
+    public function testAddWithItsFile(): void
+    {
+        $added = $this->tools()->add('item', 1, 'download', ['title' => 'item-4'], file: self::pdf(), filename: 'catalog.pdf');
+
+        $this->assertSame(1, $added['files']);
+        $this->assertStringContainsString('needs a file', $this->refusal(fn (): array => $this->tools()->add('item', 1, 'download', ['title' => 'item-5'])));
+    }
+
+    // A file added, listed, replaced then deleted under the owner's role, the last one of a kind needing a file kept
+    public function testFileAddReplaceAndDelete(): void
+    {
+        $block = $this->fileBlock(4, 'download');
+        $tools = $this->tools();
+
+        $added = $tools->fileAdd('item', 1, 4, self::pdf(), 'catalog.pdf', 'Catalog', true);
+        $media = $block->getMedias()->first();
+        $this->assertInstanceOf(Media::class, $media);
+        $this->assertSame(['Catalog', 0], [$added['name'], $added['position']]);
+        $this->assertTrue($media->setFilename('catalog.pdf')->isMembersOnly());
+        $this->assertFileDoesNotExist($media->getFile()?->getPathname() ?? '');
+        new \ReflectionProperty(Media::class, 'id')->setValue($media, 10);
+        $this->assertSame([10], array_column($tools->files('item', 1, 4), 'id'));
+
+        $this->assertNull($tools->fileReplace('item', 1, 4, 10, self::pdf(), 'catalog-2.pdf', '')['name']);
+        $replacement = $media->getFile();
+        $this->assertInstanceOf(UploadedFile::class, $replacement);
+        $this->assertSame('catalog-2.pdf', $replacement->getClientOriginalName());
+        $this->assertStringContainsString('needs a file', $this->refusal(static fn (): array => $tools->fileDelete('item', 1, 4, 10)));
+
+        $block->addMedia($media);
+        $tools->fileAdd('item', 1, 4, self::pdf(), 'catalog-3.pdf');
+        $this->assertSame(['id' => 10], $tools->fileDelete('item', 1, 4, 10));
+        $this->assertCount(1, $block->getMedias());
+        $this->assertStringContainsString('no file 10', $this->refusal(static fn (): array => $tools->fileDelete('item', 1, 4, 10)));
+        $this->assertStringContainsString('may not compose', $this->refusal(fn (): array => $this->tools([])->files('item', 1, 4)));
+    }
+
+    // A file refused as its upload form refuses it: a type the kind does not take, no base64, a kind holding no file, a name on a kind taking no PDF
+    public function testFileRefusals(): void
+    {
+        $this->fileBlock(4, 'download');
+        $this->fileBlock(5, 'picture');
+        $tools = $this->tools();
+
+        $this->assertStringContainsString('mime type', $this->refusal(static fn (): array => $tools->fileAdd('item', 1, 4, base64_encode('item-1'), 'catalog.pdf')));
+        $this->assertStringContainsString('no valid base64', $this->refusal(static fn (): array => $tools->fileAdd('item', 1, 4, '%%%', 'catalog.pdf')));
+        $this->assertStringContainsString('holds no file', $this->refusal(static fn (): array => $tools->fileAdd('item', 1, 1, self::pdf(), 'catalog.pdf')));
+        $this->assertStringContainsString('taking PDFs', $this->refusal(static fn (): array => $tools->fileAdd('item', 1, 5, self::pdf(), 'catalog.pdf', 'Catalog')));
+    }
+
+    // A block of the kind given joined to the owner under the id given
+    private function fileBlock(int $id, string $kind): Block
+    {
+        $block = new Block()->setKind($kind)->setPosition($id - 1)->setData(['title' => 'item-' . $id]);
+        new \ReflectionProperty(Block::class, 'id')->setValue($block, $id);
+        $this->owner->addBlock($block);
+        $this->blocks[$id] = $block;
+
+        return $block;
+    }
+
+    // The smallest PDF its bytes are told by, in base64
+    private static function pdf(): string
+    {
+        return base64_encode("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
+    }
+
     // The tools for an account holding the role entries given, over an owner whose screen asks the role entry given
     /** @param list<string> $roles */
     private function tools(array $roles = ['site-role-editor', 'site-role-admin'], string $ownerRole = 'site-role-editor', ?BlockOwnerRegistry $ownerRegistry = null, ?ContentTranslator $contentTranslator = null, ?VideoPosterImporter $videoPosterImporter = null): BlockTools
@@ -211,11 +299,21 @@ class BlockToolsTest extends TestCase
         $security = $this->createStub(Security::class);
         $security->method('isGranted')->willReturnCallback(static fn (string $role): bool => \in_array(substr($role, 5), $roles, true));
         $validator = $this->createStub(ValidatorInterface::class);
-        $validator->method('validate')->willReturn(new ConstraintViolationList());
+        $validator->method('validate')->willReturnCallback(self::requiredMedia(...));
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('find')->willReturnCallback(fn (string $class, mixed $id): ?Block => $this->blocks[$id] ?? null);
 
-        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class), $videoPosterImporter);
+        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class), new BlockFileReceiver($this->blockRegistry(), Validation::createValidator()), $this->createStub(MediaUrlExtension::class), $videoPosterImporter);
+    }
+
+    // The one rule of the guard's validator these tests read: a kind needing a file refused without one, as RequiredMediaValidator does
+    private static function requiredMedia(mixed $value): ConstraintViolationList
+    {
+        if ($value instanceof Block && 'download' === $value->getKind() && $value->getMedias()->isEmpty()) {
+            return new ConstraintViolationList([new ConstraintViolation('This block needs a file.', null, [], $value, 'medias', null)]);
+        }
+
+        return new ConstraintViolationList();
     }
 
     // Owners of the type "item" whose screen asks the role entry given and offers the "page" context
@@ -251,7 +349,7 @@ class BlockToolsTest extends TestCase
         return $registry;
     }
 
-    // A text kind with a required title, the one word it translates, a container, and a navbar link offered in a navbar only
+    // A text kind with a required title, the one word it translates, a container, a navbar link offered in a navbar only, a kind needing a PDF and one taking images
     private function blockRegistry(): BlockRegistry
     {
         $registry = new BlockRegistry($this->createStub(TranslatorInterface::class));
@@ -259,6 +357,8 @@ class BlockToolsTest extends TestCase
         $registry->register('video', 'label.video', BlockToolsTextType::class, 'video.html.twig', translatable: ['src']);
         $registry->register('columns', 'label.columns', BlockToolsTextType::class, 'columns.html.twig', container: true);
         $registry->register('navbar_link', 'label.navbar_link', BlockToolsTextType::class, 'link.html.twig', contexts: [BlockRegistry::MENU_NAVBAR_CONTEXT]);
+        $registry->register('download', 'label.download', BlockToolsTextType::class, 'download.html.twig', mediaTypes: ['application/pdf'], mediaRequired: true);
+        $registry->register('picture', 'label.picture', BlockToolsTextType::class, 'picture.html.twig', mediaTypes: ['image/*']);
 
         return $registry;
     }

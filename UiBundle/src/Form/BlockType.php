@@ -29,6 +29,7 @@ use Symfony\Component\Form\Event\PreSetDataEvent;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -45,7 +46,7 @@ use Symfony\Component\Validator\Constraints\Count;
 class BlockType extends AbstractType
 {
     // "hero"'s pure-CSS crossfade slideshow only has :nth-child/[data-count] rules for up to this many images (see .hero__media--slideshow in sass/_page-sections.scss) - beyond it, extra images would silently collide with an earlier slide's animation timing instead of taking their own turn. The cap is shared with the "grid" mediaLayout, which has no timing to collide with: one number covering both is worth more than a validation branch reading a sibling field from inside this form's PRE_SUBMIT dance
-    private const int HERO_MEDIA_MAX = 9;
+    public const int HERO_MEDIA_MAX = 9;
 
     // Unmapped marker rendered beside a container's "slots" collection, and read back before anything is pruned: it is what tells "the editor removed the last slot" apart from "this form never carried the collection".
     // Outside the collection's own rows on purpose, so deleting every one of them leaves it standing
@@ -126,10 +127,10 @@ class BlockType extends AbstractType
             $this->addKindSubForms($event->getForm(), $kind, $block instanceof Block ? $block : null, $context, $translationLocale);
         }
 
-        // Added last (after "data", not statically at the top of buildForm) so it always renders below the kind-specific fields (e.g. MenuLinkType's "target") instead of between "kind" and "data"
-        // An entrance effect plays the same in every language: left off a language screen, where it would be offered per language and read from one
+        // Added last (after "data", not statically at the top of buildForm) so they always render below the kind-specific fields (e.g. MenuLinkType's "target") instead of between "kind" and "data"
+        // An entrance effect and the dates play the same in every language: left off a language screen, where they would be offered per language and read from one
         if (null === $translationLocale) {
-            $this->addAnimationField($event->getForm());
+            $this->addTrailingFields($event->getForm());
         }
     }
 
@@ -182,11 +183,11 @@ class BlockType extends AbstractType
 
         $this->applySubmittedContainer($event, $kind, $kindChanged, $translationLocale);
 
-        // "data" (and "medias"/"slots") were just (re)added above - move "animation" back below them, in case this is a brand new collection entry whose PRE_SET_DATA fired with no kind yet (so "animation" was added there before "data" ever existed)
-        // Left out of a language screen exactly as it was left out of the render, or the field would be declared with nothing submitted for it
+        // "data" (and "medias"/"slots") were just (re)added above - move "animation" and the dates back below them, in case this is a brand new collection entry whose PRE_SET_DATA fired with no kind yet (so they were added there before "data" ever existed)
+        // Left out of a language screen exactly as they were left out of the render, or the fields would be declared with nothing submitted for them
         if (null === $translationLocale) {
-            $event->getForm()->remove('animation');
-            $this->addAnimationField($event->getForm());
+            $event->getForm()->remove('animation')->remove('showFrom')->remove('showUntil');
+            $this->addTrailingFields($event->getForm());
         }
     }
 
@@ -672,11 +673,23 @@ class BlockType extends AbstractType
         ]);
     }
 
-    private function addAnimationField(FormInterface $form): void
+    // The settings every kind shares, under its own fields: its entrance effect, then the dates it is shown between. The dates in the site's time, read from a "datetime-local" input
+    private function addTrailingFields(FormInterface $form): void
     {
         $form->add('animation', AnimationChoiceType::class, [
             'row_attr' => ['data-animation-row' => ''],
         ]);
+
+        foreach (['showFrom' => 'label.block_show_from', 'showUntil' => 'label.block_show_until'] as $name => $label) {
+            $form->add($name, DateTimeType::class, [
+                'label' => $label,
+                'help' => $label . '_help',
+                'required' => false,
+                'widget' => 'single_text',
+                'input' => 'datetime_immutable',
+                'row_attr' => ['data-block-schedule-row' => ''],
+            ]);
+        }
     }
 
     private function addDataSubForm(FormInterface $form, string $kind, ?Block $block = null, ?string $translationLocale = null): void

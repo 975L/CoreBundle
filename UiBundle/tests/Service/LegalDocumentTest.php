@@ -102,6 +102,16 @@ class LegalDocumentTest extends TestCase
         $this->assertSame('2026-02-01', $this->documentDating([$hidden, $shown])->html('france/terms-of-sales', 'fr'));
     }
 
+    // A block out of its dates is not shown yet or any more: the text a customer reads is the next one
+    public function testABlockOutOfItsDatesIsNotTheDocument(): void
+    {
+        $ahead = $this->block(1, '2026-01-01')->setShowFrom(new \DateTimeImmutable('+1 day'));
+        $past = $this->block(2, '2026-02-01')->setShowUntil(new \DateTimeImmutable('-1 day'));
+        $shown = $this->block(3, '2026-03-01');
+
+        $this->assertSame('2026-03-01', $this->documentDating([$ahead, $past, $shown])->html('france/terms-of-sales', 'fr'));
+    }
+
     // The terms duplicated then the old copy put in the trash: the confirmations attach the page still published, not the oldest block
     public function testTheBlockOfAPublishedPageWinsOverAnOlderOneInTheTrash(): void
     {

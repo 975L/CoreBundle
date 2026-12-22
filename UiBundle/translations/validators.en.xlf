@@ -30,6 +30,10 @@
                 <source>label.url_scheme_not_allowed</source>
                 <target>This address is not accepted: use an http or https link, mailto, tel, or a path of this site.</target>
             </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>The end of display must come after its start.</target>
+            </trans-unit>
             <trans-unit id="57FGRQf">
                 <source>text.captcha_failed</source>
                 <target>Your submission could not be verified as human, please try again</target>

@@ -1852,7 +1852,7 @@ class MyEssentialActionProvider implements EssentialActionProviderInterface
 
 Make sure your bundle's `services.yaml` includes the `Management/` folder in its `src/` resource so the class is registered.
 
-`isDone` only drives the status icon (a checkmark once true) — the link itself is always shown, even once done. `order` decides the checklist's display order across every provider (low to high), unlike menus/alerts which sort alphabetically. `EssentialActionBuilder::getProgress()` (`{done, total}`) drives the panel's "X/Y configured" subtitle.
+`isDone` only drives the status icon (a checkmark once true) — the link itself is always shown, even once done. `order` decides the checklist's display order across every provider (low to high), unlike menus/alerts which sort alphabetically. `EssentialActionBuilder::getProgress()` (`{done, total}`) drives the panel's "X/Y configured" subtitle. The panel itself is shown to `site-role-admin`; an action leading to a stricter screen adds an optional `role` key (e.g. the `site-role-editor` value), and a user lacking it sees neither the link nor its share of the count.
 
 ## Contributing guided projects from other bundles
 

@@ -30,6 +30,10 @@
                 <source>label.url_scheme_not_allowed</source>
                 <target>Cette adresse n'est pas acceptée : utilisez un lien http ou https, mailto, tel, ou un chemin du site.</target>
             </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>La date de fin d'affichage doit suivre la date de début.</target>
+            </trans-unit>
             <trans-unit id="57FGRQf">
                 <source>text.captcha_failed</source>
                 <target>Votre envoi n'a pas pu être vérifié comme humain, veuillez réessayer</target>

@@ -24,12 +24,15 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
 
 class OwnedBlocksExtensionTest extends TestCase
 {
+    use ClockSensitiveTrait;
+
     private function owner(Block ...$blocks): HasBlocksInterface
     {
         $owner = $this->createStub(HasBlocksInterface::class);
@@ -151,6 +154,23 @@ class OwnedBlocksExtensionTest extends TestCase
 
         $extension = $this->extension($twig, new TagAwareAdapter(new ArrayAdapter()), editor: true, translator: $translator, blockRepository: $blockRepository);
         $extension->renderOwnedBlocks($owner);
+        $extension->renderOwnedBlocks($owner);
+    }
+
+    // A block coming in later is not in the run yet, and the run's entry expires at that moment so the block appears on time rather than at the next save
+    public function testTheRunExpiresWhenABlockComesIn(): void
+    {
+        $clock = self::mockTime('2026-12-22 10:00');
+        $twig = $this->createMock(Environment::class);
+        $twig->expects($this->exactly(2))->method('render')->willReturn('');
+
+        $extension = $this->extension($twig, new TagAwareAdapter(new ArrayAdapter(clock: $clock)));
+        $owner = $this->owner($this->block(7), $this->block(8)->setShowFrom(new \DateTimeImmutable('2026-12-22 11:00')));
+
+        $extension->renderOwnedBlocks($owner);
+        $clock->sleep(1800);
+        $extension->renderOwnedBlocks($owner);
+        $clock->sleep(1800);
         $extension->renderOwnedBlocks($owner);
     }
 

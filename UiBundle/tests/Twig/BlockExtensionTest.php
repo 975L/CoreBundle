@@ -25,6 +25,7 @@ use c975L\UiBundle\Service\CspNonceProvider;
 use c975L\UiBundle\Service\MediaTranslator;
 use c975L\UiBundle\Twig\BlockExtension;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -34,6 +35,8 @@ use Twig\Extension\AttributeExtension;
 
 class BlockExtensionTest extends TestCase
 {
+    use ClockSensitiveTrait;
+
     private function createBlock(string $kind, ?int $id = 1): Block
     {
         $block = new Block();
@@ -263,6 +266,55 @@ class BlockExtensionTest extends TestCase
         $extension = new BlockExtension($registry, $twig, $cache, new RequestStack([Request::create('/')]), new BlockCacheTagResolver($registry, new BlockCacheTagRegistry()), new BlockEditUrlRegistry(), $this->createStub(CspNonceProvider::class), new BlockRenderContext(), $this->createContentTranslator(), $this->createMediaTranslator());
 
         $this->assertSame('', $extension->renderBlock($block));
+    }
+
+    // Before its "show from" date a block renders nothing, the same way as a hidden one, the cache never reached
+    public function testRenderBlockReturnsEmptyStringBeforeItsShowFromDate(): void
+    {
+        self::mockTime('2026-12-22 10:00');
+        $block = $this->createBlock('text')->setShowFrom(new \DateTimeImmutable('2026-12-25 08:00'));
+
+        $twig = $this->createMock(Environment::class);
+        $twig->expects($this->never())->method('render');
+
+        $cache = $this->createMock(TagAwareCacheInterface::class);
+        $cache->expects($this->never())->method('get');
+
+        $registry = $this->createStub(BlockRegistry::class);
+        $extension = new BlockExtension($registry, $twig, $cache, new RequestStack([Request::create('/')]), new BlockCacheTagResolver($registry, new BlockCacheTagRegistry()), new BlockEditUrlRegistry(), $this->createStub(CspNonceProvider::class), new BlockRenderContext(), $this->createContentTranslator(), $this->createMediaTranslator());
+
+        $this->assertSame('', $extension->renderBlock($block));
+        $this->assertFalse($extension->isShown($block));
+    }
+
+    // A block shown until a date keeps its entry until that date only, so it disappears on time
+    public function testACachedBlockExpiresAtItsNextSwitch(): void
+    {
+        self::mockTime('2026-12-22 10:00');
+        $until = new \DateTimeImmutable('2026-12-31 00:00');
+        $block = $this->createBlock('article', 42)->setShowUntil($until);
+
+        $registry = $this->createStub(BlockRegistry::class);
+        $registry->method('has')->willReturn(true);
+        $registry->method('isCacheable')->willReturn(true);
+        $registry->method('getTemplate')->willReturn('article.html.twig');
+
+        $twig = $this->createStub(Environment::class);
+        $twig->method('render')->willReturn('<article></article>');
+
+        $item = $this->createMock(ItemInterface::class);
+        $item->expects($this->once())->method('expiresAt')->with($until);
+
+        $cache = $this->createStub(TagAwareCacheInterface::class);
+        $cache->method('get')->willReturnCallback(static function (string $key, callable $callback) use ($item): string {
+            $save = true;
+
+            return $callback($item, $save);
+        });
+
+        $extension = new BlockExtension($registry, $twig, $cache, new RequestStack([Request::create('/')]), new BlockCacheTagResolver($registry, new BlockCacheTagRegistry()), new BlockEditUrlRegistry(), $this->createStub(CspNonceProvider::class), new BlockRenderContext(), $this->createContentTranslator(), $this->createMediaTranslator());
+
+        $this->assertSame('<article></article>', $extension->renderBlock($block));
     }
 
     // A row outlives its own kind (a satellite bundle removed, a kind dropped): every registry lookup would throw "Unknown block" and 500 the whole page, so the block is skipped exactly like a kindless one

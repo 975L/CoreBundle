@@ -17,6 +17,8 @@ use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 use c975L\UiBundle\Twig\OwnedBlocksExtension;
 
+use function Symfony\Component\Clock\now;
+
 // The whole "can this block be cached, and under which tags" decision, in one place: BlockExtension only asks, and BlockCacheTagRegistry stays the dumb kind => resolver map the providers fill.
 // It exists because that decision stopped being a per-kind flag the day containers became cacheable: a container's entry holds its slots' rendered html inline, so it inherits both their tags and their right to be cached at all.
 class BlockCacheTagResolver
@@ -29,25 +31,28 @@ class BlockCacheTagResolver
     ) {
     }
 
-    /**
-     * Every extra cache tag this block's own entry has to carry, or null when it must not be cached at all.
-     *
-     * @return string[]|null
-     */
-    public function resolve(Block $block): ?array
+    // Every extra cache tag this block's own entry has to carry, or null when it must not be cached at all. $nextSwitch receives the earliest date ahead at which a block of that entry, itself, a slot or a shared one, appears or goes: the entry expires then, or the page would wait for an edit to show it (see Block::nextSwitchAfter())
+    /** @return string[]|null */
+    public function resolve(Block $block, ?\DateTimeImmutable &$nextSwitch = null): ?array
     {
-        return $this->resolveWithSeen($block, []);
+        return $this->resolveWithSeen($block, [], now(), $nextSwitch);
     }
 
+    // The earlier of two switches, either missing
+    public static function earliest(?\DateTimeImmutable $first, ?\DateTimeImmutable $second): ?\DateTimeImmutable
+    {
+        return null === $first || (null !== $second && $second < $first) ? $second : $first;
+    }
+
+    // The same, carrying the ids already met on the way down so a cycle cannot spin here forever
     /**
-     * The same, carrying the ids already met on the way down so a cycle cannot spin here forever.
-     *
      * @param array<int|string, true> $seen
      *
      * @return string[]|null
      */
-    private function resolveWithSeen(Block $block, array $seen): ?array
+    private function resolveWithSeen(Block $block, array $seen, \DateTimeImmutable $now, ?\DateTimeImmutable &$nextSwitch): ?array
     {
+        $nextSwitch = self::earliest($nextSwitch, $block->nextSwitchAfter($now));
         $kind = $block->getKind();
 
         if (null === $kind || !$this->registry->has($kind) || !$this->registry->isCacheable($kind)) {
@@ -57,14 +62,14 @@ class BlockCacheTagResolver
         $tags = $this->cacheTagRegistry->getExtraTags($block);
 
         if (null !== $tags && SharedBlock::POINTER_KIND === $kind) {
-            return $this->withSharedTags($block, $tags, $seen);
+            return $this->withSharedTags($block, $tags, $seen, $now, $nextSwitch);
         }
 
         if (null === $tags || !$this->registry->isContainer($kind)) {
             return $tags;
         }
 
-        return $this->withSlotTags($block, $tags, $seen);
+        return $this->withSlotTags($block, $tags, $seen, $now, $nextSwitch);
     }
 
     /**
@@ -75,7 +80,7 @@ class BlockCacheTagResolver
      *
      * @return string[]|null
      */
-    private function withSlotTags(Block $block, array $tags, array $seen): ?array
+    private function withSlotTags(Block $block, array $tags, array $seen, \DateTimeImmutable $now, ?\DateTimeImmutable &$nextSwitch): ?array
     {
         $id = $block->getId();
         if (null !== $id) {
@@ -96,7 +101,7 @@ class BlockCacheTagResolver
                 continue;
             }
 
-            $slotTags = $this->resolveWithSeen($slot, $seen);
+            $slotTags = $this->resolveWithSeen($slot, $seen, $now, $nextSwitch);
 
             // A slot still to be flushed has no id yet, so there would be no tag to reach its half of the container's html with
             if (null === $slotTags || null === $slotId) {
@@ -115,7 +120,7 @@ class BlockCacheTagResolver
      *
      * @return string[]|null
      */
-    private function withSharedTags(Block $block, array $tags, array $seen): ?array
+    private function withSharedTags(Block $block, array $tags, array $seen, \DateTimeImmutable $now, ?\DateTimeImmutable &$nextSwitch): ?array
     {
         if (null === $this->sharedBlockRepository) {
             return null;
@@ -138,13 +143,15 @@ class BlockCacheTagResolver
         $tags[] = OwnedBlocksExtension::ownerTag($sharedBlock);
 
         foreach ($sharedBlock->getBlocks() as $inner) {
+            // A block not shown puts nothing in the html but its own tag and, out of its dates, the moment it comes in
             $innerId = $inner->getId();
-            if ($inner->isHidden() && null !== $innerId) {
+            if (!$inner->isShownAt($now) && null !== $innerId) {
                 $tags[] = 'block_' . $innerId;
+                $nextSwitch = self::earliest($nextSwitch, $inner->nextSwitchAfter($now));
                 continue;
             }
 
-            $innerTags = $this->resolveWithSeen($inner, $seen);
+            $innerTags = $this->resolveWithSeen($inner, $seen, $now, $nextSwitch);
             if (null === $innerTags || null === $innerId) {
                 return null;
             }

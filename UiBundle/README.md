@@ -375,6 +375,14 @@ Nothing is written on click. The toggle drives the row's own `hidden` checkbox (
 
 Upgrading to a UiBundle version that introduces it adds a new `hidden` column to `site_block` - re-run "Run migrations" above after `composer update`.
 
+### Showing a block between two dates
+
+Every block form ends with two optional dates, **Show from** and **Show until**, in the site's time: a video that appears at its release time, a seasonal notice that goes away by itself. `Block::isShownAt()` answers for the hidden flag and both dates at once, and the `block_shown` Twig test reads it at the current time (`symfony/clock`): write `block is block_shown`, never `not block.hidden`, wherever a template filters blocks before rendering them. `BlockExtension::renderBlock()` stays the single gate, out of its dates a block renders as an empty string.
+
+No save happens when a date passes, so the render cache cannot rely on its tags alone: `BlockCacheTagResolver::resolve()` also hands back the closest date to come of the block and of everything its html holds (slots, a shared block's run), blocks out of their dates included, and the entry of `render_block()` and of `render_owned_blocks()` expires at that moment. A `BlockCacheTagProviderInterface` resolver rendering blocks it does not own (SiteBundle's `articles_slider`) declines to be cached while one of them waits for a date. The MCP tools `ui_block_add` and `ui_block_edit` take `showFrom` and `showUntil` (`"2026-12-25 08:00"`, empty to take a date off), `ui_blocks` lists them, and both travel through exports and copies.
+
+Upgrading to the UiBundle version that introduces them adds the `show_from` and `show_until` columns to `site_block` - re-run "Run migrations" above after `composer update`.
+
 ### Choosing a block's kind
 
 `assets/js/block-picker.js` puts a visual palette in front of each row's kind `<select>`: a grid of silhouettes and labels, grouped by the categories the select already carries, with a search box over the label, the description and the kind's own slug. It opens as a full-height sheet on a phone and as a centred dialog from a tablet up, so a page can be composed from the device it will mostly be read on. Adding a row opens it straight away (`block-collection.js`), the palette being what a new row has to answer.
@@ -3764,7 +3772,7 @@ The media library brings its tools to the site's MCP endpoint, `/api/mcp`, which
 
 The same provider joins the tools of the shared blocks (`Mcp\SharedBlockTools`) and the reviews (`Mcp\ReviewTools`) for `site-role-editor`, and those of the e-mail templates (`Mcp\EmailTemplateTools`) and the forms (`Mcp\FormTools`) for `site-role-admin`, each the role of its screen, checked with ConfigBundle's `McpGuard`. An agent reads them all and writes words and moderation decisions; creating, deleting, composing fields, markup, links, a form's action and what visitors sent stay a human's.
 
-The blocks of every owner a bundle declares — a page, a menu, a shared run, a book, a gallery, a product... — are composed by `Mcp\BlockTools` under the rules of the owner's own screen: its `BlockOwnerResolverInterface` implements `BlockOwnerScreenInterface` to tell the role that screen asks (`getBlockRoleKey()`) and the context its block picker is built with (`getBlockContext()`); a resolver telling nothing has its owners composed by `site-role-admin` only, in no context. A kind's data goes through the kind's own form type, so its fields, defaults and constraints apply as in the back office; a kind needing a file (`mediaRequired`) is refused, its file being uploaded on the back office. Showing, hiding and deleting a block also ask `site-role-admin`. A review never gives its author's address, a form never its action's settings.
+The blocks of every owner a bundle declares — a page, a menu, a shared run, a book, a gallery, a product... — are composed by `Mcp\BlockTools` under the rules of the owner's own screen: its `BlockOwnerResolverInterface` implements `BlockOwnerScreenInterface` to tell the role that screen asks (`getBlockRoleKey()`) and the context its block picker is built with (`getBlockContext()`); a resolver telling nothing has its owners composed by `site-role-admin` only, in no context. A kind's data goes through the kind's own form type, so its fields, defaults and constraints apply as in the back office; a block's files are sent in base64 under the same role, held to the types its kind accepts as `MediaUploadType` holds them (`MediaUploadType::fileConstraints()`) and to 10 MB (`Mcp\BlockFileReceiver::MAX_SIZE`), the upload form leaning on php.ini alone; a kind needing a file (`mediaRequired`) is given its first by `ui_block_add`. Showing, hiding and deleting a block also ask `site-role-admin`. A review never gives its author's address, a form never its action's settings.
 
 | Tool | Does |
 | --- | --- |
@@ -3786,12 +3794,16 @@ The blocks of every owner a bundle declares — a page, a menu, a shared run, a 
 | `ui_form_field_edit` | The `label` or `placeholder` given of a form `field`, the names derived again (`FormFieldNamer`) and the whole form validated, a formula losing its variable refused |
 | `ui_block_kinds` | The kinds the picker of an `ownerType`/`ownerId` offers (`BlockRegistry::isAllowedInContext()`), each with its label, description, category, the fields of its data form and their types, whether it holds slots and whether it needs a file |
 | `ui_blocks` | The blocks of an owner in their order, each with its kind, data, hidden flag, file count and slots |
-| `ui_block_add` | A block of a `kind` added with its `data` submitted through the kind's form, at a `position` or last, at the top or in the slots of a `container` block |
+| `ui_block_add` | A block of a `kind` added with its `data` submitted through the kind's form, at a `position` or last, at the top or in the slots of a `container` block, its first `file` in base64 named `filename` for a kind needing one |
 | `ui_block_edit` | Only the `data` fields given of a `block` changed, through its kind's form, a field of the kind its data lacks stored empty |
 | `ui_block_move` | A `block` moved to a `position`, at the top or into a `container`'s slots (`BlockRelocator`), the container refusing a kind its slot context does not take |
 | `ui_block_visibility` | Admin: a `block` shown or `hidden` |
 | `ui_block_translation` | The words of a `block` a translation covers (`title`, `cards.0.text`), each with its source and its text in `locale`, null where nobody wrote it |
 | `ui_block_translate` | Writes those words of a `block` in `locale`, a language of the site other than its default one, an empty text falling back on the source; a word the kind does not translate refused |
+| `ui_block_files` | The files of a `block` in their order, each with its id, stored file, url, type, size, readable name and members-only flag |
+| `ui_block_file_add` | A `file` in base64 named `filename` added last among a `block`'s files, a PDF taking a readable `name` (its stored file named after it) and `membersOnly`, the 9 images of a hero (`BlockType::HERO_MEDIA_MAX`) refusing a tenth |
+| `ui_block_file_replace` | A `media` of a `block` given a new `file`, the old one deleted by VichUploader, its `name` and `membersOnly` changed when given |
+| `ui_block_file_delete` | A `media` of a `block` deleted, the last one of a kind needing a file refused (`RequiredMedia`) |
 | `ui_block_delete` | Admin: a `block` deleted with its slots and files, the others closing up |
 | `ui_ai_answers` | The answers the AI search kept, the latest first, with their sources and hits (`Mcp\AiAnswerTools`) |
 | `ui_ai_answer_delete` | Admin: a kept answer deleted, the next visitor asking it having it written again |

@@ -565,6 +565,29 @@ class BlockTypeTest extends TestCase
         return $added;
     }
 
+    // The dates a block is shown between come under its own fields, marked for the guided project, and stay off a language screen like the entrance effect
+    public function testTheDatesAreOfferedOutsideALanguageScreenOnly(): void
+    {
+        foreach ([[null, true], ['es', false]] as [$locale, $offered]) {
+            $added = [];
+            $form = $this->createStub(FormInterface::class);
+            $form->method('add')->willReturnCallback(function (string $name, ?string $fieldType = null, array $fieldOptions = []) use (&$added, $form) {
+                $added[$name] = $fieldOptions;
+
+                return $form;
+            });
+
+            $type = new BlockType($this->createStub(BlockRegistry::class), $this->createRouter());
+            new \ReflectionMethod(BlockType::class, 'onPreSetData')->invoke($type, new PreSetDataEvent($form, null), null, $locale);
+
+            $this->assertSame($offered, isset($added['showFrom'], $added['showUntil']));
+            if ($offered) {
+                $this->assertSame(['data-block-schedule-row' => ''], $added['showUntil']['row_attr']);
+                $this->assertSame('datetime_immutable', $added['showFrom']['input']);
+            }
+        }
+    }
+
     // The same fields, in the language being written: what a language has to say, or the source text between brackets when it has said nothing yet - both the thing to translate and the mark of a field nobody has
     public function testTranslationModeOffersTheSourceTextBetweenBracketsUntilSomethingIsWritten(): void
     {

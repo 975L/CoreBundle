@@ -81,7 +81,9 @@ class BlockDataImporter
             ->setData($blockData['data'] ?? [])
             ->setAnimation($blockData['animation'] ?? null)
             // Absent from every archive written before the flag existed, and read as "visible" there - the same thing the column's own default says
-            ->setHidden($blockData['hidden'] ?? null);
+            ->setHidden($blockData['hidden'] ?? null)
+            ->setShowFrom(self::date($blockData['showFrom'] ?? null))
+            ->setShowUntil(self::date($blockData['showUntil'] ?? null));
 
         $this->addMedias($block, $blockData['medias'] ?? [], $filesDir);
 
@@ -213,5 +215,13 @@ class BlockDataImporter
         $ogImage = $this->buildMedia($mediaData, $filesDir)->markAsOgImage();
 
         return 0 === count($this->validator->validate($ogImage, new FixedIconFormat())) ? $ogImage : null;
+    }
+
+    // A date of an archive, which is outside input: anything but a date it can read is no date at all, and one it reads is put in the site's time, the column keeping no offset
+    private static function date(mixed $value): ?\DateTimeImmutable
+    {
+        $date = \is_string($value) ? \DateTimeImmutable::createFromFormat(\DATE_ATOM, $value) : false;
+
+        return false === $date ? null : $date->setTimezone(new \DateTimeZone(date_default_timezone_get()));
     }
 }
