@@ -236,7 +236,9 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
     box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
-.section-btn--primary:hover {
+// The visited state is repeated, else the theme's "a:visited:hover" outranks the class and paints the label in the link colour, unreadable on the button
+.section-btn--primary:hover,
+.section-btn--primary:visited:hover {
     background: var(--button-background-primary-dark);
     color: var(--button-color);
     text-decoration: none;
@@ -256,7 +258,8 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
 }
 
 // Else the theme's global "a:hover" wins, this class having no :hover of its own
-.section-btn--ghost:hover {
+.section-btn--ghost:hover,
+.section-btn--ghost:visited:hover {
     // Taking the accent its underline is drawn in: left the colour it rests in, the button gave the pointer no answer at all
     color: var(--section-accent, var(--primary-ink));
     text-decoration: none;
@@ -269,7 +272,8 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
 }
 
 // Same reason as .section-btn--ghost:hover above
-.section-btn--dark:hover {
+.section-btn--dark:hover,
+.section-btn--dark:visited:hover {
     color: var(--button-color);
     text-decoration: none;
 }

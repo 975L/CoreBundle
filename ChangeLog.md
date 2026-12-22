@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.124.1
+
+Section buttons keep their label colour on a visited link
+
+- `.section-btn--primary`, `--ghost` and `--dark`: hovering a visited link no longer paints the label in the link colour (22/12/2026)
+
 ## v1.124.0
 
 Block display dates and MCP tools for a block's files

@@ -3486,7 +3486,8 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-section,
   box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
-.section-btn--primary:hover {
+.section-btn--primary:hover,
+.section-btn--primary:visited:hover {
   background: var(--button-background-primary-dark);
   color: var(--button-color);
   text-decoration: none;
@@ -3504,7 +3505,8 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-section,
   outline-offset: 2px;
 }
 
-.section-btn--ghost:hover {
+.section-btn--ghost:hover,
+.section-btn--ghost:visited:hover {
   color: var(--section-accent, var(--primary-ink));
   text-decoration: none;
 }
@@ -3515,7 +3517,8 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-section,
   padding: 11px 20px;
 }
 
-.section-btn--dark:hover {
+.section-btn--dark:hover,
+.section-btn--dark:visited:hover {
   color: var(--button-color);
   text-decoration: none;
 }
