@@ -600,6 +600,28 @@ class MapBehaviourTest extends JsCase
         ], $fields);
     }
 
+    // Turbo changes the page's language without loading the library again: the names follow it at the next drawing
+    public function testOpenFreeMapFollowsALanguageChangedWithoutAReload(): void
+    {
+        $languages = $this->map(sprintf(
+            'const { default: driver } = await import("%s");
+             const style = { version: 8, layers: [{ id: "place", type: "symbol", layout: { "text-field": ["get", "name_en"] } }] };
+             const asked = [];
+             const maplibre = { Map: class { constructor(options) { asked.push(options.style.layers[0].layout["text-field"][1][1]); throw new Error("drawn"); } } };
+             const c = { pointsValue: [{ longitude: 6, latitude: 45 }], zoomValue: 11 };
+             const before = document.documentElement.lang;
+             for (const language of ["fr", "es-ES"]) {
+                 document.documentElement.lang = language;
+                 try { driver.draw(c, { maplibre, style }); } catch {}
+             }
+             document.documentElement.lang = before;
+             return asked;',
+            $this->url('assets/js/map-openfreemap.js')
+        ));
+
+        $this->assertSame(['name:fr', 'name:es'], $languages);
+    }
+
     // OpenFreeMap out of reach, or refused by the site's policy: the places are still on a map
     public function testOpenFreeMapOutOfReachIsDrawnByLeaflet(): void
     {

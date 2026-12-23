@@ -113,6 +113,16 @@ class WeasyPrintGeneratorTest extends TestCase
         $this->assertStringContainsString('content: "by Catalog";', $this->generator()->renderHtml('<p>x</p>', ['footer' => 'by {logo} Catalog']));
     }
 
+    // The line naming the site after the logo's marker leads to it, another one or a site without an address leading nowhere
+    public function testTheLineNamingTheSiteLeadsToIt(): void
+    {
+        $generator = $this->generator(siteUrl: 'https://catalog.example');
+
+        $this->assertStringContainsString('-weasy-link: url("https://catalog.example");', $generator->renderHtml('<p>x</p>', ['footer' => 'by {logo} Catalog']));
+        $this->assertStringNotContainsString('-weasy-link', $generator->renderHtml('<p>x</p>', ['footer' => 'Catalog']));
+        $this->assertStringNotContainsString('-weasy-link', $this->generator()->renderHtml('<p>x</p>', ['footer' => 'by {logo} Catalog']));
+    }
+
     // A quote or a tag in the text can neither close the CSS string nor the style element
     public function testTheFooterTextIsEscaped(): void
     {
@@ -143,10 +153,10 @@ class WeasyPrintGeneratorTest extends TestCase
         $this->assertTrue($this->generator('  ' . $this->binary . '  ')->isAvailable());
     }
 
-    private function generator(?string $binary = null, float $probeTimeout = 10, ?string $projectDir = null): WeasyPrintGenerator
+    private function generator(?string $binary = null, float $probeTimeout = 10, ?string $projectDir = null, string $siteUrl = ''): WeasyPrintGenerator
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn($binary ?? $this->binary);
+        $configService->method('get')->willReturnCallback(fn (string $key): string => 'site-url' === $key ? $siteUrl : $binary ?? $this->binary);
 
         return new WeasyPrintGenerator($this->createStub(Environment::class), $configService, $projectDir ?? sys_get_temp_dir(), $probeTimeout);
     }

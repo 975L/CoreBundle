@@ -2878,7 +2878,8 @@ $pdf = $this->pdfGenerator->render('@app/card.html.twig', ['card' => $card], ['p
 rather than a page - a card, a ticket, a label), `orientation`, `basePath` (the directory a relative image path
 is resolved against, `public/` by default), and `footer` (a line centred at the bottom of every page, `{page}` and
 `{pages}` replaced by the page number and count, `{logo}` by the site's logo - the `logo` graphic of the library -
-or by nothing on a site without one, drawn by both engines alike).
+or by nothing on a site without one). What follows `{logo}` leads to `site-url`: with Dompdf the logo and the text
+after it, with WeasyPrint the whole line, as its margin boxes hold one link at most.
 
 ### Two engines, and one setting that picks
 

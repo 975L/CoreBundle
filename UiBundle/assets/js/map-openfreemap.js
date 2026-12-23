@@ -62,7 +62,7 @@ async function loadMapLibre(settings) {
     ]);
     maplibre.setWorkerUrl(new URL(settings.maplibreWorker, document.baseURI).href);
 
-    return { maplibre, style: localize(style, document.documentElement.lang.split("-")[0].toLowerCase()) };
+    return { maplibre, style };
 }
 
 // The pin sits inside the element MapLibre is given and is never that element: the library writes its own transform there, which would undo the one turning the pin upright
@@ -102,7 +102,8 @@ export default {
         const zoom = c.zoomValue - ZOOM_OFFSET;
         const map = new maplibre.Map({
             container: c.canvasTarget,
-            style,
+            // Named at each drawing: Turbo changes the page's language while the library stays loaded
+            style: localize(style, document.documentElement.lang.split("-")[0].toLowerCase()),
             center: position(c.pointsValue[0]),
             zoom,
             dragRotate: false,

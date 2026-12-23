@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Tests\Service;
 
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use c975L\UiBundle\Service\DompdfGenerator;
 use PHPUnit\Framework\TestCase;
@@ -79,6 +80,18 @@ class DompdfGeneratorTest extends TestCase
         $this->assertStringContainsString('by Catalog', $this->text($this->generator()->renderHtml('<p>One</p>', ['footer' => 'by {logo} Catalog'])));
     }
 
+    // What follows the logo's marker leads to the site on every page, a footer without the marker, with nothing after it or a site without an address leading nowhere
+    public function testTheNameOfTheSiteLeadsToIt(): void
+    {
+        $html = '<p>One</p><p style="page-break-before: always">Two</p>';
+        $generator = $this->generator(siteUrl: 'https://catalog.example');
+
+        $this->assertSame(2, substr_count($generator->renderHtml($html, ['footer' => 'by {logo} Catalog']), '/URI (https://catalog.example)'));
+        $this->assertStringNotContainsString('/URI (', $generator->renderHtml($html, ['footer' => 'Catalog']));
+        $this->assertStringNotContainsString('/URI (', $generator->renderHtml($html, ['footer' => 'by {logo}']));
+        $this->assertStringNotContainsString('/URI (', $this->generator()->renderHtml($html, ['footer' => 'by {logo} Catalog']));
+    }
+
     // A document asking for no footer gets none
     public function testNoFooterIsDrawnUnlessAskedFor(): void
     {
@@ -99,8 +112,11 @@ class DompdfGeneratorTest extends TestCase
     }
 
     /** @param array<string, string> $templates */
-    private function generator(array $templates = []): DompdfGenerator
+    private function generator(array $templates = [], string $siteUrl = ''): DompdfGenerator
     {
-        return new DompdfGenerator(new Environment(new ArrayLoader($templates)), '/srv/site');
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnMap([['site-url', $siteUrl]]);
+
+        return new DompdfGenerator(new Environment(new ArrayLoader($templates)), $configService, '/srv/site');
     }
 }

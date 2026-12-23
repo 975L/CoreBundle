@@ -132,12 +132,15 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return sprintf('@page { size: %s; }', $size);
     }
 
-    // The footer as a bottom margin box, its {page} and {pages} turned into the CSS page counters, its {logo} into the site's logo
+    // The footer as a bottom margin box, its {page} and {pages} turned into the CSS page counters, its {logo} into the site's logo, the whole line then leading to the site as a margin box holds one link at most
     private function footerRule(?string $footer): string
     {
         if (null === $footer || '' === $footer) {
             return '';
         }
+
+        $url = null === PdfFooterLogo::split($footer) ? '' : trim((string) $this->configService->get('site-url'));
+        $link = '' === $url ? '' : sprintf(' -weasy-link: url(%s);', $this->cssString($url));
 
         // One logo at most, as Dompdf draws it
         $logo = PdfFooterLogo::find($this->projectDir);
@@ -148,7 +151,7 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
             PdfFooterLogo::MARKER => null === $logo ? '' : sprintf('" url(%s) "', $logo->dataUri(self::FOOTER_SIZE * PdfFooterLogo::HEIGHT)),
         ]);
 
-        return sprintf('@page { @bottom-center { content: %s; font-size: %spt; color: #555; } }', $content, self::FOOTER_SIZE);
+        return sprintf('@page { @bottom-center { content: %s; font-size: %spt; color: #555;%s } }', $content, self::FOOTER_SIZE, $link);
     }
 
     // A quoted CSS string, escaped so the text can neither close the string nor the style element

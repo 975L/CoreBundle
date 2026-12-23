@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Tests\Service;
 
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Service\DompdfGenerator;
 use c975L\UiBundle\Service\PdfFooterLogo;
 use c975L\UiBundle\Service\SvgRasterizer;
@@ -94,7 +95,7 @@ class PdfFooterLogoTest extends TestCase
     public function testDompdfDrawsTheLogoInTheFooter(): void
     {
         $this->writePng();
-        $generator = new DompdfGenerator(new Environment(new ArrayLoader()), $this->projectDir);
+        $generator = new DompdfGenerator(new Environment(new ArrayLoader()), $this->createStub(ConfigServiceInterface::class), $this->projectDir);
 
         $pdf = $generator->renderHtml('<p>One</p>', ['footer' => 'by {logo} Catalog']);
 

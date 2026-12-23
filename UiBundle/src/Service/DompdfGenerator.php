@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use Dompdf\Canvas;
 use Dompdf\Dompdf;
@@ -41,6 +42,7 @@ class DompdfGenerator implements PdfGeneratorInterface
 
     public function __construct(
         private readonly Environment $twig,
+        private readonly ConfigServiceInterface $configService,
         #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
     ) {
@@ -65,33 +67,39 @@ class DompdfGenerator implements PdfGeneratorInterface
         return (string) $dompdf->output();
     }
 
-    // Draws the footer line centred at the bottom of every page, once the page count is known, as this engine ignores the margin boxes of @page
+    // Draws the footer line centred at the bottom of every page, once the page count is known, as this engine ignores the margin boxes of @page, what follows {logo} leading to the site
     private function footer(Dompdf $dompdf, ?string $footer): void
     {
         if (null === $footer || '' === $footer) {
             return;
         }
 
-        $logo = PdfFooterLogo::find($this->projectDir);
-        if (null === $logo || null === PdfFooterLogo::split($footer)) {
-            [$logo, $footer] = [null, PdfFooterLogo::strip($footer)];
-        }
+        $signed = null !== PdfFooterLogo::split($footer);
+        $logo = $signed ? PdfFooterLogo::find($this->projectDir) : null;
+        $url = $signed ? trim((string) $this->configService->get('site-url')) : '';
 
-        $dompdf->getCanvas()->page_script(static function (int $page, int $pages, Canvas $canvas, FontMetrics $metrics) use ($footer, $logo): void {
+        $dompdf->getCanvas()->page_script(static function (int $page, int $pages, Canvas $canvas, FontMetrics $metrics) use ($footer, $logo, $url): void {
             $text = strtr($footer, ['{page}' => (string) $page, '{pages}' => (string) $pages]);
             [$before, $after] = PdfFooterLogo::split($text) ?? [$text, ''];
+            $after = null === $logo ? ltrim($after) : $after;
             $font = $metrics->getFont('Helvetica');
             $height = self::FOOTER_SIZE * PdfFooterLogo::HEIGHT;
             $logoWidth = $height * ($logo->ratio ?? 0);
             $beforeWidth = $metrics->getTextWidth($before, $font, self::FOOTER_SIZE);
-            $x = ($canvas->get_width() - $beforeWidth - $logoWidth - $metrics->getTextWidth($after, $font, self::FOOTER_SIZE)) / 2;
+            $signatureWidth = $logoWidth + $metrics->getTextWidth($after, $font, self::FOOTER_SIZE);
+            $x = ($canvas->get_width() - $beforeWidth - $signatureWidth) / 2;
             $y = $canvas->get_height() - self::FOOTER_BOTTOM;
 
-            $canvas->text($x, $y, $before, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
-            if (null !== $logo) {
+            if (null === $logo) {
+                $canvas->text($x, $y, $before . $after, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
+            } else {
                 // Centred on the line of text
+                $canvas->text($x, $y, $before, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
                 $canvas->image($logo->path, $x + $beforeWidth, $y + (self::FOOTER_SIZE - $height) / 2, $logoWidth, $height);
                 $canvas->text($x + $beforeWidth + $logoWidth, $y, $after, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
+            }
+            if ('' !== $url && 0 < $signatureWidth) {
+                $canvas->add_link($url, $x + $beforeWidth, $y + (self::FOOTER_SIZE - $height) / 2, $signatureWidth, $height);
             }
         });
     }

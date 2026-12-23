@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.126.2
+
+Site name of the PDF footers leading to the site
+
+- `PdfGeneratorInterface`: what follows `{logo}` in the `footer` leads to `site-url`, the whole line with WeasyPrint (23/12/2026)
+- `DompdfGenerator` takes `ConfigServiceInterface` (23/12/2026)
+- OpenFreeMap's places follow a language changed without a page reload (23/12/2026)
+
 ## v1.126.1
 
 OpenFreeMap names places in the page's language

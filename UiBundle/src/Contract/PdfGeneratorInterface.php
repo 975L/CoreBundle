@@ -36,7 +36,8 @@ interface PdfGeneratorInterface
      *                                      a relative image path is resolved against, defaulting to the
      *                                      site's public directory), 'footer' (a line centred at the bottom of
      *                                      every page, {page} and {pages} replaced by the page number and count,
-     *                                      {logo} by the site's logo, or by nothing when it has none)
+     *                                      {logo} by the site's logo, or by nothing when it has none, what
+     *                                      follows it leading to "site-url")
      */
     public function render(string $template, array $context = [], array $options = []): string;
 
