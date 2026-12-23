@@ -17,7 +17,7 @@ use Symfony\Component\Asset\Packages;
 class LeafletProvider implements MapProviderInterface
 {
     public function __construct(
-        private readonly Packages $packages,
+        protected readonly Packages $packages,
     ) {
     }
 

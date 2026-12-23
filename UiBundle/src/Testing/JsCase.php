@@ -433,7 +433,8 @@ abstract class JsCase extends TestCase
             'noSandbox' => true,
             'windowSize' => [1200, 900],
             // Chrome keeps a tab's shared memory under /dev/shm, and an image that sizes it small kills the tab instead of saying so
-            'customFlags' => ['--disable-dev-shm-usage'],
+            // WebGL drawn by the processor: a headless Chrome has no graphics card to give MapLibre
+            'customFlags' => ['--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
         ];
     }
 

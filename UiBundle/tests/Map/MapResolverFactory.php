@@ -13,18 +13,22 @@ namespace c975L\UiBundle\Tests\Map;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Map\GoogleMapsProvider;
 use c975L\UiBundle\Map\LeafletProvider;
+use c975L\UiBundle\Map\OpenFreeMapProvider;
 use c975L\UiBundle\Service\MapProviderResolver;
 use Symfony\Component\Asset\Package;
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy;
 
-// The resolver with the two shipped providers over the config given, as the container builds it
+// The resolver with the shipped providers over the config given, as the container builds it
 final class MapResolverFactory
 {
     public static function create(ConfigServiceInterface $configService): MapProviderResolver
     {
+        $packages = new Packages(new Package(new EmptyVersionStrategy()));
+
         return new MapProviderResolver($configService, [
-            new LeafletProvider(new Packages(new Package(new EmptyVersionStrategy()))),
+            new LeafletProvider($packages),
+            new OpenFreeMapProvider($packages),
             new GoogleMapsProvider($configService),
         ]);
     }

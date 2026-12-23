@@ -35,7 +35,8 @@ export default {
         L.tileLayer(c.settingsValue.tileUrl, { attribution: c.settingsValue.attribution }).addTo(map);
 
         // A divIcon and not Leaflet's default marker: the pin is drawn by sass/_map.scss, so it takes --ui-map-pin-color and follows the site's own palette rather than staying the library's blue. It also spares the two images only L.Icon.Default asks for, which the stylesheet never names and nothing therefore vendors (see config/vendor-assets.json)
-        const pin = L.divIcon({ className: "ui-map__pin", iconSize: [PIN_SIZE, PIN_SIZE], iconAnchor: [PIN_SIZE / 2, PIN_SIZE], popupAnchor: [0, -PIN_SIZE] });
+        // The pin sits inside the icon and is never the icon itself: Leaflet writes its own transform there, which would undo the one turning the pin upright
+        const pin = L.divIcon({ className: "", html: '<div class="ui-map__pin"></div>', iconSize: [PIN_SIZE, PIN_SIZE], iconAnchor: [PIN_SIZE / 2, PIN_SIZE], popupAnchor: [0, -PIN_SIZE] });
 
         // A point naming its own image is drawn with it, at the pin's size and anchored the same way, so a map mixing sorts of places reads as such; every other point keeps the pin above, shared by all of them
         const markers = c.pointsValue.map((point) => L

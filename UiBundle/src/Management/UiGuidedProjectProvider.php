@@ -549,7 +549,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // "ui-map-provider" picks who draws every map and contact block, Leaflet needing nothing more and Google its key - the site's policy having to name the provider's hosts, which the closing step only names
+    // "ui-map-provider" picks who draws every map and contact block, Leaflet and OpenFreeMap needing nothing more and Google its key - the site's policy having to name the provider's hosts, which the closing step only names
     private function mapSetupProject(): array
     {
         // The bar ConfigCrudController sets on its own index and edit, the "ui-map-*" entries being unrestricted

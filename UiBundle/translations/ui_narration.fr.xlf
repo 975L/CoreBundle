@@ -404,7 +404,7 @@
             </trans-unit>
             <trans-unit id="hYrdJ9r">
                 <source>narration.guided_step_ui_map_setup_open</source>
-                <target>Voici les réglages, ouverts sur le groupe Interface : « Fournisseur de cartes » choisit qui dessine les cartes, OpenStreetMap sans clé et Google avec la sienne.</target>
+                <target>Voici les réglages, ouverts sur le groupe Interface : « Fournisseur de cartes » choisit qui dessine les cartes, OpenStreetMap et OpenFreeMap sans clé, et Google avec la sienne.</target>
             </trans-unit>
             <trans-unit id="gwhoRPL">
                 <source>narration.guided_step_ui_map_setup_save</source>

@@ -188,7 +188,7 @@
             </trans-unit>
             <trans-unit id="ND.iLqC">
                 <source>description.ui_map_provider</source>
-                <target>El servicio que dibuja los mapas colocados por un bloque "Mapa". OpenStreetMap no necesita clave ni cuenta y no escribe ninguna cookie. Google necesita una clave de API, una cuenta de facturación, el consentimiento del visitante antes de dibujar el mapa y una Content-Security-Policy que nombre sus servidores: sin ello el mapa se queda en la lista de lugares, sin decir por qué.</target>
+                <target>El servicio que dibuja los mapas colocados por un bloque "Mapa". «leaflet» (OpenStreetMap) y «openfreemap» (OpenFreeMap, más nítido en todos los zooms) no necesitan clave ni cuenta y no escriben ninguna cookie. Google necesita una clave de API, una cuenta de facturación, el consentimiento del visitante antes de dibujar el mapa y una Content-Security-Policy que nombre sus servidores: sin ello el mapa se queda en la lista de lugares, sin decir por qué.</target>
             </trans-unit>
             <trans-unit id="z8AyzGD">
                 <source>description.ui_pdf_engine</source>

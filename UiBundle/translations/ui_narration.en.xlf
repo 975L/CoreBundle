@@ -404,7 +404,7 @@
             </trans-unit>
             <trans-unit id="hYrdJ9r">
                 <source>narration.guided_step_ui_map_setup_open</source>
-                <target>Here are the settings, opened on the Interface group: "Map provider" picks who draws the maps, OpenStreetMap needing no key and Google its own.</target>
+                <target>Here are the settings, opened on the Interface group: "Map provider" picks who draws the maps, OpenStreetMap and OpenFreeMap needing no key, and Google its own.</target>
             </trans-unit>
             <trans-unit id="gwhoRPL">
                 <source>narration.guided_step_ui_map_setup_save</source>

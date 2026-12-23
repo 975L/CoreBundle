@@ -14,6 +14,7 @@ export default [
             // Browser globals used across the c975L bundles, plus the third-party ones loaded by AssetMapper
             globals: {
                 AbortController: "readonly",
+                AbortSignal: "readonly",
                 caches: "readonly",
                 cancelAnimationFrame: "readonly",
                 clearInterval: "readonly",

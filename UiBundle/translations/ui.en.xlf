@@ -468,7 +468,7 @@
             </trans-unit>
             <trans-unit id="86POQt3">
                 <source>description.guided_step_ui_map_setup_open</source>
-                <target>"Map provider" picks who draws every map and contact block: OpenStreetMap through Leaflet, served by the site itself and needing no key, or Google Maps, which needs its API key.</target>
+                <target>"Map provider" picks who draws every map and contact block: OpenStreetMap through Leaflet or OpenFreeMap through MapLibre, both served by the site itself and needing no key, or Google Maps, which needs its API key.</target>
             </trans-unit>
             <trans-unit id="j4RKEml">
                 <source>description.guided_step_ui_map_setup_value</source>

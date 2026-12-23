@@ -404,7 +404,7 @@
             </trans-unit>
             <trans-unit id="hYrdJ9r">
                 <source>narration.guided_step_ui_map_setup_open</source>
-                <target>Estos son los ajustes, abiertos en el grupo Interfaz: «Proveedor de mapas» elige quién dibuja los mapas, OpenStreetMap sin clave y Google con la suya.</target>
+                <target>Estos son los ajustes, abiertos en el grupo Interfaz: «Proveedor de mapas» elige quién dibuja los mapas, OpenStreetMap y OpenFreeMap sin clave, y Google con la suya.</target>
             </trans-unit>
             <trans-unit id="gwhoRPL">
                 <source>narration.guided_step_ui_map_setup_save</source>

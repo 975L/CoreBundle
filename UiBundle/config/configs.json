@@ -711,6 +711,7 @@
         "kind": "choice",
         "choices": [
             "leaflet",
+            "openfreemap",
             "google"
         ],
         "group": "ui",

@@ -15,7 +15,7 @@
              data-ui-map-usable-value="{{ settings.usable ? 'true' : 'false' }}"
              {% if settings.usable %}
                  data-ui-map-provider-value="{{ settings.provider }}"
-                 {# What the provider's driver draws with (see MapProviderInterface::getSettings()): a tile server and this bundle's own copy of Leaflet, or a browser key #}
+                 {# What the provider's driver draws with (see MapProviderInterface::getSettings()): a tile server and this bundle's own copy of Leaflet or MapLibre, or a browser key #}
                  data-ui-map-settings-value="{{ settings.settings|json_encode }}"
                  data-ui-map-needs-consent-value="{{ settings.needsConsent ? 'true' : 'false' }}"
                  data-ui-map-zoom-value="{{ zoom|default(13) }}"

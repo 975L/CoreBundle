@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\MapProviderInterface;
 use c975L\UiBundle\Map\GoogleMapsProvider;
 use c975L\UiBundle\Map\LeafletProvider;
+use c975L\UiBundle\Map\OpenFreeMapProvider;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 // The map provider "ui-map-provider" names, whatever it is (see MapProviderInterface): what the map component, the contact links, the privacy policy and the CSP health check ask
@@ -45,7 +46,7 @@ class MapProviderResolver
     public static function shippedOrigins(): array
     {
         $origins = ['img' => [], 'script' => [], 'connect' => []];
-        foreach ([LeafletProvider::class, GoogleMapsProvider::class] as $provider) {
+        foreach ([LeafletProvider::class, OpenFreeMapProvider::class, GoogleMapsProvider::class] as $provider) {
             foreach ($provider::getOrigins() as $directive => $list) {
                 $origins[$directive] = array_values(array_unique([...$origins[$directive], ...$list]));
             }

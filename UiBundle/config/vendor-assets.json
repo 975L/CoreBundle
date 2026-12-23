@@ -25,6 +25,31 @@
         "sha256": null
     },
     {
+        "name": "maplibre-gl",
+        "version": "6.23.1",
+        "scope": "runtime",
+        "license": "BSD-3-Clause",
+        "home": "https://maplibre.org",
+        "marker": "maplibre-gl-js/blob/v%version%/",
+        "api": [
+            "setWorkerUrl",
+            "NavigationControl",
+            "LngLatBounds",
+            "setDOMContent",
+            "setPopup",
+            "togglePopup",
+            "fitBounds",
+            "easeTo",
+            "disableRotation"
+        ],
+        "files": {
+            "public/js/maplibre-gl.js": "https://unpkg.com/maplibre-gl@%version%/dist/maplibre-gl.mjs",
+            "public/js/maplibre-gl-worker.js": "https://unpkg.com/maplibre-gl@%version%/dist/maplibre-gl-worker.mjs",
+            "public/css/maplibre-gl.css": "https://unpkg.com/maplibre-gl@%version%/dist/maplibre-gl.css"
+        },
+        "sha256": null
+    },
+    {
         "name": "vanilla-cookieconsent",
         "version": "3.3.1",
         "scope": "runtime",

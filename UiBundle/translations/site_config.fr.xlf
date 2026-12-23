@@ -188,7 +188,7 @@
             </trans-unit>
             <trans-unit id="ND.iLqC">
                 <source>description.ui_map_provider</source>
-                <target>Le service qui affiche les cartes posées par un block "Carte". OpenStreetMap ne demande ni clé ni compte et ne dépose aucun cookie. Google demande une clé d'API, un compte de facturation, le consentement du visiteur avant d'afficher la carte, et une Content-Security-Policy qui nomme ses hôtes : sans cela la carte reste la liste des lieux, sans un mot pour dire pourquoi.</target>
+                <target>Le service qui affiche les cartes posées par un block "Carte". « leaflet » (OpenStreetMap) et « openfreemap » (OpenFreeMap, plus net à tous les zooms) ne demandent ni clé ni compte et ne déposent aucun cookie. Google demande une clé d'API, un compte de facturation, le consentement du visiteur avant d'afficher la carte, et une Content-Security-Policy qui nomme ses hôtes : sans cela la carte reste la liste des lieux, sans un mot pour dire pourquoi.</target>
             </trans-unit>
             <trans-unit id="z8AyzGD">
                 <source>description.ui_pdf_engine</source>

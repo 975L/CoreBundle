@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.126.0
+
+**OpenFreeMap** (optional): nothing changes on a site keeping `leaflet` or `google`. To switch, add `'%c975l_ui.map.connect_origins%'` to the policy's `connect-src`, beside `'%c975l_ui.map.img_origins%'` in `img-src` and `'self'` in `worker-src`, then set `ui-map-provider` to `openfreemap`. Until the policy allows it, the map is drawn by Leaflet.
+
 ## v1.124.0
 
 **Block display dates** (**needs db update**, `doctrine:migrations:diff` on each site): columns `show_from` and `show_until` on `site_block`, both nullable, nothing else to do. A site template filtering blocks with `not block.hidden` writes `block is block_shown` to also leave out a block out of its dates.

@@ -21,6 +21,7 @@ export function load(tag, attributes) {
 // Each map provider's browser side, by the slug its PHP provider answers (see MapProviderInterface): draw(controller) builds the map over the controller's canvas and points and answers it, blocks(uri) tells a Content-Security-Policy violation of its own
 const DRIVERS = {
     leaflet: () => import("./map-leaflet.js"),
+    openfreemap: () => import("./map-openfreemap.js"),
     google: () => import("./map-google.js"),
 };
 

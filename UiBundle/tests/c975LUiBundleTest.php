@@ -346,7 +346,7 @@ class c975LUiBundleTest extends TestCase
         // The tile server never reaches the script list: this bundle serves Leaflet itself, and a policy naming that host for scripts is the hole these three parameters exist to avoid
         $this->assertStringNotContainsString('openstreetmap', (string) $container->getParameter('c975l_ui.map.script_origins'));
         $this->assertSame('https://maps.googleapis.com', $container->getParameter('c975l_ui.map.script_origins'));
-        $this->assertSame('https://maps.googleapis.com', $container->getParameter('c975l_ui.map.connect_origins'));
+        $this->assertSame('https://tiles.openfreemap.org https://maps.googleapis.com', $container->getParameter('c975l_ui.map.connect_origins'));
     }
 
     // A bare extension, just enough for hasExtension() to answer true

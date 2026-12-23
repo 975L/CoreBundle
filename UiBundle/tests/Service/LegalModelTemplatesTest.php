@@ -197,6 +197,21 @@ class LegalModelTemplatesTest extends TestCase
         }
     }
 
+    // The paragraph is included with "ignore missing": one forgotten would leave the policy silent about where the maps come from
+    public function testOpenFreeMapIsNamedWithTheServerItFallsBackOn(): void
+    {
+        foreach (self::LOCALES as $locale) {
+            $html = $this->twig(map: ['provider' => 'openfreemap', 'usable' => true])->render(
+                sprintf('@c975LUi/models/france/privacy-policy.%s.html.twig', $locale),
+                ['latestUpdate' => '2026-01-01'],
+            );
+
+            $this->assertStringContainsString('data-legal-id="third-parties.openfreemap"', $html);
+            $this->assertStringContainsString('https://openfreemap.org/privacy/', $html);
+            $this->assertStringContainsString('https://osmfoundation.org/wiki/Privacy_Policy', $html);
+        }
+    }
+
     // What the site keeps of a device signing in by fingerprint is said as soon as it offers it, and never on a site that does not
     public function testThePasskeysAreDescribedOnlyWhereTheyAreOffered(): void
     {

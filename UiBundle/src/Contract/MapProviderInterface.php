@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// One map service the "map" block can draw with (Leaflet over OpenStreetMap and Google Maps ship with this bundle) - auto-tagged, so a site or a bundle adding one only implements it, adds its slug to the choices of "ui-map-provider" and its driver to assets/js/map.js. Deliberately not a symfony/ux-map renderer: that package builds one renderer out of a compile-time DSN, which a provider picked in the back-office and a key held in the database cannot reach
+// One map service the "map" block can draw with (Leaflet over OpenStreetMap, OpenFreeMap and Google Maps ship with this bundle) - auto-tagged, so a site or a bundle adding one only implements it, adds its slug to the choices of "ui-map-provider" and its driver to assets/js/map.js. Deliberately not a symfony/ux-map renderer: that package builds one renderer out of a compile-time DSN, which a provider picked in the back-office and a key held in the database cannot reach
 #[AutoconfigureTag('c975l.map_provider')]
 interface MapProviderInterface
 {

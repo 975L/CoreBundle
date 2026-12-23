@@ -2975,6 +2975,14 @@ img.white {
   font-size: 0.9em;
 }
 
+.ui-map .maplibregl-popup-content {
+  color: #333;
+}
+
+.ui-map .maplibregl-marker img {
+  display: block;
+}
+
 .ui-map__pin {
   width: 24px;
   height: 24px;
@@ -2982,7 +2990,7 @@ img.white {
   border: 2px solid #fff;
   border-radius: 50% 50% 50% 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  transform: rotate(-45deg);
+  transform: translateY(-5px) rotate(-45deg);
 }
 
 .ui-map__popup p {

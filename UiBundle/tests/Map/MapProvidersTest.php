@@ -58,6 +58,24 @@ class MapProvidersTest extends TestCase
         $this->assertSame(['apiKey' => 'key'], $this->resolver('google', 'key')->getProvider()?->getSettings());
     }
 
+    // Drawn by Leaflet wherever MapLibre cannot draw: the settings and the origins of both travel together
+    public function testOpenFreeMapCarriesItsStyleItsLibraryAndLeafletsOwn(): void
+    {
+        $provider = $this->resolver('openfreemap')->getProvider();
+        $settings = $provider?->getSettings() ?? [];
+
+        $this->assertSame('openfreemap', $provider?->getSlug());
+        $this->assertFalse($provider->needsConsent());
+        $this->assertTrue($provider->isUsable());
+        $this->assertSame('https://tiles.openfreemap.org/styles/liberty', $settings['style']);
+        $this->assertStringEndsWith('bundles/c975lui/js/maplibre-gl.js', (string) $settings['maplibreScript']);
+        $this->assertStringEndsWith('bundles/c975lui/js/maplibre-gl-worker.js', (string) $settings['maplibreWorker']);
+        $this->assertStringEndsWith('bundles/c975lui/css/maplibre-gl.css', (string) $settings['maplibreStylesheet']);
+        $this->assertSame([], array_diff_assoc($this->resolver('leaflet')->getProvider()?->getSettings() ?? [], $settings));
+        $this->assertSame(['img' => ['https://tile.openstreetmap.org'], 'script' => [], 'connect' => ['https://tiles.openfreemap.org']], $provider::getOrigins());
+        $this->assertStringStartsWith('https://www.openstreetmap.org/', $provider->getPlaceUrl('45.9', '6.1'));
+    }
+
     public function testEachProviderLinksToItsOwnMap(): void
     {
         $this->assertSame('https://www.openstreetmap.org/?mlat=45.9&mlon=6.1#map=16/45.9/6.1', $this->resolver('leaflet')->getProvider()?->getPlaceUrl('45.9', '6.1'));
@@ -65,14 +83,14 @@ class MapProvidersTest extends TestCase
         $this->assertSame('https://www.openstreetmap.org/search?query=1%20rue%20X', $this->resolver('leaflet')->getProvider()?->getSearchUrl('1 rue X'));
     }
 
-    // A tile server never reaches the script or the connect list: this bundle serves Leaflet itself
+    // A tile server never reaches the script list: this bundle serves Leaflet and MapLibre itself
     public function testTheShippedOriginsKeepEachDirectiveApart(): void
     {
         $origins = MapProviderResolver::shippedOrigins();
 
         $this->assertSame([...LeafletProvider::getOrigins()['img'], ...GoogleMapsProvider::getOrigins()['img']], $origins['img']);
         $this->assertSame(['https://maps.googleapis.com'], $origins['script']);
-        $this->assertSame(['https://maps.googleapis.com'], $origins['connect']);
+        $this->assertSame(['https://tiles.openfreemap.org', 'https://maps.googleapis.com'], $origins['connect']);
     }
 
     // The setting offers exactly the providers shipped
@@ -80,7 +98,8 @@ class MapProvidersTest extends TestCase
     {
         foreach (json_decode((string) file_get_contents(\dirname(__DIR__, 2) . '/config/configs.json'), true, 512, \JSON_THROW_ON_ERROR) as $entry) {
             if ('ui-map-provider' === $entry['slug']) {
-                $this->assertSame(['leaflet', 'google'], $entry['choices']);
+                $this->assertSame(['leaflet', 'openfreemap', 'google'], $entry['choices']);
+                $this->assertSame('leaflet', $entry['value']);
 
                 return;
             }

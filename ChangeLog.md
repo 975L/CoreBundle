@@ -1,5 +1,15 @@
 # ChangeLog
 
+## v1.126.0
+
+OpenFreeMap as a third map provider
+
+- `ui-map-provider`: `openfreemap` draws the maps with OpenFreeMap's vector tiles, no key nor cookie, and with Leaflet where it cannot; the default stays `leaflet` (23/12/2026)
+- MapLibre 6.23.1 served by the bundle (23/12/2026)
+- `c975l_ui.map.connect_origins` also holds `https://tiles.openfreemap.org`, for the `connect-src` of a site choosing it (23/12/2026)
+- Privacy policy model: paragraph on OpenFreeMap (23/12/2026)
+- Leaflet map: the pin stands upright on its tip (23/12/2026)
+
 ## v1.125.0
 
 Site logo in the footer of the PDFs

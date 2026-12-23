@@ -188,7 +188,7 @@
             </trans-unit>
             <trans-unit id="ND.iLqC">
                 <source>description.ui_map_provider</source>
-                <target>Which service draws the maps a "Map" block places on a page. OpenStreetMap needs no key, no account and writes no cookie. Google needs an API key, a billing account, the visitor's consent before the map is drawn, and a Content-Security-Policy naming its hosts: without them the map stays a list of places and nothing says why.</target>
+                <target>Which service draws the maps a "Map" block places on a page. "leaflet" (OpenStreetMap) and "openfreemap" (OpenFreeMap, sharper at every zoom) need no key, no account and write no cookie. Google needs an API key, a billing account, the visitor's consent before the map is drawn, and a Content-Security-Policy naming its hosts: without them the map stays a list of places and nothing says why.</target>
             </trans-unit>
             <trans-unit id="z8AyzGD">
                 <source>description.ui_pdf_engine</source>

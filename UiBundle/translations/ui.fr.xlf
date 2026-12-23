@@ -468,7 +468,7 @@
             </trans-unit>
             <trans-unit id="86POQt3">
                 <source>description.guided_step_ui_map_setup_open</source>
-                <target>« Fournisseur de cartes » choisit qui dessine chaque carte et chaque bloc de contact : OpenStreetMap par Leaflet, servi par le site lui-même et sans clé, ou Google Maps, qui demande sa clé d'API.</target>
+                <target>« Fournisseur de cartes » choisit qui dessine chaque carte et chaque bloc de contact : OpenStreetMap par Leaflet ou OpenFreeMap par MapLibre, servis par le site lui-même et sans clé, ou Google Maps, qui demande sa clé d'API.</target>
             </trans-unit>
             <trans-unit id="j4RKEml">
                 <source>description.guided_step_ui_map_setup_value</source>

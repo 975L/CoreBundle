@@ -48,6 +48,14 @@ class MapCspHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $check['status']);
     }
 
+    // OpenFreeMap's tiles are fetched by script, and Leaflet's stay needed for the browsers it falls back on
+    public function testASiteDrawingOverOpenFreeMapIsAskedForItsHostAndForTheFallback(): void
+    {
+        $check = $this->provider('openfreemap', "default-src 'self'")->runChecks()[0];
+
+        $this->assertSame(['img-src' => ['https://tile.openstreetmap.org'], 'connect-src' => ['https://tiles.openfreemap.org']], $check['details']['missing']);
+    }
+
     public function testAPolicyNamingEveryHostIsReportedWithoutAlarm(): void
     {
         $check = $this->provider('google', self::ALLOWED)->runChecks()[0];

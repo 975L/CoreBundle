@@ -102,6 +102,16 @@
     font-size: .9em;
 }
 
+// MapLibre leaves its popups the page's own colour, unreadable on their white ground in a dark palette
+.ui-map .maplibregl-popup-content {
+    color: #333;
+}
+
+// A point's own image standing on its tip: inline, it would leave the room of a line's descenders below it
+.ui-map .maplibregl-marker img {
+    display: block;
+}
+
 // The marker itself, drawn here rather than loaded: it takes the site's own palette through --ui-map-pin-color, where Leaflet's default pin is a fixed blue image (see assets/js/map.js)
 .ui-map__pin {
     width: 24px;
@@ -111,7 +121,8 @@
     // A circle closed into a point at the bottom left, then turned upright: the teardrop every map pin is
     border-radius: 50% 50% 50% 0;
     box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
-    transform: rotate(-45deg);
+    // Raised by what the turn pushes below the box, so the tip lands on the box's bottom edge, where every driver anchors it
+    transform: translateY(-5px) rotate(-45deg);
 }
 
 .ui-map__popup {

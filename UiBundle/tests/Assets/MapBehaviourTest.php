@@ -53,6 +53,12 @@ class MapBehaviourTest extends JsCase
     // Two places far enough apart that framing on them has to leave both ends
     private const string POINTS = '[{"label":"Annecy","latitude":45.8992,"longitude":6.1294,"text":"Le lac","url":"/annecy"},{"label":"Chamonix <script>","latitude":45.9237,"longitude":6.8694}]';
 
+    // The drawn map is waited for rather than timed: under load, the library loads after a fixed settle
+    private const string DRAWN = 'for (let i = 0; i < 80 && root.querySelectorAll(".ui-map__pin").length < 2; i++) { await new Promise((r) => setTimeout(r, 50)); } ';
+
+    // Which library drew the map
+    private const string ENGINE = 'return { maplibre: root.querySelector(".maplibregl-canvas") !== null, leaflet: root.querySelector(".leaflet-container") !== null };';
+
     // OpenStreetMap writes no cookie, so nothing is ever held back for it
     public function testAMapOverOpenStreetMapIsDrawnWithoutAskingAnything(): void
     {
@@ -539,6 +545,61 @@ class MapBehaviourTest extends JsCase
         $this->assertFalse($kept, 'The list was hidden although no picker was rendered to replace it.');
     }
 
+    // The engine is asserted on both sides: MapLibre silently replaced by Leaflet would pass every other test of this class
+    public function testOpenFreeMapIsDrawnByMapLibreWithTheSitesOwnPins(): void
+    {
+        $drawn = $this->map(
+            self::DRAWN . 'const pick = async (value) => { const select = root.querySelector("select"); select.value = value; select.dispatchEvent(new Event("change")); await new Promise((r) => setTimeout(r, 100)); };
+             const popups = () => [...root.querySelectorAll(".maplibregl-popup .ui-map__popup")].map((popup) => popup.firstChild.textContent);
+             const box = root.querySelector(".ui-map__canvas").getBoundingClientRect();
+             const inside = [...root.querySelectorAll(".maplibregl-marker")].filter((marker) => {
+                 const rect = marker.getBoundingClientRect();
+                 return rect.left >= box.left && rect.right <= box.right;
+             }).length;
+             await pick("0");
+             const first = popups();
+             await pick("1");
+             const second = popups();
+             await pick("");
+             return {
+                 maplibre: root.querySelector(".maplibregl-canvas") !== null,
+                 leaflet: root.querySelector(".leaflet-container") !== null,
+                 pins: root.querySelectorAll(".maplibregl-marker > .ui-map__pin").length,
+                 inside, first, second, back: popups(),
+             };',
+            ['provider' => 'openfreemap', 'select' => true]
+        );
+
+        $this->assertTrue($drawn['maplibre'], 'MapLibre never drew: the map fell back on Leaflet, or on the list of places.');
+        $this->assertFalse($drawn['leaflet']);
+        $this->assertSame(2, $drawn['pins'], 'The pin is the very element MapLibre moves, so its own transform is lost.');
+        $this->assertSame(2, $drawn['inside'], 'The map was not framed on all its places.');
+        $this->assertSame(['Annecy'], $drawn['first']);
+        $this->assertSame(['Chamonix <script>'], $drawn['second'], 'The popup of the place before stays open, or the label is read as markup.');
+        $this->assertSame([], $drawn['back'], 'Going back to every place leaves a popup open.');
+    }
+
+    // OpenFreeMap out of reach, or refused by the site's policy: the places are still on a map
+    public function testOpenFreeMapOutOfReachIsDrawnByLeaflet(): void
+    {
+        $this->assertSame(
+            ['maplibre' => false, 'leaflet' => true],
+            $this->map(self::DRAWN . self::ENGINE, ['provider' => 'openfreemap', 'fresh' => true, 'style' => 'http://127.0.0.1:1/style']),
+        );
+    }
+
+    // A browser without WebGL is not sent the library either
+    public function testABrowserWithoutWebGlIsDrawnByLeaflet(): void
+    {
+        $this->assertSame(
+            ['maplibre' => false, 'leaflet' => true],
+            $this->map(
+                'try { ' . self::DRAWN . self::ENGINE . ' } finally { HTMLCanvasElement.prototype.getContext = window.__getContext; }',
+                ['provider' => 'openfreemap', 'fresh' => true, 'head' => 'window.__getContext = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = () => null;'],
+            ),
+        );
+    }
+
     /**
      * The Google loader caught as it is appended, the head standing in for itself so nothing is ever fetched.
      */
@@ -587,6 +648,8 @@ class MapBehaviourTest extends JsCase
             'provider' => 'leaflet',
             'script' => $this->url('public/js/leaflet.js'),
             'needsConsent' => 'false',
+            // A style of one flat colour, carried by its own url: nothing is fetched from a tile server
+            'style' => 'data:application/json,' . rawurlencode('{"version":8,"sources":{},"layers":[{"id":"ground","type":"background"}]}'),
             'diagnostic' => false,
             'consent' => 'false',
             'head' => '',
@@ -630,6 +693,10 @@ class MapBehaviourTest extends JsCase
                     'tileUrl' => 'https://127.0.0.1:1/{z}/{x}/{y}.png',
                     'attribution' => 'OpenStreetMap',
                     'apiKey' => 'key',
+                    'style' => $options['style'],
+                    'maplibreScript' => $this->url('public/js/maplibre-gl.js'),
+                    'maplibreWorker' => $this->url('public/js/maplibre-gl-worker.js'),
+                    'maplibreStylesheet' => $this->url('public/css/maplibre-gl.css'),
                 ], \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES), \ENT_QUOTES),
                 $options['needsConsent'],
                 $options['usable'],

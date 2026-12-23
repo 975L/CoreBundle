@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Les bibliothèques tierces que UiBundle sert lui-même (Leaflet, vanilla-cookieconsent, canvas-confetti) : elles ne passent par aucun gestionnaire de paquets, donc rien ne dit tout seul qu'une version est sortie. Ce script le demande, et rapatrie celle qu'on lui nomme.
+# Les bibliothèques tierces que UiBundle sert lui-même (Leaflet, MapLibre, vanilla-cookieconsent, canvas-confetti) : elles ne passent par aucun gestionnaire de paquets, donc rien ne dit tout seul qu'une version est sortie. Ce script le demande, et rapatrie celle qu'on lui nomme.
 # Il n'a pas sa place dans un commit : il sort sur le réseau. Le bon moment est celui où les dépendances sont déjà montées (ComposerUpdate.sh). La cohérence entre le manifeste et les fichiers livrés, elle, est vérifiée hors-ligne par VendorAssetsTest, donc à chaque commit.
 #
 #   bin/vendor-assets.sh              → liste les versions livrées et celles publiées
