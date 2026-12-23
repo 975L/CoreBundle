@@ -6,6 +6,11 @@
                 "en": "Your maps can now be drawn with OpenFreeMap, sharper at every zoom, free and without any cookie: choose \"openfreemap\" as the map provider in your settings, its places being named in your site's language. On the other maps, the pin now points exactly at its place.",
                 "fr": "Vos cartes peuvent désormais être dessinées avec OpenFreeMap, plus nettes à tous les zooms, gratuites et sans cookie : choisissez « openfreemap » comme fournisseur de cartes dans vos réglages, ses lieux étant nommés dans la langue de votre site. Sur les autres cartes, l'épingle pointe désormais exactement son lieu.",
                 "es": "Sus mapas pueden dibujarse ahora con OpenFreeMap, más nítidos en todos los zooms, gratuitos y sin cookies: elija «openfreemap» como proveedor de mapas en sus ajustes, con sus lugares nombrados en el idioma de su sitio. En los demás mapas, la chincheta señala ahora exactamente su lugar."
+            },
+            {
+                "en": "The titles of your page sections now use the whole width available, instead of going to a second line while there was still room.",
+                "fr": "Les titres des sections de vos pages occupent désormais toute la largeur disponible, au lieu de passer à la ligne alors qu'il restait de la place.",
+                "es": "Los títulos de las secciones de sus páginas ocupan ahora todo el ancho disponible, en lugar de pasar a una segunda línea cuando aún quedaba espacio."
             }
         ]
     },

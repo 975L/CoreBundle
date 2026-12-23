@@ -66,14 +66,15 @@ $flat-next: '+ :is(#{$section-flats}), + :is(#{$block-wrappers}) > :is(#{$sectio
     // The room under a section's title, read from a token so that a page of short sections tightens it with its step
     margin: 0 0 var(--section-title-gap, 48px);
     color: var(--text);
-    // Same as the eyebrow above: inherited, an <h2> comes out centered inside a head wider than its own text - invisible where that head shrinks to fit (portfolio_grid), plain to see in the 640px .section-head
+    // Same as the eyebrow above: inherited, an <h2> comes out centered inside a head wider than its own text - invisible where that head shrinks to fit (portfolio_grid), plain to see in .section-head
     text-align: start;
     // The staircase the eyebrow and its title read as: the eyebrow holds the section's edge, the title starts one step in. A padding, not a margin: the box keeps the head's measure and the second line of a wrapped title lands on the same step as the first. Set --section-head-indent to 0 to line the two up again
     padding-inline-start: var(--section-head-indent, 32px);
 }
 
+// No measure by default: a title wraps when the section runs out of room, the 640px fallback being for the paragraphs that follow it
 .section-head {
-    max-width: var(--section-head-max-width, 640px);
+    max-width: var(--section-head-max-width, none);
 }
 
 // Cancels SiteBundle's page-wide "section { margin: 1em auto }", which parts two flats meant to touch
@@ -728,7 +729,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
 }
 
 /* ---- section_features ---- */
-// The optional sentence under the head, on the head's own measure, larger than body copy
+// The optional sentence under the head, on a paragraph's measure where the head takes the section's width, larger than body copy
 .section-lead {
     max-width: var(--section-head-max-width, 640px);
     margin: 0 0 24px;

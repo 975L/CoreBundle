@@ -62,6 +62,7 @@
     /* --blocks-group-gap: 0.5rem 1.5rem; */
 
     /* The measures of the section-level blocks */
+    /* The measure of a section's title and of the sentence under it - unset, the title takes the section's whole width and the sentence stops at 640px */
     /* --section-head-max-width: 640px; */
     /* The weight of a section's title, a call to action's, an expertise banner's and a video or audio block's included - point it at --font-title-weight for sections headed like the page title */
     /* --section-title-weight: 500; */

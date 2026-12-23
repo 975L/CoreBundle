@@ -3357,7 +3357,7 @@ img.white {
 }
 
 .section-head {
-  max-width: var(--section-head-max-width, 640px);
+  max-width: var(--section-head-max-width, none);
 }
 
 main :is(.blocks, .block-animation, .block-editable) > :is(.block-section,

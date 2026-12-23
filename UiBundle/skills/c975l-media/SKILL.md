@@ -101,8 +101,9 @@ with no `-highres` sibling hands the same file twice** — `Media` does not impl
 `VichMultiSizeImageInterface` — and the link is then announced `label.enlarge_image` rather than
 `label.see_high_resolution`, which would promise a resolution that is not coming.
 **A `highres` missing on disk** (checked with `asset_exists()`) is replaced by `src`, so the link never
-leads to a 404; `linkClass` adds a class to the `<a>`, and the click following a swipe or a long press
-on it is ignored. `<twig:c975LUi:Slider:Slider zoom="true">` hands each image to `Image:Zoom`, naming
+leads to a 404 — `:highresExists="true"` skips that check for a private file served by a route,
+which no public file answers for; `linkClass` adds a class to the `<a>`, and the click following a
+swipe or a long press on it is ignored. `<twig:c975LUi:Slider:Slider zoom="true">` hands each image to `Image:Zoom`, naming
 the `-highres.webp` of a `VichMultiSizeImageInterface` media and the stored file of any other one; an
 image already linking to `slide.url` keeps its link, and a caption stays outside the zoom's link.
 A carousel drawing its own items for the `slider` controller takes its arrows, play/pause and dots

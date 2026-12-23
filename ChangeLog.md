@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.126.4
+
+Section titles on the whole width of their section
+
+- `.section-head` no longer stops at 640px, `--section-head-max-width` still narrows it (23/12/2026)
+- README and `c975l-media` skill name `Image:Zoom`'s `highresExists`, for a high resolution served by a route (23/12/2026)
+
 ## v1.126.3
 
 Errors of the mobile app's API always in JSON
