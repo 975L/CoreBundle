@@ -66,6 +66,17 @@
         "description": "description.user_inactivity_notice_days"
     },
     {
+        "label": "label.user_inactivity_first_notice_days",
+        "slug": "user-inactivity-first-notice-days",
+        "sensitive": false,
+        "restricted": true,
+        "value": "90",
+        "kind": "int",
+        "group": "security",
+        "severity": null,
+        "description": "description.user_inactivity_first_notice_days"
+    },
+    {
         "label": "label.login_admin_code",
         "slug": "login-admin-code",
         "sensitive": false,

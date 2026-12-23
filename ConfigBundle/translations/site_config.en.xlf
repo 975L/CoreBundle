@@ -342,6 +342,10 @@
                 <source>description.user_inactivity_days</source>
                 <target>An account nobody logged in to for this many days is anonymized, as the GDPR asks not to keep personal data without a limit. The CNIL recommends about 3 years (1095). 0 keeps every account</target>
             </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>How many days before the anonymization the owner gets a first email, ahead of the last reminder. 0, or a number below the last reminder's, sends the last one alone</target>
+            </trans-unit>
             <trans-unit id="M4az4qw">
                 <source>description.user_inactivity_notice_days</source>
                 <target>How many days before the anonymization the owner is emailed an invitation to log in, which is enough to keep the account</target>
@@ -690,9 +694,13 @@
                 <source>label.user_inactivity_days</source>
                 <target>Days of inactivity before anonymization</target>
             </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>First reminder before anonymization (days)</target>
+            </trans-unit>
             <trans-unit id="Xk9c4BJ">
                 <source>label.user_inactivity_notice_days</source>
-                <target>Notice before anonymization (days)</target>
+                <target>Last reminder before anonymization (days)</target>
             </trans-unit>
             <trans-unit id="CPUCRXd">
                 <source>label.user_roles_available</source>

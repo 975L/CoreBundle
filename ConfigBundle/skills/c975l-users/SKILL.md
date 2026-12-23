@@ -240,11 +240,14 @@ button, driven by UiBundle's `ui-passkey` controller.
 
 `c975l:config:users-cleanup`, scheduled weekly by `ConfigMaintenanceTaskProvider`, acts only on a
 User implementing **`InactivityAwareInterface`** (the scaffolded one does). An account unused for
-`user-inactivity-days` minus `user-inactivity-notice-days` is emailed the `account_inactivity_notice`
-template; still unused at the end of the notice, it is **anonymized, never deleted**, so what refers to
-it stays for the accounting retention. A disabled account is anonymized without a notice. The app's
+`user-inactivity-days` is emailed the `account_inactivity_notice` template twice,
+`user-inactivity-first-notice-days` (90) then `user-inactivity-notice-days` (30) before the end; still
+unused, it is **anonymized, never deleted**, so what refers to it stays for the accounting retention.
+Before each of these, `UserInactivityEvent` lets a listener `keep()` the account (a running subscription)
+or `addConsequence()`, a translated sentence the email shows on what is erased with it. A disabled account is anonymized without a notice. The app's
 `anonymize()` blanks its own personal fields, and an app unlinking what a user owns listens to
-`UserAnonymizedEvent` (its `email` is the address held before `anonymize()`). `LastLoginSubscriber` restarts the clock on every login.
+`UserAnonymizedEvent` (its `email` is the address held before `anonymize()`). `LastLoginSubscriber` restarts the clock on every login, an app's call and a
+child's login (for the parent's account) included.
 
 A user deletes their own account at `/account/delete` (`config_account_delete`, fully authenticated,
 404 for a User without `InactivityAwareInterface`, 403 for a `ROLE_SUPER_ADMIN`): typing their email

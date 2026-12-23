@@ -11,6 +11,11 @@
                 "en": "The titles of your page sections now use the whole width available, instead of going to a second line while there was still room.",
                 "fr": "Les titres des sections de vos pages occupent désormais toute la largeur disponible, au lieu de passer à la ligne alors qu'il restait de la place.",
                 "es": "Los títulos de las secciones de sus páginas ocupan ahora todo el ancho disponible, en lugar de pasar a una segunda línea cuando aún quedaba espacio."
+            },
+            {
+                "en": "The privacy policy model now says how long deleted data stays in the backups, about 60 days, instead of announcing an archive of one year. Check that your own backups are not kept longer.",
+                "fr": "Le modèle de politique de confidentialité indique désormais combien de temps une donnée supprimée reste dans les sauvegardes, environ 60 jours, au lieu d'annoncer un archivage d'un an. Vérifiez que vos propres sauvegardes ne sont pas gardées plus longtemps.",
+                "es": "El modelo de política de privacidad indica ahora cuánto tiempo permanece un dato eliminado en las copias de seguridad, unos 60 días, en lugar de anunciar un archivo de un año. Compruebe que sus propias copias no se conservan más tiempo."
             }
         ]
     },

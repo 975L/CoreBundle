@@ -13,7 +13,6 @@ namespace c975L\ConfigBundle\Service;
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\Contract\UserInterface;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\QueryBuilder;
 
 // The inactive accounts c975l:config:users-cleanup acts on, queried on UserInterface which Doctrine resolves to the app's own User
 class InactiveUserFinder
@@ -41,39 +40,18 @@ class InactiveUserFinder
             ->execute();
     }
 
-    // The enabled accounts unused since the given date and not warned yet, a disabled one being unable to log in anyway
+    // The accounts not anonymized yet and unused since the given date, whatever their state: c975l:config:users-cleanup decides what each one gets
     /** @return list<InactivityAwareInterface> */
-    public function findToNotify(\DateTimeInterface $lastLoginBefore): array
-    {
-        return $this->active()
-            ->andWhere('u.lastLogin < :lastLoginBefore')
-            ->andWhere('u.isEnabled = true')
-            ->andWhere('u.inactivityNoticeSentAt IS NULL')
-            ->setParameter('lastLoginBefore', $lastLoginBefore)
-            ->getQuery()
-            ->getResult();
-    }
-
-    // The accounts unused since the given date and warned before the other one, or disabled and so never warned
-    /** @return list<InactivityAwareInterface> */
-    public function findToAnonymize(\DateTimeInterface $lastLoginBefore, \DateTimeInterface $noticeSentBefore): array
-    {
-        return $this->active()
-            ->andWhere('u.lastLogin < :lastLoginBefore')
-            ->andWhere('u.inactivityNoticeSentAt < :noticeSentBefore OR u.isEnabled = false')
-            ->setParameter('lastLoginBefore', $lastLoginBefore)
-            ->setParameter('noticeSentBefore', $noticeSentBefore)
-            ->getQuery()
-            ->getResult();
-    }
-
-    // Every account not anonymized yet, whatever its state
-    private function active(): QueryBuilder
+    public function findUnusedSince(\DateTimeInterface $date): array
     {
         return $this->entityManager->createQueryBuilder()
             ->select('u')
             ->from(UserInterface::class, 'u')
             ->where('u.email NOT LIKE :anonymized')
-            ->setParameter('anonymized', '%@' . InactivityAwareInterface::ANONYMIZED_DOMAIN);
+            ->andWhere('u.lastLogin < :date')
+            ->setParameter('anonymized', '%@' . InactivityAwareInterface::ANONYMIZED_DOMAIN)
+            ->setParameter('date', $date)
+            ->getQuery()
+            ->getResult();
     }
 }

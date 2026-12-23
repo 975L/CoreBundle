@@ -342,6 +342,10 @@
                 <source>description.user_inactivity_days</source>
                 <target>Un compte sans aucune connexion depuis ce nombre de jours est anonymisé, le RGPD demandant de ne pas conserver de données personnelles sans limite. La CNIL recommande environ 3 ans (1095). 0 conserve tous les comptes</target>
             </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Combien de jours avant l'anonymisation le titulaire reçoit un premier email, avant le dernier rappel. 0, ou un nombre inférieur au dernier rappel, n'envoie que ce dernier</target>
+            </trans-unit>
             <trans-unit id="M4az4qw">
                 <source>description.user_inactivity_notice_days</source>
                 <target>Combien de jours avant l'anonymisation le titulaire reçoit un email l'invitant à se connecter, ce qui suffit à conserver son compte</target>
@@ -690,9 +694,13 @@
                 <source>label.user_inactivity_days</source>
                 <target>Jours d'inactivité avant anonymisation</target>
             </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Premier rappel avant anonymisation (jours)</target>
+            </trans-unit>
             <trans-unit id="Xk9c4BJ">
                 <source>label.user_inactivity_notice_days</source>
-                <target>Préavis avant anonymisation (jours)</target>
+                <target>Dernier rappel avant anonymisation (jours)</target>
             </trans-unit>
             <trans-unit id="CPUCRXd">
                 <source>label.user_roles_available</source>

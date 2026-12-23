@@ -12,8 +12,10 @@ namespace c975L\ConfigBundle\Command;
 
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\Event\UserAnonymizedEvent;
+use c975L\ConfigBundle\Event\UserInactivityEvent;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\InactiveUserFinder;
+use c975L\ConfigBundle\Service\LastLoginRecorder;
 use c975L\UiBundle\Model\EmailSendRequest;
 use c975L\UiBundle\Service\EmailService;
 use c975L\UiBundle\Service\EmailTemplateRenderer;
@@ -28,17 +30,22 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Warns then anonymizes the accounts left unused (GDPR storage limitation), anonymized rather than deleted so the payments, invoices and credits referring to them stay for the accounting retention; "user-inactivity-days" at 0 disables it. Usage: php bin/console c975l:config:users-cleanup
+// Warns twice then anonymizes the accounts left unused (GDPR storage limitation), anonymized rather than deleted so the payments, invoices and credits referring to them stay for the accounting retention; "user-inactivity-days" at 0 disables it. Usage: php bin/console c975l:config:users-cleanup
 /**
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
 #[AsCommand(
     name: 'c975l:config:users-cleanup',
-    description: 'Warns then anonymizes the accounts left unused'
+    description: 'Warns twice then anonymizes the accounts left unused'
 )]
 class UsersCleanupCommand extends Command
 {
+    // What an unused account gets on a run
+    private const string FIRST_NOTICE = 'first_notice';
+    private const string FINAL_NOTICE = 'final_notice';
+    private const string ANONYMIZE = 'anonymize';
+
     // The admin-editable EmailTemplate of the notice, declared by UserFormSeeder
     public const string EMAIL_TEMPLATE = 'account_inactivity_notice';
 
@@ -49,6 +56,7 @@ class UsersCleanupCommand extends Command
         private readonly EntityManagerInterface $entityManager,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly InactiveUserFinder $inactiveUserFinder,
+        private readonly LastLoginRecorder $lastLoginRecorder,
         private readonly TranslatorInterface $translator,
         private readonly UrlGeneratorInterface $urlGenerator,
         #[Autowire(param: 'kernel.default_locale')]
@@ -85,35 +93,93 @@ class UsersCleanupCommand extends Command
 
         $this->inactiveUserFinder->startMissingClocks();
 
-        // Anonymizes the accounts warned long enough ago, before warning new ones so an account is never both in the same run
-        $anonymized = $this->inactiveUserFinder->findToAnonymize(new \DateTimeImmutable('-' . $days . ' days'), new \DateTimeImmutable('-' . $noticeDays . ' days'));
-        foreach ($anonymized as $user) {
-            $email = $user->getEmail();
-            $user->anonymize();
-            $this->eventDispatcher->dispatch(new UserAnonymizedEvent($user, $email));
+        // An earlier notice at 0, or not between the final one and the inactivity itself, leaves the final notice alone
+        $firstNoticeDays = (int) $this->configService->get('user-inactivity-first-notice-days');
+        if ($firstNoticeDays <= $noticeDays || $firstNoticeDays >= $days) {
+            $firstNoticeDays = $noticeDays;
         }
 
-        // Warns the accounts about to reach the limit, the date being written down only once the email has left
-        $notified = 0;
-        foreach ($this->inactiveUserFinder->findToNotify(new \DateTimeImmutable('-' . ($days - $noticeDays) . ' days')) as $user) {
-            if ($this->notify($user, $noticeDays)) {
-                $user->setInactivityNoticeSentAt(new \DateTimeImmutable());
-                ++$notified;
+        // Each account written down before the next one, an email already sent not being sent again should the run stop
+        $now = new \DateTimeImmutable();
+        $counts = [self::FIRST_NOTICE => 0, self::FINAL_NOTICE => 0, self::ANONYMIZE => 0];
+        foreach ($this->inactiveUserFinder->findUnusedSince($now->modify('-' . ($days - $firstNoticeDays) . ' days')) as $user) {
+            $step = $this->stepOf($user, $days, $noticeDays, $now);
+            if (null !== $step && $this->process($user, $step, $days, $noticeDays, $now)) {
+                ++$counts[$step];
             }
         }
 
-        $this->entityManager->flush();
-        $io->success(sprintf('%d account(s) warned, %d anonymized.', $notified, count($anonymized)));
+        $io->success(sprintf('%d account(s) warned, %d anonymized.', $counts[self::FIRST_NOTICE] + $counts[self::FINAL_NOTICE], $counts[self::ANONYMIZE]));
 
         return Command::SUCCESS;
     }
 
-    // Sends the notice, false when the template was deleted from the back-office or the email could not leave
-    private function notify(InactivityAwareInterface $user, int $noticeDays): bool
+    // What an account already past its first notice's date gets now: never anonymized before the final notice has run its whole length, a disabled one being unable to log in and so never warned
+    private function stepOf(InactivityAwareInterface $user, int $days, int $noticeDays, \DateTimeImmutable $now): ?string
+    {
+        $lastLogin = \DateTimeImmutable::createFromInterface($user->getLastLogin() ?? $now);
+        $isOver = $lastLogin->modify('+' . $days . ' days') < $now;
+        if (!$user->isEnabled()) {
+            return $isOver ? self::ANONYMIZE : null;
+        }
+
+        // A notice sent from that date on is the final one, an earlier one the first
+        $finalNoticeDate = $lastLogin->modify('+' . ($days - $noticeDays) . ' days');
+        $noticeSentAt = $user->getInactivityNoticeSentAt();
+        if (null !== $noticeSentAt && $noticeSentAt >= $finalNoticeDate) {
+            return $isOver && $noticeSentAt < $now->modify('-' . $noticeDays . ' days') ? self::ANONYMIZE : null;
+        }
+
+        if ($finalNoticeDate < $now) {
+            return self::FINAL_NOTICE;
+        }
+
+        return null === $noticeSentAt ? self::FIRST_NOTICE : null;
+    }
+
+    // Gives an account what its step says, unless a listener keeps it, false when nothing was done
+    private function process(InactivityAwareInterface $user, string $step, int $days, int $noticeDays, \DateTimeImmutable $now): bool
+    {
+        $event = new UserInactivityEvent($user);
+        $this->eventDispatcher->dispatch($event);
+        if ($event->isKept()) {
+            $this->lastLoginRecorder->record($user);
+
+            return false;
+        }
+
+        if (self::ANONYMIZE === $step) {
+            $email = $user->getEmail();
+            $user->anonymize();
+            $this->eventDispatcher->dispatch(new UserAnonymizedEvent($user, $email));
+            $this->entityManager->flush();
+
+            return true;
+        }
+
+        // The date the account is really anonymized at the earliest, later than the limit when the final notice is late
+        $deadline = max(
+            \DateTimeImmutable::createFromInterface($user->getLastLogin() ?? $now)->modify('+' . $days . ' days'),
+            $now->modify('+' . $noticeDays . ' days'),
+        );
+        if (!$this->notify($user, $step, $deadline, $event->getConsequences())) {
+            return false;
+        }
+
+        // Written down only once the email has left
+        $user->setInactivityNoticeSentAt($now);
+        $this->entityManager->flush();
+
+        return true;
+    }
+
+    // Sends a notice, false when the template was deleted from the back-office or the email could not leave. The consequences go with the deadline, a variable the template already stored on every site holds
+    /** @param list<string> $consequences */
+    private function notify(InactivityAwareInterface $user, string $step, \DateTimeImmutable $deadline, array $consequences): bool
     {
         $html = $this->emailTemplateRenderer->renderNamed(self::EMAIL_TEMPLATE, [
             'login_url' => rtrim((string) $this->configService->get('site-url'), '/') . $this->urlGenerator->generate('app_login'),
-            'deadline' => $this->translator->trans('text.account_inactivity_deadline', ['%date%' => new \DateTime('+' . $noticeDays . ' days')->format('d/m/Y')], 'config', $this->locale),
+            'deadline' => implode(' ', [$this->translator->trans('text.account_inactivity_deadline', ['%date%' => $deadline->format('d/m/Y')], 'config', $this->locale), ...$consequences]),
         ], $this->locale);
 
         if (null === $html || null === $user->getEmail()) {
@@ -121,7 +187,7 @@ class UsersCleanupCommand extends Command
         }
 
         return $this->emailService->send(new EmailSendRequest(
-            subject: $this->translator->trans('label.account_inactivity_subject', [], 'config', $this->locale),
+            subject: $this->translator->trans(self::FINAL_NOTICE === $step ? 'label.account_inactivity_final_subject' : 'label.account_inactivity_subject', [], 'config', $this->locale),
             context: [],
             html: $html,
             to: $user->getEmail(),

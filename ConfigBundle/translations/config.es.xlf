@@ -966,6 +966,10 @@
                 <source>label.account_inactivity_button</source>
                 <target>Conectarme</target>
             </trans-unit>
+            <trans-unit id="9c37rQo">
+                <source>label.account_inactivity_final_subject</source>
+                <target>Último recordatorio: su cuenta será anonimizada</target>
+            </trans-unit>
             <trans-unit id="a34wyD.">
                 <source>label.account_inactivity_heading</source>
                 <target>Su cuenta no se ha utilizado desde hace mucho tiempo</target>

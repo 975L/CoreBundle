@@ -2672,9 +2672,19 @@ Declared by `ConfigMaintenanceTaskProvider`, so it runs nightly with nothing to 
 
 ## Inactive accounts
 
-`c975l:config:users-cleanup` warns then anonymizes the accounts left unused, the GDPR asking not to keep personal data without a limit. An account nobody logged in to for `user-inactivity-days` minus `user-inactivity-notice-days` (1095 and 30 by default, both `restricted`) is emailed the `account_inactivity_notice` template, editable from the back-office; one still unused once the notice is over is anonymized. A disabled account (banned, or never confirmed) cannot log in, so it is anonymized without being warned. `user-inactivity-days` at `0` keeps every account, and a notice not shorter than the inactivity stops the run with an error.
+`c975l:config:users-cleanup` warns then anonymizes the accounts left unused, the GDPR asking not to keep personal data without a limit. An account unused for `user-inactivity-days` (1095 by default) is anonymized, its owner being emailed the `account_inactivity_notice` template, editable from the back-office, `user-inactivity-first-notice-days` (90) then `user-inactivity-notice-days` (30) before, the last one under its own subject. All three are `restricted`. The account is never anonymized before the last reminder has run its whole length, and a first reminder at `0`, or not between the last one and the inactivity itself, leaves the last one alone. A disabled account (banned, or never confirmed) cannot log in, so it is anonymized without being warned. `user-inactivity-days` at `0` keeps every account, and a notice not shorter than the inactivity stops the run with an error.
 
-**Anonymized, not deleted**: the payments, invoices and credits referring to the account stay for the accounting retention, the row keeping nothing that identifies a person. `UserAnonymizedEvent` is dispatched for each one, for an app unlinking what its users own, its `email` carrying the address held before anonymization for data keyed by email. The scaffold's `ResetPasswordRequestAnonymizedListener` deletes the account's pending password resets there, the row staying so the `ON DELETE CASCADE` of `ResetPasswordRequest.user` never runs for it. Logging in restarts the clock (`LastLoginSubscriber`), and an account created before the clock existed gets the whole period from the first run.
+**Keeping an account, or naming what goes with it**: `UserInactivityEvent` is dispatched before each reminder and before the anonymization. A listener calls `keep()` for an account still in use another way (a running subscription...), whose clock then restarts, or `addConsequence()` with a translated sentence on what is erased with the account, added to the email's `{{ deadline }}`:
+
+```php
+#[AsEventListener]
+public function onUserInactivity(UserInactivityEvent $event): void
+{
+    $event->addConsequence($this->translator->trans('text.catalog_erased_with_account'));
+}
+```
+
+**Anonymized, not deleted**: the payments, invoices and credits referring to the account stay for the accounting retention, the row keeping nothing that identifies a person. `UserAnonymizedEvent` is dispatched for each one, for an app unlinking what its users own, its `email` carrying the address held before anonymization for data keyed by email. The scaffold's `ResetPasswordRequestAnonymizedListener` deletes the account's pending password resets there, the row staying so the `ON DELETE CASCADE` of `ResetPasswordRequest.user` never runs for it. Logging in restarts the clock (`LastLoginSubscriber`), as does each call of the mobile app and a child's login, which counts for the account holding the profile, and an account created before the clock existed gets the whole period from the first run.
 
 It acts on a `User` implementing `InactivityAwareInterface`, which the scaffolded one does; an older one is left alone until it does (see `UPGRADE.md`). Declared by `ConfigMaintenanceTaskProvider`, weekly.
 

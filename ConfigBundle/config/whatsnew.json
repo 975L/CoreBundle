@@ -11,6 +11,11 @@
                 "en": "The site's links can open in its iPhone app: name their addresses in \"Addresses opened by the iPhone app\" (Configuration, Security).",
                 "fr": "Les liens du site peuvent s'ouvrir dans son application iPhone : indiquez leurs adresses dans « Adresses ouvertes par l'application iPhone » (Configuration, Sécurité).",
                 "es": "Los enlaces del sitio pueden abrirse en su aplicación para iPhone: indique sus direcciones en «Direcciones abiertas por la aplicación para iPhone» (Configuración, Seguridad)."
+            },
+            {
+                "en": "Unused accounts: their owner now gets two reminders, 90 then 30 days before the anonymization, naming what is erased with the account. The first one is set in \"First reminder before anonymization (days)\" (Configuration, Security). A child's sign-in keeps the parent's account.",
+                "fr": "Comptes inutilisés : leur titulaire reçoit désormais deux rappels, 90 puis 30 jours avant l'anonymisation, qui nomment ce qui est effacé avec le compte. Le premier se règle dans « Premier rappel avant anonymisation (jours) » (Configuration, Sécurité). La connexion d'un enfant conserve le compte de son parent.",
+                "es": "Cuentas sin uso: su titular recibe ahora dos recordatorios, 90 y 30 días antes de la anonimización, que indican lo que se borra con la cuenta. El primero se ajusta en «Primer recordatorio antes de la anonimización (días)» (Configuración, Seguridad). La conexión de un niño conserva la cuenta de su padre o madre."
             }
         ]
     },

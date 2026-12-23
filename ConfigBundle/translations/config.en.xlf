@@ -966,6 +966,10 @@
                 <source>label.account_inactivity_button</source>
                 <target>Log in</target>
             </trans-unit>
+            <trans-unit id="9c37rQo">
+                <source>label.account_inactivity_final_subject</source>
+                <target>Last reminder: your account will be anonymized</target>
+            </trans-unit>
             <trans-unit id="a34wyD.">
                 <source>label.account_inactivity_heading</source>
                 <target>Your account has not been used for a long time</target>

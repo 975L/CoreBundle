@@ -1,5 +1,15 @@
 # ChangeLog
 
+## v1.127.0
+
+Two reminders before an unused account is anonymized
+
+- `c975l:config:users-cleanup` warns twice, `user-inactivity-first-notice-days` (new, 90) then `user-inactivity-notice-days` (30) before the anonymization (23/12/2026)
+- New `UserInactivityEvent`, dispatched before a notice and before the anonymization: a listener keeps the account, or names in the email what is erased with it (23/12/2026)
+- A child's login, on the site or in the app, restarts the inactivity clock of the parent's account (23/12/2026)
+- `InactiveUserFinder::findUnusedSince()` replaces `findToNotify()` and `findToAnonymize()` (23/12/2026)
+- Privacy policy model: deleted data said to stay about 60 days in the backups, no longer archived for one year (23/12/2026)
+
 ## v1.126.4
 
 Section titles on the whole width of their section

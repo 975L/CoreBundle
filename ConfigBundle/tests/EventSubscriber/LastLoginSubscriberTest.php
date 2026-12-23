@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\Tests\EventSubscriber;
 
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
+use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\EventSubscriber\LastLoginSubscriber;
 use c975L\ConfigBundle\Service\LastLoginRecorder;
 use Doctrine\ORM\EntityManagerInterface;
@@ -35,6 +36,16 @@ class LastLoginSubscriberTest extends TestCase
         $entityManager->expects($this->once())->method('flush');
 
         new LastLoginSubscriber(new LastLoginRecorder($entityManager))->onLoginSuccess($this->event($user));
+    }
+
+    // A child signing in keeps the account holding the profile
+    public function testAChildsLoginCountsForTheParent(): void
+    {
+        $parent = $this->createMock(InactivityAwareInterface::class);
+        $parent->expects($this->once())->method('setLastLogin')->willReturnSelf();
+        $parent->expects($this->once())->method('setInactivityNoticeSentAt')->with(null)->willReturnSelf();
+
+        new LastLoginSubscriber(new LastLoginRecorder($this->createStub(EntityManagerInterface::class)))->onLoginSuccess($this->event(new Child()->setParent($parent)));
     }
 
     // A user that doesn't track its inactivity is left alone, nothing being flushed for it

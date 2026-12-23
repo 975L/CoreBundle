@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\Service;
 
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
+use c975L\ConfigBundle\Entity\Child;
 use Doctrine\ORM\EntityManagerInterface;
 
 // Records a successful login, on the site or from its app, which restarts the inactivity clock of c975l:config:users-cleanup and withdraws a notice already sent
@@ -21,9 +22,13 @@ class LastLoginRecorder
     ) {
     }
 
-    // Nothing for a site whose User doesn't track its inactivity yet, or a user coming from another provider (in-memory admin...)
+    // A child's login counts for the account holding the profile, nothing for a site whose User doesn't track its inactivity yet, or a user coming from another provider (in-memory admin...)
     public function record(object $user): void
     {
+        if ($user instanceof Child) {
+            $user = $user->getParent();
+        }
+
         if (!$user instanceof InactivityAwareInterface) {
             return;
         }
