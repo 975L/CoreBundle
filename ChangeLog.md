@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.126.1
+
+OpenFreeMap names places in the page's language
+
+- OpenFreeMap's places are named in the page's language (23/12/2026)
+
 ## v1.126.0
 
 OpenFreeMap as a third map provider

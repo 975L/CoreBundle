@@ -38,6 +38,18 @@ async function fetchStyle(url) {
     return response.json();
 }
 
+// The style names places in English: they are named in the page's language first, then in Latin letters, then as they are written there
+export function localize(style, language) {
+    const name = ["coalesce", ["get", `name:${language}`], ["get", "name:latin"], ["get", "name"]];
+
+    return {
+        ...style,
+        layers: style.layers.map((layer) =>
+            JSON.stringify(layer.layout?.["text-field"])?.includes("name_en") ? { ...layer, layout: { ...layer.layout, "text-field": name } } : layer,
+        ),
+    };
+}
+
 async function loadMapLibre(settings) {
     if (!hasWebGl()) {
         throw new Error("No WebGL to draw the map with");
@@ -50,7 +62,7 @@ async function loadMapLibre(settings) {
     ]);
     maplibre.setWorkerUrl(new URL(settings.maplibreWorker, document.baseURI).href);
 
-    return { maplibre, style };
+    return { maplibre, style: localize(style, document.documentElement.lang.split("-")[0].toLowerCase()) };
 }
 
 // The pin sits inside the element MapLibre is given and is never that element: the library writes its own transform there, which would undo the one turning the pin upright

@@ -579,6 +579,27 @@ class MapBehaviourTest extends JsCase
         $this->assertSame([], $drawn['back'], 'Going back to every place leaves a popup open.');
     }
 
+    // The style asks for English names: only the fields holding a place's name are rewritten, a road's number staying as it is
+    public function testOpenFreeMapNamesPlacesInThePagesLanguage(): void
+    {
+        $fields = $this->map(sprintf(
+            'const { localize } = await import("%s");
+             const style = { version: 8, layers: [
+                 { id: "ground", type: "background" },
+                 { id: "place", type: "symbol", layout: { "text-size": 12, "text-field": ["case", ["has", "name:nonlatin"], ["concat", ["get", "name:latin"], "\n", ["get", "name:nonlatin"]], ["coalesce", ["get", "name_en"], ["get", "name"]]] } },
+                 { id: "road", type: "symbol", layout: { "text-field": ["to-string", ["get", "ref"]] } },
+             ] };
+             return localize(style, "fr").layers.map((layer) => layer.layout ?? null);',
+            $this->url('assets/js/map-openfreemap.js')
+        ));
+
+        $this->assertSame([
+            null,
+            ['text-size' => 12, 'text-field' => ['coalesce', ['get', 'name:fr'], ['get', 'name:latin'], ['get', 'name']]],
+            ['text-field' => ['to-string', ['get', 'ref']]],
+        ], $fields);
+    }
+
     // OpenFreeMap out of reach, or refused by the site's policy: the places are still on a map
     public function testOpenFreeMapOutOfReachIsDrawnByLeaflet(): void
     {
