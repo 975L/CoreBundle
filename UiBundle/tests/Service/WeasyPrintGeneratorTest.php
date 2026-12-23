@@ -94,6 +94,25 @@ class WeasyPrintGeneratorTest extends TestCase
         $this->assertStringContainsString('@bottom-center { content: "Catalog " counter(page) "/" counter(pages) "";', $html);
     }
 
+    // The logo is an image of the margin box, its marker removed on a site without one
+    public function testTheLogoIsAnImageOfTheMarginBox(): void
+    {
+        $projectDir = sys_get_temp_dir() . uniqid('/weasyprint-logo-');
+        mkdir($projectDir . '/public', 0o755, true);
+        imagepng(imagecreatetruecolor(4, 2), $projectDir . '/public/logo.png');
+
+        try {
+            $this->assertMatchesRegularExpression('#content: "by " url\(data:image/svg\+xml;base64,[A-Za-z0-9+/=]+\) " Catalog";#', $this->generator(projectDir: $projectDir)->renderHtml('<p>x</p>', ['footer' => 'by {logo} Catalog']));
+            $this->assertSame(1, substr_count($this->generator(projectDir: $projectDir)->renderHtml('<p>x</p>', ['footer' => 'by {logo} {logo} Catalog']), 'url(data:'));
+        } finally {
+            unlink($projectDir . '/public/logo.png');
+            rmdir($projectDir . '/public');
+            rmdir($projectDir);
+        }
+
+        $this->assertStringContainsString('content: "by Catalog";', $this->generator()->renderHtml('<p>x</p>', ['footer' => 'by {logo} Catalog']));
+    }
+
     // A quote or a tag in the text can neither close the CSS string nor the style element
     public function testTheFooterTextIsEscaped(): void
     {
@@ -124,11 +143,11 @@ class WeasyPrintGeneratorTest extends TestCase
         $this->assertTrue($this->generator('  ' . $this->binary . '  ')->isAvailable());
     }
 
-    private function generator(?string $binary = null, float $probeTimeout = 10): WeasyPrintGenerator
+    private function generator(?string $binary = null, float $probeTimeout = 10, ?string $projectDir = null): WeasyPrintGenerator
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn($binary ?? $this->binary);
 
-        return new WeasyPrintGenerator($this->createStub(Environment::class), $configService, sys_get_temp_dir(), $probeTimeout);
+        return new WeasyPrintGenerator($this->createStub(Environment::class), $configService, $projectDir ?? sys_get_temp_dir(), $probeTimeout);
     }
 }

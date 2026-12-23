@@ -10,6 +10,7 @@
 
 namespace c975L\ConfigBundle\Service;
 
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -96,7 +97,7 @@ class ContentQualityClient
         return $this->httpClient->request('GET', $url, ['timeout' => 15, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);
     }
 
-    // Only a conclusive >= 400 answer means broken. A transport failure (DNS, timeout, connection refused) yields LINK_UNKNOWN, and so does anything in INCONCLUSIVE_STATUSES or TRANSIENT_STATUSES, which describe how the server treats this client, or the hour it was called at, rather than whether the url exists - all worth a requestLinkCheckFallback() retry before anything is called broken, as is a HEAD answering >= 400, which the callers here retry too
+    // Only a conclusive >= 400 answer means broken. A 401 is a live page asking its visitor to sign in (a members' area linked from the menu), so its link is fine. A transport failure (DNS, timeout, connection refused) yields LINK_UNKNOWN, and so does anything in INCONCLUSIVE_STATUSES or TRANSIENT_STATUSES, which describe how the server treats this client, or the hour it was called at, rather than whether the url exists - all worth a requestLinkCheckFallback() retry before anything is called broken, as is a HEAD answering >= 400, which the callers here retry too
     public function readLinkCheck(ResponseInterface $response): string
     {
         try {
@@ -108,6 +109,7 @@ class ContentQualityClient
         return match (true) {
             \in_array($status, self::FILTERED_STATUSES, true) => self::LINK_FILTERED,
             \in_array($status, [...self::INCONCLUSIVE_STATUSES, ...self::TRANSIENT_STATUSES], true) => self::LINK_UNKNOWN,
+            Response::HTTP_UNAUTHORIZED === $status => self::LINK_OK,
             $status >= 400 => self::LINK_BROKEN,
             default => self::LINK_OK,
         };

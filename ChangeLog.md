@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.125.0
+
+Site logo in the footer of the PDFs
+
+- `PdfGeneratorInterface`: `{logo}` in the `footer` option draws the site's logo, SVG or raster, in both engines, and is removed on a site without one (23/12/2026)
+- `PdfFooterLogo`: the logo's file, proportions and pixels, for a bundle writing its own PDFs (23/12/2026)
+- Content quality check: a link answering 401 (a members' area) counts as valid (23/12/2026)
+
 ## v1.124.1
 
 Section buttons keep their label colour on a visited link

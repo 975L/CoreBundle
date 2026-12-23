@@ -38,6 +38,9 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
     // Enough for a long document on a loaded server, and short enough that a hung binary is not a request held open forever
     private const int TIMEOUT = 60;
 
+    // The footer's size in points
+    private const int FOOTER_SIZE = 7;
+
     // What the command is called when a site says nothing: the name alone, found on the PATH
     private const string DEFAULT_BINARY = 'weasyprint';
 
@@ -129,16 +132,23 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return sprintf('@page { size: %s; }', $size);
     }
 
-    // The footer as a bottom margin box, its {page} and {pages} turned into the CSS page counters
+    // The footer as a bottom margin box, its {page} and {pages} turned into the CSS page counters, its {logo} into the site's logo
     private function footerRule(?string $footer): string
     {
         if (null === $footer || '' === $footer) {
             return '';
         }
 
-        $content = strtr($this->cssString($footer), ['{page}' => '" counter(page) "', '{pages}' => '" counter(pages) "']);
+        // One logo at most, as Dompdf draws it
+        $logo = PdfFooterLogo::find($this->projectDir);
+        $footer = null === $logo ? PdfFooterLogo::strip($footer) : implode(PdfFooterLogo::MARKER, PdfFooterLogo::split($footer) ?? [$footer]);
+        $content = strtr($this->cssString($footer), [
+            '{page}' => '" counter(page) "',
+            '{pages}' => '" counter(pages) "',
+            PdfFooterLogo::MARKER => null === $logo ? '' : sprintf('" url(%s) "', $logo->dataUri(self::FOOTER_SIZE * PdfFooterLogo::HEIGHT)),
+        ]);
 
-        return sprintf('@page { @bottom-center { content: %s; font-size: 7pt; color: #555; } }', $content);
+        return sprintf('@page { @bottom-center { content: %s; font-size: %spt; color: #555; } }', $content, self::FOOTER_SIZE);
     }
 
     // A quoted CSS string, escaped so the text can neither close the string nor the style element

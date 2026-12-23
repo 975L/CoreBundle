@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-23",
+        "description": [
+            {
+                "en": "The content quality check no longer reports as broken a link to a members' area, a page asking its visitor to sign in.",
+                "fr": "Le contrôle de qualité du contenu ne signale plus comme cassé un lien vers un espace membres, une page qui demande à son visiteur de se connecter.",
+                "es": "El control de calidad del contenido ya no señala como roto un enlace a un área de miembros, una página que pide a su visitante que inicie sesión."
+            }
+        ]
+    },
+    {
         "date": "2026-12-19",
         "description": [
             {

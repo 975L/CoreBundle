@@ -344,6 +344,15 @@ class ContentQualityClientTest extends TestCase
         }
     }
 
+    // A members' area linked from the menu answers 401 to the checker, which is signed out: the page is there
+    public function testCheckLinkTreatsAPageAskingToSignInAsOk(): void
+    {
+        $client = new ContentQualityClient(new MockHttpClient(fn (): MockResponse => new MockResponse('', ['http_code' => 401])));
+
+        $this->assertSame(ContentQualityClient::LINK_OK, $client->checkLink('https://example.com/members'));
+        $this->assertFalse($client->isLinkBroken('https://example.com/members'));
+    }
+
     // The linked page's own code failing, not the infrastructure in front of it - a 500 is the one 5xx that stays broken
     public function testCheckLinkStillReportsAServerErrorAsBroken(): void
     {

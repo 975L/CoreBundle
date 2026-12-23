@@ -73,6 +73,12 @@ class DompdfGeneratorTest extends TestCase
         $this->assertStringContainsString('Catalog 2/2', $text);
     }
 
+    // A site without a logo prints its footer without the marker
+    public function testTheLogoMarkerIsRemovedWithoutALogo(): void
+    {
+        $this->assertStringContainsString('by Catalog', $this->text($this->generator()->renderHtml('<p>One</p>', ['footer' => 'by {logo} Catalog'])));
+    }
+
     // A document asking for no footer gets none
     public function testNoFooterIsDrawnUnlessAskedFor(): void
     {

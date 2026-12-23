@@ -72,12 +72,27 @@ class DompdfGenerator implements PdfGeneratorInterface
             return;
         }
 
-        $dompdf->getCanvas()->page_script(static function (int $page, int $pages, Canvas $canvas, FontMetrics $metrics) use ($footer): void {
-            $text = strtr($footer, ['{page}' => (string) $page, '{pages}' => (string) $pages]);
-            $font = $metrics->getFont('Helvetica');
-            $width = $metrics->getTextWidth($text, $font, self::FOOTER_SIZE);
+        $logo = PdfFooterLogo::find($this->projectDir);
+        if (null === $logo || null === PdfFooterLogo::split($footer)) {
+            [$logo, $footer] = [null, PdfFooterLogo::strip($footer)];
+        }
 
-            $canvas->text(($canvas->get_width() - $width) / 2, $canvas->get_height() - self::FOOTER_BOTTOM, $text, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
+        $dompdf->getCanvas()->page_script(static function (int $page, int $pages, Canvas $canvas, FontMetrics $metrics) use ($footer, $logo): void {
+            $text = strtr($footer, ['{page}' => (string) $page, '{pages}' => (string) $pages]);
+            [$before, $after] = PdfFooterLogo::split($text) ?? [$text, ''];
+            $font = $metrics->getFont('Helvetica');
+            $height = self::FOOTER_SIZE * PdfFooterLogo::HEIGHT;
+            $logoWidth = $height * ($logo->ratio ?? 0);
+            $beforeWidth = $metrics->getTextWidth($before, $font, self::FOOTER_SIZE);
+            $x = ($canvas->get_width() - $beforeWidth - $logoWidth - $metrics->getTextWidth($after, $font, self::FOOTER_SIZE)) / 2;
+            $y = $canvas->get_height() - self::FOOTER_BOTTOM;
+
+            $canvas->text($x, $y, $before, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
+            if (null !== $logo) {
+                // Centred on the line of text
+                $canvas->image($logo->path, $x + $beforeWidth, $y + (self::FOOTER_SIZE - $height) / 2, $logoWidth, $height);
+                $canvas->text($x + $beforeWidth + $logoWidth, $y, $after, $font, self::FOOTER_SIZE, self::FOOTER_COLOR);
+            }
         });
     }
 
