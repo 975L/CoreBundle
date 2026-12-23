@@ -18,6 +18,10 @@
                 <source>description.app_ios_bundle_id</source>
                 <target>Identifier of the site's app on the App Store (the "Bundle ID", for instance "com.example.app"). Together with the Apple team ID, it lets the app open Apple's window itself and use the fingerprints and faces saved for the site.</target>
             </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Addresses of the site the iPhone opens in the app when it is installed, one per line, "*" standing for what varies (for example "/catalog/*"). Empty, no link opens in the app. The Android app declares its own.</target>
+            </trans-unit>
             <trans-unit id="h_mAw_9">
                 <source>description.child_profiles</source>
                 <target>A member creates from their account the profiles of their children under 15 (parental consent, article 45 of the French Data Protection Act): a pseudo and a password the child signs in with on their own, on the kids' sign-in page.</target>
@@ -361,6 +365,10 @@
             <trans-unit id="RdrI0AD">
                 <source>label.app_ios_bundle_id</source>
                 <target>iPhone app identifier</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Addresses opened by the iPhone app</target>
             </trans-unit>
             <trans-unit id="IX8ujZv">
                 <source>label.child_profiles</source>

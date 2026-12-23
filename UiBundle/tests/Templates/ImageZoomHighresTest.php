@@ -38,6 +38,15 @@ class ImageZoomHighresTest extends TestCase
         $this->assertStringContainsString('aria-label="label.enlarge_image"', $html);
     }
 
+    // A private file has no public path to be found at, its route being what the zoom opens
+    public function testAHighresServedByARouteIsLinked(): void
+    {
+        $html = $this->render(['src' => '/item-1/thumbnail', 'highres' => '/item-1/file', 'highresExists' => true], false);
+
+        $this->assertStringContainsString('href="/item-1/file"', $html);
+        $this->assertStringContainsString('src="/item-1/thumbnail"', $html);
+    }
+
     // The slider hands its own class to the link, the one its styles and its click handler already know
     public function testTheLinkCarriesTheCallersClass(): void
     {

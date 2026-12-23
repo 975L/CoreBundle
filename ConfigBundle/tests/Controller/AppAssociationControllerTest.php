@@ -37,6 +37,17 @@ class AppAssociationControllerTest extends TestCase
         $this->assertSame('max-age=3600, public', $response->headers->get('Cache-Control'));
     }
 
+    // The addresses named in the settings open in the iPhone app
+    public function testAppleReadsTheAddressesTheAppOpens(): void
+    {
+        $response = $this->controller(['app-ios-bundle-id' => 'com.example.app', 'login-apple-team-id' => 'TEAM123456', 'app-link-paths' => "/catalog/*\n/items/*/sheet"])->apple();
+
+        $this->assertSame(
+            '{"webcredentials":{"apps":["TEAM123456.com.example.app"]},"applinks":{"details":[{"appIDs":["TEAM123456.com.example.app"],"components":[{"/":"/catalog/*"},{"/":"/items/*/sheet"}]}]}}',
+            $response->getContent()
+        );
+    }
+
     public function testAndroidReadsThePackageAndItsCertificates(): void
     {
         $response = $this->controller(['app-android-package' => 'com.example.app', 'app-android-fingerprints' => str_repeat('ab', 32)])->android();

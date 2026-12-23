@@ -64,6 +64,15 @@ class MobileApp
         );
     }
 
+    // The addresses of the site an iPhone opens in the app, as Apple's association file matches them ("/items/*"), anything that is no path of the site left out; an Android app names its own
+    /** @return list<string> */
+    public function linkPaths(): array
+    {
+        $paths = preg_split('/[\s,;]+/', (string) $this->value('app-link-paths')) ?: [];
+
+        return array_values(array_unique(array_filter($paths, static fn (string $path): bool => str_starts_with($path, '/'))));
+    }
+
     private function value(string $slug): ?string
     {
         $value = trim((string) $this->configService->get($slug));

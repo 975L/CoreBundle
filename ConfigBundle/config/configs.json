@@ -1022,6 +1022,17 @@
         "description": "description.app_android_fingerprints"
     },
     {
+        "label": "label.app_link_paths",
+        "slug": "app-link-paths",
+        "sensitive": false,
+        "restricted": true,
+        "value": null,
+        "kind": "textarea",
+        "group": "security",
+        "severity": null,
+        "description": "description.app_link_paths"
+    },
+    {
         "label": "label.mcp_enabled",
         "slug": "mcp-enabled",
         "sensitive": false,

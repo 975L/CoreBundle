@@ -35,6 +35,7 @@ class MobileAppTest extends TestCase
         $this->assertNull($app->androidPackage());
         $this->assertSame([], $app->androidFingerprints());
         $this->assertSame([], $app->androidOrigins());
+        $this->assertSame([], $app->linkPaths());
     }
 
     // Apple names an app by its team and its identifier, both needed
@@ -51,5 +52,11 @@ class MobileAppTest extends TestCase
 
         $this->assertSame([str_repeat('AB', 32), str_repeat('0', 64)], $app->androidFingerprints());
         $this->assertSame('android:apk-key-hash:' . str_repeat('A', 43), $app->androidOrigins()[1]);
+    }
+
+    // One per line or separated by commas, the same one once and what is no path of the site left out
+    public function testTheLinkPathsAreReadHoweverTheyAreWritten(): void
+    {
+        $this->assertSame(['/catalog/*', '/items/*'], $this->app(['app-link-paths' => "/catalog/*, /items/*\r\n/catalog/*\nhttps://example.com/other catalog"])->linkPaths());
     }
 }

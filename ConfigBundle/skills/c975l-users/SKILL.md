@@ -323,7 +323,8 @@ The `app-connect-schemes` slug lists the schemes a code may be sent to (`http`, 
 (`IDLE_LIFETIME`), or of a disabled account, opens nothing. The
 app declares a stateless firewall over `^/app/api/`, before `main`, with
 `access_token.token_handler: c975L\ConfigBundle\Security\AppTokenHandler` (see the readme); no token
-goes through as a visitor. Tokens cascade with the account, `AppTokenSubscriber` deletes them on
+goes through as a visitor. `AppErrorFormatListener` answers every error under `/app/api/` in JSON whatever
+the `Accept`, the site's own routes included. Tokens cascade with the account, `AppTokenSubscriber` deletes them on
 `UserAnonymizedEvent`, and `PasswordResetter` on a password change, a reset or the "other devices" sign-out.
 `AppConnectCspSubscriber` adds the schemes to the policy's `form-action` on `config_app_connect` only,
 through `CspFormAction::widen()`; a policy without `form-action` is left alone. It also sends
@@ -341,7 +342,8 @@ The app may also sign in from its own screens, `AppLoginController` under the sa
 the site good once). 422 carries a `message` to show, 409 `browser` sends the app to `/app/connect`. A passkey is added
 with the one-time grant a sign-in answers (`OneTimeStore`), never with the token alone. `MobileApp` reads
 `app-ios-bundle-id`, `app-android-package` and `app-android-fingerprints`, which `AppAssociationController` publishes
-under `/.well-known/`; without them, Google and Apple stay in the browser.
+under `/.well-known/`; without them, Google and Apple stay in the browser. `app-link-paths` (`MobileApp::linkPaths()`)
+adds the `applinks` of Apple's file, the addresses an iPhone opens in the app; Android's are in the app's own intent filters.
 
 ## AI agents (MCP)
 

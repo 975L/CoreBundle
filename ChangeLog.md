@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.126.3
+
+Errors of the mobile app's API always in JSON
+
+- Errors under `/app/api/` are answered in JSON whatever the `Accept` header, instead of a 500 when a signed-in member's call did not ask for it (`AppErrorFormatListener`) (23/12/2026)
+- `app-link-paths` names the addresses an iPhone opens in the site's app, published as the `applinks` of `apple-app-site-association` (23/12/2026)
+- `Image:Zoom` takes `highresExists` for a high resolution served by a route, opened instead of the thumbnail (23/12/2026)
+
 ## v1.126.2
 
 Site name of the PDF footers leading to the site

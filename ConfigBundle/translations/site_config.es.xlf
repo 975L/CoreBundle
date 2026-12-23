@@ -18,6 +18,10 @@
                 <source>description.app_ios_bundle_id</source>
                 <target>Identificador de la aplicación del sitio en el App Store («Bundle ID», por ejemplo «com.ejemplo.app»). Junto con el identificador de equipo de Apple, permite que la aplicación abra ella misma la ventana de Apple y use las huellas y los rostros guardados para el sitio.</target>
             </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Direcciones del sitio que el iPhone abre en la aplicación cuando está instalada, una por línea, «*» en lugar de lo que varía (por ejemplo «/catalogo/*»). Vacío, ningún enlace se abre en la aplicación. La aplicación Android declara las suyas.</target>
+            </trans-unit>
             <trans-unit id="h_mAw_9">
                 <source>description.child_profiles</source>
                 <target>Un miembro crea desde su cuenta el perfil de sus hijos menores de 15 años (consentimiento parental, artículo 45 de la ley francesa de protección de datos): un seudónimo y una contraseña con los que el niño se conecta solo, en la página de acceso de niños.</target>
@@ -361,6 +365,10 @@
             <trans-unit id="RdrI0AD">
                 <source>label.app_ios_bundle_id</source>
                 <target>Identificador de la aplicación para iPhone</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Direcciones abiertas por la aplicación para iPhone</target>
             </trans-unit>
             <trans-unit id="IX8ujZv">
                 <source>label.child_profiles</source>

@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The two files a phone reads to know that an app is really this site's: without them, neither system lets the app use the passkeys and the passwords saved for the site. Written from the settings, 404 while the app is not declared
+// The two files a phone reads to know that an app is really this site's: without them, neither system lets the app use the passkeys and the passwords saved for the site, nor open its links. Written from the settings, 404 while the app is not declared
 class AppAssociationController extends AbstractController
 {
     // In seconds, both systems keeping the file a day on their side
@@ -27,13 +27,18 @@ class AppAssociationController extends AbstractController
     ) {
     }
 
-    // Apple's, whose name has no extension
+    // Apple's, whose name has no extension, with the addresses the app opens when the settings name any
     #[Route('/.well-known/apple-app-site-association', name: 'config_app_association_apple', methods: ['GET'])]
     public function apple(): Response
     {
         $appId = $this->mobileApp->iosAppId() ?? throw $this->createNotFoundException();
 
-        return self::answer(['webcredentials' => ['apps' => [$appId]]]);
+        $paths = array_map(static fn (string $path): array => ['/' => $path], $this->mobileApp->linkPaths());
+
+        return self::answer([
+            'webcredentials' => ['apps' => [$appId]],
+            ...([] === $paths ? [] : ['applinks' => ['details' => [['appIDs' => [$appId], 'components' => $paths]]]]),
+        ]);
     }
 
     // Android's, the app named with the certificates it is signed with

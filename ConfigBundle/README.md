@@ -842,6 +842,8 @@ security:
 
 On `/app/connect` only, the schemes are added to the `form-action` of the site's Content-Security-Policy when it declares one, the agreement being answered by a redirection to the app that a policy limited to `'self'` would stop silently. That page is never framed either: it answers `X-Frame-Options: DENY` and a `Content-Security-Policy: frame-ancestors 'none'` of its own, next to the site's policy, so no other site can lay its button over the agreement. The agreement form is posted with `data-turbo="false"`, Turbo's `fetch()` following that redirection under `connect-src` instead: keep it if you override `@c975LConfig/app/connect.html.twig`.
 
+Every error under `/app/api/`, those of the application's own routes included, is answered in JSON (`application/problem+json`) whatever the `Accept` header, by `AppErrorFormatListener`: the site's html error page needs a session and a logout this firewall does not have.
+
 A call carrying no token goes through as a visitor, which is what lets UiBundle's `AppLibraryController` hold an app's favorites and plays under the device's own token until the member connects. The tokens live in `site_app_token` (**needs db update**), hashed, and are deleted with the account or when it is anonymized.
 
 ### Signing in from the app's own screens
@@ -863,6 +865,8 @@ Since a phone has its own Google, Apple and fingerprint windows, the app may sig
 - **A passkey is added with the `passkey` grant of the sign-in**, good once and for 15 minutes, never with the token alone: a phone stolen unlocked adds no key.
 
 Four settings declare the app (`app-ios-bundle-id`, `app-android-package`, `app-android-fingerprints`, `login-google-ios-client-id`), which also write the two files the systems read to trust it: `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`. Left empty, the password still works in the app, Google and Apple going through the browser. The `connecter-application-mobile` procedure walks through them. An app declared for children on Google Play must not embed Google's sign-in (Families policy): it leaves Google to the site's page.
+
+The same two files let the phone open the site's links in the app when it is installed, on the site otherwise. On an iPhone, `app-link-paths` names the addresses, one per line (`/catalog/*`); empty, none opens in the app. The app declares its side: `applinks:<domain>` in its associated domains, and on Android an intent filter with `autoVerify` naming the same addresses.
 
 ### Opening the site to AI agents
 
