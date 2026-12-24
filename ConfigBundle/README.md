@@ -932,7 +932,7 @@ The name comes from two optional fields an administrator adds to the « register
 - **The page** (`config_invitation`, `/invitation/{token}`) changes nothing when opened, mail scanners following every link: only its button, **Enter**, does. Someone new chooses a password and accepts the terms there, with the fields a first sign-in through Google asks (see [Asking a first sign-in what the provider can't answer](#asking-a-first-sign-in-what-the-provider-cant-answer)). Someone who has an account signs in, then accepts. An account switched off by an administrator stays so.
 - **The link works once.** Only the sha256 of its token is kept, and the first request to use it deletes the invitation. Sending it again, from the list, replaces the link and gives 7 more days; deleting it cancels the link.
 - **Staying signed in**: the account is signed in with remember-me when the firewall declares it (see [Staying signed in](#staying-signed-in)), and offered the fingerprint where `login-passkeys` is on.
-- **The email** is the `invitation` template, seeded by `c975l:ui:email-templates:ensure` and editable from the back office (variables `site` and `invitation_url`).
+- **The email** is the `invitation` template, seeded by `c975l:ui:email-templates:ensure` and editable from the back office (variables `site` and `invitation_url`), unless the bundle the invitation is tied to writes its own.
 - **Agents**: `config_invitations`, `config_invitation_send`, `config_invitation_resend` and `config_invitation_cancel`, for an administrator's token. None gives the link away.
 
 A bundle ties the account to something of its own by implementing `c975L\ConfigBundle\Contract\InvitationTargetInterface`, with nothing to register:
@@ -966,6 +966,15 @@ Its own screen then links to the form, already tied to the item:
 ```php
 $adminUrlGenerator->unsetAll()->setController(InvitationCrudController::class)->setAction(Action::NEW)
     ->set('target', 'catalog')->set('reference', $item->getSlug())->generateUrl();
+```
+
+A target whose invitations name who invites, or into what, implements `c975L\ConfigBundle\Contract\InvitationEmailTargetInterface` instead, which adds one method. It returns the subject, the name of a template and its variables, or null to keep the site's `invitation` email. Declare that template with an `EmailTemplateProviderInterface`, so it is editable from the back office too; `site` and `invitation_url` are always added:
+
+```php
+public function getInvitationEmail(Invitation $invitation, string $locale): ?InvitationEmail
+{
+    return new InvitationEmail('Join our catalog', 'catalog_invitation', ['inviter' => (string) $invitation->getInvitedBy()?->getEmail()]);
+}
 ```
 
 ### Welcoming new accounts

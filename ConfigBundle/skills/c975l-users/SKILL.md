@@ -380,7 +380,8 @@ as the screen does.
 An administrator invites by email (`InvitationCrudController`, `site-role-admin`, or the `config_invitation_*` tools of
 `InvitationTools`). `InvitationSender::prepare($target, $reference)` ties the `Invitation` (`site_invitation`) to a bundle's
 `InvitationTargetInterface`, null when the pair leads to nothing; `send()` keeps the token's sha256, replaces the one waiting
-for the same address and reference, and mails the `invitation` template. `InvitationController` (`config_invitation`,
+for the same address and reference, and mails the `invitation` template, or the `InvitationEmail` (subject, template, variables) of a
+target implementing `InvitationEmailTargetInterface`. `InvitationController` (`config_invitation`,
 `/invitation/{token}`) writes nothing on GET. `InvitationAccepter::state()` decides between `register`, `accept`, `sign_in`,
 `other`, `disabled` and `invalid`; `register()` and `accept()` first win `InvitationRepository::claim()`, one DELETE that only
 one request gets, then call the target's `acceptInvitation()` in the same transaction. The account is born verified and enabled,

@@ -10,7 +10,9 @@
 
 namespace c975L\ConfigBundle\Service;
 
+use c975L\ConfigBundle\Contract\InvitationEmailTargetInterface;
 use c975L\ConfigBundle\Entity\Invitation;
+use c975L\ConfigBundle\Model\InvitationEmail;
 use c975L\ConfigBundle\Repository\InvitationRepository;
 use c975L\UiBundle\Model\EmailSendRequest;
 use c975L\UiBundle\Service\EmailService;
@@ -22,7 +24,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // Someone invited to enter the site by email: the invitation prepared for what it ties the account to, then kept under the hash of a token only the link mailed carries (see InvitationAccepter for the other end)
 class InvitationSender
 {
-    // The email, composed in the back office (see UserFormSeeder)
+    // The site's own email, composed in the back office (see UserFormSeeder)
     public const string EMAIL_TEMPLATE = 'invitation';
 
     public function __construct(
@@ -64,17 +66,28 @@ class InvitationSender
 
         $locale = $this->translator->getLocale();
         $site = (string) $this->configService->get('site-name');
-        $html = $this->emailTemplateRenderer->renderNamed(self::EMAIL_TEMPLATE, [
+        $email = $this->email($invitation, $site, $locale);
+        $html = $this->emailTemplateRenderer->renderNamed($email->template, [
+            ...$email->variables,
             'site' => $site,
             'invitation_url' => $this->localizedUrl->path('config_invitation', ['token' => $token], locale: $locale, referenceType: UrlGeneratorInterface::ABSOLUTE_URL),
         ], $locale);
 
         // A template renamed or deleted from the back office leaves no body to send
         return null !== $html && $this->emailService->send(new EmailSendRequest(
-            subject: $this->translator->trans('label.invitation_subject', ['%site%' => $site], 'config', $locale),
+            subject: $email->subject,
             context: [],
             html: $html,
             to: $invitation->getEmail(),
         ));
+    }
+
+    // The email its target writes, the site's own for an account alone or a target writing none
+    private function email(Invitation $invitation, string $site, string $locale): InvitationEmail
+    {
+        $target = $this->targetRegistry->get($invitation->getTarget());
+        $email = $target instanceof InvitationEmailTargetInterface ? $target->getInvitationEmail($invitation, $locale) : null;
+
+        return $email ?? new InvitationEmail($this->translator->trans('label.invitation_subject', ['%site%' => $site], 'config', $locale), self::EMAIL_TEMPLATE);
     }
 }

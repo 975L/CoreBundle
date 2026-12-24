@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.128.0
+
+Invitations written in the words of what they lead to
+
+- New `InvitationEmailTargetInterface`: a target gives its invitations their own subject, template and variables, returned as an `InvitationEmail`; the others keep the `invitation` template (24/12/2026)
+
 ## v1.127.0
 
 Two reminders before an unused account is anonymized

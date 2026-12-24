@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-24",
+        "description": [
+            {
+                "en": "Invitations by email can now say who invites and into what, when the feature they come from writes its own message. Its text is edited with the other email templates.",
+                "fr": "Les invitations par email peuvent désormais dire qui invite et à rejoindre quoi, quand la fonctionnalité dont elles viennent écrit son propre message. Son texte se modifie avec les autres modèles d'email.",
+                "es": "Las invitaciones por correo pueden indicar ahora quién invita y a qué, cuando la función de la que proceden escribe su propio mensaje. Su texto se modifica con las demás plantillas de correo."
+            }
+        ]
+    },
+    {
         "date": "2026-12-23",
         "description": [
             {
