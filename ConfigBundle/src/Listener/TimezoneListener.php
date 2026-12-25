@@ -21,16 +21,19 @@ use Twig\Extension\CoreExtension;
 #[AsEventListener(event: 'console.command', method: 'applyOnConsole')]
 class TimezoneListener
 {
+    // The commands running the cache warmers
+    private const array WARMING_COMMANDS = ['cache:clear', 'cache:warmup'];
+
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly Environment $twig,
     ) {
     }
 
-    // Leaves "cache:warmup" alone: on an empty cache the read below goes through Doctrine, whose metadata warmer refuses to run once any metadata is loaded
+    // Leaves the commands warming the cache alone: on an empty cache the read below goes through Doctrine, whose metadata warmer refuses to run once any metadata is loaded
     public function applyOnConsole(ConsoleCommandEvent $event): void
     {
-        if ('cache:warmup' === $event->getCommand()?->getName()) {
+        if (\in_array($event->getCommand()?->getName(), self::WARMING_COMMANDS, true)) {
             return;
         }
 

@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Listener;
 
 use c975L\ConfigBundle\Listener\TimezoneListener;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
@@ -81,11 +82,13 @@ class TimezoneListenerTest extends TestCase
     }
 
     // On an empty cache the read goes through Doctrine, and its metadata warmer throws once any metadata is loaded: the configuration is not read at all
-    public function testCacheWarmupNeverReadsTheConfiguration(): void
+    #[TestWith(['cache:clear'])]
+    #[TestWith(['cache:warmup'])]
+    public function testWarmingTheCacheNeverReadsTheConfiguration(string $command): void
     {
         $configService = $this->createMock(ConfigServiceInterface::class);
         $configService->expects($this->never())->method('get');
 
-        new TimezoneListener($configService, $this->createTwig())->applyOnConsole($this->createEvent('cache:warmup'));
+        new TimezoneListener($configService, $this->createTwig())->applyOnConsole($this->createEvent($command));
     }
 }

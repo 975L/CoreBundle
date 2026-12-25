@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.129.1
+
+Cache cleared on an empty configuration cache
+
+- `cache:clear` no longer fails in `DoctrineMetadataCacheWarmer` when the configuration cache is empty, `TimezoneListener` leaving it alone as it does `cache:warmup` (25/12/2026)
+
 ## v1.129.0
 
 Security contact, independent grade and data security page
