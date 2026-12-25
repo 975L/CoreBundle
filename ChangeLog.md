@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.128.1
+
+Contact address of the 975L Community
+
+- Contact address of the 975L Community author given in `composer.json` (25/12/2026)
+
 ## v1.128.0
 
 Invitations written in the words of what they lead to
