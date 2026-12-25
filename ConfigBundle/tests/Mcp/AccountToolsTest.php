@@ -11,12 +11,14 @@
 namespace c975L\ConfigBundle\Tests\Mcp;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Entity\ActivityLog;
 use c975L\ConfigBundle\Entity\AgentToken;
 use c975L\ConfigBundle\Entity\Config;
 use c975L\ConfigBundle\Mcp\AccountTools;
 use c975L\ConfigBundle\Mcp\ConfigEntryTools;
 use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Repository\AccountApprovalRepository;
+use c975L\ConfigBundle\Repository\ActivityLogRepository;
 use c975L\ConfigBundle\Repository\ConfigRepository;
 use c975L\ConfigBundle\Security\Voter\UserManagementVoter;
 use c975L\ConfigBundle\Service\AccountApprover;
@@ -67,7 +69,7 @@ class AccountToolsTest extends TestCase
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('getRepository')->willReturn($repository);
         $roles = ['site-role-editor', 'site-role-admin'];
-        $tools = new AccountTools($this->guard($roles), $this->security($roles, true), $this->createStub(AccountApprover::class), $approvals, $entityManager);
+        $tools = new AccountTools($this->guard($roles), $this->security($roles, true), $this->createStub(AccountApprover::class), $approvals, $entityManager, $this->createStub(ActivityLogRepository::class));
 
         $this->assertSame([['id' => 7, 'identifier' => 'item-1@example.com', 'roles' => ['ROLE_USER'], 'pending' => true]], $tools->accounts(' ITEM-1 '));
         $this->assertCount(2, $tools->accounts());
@@ -94,6 +96,37 @@ class AccountToolsTest extends TestCase
 
         $this->assertSame(['id' => 3], $tools->revoke(3));
         $this->assertStringContainsString('no agent token 4', $this->refusal(static fn (): array => $tools->revoke(4)));
+    }
+
+    // A note signed by the token's own account, told apart from what was seen written, an empty id kept as none
+    public function testRecordActivity(): void
+    {
+        $this->me->method('getUserIdentifier')->willReturn('item-2@example.com');
+        $repository = $this->createMock(ActivityLogRepository::class);
+        $repository->expects($this->once())->method('record')->with($this->callback(function (array $logs): bool {
+            [$log] = $logs;
+
+            return 1 === \count($logs) && $this->me === $log->getUser() && 'update' === $log->getAction() && 'catalog' === $log->getEntityType() && null === $log->getEntityId() && 'Item 1 renamed' === $log->getLabel() && ActivityLog::PATH_NOTE === $log->getPath();
+        }));
+
+        $this->assertSame(
+            ['account' => 'item-2@example.com', 'action' => 'update', 'type' => 'catalog', 'id' => null, 'label' => 'Item 1 renamed'],
+            $this->accountTools(activityLogRepository: $repository)->recordActivity('update', ' catalog ', ' Item 1 renamed ', ' '),
+        );
+    }
+
+    // No note from an editor, for an unknown action, without a type or a label, nor past what a column holds
+    public function testRecordActivityRefusals(): void
+    {
+        $repository = $this->createMock(ActivityLogRepository::class);
+        $repository->expects($this->never())->method('record');
+        $tools = $this->accountTools(activityLogRepository: $repository);
+
+        foreach ([['item', 'catalog', 'item-1'], ['update', ' ', 'item-1'], ['update', 'catalog', ' ']] as $arguments) {
+            $this->assertStringContainsString('are required', $this->refusal(static fn (): array => $tools->recordActivity(...$arguments)));
+        }
+        $this->assertStringContainsString('may not', $this->refusal(fn (): array => $this->accountTools(['site-role-editor', 'site-role-contributor'], activityLogRepository: $repository)->recordActivity('update', 'catalog', 'item-1')));
+        $this->assertStringContainsString('too long', $this->refusal(fn (): array => $this->accountTools(activityLogRepository: $repository, violation: 'too long')->recordActivity('update', 'catalog', 'item-1', str_repeat('1', 65))));
     }
 
     // A secret or the maintenance bypass code says only whether it is set, a restricted entry stays out of sight, the roles, the endpoint and the entries deciding who gets in are never written
@@ -134,7 +167,7 @@ class AccountToolsTest extends TestCase
 
     // The account tools for an administrator managing or not the other account
     /** @param list<string> $roles */
-    private function accountTools(array $roles = ['site-role-editor', 'site-role-admin', 'site-role-contributor'], bool $manages = true, ?AccountApprover $approver = null, ?EntityRepository $repository = null): AccountTools
+    private function accountTools(array $roles = ['site-role-editor', 'site-role-admin', 'site-role-contributor'], bool $manages = true, ?AccountApprover $approver = null, ?EntityRepository $repository = null, ?ActivityLogRepository $activityLogRepository = null, ?string $violation = null): AccountTools
     {
         if (null === $repository) {
             $repository = $this->createStub(EntityRepository::class);
@@ -143,7 +176,7 @@ class AccountToolsTest extends TestCase
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('getRepository')->willReturn($repository);
 
-        return new AccountTools($this->guard($roles), $this->security($roles, $manages), $approver ?? $this->createStub(AccountApprover::class), $this->createStub(AccountApprovalRepository::class), $entityManager);
+        return new AccountTools($this->guard($roles, $violation), $this->security($roles, $manages), $approver ?? $this->createStub(AccountApprover::class), $this->createStub(AccountApprovalRepository::class), $entityManager, $activityLogRepository ?? $this->createStub(ActivityLogRepository::class));
     }
 
     // The configuration tools over the entries given

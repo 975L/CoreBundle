@@ -56,6 +56,15 @@ class SecurityTxtControllerTest extends TestCase
         $this->assertSame('max-age=3600, public', $response->headers->get('Cache-Control'));
     }
 
+    // A site looked after by someone else sends the reports there, its own contact address staying on its legal pages
+    public function testTheSecurityAddressComesBeforeTheContactOne(): void
+    {
+        $configs = ['site-contact-email' => 'contact@example.com', 'site-url' => 'https://example.com'];
+
+        $this->assertStringContainsString("Contact: mailto:security@example.org\n", (string) $this->controller($configs + ['site-security-email' => 'security@example.org'])()->getContent());
+        $this->assertStringContainsString("Contact: mailto:contact@example.com\n", (string) $this->controller($configs + ['site-security-email' => ' '])()->getContent());
+    }
+
     // The RFC allows no address but https
     public function testAnAddressMissingOrNotSecureIsLeftOut(): void
     {

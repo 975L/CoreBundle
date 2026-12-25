@@ -268,6 +268,6 @@ code first. The README of ConfigBundle lists each rule's identifier.
 - **The label is the entity's `__toString()`**: put `#[ActivityLogUnnamed]` on an entity whose name is a secret or personal data, and the row keeps its type and id only.
 - **`modification`, `updatedAt`, `user`, `position`, `lastLogin`, `inactivityNoticeSentAt` are left out**, and a row carrying nothing else is skipped.
 - **The rows go in with a plain insert from `postFlush`**, in one transaction and never `persist()`: another listener may flush from its own `postFlush`, and a failing insert only logs a warning.
-- **Bulk DQL and raw SQL are invisible to it.** Write through `flush()` for an action to show up, or note what `dbal:run-sql` did on a server with `c975l:config:activity-log-record --action --type --label --by` (`ActivityLog::PATH_CONSOLE`), all four required, which keeps no statement.
+- **Bulk DQL and raw SQL are invisible to it.** Write through `flush()` for an action to show up, or note what `dbal:run-sql` did on a server with `c975l:config:activity-log-record --action --type --label --by` (`ActivityLog::PATH_CONSOLE`), all four required, which keeps no statement, or with the MCP tool `config_activity_log_record`, signed by the token's account (`ActivityLog::PATH_NOTE`).
 - **`#[ActivityLogIgnored]`** keeps out an entity the machine writes during a back-office request.
 - **`c975l:config:activity-log-cleanup`** and its weekly `MaintenanceTask` apply `site-activity-log-retention-days`, 365 by default, `0` keeping everything.

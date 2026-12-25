@@ -8,14 +8,19 @@
                 "es": "Una vez al mes, la página «Estado de salud» muestra ahora la nota de seguridad que un servicio independiente, el Observatory de Mozilla, da a su sitio. Usted recibe un correo si baja."
             },
             {
-                "en": "Your site now tells security researchers where to report a flaw, at the address /.well-known/security.txt. It gives your site's contact email: check it in your settings.",
-                "fr": "Votre site indique désormais aux chercheurs en sécurité où signaler une faille, à l'adresse /.well-known/security.txt. Il y donne l'e-mail de contact du site : vérifiez-le dans vos réglages.",
-                "es": "Su sitio indica ahora a los investigadores de seguridad dónde avisar de un fallo, en la dirección /.well-known/security.txt. Da el correo de contacto del sitio: compruébelo en sus ajustes."
+                "en": "Your site now tells security researchers where to report a flaw, at the address /.well-known/security.txt. It gives your site's contact email, or the address you enter in \"Vulnerability report email\" in your settings.",
+                "fr": "Votre site indique désormais aux chercheurs en sécurité où signaler une faille, à l'adresse /.well-known/security.txt. Il y donne l'e-mail de contact du site, ou l'adresse saisie dans « Email pour signaler une faille » de vos réglages.",
+                "es": "Su sitio indica ahora a los investigadores de seguridad dónde avisar de un fallo, en la dirección /.well-known/security.txt. Da el correo de contacto del sitio, o la dirección indicada en «Correo para avisar de un fallo» de sus ajustes."
             },
             {
                 "en": "The activity log no longer fills up with a \"User\" line each time an AI agent consults your site: only its changes are listed.",
                 "fr": "Le journal des modifications ne se remplit plus d'une ligne « User » à chaque consultation de votre site par un agent IA : seules ses modifications y figurent.",
                 "es": "El registro de actividad ya no se llena con una línea «User» cada vez que un agente de IA consulta su sitio: solo figuran sus modificaciones."
+            },
+            {
+                "en": "An AI agent can now leave a note in the activity log for a change made outside the back office. The note is signed by its account and reads \"note\" in the \"Screen\" column.",
+                "fr": "Un agent IA peut désormais laisser une note au journal des modifications pour un changement fait hors du back-office. Elle est signée par son compte et porte « note » dans la colonne « Écran ».",
+                "es": "Un agente de IA puede dejar ahora una nota en el registro de actividad por un cambio hecho fuera del back-office. La nota lleva la firma de su cuenta y muestra «note» en la columna «Pantalla»."
             }
         ]
     },

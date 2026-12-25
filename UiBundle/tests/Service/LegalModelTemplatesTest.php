@@ -274,6 +274,17 @@ class LegalModelTemplatesTest extends TestCase
         }
     }
 
+    // The address security.txt gives, not the contact one the other legal pages print
+    public function testTheDataSecurityPageGivesTheSecurityAddress(): void
+    {
+        foreach (self::LOCALES as $locale) {
+            $template = self::read('france/data-security', $locale);
+
+            $this->assertStringContainsString("{{ legal_var('site-security-email') }}", $template);
+            $this->assertStringNotContainsString("legal_var('site-contact-email')", $template);
+        }
+    }
+
     private function renderer(): LegalModelRenderer
     {
         return new LegalModelRenderer($this->twig(), $this->placeholders(), new LegalModelCatalog());

@@ -41,8 +41,10 @@ class SecurityTxtController extends AbstractController
     #[Route('/.well-known/security.txt', name: 'config_security_txt', methods: ['GET'])]
     public function __invoke(): Response
     {
+        $email = trim((string) $this->configService->get('site-security-email')) ?: trim((string) $this->configService->get('site-contact-email'));
+
         // Validated, an address holding a line break would write a field of its own
-        $contact = filter_var(trim((string) $this->configService->get('site-contact-email')), \FILTER_VALIDATE_EMAIL);
+        $contact = filter_var($email, \FILTER_VALIDATE_EMAIL);
         if (false === $contact) {
             throw $this->createNotFoundException();
         }

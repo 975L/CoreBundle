@@ -28,6 +28,9 @@ class ActivityLog
     // What a row added by ActivityLogRecordCommand holds in place of a back-office path
     public const string PATH_CONSOLE = 'console';
 
+    // What a note left by an agent holds there, telling what it declares from what was seen written
+    public const string PATH_NOTE = 'note';
+
     public const string ACTION_CREATE = 'create';
     public const string ACTION_UPDATE = 'update';
     public const string ACTION_DELETE = 'delete';

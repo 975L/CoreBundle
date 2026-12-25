@@ -493,6 +493,7 @@ not write legal text into a template**, and do not duplicate the models in a sat
 
 `france/data-security` states a measure only when `security_measure()` sees it in the last health checks. Keep it so:
 no measure nothing verifies, and never a promise that the data runs no risk.
+Its reporting address is `legal_var('site-security-email')`, the one `security.txt` gives, `site-contact-email` standing in while it is empty.
 
 The customization is a delta stored in the block's `customization`: hiding and reordering apply in every
 language, wording does not — a rewrite lives under `overrides.{locale}.{id}`, an added section keeps one

@@ -41,6 +41,8 @@ class LegalModelPlaceholders
         'site-director' => self::ESCAPE,
         'site-director-location' => self::ESCAPE,
         'site-contact-email' => self::ESCAPE,
+        // Where a flaw is reported, the contact address standing in while it is empty (see read())
+        'site-security-email' => self::ESCAPE,
         'site-contact-phone' => self::ESCAPE,
         'site-producer' => self::RAW,
         'site-hosting-provider' => self::RAW_NL2BR,
@@ -154,6 +156,11 @@ class LegalModelPlaceholders
     private function read(string $slug, ?string $locale): mixed
     {
         $value = $this->configService->get($slug);
+
+        // The same address as the one security.txt gives (see SecurityTxtController)
+        if ('site-security-email' === $slug && '' === trim((string) $value)) {
+            $value = $this->configService->get('site-contact-email');
+        }
 
         return null !== $this->configTranslator ? $this->configTranslator->value($slug, $value, $locale) : $value;
     }

@@ -914,6 +914,7 @@ This bundle brings its own tools under the `config` key (`Mcp\ConfigMcpProvider`
 | `config_tokens` | The agent tokens of the token's own account, never their secret; `site-role-contributor`. A token is made on the back office only, signed in with the password |
 | `config_token_revoke` | One of the token's own account's tokens revoked, this very one included; `site-role-contributor` |
 | `config_activity_log` | The latest writes of the back office and the agents, of one `type` or of all; `site-role-admin` |
+| `config_activity_log_record` | A note added to the activity log, signed by the token's own account, for a change made outside the back office and the tools: an `action` (`create`, `update`, `delete`, `trash`, `restore`), a `type`, a `label` and an optional `id`, refused past what the columns hold; `site-role-admin` |
 | `config_entries` | The configuration entries, a secret or `site-maintenance-hash` saying only whether it is set, an entry restricted to the super admin shown to them alone; `site-role-admin` |
 | `config_entry_edit` | The value of a configuration entry written, `true` or `false` for a switch and a whole number for a number, the cache emptied as the screen does; a secret, a restricted entry, the `site-role-*` entries, `user-roles-available`, `mcp-enabled`, `site-maintenance`, `site-maintenance-hash`, `login-admin-code` and `site-registration-approval` refused, so no agent grants itself more than its token gives nor opens or closes the site; `site-role-admin` |
 
@@ -1624,13 +1625,15 @@ It needs nothing to configure. The key is derived from the application secret an
 
 | Field | Where it comes from |
 | --- | --- |
-| `Contact` | `site-contact-email`. Empty or invalid, the file answers 404 |
+| `Contact` | `site-security-email`, or `site-contact-email` while it is empty. None or an invalid one, the file answers 404 |
 | `Expires` | Six months ahead, moving on with each answer |
 | `Preferred-Languages` | The languages of the site |
 | `Canonical` | `site-url`, when it is in `https` |
 | `Policy` | The public page carrying the `france/data-security` legal model (see UiBundle's "Legal models"), left out while there is none |
 
 A file of your own in `public/.well-known/security.txt` is served by the web server before this route.
+
+A private site, whose `access_control` ends on a rule asking everyone to sign in, opens the address above that rule: `- { path: ^/\.well-known/security\.txt$, roles: PUBLIC_ACCESS }`.
 
 ### What the site can say of its own security
 
@@ -2177,7 +2180,7 @@ A url that changed needs a redirect whether it was a page's or a product's, and 
 - **What a save always touches is left out**: `modification`, `updatedAt`, `user`, `position`, and what a login writes, `lastLogin` and `inactivityNoticeSentAt`. A row carrying nothing else is not written, so reordering blocks leaves no trace.
 - **A block names no page**: read the *Screen* column, which holds the path of the page being edited.
 - **An account is never copied**: the row relates to it, so its anonymization applies here, and a deleted account leaves the column empty. A row about an account carries no label.
-- **Bulk DQL or raw SQL writes are not seen**, as they never reach the flush. Whoever runs SQL directly on a server notes it with `c975l:config:activity-log-record --action=update --type=site_page --label="Fixed the slug of page 12" --by=someone@example.com` (`--by` naming an existing account is required, `--id` is optional and refused past 64 characters): the row reads `console` under *Screen* and never holds the statement.
+- **Bulk DQL or raw SQL writes are not seen**, as they never reach the flush. Whoever runs SQL directly on a server notes it with `c975l:config:activity-log-record --action=update --type=site_page --label="Fixed the slug of page 12" --by=someone@example.com` (`--by` naming an existing account is required, `--id` is optional and refused past 64 characters): the row reads `console` under *Screen* and never holds the statement. An agent notes it with the `config_activity_log_record` tool, signed by its token's account: the row reads `note`.
 - **`#[ActivityLogIgnored]`** on an entity keeps out what the machine writes while someone stands in the back office (`HealthCheckResult`, `AiUsage`, `AiSearchChunk`).
 - **A failed write only leaves a warning**: a site whose migration has not run yet takes no note, and the save stays a success.
 - **`c975l:config:activity-log-cleanup`** deletes what is older than `site-activity-log-retention-days` (365 by default, `0` keeping everything), weekly.

@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigTranslator;
 use c975L\ConfigBundle\Service\SecurityMeasures;
 use c975L\UiBundle\Service\AiSiteSearch;
 use c975L\UiBundle\Service\LegalModelPlaceholders;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 class LegalModelPlaceholdersTest extends TestCase
@@ -29,6 +30,18 @@ class LegalModelPlaceholdersTest extends TestCase
     public function testUnknownSlugYieldsNothing(): void
     {
         $this->assertSame('', $this->placeholders()->value('site-secret'));
+    }
+
+    // The data security page and security.txt give the same address, the contact one while no other is set
+    #[TestWith([null, 'contact@example.com'])]
+    #[TestWith([' ', 'contact@example.com'])]
+    #[TestWith(['security@example.org', 'security@example.org'])]
+    public function testTheSecurityAddressFallsBackOnTheContactOne(?string $security, string $expected): void
+    {
+        $config = $this->createStub(ConfigServiceInterface::class);
+        $config->method('get')->willReturnMap([['site-security-email', $security], ['site-contact-email', 'contact@example.com']]);
+
+        $this->assertSame($expected, new LegalModelPlaceholders($config)->value('site-security-email'));
     }
 
     // Only unit extraction asks for markers, so the screen can show them and a fingerprint stays stable

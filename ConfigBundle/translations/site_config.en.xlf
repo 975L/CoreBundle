@@ -314,6 +314,10 @@
                 <source>description.site_role_editor</source>
                 <target>Role required for editor actions, e.g. ROLE_EDITOR (default)</target>
             </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Email address where a security vulnerability is reported, given by security.txt and the Data security page (the contact email when empty)</target>
+            </trans-unit>
             <trans-unit id="vejaRcq">
                 <source>description.site_status_key</source>
                 <target>Shared key a console has to present to read this site's status report - at least 32 characters, e.g. "openssl rand -hex 32" (empty, or shorter, answers nobody)</target>
@@ -665,6 +669,10 @@
             <trans-unit id="OH9i9I8">
                 <source>label.site_role_editor</source>
                 <target>Site Role Editor</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>Vulnerability report email</target>
             </trans-unit>
             <trans-unit id="WEtCUat">
                 <source>label.site_status_key</source>

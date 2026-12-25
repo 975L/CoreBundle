@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.129.3
+
+Address of its own for the security reports
+
+- New setting `site-security-email`, given by `security.txt` and the `france/data-security` legal model, `site-contact-email` standing in while it is empty (25/12/2026)
+- New MCP tool `config_activity_log_record`, a note in the activity log signed by the token's account (25/12/2026)
+
 ## v1.129.2
 
 Activity log free of the logins of the agents

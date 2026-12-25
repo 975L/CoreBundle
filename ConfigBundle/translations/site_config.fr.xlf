@@ -314,6 +314,10 @@
                 <source>description.site_role_editor</source>
                 <target>Rôle requis pour les actions d'éditeur, ex. ROLE_EDITOR (par défaut)</target>
             </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Adresse email où signaler une faille de sécurité, donnée par security.txt et la page Sécurité des données (l'email de contact si vide)</target>
+            </trans-unit>
             <trans-unit id="vejaRcq">
                 <source>description.site_status_key</source>
                 <target>Clé partagée qu'une console doit présenter pour lire le rapport de statut de ce site - au moins 32 caractères, par ex. « openssl rand -hex 32 » (vide, ou plus courte, ne répond à personne)</target>
@@ -665,6 +669,10 @@
             <trans-unit id="OH9i9I8">
                 <source>label.site_role_editor</source>
                 <target>Rôle Éditeur du site</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>Email pour signaler une faille</target>
             </trans-unit>
             <trans-unit id="WEtCUat">
                 <source>label.site_status_key</source>
