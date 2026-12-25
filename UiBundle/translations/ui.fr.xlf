@@ -5374,6 +5374,10 @@
                 <source>text.logged_in_as</source>
                 <target>Vous êtes connecté en tant que %user%,</target>
             </trans-unit>
+            <trans-unit id="t9l_VWm">
+                <source>text.password_help</source>
+                <target>De 8 à 25 caractères, avec au moins une minuscule, une majuscule, un chiffre et un caractère spécial.</target>
+            </trans-unit>
             <trans-unit id="4__qeS6">
                 <source>text.pwa_ios_install</source>
                 <target>Dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».</target>

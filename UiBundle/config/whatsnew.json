@@ -11,6 +11,11 @@
                 "en": "The privacy policy now leads to that page once it is published. If you had rewritten its data security section, the Legal models screen tells you that the supplied text has changed.",
                 "fr": "Les règles de confidentialité mènent désormais à cette page dès qu'elle est publiée. Si vous aviez réécrit leur section sur la sécurité des données, l'écran « Modèles légaux » vous signale que le texte fourni a changé.",
                 "es": "La política de privacidad lleva ahora a esa página en cuanto está publicada. Si usted había reescrito su sección sobre la seguridad de los datos, la pantalla «Modelos legales» le avisa de que el texto proporcionado ha cambiado."
+            },
+            {
+                "en": "Your visitors now see what their password must contain before they send the form, when they sign up, reset it or change it. Until now they only learnt it after a refusal.",
+                "fr": "Vos visiteurs voient désormais ce que leur mot de passe doit contenir avant d'envoyer le formulaire, à l'inscription, à la réinitialisation ou au changement. Ils ne l'apprenaient jusqu'ici qu'après un refus.",
+                "es": "Sus visitantes ven ahora lo que debe contener su contraseña antes de enviar el formulario, al registrarse, restablecerla o cambiarla. Hasta ahora solo lo sabían tras un rechazo."
             }
         ]
     },

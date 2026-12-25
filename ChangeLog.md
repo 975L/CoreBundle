@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.129.5
+
+Password rule shown before the form is sent
+
+- New `PasswordPolicyHelpExtension`, the password rule shown under every field carrying `PasswordPolicy`: registration, reset and account page (25/12/2026)
+
 ## v1.129.4
 
 Agent tokens open to every account of the back office

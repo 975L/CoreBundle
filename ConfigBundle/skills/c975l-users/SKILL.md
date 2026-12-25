@@ -432,7 +432,8 @@ is taken over, never duplicated. The command refuses to run outside the `dev` en
 - **Do not write the new address before it is confirmed**, nor add a pending column — the signed
   link carries it. Go through `EmailChanger`.
 - **Do not put `PasswordStrength` or a hand-made `Length`/`Regex` on a new password** — use
-  `PasswordPolicy`, one rule for every form.
+  `PasswordPolicy`, one rule for every form. UiBundle shows the rule under the field by itself; a
+  `help` on the field replaces it.
 - **Do not add a `role_hierarchy`** expecting `ROLE_ADMIN` to imply `ROLE_EDITOR`.
 - **Do not list `ROLE_SUPER_ADMIN` in `user-roles-available`.**
 - **Do not reduce the token's roles to preview a level** — the firewall writes it back to the session

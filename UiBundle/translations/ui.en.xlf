@@ -5374,6 +5374,10 @@
                 <source>text.logged_in_as</source>
                 <target>You are logged in as %user%,</target>
             </trans-unit>
+            <trans-unit id="t9l_VWm">
+                <source>text.password_help</source>
+                <target>8 to 25 characters, with at least one lowercase letter, one uppercase letter, one digit and one special character.</target>
+            </trans-unit>
             <trans-unit id="4__qeS6">
                 <source>text.pwa_ios_install</source>
                 <target>In Safari, tap the Share button, then “Add to Home Screen”.</target>
