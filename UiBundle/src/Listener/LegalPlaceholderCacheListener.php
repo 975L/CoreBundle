@@ -33,6 +33,8 @@ class LegalPlaceholderCacheListener
     // The settings a model reads without ever printing, which no placeholder list knows about: a model branching on one of them depends on it exactly as much as on a marker it substitutes, and a cached render that outlives the change says what the site stopped doing
     private const array CONDITION_SLUGS = [
         'site-has-accounts',
+        // On which the data security page says the connection is encrypted
+        'site-url',
         // What ai_search_configured() reads, on which the privacy policy describes the site search
         'ui-ai-assistant-site-provider',
         'ui-ai-assistant-site-api-key',

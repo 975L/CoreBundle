@@ -45,6 +45,20 @@ class LegalDocument
         return $this->html[$model . '|' . $locale] ??= $this->render($model, $locale);
     }
 
+    // The absolute address of the page the site publishes that model on, null when no page does or when that page is reserved to the members
+    public function publicUrl(string $model): ?string
+    {
+        $block = $this->block($model);
+        if (null === $block) {
+            return null;
+        }
+
+        $root = self::root($block);
+        $location = $this->blockLocationRegistry->getLocations([$root])[(int) $root->getId()] ?? null;
+
+        return ($location['membersOnly'] ?? false) ? null : ($location['url'] ?? null);
+    }
+
     // What the document is worth as a key: it moves whenever a single character of the document does
     public function fingerprint(string $model, string $locale): string
     {

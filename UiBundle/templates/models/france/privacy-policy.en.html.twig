@@ -1,4 +1,4 @@
-{% set updateDate = '2026-12-23' %}
+{% set updateDate = '2026-12-25' %}
 
 <div class="legal">
 	<p class="text text-center">
@@ -207,6 +207,12 @@
 		<div>
 			We use a large number of technically and organizationally recognized tools to ensure the protection of your personal data against unauthorized access or disclosure. However, as you probably know, there is no perfect protection. We therefore offer no guarantee in this regard.
 		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			The measures in place are described on the page <a href="{{ path('page_display', {page: legalPage.slug}) }}">Data security</a>.
+		</div>
+		{% endfor %}
 		{% if config('site-has-accounts') %}
 		<div>
 			The security of personal data is also the responsibility of users who undertake to keep the confidentiality of their identifier and password. Users also undertake not to share their account.

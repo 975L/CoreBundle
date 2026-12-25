@@ -21,6 +21,7 @@ use c975L\ConfigBundle\Management\HealthCheckReportBuilder;
 use c975L\ConfigBundle\Management\HealthCheckRunner;
 use c975L\ConfigBundle\Management\HealthCheckRunProgress;
 use c975L\ConfigBundle\Management\HealthCheckTrendChartBuilder;
+use c975L\ConfigBundle\Management\ObservatoryHealthCheckProvider;
 use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\Export\ExportFormat;
@@ -180,9 +181,11 @@ class HealthCheckControllerTest extends TestCase
         $svgFontsResult = new HealthCheckResult()->setKind('svg-fonts')->setUrl('https://example.com')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('3 files')->setCheckedAt(new \DateTime('2026-07-24 10:00:00'));
         // The crawlers this site blocks against the community list: one row for the whole site, the robots.txt holding them being site-wide itself
         $aiCrawlersResult = new HealthCheckResult()->setKind(AiCrawlersHealthCheckProvider::KIND)->setUrl('https://example.com')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('up to date')->setCheckedAt(new \DateTime('2026-07-24 10:00:00'));
+        // The grade Mozilla's Observatory gives to the host, never to a page
+        $observatoryResult = new HealthCheckResult()->setKind(ObservatoryHealthCheckProvider::KIND)->setUrl('https://example.com')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('A+')->setCheckedAt(new \DateTime('2026-07-24 10:00:00'));
 
         $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([$pagespeedResult, $securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult]);
+        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([$pagespeedResult, $securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult, $observatoryResult]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -192,8 +195,8 @@ class HealthCheckControllerTest extends TestCase
                 [
                     'results' => [$pagespeedResult],
                     'kinds' => ['pagespeed'],
-                    'siteResults' => [$securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult],
-                    'siteKinds' => ['security-headers', 'security-misconfig', 'ssl-certificate', 'deployment', DatabaseLoadHealthCheckProvider::KIND, 'svg-fonts', AiCrawlersHealthCheckProvider::KIND],
+                    'siteResults' => [$securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult, $observatoryResult],
+                    'siteKinds' => ['security-headers', 'security-misconfig', 'ssl-certificate', 'deployment', DatabaseLoadHealthCheckProvider::KIND, 'svg-fonts', AiCrawlersHealthCheckProvider::KIND, ObservatoryHealthCheckProvider::KIND],
                     'alerts' => [],
                     'trendChart' => null,
                     'lastCheckedAt' => $pagespeedResult->getCheckedAt(),

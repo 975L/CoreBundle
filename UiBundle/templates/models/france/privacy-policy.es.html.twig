@@ -1,4 +1,4 @@
-{% set updateDate = '2026-12-23' %}
+{% set updateDate = '2026-12-25' %}
 
 <div class="legal">
 	<p class="text text-center">
@@ -206,6 +206,12 @@
 		<div>
 			Utilizamos una serie de herramientas técnicas y organizacionales generalmente reconocidas para asegurar la protección de sus datos personales contra acceso o comunicación no autorizada. Sin embargo, como probablemente sepa, no existe protección perfecta. Por lo tanto, no ofrecemos garantía alguna al respecto.
 		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Las medidas adoptadas se describen en la página <a href="{{ path('page_display', {page: legalPage.slug}) }}">Seguridad de los datos</a>.
+		</div>
+		{% endfor %}
 		{% if config('site-has-accounts') %}
 		<div>
 			La seguridad de los datos personales también es responsabilidad de los usuarios que se comprometen a mantener confidencial su identificador y contraseña. Los usuarios también se comprometen a no compartir su cuenta.

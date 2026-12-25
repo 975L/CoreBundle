@@ -142,6 +142,21 @@ class LegalDocumentTest extends TestCase
         $this->assertSame('2026-02-01', $this->documentDating([$draft, $nested], $locations)->html('france/terms-of-sales', 'fr'));
     }
 
+    // What the security.txt file gives as its policy: an address anyone can open, or none
+    public function testThePublicUrlIsTheOneOfThePageHoldingTheModel(): void
+    {
+        $container = new Block()->setKind('container');
+        new \ReflectionProperty(Block::class, 'id')->setValue($container, 3);
+        $nested = $this->block(2, '2026-02-01')->setParentBlock($container);
+        $location = ['label' => 'Terms', 'url' => 'https://example.com/terms', 'published' => true];
+
+        $this->assertSame('https://example.com/terms', $this->documentDating([$nested], [3 => $location])->publicUrl('france/terms-of-sales'));
+        $this->assertNull($this->documentDating([$nested], [3 => [...$location, 'membersOnly' => true]])->publicUrl('france/terms-of-sales'));
+        $this->assertNull($this->documentDating([$nested], [3 => [...$location, 'url' => null, 'published' => false]])->publicUrl('france/terms-of-sales'));
+        $this->assertNull($this->documentDating([$nested])->publicUrl('france/terms-of-sales'));
+        $this->assertNull($this->documentDating([])->publicUrl('france/terms-of-sales'));
+    }
+
     // Written aside then renamed: nothing but the finished PDF is ever left under its name
     public function testThePdfIsWrittenWholeWithNoTemporaryFileLeft(): void
     {
@@ -181,8 +196,8 @@ class LegalDocumentTest extends TestCase
     }
 
     /**
-     * @param list<Block>                                                     $blocks
-     * @param array<int, array{label: string, url: ?string, published: bool}> $locations
+     * @param list<Block>                                                                         $blocks
+     * @param array<int, array{label: string, url: ?string, published: bool, membersOnly?: bool}> $locations
      */
     private function document(LegalModelRenderer $renderer, array $blocks, array $locations = [], ?PdfGeneratorInterface $pdfGenerator = null, string $cacheDir = '/srv/site/var/cache/prod'): LegalDocument
     {

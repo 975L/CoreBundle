@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-25",
+        "description": [
+            {
+                "en": "Once a month, the \"Health check\" page now shows the security grade an independent service, Mozilla's Observatory, gives to your site. You receive an email if it drops.",
+                "fr": "Une fois par mois, la page « Bilan de santé » affiche désormais la note de sécurité qu'un service indépendant, l'Observatory de Mozilla, donne à votre site. Vous recevez un e-mail si elle baisse.",
+                "es": "Una vez al mes, la página «Estado de salud» muestra ahora la nota de seguridad que un servicio independiente, el Observatory de Mozilla, da a su sitio. Usted recibe un correo si baja."
+            },
+            {
+                "en": "Your site now tells security researchers where to report a flaw, at the address /.well-known/security.txt. It gives your site's contact email: check it in your settings.",
+                "fr": "Votre site indique désormais aux chercheurs en sécurité où signaler une faille, à l'adresse /.well-known/security.txt. Il y donne l'e-mail de contact du site : vérifiez-le dans vos réglages.",
+                "es": "Su sitio indica ahora a los investigadores de seguridad dónde avisar de un fallo, en la dirección /.well-known/security.txt. Da el correo de contacto del sitio: compruébelo en sus ajustes."
+            }
+        ]
+    },
+    {
         "date": "2026-12-24",
         "description": [
             {

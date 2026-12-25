@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
+use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\UiBundle\Contract\BlockCacheTagProviderInterface;
 use c975L\UiBundle\Entity\Block;
 
@@ -18,10 +19,15 @@ class LegalModelCacheTagProvider implements BlockCacheTagProviderInterface
 {
     public const CACHE_TAG = 'legal_placeholders';
 
+    // The model printing what the health checks last saw (see SecurityMeasures), which goes stale with their results
+    private const string MEASURED_MODEL = 'france/data-security';
+
     public function getCacheTagResolvers(): array
     {
         return [
-            'legal_model' => static fn (Block $block): array => [self::CACHE_TAG],
+            'legal_model' => static fn (Block $block): array => self::MEASURED_MODEL === ($block->getData()['model'] ?? null)
+                ? [self::CACHE_TAG, HealthCheckResultRepository::CACHE_TAG]
+                : [self::CACHE_TAG],
         ];
     }
 }

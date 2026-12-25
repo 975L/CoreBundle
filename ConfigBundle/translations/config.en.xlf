@@ -2210,6 +2210,10 @@
                 <source>label.health_check_advice_link</source>
                 <target>See full report</target>
             </trans-unit>
+            <trans-unit id="azDfc2_">
+                <source>label.health_check_advice_observatory</source>
+                <target>%failed% test(s) not passed: the Observatory report explains each one and how to fix it</target>
+            </trans-unit>
             <trans-unit id="kGvYv9m">
                 <source>label.health_check_ai_crawlers_call_failed</source>
                 <target>The AI crawler list could not be read: %message%</target>
@@ -2526,6 +2530,14 @@
                 <source>label.health_check_nothing_to_handle</source>
                 <target>Nothing to deal with: no check is waiting on you.</target>
             </trans-unit>
+            <trans-unit id="Hk2BwMt">
+                <source>label.health_check_observatory_call_failed</source>
+                <target>Mozilla's Observatory did not answer: %message%</target>
+            </trans-unit>
+            <trans-unit id="z8haVTG">
+                <source>label.health_check_observatory_not_public</source>
+                <target>Not checked: the Observatory only grades a public site in https</target>
+            </trans-unit>
             <trans-unit id="6XIJPsF">
                 <source>label.health_check_pages_heading</source>
                 <target>Pages</target>
@@ -2725,6 +2737,14 @@
             <trans-unit id="0RxuWX_">
                 <source>label.health_check_summary_backup</source>
                 <target>%tables% tables · SQL %sql% · Files: %files% · Offsite: %offsite% · %duration%</target>
+            </trans-unit>
+            <trans-unit id="LxJ9kN0">
+                <source>label.health_check_summary_observatory</source>
+                <target>Grade %grade% (%score%/100), %failed% test(s) not passed</target>
+            </trans-unit>
+            <trans-unit id="bUj9lrl">
+                <source>label.health_check_summary_observatory_dropped</source>
+                <target>The grade went from %previous% to %grade% (%score%/100), %failed% test(s) not passed</target>
             </trans-unit>
             <trans-unit id="tVOszC6">
                 <source>label.health_check_summary_security_headers</source>

@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>What we can promise</h2>
+		<div>
+			No website is infallible, and <strong>{{ legal_var('site-name') }}</strong> does not claim to be. This page describes the measures in place to protect your data and to limit the consequences of an incident.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Connection to the site</h2>
+		<div>
+			Exchanges between your browser and the site are encrypted (https): what you type there does not travel in clear over the network.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Allowed content</h3>
+		<div>
+			The site tells your browser which sources it may load content from (Content Security Policy), which limits the effects of malicious code introduced into it.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Passwords</h2>
+		<div>
+			Your password is never stored in clear: only its hash is kept, and we cannot read it. A new password must mix lowercase and uppercase letters, digits and signs, and it is refused when it appears in a known data breach.
+		</div>
+		<div>
+			Choose one you use nowhere else. We will never ask you for it, by e-mail or by phone.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Backups</h2>
+		<div>
+			The site is backed up regularly, so that it can be restored after an incident. These backups are not publicly accessible.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Separate copy</h3>
+		<div>
+			A copy is kept away from the server hosting the site.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Updates</h2>
+		<div>
+			Before each release, the software components of the site are compared with the public list of known vulnerabilities. A reported vulnerability is dealt with before the release goes online.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Independent check</h2>
+		<div>
+			The security configuration of the site is assessed by Mozilla's Observatory, a free and independent service. At the last check, on {{ legal_var('observatory-date') }}, it was graded <strong>{{ legal_var('observatory-grade') }}</strong>, on a scale from F to A+.
+		</div>
+		<div>
+			The report is public: {{ legal_var('observatory-report') }}. This grade covers the settings visible from the outside, not the whole security of the site.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Reporting a vulnerability</h2>
+		<div>
+			If you think you have found a security vulnerability, write to us at <strong>{{ legal_var('site-contact-email') }}</strong>, describing what you noticed and the address of the page concerned. Please do not make it public before we have been able to fix it, and do not access other people's data.
+		</div>
+	</section>
+</div>

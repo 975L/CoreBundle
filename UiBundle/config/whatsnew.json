@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-25",
+        "description": [
+            {
+                "en": "A new legal document, \"Data security\", tells your visitors which measures protect their data. It only states those your site's checks have seen in place, with the grade of the last independent scan. Reread its \"Updates\" section, which depends on how your site is maintained, and hide it if it does not apply.",
+                "fr": "Un nouveau document légal, « Sécurité des données », présente à vos visiteurs les mesures qui protègent leurs données. Il ne cite que celles que les contrôles du site ont constatées, avec la note du dernier contrôle indépendant. Relisez sa section « Mises à jour », qui dépend de la façon dont votre site est maintenu, et masquez-la si elle ne s'applique pas.",
+                "es": "Un nuevo documento legal, «Seguridad de los datos», presenta a sus visitantes las medidas que protegen sus datos. Solo cita las que los controles del sitio han constatado, con la nota del último control independiente. Relea su sección «Actualizaciones», que depende de cómo se mantiene su sitio, y ocúltela si no corresponde."
+            },
+            {
+                "en": "The privacy policy now leads to that page once it is published. If you had rewritten its data security section, the Legal models screen tells you that the supplied text has changed.",
+                "fr": "Les règles de confidentialité mènent désormais à cette page dès qu'elle est publiée. Si vous aviez réécrit leur section sur la sécurité des données, l'écran « Modèles légaux » vous signale que le texte fourni a changé.",
+                "es": "La política de privacidad lleva ahora a esa página en cuanto está publicada. Si usted había reescrito su sección sobre la seguridad de los datos, la pantalla «Modelos legales» le avisa de que el texto proporcionado ha cambiado."
+            }
+        ]
+    },
+    {
         "date": "2026-12-23",
         "description": [
             {

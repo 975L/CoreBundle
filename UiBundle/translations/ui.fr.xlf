@@ -2114,6 +2114,10 @@
                 <source>label.danger</source>
                 <target>Danger</target>
             </trans-unit>
+            <trans-unit id="1DPRSbf">
+                <source>label.data_security</source>
+                <target>Sécurité des données</target>
+            </trans-unit>
             <trans-unit id="VAiO2A1">
                 <source>label.days</source>
                 <target>Jours</target>

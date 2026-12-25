@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Tests\Service;
 
+use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\UiBundle\Contract\BlockCacheTagProviderInterface;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Registry\BlockCacheTagRegistry;
@@ -32,6 +33,17 @@ class LegalModelCacheTagProviderTest extends TestCase
         $block = new Block()->setKind('legal_model');
 
         $this->assertSame([LegalModelCacheTagProvider::CACHE_TAG], $registry->getExtraTags($block));
+    }
+
+    // Its grade and its measures come from the health checks, whose own tag is emptied as soon as one is recorded
+    public function testTheDataSecurityPageAlsoGoesWithTheHealthChecks(): void
+    {
+        $registry = new BlockCacheTagRegistry();
+        $registry->addProvider(new LegalModelCacheTagProvider());
+
+        $block = new Block()->setKind('legal_model')->setData(['model' => 'france/data-security']);
+
+        $this->assertSame([LegalModelCacheTagProvider::CACHE_TAG, HealthCheckResultRepository::CACHE_TAG], $registry->getExtraTags($block));
     }
 
     public function testAnotherKindGetsNoExtraTag(): void

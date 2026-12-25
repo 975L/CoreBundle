@@ -12,6 +12,7 @@ namespace c975L\UiBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\ConfigTranslator;
+use c975L\ConfigBundle\Service\SecurityMeasures;
 use c975L\UiBundle\Service\AiSiteSearch;
 use c975L\UiBundle\Service\LegalModelPlaceholders;
 use PHPUnit\Framework\TestCase;
@@ -127,6 +128,29 @@ class LegalModelPlaceholdersTest extends TestCase
         $this->assertSame('<strong>Owner</strong>, a site published by', $placeholders->substitute('%site-owner%', 'en'));
         $this->assertSame('Acme &amp; Co', $placeholders->inLocale('en', static fn (): string => $placeholders->value('site-name')));
         $this->assertSame('<strong>Owner</strong>', $placeholders->value('site-owner'));
+    }
+
+    // The scan is printed in the language of the document, and a rewritten sentence never states a grade the site does not have
+    public function testTheLastScanIsPrintedInTheLanguageOfTheDocument(): void
+    {
+        $measures = $this->createStub(SecurityMeasures::class);
+        $measures->method('observatory')->willReturn(['grade' => 'A+', 'scannedAt' => new \DateTimeImmutable('2026-12-25 12:00:00'), 'report' => 'https://example.com/?a=1&b=2']);
+        $placeholders = new LegalModelPlaceholders($this->createStub(ConfigServiceInterface::class), null, $measures);
+
+        $this->assertSame('A+, 25 décembre 2026', $placeholders->substitute('%observatory-grade%, %observatory-date%', 'fr'));
+        $this->assertSame('December 25, 2026', $placeholders->inLocale('en', static fn (): string => $placeholders->value('observatory-date')));
+        $this->assertSame('<a href="https://example.com/?a=1&amp;b=2">https://example.com/?a=1&amp;b=2</a>', $placeholders->value('observatory-report'));
+        $this->assertSame('%observatory-grade%', $placeholders->withMarkers(static fn (): string => $placeholders->value('observatory-grade')));
+        $this->assertSame('-', $this->placeholders()->value('observatory-grade'));
+    }
+
+    // Every other legal page would otherwise read the health checks for a marker it does not hold
+    public function testTheScanIsNotReadForADocumentThatDoesNotPrintIt(): void
+    {
+        $measures = $this->createMock(SecurityMeasures::class);
+        $measures->expects($this->never())->method('observatory');
+
+        new LegalModelPlaceholders($this->createStub(ConfigServiceInterface::class), null, $measures)->substitute('<p>%site-name%</p>', 'fr');
     }
 
     private function placeholders(?ConfigTranslator $translator = null): LegalModelPlaceholders

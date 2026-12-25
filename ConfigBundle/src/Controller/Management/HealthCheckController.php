@@ -21,6 +21,7 @@ use c975L\ConfigBundle\Management\HealthCheckReportBuilder;
 use c975L\ConfigBundle\Management\HealthCheckRunner;
 use c975L\ConfigBundle\Management\HealthCheckRunProgress;
 use c975L\ConfigBundle\Management\HealthCheckTrendChartBuilder;
+use c975L\ConfigBundle\Management\ObservatoryHealthCheckProvider;
 use c975L\ConfigBundle\Management\SitemapRobotsHealthCheckProvider;
 use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
@@ -45,8 +46,8 @@ class HealthCheckController extends AbstractController
     // Same prefixing, giving management_health_check_acknowledge - the token the table's acknowledge button sends is minted under this very name (see _table.html.twig)
     public const ACKNOWLEDGE_ROUTE = 'management_health_check_acknowledge';
 
-    // Kinds checked once for the whole site (infrastructure-level: TLS cert, security headers, security misconfiguration, robots.txt/sitemap, sitemaps cross-checked against robots.txt, redirect chains, http/https + 404 deployment checks, database load, last backup, uploaded svg files, declared files, ai crawlers list) rather than once per page - shown in their own "Site" section instead of the per-page table, see index(). Not the whole answer: a bundle installed beside this one cannot add to a list written here, and says so on its provider instead (see HealthCheckSiteWideInterface), the two being merged by siteWideKinds()
-    private const array SITE_WIDE_KINDS = ['security-headers', 'security-misconfig', 'ssl-certificate', 'seo-files', 'redirect-chains', 'deployment', 'svg-fonts', 'files-ui', AiCrawlersHealthCheckProvider::KIND, DatabaseLoadHealthCheckProvider::KIND, BackupResultRecorder::KIND, SitemapRobotsHealthCheckProvider::KIND];
+    // Kinds checked once for the whole site (infrastructure-level: TLS cert, security headers, security misconfiguration, robots.txt/sitemap, sitemaps cross-checked against robots.txt, redirect chains, http/https + 404 deployment checks, database load, last backup, uploaded svg files, declared files, ai crawlers list, Observatory grade) rather than once per page - shown in their own "Site" section instead of the per-page table, see index(). Not the whole answer: a bundle installed beside this one cannot add to a list written here, and says so on its provider instead (see HealthCheckSiteWideInterface), the two being merged by siteWideKinds()
+    private const array SITE_WIDE_KINDS = ['security-headers', 'security-misconfig', 'ssl-certificate', 'seo-files', 'redirect-chains', 'deployment', 'svg-fonts', 'files-ui', AiCrawlersHealthCheckProvider::KIND, DatabaseLoadHealthCheckProvider::KIND, BackupResultRecorder::KIND, SitemapRobotsHealthCheckProvider::KIND, ObservatoryHealthCheckProvider::KIND];
 
     public function __construct(
         private readonly HealthCheckResultRepository $healthCheckResultRepository,

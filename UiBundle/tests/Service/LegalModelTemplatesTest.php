@@ -35,6 +35,8 @@ class LegalModelTemplatesTest extends TestCase
         'age-verification' => ['slug' => 'gocam', 'name' => 'go.cam'],
     ];
 
+    private const array MEASURES = ['https', 'csp', 'backup', 'offsite-backup', 'observatory'];
+
     // Shared, so the legal_var() binding below and the renderer switch marker mode on the same instance
     private ?LegalModelPlaceholders $placeholders = null;
 
@@ -242,13 +244,43 @@ class LegalModelTemplatesTest extends TestCase
         }
     }
 
+    // The page is the one place saying what is in place: without it the policy keeps its sentence and links to nothing, and a members' page is never named to a visitor
+    public function testThePrivacyPolicyLeadsToThePublicDataSecurityPage(): void
+    {
+        $link = '<a href="/">';
+        foreach (self::LOCALES as $locale) {
+            $template = sprintf('@c975LUi/models/france/privacy-policy.%s.html.twig', $locale);
+            $public = $this->twig(legalPages: [['slug' => 'data-security', 'title' => 'Security', 'membersOnly' => false]])->render($template, ['latestUpdate' => '2026-01-01']);
+            $members = $this->twig(legalPages: [['slug' => 'data-security', 'title' => 'Security', 'membersOnly' => true]])->render($template, ['latestUpdate' => '2026-01-01']);
+
+            $this->assertStringContainsString($link, $public);
+            $this->assertStringNotContainsString($link, $members);
+        }
+    }
+
+    // A measure nothing recorded is not claimed, and the page never promises more than it can
+    public function testTheDataSecurityPageOnlyStatesTheMeasuresSeenInPlace(): void
+    {
+        foreach (self::LOCALES as $locale) {
+            $template = sprintf('@c975LUi/models/france/data-security.%s.html.twig', $locale);
+            $context = ['latestUpdate' => null];
+            $bare = $this->twig(measures: [])->render($template, $context);
+
+            preg_match_all('/data-legal-id="([^"]+)"/', $bare, $matches);
+            $this->assertSame(['principle', 'passwords', 'updates', 'report'], $matches[1]);
+            $this->assertStringContainsString('label.latest_update', $bare);
+            $this->assertStringNotContainsString('data-legal-id="connection.content-policy"', $this->twig(measures: ['https'])->render($template, $context));
+            $this->assertStringContainsString('data-legal-id="independent-scan"', $this->twig(measures: ['observatory'])->render($template, $context));
+        }
+    }
+
     private function renderer(): LegalModelRenderer
     {
         return new LegalModelRenderer($this->twig(), $this->placeholders(), new LegalModelCatalog());
     }
 
     // The models' own Twig environment, with the handful of things they call that come from the app stubbed down to what the markup needs
-    private function twig(array $captchaProvider = self::PROVIDERS['captcha'], array $legalPages = [], array $map = ['provider' => 'google', 'usable' => true], bool $passkeys = true): Environment
+    private function twig(array $captchaProvider = self::PROVIDERS['captcha'], array $legalPages = [], array $map = ['provider' => 'google', 'usable' => true], bool $passkeys = true, array $measures = self::MEASURES): Environment
     {
         $placeholders = $this->placeholders();
 
@@ -269,6 +301,8 @@ class LegalModelTemplatesTest extends TestCase
         $twig->addFunction(new TwigFunction('oauth_login_providers', static fn (): array => [['name' => 'Google']]));
         $twig->addFunction(new TwigFunction('passkeys_enabled', static fn (): bool => $passkeys));
         $twig->addFunction(new TwigFunction('ui_map_settings', static fn (): array => $map));
+        // Every measure in place, so all the units of the data security page render
+        $twig->addFunction(new TwigFunction('security_measure', static fn (string $measure): bool => \in_array($measure, $measures, true)));
         $twig->addFunction(new TwigFunction('site_legal_pages', static fn (): array => $legalPages));
         $twig->addFunction(new TwigFunction('path', static fn (): string => '/'));
         $twig->addFilter(new TwigFilter('trans', static fn (string $key): string => $key));

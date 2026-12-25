@@ -18,7 +18,7 @@ interface BlockLocationProviderInterface
     /**
      * @param Block[] $blocks the Block rows to resolve, already loaded by the caller
      *
-     * @return array<int, array{label: string, url: ?string, published: bool}> locations keyed by Block id, only for blocks this provider recognizes as its own - "url" being the public address the block is reachable at, null when it has none (unpublished owner, site url not configured yet)
+     * @return array<int, array{label: string, url: ?string, published: bool, membersOnly?: bool}> locations keyed by Block id, only for blocks this provider recognizes as its own - "url" being the public address the block is reachable at, null when it has none (unpublished owner, site url not configured yet), "membersOnly" telling an owner only signed-in members can open
      */
     public function getLocations(array $blocks): array;
 }

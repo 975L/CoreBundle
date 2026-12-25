@@ -2210,6 +2210,10 @@
                 <source>label.health_check_advice_link</source>
                 <target>Ver el informe completo</target>
             </trans-unit>
+            <trans-unit id="azDfc2_">
+                <source>label.health_check_advice_observatory</source>
+                <target>%failed% prueba(s) no superada(s): el informe del Observatory explica cada una y cómo solucionarla</target>
+            </trans-unit>
             <trans-unit id="kGvYv9m">
                 <source>label.health_check_ai_crawlers_call_failed</source>
                 <target>No se ha podido leer la lista de robots de IA: %message%</target>
@@ -2526,6 +2530,14 @@
                 <source>label.health_check_nothing_to_handle</source>
                 <target>Nada que tratar: ninguna verificación espera una acción por su parte.</target>
             </trans-unit>
+            <trans-unit id="Hk2BwMt">
+                <source>label.health_check_observatory_call_failed</source>
+                <target>El Observatory de Mozilla no ha respondido: %message%</target>
+            </trans-unit>
+            <trans-unit id="z8haVTG">
+                <source>label.health_check_observatory_not_public</source>
+                <target>No comprobado: el Observatory solo evalúa un sitio público en https</target>
+            </trans-unit>
             <trans-unit id="6XIJPsF">
                 <source>label.health_check_pages_heading</source>
                 <target>Páginas</target>
@@ -2725,6 +2737,14 @@
             <trans-unit id="0RxuWX_">
                 <source>label.health_check_summary_backup</source>
                 <target>%tables% tablas · SQL %sql% · Archivos: %files% · Fuera del servidor: %offsite% · %duration%</target>
+            </trans-unit>
+            <trans-unit id="LxJ9kN0">
+                <source>label.health_check_summary_observatory</source>
+                <target>Nota %grade% (%score%/100), %failed% prueba(s) no superada(s)</target>
+            </trans-unit>
+            <trans-unit id="bUj9lrl">
+                <source>label.health_check_summary_observatory_dropped</source>
+                <target>La nota ha pasado de %previous% a %grade% (%score%/100), %failed% prueba(s) no superada(s)</target>
             </trans-unit>
             <trans-unit id="tVOszC6">
                 <source>label.health_check_summary_security_headers</source>

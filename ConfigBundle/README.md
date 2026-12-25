@@ -1618,6 +1618,24 @@ Each run of `c975l:sitemaps:create` — and of the "Create sitemaps" dashboard s
 
 It needs nothing to configure. The key is derived from the application secret and served as `public/indexnow-key.txt` (added to the `.gitignore` by `c975l:scaffold:install`), declared to IndexNow through `keyLocation`. It only runs in the `prod` environment, a dev copy sharing the production `site-url`; `seo-indexnow` (**on by default**, `restricted`) turns it off, and `seo-robots-private` keeps it off — in both cases the key file is removed. A refusal or an unreachable endpoint is a warning, never a failure of the command: the snapshot is left as it was, so the same urls go again on the next run. The submissions received show up under "IndexNow" in Bing Webmaster Tools.
 
+## security.txt
+
+`/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) tells whoever finds a flaw where to report it. `SecurityTxtController` writes it on each request, with nothing to configure or renew:
+
+| Field | Where it comes from |
+| --- | --- |
+| `Contact` | `site-contact-email`. Empty or invalid, the file answers 404 |
+| `Expires` | Six months ahead, moving on with each answer |
+| `Preferred-Languages` | The languages of the site |
+| `Canonical` | `site-url`, when it is in `https` |
+| `Policy` | The public page carrying the `france/data-security` legal model (see UiBundle's "Legal models"), left out while there is none |
+
+A file of your own in `public/.well-known/security.txt` is served by the web server before this route.
+
+### What the site can say of its own security
+
+`security_measure(name)` (Twig, `SecurityMeasures`) tells whether a measure is **seen** in place, read from the last health checks rather than declared: `https`, `csp`, `backup` (one that worked, less than 31 days old), `offsite-backup`, `observatory`. An unknown name, or a check that never ran, answers `false`.
+
 ## robots.txt, humans.txt and llms.txt
 
 `c975l:seo:files:create` writes the three of them into `public/`, from the `seo` config group and from the urls the sitemap providers already declare — the "Create the SEO files" dashboard shortcut runs the same `SeoFilesWriter`. Schedule it right after `c975l:sitemaps:create`: `robots.txt` only declares the sitemap index once that command has really written one, a `Sitemap:` line pointing at a 404 being a Search Console error.
@@ -2279,6 +2297,8 @@ This bundle's own providers:
 | `AccessibilityHealthCheckProvider` | `accessibility` | Monthly: the RGAA 4.1 criteria a page's markup can settle on its own, over every url the sitemap providers declare, dropping the rows of urls they no longer declare — see [below](#the-accessibility-check-and-what-it-does-not-claim) for the eight criteria and the honest limits |
 | `DatabaseLoadHealthCheckProvider` | `database-load` | Table sizes and row counts against the host's own limits |
 | `IntrusionHealthCheckProvider` | `intrusion` | Weekly, three rows: an executable file (`.php`, `.phtml`, `.sh`, `.htaccess`… in the name, not only at its end) under any directory a bundle declared for the backup as uploads, the working tree against the repository it was deployed from (minus the files the framework itself rewrites, `config/reference.php` being dumped on every debug-mode container compile), and the number of accounts holding `site-role-admin` against the reference count, which a gain only replaces once its warning is acknowledged (until then every run warns again) |
+| `ObservatoryHealthCheckProvider` | `observatory` | Monthly, one call per site: the grade [Mozilla's HTTP Observatory](https://developer.mozilla.org/en-US/observatory) gives to the host (`ObservatoryClient`). A grade lower than the last one is an **error**, so it is mailed, and stays one until the grade comes back or an admin acknowledges it; below `B-` it is a warning, and so is a service that does not answer, the last known scan being kept. Skipped on a site in `http`, a local name or an IP address. The scan is public: the service lists the hosts it graded |
+| `ObservatoryHealthCheckAdviceProvider` | — | The link to the public report, when tests failed |
 | `BackupHealthCheckAdviceProvider` | — | Advice lines for the backup alerts |
 
 **Where the OWASP checks stop**: `security-headers` and `security-misconfig` cover what only the deployed site can answer for — misconfiguration, exposed debug tooling, missing cookie flags. A vulnerable dependency (OWASP A06) is *not* among them, on purpose: it is written in `composer.lock`, which the CI reads long before a deployment. Add it to your site's workflow rather than waiting for a health check run to say a site already in production ships a known CVE:

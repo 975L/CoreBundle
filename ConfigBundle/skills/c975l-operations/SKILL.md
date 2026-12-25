@@ -181,7 +181,14 @@ here, its path coming from the bundles, nor its share image set.
 `/management/health-check` runs entirely server-side over plain HTTP calls — no Node, no headless
 browser. This bundle's own kinds: `ssl-certificate`, `security-headers`, `security-misconfig`,
 `seo-files`, `ai-crawlers`, `redirect-chains`, `sitemap-robots`, `deployment`, `database-load`,
-`intrusion`, `accessibility`, and `urls-<bundle>`.
+`intrusion`, `accessibility`, `observatory` and `urls-<bundle>`.
+
+`observatory` asks Mozilla's HTTP Observatory for the grade of the host, once a month and in one call: a grade that
+drops is an error until it comes back or is acknowledged, an outage only a warning. `security_measure('csp')` (Twig,
+`SecurityMeasures`) reads the last checks to tell whether a measure is in place: use it before a page claims one.
+
+`/.well-known/security.txt` is a route (`SecurityTxtController`), written from `site-contact-email`, 404 without it.
+Its `Policy` is the public page carrying the `france/data-security` legal model. Do not add a static file.
 
 **`DeclaredUrlsHealthCheckProvider` is the one to know from a satellite bundle**: it runs the
 content-quality analysis over the urls a bundle already declares for its sitemap, one kind per bundle.

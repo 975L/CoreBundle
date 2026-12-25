@@ -1,5 +1,17 @@
 # ChangeLog
 
+## v1.129.0
+
+Security contact, independent grade and data security page
+
+- `/.well-known/security.txt` (RFC 9116) written from `site-contact-email` by `SecurityTxtController`, 404 without it (25/12/2026)
+- New monthly `observatory` health check: grade of Mozilla's HTTP Observatory, an error when it drops, a warning when the service is out (25/12/2026)
+- New legal model `france/data-security` (fr, en, es), stating only the measures the last health checks saw in place, with the grade and date of the last scan (25/12/2026)
+- New Twig function `security_measure()` and its `SecurityMeasures` service (25/12/2026)
+- New placeholders `observatory-grade`, `observatory-date` and `observatory-report` in the legal models (25/12/2026)
+- Privacy policy linked to the data security page once public, legal notice listing it (25/12/2026)
+- New `LegalDocument::publicUrl()`, and optional `membersOnly` key in the locations of `BlockLocationProviderInterface` (25/12/2026)
+
 ## v1.128.1
 
 Contact address of the 975L Community

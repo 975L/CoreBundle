@@ -24,6 +24,7 @@ use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
@@ -106,14 +107,16 @@ class LegalPlaceholderCacheListenerTest extends TestCase
     }
 
     // The bug this was written for: a model branching on a setting it never prints depends on it just as much, and "site-has-accounts" turned off left the account sections standing on an already rendered page
-    public function testASettingTheModelsOnlyBranchOnAlsoInvalidates(): void
+    #[TestWith(['site-has-accounts'])]
+    #[TestWith(['site-url'])]
+    public function testASettingTheModelsOnlyBranchOnAlsoInvalidates(string $slug): void
     {
         $cache = $this->createMock(TagAwareCacheInterface::class);
         $cache->expects($this->once())->method('invalidateTags')
             ->with([LegalModelCacheTagProvider::CACHE_TAG]);
 
         $listener = $this->listener($cache);
-        $listener->postUpdate(new PostUpdateEventArgs($this->config('site-has-accounts'), $this->entityManager()));
+        $listener->postUpdate(new PostUpdateEventArgs($this->config($slug), $this->entityManager()));
         $listener->postFlush(new PostFlushEventArgs($this->entityManager()));
     }
 

@@ -2084,6 +2084,7 @@ the locale a filename suffix:
 | --- | --- |
 | Cookies policy | `@c975LUi/models/france/cookies.{locale}.html.twig` |
 | Copyright | `@c975LUi/models/france/copyright.{locale}.html.twig` |
+| Data security | `@c975LUi/models/france/data-security.{locale}.html.twig` |
 | Legal notice | `@c975LUi/models/france/legal-notice.{locale}.html.twig` |
 | Photographs licence | `@c975LUi/models/france/photo-licence.{locale}.html.twig` |
 | Privacy policy | `@c975LUi/models/france/privacy-policy.{locale}.html.twig` |
@@ -2109,7 +2110,15 @@ register form is seeded everywhere by `c975l:user:create`, and accounts outlive 
 The privacy policy also describes the sign-in by fingerprint or face (`data-legal-id="passkeys"`) as soon as
 `login-passkeys` is on, and says nothing of it otherwise.
 
-A rendered model is cached like any block, so `LegalPlaceholderCacheListener` drops it whenever an entry it reads changes: the placeholders, `site-has-accounts`, the site search entries, and every entry of the connectors the policies name (`captcha-*`, `analytics-*`, `age-verification-*`, `ui-map-*`, `login-*`). The legal notice lists the public legal pages only (`site_legal_pages()` filtered on `membersOnly`), whoever renders it first.
+**The data security page only states what is seen in place.** Its sections on https, the content policy, the backups,
+their offsite copy and the independent scan each appear when `security_measure()` (ConfigBundle) finds them in the last
+health checks, and the passwords one with `site-has-accounts`. The grade, date and report of the last Mozilla Observatory
+scan come as the `observatory-grade`, `observatory-date` and `observatory-report` placeholders, a dash standing for a
+scan that never ran. **One section rests on the way you work and not on a check**: "Updates" says that the software is
+compared to the published flaws before each release, which is true when `composer audit --locked` blocks your
+deployments. Hide it on the legal models screen otherwise. The privacy policy links to the page once it is public.
+
+A rendered model is cached like any block, so `LegalPlaceholderCacheListener` drops it whenever an entry it reads changes: the placeholders, `site-has-accounts`, `site-url`, the site search entries, and every entry of the connectors the policies name (`captcha-*`, `analytics-*`, `age-verification-*`, `ui-map-*`, `login-*`). The data security page also carries the health checks' own tag, and is written again when one is recorded. The legal notice lists the public legal pages only (`site_legal_pages()` filtered on `membersOnly`), whoever renders it first.
 
 **Feel free to contribute translations or add templates for other countries.**
 
@@ -2119,7 +2128,7 @@ The normal way is the `legal_model` block: pick a model and, optionally, a "late
 back-office. SiteBundle's `c975l:site:pages:import-defaults` already creates one such page per model, on a site running it. The block renders the model for the *current request locale*, so a page
 served in `en` picks `legal-notice.en.html.twig` on its own — no per-locale page needed.
 
-The four models that carry a date (legal notice, privacy policy, terms of sales, terms of use) display the
+The five models that carry a date (legal notice, privacy policy, data security, terms of sales, terms of use) display the
 **later** of two values: the model's own revision date, hardcoded at the top of the template, and the
 `latestUpdate` set on the block. A model revised upstream therefore can never display a date older than its
 own content. The cookies policy and the copyright notice display no date at all.
@@ -2149,7 +2158,7 @@ The plain `{% include %}` works too, for a page wanting the template and nothing
 {% endblock %}
 ```
 
-Always pass `latestUpdate` there, even as `null` — the four dated models read it unguarded, so omitting it
+Always pass `latestUpdate` there, even as `null` — the five dated models read it unguarded, so omitting it
 entirely throws under `strict_variables`. Passing `null` falls back on the model's own revision date.
 
 The models are plain markup, with no Twig `{% block %}` of their own: there is nothing to `{% embed %}`. To
@@ -2227,13 +2236,12 @@ writes there is stored carrying those markers. `LegalModelRenderer` substitutes 
 finished document.
 
 That's what keeps a rewritten section alive: a client who retypes the liability clause can still write
-`%site-name%` in it, and renaming the site later still updates their text. Only those nine slugs substitute;
+`%site-name%` in it, and renaming the site later still updates their text. Only the slugs of `LegalModelPlaceholders::VARS` substitute;
 anything else stays inert text, so no back-office field can read a config value the models never showed. The
 markers are listed on the customization screen itself.
 
 Note that a `legal_model` block is cached per (block, locale) like any other. Saving the customization flushes
-it; changing a ConfigBundle value does not — use the "Clear the block cache" dashboard shortcut, exactly as
-for every other block that reads the configuration.
+it, and so does changing a ConfigBundle value the models read (`LegalPlaceholderCacheListener`, see above).
 
 ### When the bundle reworks a text you had rewritten
 

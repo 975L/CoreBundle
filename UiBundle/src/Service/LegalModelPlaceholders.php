@@ -12,6 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\ConfigTranslator;
+use c975L\ConfigBundle\Service\SecurityMeasures;
 
 // The site's identity inside a legal model. The models read it through the legal_var() Twig function, which normally resolves it on the spot - so a model rendered any way at all, a block or a plain {% include %} in an app's own template, reads correctly with no post-processing.
 //
@@ -30,6 +31,8 @@ class LegalModelPlaceholders
     private const string RAW_NL2BR = 'raw_nl2br';
     // A number of days, read the way AiSiteSearch::retentionDays() applies it
     private const string RETENTION_DAYS = 'retention_days';
+    // Not a setting: read from the last scan of the Observatory (see SecurityMeasures)
+    private const string OBSERVATORY = 'observatory';
 
     private const array VARS = [
         'site-name' => self::ESCAPE,
@@ -46,6 +49,10 @@ class LegalModelPlaceholders
         'site-consumer-mediator' => self::RAW_NL2BR,
         // How long the site search keeps a question, which the privacy policy states
         'ui-ai-assistant-site-retention-days' => self::RETENTION_DAYS,
+        // What the data security page prints of that scan, the report being a link showing its own address, which reads the same in every language
+        'observatory-grade' => self::OBSERVATORY,
+        'observatory-date' => self::OBSERVATORY,
+        'observatory-report' => self::OBSERVATORY,
     ];
 
     // Set only for the duration of one withMarkers() call, which never spans a request boundary
@@ -54,10 +61,11 @@ class LegalModelPlaceholders
     // The language the document being rendered is written in, set only for the duration of one inLocale() call; null reads the visitor's
     private ?string $locale = null;
 
-    // The translator is optional so a model renders the typed values where no language layer is wired, as in a unit test
+    // The last two are optional so a model renders the typed values where neither the language layer nor the health checks are wired, as in a unit test
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly ?ConfigTranslator $configTranslator = null,
+        private readonly ?SecurityMeasures $securityMeasures = null,
     ) {
     }
 
@@ -70,7 +78,7 @@ class LegalModelPlaceholders
 
         return $this->markerMode
             ? '%' . $slug . '%'
-            : $this->format($this->read($slug, $this->locale), self::VARS[$slug]);
+            : $this->resolve($slug, $this->locale);
     }
 
     // Runs $render with the values read in the language of the document, which a PDF or an attachment does not share with the visitor
@@ -108,11 +116,38 @@ class LegalModelPlaceholders
     public function substitute(string $html, ?string $locale = null): string
     {
         $map = [];
-        foreach (self::VARS as $slug => $format) {
-            $map['%' . $slug . '%'] = $this->format($this->read($slug, $locale ?? $this->locale), $format);
+        foreach (array_keys(self::VARS) as $slug) {
+            if (str_contains($html, '%' . $slug . '%')) {
+                $map['%' . $slug . '%'] = $this->resolve($slug, $locale ?? $this->locale);
+            }
         }
 
         return strtr($html, $map);
+    }
+
+    // What a marker stands for, in that language
+    private function resolve(string $slug, ?string $locale): string
+    {
+        return self::OBSERVATORY === self::VARS[$slug]
+            ? $this->observatory($slug, $locale)
+            : $this->format($this->read($slug, $locale), self::VARS[$slug]);
+    }
+
+    // A part of the last scan, a dash while there is none so a sentence the site rewrote never states a grade it does not have
+    private function observatory(string $slug, ?string $locale): string
+    {
+        $scan = $this->securityMeasures?->observatory();
+        if (null === $scan) {
+            return '-';
+        }
+
+        $report = htmlspecialchars($scan['report'], \ENT_QUOTES | \ENT_SUBSTITUTE, 'UTF-8');
+
+        return match ($slug) {
+            'observatory-date' => (string) \IntlDateFormatter::formatObject($scan['scannedAt'], [\IntlDateFormatter::LONG, \IntlDateFormatter::NONE], $locale),
+            'observatory-report' => '<a href="' . $report . '">' . $report . '</a>',
+            default => $scan['grade'],
+        };
     }
 
     // A setting as that language says it, the typed value where it says nothing or where the setting holds no words (see ConfigTranslator::TRANSLATABLE)
