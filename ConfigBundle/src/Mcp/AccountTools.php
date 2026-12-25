@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Entity\ActivityLog;
 use c975L\ConfigBundle\Entity\AgentToken;
 use c975L\ConfigBundle\Repository\AccountApprovalRepository;
 use c975L\ConfigBundle\Repository\ActivityLogRepository;
+use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Security\Voter\UserManagementVoter;
 use c975L\ConfigBundle\Service\AccountApprover;
 use Doctrine\ORM\EntityManagerInterface;
@@ -175,10 +176,12 @@ class AccountTools
         $this->guard->role('site-role-admin', 'This account may not manage the accounts nor the activity log.');
     }
 
-    // The account the token belongs to, the firewall having signed it in, holding the role of the agent tokens' screen
+    // The account the token belongs to, the firewall having signed it in, standing in the back office as the agent tokens' screen asks
     private function account(): UserInterface
     {
-        $this->guard->role('site-role-contributor', 'This account may not work on its agent tokens.');
+        if (!$this->security->isGranted(BackOfficeAccessVoter::ACCESS)) {
+            throw new ToolCallException('This account may not work on its agent tokens.');
+        }
         $user = $this->security->getUser();
 
         return $user instanceof UserInterface ? $user : throw new ToolCallException('No account is signed in.');

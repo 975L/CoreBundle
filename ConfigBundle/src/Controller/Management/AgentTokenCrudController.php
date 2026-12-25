@@ -13,8 +13,8 @@ namespace c975L\ConfigBundle\Controller\Management;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Entity\AgentToken;
 use c975L\ConfigBundle\Mcp\McpServer;
+use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Service\AgentTokenManager;
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
@@ -38,7 +38,6 @@ use function Symfony\Component\Translation\t;
 class AgentTokenCrudController extends AbstractCrudController
 {
     public function __construct(
-        private readonly ConfigServiceInterface $configService,
         private readonly AgentTokenManager $agentTokenManager,
         private readonly McpServer $mcpServer,
         private readonly TranslatorInterface $translator,
@@ -121,12 +120,11 @@ class AgentTokenCrudController extends AbstractCrudController
     #[\Override]
     public function configureActions(Actions $actions): Actions
     {
-        $role = $this->configService->get('site-role-contributor');
-
         return $actions
-            ->setPermission(Action::INDEX, $role)
-            ->setPermission(Action::NEW, $role)
-            ->setPermission(Action::DELETE, $role)
+            // The back-office floor rather than one role: with no role_hierarchy, an administrator holds no contributor role
+            ->setPermission(Action::INDEX, BackOfficeAccessVoter::ACCESS)
+            ->setPermission(Action::NEW, BackOfficeAccessVoter::ACCESS)
+            ->setPermission(Action::DELETE, BackOfficeAccessVoter::ACCESS)
             // A token's reach is set once: another reach is another token
             ->disable(Action::EDIT, Action::DETAIL)
         ;
@@ -139,7 +137,7 @@ class AgentTokenCrudController extends AbstractCrudController
             ->setEntityLabelInSingular(t('label.agent_token', [], 'config'))
             ->setEntityLabelInPlural(t('label.agent_tokens', [], 'config'))
             ->showEntityActionsInlined()
-            ->setEntityPermission($this->configService->get('site-role-contributor'))
+            ->setEntityPermission(BackOfficeAccessVoter::ACCESS)
             ->setDefaultSort(['creation' => 'DESC'])
             ->setHelp(Crud::PAGE_INDEX, t('label.info_agent_token', [], 'config'))
             ->setHelp(Crud::PAGE_NEW, t('label.info_agent_token', [], 'config'))

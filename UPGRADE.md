@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.129.4
+
+**Constructor**: `AgentTokenCrudController` no longer takes a `ConfigServiceInterface`. Nothing to do with autowiring; a class extending it and calling `parent::__construct()` drops it.
+
 ## v1.126.0
 
 **OpenFreeMap** (optional): nothing changes on a site keeping `leaflet` or `google`. To switch, add `'%c975l_ui.map.connect_origins%'` to the policy's `connect-src`, beside `'%c975l_ui.map.img_origins%'` in `img-src` and `'self'` in `worker-src`, then set `ui-map-provider` to `openfreemap`. Until the policy allows it, the map is drawn by Leaflet.

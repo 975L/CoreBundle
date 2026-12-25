@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle\Tests\Management;
 
 use c975L\ConfigBundle\Management\ConfigGuidedProjectProvider;
+use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SiteLocales;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -170,7 +171,7 @@ class ConfigGuidedProjectProviderTest extends TestCase
                 // Every account on the back-office floor has a level below its own to look through
                 'config-role-preview' => null,
                 // Each account makes its own tokens (see AgentTokenCrudController)
-                'config-agent-token' => 'site-role-contributor',
+                'config-agent-token' => BackOfficeAccessVoter::ACCESS,
                 // The screen opens to an admin, its buttons to a super admin alone (see MessengerFailedController)
                 'config-messenger-failed' => 'ROLE_SUPER_ADMIN',
                 // The bar the dashboard tile it walks declares

@@ -53,8 +53,8 @@ Standing in the back office at all is one voter attribute, **`BackOfficeAccessVo
 above: with no hierarchy, `denyAccessUnlessGranted($configService->get('site-role-editor'))` would
 lock out an account holding only the admin role — the very account the dashboard is meant for.
 
-The dashboard, the "What's new" page and the guided-project panel are gated by it; every other screen
-states its own bar on top. Each block of the dashboard then filters itself by role (menus, links,
+The dashboard, the "What's new" page, the guided-project panel and the agent tokens are gated by it;
+every other screen states its own bar on top. Each block of the dashboard then filters itself by role (menus, links,
 alerts, shortcuts, guided projects), so a user gets the part of the back office that is theirs rather
 than a 403 on the way in. The attribute works as an EasyAdmin `setPermission()` too — that goes
 through `isGranted()` just the same.
@@ -362,13 +362,14 @@ its own (`createIndexQueryBuilder()`, `deleteEntity()` refusing another's), the 
 (`flash.agent_token_created`), `site_agent_token` keeping the sha256; `PasswordResetter::resetPassword()` deletes them with the app tokens, and
 `AppTokenSubscriber` on `UserAnonymizedEvent`. The `config-agent-token` guided project walks making one. `ActivityLogListener` logs the writes made under `McpController::PATH`;
 `McpRateLimitExemption` keeps the path out of the front limiter. A tool asks the role of its back office
-screen and runs the entity's constraints through `McpGuard` (`role()`, `valid()`), never a check of its own.
+screen and runs the entity's constraints through `McpGuard` (`role()`, `valid()`), or asks the voter that
+screen asks (`BackOfficeAccessVoter`, `UserManagementVoter`), never a check of its own.
 
 `Mcp\AccountTools` and `Mcp\ConfigEntryTools` join `ConfigMcpProvider` under the `config` key. An
 administrator lists the accounts `UserManagementVoter` lets them manage, approves one waiting through
 `AccountApprover::approve()` and reads the activity log; roles, switching off and anonymizing stay on the
-back office. Every account from `site-role-contributor` lists its own agent tokens and revokes them,
-never makes one. `config_entries` masks a secret and `site-maintenance-hash` (`ConfigEntryTools::MASKED`, `set` or null)
+back office. Every account of the back office (`BackOfficeAccessVoter::ACCESS`) lists its own agent
+tokens and revokes them, never makes one. `config_entries` masks a secret and `site-maintenance-hash` (`ConfigEntryTools::MASKED`, `set` or null)
 and hides a restricted entry below `ROLE_SUPER_ADMIN`; `config_entry_edit` refuses a secret, a restricted
 entry, the `site-role-*` entries and `ConfigEntryTools::DENYLIST` (`mcp-enabled`, `user-roles-available`,
 `site-maintenance`, `site-maintenance-hash`, `login-admin-code`, `site-registration-approval`), so no agent

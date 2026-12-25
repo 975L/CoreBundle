@@ -101,7 +101,7 @@ class MenuProvider implements MenuProviderInterface
                 'translation_domain' => 'config',
                 'icon' => 'fas fa-robot',
                 'tier' => 'advanced',
-                'role' => $this->configService->get('site-role-contributor'),
+                'role' => BackOfficeAccessVoter::ACCESS,
                 'description' => 'label.info_agent_token',
             ],
             // Admin rather than editor: the screen tells what each colleague did (see ActivityLogCrudController)

@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.129.4
+
+Agent tokens open to every account of the back office
+
+- The agent tokens screen, its menu entry, its guided project and the `config_tokens` and `config_token_revoke` MCP tools ask `BackOfficeAccessVoter::ACCESS` instead of `site-role-contributor` (25/12/2026)
+- `config_activity_log_record` no longer refuses an administrator without `ROLE_CONTRIBUTOR` (25/12/2026)
+
 ## v1.129.3
 
 Address of its own for the security reports

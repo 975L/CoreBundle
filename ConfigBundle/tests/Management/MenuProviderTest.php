@@ -97,6 +97,12 @@ class MenuProviderTest extends TestCase
         $this->assertSame('label.info_redirect', $menus['redirect']['description']);
     }
 
+    // The very attribute AgentTokenCrudController asks, so that an admin holding no contributor role sees the entry
+    public function testTheAgentTokensOpenToTheWholeBackOffice(): void
+    {
+        $this->assertSame(BackOfficeAccessVoter::ACCESS, new MenuProvider($this->createConfigService())->getMenus()['agent_token']['role']);
+    }
+
     // Theme configs are edited via Config's own "theme" group (its picker screen) since ThemeCrudController was removed - no separate menu entry
     public function testGetMenusDoesNotExposeASeparateThemeEntry(): void
     {

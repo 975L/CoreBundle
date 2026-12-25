@@ -20,6 +20,7 @@ use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Repository\AccountApprovalRepository;
 use c975L\ConfigBundle\Repository\ActivityLogRepository;
 use c975L\ConfigBundle\Repository\ConfigRepository;
+use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Security\Voter\UserManagementVoter;
 use c975L\ConfigBundle\Service\AccountApprover;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
@@ -98,7 +99,17 @@ class AccountToolsTest extends TestCase
         $this->assertStringContainsString('no agent token 4', $this->refusal(static fn (): array => $tools->revoke(4)));
     }
 
-    // A note signed by the token's own account, told apart from what was seen written, an empty id kept as none
+    // An account holding the admin role alone works on its tokens, one outside the back office does not
+    public function testTokensOpenToTheWholeBackOffice(): void
+    {
+        $repository = $this->createStub(EntityRepository::class);
+        $repository->method('findOneBy')->willReturn(new AgentToken());
+
+        $this->assertSame(['id' => 3], $this->accountTools(['site-role-admin'], repository: $repository)->revoke(3));
+        $this->assertStringContainsString('may not', $this->refusal(fn (): array => $this->accountTools([], repository: $repository)->revoke(3)));
+    }
+
+    // A note signed by the token's own account, an admin holding no contributor role, told apart from what was seen written, an empty id kept as none
     public function testRecordActivity(): void
     {
         $this->me->method('getUserIdentifier')->willReturn('item-2@example.com');
@@ -111,7 +122,7 @@ class AccountToolsTest extends TestCase
 
         $this->assertSame(
             ['account' => 'item-2@example.com', 'action' => 'update', 'type' => 'catalog', 'id' => null, 'label' => 'Item 1 renamed'],
-            $this->accountTools(activityLogRepository: $repository)->recordActivity('update', ' catalog ', ' Item 1 renamed ', ' '),
+            $this->accountTools(['site-role-admin'], activityLogRepository: $repository)->recordActivity('update', ' catalog ', ' Item 1 renamed ', ' '),
         );
     }
 
@@ -203,7 +214,11 @@ class AccountToolsTest extends TestCase
     private function security(array $roles, bool $manages): Security
     {
         $security = $this->createStub(Security::class);
-        $security->method('isGranted')->willReturnCallback(static fn (string $attribute): bool => UserManagementVoter::MANAGE === $attribute ? $manages : \in_array(substr($attribute, 5), $roles, true));
+        $security->method('isGranted')->willReturnCallback(static fn (string $attribute): bool => match ($attribute) {
+            UserManagementVoter::MANAGE => $manages,
+            BackOfficeAccessVoter::ACCESS => [] !== $roles,
+            default => \in_array(substr($attribute, 5), $roles, true),
+        });
         $security->method('getUser')->willReturn($this->me);
 
         return $security;

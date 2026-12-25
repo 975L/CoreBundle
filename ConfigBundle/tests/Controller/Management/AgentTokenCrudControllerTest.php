@@ -16,9 +16,11 @@ use c975L\ConfigBundle\Entity\AgentToken;
 use c975L\ConfigBundle\Management\ConfigGuidedProjectProvider;
 use c975L\ConfigBundle\Mcp\McpServer;
 use c975L\ConfigBundle\Repository\AgentTokenRepository;
+use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Service\AgentTokenManager;
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
@@ -97,6 +99,17 @@ class AgentTokenCrudControllerTest extends TestCase
         $this->assertSame('label.agent_tokens', $plural->getMessage());
     }
 
+    // The whole back office makes its own tokens: an account holding the admin role alone is not turned away
+    public function testTheScreenOpensToTheWholeBackOffice(): void
+    {
+        $controller = $this->controller();
+        $permissions = $controller->configureActions(Actions::new())->getAsDto(Crud::PAGE_INDEX)->getActionPermissions();
+        foreach ([Action::INDEX, Action::NEW, Action::DELETE] as $action) {
+            $this->assertSame(BackOfficeAccessVoter::ACCESS, $permissions[$action]);
+        }
+        $this->assertSame(BackOfficeAccessVoter::ACCESS, $controller->configureCrud(Crud::new())->getAsDto()->getEntityPermission());
+    }
+
     // The controller signed in as the test's account, its flashes kept in a session
     private function controller(bool $fully = true): AgentTokenCrudController
     {
@@ -107,9 +120,7 @@ class AgentTokenCrudControllerTest extends TestCase
         $tokenStorage->setToken(new UsernamePasswordToken($this->user, 'main', []));
         [$requestStack, $this->session] = $this->createRequestStackWithSession();
 
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('ROLE_CONTRIBUTOR');
-        $controller = new AgentTokenCrudController($configService, $manager, new McpServer(), $translator);
+        $controller = new AgentTokenCrudController($manager, new McpServer(), $translator);
         $controller->setContainer($this->createContainer(['security.token_storage' => $tokenStorage, 'request_stack' => $requestStack, 'security.authorization_checker' => $this->createAuthorizationCheckerFor($fully ? 'IS_AUTHENTICATED_FULLY' : 'none')]));
 
         return $controller;

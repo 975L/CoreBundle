@@ -21,6 +21,7 @@ use c975L\ConfigBundle\Controller\Management\NotFoundCrudController;
 use c975L\ConfigBundle\Controller\Management\RedirectCrudController;
 use c975L\ConfigBundle\Controller\Management\UrlMetadataCrudController;
 use c975L\ConfigBundle\Controller\Management\UserCrudController;
+use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SiteLocales;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -131,7 +132,7 @@ class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
     private function agentTokenProject(): array
     {
         // The bar AgentTokenCrudController sets on its index and its "new"
-        return self::project('config_agent_token', 1075, $this->configService->get('site-role-contributor'), [
+        return self::project('config_agent_token', 1075, BackOfficeAccessVoter::ACCESS, [
             ['key' => 'open', 'url' => $this->indexUrl(AgentTokenCrudController::class)],
             ['key' => 'new', 'highlight' => '.action-new'],
             ['key' => 'name', 'highlight' => '#AgentToken_name'],

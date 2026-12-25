@@ -21,6 +21,11 @@
                 "en": "An AI agent can now leave a note in the activity log for a change made outside the back office. The note is signed by its account and reads \"note\" in the \"Screen\" column.",
                 "fr": "Un agent IA peut désormais laisser une note au journal des modifications pour un changement fait hors du back-office. Elle est signée par son compte et porte « note » dans la colonne « Écran ».",
                 "es": "Un agente de IA puede dejar ahora una nota en el registro de actividad por un cambio hecho fuera del back-office. La nota lleva la firma de su cuenta y muestra «note» en la columna «Pantalla»."
+            },
+            {
+                "en": "The \"Agent tokens\" screen now opens to every account of the back office. An administrator no longer needs the contributor role to connect an AI agent.",
+                "fr": "L'écran « Jetons d'agent » s'ouvre désormais à tous les comptes du back-office. Un administrateur n'a plus besoin du rôle de contributeur pour connecter un agent IA.",
+                "es": "La pantalla «Tokens de agente» se abre ahora a todas las cuentas del back-office. Un administrador ya no necesita el rol de colaborador para conectar un agente de IA."
             }
         ]
     },
