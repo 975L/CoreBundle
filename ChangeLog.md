@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.129.2
+
+Activity log free of the logins of the agents
+
+- `ActivityLogListener` leaves out the fields a login writes, `lastLogin` and `inactivityNoticeSentAt` (25/12/2026)
+- `QrCodeGenerator` no longer cuts the tails of the letters of a large label (25/12/2026)
+
 ## v1.129.1
 
 Cache cleared on an empty configuration cache

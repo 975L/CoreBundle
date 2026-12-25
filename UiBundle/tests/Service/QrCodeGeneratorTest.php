@@ -50,6 +50,33 @@ class QrCodeGeneratorTest extends TestCase
         $this->assertGreaterThan((float) $plain['height'], (float) $labelled['height']);
     }
 
+    // The tail of a "q" is drawn whole under a large label: the last line of the picture stays blank
+    public function testTheTailOfTheLettersOfALabelIsNotCut(): void
+    {
+        $generator = new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter()));
+        $picture = imagecreatefromstring($generator->generate('https://example.com/page', new QrCodeOptions(size: 792, label: 'example.com/gq', labelFontSize: 60))->content);
+
+        $this->assertInstanceOf(\GdImage::class, $picture);
+        $bottom = imagesy($picture) - 1;
+        for ($x = 0; $x < imagesx($picture); ++$x) {
+            $this->assertGreaterThan(200, imagecolorsforindex($picture, (int) imagecolorat($picture, $x, $bottom))['red']);
+        }
+    }
+
+    // The same room is left in an SVG, whose label is laid out by the service itself
+    public function testAnSvgLeavesRoomUnderALargeLabel(): void
+    {
+        $generator = new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter()));
+        $room = [];
+        foreach ([16, 60] as $fontSize) {
+            $svg = new \SimpleXMLElement($generator->generate('https://example.com/page', new QrCodeOptions(format: QrCodeOptions::FORMAT_SVG, label: 'example.com/gq', labelFontSize: $fontSize))->content);
+            $room[$fontSize] = (float) explode(' ', (string) $svg['viewBox'])[3] - (float) $svg->text['y'];
+        }
+
+        $this->assertGreaterThanOrEqual(10, $room[16]);
+        $this->assertGreaterThan($room[16], $room[60]);
+    }
+
     // The whole point of the service: a code asked for again is read back, not drawn a second time
     public function testASecondCallIsReadFromTheCache(): void
     {

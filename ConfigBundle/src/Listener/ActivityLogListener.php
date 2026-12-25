@@ -36,8 +36,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
 #[AsDoctrineListener(event: Events::postFlush)]
 class ActivityLogListener
 {
-    // Written on every save whatever was edited: a row carrying nothing else is no decision of anyone's. "position" goes with them, as moving one block renumbers all its siblings
-    private const array IGNORED_FIELDS = ['modification', 'updatedAt', 'user', 'position'];
+    // Written on every save whatever was edited: a row carrying nothing else is no decision of anyone's. "position" goes with them, as moving one block renumbers all its siblings, and so do the two fields LastLoginRecorder writes, every call of an agent being a login
+    private const array IGNORED_FIELDS = ['modification', 'updatedAt', 'user', 'position', 'lastLogin', 'inactivityNoticeSentAt'];
 
     private const string TRASH_FIELD = 'isDeleted';
 

@@ -2992,7 +2992,7 @@ $image = $qrCodeGenerator->generate($url, new QrCodeOptions(size: 400, logoPath:
 return $qrCodeGenerator->response($image, $request, public: true); // or $image->getDataUri() in a page or a PDF
 ```
 
-- **`Model\QrCodeOptions`** holds plain values (format `png`/`svg`, size, margin, colors in hexadecimal, logo, label and its font), so a caller never depends on the drawing library. An SVG carries its label too, drawn below the code as a PNG lays it out and measured with the same font, in the code's color.
+- **`Model\QrCodeOptions`** holds plain values (format `png`/`svg`, size, margin, colors in hexadecimal, logo, label and its font), so a caller never depends on the drawing library. An SVG carries its label too, drawn below the code as a PNG lays it out and measured with the same font, in the code's color. The space under the label grows with its font, so the tail of a "g" or a "q" is never cut.
 - **Tags**: every code carries `QrCodeGenerator::CACHE_TAG`, plus the ones its owner hands over - invalidate those when the url a code encodes changes (a renamed slug, a deleted entity).
 - **`cached: false`** draws the code without keeping it - for options a visitor picks freely (colors from a query string), each of which would otherwise leave a cache entry behind.
 - **`response()`** sends it with an `ETag` and a one-day `max-age`, answering `304` to a browser that already holds it - `public: true` only for a code a proxy may keep too, never one drawn in the back office.

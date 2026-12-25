@@ -266,7 +266,7 @@ code first. The README of ConfigBundle lists each rule's identifier.
 
 - **Field names only**, never a value, except a boolean's new state, which is what tells `site-maintenance` going on from off. `Config` booleans are read through `filter_var()`, being stored as text. An owning many-to-many counts as a field, so changing only the relation still writes an `update`.
 - **The label is the entity's `__toString()`**: put `#[ActivityLogUnnamed]` on an entity whose name is a secret or personal data, and the row keeps its type and id only.
-- **`modification`, `updatedAt`, `user`, `position` are left out**, and a row carrying nothing else is skipped.
+- **`modification`, `updatedAt`, `user`, `position`, `lastLogin`, `inactivityNoticeSentAt` are left out**, and a row carrying nothing else is skipped.
 - **The rows go in with a plain insert from `postFlush`**, in one transaction and never `persist()`: another listener may flush from its own `postFlush`, and a failing insert only logs a warning.
 - **Bulk DQL and raw SQL are invisible to it.** Write through `flush()` for an action to show up, or note what `dbal:run-sql` did on a server with `c975l:config:activity-log-record --action --type --label --by` (`ActivityLog::PATH_CONSOLE`), all four required, which keeps no statement.
 - **`#[ActivityLogIgnored]`** keeps out an entity the machine writes during a back-office request.

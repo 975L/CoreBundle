@@ -165,6 +165,14 @@ class ActivityLogListenerTest extends TestCase
         $this->assertSame([], $this->recorded);
     }
 
+    // Every call of an agent signs its account in, a mere reading included
+    public function testTheTraceOfALoginIsSkipped(): void
+    {
+        $this->flush($this->listener('/api/mcp', $this->user()), $this->manager(updates: [new ActivityLogListenerPage()], changeSet: ['lastLogin' => [null, new \DateTime()], 'inactivityNoticeSentAt' => [new \DateTime(), null]]));
+
+        $this->assertSame([], $this->recorded);
+    }
+
     public function testTheRecycleBinHasItsOwnActions(): void
     {
         $this->flush($this->listener(user: $this->user()), $this->manager(updates: [new ActivityLogListenerPage()], changeSet: ['isDeleted' => [false, true]]));

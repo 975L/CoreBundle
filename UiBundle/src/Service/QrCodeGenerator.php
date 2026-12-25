@@ -16,7 +16,9 @@ use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Color\Color;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\Label\Font\Font;
+use Endroid\QrCode\Label\Font\FontInterface;
 use Endroid\QrCode\Label\Font\OpenSans;
+use Endroid\QrCode\Label\Margin\Margin;
 use Endroid\QrCode\Writer\PngWriter;
 use Endroid\QrCode\Writer\SvgWriter;
 use Symfony\Component\HttpFoundation\Request;
@@ -31,8 +33,8 @@ class QrCodeGenerator
     // Carried by every code, so all of them can be dropped at once
     public const string CACHE_TAG = 'ui_qrcode';
 
-    // Space under a label, as the PNG writer leaves it
-    private const int LABEL_MARGIN_BOTTOM = 10;
+    // Space around a label, the one under it growing with the size of its font
+    private const int LABEL_MARGIN = 10;
 
     // A day: the url a code encodes may be retargeted, and a browser would otherwise keep showing the old one
     private const int HTTP_MAX_AGE = 86400;
@@ -82,6 +84,7 @@ class QrCodeGenerator
     {
         $isSvg = QrCodeOptions::FORMAT_SVG === $options->format;
         $font = null === $options->labelFontPath ? new OpenSans($options->labelFontSize) : new Font($options->labelFontPath, $options->labelFontSize);
+        $labelBottom = $this->labelBottom($font);
 
         $result = new Builder()->build(
             writer: $isSvg ? new SvgWriter() : new PngWriter(),
@@ -93,6 +96,7 @@ class QrCodeGenerator
             backgroundColor: $this->color($options->backgroundColor),
             labelText: $isSvg ? '' : $options->label ?? '',
             labelFont: $font,
+            labelMargin: new Margin(0, self::LABEL_MARGIN, $labelBottom, self::LABEL_MARGIN),
             labelTextColor: $this->color($options->color),
             logoPath: $options->logoPath ?? '',
             logoResizeToWidth: $options->logoWidth,
@@ -100,14 +104,22 @@ class QrCodeGenerator
 
         $content = $result->getString();
         if ($isSvg && null !== $options->label && '' !== $options->label) {
-            $content = $this->addSvgLabel($content, $options->label, $font->getPath(), $options);
+            $content = $this->addSvgLabel($content, $options->label, $font->getPath(), $labelBottom, $options);
         }
 
         return new QrCodeImage($content, $result->getMimeType());
     }
 
+    // The space under the line of a label, enough for the tails the library leaves out of its height, and the same whatever the letters
+    private function labelBottom(FontInterface $font): int
+    {
+        $box = imagettfbbox($font->getSize(), 0, $font->getPath(), 'gjpqy');
+
+        return false === $box ? self::LABEL_MARGIN : max(self::LABEL_MARGIN, $box[1] + intdiv(self::LABEL_MARGIN, 2));
+    }
+
     // The SVG writer ignores the label: it is added below the code as the PNG writer lays it out, measured with the same font so its width matches - the viewer draws it with that family when installed, stretched to that width otherwise
-    private function addSvgLabel(string $content, string $label, string $fontPath, QrCodeOptions $options): string
+    private function addSvgLabel(string $content, string $label, string $fontPath, int $labelBottom, QrCodeOptions $options): string
     {
         $box = imagettfbbox($options->labelFontSize, 0, $fontPath, $label);
         if (false === $box) {
@@ -119,7 +131,7 @@ class QrCodeGenerator
         $width = (float) $viewBox[2];
         $codeHeight = (float) $viewBox[3];
         $labelWidth = $box[2] - $box[0];
-        $height = $codeHeight + ($box[0] - $box[7]) + self::LABEL_MARGIN_BOTTOM;
+        $height = $codeHeight + ($box[0] - $box[7]) + $labelBottom;
 
         $svg['viewBox'] = '0 0 ' . $width . ' ' . $height;
         if (isset($svg['height'])) {
@@ -137,7 +149,7 @@ class QrCodeGenerator
         $font = new FontFilenameParser()->parse($fontPath);
         $text = $svg->addChild('text', htmlspecialchars($label, \ENT_XML1));
         $text->addAttribute('x', (string) (($width - $labelWidth) / 2));
-        $text->addAttribute('y', (string) ($height - self::LABEL_MARGIN_BOTTOM));
+        $text->addAttribute('y', (string) ($height - $labelBottom));
         $text->addAttribute('fill', '#' . $this->hex($options->color));
         $text->addAttribute('font-family', "'" . $font['name'] . "', sans-serif");
         $text->addAttribute('font-weight', (string) $font['weight']);
