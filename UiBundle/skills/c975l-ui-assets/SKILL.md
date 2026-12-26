@@ -152,7 +152,7 @@ one of them.
   inside a section takes `.form--section`, flush with the section's edge, its button sized to its label.
 - **A confirmation is `<twig:c975LUi:Dialog:Dialog id="..." title="...">`**, a native `<dialog>` opened by
   `<button type="button" commandfor="<id>" command="show-modal">`: no script, the focus kept inside, Escape
-  and the cross closing it.
+  and the cross closing it, `controllers.js` closing one left open before Turbo caches the page.
 - **A card that turns over is `<twig:c975LUi:FlipCard:FlipCard>`**, even with faces of your own: its
   `front` and `back` blocks replace a face's title and body (wrap them in `.flip-card-body`), `flip="true"`
   declaring a back given as a block alone, so the fold, the toggle filling the face, `inert` and the focus

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-26",
+        "description": [
+            {
+                "en": "A window your visitors left by following one of its links can be opened again when they come back to the page with their browser's back button.",
+                "fr": "Une fenêtre que vos visiteurs ont quittée en suivant l'un de ses liens peut de nouveau être ouverte quand ils reviennent sur la page avec le bouton retour de leur navigateur.",
+                "es": "Una ventana que sus visitantes dejaron siguiendo uno de sus enlaces puede abrirse de nuevo cuando regresan a la página con el botón de retroceso de su navegador."
+            }
+        ]
+    },
+    {
         "date": "2026-12-25",
         "description": [
             {

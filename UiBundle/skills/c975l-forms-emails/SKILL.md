@@ -349,6 +349,8 @@ An order confirmation without the order's lines confirms nothing.
   kept away from `substitute()` and from the escaping every other block goes through, which is safe **only**
   because that markup comes from a bundle's own Twig and never from anything typed in the back office. A slot
   holding nothing renders nothing, so an order carrying no gift card shows no empty row.
+- **A `fields_table` reads the `fields` key** (label => value, both escaped) and an optional `field_urls` key
+  (the same label => an absolute url), which turns the label into a link.
 - **On a restricted template, a data block moves but is never deleted.** `EmailTemplateCrudController` puts back
   any that a submission dropped, and `EmailBlockType` locks a saved one's kind and slot name (retyping a `slot`
   into a `text` is a deletion by another road). `email-data-block.js` takes the delete button out of the page,

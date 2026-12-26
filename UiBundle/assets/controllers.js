@@ -90,3 +90,10 @@ document.addEventListener('turbo:load', registerPresentControllers);
 
 // Markup injected after the load (the cards a site search answer brings, see ai-search.js) says so, for the same reason
 document.addEventListener('c975l:content-loaded', registerPresentControllers);
+
+// Turbo keeps the page as it is left: a dialog kept open would come back out of its modal state, and its button could not open it again
+document.addEventListener('turbo:before-cache', () => {
+    for (const dialog of document.querySelectorAll('dialog[open]')) {
+        dialog.close();
+    }
+});

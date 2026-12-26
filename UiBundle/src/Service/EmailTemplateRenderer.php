@@ -148,7 +148,9 @@ class EmailTemplateRenderer
      *                                                              plus an optional "fields" array consumed by any
      *                                                              EmailBlock::TYPE_FIELDS_TABLE block (e.g. a Form
      *                                                              submission's label => submitted value pairs, see
-     *                                                              SendEmailFormAction), plus an optional "slots"
+     *                                                              SendEmailFormAction) with an optional
+     *                                                              "field_urls" array of label => address its
+     *                                                              labels link to, plus an optional "slots"
      *                                                              array of name => already-rendered html read by
      *                                                              EmailBlock::TYPE_SLOT blocks (see blockContext())
      */
@@ -206,6 +208,7 @@ class EmailTemplateRenderer
             'alt' => $this->substitute($block->getAlt(), $variables),
             'height' => $block->getHeight() ?? 24,
             'fields' => $variables['fields'] ?? [],
+            'fieldUrls' => $variables['field_urls'] ?? [],
             // Straight from the caller, past substitute() and past contentToHtml(): a slot is markup a bundle rendered, and escaping it or running admin-authored placeholders through it would either break it or make it the injection hole the rest of this class avoids
             'slot' => EmailBlock::TYPE_SLOT === $block->getType() ? ($variables['slots'][$block->getLabel()] ?? '') : '',
         ];

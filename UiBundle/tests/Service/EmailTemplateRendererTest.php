@@ -178,6 +178,22 @@ class EmailTemplateRendererTest extends TestCase
         $this->assertStringContainsString('&lt;b&gt;hi&lt;/b&gt;', $html);
     }
 
+    // A label given an address links to it, escaped, the others staying plain text
+    public function testRenderFieldsTableLinksTheLabelsGivenAnAddress(): void
+    {
+        $emailTemplate = new EmailTemplate();
+        $this->addBlock($emailTemplate, EmailBlock::TYPE_FIELDS_TABLE);
+
+        $html = $this->createRenderer()->render($emailTemplate, [
+            'fields' => ['Item 1' => 'one', 'Item 2' => 'two', 'Item 3' => 'three'],
+            'field_urls' => ['Item 1' => 'https://example.test/item-1?a=1&b="2"', 'Item 3' => null],
+        ]);
+
+        $this->assertStringContainsString('<a href="https://example.test/item-1?a=1&amp;b=&quot;2&quot;" target="_blank">Item 1</a>', $html);
+        $this->assertStringContainsString('<strong>Item 2</strong>', $html);
+        $this->assertStringContainsString('<strong>Item 3</strong>', $html);
+    }
+
     public function testRenderFieldsTableRendersNothingWhenNoFieldsGiven(): void
     {
         $emailTemplate = new EmailTemplate();

@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.129.6
+
+Dialog opened again after coming back to its page
+
+- Dialog left open by a link closed before Turbo caches the page (26/12/2026)
+- `fields_table` block of the emails: labels linked to the addresses of the new `field_urls` variable (26/12/2026)
+
 ## v1.129.5
 
 Password rule shown before the form is sent

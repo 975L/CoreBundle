@@ -1,4 +1,4 @@
-{# Renders the "fields" variable (label => submitted value pairs) passed to EmailTemplateRenderer::render() - e.g. a Form submission's answers, see SendEmailFormAction. Renders nothing if the caller didn't supply any #}
+{# Renders the "fields" variable (label => submitted value pairs) passed to EmailTemplateRenderer::render() - e.g. a Form submission's answers, see SendEmailFormAction. Renders nothing if the caller didn't supply any; a label also found in "fieldUrls" links to its address #}
 {# "border-spacing:0;margin:0" blocks the theme's generic "table" rule, "text-left" its "td" one #}
 {% if fields is not empty %}
     <tr>
@@ -6,7 +6,7 @@
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-spacing:0;margin:0;font-size:14px;">
                 {% for label, value in fields %}
                     <tr>
-                        <td class="text-left" style="padding:8px 12px 8px 0;border-bottom:1px solid #eeeeee;color:#666666;white-space:nowrap;vertical-align:top;"><strong>{{ label }}</strong></td>
+                        <td class="text-left" style="padding:8px 12px 8px 0;border-bottom:1px solid #eeeeee;color:#666666;white-space:nowrap;vertical-align:top;"><strong>{% if fieldUrls[label]|default %}<a href="{{ fieldUrls[label] }}" target="_blank">{{ label }}</a>{% else %}{{ label }}{% endif %}</strong></td>
                         <td class="text-left" style="padding:8px 0;border-bottom:1px solid #eeeeee;color:#1a1a1a;">{{ value }}</td>
                     </tr>
                 {% endfor %}
