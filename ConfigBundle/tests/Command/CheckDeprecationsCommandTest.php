@@ -13,6 +13,9 @@ namespace c975L\ConfigBundle\Tests\Command;
 use c975L\ConfigBundle\Command\CheckDeprecationsCommand;
 use c975L\ConfigBundle\Service\BundleLocator;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\MakerBundle\Maker\AbstractMaker;
+use Symfony\Bundle\MakerBundle\Maker\MakeFunctionalTest;
+use Symfony\Bundle\MakerBundle\Maker\MakeTest;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
@@ -130,9 +133,9 @@ class CheckDeprecationsCommandTest extends TestCase
         $this->filesystem->mkdir($this->projectDir . '/src');
         $this->filesystem->dumpFile(
             $this->projectDir . '/src/Foo.php',
-            '<?php // symfony/maker-bundle is dev-only in a consuming app' . "\n" . 'use Symfony\Bundle\MakerBundle\Maker\AbstractMaker;'
+            '<?php // symfony/maker-bundle is dev-only in a consuming app' . "\n" . 'use ' . AbstractMaker::class . ';'
         );
-        $this->writeDeprecationsLog(['User Deprecated: Since symfony/maker-bundle 1.29: The "Symfony\Bundle\MakerBundle\Maker\MakeFunctionalTest" class is deprecated, use "Symfony\Bundle\MakerBundle\Maker\MakeTest" instead.']);
+        $this->writeDeprecationsLog(['User Deprecated: Since symfony/maker-bundle 1.29: The "' . MakeFunctionalTest::class . '" class is deprecated, use "' . MakeTest::class . '" instead.']);
 
         $tester = $this->createTester();
         $tester->execute([]);

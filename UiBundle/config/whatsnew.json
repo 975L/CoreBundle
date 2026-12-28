@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-28",
+        "description": [
+            {
+                "en": "The writing assistant and the site search now work with the recent Claude models, which think before they answer. Until now their answer came back empty.",
+                "fr": "L'assistant de rédaction et la recherche du site fonctionnent désormais avec les modèles Claude récents, qui réfléchissent avant de répondre. Leur réponse revenait jusqu'ici vide.",
+                "es": "El asistente de redacción y la búsqueda del sitio funcionan ahora con los modelos Claude recientes, que reflexionan antes de responder. Hasta ahora su respuesta llegaba vacía."
+            }
+        ]
+    },
+    {
         "date": "2026-12-26",
         "description": [
             {

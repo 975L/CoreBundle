@@ -11,6 +11,7 @@
 namespace c975L\UiBundle\Tests\Service;
 
 use HeadlessChromium\BrowserFactory;
+use HeadlessChromium\Exception\OperationTimedOut;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -32,7 +33,7 @@ class HeadlessChromeTest extends TestCase
     {
         [$code, $output] = $this->runChild("\$caught = 'never timed out';\nfor (\$attempt = 0; \$attempt < 10; ++\$attempt) {\n    try {\n        HeadlessChrome::launch('" . self::CHROME . "', ['headless' => true, 'noSandbox' => true, 'sendSyncDefaultTimeout' => 0]);\n    } catch (\\Exception \$exception) {\n        \$caught = 'caught ' . \$exception::class;\n        break;\n    }\n}\necho \$caught;");
 
-        $this->assertStringContainsString('caught HeadlessChromium\Exception\OperationTimedOut', $output);
+        $this->assertStringContainsString('caught ' . OperationTimedOut::class, $output);
         $this->assertStringNotContainsString('Fatal', $output);
         $this->assertSame(0, $code, $output);
     }

@@ -156,7 +156,7 @@ class DevProfileCollector
 
         $instance = $profile->getCollector($collector);
 
-        return method_exists($instance, $method) ? $instance->$method() : $default;
+        return method_exists($instance, $method) ? $instance->{$method}() : $default;
     }
 
     // The one signal a raw query count can't give: the same sql fired again and again is an n+1, whatever the total. Counted as "queries that didn't need to be there" (a query run 12 times counts as 11), and the worst offender is kept so the report can name it

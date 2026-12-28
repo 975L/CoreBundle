@@ -49,6 +49,9 @@ class AnthropicProvider implements AiProviderInterface
         if (null !== $system) {
             $json['system'] = $system;
         }
+        if ($this->thinksByDefault($settings['model'])) {
+            $json['output_config'] = ['effort' => 'low'];
+        }
 
         $data = $this->httpClient->request('POST', $settings['base-uri'], [
             'headers' => [
@@ -59,12 +62,19 @@ class AnthropicProvider implements AiProviderInterface
             'timeout' => [] === $images ? self::TIMEOUT : self::TIMEOUT_WITH_IMAGES,
         ])->toArray();
 
+        // Only the text blocks carry a "text", a model that thinks putting its thinking blocks ahead of them
         return [
-            'text' => (string) ($data['content'][0]['text'] ?? ''),
+            'text' => implode('', array_column($data['content'] ?? [], 'text')),
             'inputTokens' => (int) ($data['usage']['input_tokens'] ?? 0),
             'outputTokens' => (int) ($data['usage']['output_tokens'] ?? 0),
             'truncated' => 'max_tokens' === ($data['stop_reason'] ?? null),
         ];
+    }
+
+    // The Claude 5 generation thinks unless told otherwise, its thinking counting against the ceiling: it is asked for its lowest effort, a parameter older models such as Haiku 4.5 refuse
+    private function thinksByDefault(string $model): bool
+    {
+        return 1 === preg_match('/^claude-[a-z]+-5(-|$)/', $model);
     }
 
     // "data:image/jpeg;base64,AAAA" split into its media type and its data, the two fields Anthropic asks for apart

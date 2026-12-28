@@ -113,6 +113,32 @@ class <?= $class_name ?> extends TestCase
         $this->assertSame(['collection'], $result['sourceKinds']);
     }
 
+    // A model that thinks answers its thinking first: the answer is read in the text blocks, wherever they stand
+    public function testAskReadsTheAnswerBehindTheThinkingOfTheModel(): void
+    {
+        $client = new <?= $llm_client_short_name ?>(
+            new MockHttpClient(new MockResponse((string) json_encode([
+                'content' => [
+                    ['type' => 'thinking', 'thinking' => '', 'signature' => 'abc'],
+                    ['type' => 'text', 'text' => "Use the collection block.\nSOURCES: collection"],
+                ],
+            ]))),
+            $this->createConfigService([
+                'donovan-qa-llm-enabled' => true,
+                'donovan-qa-llm-provider' => 'anthropic',
+                'donovan-qa-llm-api-key' => 'anthropic-key',
+                'donovan-qa-llm-model' => 'claude-haiku-4-5',
+                'donovan-qa-llm-base-uri' => 'https://api.anthropic.com/v1',
+            ]),
+            $this->createStub(LoggerInterface::class),
+        );
+
+        $result = $client->ask('Which block for a gallery?', 'context');
+
+        $this->assertSame('Use the collection block.', $result['answer']);
+        $this->assertSame(['collection'], $result['sourceKinds']);
+    }
+
     // The context is in French: the reader's locale is what makes an English page get an English answer
     public function testAskTellsTheModelTheReadersLocale(): void
     {

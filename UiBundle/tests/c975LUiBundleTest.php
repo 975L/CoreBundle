@@ -21,6 +21,8 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
+use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
+use Vich\UploaderBundle\Templating\Helper\UploaderHelperInterface;
 
 class c975LUiBundleTest extends TestCase
 {
@@ -238,7 +240,7 @@ class c975LUiBundleTest extends TestCase
     public function testTheVichUploaderHelperInterfaceIsAliased(): void
     {
         $this->assertStringContainsString(
-            "Vich\\UploaderBundle\\Templating\\Helper\\UploaderHelperInterface: '@Vich\\UploaderBundle\\Templating\\Helper\\UploaderHelper'",
+            UploaderHelperInterface::class . ": '@" . UploaderHelper::class . "'",
             (string) file_get_contents(__DIR__ . '/../config/services.yaml'),
             'MediaUrlExtension autowires UploaderHelperInterface, which VichUploaderBundle leaves unaliased.'
         );

@@ -1,5 +1,14 @@
 # ChangeLog
 
+## v1.129.8
+
+Answers of the Claude models that think read again
+
+- Anthropic provider: answer read in the text blocks, a model that thinks putting its thinking first (28/12/2026)
+- Anthropic provider: `low` effort asked of the Claude 5 models, whose thinking counts against the ceiling of the answer (28/12/2026)
+- `c975l:ui:donovan-qa:create`: same reading in the generated `DonovanQaLlmClient`, an application that already generated its own applying it by hand (28/12/2026)
+- Class names written with `::class` as the latest Rector asks, `AccountDeleteControllerTest` of the scaffold included (28/12/2026)
+
 ## v1.129.7
 
 CI no longer failing on an outage of Codacy

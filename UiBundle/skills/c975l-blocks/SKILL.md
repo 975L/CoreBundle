@@ -748,7 +748,7 @@ search"). What matters when touching it:
   (`anthropic`, `openai`, `euria` ship, a new one is auto-tagged `c975l.ai_provider`): never a `match` on the
   provider in a feature. Every provider enforces the `$maxTokens` ceiling: `max_tokens` for Anthropic and
   Euria, `max_completion_tokens` for OpenAI (its reasoning models refuse `max_tokens`, and count their reasoning
-  in it, so each is asked for its lowest `reasoning_effort`), so a feature with long answers passes a wide one of its own. An answer the ceiling cut comes back
+  in it, so each is asked for its lowest `reasoning_effort`, as the Claude 5 models are for the `low` effort), so a feature with long answers passes a wide one of its own. An answer the ceiling cut comes back
   `truncated`: `send()` records it as a failure and returns null.
   `send()` takes `$images` (base64 data URIs) for a model that sees: pass them there, never build an
   image request of your own.

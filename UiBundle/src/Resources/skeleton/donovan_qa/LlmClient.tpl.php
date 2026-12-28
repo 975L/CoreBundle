@@ -96,7 +96,8 @@ class <?= $class_name ?>
         ]);
 
         $data = $response->toArray();
-        $parsed = $this->parseSourcedAnswer((string) ($data['content'][0]['text'] ?? ''));
+        // Only the text blocks carry a "text", a model that thinks putting its thinking blocks ahead of them
+        $parsed = $this->parseSourcedAnswer(implode('', array_column($data['content'] ?? [], 'text')));
 
         return [
             'answer' => $parsed['answer'],

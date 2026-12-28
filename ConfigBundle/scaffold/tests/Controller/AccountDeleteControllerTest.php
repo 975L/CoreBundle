@@ -81,7 +81,7 @@ class AccountDeleteControllerTest extends FunctionalTestCase
     {
         // A site whose User doesn't implement it yet gets a 404 there, as intended (see UPGRADE.md) - checked by reflection, which PHPStan doesn't narrow on a site where it always holds
         if (!new \ReflectionClass(User::class)->implementsInterface(InactivityAwareInterface::class)) {
-            $this->markTestSkipped('App\\Entity\\User does not implement InactivityAwareInterface yet.');
+            $this->markTestSkipped(User::class . ' does not implement InactivityAwareInterface yet.');
         }
 
         $client = $this->createAuthenticatedClient();
