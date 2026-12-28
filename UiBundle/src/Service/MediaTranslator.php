@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\Translation;
 use Symfony\Component\HttpFoundation\File\File;
 
-// What a media says in another language: the caption, the title and the text of a portfolio card, the alternative a screen reader announces, and the file itself when the picture carries words (a screenshot, a banner). Link, credits and dimensions stay one value for every language. The texts live on the row rather than in Block::$data, out of ContentTranslator's reach through the block (see BlockExtension, which lays them on before a render).
+// What a media says in another language: the caption, the title and the text of a portfolio card, the alternative a screen reader announces, and the file itself when the picture carries words (a screenshot, a banner) or the video speaks. Link, credits and dimensions stay one value for every language. The texts live on the row rather than in Block::$data, out of ContentTranslator's reach through the block (see BlockExtension, which lays them on before a render).
 class MediaTranslator
 {
     // The vocabulary this bundle's rows are named with, the way Block and FormField name theirs
@@ -26,11 +26,14 @@ class MediaTranslator
     // The file a language shows instead of the media's own, stored as a translation like the texts but never offered as one: its value is a path, not a sentence (see stageFile)
     public const string FILE = 'filename';
 
-    // What a language's file may be, read off its bytes by the form (see MediaTranslationType): the images stageFile names a file after, so nothing it writes escapes isTranslatedFilePath
+    // What a picture's file in a language may be, read off its bytes by the form (see MediaTranslationType): the images stageFile names a file after, so nothing it writes escapes isTranslatedFilePath
     public const array FILE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml', 'image/bmp', 'image/x-ms-bmp', 'image/tiff', 'image/x-icon', 'image/vnd.microsoft.icon'];
 
-    // The extensions of those images, and avif on top for a file already stored: refused at the door, still known to be a language's own so it can be taken off the disk
-    private const string FILE_EXTENSIONS = 'bmp|gif|ico|jpe?g|png|svg|tiff?|webp';
+    // The videos a language may be given a file of its own for, Ogg left out: its bytes read as "application/ogg" name the file ".ogx", which is no video's extension
+    private const array VIDEO_MIME_TYPES = ['video/mp4', 'video/webm'];
+
+    // The extensions of those images and videos, and avif on top for a file already stored: refused at the door, still known to be a language's own so it can be taken off the disk
+    private const string FILE_EXTENSIONS = 'bmp|gif|ico|jpe?g|mp4|png|svg|tiff?|webm|webp';
     private const string STORED_FILE_EXTENSIONS = 'avif|' . self::FILE_EXTENSIONS;
 
     // The files a form has just been given, written by MediaTranslationFileListener once the flush that saves their block goes through, the same wait the texts get (see ContentTranslator::stage)
@@ -155,13 +158,25 @@ class MediaTranslator
         $this->stageFile($media, $locale, $file instanceof File ? $file : null, true === ($submitted['removeFile'] ?? false));
     }
 
+    // What a media's file in a language may be, none for one that stays the same file in every language (a PDF, a sound): any image for an image, a video of the very same type for a video, the player announcing the type of the media itself
+    /** @return list<string> */
+    public static function fileMimeTypes(Media $media): array
+    {
+        $mimeType = (string) $media->getMimeType();
+        if (str_starts_with($mimeType, 'image/')) {
+            return self::FILE_MIME_TYPES;
+        }
+
+        return \in_array($mimeType, self::VIDEO_MIME_TYPES, true) ? [$mimeType] : [];
+    }
+
     // Whether a path read back from a row or an archive stays under public/, the only place a media's file ever lives
     public static function isPublicPath(mixed $path): bool
     {
         return is_string($path) && '' !== $path && !str_contains($path, '..') && !str_starts_with($path, '/');
     }
 
-    // Whether a path read back from a row or an archive is named the way stageFile names a language's file, an image after the media's own when $mediaFilename is known: anything else ("index.php") is never written nor removed. $stored also knows a file of a format no longer accepted, which only a removal asks for
+    // Whether a path read back from a row or an archive is named the way stageFile names a language's file, an image or a video after the media's own when $mediaFilename is known: anything else ("index.php") is never written nor removed. $stored also knows a file of a format no longer accepted, which only a removal asks for
     public static function isTranslatedFilePath(mixed $path, ?string $mediaFilename = null, bool $stored = false): bool
     {
         $extensions = $stored ? self::STORED_FILE_EXTENSIONS : self::FILE_EXTENSIONS;

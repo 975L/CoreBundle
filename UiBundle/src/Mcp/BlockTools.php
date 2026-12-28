@@ -22,6 +22,7 @@ use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
 use c975L\UiBundle\Service\ContentTranslator;
+use c975L\UiBundle\Service\MediaTranslator;
 use c975L\UiBundle\Service\VideoPosterImporter;
 use c975L\UiBundle\Twig\MediaUrlExtension;
 use Doctrine\ORM\EntityManagerInterface;
@@ -48,6 +49,7 @@ class BlockTools
         private readonly ContentTranslator $contentTranslator,
         private readonly BlockFileReceiver $fileReceiver,
         private readonly MediaUrlExtension $mediaUrl,
+        private readonly MediaTranslator $mediaTranslator,
         private readonly ?VideoPosterImporter $videoPosterImporter = null,
     ) {
     }
@@ -63,9 +65,10 @@ class BlockTools
         yield new McpTool('ui_block_visibility', 'Show or hide a block', 'For the role that publishes: shows or hides a block on its owner.', $this->visibility(...), true);
         yield new McpTool('ui_block_translation', 'Read a block\'s translation', 'The words of a block a translation covers, each with its source text and what it says in a language of the site other than the one it is written in, null where nobody wrote it.', $this->translation(...));
         yield new McpTool('ui_block_translate', 'Translate a block', 'Writes what a block says in another language of the site, its words named as ui_block_translation lists them ("title", "cards.0.text"), an empty one falling back on the source; the "src" of an external video gives that language a video of its own, the still of its poster following it; seen at once on an owner already shown.', $this->translate(...), true);
-        yield new McpTool('ui_block_files', 'Files of a block', 'The files of a block, in their order, each with its id, stored file, url, type, size, readable name and whether only members download it.', $this->files(...));
+        yield new McpTool('ui_block_files', 'Files of a block', 'The files of a block, in their order, each with its id, stored file, url, type, size, readable name, whether only members download it and the file each language shows instead of it.', $this->files(...));
         yield new McpTool('ui_block_file_add', 'Add a file to a block', 'Adds a file sent in base64 last among a block\'s files, held to the types its kind accepts and to ' . BlockFileReceiver::MAX_SIZE . ', a PDF taking a readable name and a members-only flag; seen at once on an owner already shown.', $this->fileAdd(...), true);
         yield new McpTool('ui_block_file_replace', 'Replace a file of a block', 'Puts a file sent in base64 in place of one of a block\'s files, the old one deleted, under the same rules as ui_block_file_add.', $this->fileReplace(...), true, true);
+        yield new McpTool('ui_block_file_translate', 'Translate a file of a block', 'Gives an image or a video of a block a file of its own in another language of the site, sent in base64 and held to ' . BlockFileReceiver::MAX_SIZE . ', a video of the type of the original alone, no file going back to the original; the one that language had is deleted; seen at once on an owner already shown.', $this->fileTranslate(...), true, true);
         yield new McpTool('ui_block_file_delete', 'Delete a file of a block', 'Deletes one of a block\'s files, the last one of a kind that needs a file refused.', $this->fileDelete(...), true, true);
         yield new McpTool('ui_block_delete', 'Delete a block', 'For the role that publishes: deletes a block, its slots and files with it.', $this->delete(...), true, true);
     }
@@ -331,6 +334,11 @@ class BlockTools
         $medias = [...$this->ownedBlock($this->owner($ownerType, $ownerId), $block)->getMedias()];
         usort($medias, static fn (Media $first, Media $second): int => $first->getPosition() <=> $second->getPosition());
 
+        // Read ahead, one query per language rather than one per file
+        foreach ($this->contentTranslator->getTranslatableLocales() as $locale) {
+            $this->mediaTranslator->preload($medias, $locale);
+        }
+
         return array_map($this->describeFile(...), $medias);
     }
 
@@ -381,6 +389,38 @@ class BlockTools
         $replaced->setFile($upload);
 
         return $this->saveFile($replaced, $upload);
+    }
+
+    // A file of a block given another in one language, or the original back, as the language screen does (see MediaTranslator::stageFile)
+    /**
+     * @param string  $ownerType the owner type, as ui_blocks names it
+     * @param int     $ownerId   id of the owner
+     * @param int     $block     id of the block
+     * @param int     $media     id of the file, as ui_block_files lists it
+     * @param string  $locale    a language of the site other than the one it is written in
+     * @param ?string $file      that language's file in base64, none to go back to the original
+     * @param ?string $filename  its name, its extension telling its type
+     *
+     * @return array<string, mixed>
+     */
+    public function fileTranslate(string $ownerType, int $ownerId, int $block, int $media, string $locale, ?string $file = null, ?string $filename = null): array
+    {
+        $found = $this->ownedBlock($this->owner($ownerType, $ownerId), $block);
+        $this->locale($locale);
+        $translated = $this->ownedMedia($found, $media);
+        $mimeTypes = MediaTranslator::fileMimeTypes($translated);
+        if ([] === $mimeTypes) {
+            throw new ToolCallException(sprintf('The file %d is the same in every language: only an image or a video has one per language.', $media));
+        }
+        $upload = null === $file || '' === $file ? null : $this->fileReceiver->receive((string) $found->getKind(), $file, $filename ?? 'file', $mimeTypes);
+        try {
+            $this->mediaTranslator->stageFile($translated, $locale, $upload, null === $upload);
+            $this->entityManager->flush();
+        } finally {
+            BlockFileReceiver::discard($upload);
+        }
+
+        return $this->describeFile($translated);
     }
 
     // A file of a block deleted, the last one of a kind that needs one refused
@@ -463,6 +503,10 @@ class BlockTools
     private function describeFile(Media $media): array
     {
         $filename = $media->getUntranslated('filename');
+        $translations = [];
+        foreach ($this->contentTranslator->getTranslatableLocales() as $locale) {
+            $translations[$locale] = $this->mediaTranslator->translatedFile($media, $locale);
+        }
 
         return [
             'id' => $media->getId(),
@@ -473,6 +517,7 @@ class BlockTools
             'size' => $media->getSize(),
             'name' => $media->getName(),
             'membersOnly' => $media->isMembersOnly(),
+            'translations' => array_filter($translations, static fn (?string $file): bool => null !== $file && '' !== $file),
         ];
     }
 

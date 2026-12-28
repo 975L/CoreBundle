@@ -78,7 +78,7 @@ class MediaTranslationFileListener
                 if (!is_dir(dirname($path))) {
                     mkdir(dirname($path), 0o755, true);
                 }
-                copy($file->getPathname(), $path);
+                SvgSanitizeListener::copy($file->getPathname(), $path);
             }
 
             // The name carries the file's hash, so a file replaced leaves its old one to take away, and the same file given again is left as it is

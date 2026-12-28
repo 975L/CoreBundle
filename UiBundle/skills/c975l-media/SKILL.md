@@ -56,7 +56,9 @@ they are translated the way a block's own data is — under the `ui_media` owner
 `Service\MediaTranslator`, on the same `site_translation` table. Its link, its credits and its
 dimensions are the same in every language: those are never offered.
 
-**An image can have a file per language** too, for a picture carrying words (a screenshot, a banner).
+**An image or a video can have a file per language** too, for a picture carrying words (a screenshot, a
+banner) or a spoken film, a video taking one of the original's type alone
+(`MediaTranslator::fileMimeTypes()`). An agent sends it by `ui_block_file_translate`.
 `MediaTranslator::stageFile()` names it after the media's own file with the language and a hash of
 its content added (`block-hero-12-ab-en-1a2b3c4d.webp`), beside it, so a replaced file gets a new
 URL, and stages the path as a `filename` translation.
@@ -66,7 +68,7 @@ replaces it, unless another media still shows it (a duplicated page). `Media::ge
 `vich_uploader_asset()` serves the right file with no template change. The Sync export carries these
 files in its archive (`translatedFiles`), dropping the path of a file gone from the disk, and the
 import puts them back only under a name `MediaTranslator::isTranslatedFilePath()` recognises (an image
-named after the media's own, with a language and a hash): anything else is neither written nor stored.
+or a video named after the media's own, with a language and a hash): anything else is neither written nor stored.
 A screen offering that upload hands what its `Form\MediaTranslationType` sent to
 **`MediaTranslator::stageSubmitted()`**, texts and file at once; a share image's field passes
 `og_image: true`, which accepts only JPEG, PNG or WebP under 2 MB, that file never being converted.
@@ -244,6 +246,7 @@ under `public/` nothing off that list, an extension off it being read from the b
 An avif is refused by its bytes too (`REFUSED_MIME_TYPES`), an import asking `AllowedUploadExtensionValidator::hasRefusedType()`.
 Every uploaded SVG is rewritten without scripts, event handlers nor remote references by `Listener\SvgSanitizeListener`
 (`enshrined/svg-sanitize`, `vich_uploader.post_upload`, priority 20), one that does not parse removed and refused.
+A file copied under `public/` without Vich goes through its static `SvgSanitizeListener::copy()`, as a language's file does.
 The SVGs stored before it are cleaned by `c975l:ui:media-sanitize-svg [--dry-run]` (all of `public/medias`, an unreadable one listed, never removed).
 
 An entity carrying a share image of its own - SiteBundle's `Page`, ConfigBundle's `UrlMetadata` - embeds

@@ -1076,7 +1076,15 @@ class BlockTypeTest extends TestCase
         $this->assertSame(['data-media-translation' => true], $added['mediaTranslation_27']['attr']);
     }
 
-    // A decorative image, a slider's slide, a video poster: nothing written in any of the three, so there is no msgid to offer a language and no empty box to leave on the screen
+    // A video saying nothing is still offered to a language, which can give it a file of its own
+    public function testAVideoSayingNothingIsOfferedForItsFile(): void
+    {
+        $added = $this->mediaTranslationSubFormsFor([$this->createMediaWithId(28, null, null)->setMimeType('video/mp4')]);
+
+        $this->assertArrayHasKey('mediaTranslation_28', $added);
+    }
+
+    // A file being the same in every language and saying nothing in any of the three: there is no msgid to offer a language and no empty box to leave on the screen
     public function testAMediaSayingNothingIsLeftOffTheLanguageScreen(): void
     {
         $added = $this->mediaTranslationSubFormsFor([$this->createMediaWithId(23, null, null)]);

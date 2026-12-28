@@ -82,6 +82,21 @@ class MediaTranslationTypeTest extends TestCase
         $this->assertSame('image/jpeg,image/png,image/webp', $shared->getConfig()->getOption('attr')['accept']);
     }
 
+    // A video takes a file of its own type alone, the player announcing the type of the original, and a PDF none at all
+    public function testAVideoTakesAFileOfItsOwnType(): void
+    {
+        $factory = Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->getFormFactory();
+        $media = $this->createMedia(null, null, null)->setMimeType('video/mp4');
+
+        $file = $factory->create(MediaTranslationType::class, [], ['media' => $media, 'translated_file' => 'medias/site/block-video-12-en-1a2b3c4d.mp4']);
+
+        $this->assertSame(['video/mp4'], $file->get('file')->getConfig()->getOption('constraints')[0]->mimeTypes);
+        $this->assertSame('video/mp4', $file->get('file')->getConfig()->getOption('attr')['accept']);
+        $this->assertSame('text.translated_video', $file->get('file')->getConfig()->getOption('help'));
+        $this->assertTrue($file->has('removeFile'));
+        $this->assertFalse($factory->create(MediaTranslationType::class, [], ['media' => $media->setMimeType('application/pdf')])->has('file'));
+    }
+
     private function createMedia(?string $label, ?string $description, ?string $alt): Media
     {
         $media = new Media()->setLabel($label)->setDescription($description)->setAlt($alt);

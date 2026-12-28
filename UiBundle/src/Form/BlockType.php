@@ -446,9 +446,9 @@ class BlockType extends AbstractType
 
             $values = $this->mediaTranslator->promptValues($media, $locale);
 
-            // Nothing written in any of the three and no picture to replace: a video, a PDF without a title - there is nothing to offer a language
-            $isImage = str_starts_with((string) $media->getMimeType(), 'image/');
-            if (!$isImage && [] === array_filter($values, static fn (?string $value): bool => null !== $value)) {
+            // Nothing written in any of the three and no picture nor video to replace: a PDF without a title - there is nothing to offer a language
+            $takesFile = [] !== MediaTranslator::fileMimeTypes($media);
+            if (!$takesFile && [] === array_filter($values, static fn (?string $value): bool => null !== $value)) {
                 continue;
             }
 
@@ -461,7 +461,7 @@ class BlockType extends AbstractType
                 'required' => false,
                 'data' => $values,
                 'media' => $media,
-                'translated_file' => $isImage ? $this->mediaTranslator->translatedFile($media, $locale) : null,
+                'translated_file' => $takesFile ? $this->mediaTranslator->translatedFile($media, $locale) : null,
                 // Named so a guided step has something to point at: the screen where a card's own texts are written (see the page translation project)
                 'attr' => ['data-media-translation' => true],
             ]);

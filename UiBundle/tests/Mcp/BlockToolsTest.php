@@ -24,6 +24,7 @@ use c975L\UiBundle\Registry\BlockOwnerRegistry;
 use c975L\UiBundle\Registry\BlockRegistry;
 use c975L\UiBundle\Service\BlockRelocator;
 use c975L\UiBundle\Service\ContentTranslator;
+use c975L\UiBundle\Service\MediaTranslator;
 use c975L\UiBundle\Service\VideoPosterImporter;
 use c975L\UiBundle\Twig\MediaUrlExtension;
 use Doctrine\ORM\EntityManagerInterface;
@@ -143,9 +144,9 @@ class BlockToolsTest extends TestCase
     {
         $tools = iterator_to_array($this->tools()->getMcpTools(), false);
 
-        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_translation', 'ui_block_translate', 'ui_block_files', 'ui_block_file_add', 'ui_block_file_replace', 'ui_block_file_delete', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame([false, false, true, true, true, true, false, true, false, true, true, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
-        $this->assertSame(['ui_block_file_replace', 'ui_block_file_delete', 'ui_block_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
+        $this->assertSame(['ui_block_kinds', 'ui_blocks', 'ui_block_add', 'ui_block_edit', 'ui_block_move', 'ui_block_visibility', 'ui_block_translation', 'ui_block_translate', 'ui_block_files', 'ui_block_file_add', 'ui_block_file_replace', 'ui_block_file_translate', 'ui_block_file_delete', 'ui_block_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame([false, false, true, true, true, true, false, true, false, true, true, true, true, true], array_map(static fn ($tool): bool => $tool->writes, $tools));
+        $this->assertSame(['ui_block_file_replace', 'ui_block_file_translate', 'ui_block_file_delete', 'ui_block_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
     }
 
     // An owner whose resolver tells no context is offered only the kinds offered everywhere
@@ -167,7 +168,7 @@ class BlockToolsTest extends TestCase
     {
         $kinds = $this->tools()->kinds('item', 1);
 
-        $this->assertSame(['text', 'video', 'columns', 'download', 'picture'], array_column($kinds, 'kind'));
+        $this->assertSame(['text', 'video', 'columns', 'download', 'film', 'picture'], array_column($kinds, 'kind'));
         $this->assertTrue($kinds[3]['needsFile']);
         $this->assertSame(['title' => 'text', 'subtitle' => 'text'], $kinds[0]['fields']);
     }
@@ -273,6 +274,59 @@ class BlockToolsTest extends TestCase
         $this->assertStringContainsString('taking PDFs', $this->refusal(static fn (): array => $tools->fileAdd('item', 1, 5, self::pdf(), 'catalog.pdf', 'Catalog')));
     }
 
+    // A video given a file of its own in a language, staged beside the original under that language's name, then the original given back
+    public function testFileTranslate(): void
+    {
+        $this->videoBlock('video/mp4');
+        /** @var \ArrayObject<string, array<string, string|null>> $staged */
+        $staged = new \ArrayObject();
+        $contentTranslator = $this->createStub(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en', 'es']);
+        $contentTranslator->method('values')->willReturnCallback(static fn (string $type, int $id, string $locale): array => $staged[$locale] ?? []);
+        $contentTranslator->method('stage')->willReturnCallback(static function (string $type, int $id, string $locale, array $values) use ($staged): void {
+            $staged[$locale] = $values;
+        });
+        $tools = $this->tools(contentTranslator: $contentTranslator);
+
+        $translated = $tools->fileTranslate('item', 1, 4, 10, 'en', self::mp4(), 'item-en.mp4');
+        $this->assertMatchesRegularExpression('#^medias/site/block-video-4-en-[0-9a-f]{8}\.mp4$#', $translated['translations']['en']);
+        $this->assertSame(['en'], array_keys($translated['translations']));
+        $this->assertSame('medias/site/block-video-4.mp4', $translated['file']);
+        $this->assertSame($translated['translations'], $tools->files('item', 1, 4)[0]['translations']);
+
+        $this->assertSame([], $tools->fileTranslate('item', 1, 4, 10, 'en')['translations']);
+    }
+
+    // A language the site does not have, a video of another type than the original's, and a file being the same in every language, all refused
+    public function testFileTranslateRefusals(): void
+    {
+        $media = $this->videoBlock('video/webm');
+        $contentTranslator = $this->createStub(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
+        $tools = $this->tools(contentTranslator: $contentTranslator);
+
+        $this->assertStringContainsString('not translated in "es"', $this->refusal(static fn (): array => $tools->fileTranslate('item', 1, 4, 10, 'es', self::mp4(), 'item-es.mp4')));
+        $this->assertStringContainsString('mime type', $this->refusal(static fn (): array => $tools->fileTranslate('item', 1, 4, 10, 'en', self::mp4(), 'item-en.mp4')));
+        $media->setMimeType('application/pdf');
+        $this->assertStringContainsString('same in every language', $this->refusal(static fn (): array => $tools->fileTranslate('item', 1, 4, 10, 'en', self::pdf(), 'catalog.pdf')));
+    }
+
+    // A block 4 hanging a stored video 10 of the type given
+    private function videoBlock(string $mimeType): Media
+    {
+        $media = new Media()->setFilename('medias/site/block-video-4.mp4')->setMimeType($mimeType);
+        new \ReflectionProperty(Media::class, 'id')->setValue($media, 10);
+        $this->fileBlock(4, 'film')->addMedia($media);
+
+        return $media;
+    }
+
+    // The smallest MP4 its bytes are told by, in base64
+    private static function mp4(): string
+    {
+        return base64_encode("\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom\x00\x00\x00\x08free");
+    }
+
     // A block of the kind given joined to the owner under the id given
     private function fileBlock(int $id, string $kind): Block
     {
@@ -303,7 +357,7 @@ class BlockToolsTest extends TestCase
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('find')->willReturnCallback(fn (string $class, mixed $id): ?Block => $this->blocks[$id] ?? null);
 
-        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class), new BlockFileReceiver($this->blockRegistry(), Validation::createValidator()), $this->createStub(MediaUrlExtension::class), $videoPosterImporter);
+        return new BlockTools($ownerRegistry ?? $this->ownerRegistry($ownerRole), $this->blockRegistry(), new BlockRelocator(), Forms::createFormFactoryBuilder()->addExtension(new ValidatorExtension(Validation::createValidator()))->addExtension(new CsrfExtension(new CsrfTokenManager()))->getFormFactory(), $entityManager, new McpGuard($security, $configService, $validator), $security, $contentTranslator ?? $this->createStub(ContentTranslator::class), new BlockFileReceiver($this->blockRegistry(), Validation::createValidator()), $this->createStub(MediaUrlExtension::class), new MediaTranslator($contentTranslator ?? $this->createStub(ContentTranslator::class)), $videoPosterImporter);
     }
 
     // The one rule of the guard's validator these tests read: a kind needing a file refused without one, as RequiredMediaValidator does
@@ -358,6 +412,7 @@ class BlockToolsTest extends TestCase
         $registry->register('columns', 'label.columns', BlockToolsTextType::class, 'columns.html.twig', container: true);
         $registry->register('navbar_link', 'label.navbar_link', BlockToolsTextType::class, 'link.html.twig', contexts: [BlockRegistry::MENU_NAVBAR_CONTEXT]);
         $registry->register('download', 'label.download', BlockToolsTextType::class, 'download.html.twig', mediaTypes: ['application/pdf'], mediaRequired: true);
+        $registry->register('film', 'label.film', BlockToolsTextType::class, 'film.html.twig', mediaTypes: ['video/mp4', 'video/webm', 'image/*']);
         $registry->register('picture', 'label.picture', BlockToolsTextType::class, 'picture.html.twig', mediaTypes: ['image/*']);
 
         return $registry;

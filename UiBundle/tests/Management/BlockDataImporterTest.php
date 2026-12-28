@@ -310,6 +310,29 @@ class BlockDataImporterTest extends TestCase
         rmdir($root);
     }
 
+    // An archive's SVG in another language is written without its scripts, and one that does not parse is not written
+    public function testBuildMediaSanitizesTheSvgOfAnotherLanguage(): void
+    {
+        $root = sys_get_temp_dir() . '/block_data_importer_test_' . bin2hex(random_bytes(4));
+        mkdir($root . '/archive/files', 0777, true);
+        file_put_contents($root . '/archive/files/en.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><circle r="4"/></svg>');
+        file_put_contents($root . '/archive/files/es.svg', 'no markup');
+        $importer = new BlockDataImporter($this->createStub(EntityManagerInterface::class), $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class), null, $root);
+
+        $importer->buildMedia([
+            'originalFilename' => 'logo.svg',
+            'translations' => ['en' => ['filename' => 'medias/logo-en-1a2b3c4d.svg'], 'es' => ['filename' => 'medias/logo-es-1a2b3c4d.svg']],
+            'translatedFiles' => ['en' => 'files/en.svg', 'es' => 'files/es.svg'],
+        ], $root . '/archive');
+
+        $written = (string) file_get_contents($root . '/public/medias/logo-en-1a2b3c4d.svg');
+        $this->assertStringContainsString('<circle', $written);
+        $this->assertStringNotContainsString('alert', $written);
+        $this->assertFileDoesNotExist($root . '/public/medias/logo-es-1a2b3c4d.svg');
+
+        new Filesystem()->remove($root);
+    }
+
     // The manifest is untrusted: a file, a thumbnail or another language's file named outside the extracted folder is never picked up, and the archive's own copy is never removed by Vich
     public function testBuildMediaIgnoresEveryPathLeavingTheArchive(): void
     {

@@ -5424,6 +5424,10 @@ Está esperando a ser publicada o descartada en la pantalla «Opiniones» del ba
                 <source>text.translated_file</source>
                 <target>Para una imagen que lleva texto, como una captura o un banner. Si se deja vacío, se muestra la imagen original.</target>
             </trans-unit>
+            <trans-unit id="0TaOXd6">
+                <source>text.translated_video</source>
+                <target>Para un vídeo hablado o que lleva texto, en el mismo formato que el original. Si se deja vacío, se muestra el vídeo original.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

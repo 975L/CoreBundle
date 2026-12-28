@@ -22,7 +22,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File as FileConstraint;
 
-// One media, said in one other language: a card's title and its text, a picture's caption, the alternative a screen reader announces, and a picture of its own when the image carries words (see MediaTranslator::stageFile). Its link, its credits and its dimensions are not here, a single value being read for every language (see BlockType, which puts this on a language screen).
+// One media, said in one other language: a card's title and its text, a picture's caption, the alternative a screen reader announces, and a file of its own when the image carries words or the video speaks (see MediaTranslator::stageFile). Its link, its credits and its dimensions are not here, a single value being read for every language (see BlockType, which puts this on a language screen).
 class MediaTranslationType extends AbstractType
 {
     // What each of the three fields is called on the screen, the same words the media's own form uses for them (see MediaUploadType)
@@ -63,23 +63,23 @@ class MediaTranslationType extends AbstractType
             ]);
         }
 
-        // A picture only: a PDF or a video is the same file in every language, and its own form is where it is replaced
-        if (!str_starts_with((string) $media->getMimeType(), 'image/')) {
+        // A picture or a video only: a PDF is the same file in every language, and its own form is where it is replaced
+        $mimeTypes = MediaTranslator::fileMimeTypes($media);
+        if ([] === $mimeTypes) {
             return;
         }
 
         // A share image goes out as it is dropped, never through the conversion its own form gives it (see VichImageResizeListener): only the formats every network reads, and nothing heavy enough to be refused by one
-        $constraint = $options['og_image']
-            ? new FileConstraint(maxSize: '2M', mimeTypes: self::OG_IMAGE_MIME_TYPES)
-            : new FileConstraint(mimeTypes: MediaTranslator::FILE_MIME_TYPES);
+        $mimeTypes = $options['og_image'] ? self::OG_IMAGE_MIME_TYPES : $mimeTypes;
+        $constraint = new FileConstraint(maxSize: $options['og_image'] ? '2M' : null, mimeTypes: $mimeTypes);
 
         $builder->add('file', FileType::class, [
             'label' => 'label.translated_file',
-            'help' => 'text.translated_file',
+            'help' => str_starts_with($mimeTypes[0], 'video/') ? 'text.translated_video' : 'text.translated_file',
             'translation_domain' => 'ui',
             'required' => false,
             'constraints' => [$constraint, new AllowedUploadExtension()],
-            'attr' => ['accept' => implode(',', $options['og_image'] ? self::OG_IMAGE_MIME_TYPES : MediaTranslator::FILE_MIME_TYPES)],
+            'attr' => ['accept' => implode(',', $mimeTypes)],
         ]);
 
         if (null !== $options['translated_file']) {

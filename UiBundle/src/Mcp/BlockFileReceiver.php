@@ -29,8 +29,9 @@ class BlockFileReceiver
     ) {
     }
 
-    // The file decoded and checked against the types the kind accepts, refused with every message otherwise
-    public function receive(string $kind, string $content, string $filename): UploadedFile
+    // The file decoded and checked against the types the kind accepts, or against those given in their place, refused with every message otherwise
+    /** @param ?list<string> $mimeTypes */
+    public function receive(string $kind, string $content, string $filename, ?array $mimeTypes = null): UploadedFile
     {
         if (!$this->blockRegistry->hasMediaTypes($kind)) {
             throw new ToolCallException(sprintf('A "%s" block holds no file.', $kind));
@@ -42,7 +43,7 @@ class BlockFileReceiver
         $path = (string) tempnam(sys_get_temp_dir(), 'ui-block-file-');
         file_put_contents($path, $bytes);
         $file = new UploadedFile($path, basename($filename), null, null, true);
-        $constraints = [new FileConstraint(maxSize: self::MAX_SIZE), ...MediaUploadType::fileConstraints(implode(',', $this->blockRegistry->getMediaTypes($kind)))];
+        $constraints = [new FileConstraint(maxSize: self::MAX_SIZE), ...MediaUploadType::fileConstraints(implode(',', $mimeTypes ?? $this->blockRegistry->getMediaTypes($kind)))];
         $messages = [];
         foreach ($this->validator->validate($file, $constraints) as $violation) {
             $messages[] = (string) $violation->getMessage();

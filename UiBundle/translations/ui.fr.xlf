@@ -5424,6 +5424,10 @@ Il attend d'être publié ou écarté dans l'écran « Avis » du back-office.</
                 <source>text.translated_file</source>
                 <target>Pour une image qui porte du texte, comme une capture ou une bannière. Laissé vide, l'image d'origine est montrée.</target>
             </trans-unit>
+            <trans-unit id="0TaOXd6">
+                <source>text.translated_video</source>
+                <target>Pour une vidéo parlée ou qui porte du texte, au même format que l'originale. Laissé vide, la vidéo d'origine est montrée.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -198,6 +198,24 @@ class MediaTranslatorTest extends TestCase
         $this->assertFalse(MediaTranslator::isTranslatedFilePath('medias/site/index-en-1a2b3c4d.php', stored: true));
     }
 
+    // A language's video is known by its name like its picture, so it is taken off the disk and put back by an import
+    public function testAVideoIsKnownAsALanguagesFile(): void
+    {
+        foreach (['mp4', 'webm'] as $extension) {
+            $this->assertTrue(MediaTranslator::isTranslatedFilePath('medias/site/block-video-12-en-1a2b3c4d.' . $extension, 'block-video-12.' . $extension));
+        }
+    }
+
+    // Any image for an image, a video's own type alone, and nothing for what stays one file in every language
+    public function testWhatAMediasFileInALanguageMayBe(): void
+    {
+        $this->assertSame(MediaTranslator::FILE_MIME_TYPES, MediaTranslator::fileMimeTypes(new Media()->setMimeType('image/avif')));
+        $this->assertSame(['video/webm'], MediaTranslator::fileMimeTypes(new Media()->setMimeType('video/webm')));
+        foreach (['video/ogg', 'video/quicktime', 'audio/mpeg', 'application/pdf', null] as $mimeType) {
+            $this->assertSame([], MediaTranslator::fileMimeTypes(new Media()->setMimeType($mimeType)));
+        }
+    }
+
     // A language screen saved without touching the picture keeps the one that language already has
     public function testNoFileAndNoRemovalStagesNothing(): void
     {

@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Management\ArchivePath;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\Translation;
+use c975L\UiBundle\Listener\SvgSanitizeListener;
 use c975L\UiBundle\Registry\FormBlockDependencyRegistry;
 use c975L\UiBundle\Service\MediaTranslator;
 use c975L\UiBundle\Service\TranslationCopier;
@@ -197,7 +198,7 @@ class BlockDataImporter
             if (!is_dir(dirname($target))) {
                 mkdir(dirname($target), 0o755, true);
             }
-            copy($source, $target);
+            SvgSanitizeListener::copy($source, $target);
         }
     }
 

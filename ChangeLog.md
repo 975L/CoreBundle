@@ -1,5 +1,15 @@
 # ChangeLog
 
+## v1.129.9
+
+A video with a file of its own in each language
+
+- Language screen: a video of a block given its own file, of the type of the original, like an image (28/12/2026)
+- `MediaTranslator::fileMimeTypes()`: what a media's file in a language may be, none for a PDF (28/12/2026)
+- `ui_block_file_translate`: an image or a video of a block given its file in a language, or its original back, by an agent (28/12/2026)
+- `ui_block_files`: the file each language shows given under `translations` (28/12/2026)
+- SVG given to a language, by the screen, an agent or an import, sanitized like any uploaded one (28/12/2026)
+
 ## v1.129.8
 
 Answers of the Claude models that think read again

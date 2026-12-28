@@ -6,6 +6,11 @@
                 "en": "The writing assistant and the site search now work with the recent Claude models, which think before they answer. Until now their answer came back empty.",
                 "fr": "L'assistant de rédaction et la recherche du site fonctionnent désormais avec les modèles Claude récents, qui réfléchissent avant de répondre. Leur réponse revenait jusqu'ici vide.",
                 "es": "El asistente de redacción y la búsqueda del sitio funcionan ahora con los modelos Claude recientes, que reflexionan antes de responder. Hasta ahora su respuesta llegaba vacía."
+            },
+            {
+                "en": "A video of a page can now have its own file in each language of your site, like an image: open the block in that language and upload it there, in the same format as the original. Do the same for its cover image. Left empty, the original video is shown.",
+                "fr": "Une vidéo d'une page peut désormais avoir son propre fichier dans chaque langue de votre site, comme une image : ouvrez le bloc dans cette langue et déposez-la, au même format que l'originale. Faites de même pour son image de couverture. Laissé vide, la vidéo d'origine est montrée.",
+                "es": "Un vídeo de una página puede tener ahora su propio archivo en cada idioma de su sitio, como una imagen: abra el bloque en ese idioma y súbalo allí, en el mismo formato que el original. Haga lo mismo con su imagen de portada. Si se deja vacío, se muestra el vídeo original."
             }
         ]
     },

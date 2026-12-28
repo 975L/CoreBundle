@@ -56,6 +56,21 @@ class SvgSanitizeListener
         return \is_string($sanitized) && '' !== trim($sanitized) ? $sanitized : null;
     }
 
+    // A file copied under public/ without going through Vich (see MediaTranslationFileListener), an SVG written already sanitized and one that cannot be parsed not written at all
+    public static function copy(string $source, string $target): void
+    {
+        if ('svg' !== strtolower(pathinfo($target, \PATHINFO_EXTENSION)) && !self::isSvg($source)) {
+            copy($source, $target);
+
+            return;
+        }
+
+        $sanitized = self::sanitize((string) file_get_contents($source));
+        if (null !== $sanitized) {
+            file_put_contents($target, $sanitized);
+        }
+    }
+
     // Its name says svg (what the web server serves it as) or its bytes do (an icon role's file, stored under the role's extension)
     public static function isSvg(string $absolutePath): bool
     {

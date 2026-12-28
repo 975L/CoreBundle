@@ -5424,6 +5424,10 @@ It is waiting to be published or turned down in the back-office "Reviews" screen
                 <source>text.translated_file</source>
                 <target>For a picture carrying words of its own, such as a screenshot or a banner. Left empty, the original picture is shown.</target>
             </trans-unit>
+            <trans-unit id="0TaOXd6">
+                <source>text.translated_video</source>
+                <target>For a video that speaks or carries words, in the same format as the original. Left empty, the original video is shown.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

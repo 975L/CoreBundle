@@ -60,6 +60,22 @@ class MediaTranslationFileListenerTest extends TestCase
         unlink($source);
     }
 
+    // Vich never sees this file, so an SVG is stripped of its scripts here before it lands under public/
+    public function testAStagedSvgIsWrittenWithoutItsScripts(): void
+    {
+        $source = (string) tempnam(sys_get_temp_dir(), 'c975l-translated-source-');
+        file_put_contents($source, '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(1)</script><circle r="4"/></svg>');
+        $translator = $this->createTranslator([]);
+        $translator->stageFile($this->createMedia(), 'en', new File($source));
+
+        $this->createListener($translator, false)->postFlush($this->createStub(PostFlushEventArgs::class));
+
+        $written = (string) file_get_contents($this->projectDir . '/public/medias/site/block-hero-12-en-' . substr((string) md5_file($source), 0, 8) . '.svg');
+        $this->assertStringContainsString('<circle', $written);
+        $this->assertStringNotContainsString('alert', $written);
+        unlink($source);
+    }
+
     // Another file given for a language gets another name, so the one no longer shown is taken away
     public function testTheFileItReplacesIsTakenAway(): void
     {

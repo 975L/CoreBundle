@@ -40,7 +40,7 @@ block's edit screen can find its way back to its owner. Have the same resolver i
 screen asks (`site-role-editor`, `site-role-admin`) and `getBlockContext($ownerType, $owner)` the context its
 block picker is built with (`page`, `menu`...). That is what `Mcp\BlockTools` (`ui_block_*`, under the `ui`
 key of the agent tokens) reads to let an agent compose its blocks under the same rules, their files
-included (`ui_block_files`, `ui_block_file_add`, `_replace`, `_delete`, sent in base64 and held to the
+included (`ui_block_files`, `ui_block_file_add`, `_replace`, `_translate`, `_delete`, sent in base64 and held to the
 kind's accepted types like `MediaUploadType`, 10 MB at most); without it, only
 `site-role-admin` composes them, in no context.
 
