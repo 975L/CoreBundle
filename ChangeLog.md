@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.129.11
+
+Unknown MCP tools, prompts and resources logged as warnings
+
+- `McpLogger`: a tool, prompt or resource an agent made up logged as a warning, no longer alerting the site (29/12/2026)
+
 ## v1.129.10
 
 Sign-in attempts counted on the account found, whatever the accents

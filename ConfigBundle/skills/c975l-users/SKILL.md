@@ -357,7 +357,7 @@ signed the token's account in, 429 with `Retry-After` past the `c975l_mcp` limit
 firewall over `^/api/mcp$` with `access_token.token_handler: c975L\ConfigBundle\Security\AgentTokenHandler`
 and opens the path to `PUBLIC_ACCESS`, so the agent acts as the token's account and every `is_granted` applies.
 `McpServer` builds an `mcp/sdk` server per request from the tagged `McpToolProviderInterface` services
-(`c975l.mcp_tool_provider`): only the bundles `AgentToken::allows()`, and only the tools flagged neither `writes` nor `destroys`
+(`c975l.mcp_tool_provider`), its log going through `McpLogger` (an unknown tool, prompt or resource is a warning, not an error): only the bundles `AgentToken::allows()`, and only the tools flagged neither `writes` nor `destroys`
 for a token that is not `isWritable()`. Tokens are made and revoked on `AgentTokenCrudController`, `createEntity()` requiring `IS_AUTHENTICATED_FULLY`, each account
 its own (`createIndexQueryBuilder()`, `deleteEntity()` refusing another's), the secret shown once in a flash
 (`flash.agent_token_created`), `site_agent_token` keeping the sha256; `PasswordResetter::resetPassword()` deletes them with the app tokens, and

@@ -21,7 +21,11 @@ use c975L\ConfigBundle\Repository\AgentTokenRepository;
 use c975L\ConfigBundle\Service\AgentTokenManager;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\AbstractLogger;
+use Psr\Log\LoggerInterface;
+use Psr\Log\LogLevel;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpFoundation\Request;
@@ -138,6 +142,37 @@ class McpServerTest extends TestCase
         $this->assertSame(['item-1'], json_decode($result['content'][0]['text'], true));
     }
 
+    // What an agent may ask for by a name the site does not have
+    /** @return iterable<string, array{string, array<string, mixed>, string}> */
+    public static function unknownNames(): iterable
+    {
+        yield 'tool' => ['tools/call', ['name' => 'catalog_post', 'arguments' => ['id' => 1]], 'catalog_post'];
+        yield 'prompt' => ['prompts/get', ['name' => 'catalog_prompt'], 'catalog_prompt'];
+        yield 'resource' => ['resources/read', ['uri' => 'catalog://item-1'], 'item-1'];
+    }
+
+    // A name an agent made up is refused and logged as a warning, never as the error that alerts the site
+    /** @param array<string, mixed> $params */
+    #[DataProvider('unknownNames')]
+    public function testAnUnknownNameIsAWarning(string $method, array $params, string $name): void
+    {
+        $logger = new McpServerTestLogger();
+        $response = $this->send(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method, 'params' => $params], 'token-1', logger: $logger);
+
+        $this->assertStringContainsString($name, (string) $response->getContent());
+        $this->assertContains(LogLevel::WARNING, $logger->levels);
+        $this->assertNotContains(LogLevel::ERROR, $logger->levels);
+    }
+
+    // A tool that breaks is still logged as an error
+    public function testABrokenToolStaysAnError(): void
+    {
+        $logger = new McpServerTestLogger();
+        $this->send(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call', 'params' => ['name' => 'catalog_list', 'arguments' => ['search' => 'broken']]], 'token-1', logger: $logger);
+
+        $this->assertContains(LogLevel::ERROR, $logger->levels);
+    }
+
     // A request past the SDK's 4 MB, a file sent in base64, is read and answered
     public function testALargeRequestIsAnswered(): void
     {
@@ -176,7 +211,7 @@ class McpServerTest extends TestCase
 
     // A message sent to the endpoint with the token as a Bearer, the endpoint open or not, the firewall having signed the token's account in or not
     /** @param array<string, mixed> $message */
-    private function send(array $message, string $token, bool $enabled = true, bool $signedIn = true, ?RateLimiterFactory $limiter = null): Response
+    private function send(array $message, string $token, bool $enabled = true, bool $signedIn = true, ?RateLimiterFactory $limiter = null, ?LoggerInterface $logger = null): Response
     {
         $security = $this->createStub(Security::class);
         $security->method('getUser')->willReturn($signedIn ? $this->agentToken->getUser() : null);
@@ -187,7 +222,21 @@ class McpServerTest extends TestCase
         $manager = new AgentTokenManager($repository, $this->createStub(EntityManagerInterface::class), new MockClock());
         $server = ['HTTP_HOST' => 'site.example', 'HTTPS' => 'on', 'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json, text/event-stream', 'HTTP_MCP_PROTOCOL_VERSION' => '2025-06-18', 'HTTP_AUTHORIZATION' => 'Bearer ' . $token];
 
-        return new McpController($config, $manager, new McpServer([new McpServerTestProvider()]), $security, $limiter ?? new RateLimiterFactory(['id' => 'mcp', 'policy' => 'no_limit'], new InMemoryStorage()))(Request::create('https://site.example' . McpController::PATH, 'POST', server: $server, content: json_encode($message, \JSON_THROW_ON_ERROR)));
+        return new McpController($config, $manager, new McpServer([new McpServerTestProvider()], $logger), $security, $limiter ?? new RateLimiterFactory(['id' => 'mcp', 'policy' => 'no_limit'], new InMemoryStorage()))(Request::create('https://site.example' . McpController::PATH, 'POST', server: $server, content: json_encode($message, \JSON_THROW_ON_ERROR)));
+    }
+}
+
+// Keeps the level of each record
+class McpServerTestLogger extends AbstractLogger
+{
+    /** @var list<mixed> */
+    public array $levels = [];
+
+    // Notes the level, the message being the SDK's own
+    /** @param array<string, mixed> $context */
+    public function log($level, string | \Stringable $message, array $context = []): void
+    {
+        $this->levels[] = $level;
     }
 }
 
@@ -221,6 +270,10 @@ class McpServerTestProvider implements McpToolProviderInterface
      */
     public function list(string $search = ''): array
     {
+        if ('broken' === $search) {
+            throw new \RuntimeException('Broken catalog.');
+        }
+
         return str_contains('item-1', $search) ? ['item-1'] : [];
     }
 }

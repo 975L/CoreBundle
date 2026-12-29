@@ -10,8 +10,9 @@ services:
         # Management/DeclaredUrlsHealthCheckProvider excluded: it takes one SitemapProviderInterface, which has no single implementation to autowire - DeclaredUrlsHealthCheckPass registers one instance per sitemap provider found in the container
         # Model excluded: those are readonly value objects whose constructor takes scalars, which the scan would try to autowire (same as SocialBundle's own src/Model)
         # Mcp/McpTool excluded: a readonly description of one tool, built by each provider with scalars the scan would try to autowire
+        # Mcp/McpLogger excluded: built by McpServer, the scan would otherwise alias LoggerInterface to it, its only implementation in here
         # Test excluded: those classes extend PHPUnit's TestCase, a require-dev dependency absent in production - the resource scan reflects on every class it finds, so leaving them in would fail the container compilation of every consuming app
-        exclude: '../src/{DependencyInjection,Entity,Messenger,Model,Test,Mcp/McpTool.php,Management/DeclaredUrlsHealthCheckProvider.php,Security/CookieNonceGenerator.php}'
+        exclude: '../src/{DependencyInjection,Entity,Messenger,Model,Test,Mcp/McpLogger.php,Mcp/McpTool.php,Management/DeclaredUrlsHealthCheckProvider.php,Security/CookieNonceGenerator.php}'
 
     c975L\ConfigBundle\Management\MenuBuilder:
         arguments:

@@ -95,7 +95,7 @@ class McpServer
         $builder = Server::builder()
             ->setServerInfo(self::NAME, InstalledVersions::getPrettyVersion('c975l/core-bundle') ?? 'dev', 'The tools of the site, with the rights of the account the agent token belongs to.')
             ->setInstructions($this->instructions($agentToken))
-            ->setLogger($this->logger ?? new NullLogger());
+            ->setLogger(new McpLogger($this->logger ?? new NullLogger()));
         foreach ($this->tools($agentToken) as $tool) {
             $annotations = new ToolAnnotations(readOnlyHint: !$tool->writes && !$tool->destroys, destructiveHint: $tool->destroys, openWorldHint: false);
             $builder->addTool($tool->handler, $tool->name, $tool->title, $tool->description, $annotations);

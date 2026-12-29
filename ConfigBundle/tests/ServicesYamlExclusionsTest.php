@@ -40,4 +40,10 @@ class ServicesYamlExclusionsTest extends TestCase
     {
         $this->assertContains('Test', $this->excludedPaths(), 'src/Test holds classes extending PHPUnit\'s TestCase, which no production app can load');
     }
+
+    // Scanned, McpLogger would be the only LoggerInterface found and so the one autowired in place of the site's
+    public function testTheMcpLoggerIsExcludedFromTheScan(): void
+    {
+        $this->assertContains('Mcp/McpLogger.php', $this->excludedPaths(), 'McpLogger would become the alias of LoggerInterface');
+    }
 }
