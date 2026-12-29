@@ -27,6 +27,7 @@ use Symfony\Component\Security\Core\User\UserCheckerInterface;
 // A member signing in from the site's app, whose stateless firewall has neither a form_login, nor its throttling, nor a user checker: the three of them done here, as the members' own firewall does them
 class MemberAuthenticator
 {
+    use CountedAccountTrait;
     use EnabledAccountTrait;
 
     // The firewall the members sign in through on the site, whose user checker is asked
@@ -52,7 +53,9 @@ class MemberAuthenticator
     public function authenticate(string $email, #[\SensitiveParameter] string $password, ?string $address): UserInterface
     {
         $email = trim($email);
-        $account = mb_strtolower($email);
+        $user = '' === $email ? null : $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
+
+        $account = self::countedAccount($user instanceof UserInterface ? $user->getUserIdentifier() : null, $email);
         $limiter = new CompoundLimiter([
             $this->appLoginLimiter->create($account . '-' . $address),
             $this->appAccountLimiter->create($account),
@@ -61,7 +64,6 @@ class MemberAuthenticator
             throw new TooManyLoginAttemptsAuthenticationException(self::WAIT_MINUTES);
         }
 
-        $user = '' === $email ? null : $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
         if (!$user instanceof UserInterface || !$this->hasher->isPasswordValid($user, $password)) {
             throw new BadCredentialsException('Invalid credentials.');
         }

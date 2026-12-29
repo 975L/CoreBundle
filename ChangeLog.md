@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.129.10
+
+Sign-in attempts counted on the account found, whatever the accents
+
+- `MemberAuthenticator`, `ChildAuthenticator`: attempts counted on the account found, an accented spelling no longer opening a fresh count (29/12/2026)
+- `CountedAccountTrait`: an unknown account counted without the accents typed, answering as a known one (29/12/2026)
+- `symfony/string` required (29/12/2026)
+
 ## v1.129.9
 
 A video with a file of its own in each language

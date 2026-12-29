@@ -32,7 +32,7 @@ class MemberAuthenticatorTest extends TestCase
     private function authenticator(?UserStub $user, ?UserCheckerInterface $checker = null, int $limit = 5, int $accountLimit = 25): MemberAuthenticator
     {
         $repository = $this->createStub(EntityRepository::class);
-        $repository->method('findOneBy')->willReturnCallback(static fn (array $criteria): ?UserStub => $criteria['email'] === $user?->getEmail() ? $user : null);
+        $repository->method('findOneBy')->willReturnCallback(static fn (array $criteria): ?UserStub => strtr(mb_strtolower($criteria['email']), ['é' => 'e', 'ü' => 'u']) === $user?->getEmail() ? $user : null);
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('getRepository')->willReturn($repository);
         $hasher = $this->createStub(UserPasswordHasherInterface::class);
@@ -88,6 +88,33 @@ class MemberAuthenticatorTest extends TestCase
         $this->refusal($authenticator, 'user@example.test', 'wrong', '192.0.2.1');
         $this->refusal($authenticator, 'user@example.test', 'wrong', '192.0.2.2');
         $this->assertInstanceOf(TooManyLoginAttemptsAuthenticationException::class, $this->refusal($authenticator, 'user@example.test', 'right', '192.0.2.3'));
+    }
+
+    // The database finds the account whatever the accents typed: every spelling is counted on that one account
+    public function testAccentsOpenNoFreshCount(): void
+    {
+        $user = new UserStub()->setIsEnabled(true);
+        foreach (['limit', 'accountLimit'] as $counted) {
+            $authenticator = $this->authenticator($user, ...[$counted => 2]);
+            $this->refusal($authenticator, 'usér@example.test', 'wrong');
+            $this->refusal($authenticator, 'üser@example.test', 'wrong');
+            $this->assertInstanceOf(TooManyLoginAttemptsAuthenticationException::class, $this->refusal($authenticator, 'user@example.test', 'right'));
+        }
+    }
+
+    // Accents typed, composed or not, then left out: an unknown address runs out of attempts as a known one does
+    public function testAccentsDoNotTellWhetherAnAccountExists(): void
+    {
+        foreach ([new UserStub()->setIsEnabled(true), null] as $user) {
+            $authenticator = $this->authenticator($user, limit: 2);
+            $this->assertInstanceOf(BadCredentialsException::class, $this->refusal($authenticator, 'usér@example.test', 'wrong'));
+            $this->assertInstanceOf(BadCredentialsException::class, $this->refusal($authenticator, 'ÜSER@example.test', 'wrong'));
+            $this->assertInstanceOf(TooManyLoginAttemptsAuthenticationException::class, $this->refusal($authenticator, 'user@example.test', 'wrong'));
+        }
+
+        $authenticator = $this->authenticator(null, limit: 1);
+        $this->refusal($authenticator, "use\u{0301}r@example.test", 'wrong');
+        $this->assertInstanceOf(TooManyLoginAttemptsAuthenticationException::class, $this->refusal($authenticator, 'user@example.test', 'wrong'));
     }
 
     // Said to whoever holds the password only

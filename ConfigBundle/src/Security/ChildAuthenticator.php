@@ -23,6 +23,8 @@ use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthentication
 // The pseudo and the password of a child's profile checked, for the children's door of the site (ChildLoginController) and the one of its app (AppLoginController) alike. Each attempt is counted as the login_throttling of a firewall counts them, per pseudo and address (c975l_child_login) then per pseudo alone (c975l_child_login_pseudo), the counts cleared once right
 class ChildAuthenticator
 {
+    use CountedAccountTrait;
+
     // The minutes a child waits once too many passwords were wrong, the window of c975l_child_login
     private const int WAIT_MINUTES = 15;
 
@@ -41,7 +43,8 @@ class ChildAuthenticator
     /** @throws AuthenticationException */
     public function authenticate(string $pseudo, #[\SensitiveParameter] string $password, ?string $address): Child
     {
-        $pseudo = mb_strtolower(trim($pseudo));
+        $child = $this->childProfileLoader->byPseudo($pseudo);
+        $pseudo = self::countedAccount($child?->getPseudo(), $pseudo);
         $limiter = new CompoundLimiter([
             $this->childLoginLimiter->create($pseudo . '-' . $address),
             $this->childPseudoLimiter->create($pseudo),
@@ -50,7 +53,6 @@ class ChildAuthenticator
             throw new TooManyLoginAttemptsAuthenticationException(self::WAIT_MINUTES);
         }
 
-        $child = $this->childProfileLoader->byPseudo($pseudo);
         if (null === $child || !$this->hasher->isPasswordValid($child, $password)) {
             throw new BadCredentialsException('Invalid credentials.');
         }

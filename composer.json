@@ -58,6 +58,7 @@
         "symfony/scheduler": "^8.2",
         "symfony/security-bundle": "^8.0",
         "symfony/serializer": "^8.0",
+        "symfony/string": "^8.0",
         "symfony/twig-bundle": "^8.0",
         "symfony/ux-chartjs": "^3.3",
         "symfony/ux-twig-component": "^3.4",

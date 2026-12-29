@@ -340,7 +340,8 @@ override keeps it too.
 
 The app may also sign in from its own screens, `AppLoginController` under the same firewall: `GET /app/api/login`
 (`AppLoginOffer`), then `password`, `child`, `nonce`, `provider/{key}`, `passkey/options` and `passkey` under
-`/app/api/login/`. `MemberAuthenticator` and `ChildAuthenticator` check and count the passwords,
+`/app/api/login/`. `MemberAuthenticator` and `ChildAuthenticator` check the passwords and count them on the account found, whatever the accents typed,
+or on what was typed without its accents when none is found, so that the count never tells whether it exists (`CountedAccountTrait`),
 `NativeIdentityVerifier` the id_token of a `NativeLoginProviderInterface` (signature, issuer, audience, expiry, nonce of
 the site good once). 422 carries a `message` to show, 409 `browser` sends the app to `/app/connect`. A passkey is added
 with the one-time grant a sign-in answers (`OneTimeStore`), never with the token alone. `MobileApp` reads
@@ -404,7 +405,7 @@ template to the parent, pseudo and children's sign-in, never the password; `User
 `child_invitation` template (seeded by `UserFormSeeder`, `c975l_child_invitation` 10 a day) and accepts
 the link for the address it was sent to only.
 `ChildLoginController` (`config_child_login`, `/kid-sign-in`) checks CSRF, consumes `c975l_child_login`
-(pseudo + IP) and `c975l_child_login_pseudo` (pseudo alone) through a `CompoundLimiter` reset on success, checks the hash, then calls `Security::login($child, 'form_login', badges: [RememberMeBadge])`.
+(pseudo + IP) and `c975l_child_login_pseudo` (pseudo alone), counted on the pseudo of the profile found so that accents open no fresh count, through a `CompoundLimiter` reset on success, checks the hash, then calls `Security::login($child, 'form_login', badges: [RememberMeBadge])`.
 `ChildRecoveryController` (`config_child_recovery`, `/kid-sign-in/help`) mails the pseudos to the parent whose address is typed
 (`ChildRecoveryMailer`, `child_recovery` template), same answer for any address.
 `config_child_sign_up` sends a parent to the members' sign-up form, unchanged, and keeps the profiles
