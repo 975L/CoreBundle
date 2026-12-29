@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.129.12
+
+Reset password scaffold typed for reset-password-bundle 1.28
+
+- Scaffold `ResetPasswordRequestRepository`: the `$context` argument of `symfonycasts/reset-password-bundle` 1.28 typed, PHPStan refusing it on a site otherwise (29/12/2026)
+
 ## v1.129.11
 
 Unknown MCP tools, prompts and resources logged as warnings
