@@ -16,7 +16,7 @@ use c975L\UiBundle\Model\EmailSendRequest;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Tells the site that someone has just written about it - nothing of a review shows until it is read, so without this one waits in a screen nobody has a reason to open. Sent to the site's own "email-to" address, the one every c975L bundle already writes to, and modelled on ConfigBundle's own UserCreationNotifier
+// Emails the site about a new review, which stays hidden until read, modelled on UserCreationNotifier
 class ReviewNotifier
 {
     // What of the review travels in the email: enough to know whether it needs answering today, not a copy of a text that is one click away
@@ -32,7 +32,7 @@ class ReviewNotifier
     ) {
     }
 
-    // Returns false when EmailService could not send it (no "email-from"/"email-to" seeded, mailer down) - a review is never worth failing over a notification its author knows nothing about, so the caller is free to ignore the result
+    // Returns false when the email can't be sent, ignorable since a review must not fail over a notification
     /** @param array<string, string> $extra the fields an administrator added to the review form, label => value, listed after the review */
     public function notify(Review $review, array $extra = []): bool
     {

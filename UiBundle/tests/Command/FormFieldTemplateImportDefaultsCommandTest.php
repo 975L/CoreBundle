@@ -43,7 +43,7 @@ class FormFieldTemplateImportDefaultsCommandTest extends TestCase
         $this->assertStringContainsString(\sprintf('%d modèle(s)', $count), $tester->getDisplay());
     }
 
-    // Never overwrites an already-seeded row and never re-persists it, whether it's still exactly as seeded or was since edited by an admin (see FormFieldTemplate::$restricted, which only locks "name"/deletion, not the rest)
+    // Never overwrites or re-persists seeded rows, edited or not (see FormFieldTemplate::$restricted, locking only "name" and deletion)
     public function testSkipsDefaultsThatAlreadyExist(): void
     {
         $repository = $this->createStub(FormFieldTemplateRepository::class);
@@ -59,7 +59,7 @@ class FormFieldTemplateImportDefaultsCommandTest extends TestCase
         $this->assertStringContainsString('0 modèle(s)', $tester->getDisplay());
     }
 
-    // Two defaults sharing the same "name" would silently collapse to one at import time (findOneBy() would match the first one already persisted earlier in the same run, in a real DB - not reproducible with a stub, hence this static guard instead)
+    // Two defaults with the same "name" would collapse at import via findOneBy(), which a stub cannot reproduce, hence a static guard
     public function testEveryDefaultHasAUniqueName(): void
     {
         $names = array_column(new \ReflectionClassConstant(FormFieldTemplateImportDefaultsCommand::class, 'DEFAULTS')->getValue(), 'name');

@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The two structural constraints this controller rests on and that no scenario can put to the test: that the banner is only ever asked through the consent adapter, and that the player is scheduled from the one branch where there is nothing to look at
-// Everything else it used to assert as lines of source - the selector matching both spellings, the empty src, the player's own attributes, the prompt, the click re-read against the current answer - is VideoIframeBehaviourTest's, run in a browser
+// Static constraints no scenario covers: consent only via the adapter, player scheduled only where no poster; the rest is VideoIframeBehaviourTest's
 class VideoIframeConsentSelectorTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/video-iframe.js';
@@ -30,7 +29,7 @@ class VideoIframeConsentSelectorTest extends TestCase
         $this->assertStringNotContainsString('CookieConsent', $script);
     }
 
-    // A poster is what the click-to-play gate is made of, and the scheduling has to stay in the one branch where there is none: a second call anywhere else puts a grid of six players back on the initial scroll, and a scenario watching one component would see nothing wrong with it
+    // A poster is the click-to-play gate, so scheduling stays in the no-poster branch; a second call would load six players on initial scroll
     public function testThePlayerIsScheduledFromTheOneBranchWithNothingToLookAt(): void
     {
         $script = $this->read(self::CONTROLLER_JS);

@@ -17,9 +17,7 @@ use c975L\UiBundle\Service\PdfGenerator;
 use c975L\UiBundle\Service\WeasyPrintGenerator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Says which engine actually draws this site's PDFs, which is the whole point of leaving the setting on "auto": one codebase deployed across a fleet renders as well as each server allows, and nothing on the site says which one it landed on until this row does.
-//
-// The same reasoning as PdfThumbnailHealthCheckProvider, and for the same kind of thing: an optional binary the site shells out to. A server that gains or loses it between two runs changes nothing in the database, so the answer is read per run rather than stored.
+// Reports which PDF engine "auto" actually uses on this server, read per run since the binary may come or go
 class PdfEngineHealthCheckProvider implements HealthCheckProviderInterface
 {
     public const string KIND = 'pdf-engine';

@@ -16,7 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// Entry type for the "links" CollectionField of a Form - a plain label/url pair, rendered under the submit button by Form.html.twig (e.g. a "sign in" link under the register form). "data_class" null: an entry is an array stored in Form::$actionConfig, not an entity of its own, same shape as a Block's data sub-forms
+// Entry type of a Form's "links" (label and url), an array in Form::$actionConfig, hence null "data_class"
 class FormLinkType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

@@ -71,7 +71,7 @@ class ImportmapProviderTest extends TestCase
         ], $entries);
     }
 
-    // The language reading and the translation, imported by name from PaymentBundle's basket handlers, and the voice of the browser, imported by an app's controller, need an entry of their own - but not an entrypoint: nothing loads them as a script tag
+    // Language reading, translation and browser voice need their own entry but no entrypoint, as nothing loads them as script tags
     #[\PHPUnit\Framework\Attributes\TestWith(['@c975l/ui-bundle/handlers.js'])]
     #[\PHPUnit\Framework\Attributes\TestWith(['@c975l/ui-bundle/speech.js'])]
     public function testHandlersAreDeclaredWithoutBeingAnEntrypoint(string $name): void

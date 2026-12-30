@@ -19,7 +19,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Purges the answers past their retention in any case, so a search switched off still keeps the privacy policy's promise, then rebuilds the index from the site's public pages. Indexes nothing on a site whose search isn't configured: scheduled on every site, it would otherwise read the whole site each night for a field nobody can use
+// Always purges answers past retention, then rebuilds the index of public pages, indexing nothing when search isn't configured
 #[AsCommand(name: 'c975l:ui:ai-search:index', description: 'Indexes the public pages the site search answers from, and purges the answers past their retention')]
 class AiSearchIndexCommand extends Command
 {

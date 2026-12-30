@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 // Body copy like any other, so it sits on the same measure - unbounded it ran the full page frame, ~160 characters to the line
 .readmore {
     max-width: var(--reading-max-width, min(75ch, 90vw));
@@ -54,7 +60,7 @@
     color: color-mix(in srgb, var(--link-color, #007bff) 85%, black);
 }
 
-// A text ending inside the folded measure has nothing the link could open, and no selector can ask whether the clamp above clamped anything: readmore.js measures the box and adds this class, which is why the label is written visible and hidden after rather than the other way round - a browser running no JS keeps a link that costs at most a click turning nothing, where the reverse would fold a long text behind a link never shown
+// readmore.js adds this class when nothing was clamped, so no-JS visitors keep a harmless link rather than lose text
 .readmore--complete .readmore-toggle-label,
 .readmore--complete .readmore-toggle {
     display: none;

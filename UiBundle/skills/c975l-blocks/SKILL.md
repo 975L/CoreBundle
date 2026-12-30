@@ -564,7 +564,8 @@ On a listing, two more props turn the widget into what a catalog card has room f
 - **`POST /rating/{ownerType}/{ownerId}` (`ui_rating_vote`) takes no CSRF token** and answers
   `no-store`: a token would open a session whose `Set-Cookie` the shared cache would hand to the next
   visitor. A json body, an `Origin`/`Referer` of this site and the `ui_rating` limiter stand in its
-  place.
+  place. An id its `FavoriteItemProviderInterface` has nothing to show for (a draft, an unknown id) is a
+  404, a kind nobody resolves staying votable.
 - **A vote the limiter turns down is told apart from every other failure** — the widget writes
   `label.rating_throttled` into its tally, not `label.rating_error`: a visitor rating a whole catalog
   reaches that ceiling in the ordinary course of browsing, and "come back in a few minutes" is the one

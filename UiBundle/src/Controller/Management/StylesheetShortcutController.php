@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Rebuilds bundles/build/site.css + admin.css on demand. ThemeVariablesCssListener already does it whenever a "theme-" config is saved, but an edit to a site's own assets/styles/themes/*.css is a file change no entity event reports: without this tile, that edit only reaches the compiled stylesheet at the next cache:warmup - i.e. never, on a managed host where the admin has no console
+// Rebuilds site.css and admin.css on demand, since edited theme files emit no event and managed hosts have no console
 class StylesheetShortcutController extends AbstractController
 {
     // EasyAdmin prefixes this with the Dashboard's own route name, giving management_ui_stylesheet_compile

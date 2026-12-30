@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Model;
 
-// One file a PickableMediaProviderInterface offers to be reused elsewhere: web paths from the site root, no leading "/". Its source type and id name the content it is the file of, so whoever picks it can tell its owner it is held - null for a file that is no content of its own
+// File offered for reuse by PickableMediaProviderInterface, root-relative paths, source type and id null without content
 final class PickableMedia
 {
     public function __construct(

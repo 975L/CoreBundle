@@ -14,9 +14,7 @@ use c975L\ConfigBundle\Security\OAuthLoginProviderInterface;
 use c975L\ConfigBundle\Security\OAuthLoginProviderRegistry;
 use Twig\Attribute\AsTwigFunction;
 
-// Hands the login providers this site enabled to the Security/OAuthLogin component.
-//
-// A function rather than a component class: the components of this ecosystem are anonymous templates, rendered either from a template or by the Block system, so none of them can be given a dependency. What providers to show comes from the configuration and from no caller, which is exactly what a Twig function is for - form_url(), a few lines above in the same login page, reads its Page the same way
+// Passes the enabled login providers to Security/OAuthLogin as a function, since anonymous template components take no dependency
 class OAuthLoginExtension
 {
     public function __construct(
@@ -24,11 +22,8 @@ class OAuthLoginExtension
     ) {
     }
 
-    /**
-     * The providers holding credentials, empty on a site that configured none - which is how every site starts.
-     *
-     * @return array<OAuthLoginProviderInterface>
-     */
+    // The providers holding credentials, empty on a site that configured none - which is how every site starts.
+    /** @return array<OAuthLoginProviderInterface> */
     #[AsTwigFunction('oauth_login_providers')]
     public function getOAuthLoginProviders(): array
     {

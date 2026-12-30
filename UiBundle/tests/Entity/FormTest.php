@@ -98,7 +98,7 @@ class FormTest extends TestCase
         $this->assertSame([['label' => 'Sign in', 'url' => '/login']], $form->getLinks());
     }
 
-    // Clearing the collection leaves the rest of the action config untouched, and records the emptying rather than dropping the key - that is what FormSeeder reads to tell an admin's own clearing from a Form that was never seeded any link
+    // Clearing the collection keeps the rest of the action config and records the emptying, so FormSeeder tells an admin clearing from never seeded
     public function testSetLinksWithNothingLeftEmptiesOnlyTheLinksKey(): void
     {
         $form = new Form()

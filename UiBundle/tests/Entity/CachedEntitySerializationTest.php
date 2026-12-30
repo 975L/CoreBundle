@@ -16,7 +16,7 @@ use c975L\UiBundle\Tests\Fixtures\DummyUser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// Blocks and medias are cached whole (see SiteBundle's MenuExtension, MediaExtension::preloadSingletonRoles()): serialize() used to initialize their lazy user, putting the User row in the cache or throwing on every page once that account was deleted
+// Blocks and medias are cached whole, and serialize() initialized their lazy user, caching the User row or throwing once that account was deleted
 class CachedEntitySerializationTest extends TestCase
 {
     // One entity of each kind carrying a user, with a getter proving the rest of it survives the round-trip

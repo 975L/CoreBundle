@@ -83,8 +83,7 @@ class ChildControllerTest extends TestCase
         $this->assertSame(Response::HTTP_SEE_OTHER, $response->getStatusCode());
     }
 
-    // A profile the member does not follow answers 404, never telling it exists
-    // A new password signs the child out of the app too
+    // A profile the member does not follow answers 404, never telling it exists A new password signs the child out of the app too
     public function testANewPasswordSignsTheChildOutOfTheApp(): void
     {
         $child = new Child()->setPseudo('item-1');

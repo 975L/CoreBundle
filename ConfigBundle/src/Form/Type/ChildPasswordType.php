@@ -17,7 +17,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// The password a child signs in with, chosen by their parent and typed twice; hashed before it is kept, never read again. Both fields are filled by the "suggest" button of the screen (data-ui-suggest-key)
+// Child's password chosen by the parent, typed twice and hashed, fields filled by the "suggest" button
 class ChildPasswordType extends AbstractType
 {
     public const int MIN_LENGTH = 8;

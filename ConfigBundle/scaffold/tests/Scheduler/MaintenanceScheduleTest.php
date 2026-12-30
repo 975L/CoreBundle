@@ -16,7 +16,7 @@ use Symfony\Contracts\Cache\CacheInterface;
 
 class MaintenanceScheduleTest extends TestCase
 {
-    // What the app is still responsible for: a stateful schedule carrying whatever the installed bundles declared. Which commands those are is each bundle's own business, and asserting them here would break this suite on every bundle upgrade - the very coupling this schedule no longer has
+    // Checks only that the app runs a stateful schedule of bundle tasks, not which commands they are
     public function testGetScheduleIsStatefulAndCarriesTheDeclaredTasks(): void
     {
         $cache = $this->createStub(CacheInterface::class);

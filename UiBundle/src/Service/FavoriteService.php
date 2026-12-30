@@ -41,13 +41,7 @@ class FavoriteService
         return 'u' . $user->getId();
     }
 
-    /**
-     * Whose list this is, as the single opaque key Favorite::$holder stores.
-     *
-     * An authenticated visitor is keyed on the account, so their list follows them to another browser - which is the whole of what "finding your list back by signing in" means here. Anyone else is keyed on a token their own browser made up and keeps: emptying that storage loses the list, and it needs no cookie banner, being neither read nor written before the visitor puts something aside.
-     *
-     * Returns null when an anonymous caller sent no usable token, the entry then being refused rather than filed under a key the server invented.
-     */
+    // Favorite holder key: account, else a browser token needing no cookie banner, null without a usable one
     public function resolveHolder(?string $token): ?string
     {
         $user = $this->security->getUser();
@@ -58,11 +52,7 @@ class FavoriteService
         return null !== $token && 1 === preg_match(self::TOKEN_PATTERN, $token) ? $token : null;
     }
 
-    /**
-     * Hands the list a browser was holding over to the account that just signed in, and answers with the key to use from now on.
-     *
-     * Called on every authenticated request that carries a token rather than from a login listener: the token lives in the visitor's own storage and no login event ever sees it. Doing it here also absorbs the case a listener would miss - a list started anonymously in one tab while already signed in in another.
-     */
+    // Moves a browser list to the signed-in account, on each request with a token since no login event sees it
     public function merge(?string $token): void
     {
         $user = $this->security->getUser();
@@ -78,11 +68,8 @@ class FavoriteService
         $this->favoriteRepository->moveHolder($token, 'u' . $user->getId());
     }
 
-    /**
-     * Puts a thing aside, or takes it back out - the same click both ways, which is what a heart is.
-     *
-     * @return array{favorited: bool, count: int} what the button repaints itself from: the server decides, the browser never assumes
-     */
+    // Puts a thing aside, or takes it back out - the same click both ways, which is what a heart is.
+    /** @return array{favorited: bool, count: int} what the button repaints itself from: the server decides, the browser never assumes */
     public function toggle(string $ownerType, int $ownerId, string $holder): array
     {
         $favorite = $this->favoriteRepository->findOneByHolder($ownerType, $ownerId, $holder);
@@ -103,7 +90,7 @@ class FavoriteService
             $favorited = false;
         }
 
-        // Two clicks at once (a double-click, two tabs) both read no row and both insert one: the second flush hits uniq_favorite_owner_holder, and a 409 says what happened where an uncaught exception would answer 500. No retry - the entity manager is closed once a flush failed
+        // Concurrent inserts hit the unique index and get a 409, with no retry as the entity manager is closed
         try {
             $this->entityManager->flush();
         } catch (UniqueConstraintViolationException) {
@@ -114,11 +101,8 @@ class FavoriteService
         return ['favorited' => $favorited, 'count' => \count($this->list($holder))];
     }
 
-    /**
-     * The whole list, drawn in the order it was built, newest first.
-     *
-     * @return list<array{ownerType: string, ownerId: int, item: CollectionItem}>
-     */
+    // The whole list, drawn in the order it was built, newest first.
+    /** @return list<array{ownerType: string, ownerId: int, item: CollectionItem}> */
     public function list(string $holder): array
     {
         return $this->favoriteItemRegistry->resolve($this->favoriteRepository->findIdsByHolder($holder));

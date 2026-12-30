@@ -17,7 +17,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Alerts on the state of the last backup, read live at every dashboard load. This is the half no report email can cover: an email only exists when the command ran far enough to send one, so a scheduler consumer that died, a crontab lost on a server move or a PHP fatal in the middle of a dump all produce the exact same signal - nothing at all - and the absence of a mail is precisely what nobody notices. Here, a run that never happened is what raises the loudest alert
+// Live backup alert, since a run that never happened sends no email and must raise the loudest alert
 class BackupAlertProvider implements AlertProviderInterface
 {
     public function __construct(
@@ -30,7 +30,7 @@ class BackupAlertProvider implements AlertProviderInterface
 
     public function getAlerts(): array
     {
-        // Nothing is configured yet, so nothing is expected to run: the empty site-backup-database entry is itself declared with a "danger" severity, and ConfigAlertProvider already alerts on it. Alerting here too would just say the same thing twice
+        // No alert while unconfigured, ConfigAlertProvider already flagging the empty entry
         if ('' === (string) $this->configService->get('site-backup-database')) {
             return [];
         }
@@ -54,7 +54,7 @@ class BackupAlertProvider implements AlertProviderInterface
 
         $maxAgeHours = $this->maxAgeHours();
 
-        // Staleness first, and whatever the last run's own status was: a backup that succeeded a fortnight ago is a worse problem than one that failed this morning, and the successful row would otherwise keep the dashboard quiet
+        // Staleness checked first, so an old success does not keep the dashboard quiet
         if (null !== $maxAgeHours && $hours > $maxAgeHours) {
             return $this->alert('label.backup_alert_stale', ['%hours%' => $hours], Config::SEVERITY_DANGER, $latest);
         }
@@ -75,7 +75,7 @@ class BackupAlertProvider implements AlertProviderInterface
                 : $this->translator->trans('description.backup_alert', ['%date%' => $latest->getCheckedAt()->format('d/m/Y H:i'), '%summary%' => $latest->getSummary()], 'config'),
             'severity' => $severity,
             'url' => $this->urlGenerator->generate('management_health_check_index'),
-            // Every config this alert is about is itself "restricted" (see configs.json's backup group), so an admin below ROLE_SUPER_ADMIN can neither read the settings behind it nor change what it reports: showing them a backup they have no way to act on is noise, not information
+            // Hidden below ROLE_SUPER_ADMIN since all its configs are restricted
             'role' => 'ROLE_SUPER_ADMIN',
         ];
     }

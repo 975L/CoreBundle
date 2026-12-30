@@ -15,13 +15,13 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A 404 someone was actually sent to, one row per path. Only requests carrying a Referer are recorded (see NotFoundSubscriber): a scanner walking "/wp-admin" sends none, or a forged one the subscriber filters out, so what lands here is a link that exists somewhere and no longer answers - either on the site itself, which is the case worth an alert, or on another one pointing at it
+// One 404 per path, only with a Referer, so scanners are excluded and real broken links remain
 #[ORM\Entity(repositoryClass: NotFoundRepository::class)]
 #[ORM\Table(name: NotFound::TABLE)]
 #[ORM\Index(name: 'idx_not_found_last_seen', columns: ['last_seen'])]
 class NotFound implements \Stringable
 {
-    // Named here rather than in the repository too: the rows are written in plain SQL (see NotFoundRepository::record()), which is the one place a table name would otherwise be repeated and left behind by a rename
+    // Table name defined here since plain SQL in NotFoundRepository::record() would miss a rename
     public const string TABLE = 'site_not_found';
 
     #[ORM\Id]
@@ -29,7 +29,7 @@ class NotFound implements \Stringable
     #[ORM\Column]
     private ?int $id = null;
 
-    // The path alone, never the query string: "/histoire/abc?utm_source=x" and the same url shared without its tracking are one broken link, and one row to fix. Unique, so the table grows with the number of distinct dead urls rather than with the traffic hitting them
+    // Path without query string so tracking variants are one row, unique so growth follows distinct urls
     #[ORM\Column(length: 255, unique: true)]
     #[Assert\Length(max: 255)]
     private ?string $path = null;
@@ -39,7 +39,7 @@ class NotFound implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $referer = null;
 
-    // Whether that last referer is a page of this very site - what tells a broken link of our own from a stale link someone else publishes. The pair is one fact, so both columns describe the same last referer rather than each keeping its own history
+    // Whether the last referer is this site, telling own broken links from others' stale ones
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $internal = false;
 

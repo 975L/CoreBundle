@@ -14,7 +14,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// How much a block's corners are rounded, picked from three fixed steps rather than typed as a length: a free value would put arbitrary CSS in the database and freeze one card's shape against every other one on the page. Each step is a --block-radius-* token (see sass/_tokens.scss), so a site retunes the whole scale from its own theme.css without a single stored value changing - what is stored is a step, not a measurement
+// Three --block-radius-* steps instead of a free length, which would put arbitrary CSS in the database
 class BlockRadiusChoiceType extends AbstractType
 {
     public const CHOICES = [
@@ -36,7 +36,7 @@ class BlockRadiusChoiceType extends AbstractType
             'label' => 'label.radius',
             'help' => 'label.radius_help',
             'choices' => self::CHOICES,
-            // Empty is the placeholder, not a choice: an unset value has to go on meaning "whatever the theme says", which is what every block stored before this field existed holds - and what keeps a site's own themes/ui.css in charge of the shape by default
+            // Empty means whatever the theme says, so older blocks and the site's themes/ui.css keep control
             'placeholder' => 'label.radius_theme',
             'required' => false,
             'translation_domain' => 'ui',

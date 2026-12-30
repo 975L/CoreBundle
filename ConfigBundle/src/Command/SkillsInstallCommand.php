@@ -49,7 +49,7 @@ class SkillsInstallCommand extends Command
             $io->listing($result['linked']);
         }
 
-        // A link this command did not make would be the one thing it could destroy, so the files it stepped around are named too - a skill of the site's own carrying the name of a shipped one is otherwise shadowed in silence
+        // Names the files stepped around, so a site skill with a shipped name is not shadowed silently
         if ($result['kept']) {
             $io->warning(sprintf('%d skill(s) left untouched: these are not links, so they hold something this site wrote.', count($result['kept'])));
             $io->listing($result['kept']);

@@ -17,7 +17,7 @@ class UserChecker implements UserCheckerInterface
     ) {
     }
 
-    // Refuses login before the password is even checked if the account isn't enabled yet (set to true by EmailVerifier once the user confirms their email, or by AccountApprover once an administrator lets it in, see User::isEnabled)
+    // Refuses login before the password check while the account is not enabled by email or admin approval
     public function checkPreAuth(UserInterface $user): void
     {
         if ($user instanceof User && !$user->isEnabled()) {

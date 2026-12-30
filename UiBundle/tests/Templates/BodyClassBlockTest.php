@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// A page laid on a ground of its own (c975l/gallery-bundle's viewer, and any screen after it) fills this block rather than wrapping its content in a div, which would leave the page around it in the site's color
-// Nothing fails when the block goes: the pages filling it are simply painted like every other one, which is exactly the kind of silence this catches
+// Pages with their own ground (GalleryBundle's viewer) fill this block; without it they silently take the site's color
 class BodyClassBlockTest extends TestCase
 {
     public function testTheBodyOffersTheBlock(): void

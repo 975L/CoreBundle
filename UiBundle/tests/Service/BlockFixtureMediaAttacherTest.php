@@ -118,7 +118,7 @@ class BlockFixtureMediaAttacherTest extends TestCase
         }
     }
 
-    // A hero takes a video too, but as a background filling the whole section and dropping everything laid out beside the text - the default variant showing that instead of the ordinary hero would be showing another block altogether
+    // A hero video is a section-filling background dropping side content, so it cannot be the default variant
     public function testHeroDefaultVariantGetsItsImagesAndNoVideo(): void
     {
         $attacher = $this->createAttacher(['image/*', 'video/mp4', 'video/webm', 'video/ogg'], multiUpload: true);
@@ -133,7 +133,7 @@ class BlockFixtureMediaAttacherTest extends TestCase
         }
     }
 
-    // The "video" variant is the other look shown beside it: the video filling the section, and one single image under it as the still - the medias a slideshow would have laid out beside the text never show there
+    // The "video" variant shows video filling the section with one still image; slideshow medias never appear there
     public function testHeroVideoVariantGetsTheVideoAndOneStill(): void
     {
         $attacher = $this->createAttacher(['image/*', 'video/mp4', 'video/webm', 'video/ogg'], multiUpload: true);
@@ -232,7 +232,7 @@ class BlockFixtureMediaAttacherTest extends TestCase
         $this->assertSame('image/webp', $block->getMedia()->first()->getMimeType());
     }
 
-    // .ogg names an audio file as readily as a video one, so the extension alone can't tell - the slot the file was declared for does, and tagging a video "audio/ogg" would have blocks/Video.html.twig render no player at all
+    // .ogg may be audio or video, so the declared slot decides, as "audio/ogg" on a video renders no player
     public function testAnAmbiguousExtensionIsReadWithinItsOwnSlotFamily(): void
     {
         $attacher = $this->createAttacher(['video/*'], media: ['video' => 'showcase/clip.ogg']);
@@ -339,7 +339,7 @@ class BlockFixtureMediaAttacherTest extends TestCase
         $this->assertNotNull($medias->first()->getUrl());
     }
 
-    // The "Miniature" variant is the one demonstrating the zoom, which only fires on a project carrying no url (see components/Portfolio/Grid.html.twig) - its cards would otherwise render exactly like the "Sans cadre" ones
+    // The "Miniature" variant demonstrates zoom, which fires only for projects without url, else cards look like "Sans cadre"
     public function testTheThumbnailVariantGetsLinklessProjectsSoItsZoomFires(): void
     {
         $attacher = $this->createAttacher(['image/*']);

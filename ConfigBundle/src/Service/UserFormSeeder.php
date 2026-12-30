@@ -19,13 +19,13 @@ use c975L\UiBundle\Service\FormSeeder;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The "register" and "reset_password_request" Forms and the two emails they send, seeded here rather than by SiteBundle's DefaultPagesImporter as they used to be: an app running Config+Ui plus a satellite bundle but no site foundation still needs an account to be creatable. Idempotent, so calling it again on an existing site is a no-op
+// Seeds the "register" and "reset_password_request" Forms and their emails here, for apps without SiteBundle; idempotent
 class UserFormSeeder implements EmailTemplateProviderInterface
 {
-    // The action of the "I forgot my password" Form, whose address belongs to an existing account: FormController lets it through SenderDenylist, a domain denied after the account was opened never locking its owner out
+    // The forgot-password action, whose address is an existing account, so FormController lets it past SenderDenylist
     public const string RESET_PASSWORD_REQUEST_ACTION = 'reset_password_request';
 
-    // name => [type, label, url], one set per locale - FormSubmissionType renders FormField labels as literal text (translation_domain: false, an admin is expected to type real text, not a key), so these have to be actual words, picked once for kernel.default_locale since Form::$name is unique site-wide. "cgu"'s url points at that locale's own terms-of-use legal page, kept as a plain relative "/pages/{slug}" path (no router involved) since it's only ever read back once by FormSubmissionType - a site without those pages simply shows the label without a link
+    // name => [type, label, url] per locale, literal labels picked once for kernel.default_locale; "cgu" url is that locale's terms page
     private const array REGISTER_CORE_FIELDS = [
         'fr' => [
             'email' => [FormField::TYPE_EMAIL, 'Email', null],
@@ -44,7 +44,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
     ];
 
-    // Shown under the register form's submit button (see UiBundle's Form::getLinks()) - a visitor who already has an account, or who came here because they lost their password, would otherwise be stuck on a form that can't help them. Same locale keying and same plain-path convention as the "cgu" url above: "/login" is the scaffolded App\Controller\SecurityController route, the other one that locale's own default page (see SiteBundle's DefaultPagesImporter) - a site without that page simply has one dead link to fix or drop, the links staying fully editable
+    // Links under the register button for existing or forgetful users; "/login" and a default page, a missing page leaving a dead link
     private const array REGISTER_LINKS = [
         'fr' => [
             ['label' => 'J\'ai déjà un compte, me connecter', 'url' => '/login'],
@@ -89,23 +89,11 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
     ];
 
-    // One EmailBlock tuple set per locale, unused positions left null. "{{ signed_url }}"/"{{ expires_at }}" are resolved by EmailVerifier at send time
-    // The languages this bundle ships a config catalogue for. Listed rather than read from kernel.enabled_locales: the translator answers every locale by falling back on the default one, so iterating the site's languages would seed a Spanish row holding French sentences
+    // EmailBlock tuples per locale, placeholders resolved at send time; bundled languages are listed, as fallback would seed French into Spanish rows
     private const array LOCALES = ['fr', 'en', 'es'];
 
-    /**
-     * The two e-mails the account flow sends, as blocks an admin composes.
-     *
-     * Only the structure is written here, every sentence being read from the translation catalogue - the one place
-     * this bundle's default wording lives, and what a translator edits for a language it does not ship yet. What an
-     * admin rewrites afterwards is the seeded row, which neither this nor the catalogue ever overwrites.
-     *
-     * "{{ signed_url }}", "{{ reset_url }}" and "{{ expires_at }}" are resolved by EmailVerifier and by the
-     * ResetPasswordRequestFormAction; the last one is a whole block of its own, holding a placeholder and
-     * no sentence, so it needs no key.
-     *
-     * @return array<string, array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>>
-     */
+    // The account flow emails as blocks, sentences from the catalogue, admin rewrites never overwritten; urls resolved at send time
+    /** @return array<string, array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>> */
     private function accountEmailBlocks(): array
     {
         $blocks = [];
@@ -196,7 +184,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         return $this->translator->trans($key, [], 'config', $locale);
     }
 
-    // The FormActionInterface key the register Form carries, and the only thing telling that Form apart from any other - seeded here, read back by RegistrationStatusProvider to answer whether accounts can still be created at all
+    // The register Form's FormActionInterface key, the only thing identifying it, read by RegistrationStatusProvider
     public const string REGISTER_ACTION = 'register';
 
     public function __construct(
@@ -206,7 +194,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
     ) {
     }
 
-    // Declared as well as seeded (the inactivity notice only declared, the command rendering it straight from here): these definitions are what c975l:ui:email-templates:ensure brings to a site built before they existed, and what the health check reports missing
+    // Declared as well as seeded, for c975l:ui:email-templates:ensure to bring them to older sites and the health check to report missing ones
     public function getEmailTemplates(): array
     {
         return $this->accountEmailBlocks();

@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Lays a mind map out as a star: its centre in the middle, the branches on an inner ring and their leaves fanned out on an outer one, the side each label leans to following the angle so that no text runs into the centre nor into its neighbour, only a leaf right on the vertical axis being centred, a long leaf or centre wrapped on lines so it stays inside the drawing
+// Star layout of a mind map, labels leaning by angle and long ones wrapped to avoid overlap
 class MindMapLayout
 {
     public const int WIDTH = 960;

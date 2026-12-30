@@ -13,15 +13,11 @@ namespace c975L\UiBundle\Service;
 use c975L\UiBundle\Entity\EmailBlock;
 use c975L\UiBundle\Entity\EmailTemplate;
 
-// Turns the block tuples a bundle declares (see Contract\EmailTemplateProviderInterface) into an EmailTemplate. Nothing is persisted here, the two callers wanting opposite things of the result: FormSeeder hands it to Doctrine, EmailTemplateRenderer renders it and throws it away
+// Builds an EmailTemplate from declared block tuples, persisting nothing as callers either save or render and discard
 class EmailTemplateFactory
 {
-    /**
-     * Restricted, both callers building what a bundle declares rather than what an admin composed - the name and
-     * the block structure are the bundle's, only the wording is the admin's to change (see EmailTemplateCrudController).
-     *
-     * @param list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}> $blocks [type, heading, level, content, label, url] tuples, in the order they are declared
-     */
+    // Restricted, as name and blocks belong to the declaring bundle and only the wording is the admin's
+    /** @param list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}> $blocks [type, heading, level, content, label, url] tuples, in the order they are declared */
     public function build(string $name, string $locale, array $blocks): EmailTemplate
     {
         $emailTemplate = new EmailTemplate()

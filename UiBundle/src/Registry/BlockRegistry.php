@@ -99,7 +99,7 @@ class BlockRegistry
         ];
     }
 
-    // The keys of this kind's own data a translation may cover, declared one by one in its "ui.block" tag: nothing declared means nothing translatable, there being no discovery from the form type - a text field holding a css class has no business being offered for translation
+    // Translatable data keys declared in the "ui.block" tag only, as form types can't tell text from a css class
     /** @return list<string> */
     public function getTranslatable(string $kind): array
     {
@@ -109,7 +109,7 @@ class BlockRegistry
         ));
     }
 
-    // The repeated texts of this kind, declared as "cards[].title" beside the plain keys above: a block holds whole collections as json, and what is translated there is one field of one entry, named by its place ("cards.0.title")
+    // Repeated translatable texts declared as "cards[].title", addressed by position ("cards.0.title")
     /** @return array<string, list<string>> collection key => the fields of one entry a translation may cover */
     public function getTranslatableCollections(string $kind): array
     {
@@ -209,7 +209,7 @@ class BlockRegistry
         return !empty($this->get($kind)['mediaTypes']);
     }
 
-    // The "medias" field's help text - a kind-specific one when declared (e.g. "document_download"'s one-card-per-file behaviour), the generic one otherwise. Single source shared by BlockType and BlockFormController's AJAX-loaded preview, instead of each duplicating the same kind check.
+    // "medias" help text per kind or generic, shared by BlockType and the AJAX preview
     public function getMediaHelp(string $kind): string
     {
         $help = $this->get($kind)['mediaHelp'];
@@ -217,7 +217,7 @@ class BlockRegistry
         return '' !== $help ? $help : 'label.media_help';
     }
 
-    // True for kinds that can't be saved without at least one attached media (e.g. "banner_title", whose background image isn't optional decoration but the whole point of the block) - enforced by RequiredMediaValidator on the Block entity itself
+    // Kinds that need a media to be saved, such as "banner_title", enforced by RequiredMediaValidator
     public function isMediaRequired(string $kind): bool
     {
         return $this->get($kind)['mediaRequired'];
@@ -247,7 +247,7 @@ class BlockRegistry
         return $this->get($kind)['slotContext'];
     }
 
-    // The contexts a kind opted into, empty meaning "offered everywhere" - a non-empty list is what makes a kind reachable only inside a parent (a container's slots, a menu), which is what a listing of every kind has to say of one it can show nothing of on its own
+    // Contexts a kind opted into, empty meaning everywhere and otherwise only inside a parent
     /**
      * @return list<string>
      */
@@ -271,10 +271,10 @@ class BlockRegistry
             return false;
         }
 
-        // Any context a registered container builds its slots with, not just this bundle's own: a satellite bundle declaring a slot_context of its own (SiteBundle's "menu_slot") gets the same depth guard, without this registry ever having to know that context's name
+        // Matches any registered container's slot context, so satellite contexts get the same depth guard
         $isSlotContext = in_array($context, $this->slotContexts(), true);
 
-        // A menu joins them: its own kinds ("menu_link") only ever opt into the slot context of the container meant for them (SiteBundle's "menu_group"), so a generic container picked in a menu would be a group no link can be put into - the picker offers it, then refuses every drop, which is exactly what the editor cannot make sense of. Containers only, a menu otherwise taking any kind on purpose
+        // Menus count too, else a generic container would offer a group that refuses every link
         $isContainerOnlyOnOptIn = $isSlotContext || self::MENU_CONTEXT === $context;
 
         return !($isContainerOnlyOnOptIn && $config['container'] && !in_array($context, $config['contexts'], true));
@@ -290,7 +290,7 @@ class BlockRegistry
         )));
     }
 
-    // Result only depends on the static block registrations, cached per $context after its first call - excludes non-pickable kinds (singleton blocks with their own dedicated admin entry, e.g. SocialBundle's "social_links": offering them here would let editors create duplicate, independently-filled instances instead of reusing the single site-wide one found via BlockRepository::findOneByKind()), and kinds restricted to other contexts (e.g. SiteBundle's "menu_link", declared with contexts: ['menu'] so it doesn't leak into a Page's block picker). A kind declared with no contexts at all is available everywhere, and passing no $context here skips the contexts filter entirely - both keep existing callers (that don't pass $context yet) working unchanged.
+    // Cached per context; excludes singleton and other-context kinds, and no $context skips the filter
     public function groupedByCategory(?string $context = null): array
     {
         return $this->groupBy(
@@ -301,7 +301,7 @@ class BlockRegistry
         );
     }
 
-    // Same grouping/filtering as groupedByCategory(), but by originating bundle instead of functional category - used to build a showcase page per bundle (e.g. the ecosystem's own public block demo) instead of the kind-picker's functional grouping. Kinds with no derivable bundle group under ''.
+    // Like groupedByCategory() but by originating bundle, for showcase pages; unknown bundles under ''
     public function groupedByBundle(?string $context = null): array
     {
         return $this->groupBy(fn (string $kind, array $config) => $config['bundle'], $context, $this->groupedByBundleCache);
@@ -363,7 +363,7 @@ class BlockRegistry
         return false === $position ? count(self::CATEGORY_ORDER) : $position;
     }
 
-    // Builds the "kind" choice label: name, plus a short description in parentheses when declared. Kept as plain text (no markup) so the "kind" field's <optgroup> categories stay intact - EasyAdmin's ea-autocomplete widget only preserves grouping on a plain native <select>.
+    // "kind" label with plain-text description, so EasyAdmin's autocomplete keeps the <optgroup> grouping
     private function getChoiceLabel(string $kind): string
     {
         $label = $this->getLabel($kind);

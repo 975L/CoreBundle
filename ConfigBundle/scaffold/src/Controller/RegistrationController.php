@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
 
-// Registration itself ("register" Form/FormField, honeypot, rate-limiting, password hashing, verification email) is handled by the generic "form" Block/c975L\UiBundle\Controller\FormController + App\Service\RegisterFormAction, same mechanism as "contact" - this controller only keeps what a generic Form can't do: consuming the signed email-verification link.
+// Registration is handled by the generic form block and RegisterFormAction, this keeping only email verification
 class RegistrationController extends AbstractController
 {
     public function __construct(
@@ -27,7 +27,7 @@ class RegistrationController extends AbstractController
     )]
     public function verifyUserEmail(Request $request, TranslatorInterface $translator, UserRepository $userRepository): Response
     {
-        // Every outcome lands on the login form: the link is opened fresh with no Referer to return to, the visitor isn't authenticated yet, and logging in is where the whole flow was heading anyway. A route this scaffold owns itself, rather than a SiteBundle Page, is the only target that exists whether or not a site foundation sits on top of this bundle
+        // Every outcome lands on the login form, this own route being the only target without a site foundation
         $id = $request->query->get('id');
         if (null === $id) {
             return $this->redirectToRoute('app_login');

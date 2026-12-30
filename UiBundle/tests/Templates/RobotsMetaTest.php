@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// An error page rendered with the site's own layout used to inherit the "index, follow" default and invite search engines to index it - a 404 offering itself to the index is the opposite of what it should say. The expression is read out of layout.html.twig itself rather than restated here, so this checks the template that actually ships and not a copy of it
+// Error pages once inherited "index, follow", so a 404 was offered to search engines; checked in the shipped layout.html.twig
 class RobotsMetaTest extends TestCase
 {
     // The value part of the robots meta as the layout writes it, rendered on its own - the surrounding layout pulls in the whole application (assets, nonces, config), which this behaviour doesn't depend on

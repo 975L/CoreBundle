@@ -174,7 +174,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertDirectoryDoesNotExist($this->projectDir . '/existingFiles');
     }
 
-    // The warning a site got on every update for a template it redesigned once: the scaffold still ships the base recorded here, so there is nothing to carry over and nothing to say - and --force still takes it
+    // A redesigned template whose scaffold base is unchanged has nothing to report, though --force still takes it
     public function testInstallStaysSilentOnACustomizedFileTheScaffoldHasNotMovedFrom(): void
     {
         $this->addScaffoldBundle('site-bundle', ['templates/security/login.html.twig' => 'recorded-base']);
@@ -223,7 +223,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertDirectoryDoesNotExist($this->projectDir . '/existingFiles');
     }
 
-    // A site predating the manifest would otherwise be read as having customized every file it never touched: what is already identical to the source is recorded on the way past, so the next scaffold version refreshes it silently
+    // Files identical to the source are recorded on the way, so sites predating the manifest aren't seen as customized
     public function testInstallAdoptsAnUpToDateFileIntoTheManifest(): void
     {
         $this->addScaffoldBundle('site-bundle', ['src/Kernel.php' => 'same-content']);
@@ -247,7 +247,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertSame(hash('sha256', 'delivered-now'), $manifest['src/Kernel.php']);
     }
 
-    // acknowledge() walks the whole scaffold in dry run to find the divergences: a file simply behind, which that walk would have copied, must keep the base it really holds - recorded as up to date without being written, it would read as the site's own work forever after
+    // acknowledge() dry-runs the scaffold; a file merely behind must keep its real base, or it would read as customized
     public function testAcknowledgeLeavesTheBaseOfAFileItDidNotWriteAlone(): void
     {
         $this->addScaffoldBundle('site-bundle', ['src/Kernel.php' => 'new-scaffold', 'src/Foo.php' => 'upstream']);
@@ -386,7 +386,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertDirectoryDoesNotExist($this->projectDir . '/existingFiles');
     }
 
-    // Unlike src/templates/tests/translations, an existing "assets" file is never backed up/overwritten again once it's there, even if the bundle's own copy has since changed - it's the app's own editable file from the first install onward (e.g. a customized assets/styles/themes/site.css)
+    // Existing "assets" files are never backed up or overwritten, being the app's own editable files
     public function testInstallNeverOverwritesAnExistingAssetsFileEvenWhenContentDiffers(): void
     {
         $this->addScaffoldBundle('site-bundle', ['assets/styles/themes/site.css' => ':root { --radius-btn: 0; }']);
@@ -401,7 +401,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertDirectoryDoesNotExist($this->projectDir . '/existingFiles');
     }
 
-    // A migrated site still importing its theme by hand: the provider already contributes it, so the import now fetches a sheet the compiled stylesheet holds - the caller is warned about what is there, not reminded of what is missing
+    // A migrated site still importing its theme by hand is warned, since the provider already contributes it
     public function testThemeImportReminderWarnsAboutAStaleAppJsImport(): void
     {
         mkdir($this->projectDir . '/assets/styles/themes', 0775, true);
@@ -434,7 +434,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertStringContainsString('site.css', $reminder);
     }
 
-    // The line Symfony's own recipe writes into assets/app.js, which no site ever had a reason to question: the provider contributes assets/styles/*.css alongside the themes, so that import is stale too - and its cost is not one extra request but the whole entrypoint, AssetMapper addressing a CSS import map entry by a "data:application/javascript," URL the site's Content-Security-Policy blocks
+    // The recipe's assets/app.js CSS import is stale too and, as a data: URL blocked by the CSP, breaks the whole entrypoint
     public function testThemeImportReminderWarnsAboutTheRecipeAppCssImport(): void
     {
         mkdir($this->projectDir . '/assets/styles/themes', 0775, true);

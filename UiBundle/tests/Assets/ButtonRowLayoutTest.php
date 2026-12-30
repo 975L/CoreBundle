@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A link button centers itself with "margin: 0 auto", which is what a row of them has to undo: in a flex row auto margins absorb the free space instead, spreading the buttons across the whole width. Two rules hold that, and the second is the one that broke - stated next to the ink a link button restates in each of its states, the layout came back with a pseudo-class in its selector, outweighed what the row had said, and put a hovered button back where it sat before the row grouped them
+// A row undoes a link button's "margin: 0 auto", else auto margins spread the buttons; a state rule must not outweigh it and move a hovered button
 class ButtonRowLayoutTest extends TestCase
 {
     /**
@@ -79,11 +79,8 @@ class ButtonRowLayoutTest extends TestCase
         $this->assertTrue($found, sprintf('"%s" no longer centers a lone link button, this expectation is stale.', $file));
     }
 
-    /**
-     * The selector list and the body of every rule, the at-rule wrappers left out - what is read here sits inside them just the same.
-     *
-     * @return list<array{string, string}>
-     */
+    // The selector list and the body of every rule, the at-rule wrappers left out - what is read here sits inside them just the same.
+    /** @return list<array{string, string}> */
     private function rules(string $css): array
     {
         preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $matches, PREG_SET_ORDER);

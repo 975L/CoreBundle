@@ -10,9 +10,7 @@
 
 namespace c975L\UiBundle\Video;
 
-// The single place the ecosystem knows a video platform from: which urls belong to it, how its embed url is built, how its player is shaped and which origin a Content-Security-Policy has to allow for it
-// Adding a platform is adding a case here - nothing else in this bundle, and nothing at all in the bundles reading it (see GalleryBundle's GalleryMedia, which stores a case's value as its media type)
-// What is deliberately absent is a "paste any embed code" escape hatch: third-party HTML stored in the database is an XSS and a CSP hole, where an unknown url simply stays unresolved and is left untouched (see VideoExtension)
+// The single definition of video platforms (urls, embed url, player shape, CSP origin); no raw embed code is accepted, as it would be an XSS and CSP hole
 enum VideoPlatform: string
 {
     case Youtube = 'youtube';
@@ -20,8 +18,7 @@ enum VideoPlatform: string
     case Vimeo = 'vimeo';
     case Dailymotion = 'dailymotion';
 
-    // The url a player is actually loaded from, built from the id alone - so a platform changing its url scheme is one line here rather than a column to migrate everywhere it was stored
-    // Privacy-first where the platform offers it: YouTube plays on youtube-nocookie.com, Vimeo carries "dnt=1" (do not track). Neither is a substitute for consent, both players being third-party frames all the same (see the video-iframe Stimulus controller)
+    // Builds the player url from the id alone, in privacy mode where offered; consent is still required
     // #lizard forgives - Lizard parses no PHP enum: it reads every method below as part of this one, and reports the whole enum's length and complexity here
     public function embedUrl(string $id, array $carriedParams = []): string
     {
@@ -39,9 +36,7 @@ enum VideoPlatform: string
         return $url . (str_contains($url, '?') ? '&' : '?') . http_build_query($carriedParams);
     }
 
-    // The address the video is watched at on the platform itself, for whoever offers a way out of the page - a reader wanting the channel, the comments, or the full screen. Not the embed url: a player address pasted in a browser is a bare frame, and on YouTube it is the one page the platform refuses to open on its own
-    // The carried params are read here as well as by embedUrl(), and for the same reason: a playlist and an unlisted video are addressed by them rather than by their id, so dropping them would build a watch url the platform answers with an error page
-    // TikTok is the one platform whose own page needs the author handle, which the id alone does not carry - its legacy mobile permalink is the form that gets there without one, the platform redirecting it to the handle it knows
+    // Watch page url on the platform, not the embed url; carried params kept, and TikTok uses its legacy mobile permalink since the author handle is unknown
     public function watchUrl(string $id, array $carriedParams = []): string
     {
         $id = rawurlencode($id);
@@ -62,10 +57,7 @@ enum VideoPlatform: string
         };
     }
 
-    // The stills this platform serves for a video id, best first - whoever imports one takes the first that answers (see VideoPosterImporter)
-    // Only YouTube has an address a poster can be built from at all: TikTok, Vimeo and Dailymotion hand theirs out through an API call, which no url scheme can stand in for, so they resolve to no candidate rather than to a guessed one - same rule as urlPatterns(), where an undeclared platform is left alone instead of being pattern-matched
-    // i.ytimg.com rather than img.youtube.com: the same bytes without the redirect, and neither host sets a cookie - which is what makes importing one a plain file copy rather than a privacy decision
-    // "maxresdefault" (1280x720) is missing on plenty of videos, "hqdefault" (480x360) is always there but letterboxed for 16:9 content. No crop here: the bars fall outside an "object-fit: cover" tile, and cropping a still nobody has looked at yet would be guessing which bars are padding and which are the shot
+    // Candidate poster stills, best first; only YouTube has guessable urls (i.ytimg.com, cookie-free), "maxresdefault" often missing, "hqdefault" letterboxed
     public function posterUrls(string $id): array
     {
         return match ($this) {
@@ -77,8 +69,7 @@ enum VideoPlatform: string
         };
     }
 
-    // The few query parameters a player cannot play without, kept from the pasted url alongside the id: an unlisted Vimeo video is only reachable with its "h" access token, and a YouTube playlist is nothing but its "list" (the id being the literal "videoseries")
-    // A whitelist rather than the whole query string, so playback options and tracking parameters ("autoplay", "start", campaign tags) stay out of what gets stored (see UPGRADE.md)
+    // Only the query params a player needs are kept (Vimeo "h", YouTube "list"), so playback and tracking options are never stored (see UPGRADE.md)
     public function carriedParams(string $url): array
     {
         $whitelist = match ($this) {
@@ -100,7 +91,7 @@ enum VideoPlatform: string
         );
     }
 
-    // What a `frame-src` (and the `child-src` fallback, and a `Permissions-Policy` naming fullscreen) has to allow for this platform's player to render at all - a missing directive is an empty frame in production and nothing in development
+    // Origins for `frame-src` (and `child-src`, fullscreen `Permissions-Policy`) so the player renders; missing ones give an empty frame in production only
     public function cspOrigins(): array
     {
         return match ($this) {
@@ -121,8 +112,7 @@ enum VideoPlatform: string
         };
     }
 
-    // What an editor actually copies: the address bar of the page they were watching the video on, an embed url a platform handed them, or a share link. All of them carry the same id, which is the only thing worth storing
-    // An unrecognized url resolves to null rather than being guessed at - it is what keeps a platform nobody declared here from being framed on the strength of a pattern that happened to match
+    // Accepts address bar, embed or share urls, storing only the id; unrecognized urls resolve to null so undeclared platforms are never framed
     public static function resolve(?string $url): ?ResolvedVideo
     {
         if (null === $url || '' === trim($url)) {
@@ -156,7 +146,7 @@ enum VideoPlatform: string
         return array_column(self::cases(), 'value');
     }
 
-    // Ids are matched loosely on purpose ("[A-Za-z0-9_-]+" rather than YouTube's own 11 characters): a length is a platform's implementation detail, free to change, and an id that turns out to be wrong shows an error in the player rather than silently refusing a valid url at save time
+    // Ids are matched loosely since length is a platform detail; a wrong id errors in the player instead of rejecting a valid url on save
     private function urlPatterns(): array
     {
         return match ($this) {

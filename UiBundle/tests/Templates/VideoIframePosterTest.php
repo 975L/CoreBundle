@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// A poster is what turns the player into click-to-play, and the one thing the placeholder must not do while it waits for that click is reach the platform - the whole point of importing the still into the site's own files (see VideoPosterImporter)
+// A poster makes the player click-to-play, and the placeholder must not reach the platform while waiting (see VideoPosterImporter)
 class VideoIframePosterTest extends TestCase
 {
     private const string TEMPLATE = 'templates/components/Video/Iframe.html.twig';

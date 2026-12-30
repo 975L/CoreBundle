@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// Reordering an EasyAdmin index by dragging its rows is a browser gesture, so nothing here proves it works - what is locked is the contract the CRUD controllers of the other bundles write their row attributes against (see SiteBundle's collection_item_crud_index.html.twig and ShopBundle's product_crud_index.html.twig), which drifts silently, the repository having no browser to run the controller in
+// Index drag reordering cannot be tested here, so this locks the contract other bundles' CRUD controllers write their row attributes against
 class EaIndexSortTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/ea-index-sort.js';

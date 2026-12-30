@@ -16,7 +16,7 @@ use c975L\UiBundle\Service\PdfGenerator;
 use c975L\UiBundle\Service\WeasyPrintGenerator;
 use PHPUnit\Framework\TestCase;
 
-// Which engine draws a site's documents, decided from that site's own configuration - what lets one codebase deployed across a fleet render as well as each server allows, with nothing to wire site by site
+// The PDF engine is chosen from each site's config, so one codebase renders as well as each server allows
 class PdfGeneratorTest extends TestCase
 {
     // The default, and the whole reason the setting exists: the binary is asked, not the configuration

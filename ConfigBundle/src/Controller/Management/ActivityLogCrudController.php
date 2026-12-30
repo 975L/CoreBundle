@@ -31,7 +31,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Who did what and when in the back office. Read-only with no way to delete a row, an account's own traces being none of its business to erase: only the retention empties it (see ActivityLogCleanupCommand)
+// Read-only back office activity log with no row deletion, only retention emptying it
 class ActivityLogCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -65,7 +65,7 @@ class ActivityLogCrudController extends AbstractCrudController
             TextField::new('entityType')
                 ->setLabel(t('label.activity_log_entity_type', [], 'config')),
 
-            // The id as a fallback: an account is never named here, and an entity without __toString() has nothing else. Escaped as EasyAdmin prints whatever formatValue() returns as HTML, and a label can come from what a visitor typed
+            // Id fallback label, escaped since EasyAdmin prints formatValue() as HTML and labels may come from visitors
             TextField::new('label')
                 ->setLabel(t('label.activity_log_label', [], 'config'))
                 ->formatValue(static fn (?string $label, ActivityLog $log): string => htmlspecialchars($label ?? '#' . $log->getEntityId(), \ENT_NOQUOTES)),

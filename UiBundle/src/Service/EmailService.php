@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 
-// Generalizes what used to be c975L\ContactFormBundle\Service\EmailService (from/to/replyTo resolution with a ConfigService fallback, "receive a copy" support, debug preview for ROLE_SUPER_ADMIN) so any bundle can send an email from an EmailSendRequest - see SendEmailFormAction for the FormActionInterface provider built on top of this
+// Sends an EmailSendRequest for any bundle, with config fallbacks, receive-copy and a ROLE_SUPER_ADMIN debug preview
 class EmailService
 {
     // Where the previews wait for the page that shows them - a session attribute and not a flash, the layout rendering every flash it finds as an alert and an email being a whole html document
@@ -41,7 +41,7 @@ class EmailService
     ) {
     }
 
-    // Resolves an email+name pair: explicit value from the request if given, else the "$configKey"/"$configKey-name" ConfigService parameters, name itself falling back to the email if no "-name" parameter is seeded either
+    // Email and name from the request, else the "$configKey" and "$configKey-name" configs, name falling back to the email
     private function resolveAddress(?string $email, ?string $name, string $configKey): ?Address
     {
         $email ??= $this->configFallback($configKey);
@@ -75,7 +75,7 @@ class EmailService
         }
 
         if (null !== $request->text) {
-            // Kept as plain text, which reads the same in every client and survives one rendering no HTML, with its HTML twin in the site's layout when one is registered - every email the site sends carrying its branding, a system one included
+            // Plain text plus an HTML twin in the site layout when registered, so system emails carry branding too
             $email->text($request->text);
             $html = $this->emailLayoutRegistry->wrap($this->twig->render('@c975LUi/emails/text.html.twig', ['text' => $request->text]));
             if (null !== $html) {
@@ -98,7 +98,7 @@ class EmailService
             return;
         }
 
-        // Rendered here rather than left to the mailer, so the registry's layout can be wrapped around it - a bundle then ships the body of its email alone, and the branding stays wherever EmailLayoutProviderInterface is implemented (SiteBundle's when installed, none otherwise)
+        // Rendered here so the registry's layout can wrap the bundle's email body
         $body = $this->withPreface($this->twig->render($request->template, $request->context), $request->preface);
         $email->html($this->emailLayoutRegistry->wrap($body) ?? $body);
     }
@@ -119,7 +119,7 @@ class EmailService
         return $inserted . $html;
     }
 
-    // Builds the TemplatedEmail(s) for a request - the main one, plus a copy to $request->copyToEmail if set (its own Reply-To stripped, to avoid exposing the main recipient's address to the copy holder, and its Bcc too, the archive needing a single exemplary)
+    // Builds the email and optional copy, without Reply-To and Bcc to hide the recipient and archive once
     private function buildEmails(EmailSendRequest $request): array
     {
         $from = $this->resolveAddress($request->from, $request->fromName, 'email-from');
@@ -188,7 +188,7 @@ class EmailService
         return !\in_array(strtolower($name), self::RESERVED_HEADERS, true) && 1 !== preg_match('/[\r\n\0]/', $value);
     }
 
-    // Sends the email(s), or stashes a rendered preview instead if the current user is ROLE_SUPER_ADMIN and "email-debug" is on - never both. Returns false and stashes the exception message (see getLastError()) on failure
+    // Sends, or stashes a preview for ROLE_SUPER_ADMIN with "email-debug"; false and error message on failure
     public function send(EmailSendRequest $request): bool
     {
         $this->lastError = null;
@@ -197,7 +197,7 @@ class EmailService
         try {
             foreach ($this->buildEmails($request) as $email) {
                 if ($debug) {
-                    // A request built with "html" (see EmailSendRequest) has no template to re-render - its body is already the rendered result. A "text" one has no markup at all, so the preview shows it as it will be received, monospaced
+                    // "html" has no template to re-render, and "text" is previewed monospaced as received
                     $renderedEmail = match (true) {
                         null !== $email->getHtmlTemplate() => $this->twig->render($email->getHtmlTemplate(), $email->getContext()),
                         null !== $email->getHtmlBody() => (string) $email->getHtmlBody(),
@@ -223,7 +223,7 @@ class EmailService
         return $this->lastError;
     }
 
-    // Read here and nowhere else, so whichever page follows the send shows the preview (see the Email:DebugPreview component the layout renders) - and the session being part of the condition, an email with nowhere to leave one is sent for real rather than destroyed silently
+    // Preview goes to the session read by Email:DebugPreview; without a session the email is really sent
     private function isDebugPreviewing(): bool
     {
         return null !== $this->session()
@@ -244,11 +244,8 @@ class EmailService
         $session->set(self::DEBUG_PREVIEWS_KEY, $previews);
     }
 
-    /**
-     * Returns and clears the stashed debug previews, one per email that was rendered instead of sent.
-     *
-     * @return string[]
-     */
+    // Returns and clears the stashed debug previews, one per email that was rendered instead of sent.
+    /** @return string[] */
     public function consumeDebugPreviews(): array
     {
         $session = $this->session();
@@ -270,7 +267,7 @@ class EmailService
         return null !== $request && $request->hasSession() ? $request->getSession() : null;
     }
 
-    // The names of what travels with the message, never its bytes: the preview is rendered into the session, and a document of a few hundred kilobytes stashed there would be carried by every request until the next page reads it
+    // Attachment names only, as storing bytes in the session would weigh on every following request
     private function formatDebugAttachments(TemplatedEmail $email): string
     {
         $names = array_map(static fn ($attachment): string => (string) $attachment->getFilename(), $email->getAttachments());

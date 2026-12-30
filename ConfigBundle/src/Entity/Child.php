@@ -21,7 +21,7 @@ use Symfony\Component\Security\Core\User\UserInterface as SecurityUserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
-// The profile of a child under 15, created by a parent from their account (the consent the law asks for below that age): a pseudo and a password chosen by the parent to sign in alone, no email, nothing else known of them; it goes with its parent's account (onDelete CASCADE) unless another parent the first one invited follows it too, who then takes it over (see ChildRepository::handOver())
+// Parent-created profile under 15, no email, deleted with the parent unless another invited parent takes over
 #[ORM\Entity(repositoryClass: ChildRepository::class)]
 #[ORM\Table(name: 'site_child_profile')]
 #[UniqueEntity(fields: ['pseudo'], message: 'child.pseudo_taken')]
@@ -227,7 +227,7 @@ class Child implements SecurityUserInterface, PasswordAuthenticatedUserInterface
         return [self::ROLE];
     }
 
-    // A hash of the password's hash in the session only, so that a password changed by the parent signs the child out of their other devices; the parents are left out, the provider reloading the profile on each request
+    // Session stores a hash of the password hash so a parent's change signs the child out elsewhere, parents excluded
     /** @return array<string, mixed> */
     public function __serialize(): array
     {

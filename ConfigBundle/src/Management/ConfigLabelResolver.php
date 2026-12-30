@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Entity\Config;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The one place deciding what text a config's label shows. The c975L bundles ship a 'site_config' translation for each of their own slugs, but an app declaring its own configs in configs.json usually writes the label in clear - being private and monolingual, it has no reason to maintain an xlf. Without this, such a label reached the screen as the raw "label.xxx" key, while the description right next to it displayed fine, the template translating the stored text and falling back to it unchanged
+// Resolves config labels, falling back to app-written clear text instead of the raw "label.xxx" key
 class ConfigLabelResolver
 {
     public function __construct(

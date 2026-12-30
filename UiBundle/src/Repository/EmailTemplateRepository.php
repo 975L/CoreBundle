@@ -24,13 +24,7 @@ class EmailTemplateRepository extends ServiceEntityRepository
         parent::__construct($registry, EmailTemplate::class);
     }
 
-    /**
-     * The version of that e-mail to send to somebody being written to in that language.
-     *
-     * Three tries rather than one: the language asked for, the site's own, then whichever version exists. A
-     * customer who ordered in a language the shop has since stopped writing that e-mail in still gets the e-mail,
-     * in another language - which is worth more to them than the silence of a template nobody wrote.
-     */
+    // Email version in the requested language, else the site's, else any, better than sending nothing
     public function findForRendering(string $name, ?string $locale, string $defaultLocale): ?EmailTemplate
     {
         foreach (array_unique(array_filter([$locale, $defaultLocale])) as $wanted) {

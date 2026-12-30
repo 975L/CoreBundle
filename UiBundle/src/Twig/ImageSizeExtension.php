@@ -14,7 +14,7 @@ use c975L\UiBundle\Service\ImageDimensionsReader;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Attribute\AsTwigFunction;
 
-// The pixel size of an image served from public/, for a template drawing an <img> from a bare path with no Media to read it from - a book's cover, a serie's. Without width/height the browser cannot reserve the box, and the page shifts as each image lands
+// Pixel size of an image under public/ drawn without a Media, so the browser can reserve the box and the page does not shift
 class ImageSizeExtension
 {
     public function __construct(

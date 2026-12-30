@@ -48,7 +48,7 @@ class AgeWarningTest extends TestCase
         $this->assertSame([], $this->asked);
     }
 
-    // The call this component shipped with, and the one BookBundle and ShopBundle still make from their own release: <twig:c975LUi:Alert:AgeWarning/>, no attribute at all, must keep reading the sentence the site wrote - a site upgrading this bundle first would otherwise lose the mention with nothing saying so
+    // The attribute-less <twig:c975LUi:Alert:AgeWarning/> used by BookBundle and ShopBundle must keep showing the site's sentence
     public function testTheCallWithNoAgeAtAllStillReadsTheSentence(): void
     {
         $html = $this->render(null, null, 'Public majeur et averti.', omitAge: true);
@@ -64,7 +64,7 @@ class AgeWarningTest extends TestCase
         $this->assertSame('', trim($this->render('3-6', null, '')));
     }
 
-    // The bare environment the component renderer would otherwise bring: the "props" tag, the "attributes" it empties, and the config() function this fragment reads its sentence from. The nested <twig:...> call is left as text, which is exactly what the first test reads it as
+    // Provides the bare environment pieces: "props", "attributes" and config(); nested <twig:...> stays text, which the first test relies on
     private function render(?string $age, ?string $locale, ?string $sentence, bool $omitAge = false): string
     {
         $this->asked = [];
@@ -83,7 +83,7 @@ class AgeWarningTest extends TestCase
             'attributes' => new ComponentAttributes([], $twig->getRuntime(EscaperRuntime::class)),
         ];
 
-        // Not passed and passed empty are two different calls, and the component tells them apart: an attribute the caller never wrote is absent from the context, where an empty one is a key holding '' (see ComponentRenderer, which spreads the input props into the variables)
+        // An unwritten attribute is absent from context while an empty one is '', and the component tells them apart
         if (!$omitAge) {
             $context['age'] = $age;
         }

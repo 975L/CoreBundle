@@ -14,10 +14,8 @@ use Doctrine\DBAL\Connection;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
 
+// Builds the SQL export of site_config, leaving restricted rows out below ROLE_SUPER_ADMIN
 /**
- * Builds the SQL export of site_config, shared by ConfigCrudController::exportSql and ConfigShortcutController.
- * Restricted rows (backup DB credentials, payment API keys...) are excluded below ROLE_SUPER_ADMIN, same restriction as ConfigCrudController::fetchExportRows().
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -30,9 +28,7 @@ class ConfigSqlExporter
     ) {
     }
 
-    // Non-sensitive rows upsert, sensitive ones INSERT IGNORE so production values survive
-    // $withSensitiveValues upserts those too, only readable on a target sharing the same vault key
-    // An empty sensitive row keeps its INSERT IGNORE, an upsert wiping the secret filled on the target
+    // Non-sensitive rows upsert, sensitive ones INSERT IGNORE to keep production values, unless $withSensitiveValues (same vault key) and non-empty
     public function export(bool $withSensitiveValues = false): Response
     {
         $sql = 'SELECT `label`, `slug`, `is_sensitive`, `is_restricted`, `value`, `kind`, `choices`, `group`, `description`, `severity`, `creation`, `modification` '

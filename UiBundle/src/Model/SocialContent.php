@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Model;
 
-// One content a SocialContentSourceInterface hands over for publication. The image comes both ways because the networks differ: Bluesky wants its bytes uploaded (imagePath, read from disk rather than the site fetching itself), Meta wants a public url it downloads on its own (imageUrl)
+// Content to publish, with both imagePath for Bluesky's byte upload and imageUrl for Meta to download
 final class SocialContent
 {
     /**

@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Fetches robots.txt/sitemap-site.xml's own content for SeoFilesHealthCheckProvider - a plain GET (not HEAD), since both need their body inspected (robots.txt for a blanket "Disallow: /", the sitemap for well-formed XML), not just a status code
+// Plain GET of robots.txt and sitemap-site.xml, since both bodies must be inspected (blanket "Disallow: /", well-formed XML)
 class SeoFilesClient
 {
     public function __construct(
@@ -34,7 +34,7 @@ class SeoFilesClient
         ];
     }
 
-    // When the file itself was last written, read off the Last-Modified header the web server sends for a static file - null when the header is absent (a sitemap served by a controller rather than written to disk) or unparsable, which says nothing about its freshness rather than saying it is stale. strtotime() rather than a single format, since the three date shapes HTTP allows are all legal here
+    // File's Last-Modified date, null if absent (served by a controller) or unparsable; strtotime() accepts all three HTTP date formats
     private function readLastModified(ResponseInterface $response): ?\DateTimeImmutable
     {
         $header = $response->getHeaders(false)['last-modified'][0] ?? null;

@@ -18,7 +18,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The slider's zoom hands each image to Image:Zoom, naming the "-highres.webp" of a multi-size media and the stored file of any other one - the nested component is left as text here, so the tag and its attributes are what is read
+// Slider zoom passes "-highres.webp" for multi-size media, else the stored file; the nested component is read as tag and attributes
 class SliderZoomTest extends TestCase
 {
     public function testWithoutZoomNoImageIsWrapped(): void

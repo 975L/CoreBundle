@@ -16,12 +16,12 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// The singular of CollectionType: one item of a source instead of a listing of them - a book put forward on a home page, the latest release of a series. Nothing is entered here either, the item being picked out of the source rather than written down, which is what keeps the page in step with the entities behind it
+// One item of a source instead of a listing, picked rather than entered so the page stays in step with entities
 class CollectionEntryType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
-    // Which of a source's items the block shows. "first" and "last" read the source's own order - a source ordering by date puts its latest at one end - where "slug" names one item and holds whatever that source may reorder afterwards
+    // Item shown: "first" and "last" follow the source's order, "slug" holds one item whatever the reordering
     public const PICKS = ['first', 'last', 'slug'];
 
     public function __construct(

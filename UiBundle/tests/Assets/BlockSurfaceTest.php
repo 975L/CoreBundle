@@ -15,7 +15,7 @@ use c975L\UiBundle\Form\BlockShadowChoiceType;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The corners and the shadow an editor picks per block. Each step only points --block-radius / --block-shadow at its own token and paints nothing itself, the two kinds reading those through a default of their own - so a step that never reaches a rule is a stored value shaping nothing, and a kind that stopped reading the token is a field the back-office offers and the page ignores.
+// Corner and shadow steps only set --block-radius / --block-shadow to tokens; a step without a rule, or a kind ignoring the token, does nothing
 class BlockSurfaceTest extends TestCase
 {
     /**
@@ -80,7 +80,7 @@ class BlockSurfaceTest extends TestCase
         );
     }
 
-    // The band curves one pixel inside the card's own corner, whichever step was picked: matching the outer value rounds it more than the corner containing it, and the card's background shows through as a white sliver
+    // The band curves one pixel inside the card corner, else it rounds more than its container and leaves a white sliver
     #[DataProvider('stylesheetProvider')]
     public function testTheHeaderBandFollowsTheCardsOwnCorner(string $file): void
     {
@@ -91,7 +91,7 @@ class BlockSurfaceTest extends TestCase
         );
     }
 
-    // A card is a flat panel until a step is picked, hence no box-shadow on the bare ".card" - and the step is stated on two classes so it beats SiteBundle's ".box-shadow" utility whatever order the two sheets are concatenated in
+    // Cards are flat until a step is picked, so no box-shadow on bare ".card"; the step uses two classes to beat SiteBundle's ".box-shadow" in any order
     #[DataProvider('stylesheetProvider')]
     public function testACardCarriesNoShadowUntilAStepIsPicked(string $file): void
     {
@@ -120,7 +120,7 @@ class BlockSurfaceTest extends TestCase
         );
     }
 
-    // Normalized so the same assertions hold whatever the compiler wrapped. Collapsed rather than stripped: the spaces around the minus of a "calc()" are part of the expression, so the declarations asserted below have to be read with their own spacing intact
+    // Whitespace is collapsed, not stripped, since spaces around the minus in "calc()" are part of the expression
     private function normalize(string $file): string
     {
         $css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents($this->path('public/css/' . $file)));

@@ -15,7 +15,7 @@ use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\TwigFunction;
 
-// What an url says of itself only fills a silence: an entity always speaks first, and the order the layout resolves the three in is the whole behaviour. The preamble is read out of layout.html.twig itself rather than restated here, so this checks the template that actually ships
+// Url metadata only fills gaps, the entity speaking first; read from the shipped layout.html.twig preamble
 class UrlMetadataFallbackTest extends TestCase
 {
     public function testTheRowStatesTheTitleNoEntityCarries(): void

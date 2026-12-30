@@ -15,7 +15,7 @@ use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// The two checks a tool runs as its back office screen does: the role the screen asks, named by its config entry, and the entity's own constraints before a flush, each refusal shown to the agent as a tool error
+// The two checks a tool runs as its back office screen does, the screen's configured role and the entity constraints, refusals shown as tool errors
 class McpGuard
 {
     public function __construct(

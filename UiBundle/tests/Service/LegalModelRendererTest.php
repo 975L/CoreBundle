@@ -240,7 +240,7 @@ class LegalModelRendererTest extends TestCase
         $this->assertGreaterThan(strpos($html, 'Body A'), strpos($html, '<h3>Sub</h3>'));
     }
 
-    // A bundle update adding a section to an already-reordered scope leaves that one un-positioned. It used to be ranked above every stored position and pushed to the end of the document, while the customization screen went on listing it where the bundle put it - the two now read the same scale (see LegalModelCustomizer::ordered())
+    // A newly added section once went to the document end while the customizer listed it elsewhere; both now use LegalModelCustomizer::ordered()
     public function testAnUnpositionedUnitKeepsItsNaturalPlaceAmongPinnedSiblings(): void
     {
         $html = $this->renderer()->render(self::MODEL, null, ['positions' => ['one' => 0, 'two' => 1]], 'fr');

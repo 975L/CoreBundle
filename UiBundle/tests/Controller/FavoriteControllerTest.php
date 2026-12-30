@@ -23,7 +23,7 @@ use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Twig\Environment;
 
-// The routes take no csrf token, so what stands in its place is checked here: a json body (which sends a cross-origin caller through a preflight nothing answers) and an origin that is this site's own. Neither may make the server open a session - a Set-Cookie would be kept by the shared cache the page carrying the heart sits in
+// No csrf token: checks a json body (forcing cross-origin preflight) and own origin, never opening a session a shared cache would keep
 #[AllowMockObjectsWithoutExpectations]
 class FavoriteControllerTest extends TestCase
 {

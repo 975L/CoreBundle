@@ -14,7 +14,7 @@ use c975L\ConfigBundle\EventSubscriber\CspNonceCookieSubscriber;
 use Nelmio\SecurityBundle\ContentSecurityPolicy\NonceGeneratorInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// NelmioSecurityBundle's default generator returns a fresh random nonce per request, but Turbo Drive/Frames/Streams re-merge and re-execute <script> tags from fetched HTML into the already-loaded document without a real navigation, so a per-request nonce mismatches the CSP header the browser already enforces and every re-executed script gets blocked - the nonce is kept stable for the whole visit, same fix as turbo-rails documents. Held in a signed cookie rather than in the session, which cost a connection to its store on every request of every anonymous visitor, ~1400 rows a day on a site nobody logs into
+// Keeps the CSP nonce stable per visit since Turbo re-executes scripts without navigation; held in a signed cookie, as sessions cost too many rows
 class CookieNonceGenerator implements NonceGeneratorInterface
 {
     public function __construct(
@@ -26,7 +26,7 @@ class CookieNonceGenerator implements NonceGeneratorInterface
     {
         $request = $this->requestStack->getCurrentRequest();
 
-        // Nothing to hold a nonce in a console or worker context, and an error page is never part of a Turbo visit so it needs no stable one - it also must set no cookie, a crawler hitting dead urls being exactly what should leave nothing behind
+        // No nonce in console or worker contexts, and an error page needs no stable one and must set no cookie, as crawlers on dead urls should leave nothing
         if (null === $request || $request->attributes->has('exception')) {
             return bin2hex(random_bytes(16));
         }

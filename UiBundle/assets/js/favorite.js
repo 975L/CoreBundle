@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { read, write, newToken } from "./favorite-store.js";
 
-// The heart on a product, a book, a photo. The page carrying it is cached and shared between visitors, so nothing about this visitor's own list is printed in its html: it is read from their own browser here, and corrected by the answer to their next click
+// Favorite heart on cached shared pages: state is read from the visitor's browser and corrected by the next click's answer
 export default class extends Controller {
     static targets = ["button", "status"];
 
@@ -40,7 +40,7 @@ export default class extends Controller {
         // The token is minted here, on the click, and not before
         store.token = store.token || newToken();
 
-        // Raised only once what precedes it has succeeded, and lowered by the finally below: a browser refusing to mint a token (crypto.randomUUID() needs a secure context) would otherwise leave the flag up and the heart dead for the rest of the page
+        // Raised only after prior steps succeed and lowered in finally, else a failed crypto.randomUUID() (needs secure context) kills the heart
         this.sending = true;
 
         let answer;
@@ -57,7 +57,7 @@ export default class extends Controller {
             }
             answer = await response.json();
         } catch (error) {
-            // Same reading as the rating widget's, and written to the same kind of element: the button carries no visible text and is in no live region, so an "aria-label" changed on it is neither seen nor announced - and it would take the button's own name until the next successful toggle. The route is rate limited per address (see FavoriteController), and a visitor putting a whole catalog aside reaches that ceiling in the ordinary course of browsing. The status is the message thrown just above, and a network failure throws something else entirely - hence the strict compare
+            // Messages go in their own element, not "aria-label", as in the rating widget; rate limit 429 is matched strictly, unlike network errors
             this.statusTarget.textContent = "429" === error.message ? this.throttledLabelValue : this.errorLabelValue;
 
             return;

@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -19,7 +19,7 @@ use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Reads who signed in from the id_token a mobile app was handed by Google or Apple. Unlike the web sign-in, the token comes from the phone and not from the provider: nothing in it is believed before its signature, its issuer, its audience, its age and the nonce this site gave are all right (OpenID Connect Core, 3.1.3.7)
+// Reads who signed in from a phone's Google or Apple id_token, trusting nothing before signature, issuer, audience, age and nonce are verified
 class NativeIdentityVerifier
 {
     private const string NONCE = 'native_nonce';

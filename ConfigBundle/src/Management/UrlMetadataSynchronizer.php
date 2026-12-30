@@ -14,8 +14,7 @@ use c975L\ConfigBundle\Entity\UrlMetadata;
 use c975L\ConfigBundle\Repository\UrlMetadataRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Creates an empty row for every path a bundle declares and that has none yet (see UrlMetadataProviderInterface), so nobody ever types a path by hand in the back office - a slash apart, a hand-typed one would silently describe an url that does not exist.
-// Creates only: a row already written is left untouched, and a row whose path is no longer declared is reported rather than deleted. An url can disappear from a listing for a release and come back, and the sentence written for it is work no synchronisation may throw away - it is removed by hand, from the screen
+// Creates an empty row per declared path lacking one; existing rows are untouched and undeclared ones reported, never deleted, as their text must be kept
 class UrlMetadataSynchronizer
 {
     public function __construct(

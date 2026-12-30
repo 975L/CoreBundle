@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Hands back what an url says of itself when no entity carries it (see UrlMetadata). Read by the layouts through the "url_metadata" Twig function, and by whatever else needs the same text - a SitemapProviderInterface declaring a listing, say, which then states in llms.txt exactly what the page states in its meta. Only the path => id map is cached, under CACHE_TAG (cleared by CacheTagListener): an url without a row - most of them - costs no query at all, one with a row costs a lookup by primary key, and the entity comes back live with its ogImage rather than as a ghost unserialized from the pool
+// Url metadata for urls with no entity, caching only the path => id map so missing rows cost no query and entities come back live
 class UrlMetadataResolver
 {
     // The tag a {% cache %} fragment printing url_metadata() carries, so an edited row reaches it
@@ -66,7 +66,7 @@ class UrlMetadataResolver
             return $this->ids;
         }
 
-        // The table is created by the app, not by a migration this bundle ships (same as site_redirect), so it may legitimately not exist yet on a site that has not run doctrine:migrations:migrate since the update. A missing description is worth a health check row, never a 500 on every page of the site - and the empty answer is not cached, so the migration is seen on the next request
+        // The app creates the table, so it may not exist yet; the empty answer is not cached so the migration is seen next request
         try {
             $this->ids = $this->cache->get(self::CACHE_KEY, function (ItemInterface $item): array {
                 $item->tag(self::CACHE_TAG);

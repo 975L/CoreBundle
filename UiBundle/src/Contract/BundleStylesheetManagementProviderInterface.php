@@ -12,12 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 interface BundleStylesheetManagementProviderInterface
 {
-    /**
-     * Returns the list of CSS stylesheets to inject in the EasyAdmin management dashboard.
-     * Use relative public paths (e.g. "bundles/c975lui/css/management.min.css")
-     * or absolute URLs for CDN resources (e.g. "https://...").
-     *
-     * @return string[]
-     */
+    // CSS stylesheets for the admin dashboard, as relative public paths or absolute CDN URLs
+    /** @return string[] */
     public function getManagementStylesheets(): array;
 }

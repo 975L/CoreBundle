@@ -6,7 +6,7 @@ use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 use Symfony\Component\Routing\Matcher\UrlMatcher;
 use Symfony\Component\Routing\RequestContext;
 
-// The management interface is assembled at runtime from every installed c975L bundle: menu entries, essential actions, shortcuts, the guided tour and the guided projects are all contributed by providers, and no single bundle sees the whole. Each bundle checks its own providers in isolation (see ConfigBundle's ManagementTargetsTest); only the site running them together can tell whether the assembled dashboard actually answers. This walks it the way an admin would, following every link it renders - so a bundle upgrade that breaks a screen fails here rather than in front of the user.
+// Walks the assembled dashboard like an admin, following every link, since only the site runs all bundles together
 class ManagementSmokeTest extends FunctionalTestCase
 {
     // Never guessed as a literal: a site is free to mount the dashboard elsewhere, and every path below is compared against this one
@@ -32,7 +32,7 @@ class ManagementSmokeTest extends FunctionalTestCase
         $this->assertResponseIsSuccessful();
     }
 
-    // Every menu entry, essential action and GET shortcut the dashboard renders, followed one by one - this is what catches a renamed route or a template broken by a bundle upgrade, whichever bundle contributed it
+    // Follows every menu entry, essential action and GET shortcut to catch routes or templates broken by upgrades
     public function testEveryLinkTheDashboardRendersAnswers(): void
     {
         $client = $this->createAuthenticatedClient(['ROLE_SUPER_ADMIN']);

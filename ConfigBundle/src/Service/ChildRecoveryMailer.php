@@ -21,7 +21,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A child who lost their pseudo or their password: the pseudos of the profiles a parent follows, mailed to that parent with the way to the screen giving a new password. The password itself is hashed, so nobody can be told it
+// Mails a parent the pseudos of the profiles they follow with a reset link; hashed passwords cannot be told
 class ChildRecoveryMailer
 {
     use EnabledAccountTrait;
@@ -62,11 +62,12 @@ class ChildRecoveryMailer
             return;
         }
 
+        // To the address the account holds, never the one typed: an accent-insensitive collation finds an account from a look-alike address
         $this->emailService->send(new EmailSendRequest(
             subject: $this->translator->trans('label.child_recovery_subject', ['%site%' => (string) $this->configService->get('site-name')], 'config', $locale),
             context: [],
             html: $html,
-            to: $email,
+            to: $parent->getUserIdentifier(),
             wrapLayout: false,
         ));
     }

@@ -133,7 +133,7 @@ class FormFieldTypeTest extends TestCase
         $this->assertSame(FormField::TYPES, array_values(FormFieldType::typeChoices()));
     }
 
-    // Used by FormFieldTemplateCrudController's EasyAdmin ChoiceField via setTranslatableChoices() - its plain-string choices (typeChoices()) don't translate there since EasyAdmin's own CRUD-level domain isn't "ui" the way this form's own translation_domain is (see configureOptions())
+    // For FormFieldTemplateCrudController's setTranslatableChoices(), since EasyAdmin's CRUD domain is not "ui" and typeChoices() would not translate
     public function testTranslatableTypeChoicesCoversTheSameTypesAsTypeChoices(): void
     {
         $translatable = FormFieldType::translatableTypeChoices();

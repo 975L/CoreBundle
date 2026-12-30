@@ -28,7 +28,7 @@ class HeadlessChromeTest extends TestCase
         }
     }
 
-    // A launch timing out between its connection and its browser, the very one that left chrome-php's shutdown kill calling sendCloseMessage() on null. Launched again until it does: chrome-php reads the socket once before checking its timeout, so a loaded machine where Chrome has already answered lets a launch through even at 0 ms
+    // A launch timeout once left chrome-php's kill calling sendCloseMessage() on null; relaunched until reproduced, since 0 ms may still pass
     public function testALaunchTimingOutLeavesTheProcessExitingCleanly(): void
     {
         [$code, $output] = $this->runChild("\$caught = 'never timed out';\nfor (\$attempt = 0; \$attempt < 10; ++\$attempt) {\n    try {\n        HeadlessChrome::launch('" . self::CHROME . "', ['headless' => true, 'noSandbox' => true, 'sendSyncDefaultTimeout' => 0]);\n    } catch (\\Exception \$exception) {\n        \$caught = 'caught ' . \$exception::class;\n        break;\n    }\n}\necho \$caught;");
@@ -38,7 +38,7 @@ class HeadlessChromeTest extends TestCase
         $this->assertSame(0, $code, $output);
     }
 
-    // A browser launched and never closed, taken down with the process, launched once more if the first start times out as JsCase does: the CI replay runs each PHP version's suite at once, and a cold Chrome under that load has been seen missing chrome-php's 30 s startup window
+    // A browser never closed, relaunched once if start times out, as cold Chrome under parallel CI suites can miss chrome-php's 30 s
     public function testALaunchedBrowserIsKilledWithTheProcess(): void
     {
         $launch = "HeadlessChrome::launch('" . self::CHROME . "', ['headless' => true, 'noSandbox' => true, 'customFlags' => ['--disable-dev-shm-usage']])";

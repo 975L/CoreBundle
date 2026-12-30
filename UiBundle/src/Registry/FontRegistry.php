@@ -22,7 +22,7 @@ class FontRegistry
         $this->providers[] = $provider;
     }
 
-    // Every provider contributes - font families add up, an app declaring its own @font-face ones next to the uploaded families of FontService. An empty array means none is installed, so the caller falls back
+    // Font families from every provider, an empty array making the caller fall back
     public function getFonts(): array
     {
         $fonts = [];

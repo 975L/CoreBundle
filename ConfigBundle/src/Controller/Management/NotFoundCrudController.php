@@ -29,7 +29,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The broken links the site was actually asked for, listed so each one can be answered with a redirect. Read-only by nature: nobody writes a 404, the requests do (see NotFoundSubscriber), and the two things to do with a row are to redirect its path or to dismiss it
+// Broken links actually requested, read-only, each to be answered with a redirect or dismissed
 class NotFoundCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -107,7 +107,7 @@ class NotFoundCrudController extends AbstractCrudController
         ;
     }
 
-    // Internal is what tells the site's own broken links from the stale ones other sites publish, and they are not fixed the same way - the first by editing the page carrying the link, the second by a redirect
+    // Internal tells the site's own broken links, fixed by editing the page, from others' ones needing a redirect
     #[\Override]
     public function configureFilters(Filters $filters): Filters
     {

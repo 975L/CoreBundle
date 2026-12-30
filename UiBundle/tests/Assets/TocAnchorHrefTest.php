@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A bare fragment is what a summary entry links to - it used to have to name the page first, the layout writing a <base href="…/"> a fragment resolved against, which sent every entry to the home page. The base went with the merge into this bundle's layout in 08/2026
+// Summary entries use bare fragments, which work since the <base href> that sent them home was removed in 08/2026
 class TocAnchorHrefTest extends TestCase
 {
     public function testAnEntryLinksToItsFragmentAlone(): void

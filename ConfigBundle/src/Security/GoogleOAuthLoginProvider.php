@@ -16,9 +16,7 @@ use c975L\ConfigBundle\Service\MobileApp;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// "Sign in with Google", the only provider this bundle ships - the first one worth having, most visitors holding a Google account already.
-//
-// Its credentials are the site's own (see the "login-google-oauth-*" configs and the "connecter-google" procedure): one Google project per site, so the consent screen carries the site's name rather than the agency's.
+// "Sign in with Google", the only provider shipped, using the site's own "login-google-oauth-*" credentials so the consent screen shows its name
 class GoogleOAuthLoginProvider implements NativeLoginProviderInterface
 {
     use OAuthCredentialTrait;
@@ -31,7 +29,7 @@ class GoogleOAuthLoginProvider implements NativeLoginProviderInterface
 
     public const string KEYS_ENDPOINT = 'https://www.googleapis.com/oauth2/v3/certs';
 
-    // "openid email" and nothing else: both are non-sensitive scopes, which Google publishes without any review - asking for a name or a picture on top would buy a verification dossier for data a login doesn't need
+    // Only "openid email", non-sensitive scopes Google publishes without review, as name or picture would require a verification dossier
     public const string SCOPE = 'openid email';
 
     // The logger is optional: an app without Monolog leaves it null and everything else works the same, only the refusals go unrecorded

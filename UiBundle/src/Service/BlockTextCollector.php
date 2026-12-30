@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\Translation;
 use c975L\UiBundle\Registry\BlockRegistry;
 
-// The translatable texts of a set of blocks, slots and medias included, for whichever bundle owns them - a page, a menu - to hand them to "c975l:translate:content" (see TranslatableTextProviderInterface)
+// Translatable texts of blocks, slots and media, for their owner to pass to "c975l:translate:content"
 class BlockTextCollector
 {
     public function __construct(
@@ -73,7 +73,7 @@ class BlockTextCollector
                 }
             }
 
-            // A grid's cards carry their title and their text on the media rather than in the block's data, and the pass would otherwise leave every card of a translated page in the writing language (see MediaTranslator)
+            // Includes card titles and texts stored on media, else translated pages keep them in the writing language
             foreach ($block->getMedias() as $media) {
                 $mediaId = $media->getId();
                 if (null === $mediaId) {

@@ -15,7 +15,7 @@ use c975L\UiBundle\Video\VideoPlatform;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// The day a video went online on its platform, which a VideoObject cannot be published without and which no embed url carries. Asked once, stored in the block (see VideoUploadDatesCommand), never on a page render
+// Platform upload date needed by VideoObject, fetched once and stored, never at render
 class VideoUploadDateFetcher
 {
     public function __construct(private readonly HttpClientInterface $httpClient)
@@ -49,7 +49,7 @@ class VideoUploadDateFetcher
         };
     }
 
-    // YouTube's oEmbed gives no date and its API wants a key: the watch page states it in its own structured data. The consent cookie keeps a European server from being served the consent wall instead of the page
+    // Reads YouTube's date from the watch page, with a consent cookie to skip the European consent wall
     private function youtube(ResolvedVideo $video): ?string
     {
         $html = $this->httpClient->request('GET', sprintf('https://www.youtube.com/watch?v=%s', $video->id), [

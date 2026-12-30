@@ -13,8 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Controller\Management\UrlMetadataCrudController;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 
-// The "Social" section, and this bundle's own contribution to it. A second provider rather than a second section on MenuProvider: the interface gives one section per provider, and several providers sharing one is how the section is assembled anyway - four of them already share "Gestion".
-// The section is declared here and not only by SocialBundle, so it exists on an app that does not have it: what an url says of itself is its summary for the social networks and its share image, and it would have nowhere to be listed on a site running Config+Ui alone. Its label is shipped in this bundle's own "social" catalogue for that very case, SocialBundle's merging with it when installed.
+// The "Social" section and this bundle's part of it, declared here too, with its own "social" catalogue, so it exists on an app without SocialBundle
 class SocialMenuProvider implements MenuProviderInterface
 {
     public function __construct(

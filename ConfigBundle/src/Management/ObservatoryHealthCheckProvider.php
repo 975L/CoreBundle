@@ -17,7 +17,7 @@ use c975L\ConfigBundle\Service\ObservatoryClient;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The grade an independent third party, Mozilla's HTTP Observatory, gives to the site's security configuration, and whether it dropped since the last run. One call per site, SecurityHeadersHealthCheckProvider saying more often which header is missing
+// Mozilla HTTP Observatory grade and whether it dropped, one call per site
 #[AsHealthCheck(AsHealthCheck::FREQUENCY_MONTHLY)]
 class ObservatoryHealthCheckProvider implements HealthCheckProviderInterface
 {

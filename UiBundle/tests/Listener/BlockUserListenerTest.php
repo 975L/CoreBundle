@@ -23,7 +23,7 @@ use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// The listener assigns whatever implements c975L\ConfigBundle\Contract\UserInterface, not the application's App\Entity\User directly, so a plain stub of that interface covers the "somebody is logged in" branches without the app being there
+// The listener assigns any c975L UserInterface, so a stub of it covers logged-in branches without the app
 class BlockUserListenerTest extends TestCase
 {
     private function createPersistArgs(object $entity): PrePersistEventArgs
@@ -91,7 +91,7 @@ class BlockUserListenerTest extends TestCase
         $this->assertSame($user, $media->getUser());
     }
 
-    // Regression guard: prePersist used to skip assignment entirely when the entity already had a user (e.g. explicitly set by an import/fixture loader before persist()) - it no longer does, by design (see the class comment: $user always reflects the last editor, not just the creator)
+    // Regression: prePersist used to skip entities already holding a user; by design $user is now always the last editor
     public function testPrePersistOverwritesAnAlreadyAssignedUser(): void
     {
         $newUser = $this->createUserStub();
@@ -149,7 +149,7 @@ class BlockUserListenerTest extends TestCase
         $this->assertNull($block->getUser());
     }
 
-    // Somebody logged in: the entity's user is overwritten (even if it already had one - same "last editor, not just creator" intent as prePersist) and the changeset is recomputed so Doctrine actually includes "user" in the SQL UPDATE, even when it's the only field that changed
+    // Logged in: the user is overwritten and the changeset recomputed so "user" is in the UPDATE even when nothing else changed
     public function testPreUpdateAssignsTheLoggedInUserAndRecomputesTheChangeSet(): void
     {
         $newUser = $this->createUserStub();

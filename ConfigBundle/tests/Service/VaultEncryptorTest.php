@@ -62,10 +62,10 @@ class VaultEncryptorTest extends TestCase
         $this->assertSame('pre-migration-plaintext', $encryptor->decrypt('pre-migration-plaintext'));
     }
 
-    // The value below is "sk_live_secret_value" encrypted with "another-key", picked among 158 tries for the one property that makes it a fixture: decrypted with the key under test, it satisfies the PKCS#7 padding openssl checks, so CBC hands back garbage instead of failing
+    // A fixture encrypted with "another-key", picked so the key under test passes padding and CBC returns garbage
     private const string PAYLOAD_PASSING_THE_PADDING_UNDER_ANOTHER_KEY = 'C975L:Kj3nknnmY7XPzEAnTH+843u/nRSGns9AxYPdINABf/TibAvRqW65YRocirDLhIKH';
 
-    // Two values as the aes-256-cbc this class no longer writes stored them, under the key every test here uses. Captured from that version rather than rebuilt, so what they prove is that a site's existing rows keep opening, not that two implementations agree
+    // Two values captured from the old aes-256-cbc, proving existing rows keep opening
     private const string LEGACY_PAYLOAD = 'C975L:2w9FrnRq99FtTi9eKuCCLOZ6aWWRiCK0FVqd2zyk9WYR9o7sgHCO8yp+tFVZ1YNv';
 
     private const string LEGACY_PAYLOAD_PLAIN = 'sk_live_secret_value';
@@ -74,7 +74,7 @@ class VaultEncryptorTest extends TestCase
 
     private const string LEGACY_PAYLOAD_OUTSIDE_ASCII_PLAIN = "Clé d'API avec accents €";
 
-    // The one case CBC cannot report on its own: nothing authenticates the ciphertext, so a wrong key is caught by the padding alone, which random bytes pass once in 256. Left there, those bytes are written over the encrypted value as the setting itself and its sensitive flag falls with them - a secret lost to a restored backup or a recreated .env.local. Being text is what a config value can be held to instead, and garbage never is
+    // A wrong CBC key passes padding once in 256, so non-text results are rejected before overwriting and losing a secret
     public function testDecryptWithAWrongKeyThrowsEvenWhenThePaddingHappensToPass(): void
     {
         $encryptor = new VaultEncryptor('a-test-vault-key');
@@ -85,7 +85,7 @@ class VaultEncryptorTest extends TestCase
         $encryptor->decrypt(self::PAYLOAD_PASSING_THE_PADDING_UNDER_ANOTHER_KEY);
     }
 
-    // The same guard, the other cause: a legacy value whose plain text never was text - a binary key, a string written in latin-1 - is refused under the very key that wrote it, and no key will ever bring it back. Told apart from a key mismatch, or its owner rotates a key that was right all along
+    // A legacy non-text value is refused under its own key, and told apart so the owner doesn't rotate a good key
     public function testDecryptTellsALegacyValueThatIsNotTextApartFromAWrongKey(): void
     {
         $encryptor = new VaultEncryptor('a-test-vault-key');
@@ -117,7 +117,7 @@ class VaultEncryptorTest extends TestCase
         $this->assertSame(self::LEGACY_PAYLOAD_OUTSIDE_ASCII_PLAIN, $encryptor->decrypt(self::LEGACY_PAYLOAD_OUTSIDE_ASCII));
     }
 
-    // Both formats live under one marker, so what tells them apart is the reading itself - which is what the conversion command asks before rewriting a row, and what stops it rewriting the same rows at every deployment
+    // Both formats share one marker, told apart by reading, which keeps conversion from rewriting rows each deployment
     public function testIsLegacyEncryptedTellsTheTwoFormatsApart(): void
     {
         $encryptor = new VaultEncryptor('a-test-vault-key');
@@ -151,7 +151,7 @@ class VaultEncryptorTest extends TestCase
         $encryptor->decrypt('C975L:' . base64_encode($raw));
     }
 
-    // A malformed payload (a full 16-byte IV followed by ciphertext that isn't a multiple of the AES block size) makes openssl_decrypt() fail deterministically and without a PHP warning - the wrong-key case above needs a fixture picked for it instead
+    // A malformed payload fails openssl_decrypt() deterministically without warning, unlike the wrong-key case
     public function testDecryptWithMalformedPayloadThrowsRuntimeException(): void
     {
         $encryptor = new VaultEncryptor('a-test-vault-key');

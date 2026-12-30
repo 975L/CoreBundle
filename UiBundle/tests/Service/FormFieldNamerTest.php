@@ -53,7 +53,7 @@ class FormFieldNamerTest extends TestCase
         $this->assertSame(['email', 'email-2', 'email-3'], $this->names($form));
     }
 
-    // A restricted field's name is a stable key other code looks it up by (e.g. SendEmailFormAction's "senderEmailField" config, or SiteBundle's register/reset-password-request forms reading "email"/"plainPassword" by name) - relabelling it (allowed) must not silently rename it
+    // Restricted field names are stable keys other code reads, so relabelling must not rename them
     public function testNameFieldsPreservesAnAlreadyNamedRestrictedField(): void
     {
         $form = new Form()

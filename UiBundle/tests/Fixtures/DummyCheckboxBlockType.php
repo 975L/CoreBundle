@@ -16,7 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// The smallest possible stand-in for a real kind-specific block form carrying a boolean field (SiteBundle's MenuLinkType "primary", ButtonType's "download"/"inline"...) - used by BlockFormControllerTest against a real form factory, where those types can't be instantiated by name (they take constructor arguments). Same `data_class: null` array shape every block form type uses
+// The smallest block form with a boolean field, for BlockFormControllerTest, the real types taking constructor arguments
 class DummyCheckboxBlockType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

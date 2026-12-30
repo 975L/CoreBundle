@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The module is what lets an admin editing a block from a phone reach kDrive/Nextcloud/"Files" instead of the gallery alone, and the repository has no browser to run it in - what can still be checked is that it is loaded at all, and that the three conditions keeping it harmless (mouse untouched, media-only lists only, delegated so late-arriving inputs are covered) are still written in it
+// No browser here, so checks the module letting phones pick kDrive or Nextcloud files is loaded and keeps its three harmlessness conditions
 class MobileFileAcceptTest extends TestCase
 {
     private const string MODULE_JS = 'assets/js/mobile-file-accept.js';

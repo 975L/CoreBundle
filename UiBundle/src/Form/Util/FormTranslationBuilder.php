@@ -19,13 +19,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
 
-/**
- * The language screen of one form-builder row, shared by FormFieldType and FormOutputType.
- *
- * A row is offered as its translatable texts alone - what a language may change - each one unmapped so what is
- * written here lands in the translation table rather than overwriting the text the form was written in. The two
- * types differ only by which texts those are, which is what $labels carries.
- */
+// Language screen of a form field or output row: unmapped translatable texts only, given by $labels
 class FormTranslationBuilder
 {
     public function __construct(

@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Turns the neutral marks a cached fragment carries into the urls blockEditOverlay reads, mounted on the same element by the layout for editors only (see entity_edit_pattern). A fragment cached for every visitor can only say what an element is - "data-edit-entity" naming an entity of its own as "<kind>:<id>", "data-edit-field" a property of the entity around it - and never where its back-office form stands, which would serve an editor's url to anonymous visitors too. The kind is the CRUD's route path, the segment EasyAdmin names its pretty urls after: "resistant:12" opens /management/resistant/12/edit
+// Fills edit urls from neutral "data-edit-entity"/"data-edit-field" marks, editors only, so cached fragments never serve editor urls
 export default class extends Controller {
     static values = { pattern: String };
 

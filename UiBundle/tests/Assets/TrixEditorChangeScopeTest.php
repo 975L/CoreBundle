@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// EasyAdmin answers a trix-change on the document by rebuilding its unsaved-changes tracker, once per editor of the page, adding two listeners to every field of the form and keeping all the ones it added before: an insertion measured 142ms, then 228, then 294 on a page holding 31 editors. Locked statically, the repository having no browser to run the controller in
+// EasyAdmin rebuilds its unsaved-changes tracker on each trix-change per editor, stacking listeners and slowing insertion; locked statically
 class TrixEditorChangeScopeTest extends TestCase
 {
     private function script(): string

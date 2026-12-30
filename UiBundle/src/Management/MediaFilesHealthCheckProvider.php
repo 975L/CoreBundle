@@ -23,7 +23,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The files this bundle's own rows declare: the media library and the site graphics (favicon, logo, the two watermark signatures), plus the uploaded font files. The site graphics are the ones this check was written for - they are excluded from a site's repository, so a deployment never carries them and only an upload made on the very server puts them there
+// Files declared by media library, site graphics and fonts; graphics are not in git, so deploys never carry them
 class MediaFilesHealthCheckProvider extends AbstractDeclaredFilesHealthCheckProvider
 {
     // Named here rather than restated as a literal wherever a row of this kind is picked out
@@ -68,7 +68,7 @@ class MediaFilesHealthCheckProvider extends AbstractDeclaredFilesHealthCheckProv
         }
     }
 
-    // A media carrying a role is managed from the site graphics screen, never from the media library - the two are the same entity behind two CRUDs (see SiteGraphicCrudController), and the link has to open the one the file is re-uploaded from
+    // Media with a role is edited in SiteGraphicCrudController, so link to the screen it is re-uploaded from
     private function controllerFor(Media $media): string
     {
         return null === $media->getRole() ? MediaCrudController::class : SiteGraphicCrudController::class;

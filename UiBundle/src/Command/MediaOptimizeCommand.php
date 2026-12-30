@@ -23,7 +23,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Vich\UploaderBundle\Mapping\PropertyMappingFactoryInterface;
 
-// Rewrites the stored images of every entity opting into the resize pipeline, whatever its bundle, that an upload would no longer leave as they are: a jpeg or png under a ".webp" name, or a picture wider than its entity asks for. The file keeps its name, so no row and no link changes - re-run it as often as needed, a file already in line being left alone
+// Rewrites stored images an upload would now change (jpeg/png named ".webp", too wide), keeping file names; safe to re-run
 #[AsCommand(name: 'c975l:ui:media-optimize', description: 'Converts to webp and resizes the stored images an upload would no longer leave as they are')]
 class MediaOptimizeCommand extends Command
 {

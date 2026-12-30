@@ -57,7 +57,7 @@ class UrlMetadataCrudController extends AbstractCrudController
                 ->setHelp(t('label.url_metadata_title_help', [], 'config'))
                 ->setRequired(false),
 
-            // Same field, same label and same help text as a Page's own summary (see SiteBundle's PageCrudController): it feeds the same two tags, and the content quality health check names it by this very label when it reports one missing
+            // Same field and texts as a Page summary, the label the content quality check names when it is missing
             TextareaField::new('summarySocialNetwork')
                 ->setLabel(t('label.summary_social_network', [], 'config'))
                 ->setHelp(t('label.url_metadata_summary_help', [], 'config'))
@@ -65,7 +65,7 @@ class UrlMetadataCrudController extends AbstractCrudController
                 // Opt-in marker read by the block form theme, which is what puts Donovan under a plain textarea
                 ->setFormTypeOption('attr', ['data-ai-rephrase' => true]),
 
-            // A field of its own (see c975L\UiBundle\Field\OgImageField), which carries the upload widget and the write-screens-only rule with it - the same call SiteBundle's PageCrudController makes for a Page's own share image
+            // OgImageField with its upload widget and write-screen rule, as for Page share images
             OgImageField::new('ogImage')
                 ->setLabel(t('label.url_metadata_og_image', [], 'config'))
                 ->setHelp(t('label.url_metadata_og_image_help', [], 'config')),
@@ -86,7 +86,7 @@ class UrlMetadataCrudController extends AbstractCrudController
             ->setPermission(Action::DELETE, $this->configService->get('site-role-admin'))
             // Detail adds no information beyond what edit already shows
             ->disable(Action::DETAIL)
-            // No row is ever added by hand: the paths come from the bundles that serve them (see UrlMetadataProviderInterface, and the c975l:url-metadata:sync command that lists them here). A path typed one slash apart would describe an url that does not exist, and nothing would say so. Deleting stays, for a row whose url is gone for good
+            // Rows only come from url providers and c975l:url-metadata:sync, a mistyped path being silently useless
             ->disable(Action::NEW)
         ;
     }

@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Translation;
 use c975L\UiBundle\Repository\TranslationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// What a copied row says in the site's other languages, carried over to its copy: a duplicated page, product or book is the same text in every language, and a copy losing its translations is one an editor translates a second time without being told. Two passes, a translation naming its owner by identifier (see Translation): a duplicator names each row and its copy as it builds the copy, and TranslationCopyListener writes them once the flush has given the copy its id
+// Copies translations to duplicated rows in two passes, TranslationCopyListener writing them after flush
 class TranslationCopier
 {
     /** @var list<array{ownerType: string, source: object|null, copy: object, fields: list<string>|null, values?: array<string, array<string, string|null>>}> */
@@ -26,11 +26,8 @@ class TranslationCopier
     ) {
     }
 
-    /**
-     * A row and its copy, whose translations are written once the copy carries an id.
-     *
-     * @param list<string>|null $fields the fields carried over, every one of them when null - a copy given a title of its own on purpose keeps it in every language
-     */
+    // A row and its copy, whose translations are written once the copy carries an id.
+    /** @param list<string>|null $fields the fields carried over, every one of them when null - a copy given a title of its own on purpose keeps it in every language */
     public function copy(string $ownerType, object $source, object $copy, ?array $fields = null): void
     {
         $this->pending[] = ['ownerType' => $ownerType, 'source' => $source, 'copy' => $copy, 'fields' => $fields];

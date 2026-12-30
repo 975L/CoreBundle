@@ -22,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The button of the email telling an administrator that someone asks for an account: signed, so that its address cannot be made up, and behind the administrators' role, so that an email passed on lets nobody else in. It opens a page naming the account, whose button posts, a GET writing nothing
+// Signed admin-only link in the account request email, opening a page whose button posts since GET writes nothing
 class AccountApprovalController extends AbstractController
 {
     public const string CSRF_TOKEN = 'account_approve';

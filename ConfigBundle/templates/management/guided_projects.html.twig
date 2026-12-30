@@ -4,7 +4,7 @@
     <twig:ea:PageHeader title="{{ 'label.guided_projects'|trans({}, 'config') }}" description="{{ 'label.guided_projects_help'|trans({}, 'config') }}" />
     <p class="text-muted small">{{ 'label.guided_projects_intro'|trans({}, 'config') }}</p>
 
-    {# Merged across every bundle's GuidedProjectProvider, one section per bundle - replayable exercises, not a one-time wizard. Every button starts out saying "Start", assets/js/guided-project.js filling in resume and badge from the browser's own storage #}
+    {# Every bundle's GuidedProjectProvider, one section each, replayable; buttons say "Start" until JS restores resume and badge #}
     <div data-guided-project-list>
         {% for bundle, projects in groups %}
             <h2 class="mt-4">{{ bundle is empty ? siteName : bundle }}</h2>

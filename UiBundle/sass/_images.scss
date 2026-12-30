@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* IMAGES */
 img {
     overflow: clip;
@@ -39,7 +45,7 @@ span.img-below {
     margin-top: 20px;
 }
 
-// An icon is an <img>: it paints its file's own fill and takes no currentColor, so a black glyph stays black on a dark surface while the text beside it is lightened. The ambience states the treatment in the token, "none" leaving a colored icon untouched in light mode - the same pair as --input-icon-filter (see SiteBundle's sass/_theme-dark.scss). ".btn .icon" and ".card-header .icon" weigh more and keep their own invert, "img.white" ties and follows below
+// Icons are <img> with no currentColor, so the ambience sets the treatment in the token; heavier button and card rules still invert
 img.icon {
     width: 24px;
     height: 24px;
@@ -60,7 +66,7 @@ img.white {
     text-align: center;
 }
 
-// A player fills the box it stands in. "iframe { width: 95vw; max-width: 400px }" (sass/_iframe.scss) is written for a frame dropped bare in a page, and left a video block either as wide as the viewport or capped at 400px - which is why a width/height had to be typed in the back-office for it to come out at any sane size at all. The figure's own measure is what bounds it now (see the standalone rule further down), and an admin-set size stays an optional ceiling, applied by video-iframe.js's #id-scoped rule
+// Video players fill their figure, overriding _iframe.scss's 95vw/400px, any admin-set size being an optional ceiling
 .video-iframe-consent iframe {
     width: 100%;
     max-width: 100%;
@@ -98,7 +104,7 @@ img.white {
     object-fit: cover;
 }
 
-// Centered on the element itself: the cover already says so for the whole box, but a "div { text-align: left }" from another bundle of the stack is an element selector that wins over inheritance, and the message went back to the left
+// Centering stated on the element, as another bundle's "div { text-align: left }" would override inheritance
 .video-iframe-prompt {
     text-align: center;
 }
@@ -126,7 +132,7 @@ img.white {
     background-color: color-mix(in srgb, var(--primary) 92%, transparent);
 }
 
-// The triangle is drawn rather than typed: a "▶" glyph renders as a full-colour emoji on some platforms and as a hair-thin arrow on others. The button carries its accessible name in its own .sr-only span, so this is decoration
+// Play triangle is drawn, not a "▶" glyph that renders inconsistently; the button has its .sr-only accessible name
 .video-iframe-play::after {
     content: "";
     display: block;
@@ -162,12 +168,12 @@ img.white {
     display: block;
 }
 
-// The figure filled, unless a width was typed in the back office: its attribute then sizes the player under the same ceiling from the poster on, where "width: auto" grew it to the video's own size on the first click
+// Fills the figure unless a back-office width is set, as "width: auto" grew the player to video size on first click
 :is(.video-figure, .video-iframe-figure) :is(video:not([width]), iframe, .video-iframe-placeholder) {
     width: 100%;
 }
 
-// One look for every block title (see sass/_page-sections.scss): stated rather than left to the theme's own h1-h6 rule, which centers them and paints them --primary where every other title in this bundle reads --text
+// Block title look stated (see _page-sections.scss), else the theme centers it and paints it --primary
 .video-title,
 .video-iframe-title,
 .audio-title {
@@ -184,8 +190,7 @@ img.white {
     margin-top: 0.5rem;
 }
 
-// A bare "video", "video_iframe" or "audio" block hangs straight under ".blocks", with no ".section-wrap" around it to measure it: the figure ran the full width of the page and its title sat against the screen's edge, where every section above and below it stops at the shared measure and starts at its gutter. Same answer as ".blocks > .contact-details" (sass/_contact-details.scss), with padding rather than margins: the figure paints neither border nor background, so its content edge is the one that has to line up
-// Never inside a "video_grid" cell, a "flex_column" or a "section_cards" slot: a slot is not a child of ".blocks", and goes on filling the cell it was placed in
+// Bare "video", "video_iframe" or "audio" blocks get the shared measure by padding, never inside grid cells or slots
 :is(.blocks, .block-animation, .block-editable) > :is(.video-figure, .video-iframe-figure, .audio-figure) {
     // Restated for UiBundle alone, as .section-wrap does: else the gutters add to the measure instead of fitting inside it
     box-sizing: border-box;
@@ -195,13 +200,12 @@ img.white {
     padding-right: var(--section-wrap-gutter, clamp(20px, 5vw, 64px));
 }
 
-// The page's one vertical step, read from the token every section reads (see sass/_page-sections.scss), on the top edge only: any two blocks are then parted by exactly one of them
-// A sticky audio player is left out: it paints --audio-sticky-background over its own padding, and a step of this size would follow the reader down the page as a band rather than as the thin bar it is meant to be
+// Top-only page vertical step, omitted for sticky audio players whose padding is painted and would become a band
 :is(.blocks, .block-animation, .block-editable) > :is(.video-figure, .video-iframe-figure, .audio-figure):not(.audio-figure--sticky) {
     padding-top: var(--section-space, clamp(48px, 8vw, 84px));
 }
 
-// Standing on its own in the page, a media title is a section's title and reads as one: same family (stated above), same scale, same staircase indent as ".section-title". Scoped to the standalone block alone - the very same title inside a "video_grid" cell keeps the quieter h3 look the cell has room for
+// A standalone media title is styled as a ".section-title", while one in a "video_grid" cell keeps the h3 look
 :is(.blocks, .block-animation, .block-editable) > :is(.video-figure, .video-iframe-figure, .audio-figure) > :is(.video-title, .video-iframe-title, .audio-title) {
     font-weight: var(--section-title-weight, 500);
     letter-spacing: -0.01em;
@@ -212,7 +216,7 @@ img.white {
     padding-inline-start: var(--section-head-indent, 32px);
 }
 
-// The player that follows the reader down the page instead of waiting where it was printed. Sticky rather than fixed: it takes its own room at the end of the column, so nothing is ever hidden under it, and it stops where that column stops
+// Sticky audio player, not fixed, so it takes its own room, hides nothing and stops with its column
 .audio-figure--sticky {
     position: sticky;
     bottom: 0;

@@ -18,7 +18,7 @@ use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
-// Answers a visitor's question about the site: the recorded answer when the same question was already asked against the current index, otherwise the closest passages of the index handed to the site's LLM. The model is only ever called with passages in hand - a question the index has nothing close to is answered "not found" for free - and the links it is shown come from the index alone, the model only saying which of the passages it used
+// Returns a cached answer or asks the LLM with the closest passages, "not found" for free when none match
 class AiSiteSearch
 {
     public const int MIN_LENGTH = 3;

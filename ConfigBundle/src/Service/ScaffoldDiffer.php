@@ -14,7 +14,7 @@ use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Process\Process;
 
-// Answers the one question "c975l:scaffold:install" leaves open when it reports a customized file: what the scaffold gained since the version this site started from, and whether this site still lacks it. That warning only names files whose scaffold changed since their recorded base, but a change already carried over by hand reads exactly like one still missing, and a developer coming back to it months later cannot tell them apart without hunting the bundle's history by hand
+// Tells what a customized file's scaffold gained since the site's version and still lacks, so hand-carried changes aren't reported as missing
 class ScaffoldDiffer
 {
     // The versions of one file the history is walked back through, past which a base older than the site's whole scaffold era is not worth the processes it would cost
@@ -27,7 +27,7 @@ class ScaffoldDiffer
     ) {
     }
 
-    // Every file "c975l:scaffold:install" reports, weighed against the version it was delivered from: an empty 'upstream' means what the scaffold gained is already here and the file can be acknowledged, a diff is what this site still lacks, and a null one a base no history gave back, 'fallback' then holding the plain local-vs-scaffold diff. $bundleSources are the git clones searched when the site's own history cannot answer (see baseFromBundles()), 'unmatched' the given paths no scaffold file answered to
+    // Diffs each reported file from its delivered base: empty 'upstream' is done, a diff is missing, null means no base ('fallback' has plain diff)
     /** @return array{files: list<array{file: string, source: string, base: ?string, upstream: ?string, fallback: ?string}>, unmatched: list<string>} */
     public function diff(array $paths = [], array $bundleSources = []): array
     {
@@ -47,14 +47,8 @@ class ScaffoldDiffer
         return ['files' => $files, 'unmatched' => $result['unmatched']];
     }
 
-    /**
-     * Records the current scaffold as the base of every file this site customized, which is how a report it has read
-     * and turned down stops coming back - see ScaffoldInstaller::acknowledge().
-     *
-     * 'unmatched' carries the given paths no scaffold file answered to, for the same reason diff() does.
-     *
-     * @return array{files: list<string>, unmatched: list<string>}
-     */
+    // Records the current scaffold as base of customized files so declined reports don't return; 'unmatched' lists paths with no scaffold file
+    /** @return array{files: list<string>, unmatched: list<string>} */
     public function acknowledge(array $paths = []): array
     {
         return $this->scaffoldInstaller->acknowledge($paths);
@@ -83,7 +77,7 @@ class ScaffoldDiffer
         return ['file' => $file, 'source' => $source, 'base' => $base['origin'], 'upstream' => OutputFormatter::escape($upstream), 'fallback' => null];
     }
 
-    // The version this site was delivered, looked for by its recorded hash in the two histories that can hold it: the site's own, where the file was committed as it landed, then the bundles', which is the only one left when the site committed the delivery and its customization in one go - what "ComposerUpdate.sh" does on every run, so the second source is the rule rather than the exception
+    // Finds the delivered version by hash in the site's history, then the bundles', often the only one as ComposerUpdate.sh commits both at once
     private function base(string $file, string $source, string $hash, array $repositories): ?array
     {
         $found = $this->findBlob($this->projectDir, $file, $hash);
@@ -94,7 +88,7 @@ class ScaffoldDiffer
         return $this->baseFromBundles($source, $hash, $repositories);
     }
 
-    // The same hash looked for in each clone, at the path the file has inside its bundle rather than inside vendor/ - a package is free to ship several bundles, so everything past "vendor/<vendor>/<package>/" is kept as it stands
+    // Looks for the hash in each clone at the file's path inside its bundle, past "vendor/<vendor>/<package>/"
     private function baseFromBundles(string $source, string $hash, array $repositories): ?array
     {
         if (!str_starts_with($source, 'vendor/')) {
@@ -113,7 +107,7 @@ class ScaffoldDiffer
         return null;
     }
 
-    // The most recent version of that path whose content is the recorded one - git addresses a blob by its own sha1, which says nothing about the sha256 the manifest holds, hence reading each version rather than asking git for it
+    // Latest version of the path matching the recorded sha256, reading each one since git addresses blobs by sha1
     private function findBlob(string $repository, string $path, string $hash): ?array
     {
         $log = $this->git($repository, ['log', '--format=%H', '--max-count=' . self::COMMIT_LIMIT, '--', $path]);
@@ -147,7 +141,7 @@ class ScaffoldDiffer
         return array_values(array_unique($repositories));
     }
 
-    // What the scaffold gained, minus the hunks this site has already carried over by hand: a file customized once is customized for good, so the same "you are missing this" would come back on every update long after it was answered - and an answer nobody can record is one nobody trusts. Judged line by line rather than by position, the reported line landing wherever this site's own markup has room for it. A hunk stays as soon as one line it adds is nowhere in the file, or one line it removes is still there
+    // Scaffold gains minus hunks already carried by hand, judged line by line, so answered reports don't come back on every update
     private function stillMissing(string $diff, string $target): string
     {
         if ('' === $diff || !is_file($target)) {

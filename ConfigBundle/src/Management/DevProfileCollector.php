@@ -20,7 +20,7 @@ use Symfony\Component\HttpKernel\TerminableInterface;
 use Symfony\Component\VarDumper\Cloner\Data;
 use Symfony\Contracts\Service\ResetInterface;
 
-// Runs one local path through the kernel with the profiler on, and reads back the numbers the dev toolbar shows (sql queries, deprecations, missing translations, twig templates, cache, external http calls). Dev only (#[When('dev')]): the "profiler" service doesn't even exist in prod. The request never goes over HTTP - it's handed straight to the kernel, exactly like a functional test does, so what's measured is the local code and the local database, not the live site the health check fetches at "site-url"
+// Dev-only profiling of a local path through the kernel without HTTP, measuring local code and database
 #[When('dev')]
 class DevProfileCollector
 {
@@ -30,14 +30,14 @@ class DevProfileCollector
     // DataCollectorTranslator::MESSAGE_MISSING, hardcoded so ConfigBundle doesn't require symfony/translation for it
     private const int TRANSLATION_MISSING = 1;
 
-    // The doctrine bridge logs a transaction as a query of its own, sql and quotes included (see its Middleware\Debug\Connection) - which is what makes them countable here at all, and what makes them worth taking back out of the duplicate count: a page flushing five times shows five identical "START TRANSACTION" and would be reported as an n+1 it isn't
+    // Transactions logged as queries are counted here and removed from duplicates so flushes do not look like n+1
     private const string TRANSACTION_START = '"START TRANSACTION"';
     private const array TRANSACTION_END = ['"COMMIT"', '"ROLLBACK"'];
 
     // A transaction holding none of these wrote nothing - it was opened around reads, or around nothing at all
     private const array WRITE_STATEMENTS = ['INSERT', 'UPDATE', 'DELETE', 'REPLACE'];
 
-    // Server and schema introspection a page never needs, but that profiler-side tools (doctrine-doctor's analyzers, the migrations collector) run while the profile is collected and that the doctrine query log records alongside the page's own - left in, a new version of one of those tools is reported as an n+1 of the page
+    // Ignores introspection by profiler tools, which would otherwise look like the page's n+1
     private const array INTROSPECTION_PATTERNS = ['/^SELECT\s+DATABASE\(\)/i', '/^SELECT\s+@@/i', '/^SHOW\s/i', '/^PRAGMA\s/i', '/\binformation_schema\./i'];
 
     public function __construct(
@@ -95,14 +95,14 @@ class DevProfileCollector
         try {
             $response = $this->kernel->handle($request);
         } catch (\Throwable $e) {
-            // handle() catches the app's own exceptions and turns them into a 500 response, so getting here means the kernel itself couldn't answer at all (a listener throwing, a missing service...) - reported as its own row rather than aborting the whole run
+            // The kernel itself failed, reported as its own row without aborting the run
             $this->reset();
             $metrics['error'] = $e->getMessage();
 
             return $metrics;
         }
 
-        // The profile is only written to storage on terminate (see ProfilerListener), and loadProfileFromResponse() reads it back from there - the very sequence KernelBrowser::getProfile() goes through in a functional test
+        // Profile is stored on terminate and read back, as KernelBrowser::getProfile() does
         if ($this->kernel instanceof TerminableInterface) {
             $this->kernel->terminate($request, $response);
         }
@@ -147,7 +147,7 @@ class DevProfileCollector
           + $this->readTransactions($queriesByConnection);
     }
 
-    // Profile::getCollector() only ever promises a DataCollectorInterface, every accessor read above belonging to a concrete collector shipped by an optional package (doctrine-bundle, twig-bridge, symfony/http-client...). Going through method_exists() rather than type-hinting those classes keeps ConfigBundle from requiring any of them, and keeps a version of one of them that renamed an accessor from fataling the whole run
+    // Accessors via method_exists() so ConfigBundle needs no optional collector package and renames do not fatal
     private function read(Profile $profile, string $collector, string $method, mixed $default): mixed
     {
         if (!$profile->hasCollector($collector)) {
@@ -159,7 +159,7 @@ class DevProfileCollector
         return method_exists($instance, $method) ? $instance->{$method}() : $default;
     }
 
-    // The one signal a raw query count can't give: the same sql fired again and again is an n+1, whatever the total. Counted as "queries that didn't need to be there" (a query run 12 times counts as 11), and the worst offender is kept so the report can name it
+    // Same sql repeated signals n+1, counting extra runs and keeping the worst offender
     private function readDuplicateQueries(array $groupedQueries): array
     {
         $duplicates = 0;
@@ -184,7 +184,7 @@ class DevProfileCollector
         return ['duplicateQueries' => $duplicates, 'worstDuplicateQuery' => $worst];
     }
 
-    // What a query count alone hides entirely: how many transactions the page opened, and how many of them wrote nothing. A page rendering content has no reason to open any (Doctrine only opens one to flush), and one opened around reads costs the page nothing measurable while costing the database server a transaction it has to isolate. Read from getQueries() rather than getGroupedQueries(): the offence is a sequence, and grouping by sql is precisely what loses the order
+    // Counts transactions and empty ones from getQueries(), since grouping by sql loses the sequence
     private function readTransactions(array $queriesByConnection): array
     {
         $transactions = 0;
@@ -266,7 +266,7 @@ class DevProfileCollector
         return array_values(array_unique($messages));
     }
 
-    // The keys the translator had no translation for, in the current locale - getMessages() comes back as a VarDumper Data once the profile has been through storage, getValue(true) turning it back into plain arrays
+    // Missing translation keys, getValue(true) turning stored VarDumper Data back into arrays
     private function readMissingTranslationKeys(array | Data $messages): array
     {
         if ($messages instanceof Data) {
@@ -285,7 +285,7 @@ class DevProfileCollector
         return array_values(array_unique($keys));
     }
 
-    // Data collectors, the doctrine query log and the traceable cache/http client all accumulate for the whole process, so without this every path would be reported carrying the previous ones' numbers - it's what the messenger worker does between two messages, and what rebooting the kernel does between two functional test requests
+    // Resets collectors, query log and traceable cache and http client, else paths carry previous numbers
     private function reset(): void
     {
         $this->servicesResetter->reset();

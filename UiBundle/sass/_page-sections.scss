@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* PAGE SECTIONS */
 
 @use 'sass:math';
@@ -10,13 +16,13 @@ $page-section-bp-sm: 621px;
 $page-section-bp-md: 861px;
 $page-section-bp-lg: 1025px;
 
-// The gabarit a listing of covers is drawn with, the one ShopBundle's products already use (its sass/_products.scss): what is stated is the smallest a track may be, the grid sharing the rest of the measure between as many as fit - two to the row on a phone, four on a page at the default measure, and whatever the room allows in between. Stated rather than read off a card width token, so the same two numbers hold for a shop, a catalog and a grid of pictures
+// Cover listing grid as in ShopBundle's _products.scss: fixed minimum track, two per row on phones, four on desktop
 $thumbnail-track: 150px;
 $thumbnail-track-wide: 215px;
 $thumbnail-gap: 12px;
 $thumbnail-gap-wide: 20px;
 
-// The one vertical step of the whole page, written once here and read through --section-space everywhere, so a site retunes the entire rhythm from its own theme.css instead of chasing the value down every kind's rule
+// The page's single vertical step, read through --section-space so a site retunes it from theme.css
 $section-space: clamp(48px, 8vw, 84px);
 $section-space-tight: clamp(24px, 4vw, 48px);
 
@@ -26,14 +32,10 @@ $section-flats: '.section--bg-muted, .section--bg-primary, .section--bg-dark';
 $bands: '#{$section-flats}, .hero--has-bg, .banner-title, .feature-bar';
 // The two wrappers a page's blocks are rendered inside, both "display: contents" (see BlockExtension and sass/_animations-media.scss)
 $block-wrappers: '.block-animation, .block-editable';
-// "the next block is a flat", read as the relative selectors :has() takes - the second for a flat rendered inside one of the wrappers above. Two relative selectors and not one :is() holding a :has(), which is invalid: a :has() may not be nested inside another, and the branch is dropped without a word
+// Two relative selectors for "next block is a flat", as nested :has() inside :is() is invalid and dropped silently
 $flat-next: '+ :is(#{$section-flats}), + :is(#{$block-wrappers}) > :is(#{$section-flats})';
 
-// Three typographic scales live in this file, and which one a rule belongs to is decided by the font it is set in.
-// Everything set in the body font - an item's text, a band's paragraph, a caption, a button's label - is sized in em, so it follows SiteBundle's --font-size-body and one value retunes the reading of the whole page. A title (--font-family-title) and an eyebrow (--font-family-accent) are the design's own marks and must not be dragged along by that value, so they keep their own lengths - each multiplied by --font-size-title-scale, resp. --font-size-eyebrow-scale, both 1 by default. A factor rather than one shared size: these lengths are a hierarchy, from a 66px hero title down to a 19px card title, and one value for all of them would flatten it - where a factor moves the whole family at once and leaves every proportion inside it where the design put it.
-// A face with a small x-height reads small at the size a wider one reads right, which is what these two answer
-// BlockTextScaleTest locks the three-way split
-// One measure for the whole page: --body-max-width, declared by SiteBundle, restated for UiBundle alone
+// Body text scales in em with --font-size-body; titles and eyebrows keep own lengths times their scales (BlockTextScaleTest)
 .section-wrap {
     // Restated for UiBundle alone, else the gutters add to the measure instead of fitting inside it
     box-sizing: border-box;
@@ -43,7 +45,7 @@ $flat-next: '+ :is(#{$section-flats}), + :is(#{$block-wrappers}) > :is(#{$sectio
     padding-right: var(--section-wrap-gutter, clamp(20px, 5vw, 64px));
 }
 
-// font-weight pinned: with no title the eyebrow becomes the section's <h2> and would come out bold text-align stated for the same reason: SiteBundle centers every h1-h6, and a head is laid out flush left against its section - the ones meaning to center say so on their own container (.hero, .cta-band__inner)
+// font-weight and text-align stated, as a titleless eyebrow becomes a bold, SiteBundle-centered <h2>
 .section-eyebrow {
     font-family: var(--font-family-accent);
     font-weight: 400;
@@ -68,7 +70,7 @@ $flat-next: '+ :is(#{$section-flats}), + :is(#{$block-wrappers}) > :is(#{$sectio
     color: var(--text);
     // Same as the eyebrow above: inherited, an <h2> comes out centered inside a head wider than its own text - invisible where that head shrinks to fit (portfolio_grid), plain to see in .section-head
     text-align: start;
-    // The staircase the eyebrow and its title read as: the eyebrow holds the section's edge, the title starts one step in. A padding, not a margin: the box keeps the head's measure and the second line of a wrapped title lands on the same step as the first. Set --section-head-indent to 0 to line the two up again
+    // The title indents one step past the eyebrow by padding; --section-head-indent: 0 aligns them
     padding-inline-start: var(--section-head-indent, 32px);
 }
 
@@ -77,10 +79,7 @@ $flat-next: '+ :is(#{$section-flats}), + :is(#{$block-wrappers}) > :is(#{$sectio
     max-width: var(--section-head-max-width, none);
 }
 
-// Cancels SiteBundle's page-wide "section { margin: 1em auto }", which parts two flats meant to touch
-// By class, not by the bare "section" element: a slider is a <section> too, and matching it stripped the vertical room it sets for itself, leaving it flush against the block above and below
-// Vertical only: the shorthand's "0" would also drop the horizontal "auto" a centered section reads, and beat the negative margins the colored flats and .hero--has-bg break out of the measure with .feature-bar is left out: it is the one kind whose step has to be a margin (see its own rule further down), which this reset would strip - it zeroes its own bottom margin instead, SiteBundle's rule reaching it as soon as a head is typed on it and it renders as a <section> rather than a <div>
-// ".block-section" is how a satellite bundle joins the two lists without this file having to name its kinds: a listing ShopBundle renders as a block wears it and reads the page's rhythm like any kind declared here, where enumerating "products-section" would make UiBundle know what a shop is
+// Cancels SiteBundle's vertical "section" margin by class, sparing sliders, horizontal "auto" and .feature-bar; .block-section joins
 main :is(.blocks, .block-animation, .block-editable) > :is(
     .block-section,
     .hero,
@@ -100,7 +99,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
     margin-block: 0;
 }
 
-// The shared rhythm, on the top edge only: a block owns the room above it and declares nothing below, so any two blocks are parted by exactly one step whichever pair they are. A bottom padding anywhere here would be added to the next block's top one and part that pair by two, which is what .hero and .cta-band used to do
+// Top-only shared step, since bottom padding would double the gap between blocks as .hero and .cta-band did
 .block-section,
 .section-features-section,
 .comparison-table-section,
@@ -132,35 +131,34 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
     padding-top: var(--section-space-tight, #{$section-space-tight});
 }
 
-// The measure this kind lays its copy on. The page's own by default, so nothing moves for a section holding more than prose - a table, a media, a row of links. A site whose text sections are prose points this at --reading-max-width, and their lines then stop where a "text" block's, a legal page's and a readmore's already do, instead of running the whole frame right under one of them
+// Section copy measure, page-wide by default, which a prose site can point at --reading-max-width
 .text-section > .section-wrap {
     max-width: var(--text-section-max-width, var(--section-wrap-max-width, var(--body-max-width, 1440px)));
 }
 
-// A section standing beside a louder one - the companion paragraph of a "text_hook" in the column next to it - rather than carrying the page on its own. A step above body copy, so it still reads as a paragraph and not as a caption, and quieter, so it does not compete with what it answers to. Every value overridable and none read without a fallback, same as .text-hook's own scale; --section-text first, so a secondary section inside a colored flat follows that flat's inverted text rather than the page's own quiet grey
+// Secondary section beside a louder one, slightly larger and quieter, following --section-text inside colored flats
 .text-section--secondary {
     font-size: var(--text-section-secondary-size, clamp(17px, 1.5vw, 21px));
     line-height: var(--text-section-secondary-line-height, 1.7);
     color: var(--text-section-secondary-color, var(--section-text, var(--label-color)));
 }
 
-// A bare run of "card" blocks is a page-level row too (Blocks.html.twig wraps it itself), and the one that carried no step: its cards drop their own margin inside the row, so it sat flush against the block above - visibly so under a colored flat, whose background then ran straight into the first card
+// A bare run of "card" blocks (Blocks.html.twig) takes the step too, else it sat flush under colored flats
 .blocks > .cards {
     padding-top: var(--section-space, #{$section-space});
 }
 
-// Same case as the row above: a "progress_tracker" is a bare component with no section of its own, so it took no step and sat flush against its neighbours. Scoped to a page's own run of blocks, a tracker written by hand inside a template laying out its own rhythm keeping the room that template gives it. Its measure is restated in sass/_progress.scss, for the same reason
+// Bare "progress_tracker" takes the step and width only in a page's block run, hand-written ones keeping their template's room
 .blocks > .tracker {
     padding-top: var(--section-space, #{$section-space});
 }
 
-// Third of the same case, and the one that hid behind a value: a "text_readmore" is a bare component too, and the 1em of body copy it carries (sass/_readmore.scss) reads as a step where none is due - laid under a hero, the fold started all but flush against it.
-// A descendant and not a child like its two neighbours above: this kind is one an editor can dress in the site's own classes (see HasCssClassesFieldTrait), and that wrapper is a real box - being what carries a frame or a width - so it stands between the two and breaks a ">". A margin and not a padding, the fold owning its own inner space
+// Bare "text_readmore" takes the step too, as a descendant since site classes add a wrapper, with margin not padding
 .blocks .readmore {
     margin-block-start: var(--section-space, #{$section-space});
 }
 
-// As a column slot, same reason as the sections further down: the page-level step would misalign the column against its siblings. After the rule above, both being (0,2,0) - a column is inside a page's run of blocks too
+// As a column slot, no page step, to keep columns aligned; placed after the rule above with equal specificity
 .flex-columns__col .readmore {
     margin-block-start: 0;
 }
@@ -194,7 +192,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
     padding-top: 0;
 }
 
-// The hero carries its step on its own wrap, and that wrap splits in two from the md breakpoint on: in a column a fifth of the row wide, the second track leaves the title six lines to stand in - stated at 0,3,0 so it wins over the media query wherever it sits in the sheet
+// Hero step is on its wrap at 0,3,0 so it beats the md media query that splits it into two columns
 .flex-columns__col > .hero > .section-wrap {
     grid-template-columns: 1fr;
     padding-top: 0;
@@ -205,8 +203,7 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
     margin-block-start: 0;
 }
 
-// A container left with nothing to lay out renders no row at all (see Section/Cards.html.twig and its two siblings), which makes the head the last thing in the wrap - and its own bottom margin trailing space.
-// The head's last line, whichever it is: the title, or the eyebrow when it is the one standing as the <h2>
+// Empty containers render no row (Section/Cards.html.twig), so the head's last line drops its bottom margin
 .section-wrap > .section-head:last-child > :last-child {
     margin-bottom: 0;
 }
@@ -293,13 +290,13 @@ main :is(.blocks, .block-animation, .block-editable) > :is(
     background-color: var(--section-background);
 }
 
-// A container painted as a flat closes on its own edge: the band paints down past its last column, which would sit flush against it without a bottom step - only these two, every other kind stating its own (see .text-section, .hero and .feature-bar above)
+// Painted containers need a bottom step or the last column sits flush against the flat's edge
 .section-cards-section:is(.section--bg-muted, .section--bg-primary, .section--bg-dark),
 .flex-columns-section:is(.section--bg-muted, .section--bg-primary, .section--bg-dark) {
     padding-bottom: var(--section-space, #{$section-space});
 }
 
-// The one pair the shared rhythm above does not part: a flat paints its own top step inside its color, so that step is invisible and the band's edge lands on the last line of the block above - which carries it instead, on the page's own ground, the second selector reaching that block through a wrapper
+// A flat's top step is inside its color, so the block above carries the step on page ground, also through wrappers
 main :is(.blocks, #{$block-wrappers}) > :not(#{$bands}):has(#{$flat-next}),
 main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next}) > :not(#{$bands}) {
     padding-bottom: var(--section-space, #{$section-space});
@@ -326,8 +323,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     --section-overlay: var(--surface-accent);
 }
 
-// Shared: both flats are dark enough for white text, the derived tones mixed back into their own color
-// White stated, not read from --white: dark mode swaps that token with --black (SiteBundle's sass/_theme-dark.scss), which is right for a surface that was white and turns dark, and wrong for ink written on a flat that is dark in both modes - it left every one of these bands with near-black text on a dark ground. A design wanting another ink restates --section-text in its own theme file
+// White fixed, not --white which dark mode swaps with --black, as both flats are dark in either mode
 .section--bg-primary,
 .section--bg-dark {
     --section-text: #fff;
@@ -365,8 +361,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     color: var(--section-accent);
 }
 
-// The primary CTA is a --primary flat itself, so on a colored band it inverts and drops its shadow
-// Same fixed white as the band's ink above: read from --white, the button turned near-black in dark mode, and its label - a --section-btn-color picked to read on white - disappeared into it
+// Primary CTA inverts and drops its shadow on colored flats, with fixed white so dark mode does not turn it near-black
 .section--bg-primary .section-btn--primary,
 .section--bg-dark .section-btn--primary {
     background: #fff;
@@ -392,12 +387,12 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     padding-top: var(--section-space, #{$section-space});
 }
 
-// The stat card hangs 26px below the grid it is positioned against; without that room back it eats a third of the step the next block declares, and the hero ends up closer to it than any other pair on the page
+// Gives back the 26px the stat card hangs below its grid, else it eats into the next block's step
 .hero:has(.hero__stat) .section-wrap {
     padding-bottom: 26px;
 }
 
-// A hero carrying a flat - an image or a color - paints down to its own edge, so its step goes inside it rather than after it. Last of the three, all on equal specificity, and the only one a flat should read
+// A hero with image or color carries its step inside, last among equal-specificity rules
 .hero:is(.hero--has-bg, .section--bg-muted, .section--bg-primary, .section--bg-dark) .section-wrap {
     padding-bottom: var(--section-space, #{$section-space});
 }
@@ -501,8 +496,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     }
 }
 
-// One duration and one keyframe per count: the visible window is a slide's own share of the cycle, so with a single shared keyframe every slide but the last would still be opaque when its turn is over.
-// From 2, the component only building a slideshow once a second media is attached
+// One keyframe per slide count, since a shared one leaves earlier slides opaque after their turn
 @for $count from 2 through $hero-slide-max {
     // The cycle a single slide owns, its neighbours fading over the 12% on either side of it
     $share: math.div(100%, $count);
@@ -521,21 +515,19 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     }
 }
 
-// The other mediaLayout: every media at once rather than in turn, for a logo wall or a set of icons.
-// Nothing animates, so this one has no cap of its own beyond the form's shared HERO_MEDIA_MAX
+// The other mediaLayout: every media at once rather than in turn, for a logo wall or a set of icons. Nothing animates, so this one has no cap of its own beyond the form's shared HERO_MEDIA_MAX
 .hero__media--grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
 }
 
-// Square tiles, not the framed 4/3.2 screenshots the slideshow shows: these are marks, and a mark is drawn for one background - laid straight on the flat, its own colors mix into whatever tone the hero carries. So the tile paints its own opaque plate rather than taking the section's chip tones, and it has no :hover of any kind: these are not links, and lighting one up on hover reads as if they were
+// Square logo tiles with own opaque plate so marks keep their colors, and no hover since they are not links
 .hero__media--grid img {
     aspect-ratio: 1;
     // Mandatory next to the aspect-ratio above, same as .hero__media img: the img's height attribute is a presentational hint that would otherwise beat it (ImageAspectRatioHeightTest)
     height: auto;
-    // Inset of the mark inside its tile, kept narrow: a logo already carries a margin of its own inside its viewBox, and a photo has none to spare at all - just enough to keep the mark off the border.
-    // A token, for a bare glyph needing more room drawn around it - the one measure of this grid a site redoes
+    // Narrow inset token for logos in tiles, retunable for bare glyphs needing more room
     padding: var(--hero-media-grid-padding, 5%);
     box-sizing: border-box;
     object-fit: contain;
@@ -594,15 +586,13 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     width: var(--section-flat-width, 100vw);
     margin-left: var(--section-flat-margin-x, -50vw);
     margin-right: var(--section-flat-margin-x, -50vw);
-    // Fixed values, there being no flat color to mix into; --section-accent is left unset on purpose
-    // White stated rather than read from --white, which dark mode swaps with --black: the ::before voile below is a fixed black whatever the mode, so the title written on it has to be a fixed white too
+    // Fixed white for the hero title, since the ::before veil is always black and --white swaps in dark mode
     --section-text: #fff;
     --section-text-soft: #fff;
     --section-overlay: rgba(255, 255, 255, .15);
 }
 
-// A background video is a shot, not a texture: cropped to the height of whatever text the section holds, a hero with a short title - or none at all - leaves a strip of it rather than a picture. Room of its own is the fix, and the text is then centered in it, the section becoming the column its .section-wrap is the one item of.
-// A token declared nowhere, so a design opening on a taller or shorter shot retunes it from its own theme.css rather than restating the rule. Left to the video alone: a background image reads fine at any height, and every hero already carrying one must go on rendering exactly as it did
+// Background video gets its own height (retunable token) so short heroes do not crop it; images unchanged
 .hero.hero--has-bg:has(.hero__bg--video) {
     display: flex;
     flex-direction: column;
@@ -620,7 +610,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     z-index: 0;
 }
 
-// Printed, that media is a decorative ground the title is laid over, and paper carries black ink: the title would come out black on a photograph. The room a video was given goes with it, or the page opens on a blank half-page
+// In print the media would leave black ink on a photograph, and the video's room would leave a blank half-page
 @media print {
     .hero.hero--has-bg .hero__bg {
         display: none;
@@ -667,8 +657,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
 }
 
 /* ---- feature_bar ---- */
-// The one kind whose step is a margin: the band paints its own background between its own hairlines, and a padding would part those hairlines from the items instead of parting the band from the block above it.
-// Left out of the margin reset above for exactly that reason
+// This band's step is a margin, as padding would part its hairlines from the items, hence excluded from the reset
 .feature-bar {
     margin-block-start: var(--section-space, #{$section-space});
     // The band renders as a <section> as soon as a head is typed, and SiteBundle's page-wide "section { margin: 1em auto }" would then hang a bottom margin under it that no other kind carries
@@ -693,7 +682,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     margin: 0 auto;
 }
 
-// The optional head, when one is typed: inside the band so it shares its flat, padded off the top hairline and off the row below. The gap is the wrap's own padding, the head being the last thing in it and its title's bottom margin therefore already zeroed further up; 24px, the head introducing a band a few lines tall
+// Optional head inside the band, sharing its flat, 24px above the row
 .feature-bar > .section-wrap {
     padding-top: var(--section-space-tight, #{$section-space-tight});
     padding-bottom: 24px;
@@ -794,7 +783,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     gap: var(--flex-columns-gap);
 }
 
-// Set against each other rather than hanging from the top of the row: two columns saying one thing between them - a lead and the paragraph answering it - read as one statement, where the default suits a row of parallel items
+// Columns are centered against each other, so a lead and its answer read as one statement
 .flex-columns--middle {
     align-items: center;
 }
@@ -811,7 +800,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     gap: 20px;
 }
 
-// A column ends where its content ends: a slot rendering a bare <p> - the image kind does - would otherwise hand the theme's own paragraph margin to the row, and the section below it would sit that much lower
+// Removes a trailing <p> margin in slots such as images, which would push the next section lower
 .flex-columns__col > :last-child {
     margin-bottom: 0;
 }
@@ -911,8 +900,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
 }
 
 /* ---- portfolio_grid / video_grid ---- */
-// The head and the grid are the same pair for both kinds - a section title with a "see it all elsewhere" link beside it, over a one-to-three column grid. What differs is only what a cell holds: a project card of its own making for one, a whole nested block (a player and its consent) for the other
-// The collection grid's own head joins them rather than keeping a rule of its own: it holds the very same eyebrow, title and link (see Collection/Grid.html.twig), only over .cards instead of the portfolio grid
+// Shared head and one-to-three column grid for both kinds, including the collection grid's head over .cards
 .portfolio-grid__head,
 .video-grid__head,
 .collection-grid__head {
@@ -943,7 +931,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     gap: 24px;
 }
 
-// A slot renders the block it is, untouched - the cell only has to stop the player from keeping its own standalone max-width (see sass/_iframe.scss), which would leave it narrower than the cell it sits in
+// Lifts the player's standalone max-width inside its cell (see sass/_iframe.scss)
 .video-grid__item iframe {
     width: 100%;
     max-width: 100%;
@@ -965,7 +953,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     text-decoration: none;
 }
 
-// The same rule for the two links a collection item in this presentation carries instead - the picture's and the title's - its card being a container and never an anchor. Scoped to those two rather than to every anchor the card holds, a link written in the description being a run of text that keeps its underline
+// Removes underline only from the picture and title links of an item card, keeping description links underlined
 .portfolio-grid__project-img > a,
 .portfolio-grid__project-body > a,
 .portfolio-grid__project-img > a:hover,
@@ -1020,7 +1008,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     line-height: 1.5;
 }
 
-// The twelve hues BlockAccentChoiceType offers, set as "accent-<hue>" among a media's css classes (see components/Portfolio/Grid.html.twig): the card the eye must find among its neighbours, outlined and banded like ".card--accent-*" with the same fixed inks, written out rather than looped for the reasons given in sass/_cards.scss
+// Twelve "accent-<hue>" classes outline and band portfolio cards like ".card--accent-*", written out (see sass/_cards.scss)
 .portfolio-grid__project--accent-red {
     --portfolio-grid-accent: var(--block-accent-red);
     --portfolio-grid-accent-color: #fff;
@@ -1087,7 +1075,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     color: var(--portfolio-grid-accent-color);
 }
 
-// The two frameless variants (see components/Portfolio/Grid.html.twig): the pictures and nothing around them - a set of covers, of posters or of playing cards, each read for what it shows and not as a project a card announces. The card's own chrome goes, and with it the 16/10 box a screenshot wants: each file keeps the shape it was uploaded in. What separates the two is the size, below
+// Frameless variants (Portfolio/Grid.html.twig): just pictures in their uploaded shape, no card chrome or 16/10 box
 :is(.portfolio-grid--plain, .portfolio-grid--thumbnail) .portfolio-grid__project {
     background: none;
     border: 0;
@@ -1116,7 +1104,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     padding: 12px 0 0;
 }
 
-// The "thumbnail" variant: the same frameless picture counted rather than read one at a time, on the shared listing gabarit above - the very one the shop draws its products with, so a row of pictures, a row of covers and a row of products all read at one size. The fixed 1/2/3 columns the breakpoints further down set are overridden by the one class more this selector carries
+// "thumbnail" variant uses the shared listing grid, one extra class overriding the breakpoints' 1/2/3 columns
 .portfolio-grid--thumbnail .portfolio-grid__grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$thumbnail-track}), 1fr));
     gap: $thumbnail-gap;
@@ -1135,7 +1123,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     font-size: var(--card-title-size-compact);
 }
 
-// The zoom's own link is what sits between the box and the picture once a grid opens its images: without a height of its own the "height: 100%" above resolves against an auto-height anchor, and the card variant loses the 16/10 box it reserves
+// Gives the zoom link a height, else the image's "height: 100%" breaks the card's 16/10 box
 .portfolio-grid__project-img .image-zoom__link {
     height: 100%;
 }

@@ -1,7 +1,7 @@
 {% extends '@EasyAdmin/crud/edit.html.twig' %}
 
 {% block main %}
-    {# The language the setting is being written in, drawn by the partial every c975L edit screen shares. The defaults are what the screen of a setting no language can change hands over: those variables are simply absent there (see ConfigCrudController::addContentLocaleParameters), and an include under strict_variables would raise rather than draw nothing #}
+    {# Language the setting is edited in; defaults apply where unset, as strict_variables would otherwise raise on the absent variables #}
     {{ include('@c975LConfig/management/_content_locale_tabs.html.twig', {
         content_locales: config_content_locales|default([]),
         content_locale: config_content_locale|default(null),

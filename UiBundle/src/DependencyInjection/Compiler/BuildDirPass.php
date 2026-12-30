@@ -13,7 +13,7 @@ namespace c975L\UiBundle\DependencyInjection\Compiler;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
-// Every consumer concatenates "c975l_ui.build_dir" as is, so a value written "bundles/build-demo/" made StylesheetRegistry::isGenerated() look for a "//" prefix and the generated stylesheets lost their "?v=mtime". Trimmed once here rather than in loadExtension(), where the app's own value is not applied yet
+// Trims "c975l_ui.build_dir" once here, since a trailing slash lost the "?v=mtime" of generated stylesheets
 class BuildDirPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void

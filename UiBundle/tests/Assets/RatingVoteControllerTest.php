@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The visitor's own vote lives in their browser and nowhere else, the page it is cast from being cached and shared. What that costs is checked across three files no browser runs here, so each end is held to what the other two assume
+// The vote lives only in the browser since the page is cached, so each of three files is held to what the other two assume
 class RatingVoteControllerTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/rating.js';

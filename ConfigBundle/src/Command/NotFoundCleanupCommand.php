@@ -18,7 +18,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Deletes the recorded 404s nothing has hit for the retention period set by site-not-found-retention-days: a link nobody follows any more is a link nobody publishes, and its row would only feed an alert with nothing left to do. The rows NotFoundFilter now turns down go first, whatever the retention: recorded before a rule caught them, they are scanner noise rather than links to keep. Usage: php bin/console c975l:config:not-found-cleanup
+// Deletes 404s unhit for site-not-found-retention-days, rows now turned down by NotFoundFilter going first
 /**
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>

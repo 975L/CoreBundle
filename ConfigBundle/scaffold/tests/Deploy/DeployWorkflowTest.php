@@ -6,10 +6,10 @@ use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Exception\CommandNotFoundException;
 
-// A deployment workflow calls its console commands as plain strings inside YAML, which none of this project's gates ever reads - php-cs-fixer, PHPStan and the rest of this suite all stop at PHP. A command a bundle renamed, or one written against a version composer.lock does not carry yet, is then discovered by a deployment that stops halfway through: workers already restarted, remaining steps skipped, and a server left in a state nobody chose. These two tests are what puts .github/workflows/ under the same suite as the code. Both answer for a deployed site - its workflows, its vendor/ - so the bundle's own scaffold suite leaves this directory out rather than running them against a repository that holds neither.
+// Checks the deployment workflows' console commands against the installed vendor, as no other tool reads YAML; not run by the bundle's scaffold suite
 class DeployWorkflowTest extends KernelTestCase
 {
-    // Every "bin/console <command>" of every workflow has to be a command this site actually has. Resolved exactly as the console itself resolves it, through find() rather than has(): a workflow legitimately calls doctrine:migration:migrate, which is no registered name at all but an unambiguous abbreviation of doctrine:migrations:migrate. An abbreviation that several commands answer to throws here too, and rightly so - it would stop the deployment the same way a missing command does.
+    // Workflow commands must exist, resolved with find() so abbreviations work and ambiguous ones fail
     public function testEveryCommandTheWorkflowsCallIsInstalled(): void
     {
         $workflows = glob(self::projectDir() . '/.github/workflows/*.y*ml') ?: [];
@@ -35,7 +35,7 @@ class DeployWorkflowTest extends KernelTestCase
         $this->assertSame([], $missing, 'Called by a workflow, installed nowhere: the command was either renamed by the bundle that ships it, or belongs to a version composer.lock has not been updated to yet.');
     }
 
-    // A package symlinked to a local working copy makes this whole suite answer for code the deployment will never see, composer.lock still pointing at the released version - which is exactly how a workflow ends up calling a command that only exists next door. Whatever is green here has to be green from the lock alone.
+    // Fails on symlinked packages, since tests would cover code the deployment never sees from composer.lock
     public function testNoPackageIsInstalledAsASymlink(): void
     {
         $packages = glob(self::projectDir() . '/vendor/*/*', GLOB_ONLYDIR) ?: [];
@@ -48,7 +48,7 @@ class DeployWorkflowTest extends KernelTestCase
         $this->assertSame([], array_values($names), 'Installed as a symlink to a local working copy: run "composer update" on the package named above to take the released version back before pushing.');
     }
 
-    // tests/ sits at the root of the project, and what both tests ask about is that same tree - reading it from this file rather than from kernel.project_dir keeps the symlink test free of a kernel it has no use for
+    // Reads tests/ from this file rather than kernel.project_dir so the symlink test needs no kernel
     private static function projectDir(): string
     {
         return \dirname(__DIR__, 2);

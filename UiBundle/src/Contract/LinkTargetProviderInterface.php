@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Contract;
 
-// What a block's link field suggests besides the address typed by hand: the pages of the site and their sections, as the menus offer them. Implemented by the bundle owning those pages, which also turns the value picked back into a url when the block is rendered (see InternalLinkLocalizerInterface) - with none registered the list is empty, and the field only takes the address typed into it
+// Suggests site pages and sections for block link fields; without an implementation only typed addresses are accepted
 interface LinkTargetProviderInterface
 {
     /** @return array<string, string> label => value stored in the field, e.g. "Services → Our offer" => "page:12#offer-34" */

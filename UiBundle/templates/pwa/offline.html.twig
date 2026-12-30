@@ -5,7 +5,7 @@
 {% set title = 'label.pwa_offline'|trans %}
 {% set robots = 'noindex, follow' %}
 
-{# Kept by the service worker at its install and shown in place of any page the network could not bring, the worker writing the downloaded pages into the list and showing it when there are some (see sw.js.twig) - no script needed, its own may not be cached #}
+{# Offline page stored by the service worker, listing downloaded pages without needing scripts (see sw.js.twig) #}
 {% block content %}
     <div class="container text-center my-5">
         <p>{{ 'label.pwa_offline_text'|trans }}</p>

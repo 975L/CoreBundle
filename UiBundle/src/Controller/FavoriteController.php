@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Read for the same reason RatingController is: every page carrying a heart is served public and shared between visitors, so what one of them put aside never travels in its html and is asked for here instead
+// Heart state is fetched here, since pages are public and shared between visitors
 class FavoriteController extends AbstractController
 {
     public function __construct(
@@ -66,11 +66,7 @@ class FavoriteController extends AbstractController
         return $this->personal(new JsonResponse($this->favoriteService->toggle($ownerType, $ownerId, $holder)));
     }
 
-    /**
-     * The list itself, rendered rather than serialized: the cards are the site's own, drawn by the very template every other listing uses, and a wishlist built in javascript would be a second card to maintain.
-     *
-     * POST and not GET because of the token: it must not reach a url, where it would be written to every access log and kept in the browser's history.
-     */
+    // Renders the wishlist with the site's own cards; POST keeps the token out of URLs, logs and history
     #[Route('/favorites/list', name: 'ui_favorite_list', methods: ['POST'])]
     public function list(Request $request): Response
     {
@@ -102,7 +98,7 @@ class FavoriteController extends AbstractController
     // The three checks both routes above share, and the same ones RatingController makes: a json body, a same-origin caller, and a limit
     private function refuse(Request $request): ?Response
     {
-        // Same-origin only, and no session token: these routes must never make the server open a session, a Set-Cookie being exactly what would poison the shared cache the page sits in. A json body already sends any cross-origin caller through a CORS preflight they do not answer, and the origin check closes the plain form-post a browser would otherwise deliver without one
+        // Same-origin check without session token, as a Set-Cookie would poison shared caches; json bodies force CORS preflight
         if (!SameOriginRequest::isSameOriginJson($request)) {
             return new JsonResponse(['error' => 'forbidden'], Response::HTTP_FORBIDDEN);
         }

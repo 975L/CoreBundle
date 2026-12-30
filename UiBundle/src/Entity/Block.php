@@ -93,7 +93,7 @@ class Block implements \Stringable
         return '(#' . $this->position . ') ' . $kindLabel;
     }
 
-    // Leaves "user" out of a serialized block: blocks go into the cache whole (see SiteBundle's MenuExtension, SocialBundle's ShareButtonsExtension), and serialize() initializes a lazy relation - which put the editor's User row in the cache, or threw an EntityNotFoundException on every page once that account was gone. Keyed on self::class, the class declaring the private property, so a site's subclass keeps it working; it comes back null, no cached rendering reading it
+    // Leaves "user" out of cached blocks, since serializing loads the User row or throws once it's deleted
     /** @return array<string, mixed> */
     public function __serialize(): array
     {
@@ -226,11 +226,8 @@ class Block implements \Stringable
         return $this->medias;
     }
 
-    /**
-     * Twig alias: block.media still works.
-     *
-     * @return Collection<int, Media>
-     */
+    // Twig alias: block.media still works.
+    /** @return Collection<int, Media> */
     public function getMedia(): Collection
     {
         return $this->medias;

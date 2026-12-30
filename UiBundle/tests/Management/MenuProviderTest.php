@@ -55,8 +55,7 @@ class MenuProviderTest extends TestCase
         return $translator;
     }
 
-    // Matches ConfigBundle's/SiteBundle's section value so a future CRUD entry here merges into the same group
-    // Three of the five screens answer an editor: without the key the entry takes the admin default and goes missing from their sidebar, with the tour step that walks to it (see MenuProviderInterface::getMenus())
+    // Matches ConfigBundle's/SiteBundle's section so CRUD entries merge; without the editor key the entry and tour step vanish from editors
     public function testTheEditorScreensNameTheirOwnRoleAndTheOthersTakeTheAdminDefault(): void
     {
         $menus = new MenuProvider($this->createConfigService(), $this->createTranslator(), $this->createSiteSearchClient())->getMenus();

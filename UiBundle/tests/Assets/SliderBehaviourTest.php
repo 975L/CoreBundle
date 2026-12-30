@@ -13,13 +13,11 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/slider.js clicked, swiped and left to play on its own - the largest script this bundle ships, and the one holding the most state between one gesture and the next
-// The index is tracked rather than read off the class, because the outgoing slide keeps its own for another 500 ms: a second gesture landing mid-transition is precisely the case that used to leave two slides showing and the dots pointing at neither, and it is only reachable by actually driving the thing
+// Runs slider.js clicks, swipes and autoplay; the outgoing slide keeps its class 500 ms, so mid-transition gestures need real driving
 #[Group('browser')]
 class SliderBehaviourTest extends JsCase
 {
-    // The current slide, the dots and what the live region last announced
-    // Read off aria-hidden rather than off "slider-item-active": the outgoing slide keeps that class for the 500 ms its transition lasts, so during a change two slides carry it and the first one found is the one being left
+    // Current slide, dots and live region, read by aria-hidden since two slides carry "slider-item-active" during transition
     private const string STATE = 'const state = () => ({
         active: [...root.querySelectorAll(".slider-item")].findIndex((s) => !s.hasAttribute("aria-hidden")),
         dot: [...root.querySelectorAll(".slider-dot")].findIndex((d) => d.classList.contains("current")),

@@ -1,5 +1,5 @@
 {# Unlike the other single-media kinds, Hero rotates through every attached media via "medias" #}
-{# Same mimetype split as blocks/Video.html.twig: an attached video is always the section's background, the images being laid out beside the text - or, with the video, standing as the still painted while it downloads #}
+{# Same mimetype split as Video.html.twig: video is the background, images sit beside text or serve as its still #}
 {% set video = block.media|filter(item => item.mimeType starts with 'video/')|first %}
 {% set medias = block.media|filter(item => item.mimeType starts with 'image/') %}
 {% set media = medias|length == 1 ? medias|first : null %}

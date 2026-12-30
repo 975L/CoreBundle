@@ -1,4 +1,10 @@
-// The breakpoint the summary stops being a bar and becomes a column - the desktop step of the handoffs this component was drawn for, one step above $page-section-bp-lg because a 220px column only pays for itself once the text beside it still holds its measure
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
+// Breakpoint where the summary becomes a column, above $page-section-bp-lg so the 220px column leaves text its measure
 $toc-bp-column: 1200px;
 
 // Mobile first: a bar of chips that comes to rest under the header and scrolls sideways, so a page of nine sections costs one line rather than nine
@@ -58,7 +64,7 @@ $toc-bp-column: 1200px;
     font-weight: bold;
 }
 
-// The room a section leaves above itself so the bar resting over it does not cover its own title after a jump. Written here rather than measured by the controller: a nonced style-src drops any rule a script writes onto an element (see tests/Assets/NoncedStyleSrcTest.php), so the bar's height is a token the sheet states and a site retunes, not something read back off the page
+// Room left above sections for the resting bar, a stated token since nonced style-src drops script rules (NoncedStyleSrcTest)
 .toc-target {
     scroll-margin-top: calc(var(--toc-sticky-top) + var(--toc-height));
 }

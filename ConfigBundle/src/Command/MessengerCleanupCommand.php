@@ -21,16 +21,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
+// Purges old failed Messenger messages and e-mails one digest per new batch of important failures
 /**
- * Purges old Messenger failed messages (queue_name = 'failed') and, if new "important"
- * failures (i.e. not spam-related, see MessengerFailedMessageService) appeared since the
- * last alert, sends a single digest email - never more than once per new batch of failures.
- *
- * Usage:
- *   php bin/console c975l:config:messenger-cleanup
- *
- * Settings managed via ConfigBundle (site-messenger-cleanup-* keys).
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -56,7 +48,7 @@ class MessengerCleanupCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $stats = $this->cleanup();
 
-        // A digest owed but never sent is the one outcome the purge's own success can't report: the marker stays put so the next run retries it, but a scheduler reading a green run would never know an alert is pending. An unconfigured mailto is no failure, nothing being owed then
+        // Fails when an owed digest is not sent, so the scheduler notices, an unset mailto being no failure
         $failed = $stats['newImportant'] > 0 && $stats['mailto'] && !$stats['alerted'];
 
         if ($failed) {
@@ -92,7 +84,7 @@ class MessengerCleanupCommand extends Command
             }
         }
 
-        // Read as the backup and health check retentions are: only a missing row falls back to the default, a "0" - typed, or a field emptied at the back-office, the entry being declared "int" - means "keep everything". `?: DEFAULT` used to give the same answer here by accident rather than by decision, and the accident mattered: purgeOlderThan(0) deletes every failed message there is instead of none
+        // Only a missing row uses the default, "0" keeping everything, since purgeOlderThan(0) deletes all messages
         $configured = $this->configService->get('site-messenger-cleanup-retention-days');
         $retentionDays = null === $configured ? self::DEFAULT_RETENTION_DAYS : (int) $configured;
         $purged = $retentionDays > 0 ? $this->messengerFailedMessageService->purgeOlderThan($retentionDays) : 0;
@@ -131,7 +123,7 @@ class MessengerCleanupCommand extends Command
         ));
     }
 
-    // An empty sender would make EmailService throw on an unresolvable From, which would take the purge down with it as the digest is sent first - the recipient doubles as the sender then, an address that is by definition deliverable here
+    // Falls back to the recipient as sender, since an empty one would make EmailService throw and abort the purge
     private function emailFrom(string $mailto): string
     {
         $from = (string) $this->configService->get('email-from');

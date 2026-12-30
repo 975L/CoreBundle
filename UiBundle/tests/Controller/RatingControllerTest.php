@@ -10,7 +10,9 @@
 
 namespace c975L\UiBundle\Tests\Controller;
 
+use c975L\UiBundle\Contract\FavoriteItemProviderInterface;
 use c975L\UiBundle\Controller\RatingController;
+use c975L\UiBundle\Registry\FavoriteItemRegistry;
 use c975L\UiBundle\Service\RateLimiterGuard;
 use c975L\UiBundle\Service\RatingService;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -21,7 +23,7 @@ use Symfony\Component\RateLimiter\LimiterInterface;
 use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
-// The route takes no csrf token, so what stands in its place is checked here: a json body (which sends a cross-origin caller through a preflight nothing answers) and an origin that is this site's own. Neither may make the server open a session - a Set-Cookie would be kept by the shared cache the rated page sits in
+// No csrf token: checks a json body (forcing cross-origin preflight) and own origin, never opening a session a shared cache would keep
 #[AllowMockObjectsWithoutExpectations]
 class RatingControllerTest extends TestCase
 {
@@ -129,6 +131,22 @@ class RatingControllerTest extends TestCase
         $this->assertSame(Response::HTTP_TOO_MANY_REQUESTS, $response->getStatusCode());
     }
 
+    // A draft, or an id nothing was ever published under, takes no vote
+    public function testAVoteOnSomethingNotPublicIsNotFound(): void
+    {
+        $service = $this->createMock(RatingService::class);
+        $service->method('resolveVoter')->willReturn(self::TOKEN);
+        $service->expects($this->never())->method('vote');
+
+        $provider = $this->createStub(FavoriteItemProviderInterface::class);
+        $provider->method('supports')->willReturn(true);
+        $provider->method('getItems')->willReturn([]);
+
+        $response = $this->controller($service, provider: $provider)->vote('book', 42, $this->request(['value' => 4, 'token' => self::TOKEN]));
+
+        $this->assertSame(Response::HTTP_NOT_FOUND, $response->getStatusCode());
+    }
+
     private function request(array $payload): Request
     {
         $request = Request::create('/rating/book/42', 'POST', server: ['REMOTE_ADDR' => '203.0.113.7'], content: json_encode($payload));
@@ -138,8 +156,13 @@ class RatingControllerTest extends TestCase
         return $request;
     }
 
-    private function controller(?RatingService $service = null, bool $accepted = true): RatingController
+    private function controller(?RatingService $service = null, bool $accepted = true, ?FavoriteItemProviderInterface $provider = null): RatingController
     {
+        $registry = new FavoriteItemRegistry();
+        if (null !== $provider) {
+            $registry->addProvider($provider);
+        }
+
         if (null === $service) {
             $service = $this->createMock(RatingService::class);
             $service->method('resolveVoter')->willReturn(self::TOKEN);
@@ -153,6 +176,6 @@ class RatingControllerTest extends TestCase
         $factory = $this->createMock(RateLimiterFactoryInterface::class);
         $factory->method('create')->willReturn($limiter);
 
-        return new RatingController($service, new RateLimiterGuard(), $factory);
+        return new RatingController($service, new RateLimiterGuard(), $registry, $factory);
     }
 }

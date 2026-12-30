@@ -9,7 +9,7 @@ import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
     static values = {
-        // Points at the copy vendored in this bundle's public/ - self-hosted rather than pulled from a CDN, which would hand a third party every visitor's IP and force an external script-src host into the site's CSP
+        // Self-hosted in public/ to avoid giving a CDN visitor IPs and adding an external script-src to CSP
         script: { type: String, default: "/bundles/c975lui/js/confetti.browser.min.js" },
     };
 

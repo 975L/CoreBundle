@@ -12,8 +12,7 @@ namespace c975L\ConfigBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/guided-ui.js, the DOM helpers and the highlighting the onboarding tour and the guided projects share
-// What it points at is written by whoever declares a step, so the selector reaching it is data rather than code: a step naming something that has moved, or naming it wrongly, must cost the highlight and nothing else - and the one shape that would take a page down, a selector the browser refuses to parse, is the one nothing in a file can be read for
+// Tests guided-ui.js highlighting: selectors are data, so a moved or unparsable one must cost only the highlight, not the page
 #[Group('browser')]
 class GuidedUiBehaviourTest extends JsCase
 {

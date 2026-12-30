@@ -38,7 +38,7 @@ class StylesheetExtension
         $request = $this->requestStack->getCurrentRequest();
         $baseUrl = $request ? $request->getSchemeAndHttpHost() : '';
 
-        // In dev, keeps each bundle's stylesheet separate for instant reload on every CSS edit; in prod, links to the single file compiled by StylesheetCacheWarmer instead, plus any absolute URL (CDN resources like cookieconsent.min.css) which stays served on its own. Falls back to the per-bundle list below when that compiled file doesn't exist yet (e.g. the first request right after a deploy, before cache:warmup has run) instead of linking a 404 and losing every local stylesheet at once. A single filemtime() call doubles as both the existence check and the cache-busting value below, instead of two separate stat()s.
+        // Dev links each bundle stylesheet; prod links the StylesheetCacheWarmer file plus external URLs, falling back per bundle if it is not yet built
         $compiledPath = $this->buildDir . '/site.css';
         $compiledMtime = $this->debug ? false : @filemtime($this->projectDir . '/public/' . $compiledPath);
         if (false !== $compiledMtime) {
@@ -63,13 +63,13 @@ class StylesheetExtension
         // An app's own sheet under assets/ is served by AssetMapper, whose root is that directory: the prefix the registered path carries is not part of its logical path
         $url = $baseUrl . $this->packages->getUrl(StylesheetRegistry::logicalPath($path));
 
-        // A generated sheet carries no AssetMapper hash, so its own mtime is the only thing that can bust the browser's copy - without it, a theme color or font changed in the back-office keeps showing the previous value until a hard reload, the stale file leaving --c975l-color-primary/--c975l-font-family-title undefined and every rule falling back to the shipped default
+        // Generated sheets have no AssetMapper hash, so mtime busts browser caches, else back-office theme changes stay invisible until a hard reload
         $mtime = StylesheetRegistry::isGenerated($path, $this->buildDir) ? @filemtime($this->projectDir . '/public/' . $path) : false;
 
         return false !== $mtime ? $this->addCacheBustingParam($url, $mtime) : $url;
     }
 
-    // A stylesheet under the build directory is generated outside any asset-manifest build step (see StylesheetCacheWarmer and ThemeVariablesCssListener) - Packages::getUrl() has no way to know its content changed on a later warmup, deploy or back-office edit, so its own versioning can't be relied on for those paths. Appending the file's own mtime as a query param busts caches independently of that.
+    // Generated stylesheets are versioned by their mtime, as no asset manifest knows when they change
     private function addCacheBustingParam(string $url, int $mtime): string
     {
         $separator = str_contains($url, '?') ? '&' : '?';

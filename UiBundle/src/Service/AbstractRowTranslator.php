@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Service;
 use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Contract\TranslatedRowInterface;
 
-// What a bundle's own rows say in another language: one row in every language, its translations living beside it. A bundle extends it with the owner type and the translated fields of each of its entities
+// Translations of a bundle's row, one row per language, owner type and fields set by the subclass
 abstract class AbstractRowTranslator
 {
     public function __construct(
@@ -35,7 +35,7 @@ abstract class AbstractRowTranslator
         return $this->contentTranslator->getTranslatableLocales();
     }
 
-    // Lays the language being rendered over each row's own texts, for the render being built and no longer - called by whatever is about to render them rather than on postLoad, the back office running in the editor's own language and a listing there having to go on showing the text the row was written in
+    // Lays translations over rows for this render only, not on postLoad, so the back office shows originals
     /** @param iterable<TranslatedRowInterface> $rows */
     public function apply(iterable $rows, ?string $locale = null): void
     {
@@ -58,7 +58,7 @@ abstract class AbstractRowTranslator
                 continue;
             }
 
-            // Given nothing to lay over, translate() hands back the translated fields alone - an untranslated one is absent rather than null, which is what makes the getters fall back on the text the row was written in
+            // Returns only translated fields, missing ones absent so getters fall back to the original text
             $row->setTranslated($this->contentTranslator->translate($this->owner($row), $id, [], $this->fields($row), $locale));
         }
     }
@@ -94,7 +94,7 @@ abstract class AbstractRowTranslator
         }
     }
 
-    // The languages this row really exists in, its own included - a row saying something in a language the moment its own name does, since a description translated under a name that was not is half a sheet. Read through ContentTranslator::values(), preloadEveryLanguage() above reading every language ahead.
+    // Languages the row exists in, its own included, counted only when its name is translated
     /** @return list<string> */
     public function translatedLocales(TranslatedRowInterface $row): array
     {

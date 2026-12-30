@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Composes the weekly "everything went fine" email out of the HealthCheckResult rows every backup run leaves behind. Deliberately reads the window rather than one run: `c975l:config:backup --report` only ever tells what the run carrying it just did, so a Wednesday failure between two healthy Mondays is invisible in it, and a Monday that dies before sending leaves no mail at all - which is the one signal nobody notices. Built here rather than in the command, so what the digest says can be tested without a mailer
+// Weekly all-fine email from a window of backup rows, so midweek failures and silent runs are seen
 class BackupDigestBuilder
 {
     public const DEFAULT_DAYS = 7;
@@ -66,7 +66,7 @@ class BackupDigestBuilder
         return $counts;
     }
 
-    // The longest silence in the window, the stretch between the last run and now included: a scheduler that stopped on Wednesday and a run that failed both need saying, and only the first one leaves nothing at all behind to say it. The stretch before the first run is left out on purpose - a site whose backups started three days ago hasn't skipped the four days before that
+    // Longest gap in the window including up to now, ignoring the time before the first run
     private function longestGapHours(array $runs, \DateTimeImmutable $now): ?int
     {
         if (empty($runs)) {
@@ -148,7 +148,7 @@ class BackupDigestBuilder
         ));
     }
 
-    // Where the archive started the week and where it ended it: the shrink warning only ever compares a run against the one before it, so a slow drift over 28 runs never trips it and is only visible from the two ends
+    // Archive size at both ends of the week, since slow drift never trips the run-to-run shrink warning
     private function sqlTrendLines(array $runs): array
     {
         $last = $this->detail($runs[0], 'sqlBytes', 0);
@@ -219,7 +219,7 @@ class BackupDigestBuilder
         return ($run->getDetails() ?? [])[$key] ?? $default;
     }
 
-    // The same threshold BackupAlertProvider raises its staleness alert on, read from the same entry so the dashboard and the email never disagree on what "late" means - and silent alike when it holds nothing
+    // Same staleness threshold as BackupAlertProvider, silent when empty
     private function maxAgeHours(): ?int
     {
         $configured = (int) $this->configService->get('site-backup-max-age-hours');

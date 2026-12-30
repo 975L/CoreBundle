@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Twig;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 use Twig\Attribute\AsTwigFunction;
 
-// Draws the run of blocks a "shared_block" pointer names, each through render_block() and its own cache entry - one entry per shared block, reused by every page showing it. The pointer's own entry is tagged with them all (see BlockCacheTagResolver), so editing the shared block refreshes every page at once
+// Draws the blocks a "shared_block" pointer names, one cache entry per shared block; the pointer's entry is tagged with them so edits refresh every page
 class SharedBlockExtension
 {
     /** @var array<string, true> the slugs being drawn right now, a shared block that ends up showing itself drawing nothing the second time */
@@ -25,7 +25,7 @@ class SharedBlockExtension
     ) {
     }
 
-    // Empty for an empty or unknown slug - a pointer left without its shared block renders nothing rather than a hole - and for a loop. Called from inside the pointer's own render_block(), so the html comes back raw and the outermost render lays the nonce and the links on it
+    // Empty for an empty or unknown slug or a loop; html is returned raw so the outermost render applies nonce and links
     #[AsTwigFunction('render_shared_block', isSafe: ['html'])]
     public function renderSharedBlock(string $slug, bool $priority = false): string
     {

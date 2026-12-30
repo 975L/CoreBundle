@@ -12,7 +12,7 @@
     {% endif %}
 {% endblock %}
 
-{# Mirrors EasyAdmin's own ea_text_editor_widget (TextEditorField, used by every bundle for its prose fields) for the rephrase toolbar alone: the include cannot be added from the inner textarea_widget below, which EasyAdmin renders BEFORE the editor wrapper - the toolbar would sit above the editor there, when TrixEditorType puts it under #}
+{# Mirrors ea_text_editor_widget to place the rephrase toolbar below the editor, which the textarea theme cannot #}
 {% block ea_text_editor_widget %}
     {{ form_widget(form, {attr: attr|merge({
         class: 'ea-text-editor-content d-none',
@@ -45,7 +45,7 @@
 <div class="empty collection-empty"></div>
 {% endblock %}
 
-{# Mirrors EasyAdmin's own collection_widget for its add button alone: "Ajouter un nouvel élément" reads the same for every collection, so on a screen listing something else under the blocks (a gallery category's medias, say) it is what gets clicked meaning to add that something else - a collection of blocks names what it really adds, every other collection keeps EasyAdmin's wording #}
+{# Mirrors collection_widget so a block collection's add button names what it adds, others keep EasyAdmin wording #}
 {% block collection_widget %}
     {# "ea_vars" is set on every form view, but its field only on a real EasyAdmin field - a collection nested inside a BlockType (a hero's images...) carries none, and keeps the default wording #}
     {% set ea_field = form.vars.ea_vars.field|default(null) %}
@@ -79,11 +79,7 @@
     {% endif %}
 {% endblock collection_widget %}
 
-{# The layout of any block kind's own data sub-form, themed once for all of them through the shared "ui_block_data" block prefix BlockType gives it (the edit screen is rendered by EasyAdmin, which knows nothing of form/block.html.twig - that one only renders the fragment the kind picker loads over AJAX).
-   Two things a kind's FormType can ask of it, both optional and both declarative:
-   - "data-block-fieldset" on a field's row_attr groups consecutive fields carrying the same value into a <fieldset> legended with it (a translation key, in the "ui" domain). A kind holding several faces or several sides of one thing - flip_card's recto and verso - is otherwise one flat run of fields where only the labels say which is which.
-   - "media_after" on this view names the field the block's own media collection is rendered after, instead of under everything. On flip_card that puts the illustrations inside the "recto" fieldset, next to the face the first one is shown on. The collection is a sibling of this sub-form, hence the reach through form.parent - and Symfony's own "form_rows" skips a child already rendered, so the outer loop does not render it a second time.
-   The groups are read into a list up front: Twig scopes a "set" to one iteration of a "for", so the running state a straight loop would need cannot survive from one field to the next #}
+{# Shared layout for block data forms, with "data-block-fieldset" grouping and "media_after" placing the media collection #}
 {% block ui_block_data_widget %}
     {% set fieldsets = form|map(child => child.vars.row_attr['data-block-fieldset']|default('')) %}
     {% set names = fieldsets|keys %}

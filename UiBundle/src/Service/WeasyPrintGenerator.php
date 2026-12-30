@@ -18,21 +18,7 @@ use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 use Twig\Environment;
 
-/**
- * The other engine, for a server that carries it: WeasyPrint draws modern CSS where DompdfGenerator draws CSS 2.1.
- *
- * Shipped with this bundle and costing nothing to anybody: it shells out to a binary, exactly as the PDF
- * thumbnails shell out to Ghostscript (see VichPdfThumbnailListener), so there is no Composer dependency to add
- * and a site without the binary simply never reaches this class (see PdfGenerator, which picks).
- *
- * Two things differ from the engine shipped as the default, and both are the caller's to know:
- *
- * - the page size is CSS here and an argument there, so the size asked for is written into the document as an
- *   "@page" rule rather than handed to the engine;
- * - remote fetching cannot be switched off on this command line, where Dompdf refuses it outright. A print
- *   template is this ecosystem's own and names no remote url, but a site turning this engine on is trusting the
- *   markup it prints - which is the reason the default stays the one that can say no.
- */
+// WeasyPrint engine for modern CSS; page size goes into CSS and remote fetching can't be disabled
 class WeasyPrintGenerator implements PdfGeneratorInterface
 {
     // Enough for a long document on a loaded server, and short enough that a hung binary is not a request held open forever
@@ -83,7 +69,7 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return $process->getOutput();
     }
 
-    // Whether the binary is there, which is what decides between the two engines (see PdfGenerator): one too slow to answer did start, so a loaded server neither fails here nor falls back to the other engine
+    // Whether the binary exists; a slow one still counts, so a loaded server doesn't switch engines
     public function isAvailable(): bool
     {
         $process = new Process([$this->binary(), '--version']);
@@ -98,7 +84,7 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return $process->isSuccessful();
     }
 
-    // Writes the page size and the footer asked for into the head, this engine reading them from CSS where the other takes them as arguments, appended rather than replacing what the template declares as a print template states its own margins
+    // Appends @page size and footer CSS, without replacing the template's margins
     /** @param array<string, mixed> $options */
     private function withPageRule(string $html, array $options): string
     {
@@ -132,7 +118,7 @@ class WeasyPrintGenerator implements PdfGeneratorInterface
         return sprintf('@page { size: %s; }', $size);
     }
 
-    // The footer as a bottom margin box, its {page} and {pages} turned into the CSS page counters, its {logo} into the site's logo, the whole line then leading to the site as a margin box holds one link at most
+    // Footer as a bottom margin box with page counters and logo, the whole line being one link
     private function footerRule(?string $footer): string
     {
         if (null === $footer || '' === $footer) {

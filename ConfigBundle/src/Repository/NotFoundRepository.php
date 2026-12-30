@@ -26,13 +26,13 @@ class NotFoundRepository extends ServiceEntityRepository
 {
     public function __construct(
         ManagerRegistry $registry,
-        // The rows are written from the exception listener, where a flush that fails would close the entity manager - and the error page rendering right after needs it for its own menus and blocks. A statement on the connection cannot do that, so the recording of a 404 can never turn a 404 page into a 500
+        // Written from the exception listener with a direct statement, as a failed flush would close the entity manager the error page needs
         private readonly Connection $connection,
     ) {
         parent::__construct($registry, NotFound::class);
     }
 
-    // Counts one more hit on a path already known, or opens its row. Two statements at worst, on a request that is already an error - and none at all on the vast majority of 404s, which carry no referer and never reach here
+    // Counts one more hit on a known path or opens its row; only for 404s carrying a referer, so most never reach here
     public function record(string $path, string $referer, bool $internal, \DateTimeImmutable $seenAt): void
     {
         // Bound as immutable, which is what a clock hands over - the two types write the very same DATETIME, and only the immutable one accepts the value without converting it first

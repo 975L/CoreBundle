@@ -14,8 +14,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// Closed list of widths available for a block's own wrapper (Card/Slider/VideoIframe...), separate from ImageClassChoiceType which covers the image embedded inside a block - fill in as needed
-// Width and nothing else, since the "box-shadow" this list used to offer never did anything: the Card component writes that class on every card it renders, and BlockShadowChoiceType is where a shadow has been chosen since. An editor picking it changed no pixel, and the field read as two settings where it holds one
+// Widths for a block wrapper only, not images; the removed "box-shadow" option did nothing, see BlockShadowChoiceType
 class BlockClassChoiceType extends AbstractType
 {
     public const CHOICES = [

@@ -17,7 +17,7 @@ use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
-// What a source hands back in CollectionItem::$data reaches this adapter as plain block data, so the props opening the card's stat variant are read here exactly as an editor's own would be (see CardStatVariantTest for the variant itself)
+// CollectionItem::$data reaches the adapter as plain block data, so the card stat props are read like an editor's (see CardStatVariantTest)
 class CollectionItemStatVariantTest extends TestCase
 {
     // A portrait, a qualifying line and a score: an item drawn from a source reads like the card an app renders itself when it holds the entity
@@ -79,7 +79,7 @@ class CollectionItemStatVariantTest extends TestCase
         $this->assertStringContainsString('content="Text"', $html);
     }
 
-    // A bare Environment writes the "<twig:...>" calls out as text, which is what these assertions read - and stringifies "stats" on the way, where the component syntax hands the array over as it is (see TwigPreLexer). That one warning is dropped here rather than worked around in the template
+    // A bare Environment writes <twig:...> as text and stringifies "stats"; that warning is dropped here
     private function render(array $context): string
     {
         $twig = HtmlSanitizerKernel::register(new Environment(new FilesystemLoader(\dirname(__DIR__, 2) . '/templates')));

@@ -67,7 +67,7 @@ class CspNonceCookieSubscriberTest extends TestCase
         $this->assertNull($this->nonceCookie($response));
     }
 
-    // Over https the "__Host-" prefix applies, which a browser refuses to accept from a subdomain adding a Domain: the signature says the server issued the value, never that this visitor was handed it. The prefix also demands Secure and a "/" path, both of which the cookie carries
+    // Over https the "__Host-" prefix blocks subdomain cookies, the signature proving only that the server issued the value
     public function testSendsAHostPrefixedCookieOverHttps(): void
     {
         $request = Request::create('https://example.com/');

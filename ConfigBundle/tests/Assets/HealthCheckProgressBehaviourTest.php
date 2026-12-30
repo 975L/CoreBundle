@@ -12,8 +12,7 @@ namespace c975L\ConfigBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/health-check-progress.js following a run whose answers the scenario writes itself
-// The banner follows a queue the page knows nothing about, so every one of its states is a timer and an answer: a poll that fails must be silent and the next one must still come, and a run given up on server-side must say so rather than spin for ever. The one state that cannot be exercised here is the reload, which would take the page this suite shares out from under it - what is checked instead is that nothing reloads while the run is still short of what the page was rendered with
+// Tests health-check-progress.js with scripted answers: silent failed polls, reporting a given-up run, no reload while short
 #[Group('browser')]
 class HealthCheckProgressBehaviourTest extends JsCase
 {

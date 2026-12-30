@@ -16,7 +16,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One row per (url, kind) check run, appended by HealthCheckRunner - kept as history rather than upserted in place, so the "Health check" dashboard page (HealthCheckResultRepository::findLatestPerUrlAndKind()) can later grow a trend view without a schema change. Bounded by HealthCheckRetentionPurger, which each health check run calls: the weekly and monthly runs this table was sized for do stay a modest row count for years, the row BackupResultRecorder appends every six hours does not, and every SQL dump carries whatever it has grown to
+// One row per check run kept as history, purged by HealthCheckRetentionPurger since backup rows are added every six hours
 #[ORM\Entity(repositoryClass: HealthCheckResultRepository::class)]
 #[ORM\Table(name: 'site_health_check_result')]
 #[ActivityLogIgnored]
@@ -30,7 +30,7 @@ class HealthCheckResult
     public const STATUS_OK = 'ok';
     public const STATUS_WARNING = 'warning';
     public const STATUS_ERROR = 'error';
-    // Not ok/warning/error: no verdict could be reached, either because the check never ran (eg. the page doesn't resolve on the checked environment yet) or because the target is up but turns automated probes down (a store answering 403 to a HEAD). Kept visually neutral rather than a warning/error color, and left out of the dashboard table's default view along with the ok rows: neither case is something an editor can act upon, and a red row nobody can act on is what makes a dashboard get ignored
+    // Unreachable verdict, check not run or probes refused, neutral and hidden by default as nobody can act on it
     public const STATUS_SKIPPED = 'skipped';
 
     // The length of the url, label and edit url columns: a longer value is cut rather than failing the single flush a whole run is written in
@@ -63,7 +63,7 @@ class HealthCheckResult
     #[Assert\Length(max: 255)]
     private ?string $label = null;
 
-    // Admin CRUD edit URL for the entity behind this row (eg. SiteBundle's Page edit screen), null when the check has no such counterpart (eg. site-wide checks) - kept separate from url, which is the actually-tested public address
+    // CRUD edit URL of the row's entity, null for site-wide checks, separate from the tested url
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $editUrl = null;
@@ -84,7 +84,7 @@ class HealthCheckResult
     #[ORM\Column(name: 'checked_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $checkedAt;
 
-    // When an admin declared this very row dealt with, from the dashboard's own table - it then leaves the table's default view and stops counting towards the dashboard alert, while staying in the table and in the CSV export the audit trail is made of. Borne by the row and not by the (url, kind) pair on purpose: rows are appended, never updated, so the next run records a fresh unacknowledged one and a problem that was not actually fixed comes straight back
+    // Acknowledgement hiding a row from view and alerts, per row so an unfixed problem returns next run
     #[ORM\Column(name: 'acknowledged_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $acknowledgedAt = null;
 

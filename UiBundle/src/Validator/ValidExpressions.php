@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Validator;
 
 use Symfony\Component\Validator\Constraint;
 
-// Class-level constraint on Form: every FormOutput expression it owns has to be evaluable against that same Form's own variables, which no single output can check on its own - it depends on the fields beside it and on the outputs placed before it. Checked by ValidExpressionsValidator
+// Class-level constraint on Form: every FormOutput expression must evaluate against the form's variables, checked by ValidExpressionsValidator
 #[\Attribute(\Attribute::TARGET_CLASS)]
 class ValidExpressions extends Constraint
 {

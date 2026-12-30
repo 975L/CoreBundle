@@ -51,7 +51,7 @@ class BlockEditUrlRegistryTest extends TestCase
         $this->assertSame([1 => '/from-a'], $registry->getEditUrls([]));
     }
 
-    // EasyAdmin reads the dashboard these URLs are mounted under from a cache map only written when the route collection is regenerated, so a provider can throw on a perfectly working site (a wiped cache pool, fresh compiled routes) - the page then loses that provider's hover buttons only, where a thrown error would 500 the public page holding the blocks
+    // EasyAdmin reads a route-time cache map, so a provider may throw on a healthy site; only its hover buttons are lost, never a 500
     public function testGetEditUrlsSkipsAProviderThatThrows(): void
     {
         $failing = $this->createStub(BlockEditUrlProviderInterface::class);

@@ -22,7 +22,7 @@ use c975L\UiBundle\Service\ReportService;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The visitors' reports on the site's MCP endpoint, as on their two screens: an editor reads what was reported, an administrator opens or closes a kind of thing or one thing to reports - the site's own switch being the "ui-enable-reports" setting, written by config_entry_edit
+// MCP reports: editors read, admins open or close; the site switch is "ui-enable-reports" via config_entry_edit
 class ReportTools
 {
     // Reports a list gives by default

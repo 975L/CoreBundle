@@ -20,7 +20,7 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
-// Embeds a single Media upload (c975L\UiBundle\Entity\Media, role=null) for the share image an entity owns alone - SiteBundle's Page::$ogImage and ConfigBundle's UrlMetadata::$ogImage, both of which draw this very form
+// Single Media upload (role=null) for the share image of Page::$ogImage and UrlMetadata::$ogImage
 class OgImageType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -32,7 +32,7 @@ class OgImageType extends AbstractType
             $event->getData()?->markAsOgImage();
         });
 
-        // What the image shows, for whoever is read the share rather than shown it - "og:image:alt" in both layouts. The very field the media library gives every other image (see MediaUploadType), under the same label
+        // "og:image:alt" text, the same field and label as the media library's
         $builder->add('alt', TextType::class, [
             'label' => 'label.alt_text',
             'required' => false,

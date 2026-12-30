@@ -3,7 +3,7 @@
 {% block main %}
     <section class="text-center">
         <twig:ea:PageHeader title="{{ 'label.management'|trans({}, 'config') }}" description="{{ 'label.management_interface'|trans({}, 'config') }}" />
-        {# Guided tour and guided projects side by side: the first shows what the back-office holds, the second walks through a real task to carry out, listed on a page of their own (see GuidedProjectController::index()). Then the ecosystem's films and block showcase, the same for every site (see EcosystemUrls) #}
+        {# Guided tour and projects side by side, then the ecosystem's films and block showcase (see EcosystemUrls) #}
         <div class="d-flex flex-wrap justify-content-center gap-2">
             {{ include('@c975LConfig/management/_onboarding_tour.html.twig', { steps: onboardingSteps }) }}
             {% if hasGuidedProjects %}
@@ -28,7 +28,7 @@
     {# Shortcuts merged across every bundle's ShortcutProvider, one titled row per category - the partial draws its own heading, the roles deciding what is left to show being read there #}
     {{ include('@c975LConfig/management/_shortcuts.html.twig', { categories: shortcutCategories }) }}
 
-    {# Essential actions merged across every bundle's EssentialActionProvider - only the ones left to do, the section going away once the site is set up. Not built at all for an editor (see DashboardController::index()) #}
+    {# Essential actions from every EssentialActionProvider, only pending ones, hidden once set up and never built for editors #}
     {% set pendingActions = essentialActions|filter(action => not action.isDone) %}
     {% if pendingActions|length > 0 %}
         {{ include('@c975LConfig/management/_essential_actions.html.twig', { actions: pendingActions, progress: essentialActionsProgress }) }}

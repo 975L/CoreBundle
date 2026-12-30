@@ -13,10 +13,10 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Entity\HealthCheckResult;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What to do about the "database-load" row DatabaseLoadHealthCheckProvider writes. A rate on its own tells nobody where to look, and the counters answer the one question that decides it: whether the load follows the traffic or exists without it - a background process polling the database costs exactly as much at 4am as at noon, and no amount of reading page code will ever show it
+// Advice for "database-load", the counters telling whether load follows traffic or background polling
 class DatabaseLoadHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterface
 {
-    // Past this share of the average, what the server does during the run's own few seconds is what it does all the time - the weekly run happening at night (see the scaffold's MaintenanceSchedule), that floor is what runs with nobody on the site
+    // Above this share of average, the night run's load is what the server always does with nobody there
     private const float BACKGROUND_SHARE = 0.7;
 
     public function __construct(
@@ -48,7 +48,7 @@ class DatabaseLoadHealthCheckAdviceProvider implements HealthCheckAdviceProvider
         return $advice;
     }
 
-    // Said on the row's own verdict rather than on a threshold of its own: DatabaseLoadHealthCheckProvider already decides what an acceptable share of empty transactions is, and a second copy of that number here would drift away from it
+    // Uses the row's verdict to avoid a duplicate threshold drifting from DatabaseLoadHealthCheckProvider
     private function emptyTransactionLines(array $details, string $status): array
     {
         $judged = $details['window'] ?? $details['instant'] ?? null;

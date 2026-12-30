@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Management;
 
 use c975L\ConfigBundle\Management\ImportmapProviderInterface;
 
-// Same import names as ScriptProvider (BundleScriptAdminProviderInterface/BundleScriptProviderInterface) - that one tells the dashboard/front layout which scripts to load, this one tells c975l:config:check-importmap what importmap.php entry each one needs
+// Same import names as ScriptProvider, telling c975l:config:check-importmap the importmap.php entries needed
 class ImportmapProvider implements ImportmapProviderInterface
 {
     public function getAdminImportmapEntries(): array
@@ -22,7 +22,7 @@ class ImportmapProvider implements ImportmapProviderInterface
                 'path' => 'assets/controllers-admin.js',
                 'entrypoint' => true,
             ],
-            // No entrypoint: nothing loads this one as a <script> of its own, it is imported by name from another bundle's admin controller (see readme, "Reusing the gesture elsewhere"). Declared all the same because a bare specifier with no importmap entry doesn't just fail to resolve - it takes the whole importing module down with it, and every controller that module was going to register with it
+            // No entrypoint as it's imported by name, but declared since a missing importmap entry breaks the whole importer
             '@c975l/ui-bundle/pointer-sort.js' => [
                 'path' => 'assets/js/pointer-sort.js',
             ],
@@ -40,7 +40,7 @@ class ImportmapProvider implements ImportmapProviderInterface
                 'path' => 'assets/controllers.js',
                 'entrypoint' => true,
             ],
-            // No entrypoint, same as pointer-sort.js above: imported by name from another bundle's front controller, PaymentBundle's basket handlers borrowing the language reading and the translation this one holds rather than copying them
+            // No entrypoint, imported by name by PaymentBundle's basket handlers to reuse language and translation
             '@c975l/ui-bundle/handlers.js' => [
                 'path' => 'assets/js/handlers.js',
             ],

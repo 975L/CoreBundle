@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Customizing a legal model is deliberately its own screen rather than a few more fields on the block's form: the rows depend on which model the block points at, and BlockFormController's ajax sub-form only ever knows a block's kind, never its data
+// Legal model customizing has its own screen, as rows depend on the chosen model, unknown to the ajax sub-form
 class LegalModelController extends AbstractController
 {
     // EasyAdmin prefixes this with the Dashboard's own route name, giving management_XXX
@@ -47,7 +47,7 @@ class LegalModelController extends AbstractController
     ) {
     }
 
-    // Every legal document of the site, with how far each one has drifted from the bundle's own wording. Walked block by block rather than page by page: the bundle owning the pages (SiteBundle) is only asked where each one sits, through BlockLocationProviderInterface, so a site holding legal documents without it still lists them - it simply lists them without a location
+    // Lists every legal document with its drift from the bundle wording, block by block so sites without SiteBundle still see them
     #[AdminRoute(
         path: '/ui/legal-models',
         name: 'ui_legal_models',
@@ -69,7 +69,7 @@ class LegalModelController extends AbstractController
                 'location' => $locations[$block->getId()] ?? null,
                 'block' => $block,
                 'model' => $model,
-                // customize() 404s on a model this bundle no longer ships (an imported block, a model dropped by an update), so the row must not offer a link into it - the block is still listed, that being how one finds out it needs its model reassigned
+                // No customize link for a model this bundle no longer ships, which would 404; the block is still listed
                 'known' => $this->catalog->has($model),
                 'label' => $this->catalog->label($model),
                 'hidden' => \count((array) ($customization['hidden'] ?? [])),
@@ -142,7 +142,7 @@ class LegalModelController extends AbstractController
         return $this->redirectToRoute(self::CUSTOMIZE_ROUTE, ['block' => $block->getId()]);
     }
 
-    // The flat unit list nested back into the two levels the screen renders, each carrying the index of its own row in the form's "units" collection. Sub-sections are drawn inside their section's card, which is also what scopes the drag and drop: ea-sortable only ever reorders within one collection container
+    // Nests the flat units back into sections, keeping form row indexes; drag and drop stays within one section
     private function tree(array $ordered): array
     {
         $tree = [];

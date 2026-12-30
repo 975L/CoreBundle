@@ -18,7 +18,7 @@ use c975L\UiBundle\Repository\ReviewRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What a review waiting for a decision says on the dashboard: nothing of it shows on the site until someone reads it, so an unread one is a visitor left without an answer rather than a queue that empties itself
+// Dashboard wording for a pending review, as nothing shows until someone reads it
 class ReviewAlertProvider implements AlertProviderInterface
 {
     public function __construct(

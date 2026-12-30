@@ -16,7 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use Psr\Clock\ClockInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What the installed bundles offer and the site doesn't use yet: the sidebar's CRUDs with nothing in them, read off the menus rather than declared bundle by bundle so one a bundle ships tomorrow is found the same way, then the config entries switching a feature on still left empty (see UnusedConfigFeatureReader)
+// What the installed bundles offer but the site doesn't use yet: empty CRUDs read off the menus, then feature config entries left empty
 class UnusedFeatureBuilder
 {
     // Enough to be read at a glance, a few others coming round the next day

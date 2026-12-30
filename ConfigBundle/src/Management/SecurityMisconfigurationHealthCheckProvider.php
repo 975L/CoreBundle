@@ -15,10 +15,10 @@ use c975L\ConfigBundle\Service\SecurityProbeClient;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The OWASP "security misconfiguration" family, in the only form a health check can honestly answer for: what the deployed site hands to an anonymous visitor. Everything checked here needs the production site to exist - a debug front controller left routable, a file the web server serves that it should not, a session cookie missing its flags. What is checked from the code instead (a vulnerable dependency, OWASP A06) belongs to "composer audit" in the CI, before the push, not to a run against a site already deployed. Companion to SecurityHeadersHealthCheckProvider: same site-wide scope, same single row on the site root
+// OWASP misconfiguration visible to anonymous visitors on production, dependencies left to "composer audit"
 class SecurityMisconfigurationHealthCheckProvider implements HealthCheckProviderInterface
 {
-    // The dev front controller's tooling, routable on any site deployed with APP_ENV=dev. Path => a string its real content carries, for the same reason as SENSITIVE_FILES below. "/_fragment" is left out: a Symfony site answers it 400 or 403 whether it runs in debug or not, so a 200 there only ever comes from a catch-all route. A path answering 3xx or 4xx is not exposed, which is why redirects are never followed (see SecurityProbeClient)
+    // Dev front controller paths with expected content, "/_fragment" omitted, redirects never followed
     private const array DEBUG_PATHS = [
         '/_profiler' => 'Symfony Profiler',
         '/_wdt/latest' => 'sf-toolbar',
@@ -37,7 +37,7 @@ class SecurityMisconfigurationHealthCheckProvider implements HealthCheckProvider
 
     private const array FLAGS = ['secure', 'httponly', 'samesite'];
 
-    // A severity of an issue inside "details", never a HealthCheckResult status: it is what a finding worth naming but not worth acting on gets, so it shows in the summary without turning the row orange forever
+    // An issue severity, not a row status, so minor findings show without turning the row orange
     private const string SEVERITY_INFO = 'info';
 
     public function __construct(
@@ -126,7 +126,7 @@ class SecurityMisconfigurationHealthCheckProvider implements HealthCheckProvider
         return $listed ? [$this->issue(HealthCheckResult::STATUS_WARNING, 'label.health_check_security_misconfig_directory_listing', ['%paths%' => implode(', ', $listed)])] : [];
     }
 
-    // A 200 alone proves nothing on a site with a catch-all route, and neither does a content type: a real directory listing is html, exactly like the page a soft 404 would answer with. Recognising the content is the only evidence kept, every marker probed for sitting in the first bytes of the file or listing that carries it
+    // Only a content marker is evidence, as a catch-all route answers 200 with html just like a directory listing would
     private function isServed(string $url, string $marker): bool
     {
         try {
@@ -166,7 +166,7 @@ class SecurityMisconfigurationHealthCheckProvider implements HealthCheckProvider
         return $issues;
     }
 
-    // "X-Powered-By" is the site's own to remove (expose_php, header_remove), hence a warning; "Server" belongs to a managed host that rarely lets it be touched, so it is reported without weighing on the status
+    // "X-Powered-By" is the site's to remove, "Server" usually the host's, so only reported
     private function findBanners(array $root): array
     {
         $issues = [];

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// Implement to tell how long a thing of your kind plays, read by the server itself, so a play of it only counts once enough of it really went by (see PlayTicket). A kind no provider supports is counted on the ticket alone, with no time asked for
+// Implement to give a playable's duration, read server side so a play counts only after enough of it; otherwise ticket only
 #[AutoconfigureTag('c975l.play_duration_provider')]
 interface PlayDurationProviderInterface
 {

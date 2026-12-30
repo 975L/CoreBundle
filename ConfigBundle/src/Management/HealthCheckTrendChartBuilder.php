@@ -16,7 +16,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
-// Builds the "is our site's health improving or degrading" line chart for the Health check page, from HealthCheckResultRepository::findStatusCountsByDate() - the historisation artefact (RGAA/EAA audit trail), not a per-page breakdown
+// Builds the health status trend chart, a RGAA/EAA history artefact
 class HealthCheckTrendChartBuilder
 {
     private const array COLORS = [

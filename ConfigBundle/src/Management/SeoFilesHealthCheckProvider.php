@@ -17,10 +17,10 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Checks robots.txt and the sitemaps are actually reachable and sane - both are silent, easy-to-forget deployment steps (eg. a fresh environment never running c975l:sitemaps:create, or an app-level robots.txt left blocking everything from a staging config). The robots.txt "blocks everything" check is a heuristic, not a full parser - it only catches the single most damaging misconfiguration (a global "Disallow: /" under "User-agent: *"), not every possible robots.txt edge case. The sitemaps are read off sitemap-index.xml (written by ConfigBundle's SitemapWriter, declaring every bundle's own sub-sitemap), each child it references getting its own row: SitemapWriter writes no file for a provider declaring nothing, so a sitemap-site.xml the index does not declare is not missing, and a missing index is an error only when a provider declares urls. Exhaustive, the files it reads depending on the site - no sitemap once it is private, no llms.txt while none is deployed - so a file it no longer reads has its last row dropped
+// Checks robots.txt blocking and sitemaps from sitemap-index.xml, dropping rows of files no longer read
 class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
-    // How long the sitemap file may go without being rewritten before it is called stale. Not a rule Google publishes: it's simply longer than any of the schedules this bundle documents (the weekly c975l:sitemaps:create entry), so only a sitemap that genuinely stopped being regenerated trips it
+    // Sitemap age called stale, longer than any documented schedule
     private const int STALE_AFTER_DAYS = 30;
 
     public function __construct(
@@ -63,7 +63,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         );
     }
 
-    // humans.txt carries no SEO weight at all, and is checked for what its absence says rather than for itself: SeoFilesWriter writes it for any site, so a missing one means c975l:seo:files:create never ran on this environment - a warning rather than the error robots.txt gets, nothing being lost to a crawler meanwhile. Its "Last update" line is the date the file was written, so a stale file is one whose own date has quietly started lying
+    // humans.txt absence means c975l:seo:files:create never ran, only a warning, stale by its "Last update" date
     private function checkHumans(string $url): array
     {
         try {
@@ -84,7 +84,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         return $this->row($url, 'humans.txt', HealthCheckResult::STATUS_OK, 'label.health_check_humans_ok');
     }
 
-    // Optional like sitemap-index.xml, and for a reason of its own: SeoFilesWriter writes no llms.txt as long as no url declares a title and "seo-llms-summary" is empty, which is a normal state for a site with nothing to index. So an absent file yields no row at all rather than a warning nobody can act on - only a deployed one is reported, on the count of entries it lists, which is what tells a real index from the title alone a misconfigured template would leave
+    // llms.txt is optional, so only a deployed one is reported, by its entry count
     private function checkLlms(string $url): array
     {
         try {
@@ -121,7 +121,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
 
         $blocksEverything = $this->blocksEverything($file['content']);
 
-        // On a site that declared itself out of search engines, closed is the state it asked for, and open is the one worth a row: a "seo-robots-private" set from the back-office only reaches the deployed file on the next c975l:seo:files:create, and until then the site is still being crawled
+        // On a private site an open robots.txt is reported, since the setting only applies at next file creation
         if ((bool) $this->configService->get('seo-robots-private')) {
             return $blocksEverything
                 ? $this->row($url, 'robots.txt', HealthCheckResult::STATUS_OK, 'label.health_check_robots_private')
@@ -156,7 +156,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
             : $this->row($url, $label, HealthCheckResult::STATUS_OK, 'label.health_check_sitemap_ok');
     }
 
-    // What a well-formed sitemap still fails to say: a urlset declaring nothing has Search Console report "0 page discovered" without a single error, and one the command stopped regenerating months ago has it stop coming back for it - both silent, and both what the c975l:sitemaps:create command not running on a deployment leaves behind
+    // Catches empty or no longer regenerated sitemaps, both silent in Search Console
     private function checkUrlset(string $url, string $label, array $file): array
     {
         $count = $this->countUrls($file['content']);
@@ -165,7 +165,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
             return $this->row($url, $label, HealthCheckResult::STATUS_WARNING, 'label.health_check_sitemap_empty');
         }
 
-        // The date the *file* was last written, not the freshest <lastmod> it declares: those carry each Page's own modification date, so a site whose content is simply stable would be called stale for as long as nobody edited it, however faithfully the command keeps running
+        // Uses file write date, not <lastmod>, so stable content is not called stale
         $lastModified = $file['lastModified'] ?? null;
         if (null !== $lastModified && $lastModified < new \DateTimeImmutable('-' . self::STALE_AFTER_DAYS . ' days')) {
             return $this->row($url, $label, HealthCheckResult::STATUS_WARNING, 'label.health_check_sitemap_stale', ['%date%' => $lastModified->format('d/m/Y')]);
@@ -184,7 +184,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         return false === $xml ? 0 : $xml->url->count();
     }
 
-    // A missing or unreachable index is an error only when a provider declares urls, SitemapWriter removing it otherwise. When present, each referenced sitemap gets its own row (via checkSitemap()) alongside the index's own row, so a broken child is pinpointed instead of buried in a single aggregate result
+    // Missing index is an error only if urls are declared, each child sitemap getting its own row
     private function checkSitemapIndex(string $url): array
     {
         try {
@@ -231,7 +231,7 @@ class SeoFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
         return basename(parse_url($url, PHP_URL_PATH) ?? $url);
     }
 
-    // @return list<string> the <loc> of every <sitemap> entry - libxml errors are swallowed since malformed XML here just yields no locations, already reported separately by the "<sitemapindex" substring check above
+    // @return list<string> sitemap <loc>s, libxml errors swallowed since the substring check reports malformed XML
     private function extractSitemapLocations(string $content): array
     {
         $previousSetting = libxml_use_internal_errors(true);

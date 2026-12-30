@@ -20,7 +20,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Translation\TranslatorBagInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What the member edits of their own account: every column the site's User holds beyond the ones the bundles manage, read off its Doctrine mapping as EasyAdmin's Users screen reads it, so a column added to the entity shows here with nothing to write. A site still adds, changes or removes a field through an AbstractTypeExtension on this type. Check readme for usage
+// Member edits every site User column not managed by bundles, extensible with an AbstractTypeExtension
 class AccountProfileType extends AbstractType
 {
     // The columns the bundles set or guard themselves: the address and the password have their own forms, the rest is not the member's to write
@@ -33,7 +33,7 @@ class AccountProfileType extends AbstractType
     ) {
     }
 
-    // One field per site column, its type guessed from the mapping, a "locale" column offered as the site's languages. The column the member logs in with is left out whatever its name (genealogie's "username"): changing it is changing the way in
+    // One field per site column, type guessed, "locale" as site languages, the login column left out
     #[\Override]
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {

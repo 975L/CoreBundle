@@ -17,7 +17,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Alerts on what the last health check found, on the dashboard and on the Health check page itself. It doubles as the "it's done" signal for a run queued from the dashboard (see HealthCheckController::run(), which returns as soon as the jobs are dispatched): unlike a flash message, it's still there whenever the admin comes back, and it goes away on its own once nothing is left to fix
+// Alerts on the last health check, also the lasting "done" signal for queued dashboard runs
 class HealthCheckAlertProvider implements AlertProviderInterface
 {
     public function __construct(
@@ -30,7 +30,7 @@ class HealthCheckAlertProvider implements AlertProviderInterface
 
     public function getAlerts(): array
     {
-        // Acknowledged rows left out: an admin who declared one dealt with has said there is nothing left to open the Health check page for, and the next run records a fresh unacknowledged row if they were wrong. Counted in SQL, the dashboard showing on every visit
+        // Counts unacknowledged rows in SQL, since the next run re-records unfixed problems
         $counts = $this->healthCheckResultRepository->countLatestUnacknowledgedPerStatus();
 
         $errors = $counts[HealthCheckResult::STATUS_ERROR]['count'] ?? 0;

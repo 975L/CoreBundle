@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The visual palette an editor picks a block kind from. None of it can be proven from a unit test - it is a browser sheet opened over a form - so what is locked here are the properties that make it safe to put in front of the <select>: the form still posts a kind without it, nothing it adds can submit the page, and it is laid out for the phone first.
+// Block kind palette over a <select>: unit tests cannot prove it, so locks that forms post without it, it never submits, and it is mobile-first
 class BlockPickerTest extends TestCase
 {
     private const string MODULE_JS = 'assets/js/block-picker.js';
@@ -29,7 +29,7 @@ class BlockPickerTest extends TestCase
         $this->assertStringContainsString("import './js/block-picker.js';", $this->read(self::ADMIN_BARREL));
     }
 
-    // The whole point of standing in front of the select rather than replacing it: every kind-change rule of BlockType reads a posted "kind", and a browser that never ran the module still has the native control
+    // The palette sits in front of the select: BlockType's kind-change rules read the posted "kind", and without the module the native control remains
     public function testTheSelectIsNeverRemovedFromTheForm(): void
     {
         $module = $this->read(self::MODULE_JS);
@@ -39,7 +39,7 @@ class BlockPickerTest extends TestCase
         $this->assertStringContainsString('.ui-block-picker-on', $this->read(self::STYLESHEET), 'The select is hidden by the row class, so the stylesheet is what has to carry it.');
     }
 
-    // A site turning EasyAdmin's autocomplete on for this field gets TomSelect, which moves the select inside a wrapper of its own - hiding the select alone would leave that wrapper on screen next to the trigger
+    // With EasyAdmin autocomplete, TomSelect wraps the select, so hiding the select alone would leave the wrapper beside the trigger
     public function testTomSelectsOwnWrapperIsHiddenWithTheSelect(): void
     {
         $this->assertStringContainsString('.ts-wrapper', $this->read(self::STYLESHEET));
@@ -62,11 +62,11 @@ class BlockPickerTest extends TestCase
     {
         $module = $this->read(self::MODULE_JS);
 
-        // EasyAdmin wraps a list of ten choices or more with TomSelect, which no fixture here carries: that it is told to stay silent is the half only the source can answer, the single change reaching block.js being BlockPickerBehaviourTest's
+        // EasyAdmin wraps lists of ten or more in TomSelect, absent from fixtures: only the source can check it is silenced (see BlockPickerBehaviourTest)
         $this->assertStringContainsString('select.tomselect.setValue(kind, true)', $module, 'TomSelect is no longer told to stay silent, so it fires a change of its own on top of the one below.');
     }
 
-    // The option's own text is "Label (description)", the only way a bare <select> can say what a kind does - printed as is, the palette would show the description twice, once inside the label and once under it
+    // Option text is "Label (description)" for bare selects, so printing it as is would show the description twice in the palette
     public function testTheLabelAndTheDescriptionAreReadApart(): void
     {
         $module = $this->read(self::MODULE_JS);
@@ -145,7 +145,7 @@ class BlockPickerTest extends TestCase
         }
     }
 
-    // The picker builds the parts in the browser and the component writes them in Twig, for a page listing kinds outside the back-office - drifting apart, one of the two would draw silhouettes the stylesheet no longer arranges
+    // Picker parts are built in JS and in Twig for pages outside the back-office; drift would leave silhouettes the stylesheet no longer arranges
     public function testTheComponentWritesTheSamePartsAsThePicker(): void
     {
         $module = $this->read(self::MODULE_JS);

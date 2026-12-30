@@ -16,7 +16,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-// Decides who may enter the back office at all - the floor the dashboard and the screens open to everyone standing on it are gated by, each screen still stating its own bar on top. One attribute rather than a role, because the floor is "holds any of the three bars": no role_hierarchy is shipped (see UserManagementVoter and PrivilegedAccountCounter, both written for that same reason), so an account holding ROLE_ADMIN alone passes no site-role-editor gate on its own, and would be locked out of the very dashboard its role is meant to open. Also usable as an EasyAdmin menu permission, which goes through isGranted() just the same
+// Gates back office entry as "any of the three bars", since no role_hierarchy is shipped and ROLE_ADMIN alone would fail the editor gate
 class BackOfficeAccessVoter extends Voter
 {
     public const ACCESS = 'C975L_ACCESS_BACK_OFFICE';
@@ -32,7 +32,7 @@ class BackOfficeAccessVoter extends Voter
         return self::ACCESS === $attribute;
     }
 
-    // Any of the four: the contributor bar opens the floor alone, each screen deciding whether it lets a contributor in; the editor bar is the base role of the back office, the admin one sits above it for the site's own settings, and ROLE_SUPER_ADMIN above that - each held outright rather than inherited
+    // Any of four bars: contributor opens the floor only, then editor, admin and ROLE_SUPER_ADMIN, each held outright rather than inherited
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
         foreach (['site-role-contributor', 'site-role-editor', 'site-role-admin'] as $slug) {

@@ -46,7 +46,7 @@ class FileCounterTest extends TestCase
         $this->assertSame(1, FileCounter::count($this->folder . '/photo.jpg'));
     }
 
-    // Zero rather than the exception a RecursiveDirectoryIterator raises: this is what a folder that has just been lost looks like, and the deletion guard reading that number has to keep working precisely then
+    // A missing folder counts zero rather than throwing, as the deletion guard must keep working then
     public function testAMissingPathCountsAsNothing(): void
     {
         $this->assertSame(0, FileCounter::count($this->folder . '/gone'));

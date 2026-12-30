@@ -67,7 +67,7 @@ class ProfilerNonceSubscriberTest extends TestCase
         $this->assertFalse($response->headers->has('X-SymfonyProfiler-Script-Nonce'));
     }
 
-    // A visit carrying no nonce at all gets none minted here: it would come too late for CspNonceCookieSubscriber to send its cookie, so the next request would find nothing to reuse and the toolbar would be blocked again
+    // No nonce is minted on a visit carrying none, too late to send its cookie, or the toolbar would be blocked again
     public function testMintsNoNonceOfItsOwn(): void
     {
         $response = $this->response();

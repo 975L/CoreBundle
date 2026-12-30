@@ -19,7 +19,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Opens and closes the throwaway account a browser-driving tool signs in with (see TutorialAccount), printing its credentials as one JSON line for that tool to read. Development only: an account whose password travels through a console output has no business on a production site
+// Opens and closes a throwaway browser-test account, printing credentials as JSON, development only
 #[AsCommand(
     name: 'c975l:config:tutorial-account',
     description: 'Opens (or closes) a local throwaway account to drive the back office with - tutorials, end-to-end runs'

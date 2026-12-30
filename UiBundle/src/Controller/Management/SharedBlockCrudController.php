@@ -146,7 +146,7 @@ class SharedBlockCrudController extends AbstractCrudController
     {
         $entity = $this->adminContextProvider->getContext()?->getEntity()?->getInstance();
 
-        // A language screen: the blocks alone, written in that language through the form they are always edited with (see BlockType's "translation_locale"). Neither add nor delete, a block taken away there being taken away from every language at once; the name is never read by a visitor, so it is not offered
+        // A language screen with blocks alone, no add or delete as that would affect every language; no name field
         $contentLocale = Crud::PAGE_EDIT === $pageName ? $this->contentLocale() : null;
         if (null !== $contentLocale) {
             yield CollectionField::new('blocks')

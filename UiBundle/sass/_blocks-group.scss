@@ -1,7 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* BLOCKS GROUP */
 
-// The "block_group" container kind (see config/services.yaml): no look of its own, only how its slots line up.
-// A row by default, so the blocks an editor drops in it stay on one line and whatever follows the group goes below them - which is the whole reason to reach for it where the surrounding markup is itself a flex row (a footer menu's ".blocks", see SiteBundle's sass/_footer.scss, where the group is also given its full width)
+// "block_group" only lines up its slots, a row by default, so blocks stay on one line inside flex markup like a footer menu
 .blocks-group {
     display: flex;
     flex-direction: row;
@@ -11,7 +16,7 @@
     gap: var(--blocks-group-gap, 0.5rem 1.5rem);
 }
 
-// A link button centers itself with "margin: 0 auto", auto margins a flex row turns into free space - the buttons of a group spread across its whole width instead of sitting together. Only the horizontal ones go, the group being spaced by its own gap (same rule as .flex-center, see _alignments.scss)
+// Drops link buttons' horizontal auto margins, which would spread the group across its width (as .flex-center in _alignments.scss)
 .blocks-group > .btn {
     margin-inline: 0;
 }

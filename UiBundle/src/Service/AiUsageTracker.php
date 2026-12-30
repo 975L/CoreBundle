@@ -16,7 +16,7 @@ use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
-// Rolls up each AI feature's token spend into one row per feature and calendar month - see AiUsage. The feature defaults to the rephrase, the one caller this had before the site search. The site search being public, two first-requests-of-the-month may race on the month's row: the second one's count is dropped rather than failing the visitor's request
+// Token spend per feature and month; a first-of-month race drops a count rather than failing a request
 class AiUsageTracker
 {
     public function __construct(

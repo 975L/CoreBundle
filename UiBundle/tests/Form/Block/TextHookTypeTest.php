@@ -36,7 +36,7 @@ class TextHookTypeTest extends TestCase
         return $added;
     }
 
-    // A hook is one paragraph and nothing else of its own, which is what keeps it droppable anywhere - the site classes beside it style that paragraph rather than adding anything to it (see HasCssClassesFieldTrait)
+    // A hook is one paragraph, droppable anywhere; site classes style that paragraph without adding to it (see HasCssClassesFieldTrait)
     public function testBuildFormAddsTheTextFieldAndNothingButTheSiteClasses(): void
     {
         $added = $this->buildAddedFields();

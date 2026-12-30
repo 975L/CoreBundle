@@ -119,10 +119,23 @@ class ConfigSetCommandTest extends TestCase
     public function testExecuteFailsWithSlugButNoValue(): void
     {
         $tester = $this->createTester([]);
-        $tester->execute(['slug' => 'site-name']);
+        $tester->execute(['slug' => 'site-name'], ['interactive' => false]);
 
         $this->assertSame(Command::FAILURE, $tester->getStatusCode());
         $this->assertStringContainsString('A value is required', $tester->getDisplay());
+    }
+
+    // A secret typed at the prompt never enters the shell history
+    public function testExecuteAsksForTheValueLeftOut(): void
+    {
+        $config = $this->createConfig('stripe-secret', null, isSensitive: true);
+
+        $tester = $this->createTester([$config]);
+        $tester->setInputs(['sk_live_secret']);
+        $tester->execute(['slug' => 'stripe-secret']);
+
+        $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
+        $this->assertSame('sk_live_secret', new VaultEncryptor(self::VAULT_KEY)->decrypt($config->getValue()));
     }
 
     public function testExecuteFailsWithUnreadableFile(): void

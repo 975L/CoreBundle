@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* TEXT HOOK */
 
 // The lead-in paragraph, every value overridable and none read without a fallback --section-text first, so a hook in a colored flat follows that flat's inverted text
@@ -16,8 +22,7 @@
     margin-block: var(--text-hook-standalone-margin, 32px);
 }
 
-// An article's hook is already placed by the title above it, so it is marked out by the accent color in place of a bar
-// Its own measure is dropped too: a hook the editor centered would otherwise read off-center against the article it introduces
+// An article hook is marked by accent color instead of a bar, with no own measure so it aligns with the article
 .text-hook--article {
     max-width: var(--text-hook-article-max-width, none);
     color: var(--text-hook-article-color, var(--section-accent, var(--primary-ink)));

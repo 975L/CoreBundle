@@ -35,7 +35,7 @@ class BlockGroupContainerTest extends TestCase
         $this->assertFalse($this->registry()->isAllowedInContext('block_group', BlockRegistry::SLOT_CONTEXT));
     }
 
-    // Grouping a menu's items was what this was first reached for, and a menu now has a group of its own (SiteBundle's "menu_group", built with a slot context a menu link opts into). This one's slots stay on the default context, where no menu link is ever allowed: offered in a menu, it would be a group whose every drop is refused
+    // Menus have their own group ("menu_group"), so these slots stay on the default context, where no menu link is allowed
     public function testTheGroupStaysOutOfAMenu(): void
     {
         $this->assertFalse($this->registry()->isAllowedInContext('block_group', BlockRegistry::MENU_CONTEXT));

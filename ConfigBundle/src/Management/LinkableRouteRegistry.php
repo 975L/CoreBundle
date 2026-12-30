@@ -55,7 +55,7 @@ class LinkableRouteRegistry
         return $this->routes();
     }
 
-    // What an entry is shown as, wherever it is: the target picker, the rendered menu item and SiteCreateCommand all read it here rather than translating the raw entry themselves, an entry standing for a database row carrying a literal label ('translation_domain' at false) where a bundle's own route carries a translation key
+    // Entry label read in one place, literal for database rows with 'translation_domain' false, else a key
     public function label(string $key): string
     {
         $entry = $this->get($key);
@@ -66,27 +66,27 @@ class LinkableRouteRegistry
         return false === $entry['translation_domain'] ? $entry['label'] : $this->translator->trans($entry['label'], [], $entry['translation_domain']);
     }
 
-    // What the back office's target select shows, which isn't always what the menu item itself reads: an entry standing for a database row says what it is there ("Galerie - Paysages"), among every page of the site, and keeps its bare title in the rendered navbar
+    // Label in the target select, describing database rows while the navbar keeps the bare title
     public function pickerLabel(string $key): string
     {
         return $this->get($key)['picker_label'] ?? $this->label($key);
     }
 
-    // Resolved on first read rather than in the constructor: a provider listing one entry per row of its own data queries the database to do so, and this service is held by MenuExtension, instantiated on every rendered page - a menu made of pages alone never pays for it
+    // Resolved on first read, since providers query the database and MenuExtension holds this on every page
     private function routes(): array
     {
         if (null !== $this->routes) {
             return $this->routes;
         }
 
-        // Merged by hand rather than through ProviderMerger: a key is what a menu item stores ("route:KEY") and has to survive the merge as it was written, where array_merge() renumbers the integer ones - an entry keyed on a row's id would come out pointing at a position (see LinkableRouteProviderInterface). "Last provider wins" is kept, the same as everywhere else
+        // Merged by hand since array_merge() would renumber integer keys stored by menu items, last provider winning
         $this->routes = [];
         foreach ($this->providers as $provider) {
             $tags = $provider instanceof LinkableRouteCacheTagsInterface ? $provider->getLinkableRouteCacheTags() : null;
 
             foreach ($this->entries($provider, $tags) as $key => $entry) {
                 $this->cacheTags[$key] = $tags;
-                // Filled in once here so every consumer reads the same shape, the common case being a key that is itself a route name with nothing to fill (see LinkableRouteProviderInterface). "locales" at null rather than at the site's own languages: it says the provider did not answer, which is not the same as answering "every one of them" - and only the provider knows whether its route has a localised twin at all
+                // Fills defaults once, "locales" null meaning the provider did not say, not every language
                 $this->routes[$key] = $entry + ['route' => $key, 'params' => [], 'translation_domain' => false, 'locales' => null];
             }
         }

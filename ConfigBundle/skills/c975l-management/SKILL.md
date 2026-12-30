@@ -160,7 +160,7 @@ Two nuances that get lost:
 ## Exports
 
 **Do not write an export by hand.** `Service\Export\TableExporter` takes a table name and an array of
-associative rows and returns a `Response` in SQL, CSV or JSON:
+associative rows and returns a `Response` in SQL, CSV (formulas escaped) or JSON:
 
 ```php
 return $this->tableExporter->export(ExportFormat::Sql, 'my_table', $rows);

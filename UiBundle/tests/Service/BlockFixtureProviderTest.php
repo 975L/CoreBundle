@@ -45,7 +45,7 @@ class BlockFixtureProviderTest extends TestCase
         $this->assertSame(['title', 'description', 'class'], array_keys($fixtures['audio']['']));
     }
 
-    // "video" carries no file path nor format anymore: both come from the Media auto-attached by BlockFixtureMediaAttacher (any "video/*" mediaType), so the fixture only needs the player's own display fields, the same ones as "video_iframe" - "muted" so a gallery page full of blocks stays silent
+    // "video" has no path or format, both from the auto-attached Media; only player display fields, "muted" for a silent gallery
     public function testVideoFixtureOnlyCarriesDisplayFields(): void
     {
         $fixtures = new BlockFixtureProvider()->getFixtures();
@@ -54,7 +54,7 @@ class BlockFixtureProviderTest extends TestCase
         $this->assertContains('muted', $fixtures['video']['']['options']);
     }
 
-    // video_iframe just renders any URL in an <iframe> (see Video/Iframe.html.twig) - a raw video file navigated to directly would autoplay with sound via the browser's own player, so this uses the muted HTML wrapper the app declares (see PlaceholderMediaProviderInterface). Leading "/" for the same reason as above.
+    // video_iframe frames any URL, so a raw video would autoplay with sound; uses the muted HTML wrapper with a leading "/"
     public function testVideoIframeFixtureUsesTheDeclaredMutedVideoEmbedWrapper(): void
     {
         $fixtures = new BlockFixtureProvider($this->createPlaceholderMedia(['video_embed' => 'showcase/clip-embed.html']))->getFixtures();
@@ -131,7 +131,7 @@ class BlockFixtureProviderTest extends TestCase
         $this->assertSame('freeflow', $fixtures['slider']['freeflow']['layout']);
     }
 
-    // portfolio_grid shows its default cards alongside the two frameless variants - the picture at the grid's own width, then at a thumbnail's - three looks of one kind, the same reading as the slider's two above
+    // portfolio_grid shows default and two frameless variants, grid-width and thumbnail pictures
     public function testPortfolioGridFixtureCoversItsThreeVariants(): void
     {
         $fixtures = new BlockFixtureProvider()->getFixtures();
@@ -143,7 +143,7 @@ class BlockFixtureProviderTest extends TestCase
         $this->assertTrue($fixtures['portfolio_grid']['Miniature']['zoom']);
     }
 
-    // hero shows its ordinary layout alongside the background video, which fills the section and drops everything laid out beside the text - two looks of one kind, the same as the slider's above. The variant carries no field of its own: what tells them apart is the video BlockFixtureMediaAttacher attaches to this one only
+    // hero shows the ordinary layout and the background video; variants differ only by the video BlockFixtureMediaAttacher attaches
     public function testHeroFixtureCoversTheOrdinaryLayoutAndTheBackgroundVideo(): void
     {
         $fixtures = new BlockFixtureProvider()->getFixtures();

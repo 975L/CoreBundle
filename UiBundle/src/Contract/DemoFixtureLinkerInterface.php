@@ -10,18 +10,10 @@
 
 namespace c975L\UiBundle\Contract;
 
-// Implement beside DemoFixtureProviderInterface to add the rows that can only be written once the dataset has been flushed: an order naming the very items it holds, a statistic counting them. Everything yielded by the providers has an identifier by the time this is called, and what is yielded here is recorded and taken back exactly like the rest (see DemoFixtureRegistry, and the demo application's own loader).
-//
-// Only for what genuinely needs an identifier. A row referring to another by object reference rides Doctrine's own ordering and belongs in getDemoFixtures() with everything else - this second pass exists for the values a bundle copies rather than points at, the snapshot an order freezes being the reason it was written.
+// Implement to add rows needing identifiers after the first flush, like frozen order snapshots; object references belong in getDemoFixtures()
 interface DemoFixtureLinkerInterface
 {
-    /**
-     * Entities to persist once the first pass has been flushed, yielded in the order they must be flushed.
-     *
-     * A linker is free to read back what it seeded: the rows are in the database, and querying them by their own
-     * natural key is steadier than remembering the objects between the two passes.
-     *
-     * @return iterable<object>
-     */
+    // Entities persisted after the first flush, in flush order; a linker may query back seeded rows by natural key
+    /** @return iterable<object> */
     public function getLinkedDemoFixtures(): iterable;
 }

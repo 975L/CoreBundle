@@ -28,8 +28,7 @@ class BlockEditUrlRegistry
         $this->providers[] = $provider;
     }
 
-    // Merges the edit URLs contributed by every provider for the given Block rows - each block is owned by at most one provider
-    // A provider failing to build its URLs is skipped rather than left to throw: EasyAdmin resolves the dashboard these URLs are mounted under through a cache map written only when the route collection is regenerated (see AdminRouteGenerator::saveAdminRoutesInCache()), so that pool being emptied while the compiled routes stay fresh makes every generateUrl() call from a public page throw, and it stays that way until the routes are regenerated. These are the editor-only hover buttons of a public page - losing them beats 500ing that page for the only people able to fix it
+    // Merges providers' edit URLs, skipping a failing one, as a stale admin route cache would 500 public pages for editors
     public function getEditUrls(array $blocks): array
     {
         // A "shared_block" pointer is edited on its shared block's screen, whichever owner carries it - laid first, so no owner's url replaces it

@@ -320,7 +320,7 @@ scheme, traded at `POST /app/api/token` (`config_app_token`, `{code, verifier}`)
 `Authorization: Bearer`. `DELETE /app/api/token` revokes it, `GET /app/api/me` names the account and says
 whether it is a child's profile (`child`): a child signed in on `/kid-sign-in` connects the app too, the
 token held by their `Child` (`AppToken::getHolder()`), closed with the parent's account or `child-profiles`.
-`AppTokenManager` holds the logic; `site_app_token` stores sha256 hashes only, a code living two minutes.
+`AppTokenManager` holds the logic; `site_app_token` stores sha256 hashes only, a code living two minutes, a token unused for a year being deleted.
 The `app-connect-schemes` slug lists the schemes a code may be sent to (`http`, `https`, `javascript`, `data`,
 `file`, `vbscript` and `blob` ignored): empty, every route is a 404. A token left unused a year
 (`IDLE_LIFETIME`), or of a disabled account, opens nothing. The
@@ -407,7 +407,7 @@ the link for the address it was sent to only.
 `ChildLoginController` (`config_child_login`, `/kid-sign-in`) checks CSRF, consumes `c975l_child_login`
 (pseudo + IP) and `c975l_child_login_pseudo` (pseudo alone), counted on the pseudo of the profile found so that accents open no fresh count, through a `CompoundLimiter` reset on success, checks the hash, then calls `Security::login($child, 'form_login', badges: [RememberMeBadge])`.
 `ChildRecoveryController` (`config_child_recovery`, `/kid-sign-in/help`) mails the pseudos to the parent whose address is typed
-(`ChildRecoveryMailer`, `child_recovery` template), same answer for any address.
+(`ChildRecoveryMailer`, `child_recovery` template), at the address the account holds, same answer for any address.
 `config_child_sign_up` sends a parent to the members' sign-up form, unchanged, and keeps the profiles
 through `SignUpTargetPath`, which `EmailVerifier::sendEmailConfirmation()` carries in the signed link (`next`) and
 `handleEmailConfirmation()` keeps again, so signing in lands there whichever device opens the link.

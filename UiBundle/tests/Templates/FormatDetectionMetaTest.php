@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The tag lived in SiteBundle's layout until that one handed its <head> over to this one, where it went missing for a release - nothing was checking for it. It belongs to the page shell every c975L site inherits, so it is asserted on the template that actually ships
+// The tag went missing for a release when SiteBundle moved its <head> here, so it is asserted on the shipped shell
 class FormatDetectionMetaTest extends TestCase
 {
     // Left out, iOS turns anything shaped like a number - a date, a reference, a price - into a tappable phone link, restyled and unclickable for what it really points at

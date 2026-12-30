@@ -12,11 +12,7 @@ namespace c975L\ConfigBundle\Model;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 
-// What OAuthUserResolver decided about an identity: the account to log in, or none at all - with the reason, the refusals having nothing to say to each other.
-//
-// $passwordReset says the account existed but had never confirmed its email, so its password was replaced before being handed over (see OAuthUserResolver) - the controller tells the visitor, whose former password stopped working.
-//
-// $redirect is where the application sent a visitor whose sign-up it turned down (see OAuthSignUpInterface), nothing being created.
+// OAuthUserResolver's verdict: account or refusal reason, with $passwordReset for a never-confirmed account and $redirect for a refused sign-up
 readonly class OAuthResolution
 {
     // The provider wouldn't vouch for the address, so it never reached an account

@@ -42,7 +42,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         return [];
     }
 
-    // Rebuilds site.css/admin.css from every currently registered stylesheet - public so it can also be called at runtime (see ThemeVariablesCssListener) when a contributed stylesheet's content changes (e.g. a theme config update), instead of waiting for the next cache:warmup
+    // Rebuilds site.css/admin.css from registered stylesheets, public so theme changes can trigger it at runtime
     public function compileAll(): void
     {
         $buildPath = $this->projectDir . '/public/' . $this->buildDir;
@@ -54,7 +54,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         $this->write($buildPath . '/admin.css', $this->compile($this->stylesheetManagementRegistry->all()));
     }
 
-    // Writes through a temp file + rename() instead of file_put_contents() directly on the served path - rename() is atomic on the same filesystem, so a request served mid-warmup never sees a truncated file. Throws (rather than failing silently) on any I/O error - this warmer isn't wrapped in a try/catch by Symfony's CacheWarmerAggregate, so a thrown exception surfaces as a loud cache:warmup/cache:clear failure instead of leaving a stale or missing compiled stylesheet
+    // Atomic temp file and rename() avoids serving truncated CSS; throws on I/O errors so cache:warmup fails loudly
     private function write(string $path, string $content): void
     {
         $tmpPath = $path . '.' . uniqid('', true) . '.tmp';
@@ -73,8 +73,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
                 continue;
             }
 
-            // Some contributed stylesheets are generated at runtime (e.g. ThemeVariablesCssListener) and may not exist yet on a fresh install
-            // An app's own sheet under assets/ is read from the project root: it is an AssetMapper source, never copied to public/ - concatenating it here is what keeps a site's theme files down to the single request the bundles already share
+            // Generated stylesheets may not exist on fresh installs; app sheets under assets/ are read from the project root
             $path = StylesheetRegistry::isAppAsset($stylesheet)
                 ? $this->projectDir . '/' . $stylesheet
                 : $this->projectDir . '/public/' . $stylesheet;
@@ -88,7 +87,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         return implode("\n", array_merge($imports, $content));
     }
 
-    // Pulls a sheet's @import rules out of its body and collects them for the head of the compiled file - a site's app.css is contributed last, right where its own imports stop being read. Their relative paths are resolved here for the same reason url() is: the compiled file is served from another directory than the sheet that wrote them
+    // Collects a sheet's @import rules for the head of the compiled file, resolving their relative paths as for url()
     private function extractImports(string $css, string $stylesheet, array &$imports): string
     {
         return preg_replace_callback(
@@ -107,7 +106,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         ) ?? $css;
     }
 
-    // Rewrites the relative url() of a sheet against the compiled file's own location: served from the build directory, the "../fonts/Cabin.ttf" of a site's @font-face - correct while that sheet had its own <link> - points at a file that is not there
+    // Rewrites a sheet's relative url() for the compiled file's own location
     private function rewriteUrls(string $css, string $stylesheet): string
     {
         return preg_replace_callback(
@@ -121,7 +120,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         ) ?? $css;
     }
 
-    // The path a reference must carry once its sheet is concatenated: an app asset goes through AssetMapper, which alone knows the versioned name its file is published under, while a bundle's sheet under public/ resolves against the site root. Returns null for whatever already resolves on its own (absolute URL, root-relative path, data:, fragment) or cannot be resolved, leaving the reference untouched
+    // Rewrites a reference for concatenation: app assets via AssetMapper, public ones from root, others null and untouched
     private function resolveAssetPath(string $url, string $stylesheet): ?string
     {
         if ('' === $url || str_starts_with($url, '/') || str_starts_with($url, '#') || 1 === preg_match('#^[a-z][a-z0-9+.-]*:#i', $url)) {
@@ -146,7 +145,7 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         return null === $publicPath ? null : $publicPath . $suffix;
     }
 
-    // Collapses the "." and ".." segments of a path joined to its sheet's directory, AssetMapper logical paths and public ones alike knowing nothing of them. Returns null for a path climbing above its own root, which no longer designates anything either way
+    // Collapses the "." and ".." segments of a path, null when it climbs above its root
     private static function normalizePath(string $path): ?string
     {
         $segments = [];
@@ -171,18 +170,16 @@ class StylesheetCacheWarmer implements CacheWarmerInterface
         return [] === $segments ? null : implode('/', $segments);
     }
 
-    // A browser silently drops a UTF-8 BOM at the very start of a stylesheet, so one costs nothing while each file is served on its own <link>. Concatenated, every BOM but the first lands mid-file, where it is just a stray character: the rule following it becomes a parse error and is thrown away whole.
-    // Sass writes one into any --style=compressed output holding a non-ASCII byte, so this is not hypothetical - it is how bundles/build/site.css lost UiBundle's entire @layer of token defaults.
+    // Strips UTF-8 BOMs, which mid-file break the following rule, as once lost UiBundle's whole token @layer
     private static function stripByteOrderMark(string $css): string
     {
         return str_starts_with($css, "\u{FEFF}") ? substr($css, 3) : $css;
     }
 
-    // Comments are dropped here rather than from the sources: a site's own assets/styles/themes/*.css is deliberately almost all comments - every token ships commented out at its default, which is what makes the file readable - and each bundle's compiled sheet keeps its own header. Concatenated, that is a quarter of the bytes sent to every visitor for something no browser reads.
-    // "/*!" is left in place, the convention marking a header that must survive minification (a license, an authorship notice).
+    // Drops the comments, about a quarter of the bytes sent, except the "/*!" ones that must survive minification
     private static function stripComments(string $css): string
     {
-        // Every comment is matched and the callback decides, rather than the pattern excluding "/*!" - such a pattern skips the header and restarts on the "/*" held by the "*/*,::before" that follows it in a minified sheet, swallowing the file down to the next "*/"
+        // The callback filters matched comments, since excluding "/*!" in the pattern would swallow minified code
         return preg_replace_callback(
             '#/\*.*?\*/#s',
             static fn (array $matches): string => str_starts_with($matches[0], '/*!') ? $matches[0] : '',

@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\RedirectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The redirects on the site's MCP endpoint, with the roles of their back office screen (see RedirectCrudController): listed, added and written by an editor, deleted by an administrator - each written through the ORM, so the redirects' cache tag is emptied and the path's line in the broken links taken off as on the back office
+// Redirects over MCP with their back office roles, written through the ORM so the cache tag is emptied and the broken link line removed
 class RedirectTools
 {
     // Redirects a list gives by default

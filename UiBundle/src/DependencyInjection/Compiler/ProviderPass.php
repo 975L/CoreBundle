@@ -55,7 +55,7 @@ class ProviderPass implements CompilerPassInterface
         }
     }
 
-    // The class the service is written with, read off its parent when it carries none of its own (also used by StylesheetRegistryPass): a service matched by an instanceof conditional - anything implementing ResetInterface, say - stays a child definition until Symfony merges the two, which only happens after this pass has run (ResolveChildDefinitionsPass)
+    // The service class, read from its parent when unset, as instanceof children are merged only after this pass
     public static function resolveClass(ContainerBuilder $container, Definition $definition): ?string
     {
         while (null === $definition->getClass() && $definition instanceof ChildDefinition) {

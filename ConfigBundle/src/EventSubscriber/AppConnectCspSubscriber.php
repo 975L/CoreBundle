@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-// Names the site's app url schemes in the "form-action" of the page connecting an app: its form is answered by a redirection to the app, which a policy limited to 'self' stops without a word, the button then doing nothing. Only on that page, no other form of the site having any business sending the browser to an app. That page is also never framed
+// Adds app url schemes to "form-action" on the app connect page only, else the redirect to the app is silently blocked
 class AppConnectCspSubscriber
 {
     private const string ROUTE = 'config_app_connect';
@@ -43,7 +43,7 @@ class AppConnectCspSubscriber
         self::denyFraming($response);
     }
 
-    // Never shown inside another site's frame, whose page would lay its own button over the agreement (clickjacking): a policy of its own next to the site's, every policy sent being enforced, plus the older header for browsers reading only that one
+    // Forbids framing the connect page against clickjacking, with an extra enforced policy plus the older header
     private static function denyFraming(Response $response): void
     {
         $response->headers->set('X-Frame-Options', 'DENY');

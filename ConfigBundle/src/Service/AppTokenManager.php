@@ -18,7 +18,7 @@ use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Security\EnabledAccountTrait;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Connects a mobile app to a member's account, or to a child's profile signed in on the children's door, the way a native app should (RFC 8252): the member signs in on the site, in their browser, by whatever means the site offers; the app is then handed a one-time code through its own url scheme and trades it, with the secret only it holds (PKCE), for the token it will send from then on. The app never sees a password, and another app registering the same scheme gets a code it cannot trade
+// Connects a mobile app to a member or child account as RFC 8252: sign-in in the browser, then a one-time code traded with PKCE for a token
 class AppTokenManager
 {
     use EnabledAccountTrait;
@@ -70,6 +70,8 @@ class AppTokenManager
     // The token of a member, or a child, who signed in from the app's own screens (see AppLoginController), no browser to bring a code back from
     public function open(UserInterface | Child $holder, ?string $label): string
     {
+        $this->appTokenRepository->deleteIdle(new \DateTimeImmutable(self::IDLE_LIFETIME));
+
         $token = bin2hex(random_bytes(32));
         $this->entityManager->persist(self::tokenOf($holder, $label)->setTokenHash(self::hash($token)));
         $this->entityManager->flush();
@@ -82,6 +84,7 @@ class AppTokenManager
     {
         $now = new \DateTimeImmutable();
         $this->appTokenRepository->deleteExpiredCodes($now);
+        $this->appTokenRepository->deleteIdle($now->modify(self::IDLE_LIFETIME));
 
         $code = bin2hex(random_bytes(32));
         $appToken = self::tokenOf($holder, $label)
@@ -140,7 +143,7 @@ class AppTokenManager
         return $appToken;
     }
 
-    // Whether the token still opens: its account there and enabled (a banned one losing its app too, the stateless firewall having no user checker), a child's through their parent's while the profiles are on, and used, or made, within IDLE_LIFETIME
+    // Whether the token still works: account enabled (a child's parent's too, profiles on) and used or created within IDLE_LIFETIME
     private function opens(AppToken $appToken, \DateTimeImmutable $now): bool
     {
         $child = $appToken->getChild();

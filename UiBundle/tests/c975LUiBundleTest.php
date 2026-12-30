@@ -26,7 +26,7 @@ use Vich\UploaderBundle\Templating\Helper\UploaderHelperInterface;
 
 class c975LUiBundleTest extends TestCase
 {
-    // CaptchaType's widget only ever appears in public forms, rendered by plain Twig, so it goes through the app-wide twig.form_themes config (unlike the admin themes, which EasyAdmin ignores - see FormThemeRegistry)
+    // CaptchaType only appears in public forms, so it uses app-wide twig.form_themes, unlike admin themes (see FormThemeRegistry)
     public function testPrependExtensionRegistersTheCaptchaFormTheme(): void
     {
         $container = new ContainerBuilder();
@@ -225,8 +225,7 @@ class c975LUiBundleTest extends TestCase
         );
     }
 
-    // NelmioSecurityBundle registers its CSP listener under its own service id and aliases nothing on the class, so CspNonceProvider - which type-hints that class - cannot be autowired: a consuming app compiled a container until its first cache:clear, then died on "no such service exists"
-    // Optional on top of explicit: that listener only exists once a site has configured a csp section, and a site without one must still boot
+    // Nelmio's CSP listener is not aliased by class, so CspNonceProvider cannot autowire it; optional too, as it needs a csp section
     public function testTheCspNonceProviderIsWiredOnNelmiosOwnServiceId(): void
     {
         $this->assertStringContainsString(
@@ -246,7 +245,7 @@ class c975LUiBundleTest extends TestCase
         );
     }
 
-    // Every entity of this bundle carrying an uploaded file needs its mapping declared here - Font's used to come from SiteBundle, which an app running Config + Ui plus a satellite bundle doesn't have, and an upload then died on "No mapping named site_font configured"
+    // Every uploading entity needs its mapping here; Font's once came from SiteBundle, absent on Config+Ui apps, breaking uploads
     public function testPrependExtensionRegistersAVichMappingForEveryUploadingEntity(): void
     {
         $container = new ContainerBuilder();
@@ -321,7 +320,7 @@ class c975LUiBundleTest extends TestCase
         $this->assertEquals([['addProvider', [new Reference('app.provider')]]], $container->getDefinition($registry)->getMethodCalls());
     }
 
-    // A site builds its frame-src from this parameter rather than from a list copied out of the README, so declaring a platform never leaves it framed in development and blocked in production (see Video\VideoPlatform), and it is set while prepending so nelmio_security reads it even when bundles.php declares it before this bundle
+    // Sites build frame-src from this parameter, set while prepending so nelmio_security sees it whatever bundles.php order
     public function testPrependExtensionExposesTheVideoEmbedOriginsAsAParameter(): void
     {
         $container = new ContainerBuilder();

@@ -63,7 +63,7 @@ class HealthCheckRunCommand extends Command
             return Command::INVALID;
         }
 
-        // Before the run, and before every early return below: an install with no provider at all still gets a backup row every six hours, and that is exactly the install a purge wired after the run would never reach
+        // Purges before the run and early returns, so sites with no provider still get it
         $purged = $this->healthCheckRetentionPurger->purge();
         if ($purged > 0) {
             $io->writeln(sprintf('%d result(s) past the retention window purged', $purged));
@@ -108,7 +108,7 @@ class HealthCheckRunCommand extends Command
         return Command::SUCCESS;
     }
 
-    // Makes the urls this run records point at the site rather than at localhost. EasyAdmin generates an absolute url whenever there is no AdminContext, which a console run never has (see AdminUrlGenerator::generateUrl()), and the host then comes from the RequestContext - filled with "http://localhost" unless "framework.router.default_uri" happens to say otherwise, which is a per-site .env nobody remembers to set. The configured site url is what the site is really served at, and is already what the checks themselves are run against, so it is what every edit url they store must be built on
+    // Sets the router context to the site url so console runs do not record localhost edit urls
     private function applySiteUrlToRequestContext(): void
     {
         $parts = parse_url((string) $this->configService->get('site-url'));

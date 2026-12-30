@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// A form carrying files holds the screen for as long as the transfer lasts, plus whatever the server then does with what it received - a batch of fifty photos to resize, convert and watermark is minutes of a page showing nothing at all, which reads as a click that never registered and is clicked again. Sends the form over XMLHttpRequest instead, the only api a browser reports upload progress on (fetch reports the download, never the upload), and tells the two phases apart: the transfer, which has a percentage, and the processing that follows, which has none
+// Sends file forms via XMLHttpRequest, the only api reporting upload progress, showing transfer percentage then an indeterminate phase
 export default class extends Controller {
     static targets = ["panel", "bar", "status", "submit"];
 
@@ -30,7 +30,7 @@ export default class extends Controller {
 
         const request = new XMLHttpRequest();
         request.open("POST", this.form.getAttribute("action") || window.location.href);
-        // What lets the server answer with the url to land on rather than a redirect: XMLHttpRequest follows a 302 by itself, and the flash message the arrival page carries would be spent inside this request, on a page nobody ever sees (see UploadProgress::redirect)
+        // Lets the server answer with a url instead of a 302 that XHR would follow, spending the flash message (see UploadProgress::redirect)
         request.setRequestHeader("X-Requested-With", "XMLHttpRequest");
         request.upload.addEventListener("progress", (progress) => this.transferring(progress));
         // Fires once the last byte has left, everything after it being the server's own work
@@ -39,21 +39,21 @@ export default class extends Controller {
         request.addEventListener("error", () => this.failed());
         request.addEventListener("timeout", () => this.failed());
 
-        // Read before the wait starts, begin() disabling the very button that was clicked and a disabled control being left out of what a form sends. The submitter goes in as an entry of its own, which is how EasyAdmin knows what screen to land on once saved (ea[newForm][btn])
+        // Read before begin() disables the clicked button, the submitter being added as its own entry so EasyAdmin knows where to land
         const data = new FormData(this.form, event.submitter);
 
         this.begin();
         request.send(data);
     }
 
-    // The form itself where the controller sits on it, the one it wraps otherwise: EasyAdmin renders a form as a whole, leaving a screen adding fields to it nowhere to declare attributes but a div around it - and a submit event reaches that div all the same, events bubbling
+    // The form is the element itself or the one it wraps, as EasyAdmin screens can only add a div around it; submit bubbles to it
     formElement() {
         return this.element.closest("form") ?? this.element.querySelector("form");
     }
 
     // The submit is taken away for the whole wait, a second click being what this screen invites and what would send the batch again
     begin() {
-        // The panel already standing in the form is taken back rather than a second one built beside it: a failed transfer hands the submit back, and the next attempt would otherwise pile a fresh bar under the message of the one before. Looked up on the form itself, so it survives the form being swapped by restore()
+        // Reuses the panel already in the form so a retry does not stack bars, looked up on the form to survive restore()
         const panel = this.hasPanelTarget
             ? this.panelTarget
             : (this.form.querySelector(".upload-progress") ?? this.build());
@@ -65,8 +65,7 @@ export default class extends Controller {
         this.toggleSubmit(true);
     }
 
-    // Built here rather than asked of every template that wants the behavior: a form declares the controller and nothing else, and one rendering a panel of its own keeps it through the targets
-    // Placed above the submit that started the wait rather than at the end of the form, which on an EasyAdmin screen is below the whole action row
+    // Built here so forms need only declare the controller (own panels kept via targets), placed above the submit that started the wait
     build() {
         const panel = document.createElement("div");
         panel.className = "upload-progress";
@@ -107,14 +106,14 @@ export default class extends Controller {
         });
     }
 
-    // A <progress> holding no value is the browser's own indeterminate bar, which is exactly what this phase is: nothing here can tell how far the server has got through the batch, and a bar frozen at 100% reads as a page that has stopped
+    // A <progress> with no value is indeterminate, as server progress is unknown and a bar frozen at 100% would look stopped
     processing() {
         this.bar.removeAttribute("value");
         this.line.textContent = this.processingMessageValue;
     }
 
     done(request) {
-        // Only a transfer that never landed: a request cut short (status 0), one the web server refused as too large (413) or a server that broke on it. A form the server rejects comes back as html holding its validation errors - Symfony renders an invalid one again with a 422 - and belongs to restore(), not to a message telling the user to check a connection that worked
+        // Only for transfers that never landed (status 0, 413, server error); a 422 with validation errors belongs to restore()
         if (0 === request.status || 413 === request.status || request.status >= 500) {
             this.failed();
 
@@ -128,7 +127,7 @@ export default class extends Controller {
             return;
         }
 
-        // Anything else is this very form rendered again with the errors the server found: swapping the two reconnects every controller the new one carries, Stimulus watching the document, where reloading would take the screen back to a blank form
+        // Otherwise it is the form re-rendered with server errors: swapping it reconnects Stimulus controllers without losing the input
         this.restore(request.responseText);
     }
 

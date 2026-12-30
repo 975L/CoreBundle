@@ -19,7 +19,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The widget a visitor clicks. What it must never print is the visitor's own vote: the page carrying it is public and shared (a book's is cached for an hour), so the row it opens on is everyone's average and nothing else
+// The click widget never prints the visitor's own vote, as the page is public and shared (book pages cached an hour), only the average
 class RatingVoteMarkupTest extends TestCase
 {
     public function testItOffersOneButtonPerIconOfTheScale(): void
@@ -57,7 +57,7 @@ class RatingVoteMarkupTest extends TestCase
         $this->assertStringContainsString('label.rating_votes_many', $html);
     }
 
-    // Un trait entre les deux : « 4/5 » suivi de « 1 avis » se lisait « 4/51 avis », les deux nombres se touchant
+    // Separator between the two, else "4/5" followed by "1 review" read as "4/51 reviews"
     public function testTheAverageAndTheCountAreToldApart(): void
     {
         $html = $this->render(['scale' => 5, 'average' => 4.0, 'count' => 1]);
@@ -144,7 +144,7 @@ class RatingVoteMarkupTest extends TestCase
         $this->assertStringContainsString('data-ui-rating-compact-value="true"', $this->render([], true));
     }
 
-    // The symmetrical form of the documented compact="true": a Twig component attribute written literally arrives as the string "false", which is truthy on its own and would render the very shape it asks against
+    // Symmetrical to compact="true": a literal attribute arrives as the string "false", which is truthy
     public function testAWidgetToldNotToBeCompactIsNot(): void
     {
         $html = $this->render([], 'false');

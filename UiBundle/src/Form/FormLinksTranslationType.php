@@ -19,7 +19,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// The labels of a form's links on its language screen, one per link, unmapped so what is written lands in the translation table rather than over the label the form was written in; the urls are not offered, being localised where they render (see FormTranslator::getLinks())
+// Unmapped link labels on the language screen so originals aren't overwritten; urls are localised at render
 class FormLinksTranslationType extends AbstractType
 {
     public function __construct(

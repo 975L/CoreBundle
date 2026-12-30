@@ -10,13 +10,13 @@
 
 namespace c975L\ConfigBundle\Service;
 
-// Turns a page's rendered HTML into a queryable document, the same way for every checker reading markup off a live site (ContentQualityClient, AccessibilityClient). Native DOMDocument/DOMXPath, no dependency - and the libxml precautions below are the whole reason this is shared rather than written twice: both are easy to get subtly wrong, and a checker getting them wrong reports a site's accented titles as mangled or silences another part of the process
+// Turns rendered HTML into a DOMDocument, shared by all checkers because the libxml precautions below are easy to get wrong
 class HtmlDocument
 {
     // Builds the XPath reader for a page's markup. Static, this holding no state and needing no collaborator - a checker calls it where it would otherwise have opened a DOMDocument itself
     public static function xpath(string $html): \DOMXPath
     {
-        // Restored right after: the setting is process-wide, and left on it silences the parse errors every other libxml reader of the process relies on - ImageMagick's own SVG parser included, which then renders a malformed SVG instead of refusing it
+        // Restored right after since the setting is process-wide and would silence other libxml readers, including ImageMagick's SVG parser
         $useInternalErrors = libxml_use_internal_errors(true);
         $dom = new \DOMDocument();
         // Forces UTF-8 interpretation regardless of the page's own <meta charset> (or lack thereof) - DOMDocument defaults to ISO-8859-1 otherwise, mangling accented characters

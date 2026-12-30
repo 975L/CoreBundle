@@ -16,7 +16,7 @@ use c975L\UiBundle\Entity\FormField;
 use c975L\UiBundle\Entity\FormOutput;
 use c975L\UiBundle\Repository\FormRepository;
 
-// Serializes a Form with its fields and its outputs into the shape ContentExporter/FormImportProvider expect, so a calculator built and checked on one environment reaches another without being retyped - the one kind of content that used to have no way across, a formula being a string an admin wrote and not something a deployment carries. Carries no file: a Form owns none
+// Serializes a Form with fields and outputs, so calculators move between environments without retyping
 class FormExportProvider implements ExportProviderInterface
 {
     public function __construct(private readonly FormRepository $formRepository)

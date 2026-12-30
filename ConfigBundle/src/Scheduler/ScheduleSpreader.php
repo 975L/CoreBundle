@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Scheduler\RecurringMessage;
 use Symfony\Component\Scheduler\Trigger\CronExpressionTrigger;
 
-// Resolves Symfony's "hashed" cron expressions against this install's own identity, so that two installs of the same bundles never run the same maintenance command at the same minute - Symfony hashes them against the message alone, which gives every install the exact same answer for "c975l:config:backup" and piles them all up on one server
+// Resolves "hashed" cron expressions against this install, so two installs never run the same command at the same minute on a shared server
 class ScheduleSpreader
 {
     public function __construct(
@@ -25,7 +25,7 @@ class ScheduleSpreader
     ) {
     }
 
-    // Builds the recurring message for an expression whose "#" placeholders are to be spread (see https://symfony.com/doc/current/scheduler.html#hashed-cron-expressions), an expression without any being used as it stands
+    // Builds the recurring message for an expression with "#" placeholders to spread, one without being used as is
     public function spread(string $expression, object $message, \DateTimeZone | string | null $timezone = null): RecurringMessage
     {
         return RecurringMessage::trigger(
@@ -34,7 +34,7 @@ class ScheduleSpreader
         );
     }
 
-    // What the placeholders are drawn from: this install, plus the message itself so that two commands of one site are spread apart too. A message that isn't Stringable falls back on its class rather than fatalling at worker start-up on the interpolation
+    // Placeholders are drawn from install and message, spreading a site's own commands too; a non-Stringable message falls back on its class
     private function getContext(object $message): string
     {
         return $this->getKey() . '|' . ($message instanceof \Stringable ? $message : $message::class);

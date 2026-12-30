@@ -37,7 +37,7 @@ class EasyAdminActionHelper
         return $action->setLabel(false)->setHtmlAttributes([...$htmlAttributes, 'title' => $title, 'aria-label' => $title]);
     }
 
-    // Turns EasyAdmin's own row actions of the index (Edit and Delete by default) into icon-only, titled by EasyAdmin's label - one the app took off the index is skipped, as EasyAdmin's update() would throw on it, and one already icon-only keeps its own title
+    // Makes index row actions icon-only, skipping removed ones and keeping already set titles
     /** @param list<string> $names */
     public static function iconOnlyDefaults(Actions $actions, TranslatorInterface $translator, array $names = [Action::EDIT, Action::DELETE]): Actions
     {
@@ -57,8 +57,7 @@ class EasyAdminActionHelper
         return $actions;
     }
 
-    // Words EasyAdmin's batch "Delete" on a screen holding a recycle bin, where it runs the controller's deleteEntity(): from the list it moves the selection to the bin, from the bin it removes it for good - the generic "Delete" EasyAdmin prints says neither. A screen that dropped the action is skipped, as update() would throw on it
-    // Handed the url generator, the bin posts its batch with "trash=1", which EasyAdmin's own url drops: deleteEntity() then decides on the screen the selection came from, never on the row alone - a replayed "Move to the recycle bin" on a row already there must not remove it for good, nor a stale "Delete permanently" trash again a row restored meanwhile
+    // Words batch delete for recycle bins, posting "trash=1" so replays never delete or re-trash the wrong rows
     public static function trashBatchDelete(Actions $actions, bool $trash, ?AdminUrlGeneratorInterface $adminUrlGenerator = null): Actions
     {
         if (null === $actions->getAsDto(null)->getAction(Crud::PAGE_INDEX, Action::BATCH_DELETE)) {

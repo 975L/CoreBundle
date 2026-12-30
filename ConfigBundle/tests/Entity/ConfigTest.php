@@ -29,7 +29,7 @@ class ConfigTest extends TestCase
         $this->assertSame('label.site_maintenance_hash', $config->getLabelTranslationKey());
     }
 
-    // A config built in code carries no label yet, and is read back for display (see ConfigLabelResolver) before anything has set one - an uninitialized property would fatal there instead of simply having nothing to show
+    // A config built in code has no label yet, so an uninitialized property must not fatal when displayed
     public function testGetLabelReturnsAnEmptyStringOnAFreshConfig(): void
     {
         $this->assertSame('', new Config()->getLabel());
@@ -229,7 +229,7 @@ class ConfigTest extends TestCase
         $config->validateThemeColorValue($context);
     }
 
-    // A satellite bundle declares its colors in its own group (c975l/gallery-bundle's "gallery"), and they reach the very same compiled :root: the slug is what is checked, the group deciding nothing but the screen the config shows on
+    // Satellite bundle colors in their own group reach the same compiled :root, the slug being checked and not the group
     public function testValidateThemeColorValueAddsViolationWhateverTheGroup(): void
     {
         $config = new Config()->setGroup(Config::GROUP_GENERAL)->setSlug('theme-color-gallery-frame')->setValue('red; background: url(evil.css)');
@@ -247,7 +247,7 @@ class ConfigTest extends TestCase
         $config->validateThemeColorValue($context);
     }
 
-    // A hex typed without its "#" is made of valid characters, so the pattern alone let it through: CSS then dropped the whole declaration and the property fell back to its initial value, which reads as a color rather than as a mistake
+    // A hex without "#" passed the pattern, then CSS dropped the declaration and fell back to the initial value
     public function testValidateThemeColorValueAddsViolationForAHexWithoutItsHash(): void
     {
         $config = new Config()->setGroup(Config::GROUP_THEME)->setSlug('theme-color-primary')->setValue('ff0000');

@@ -17,7 +17,7 @@ use Twig\Attribute\AsTwigFunction;
 
 class MapExtension
 {
-    // What a marker and its bubble are built from, and all a page has any reason to publish. "icon" is the url of the image a single marker is drawn with, for a listing whose places are of several sorts and whose map is read by telling them apart - a monument from a stele, a shop from a workshop; a point naming none keeps the bundle's own pin, which is the usual case
+    // What a marker and its bubble are built from; "icon" is the single marker's image url for mixed listings, else the bundle's default pin is used
     private const array DRAWN_KEYS = ['label', 'latitude', 'longitude', 'text', 'url', 'icon'];
 
     public function __construct(
@@ -26,7 +26,7 @@ class MapExtension
     ) {
     }
 
-    // The places a map can actually draw, renumbered from zero. Both halves matter: a point saved without coordinates has nowhere to be drawn and would reach the payload as a marker at 0,0 - off the coast of Africa - and Twig's own "filter" keeps the original keys, which turns the encoded payload into a JSON object as soon as one point is dropped. The controller reads a JSON array, and silently draws nothing when handed anything else
+    // Drops points without coordinates (they would plot at 0,0) and renumbers from zero, since preserved keys encode as a JSON object the controller cannot draw
     #[AsTwigFunction('ui_map_points')]
     public function points(array $points): array
     {
@@ -37,14 +37,14 @@ class MapExtension
                 && is_numeric($point['longitude'] ?? null),
         );
 
-        // Only what the page actually draws with: the payload is written into an attribute anyone reads, and "mode", "address" and "geocodedAddress" are how the editor placed the point, not what a visitor is shown
+        // Only what the page draws: the payload is a public attribute, so "mode", "address" and "geocodedAddress" are left out
         return array_values(array_map(
             static fn (array $point): array => array_intersect_key($point, array_flip(self::DRAWN_KEYS)),
             $drawable,
         ));
     }
 
-    // Everything the map component has to write into its element, read off the provider in use (see MapProviderInterface) rather than restated in Twig - so adding a provider stays a class plus a driver in assets/js/map.js. Nothing in it depends on the visitor: the block is cached under MapCacheTagProvider::CACHE_TAG
+    // Attributes the map component needs, read from the provider (see MapProviderInterface); nothing visitor-dependent as the block is cached under CACHE_TAG
     #[AsTwigFunction('ui_map_settings')]
     public function settings(): array
     {
@@ -59,7 +59,7 @@ class MapExtension
         ];
     }
 
-    // Whether the page may say why a map is missing, asked by the layout and never by the cached map itself (see components/Map/_diagnostic.html.twig). A visitor is shown the list of places and nothing else - being told about a key or a security policy they cannot change is noise on the site's own content; whoever placed the block sees the reason where the map should be, rather than only in a health check they have no reason to open
+    // Whether the page may explain a missing map, asked by the layout, never the cached map: only editors see the reason, visitors just the list of places
     #[AsTwigFunction('ui_map_diagnostic')]
     public function diagnostic(): bool
     {

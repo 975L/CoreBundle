@@ -12,15 +12,14 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// One folder or file a bundle declares as irreplaceable, as returned by a BackupPathProviderInterface
-// #[Exclude] because services.yaml registers all of src/ as public autowired services, and a value object with scalar arguments can't be autowired: without it, every app installing the bundle fails to compile its container
+// A declared irreplaceable path, #[Exclude] since a value object in src/ would break container compilation
 #[Exclude]
 class BackupPath
 {
-    // Small, versioned, and rebuilt from nothing: it goes into the dated archive of every run, so its history is kept. What is neither in git nor in the database belongs here - .env.local being the case that stops a restored server from starting
+    // Small files such as .env.local, neither in git nor database, archived each run with history
     public const MODE_ARCHIVE = 'archive';
 
-    // Large and written once: mirrored as-is, never compressed and never dated. A photo does not need a version history, it needs a copy - and bzip2 gains about 1% on a JPEG while costing an hour on nine gigabytes
+    // Large files mirrored uncompressed, since bzip2 gains little on photos and costs an hour
     public const MODE_MIRROR = 'mirror';
 
     public function __construct(

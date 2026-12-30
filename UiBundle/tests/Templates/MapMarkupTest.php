@@ -25,7 +25,7 @@ use Twig\Extension\AttributeExtension;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 
-// The component really rendered, not read as a string: what the controller gets is a JSON payload written through Twig's own escaping, and every way of getting that wrong renders a page that looks right and draws no map at all
+// The component is rendered since escaping errors in the JSON payload give a right-looking page with no map
 class MapMarkupTest extends TestCase
 {
     private const array PLACES = [

@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 
-// Puts the agent skills the installed bundles ship where a coding agent actually looks for them. A skill sitting in vendor/ is read by nobody: agents load them from .claude/skills/ alone, which is why every bundle shipping one ends up asking its users to symlink it by hand. Symlinks rather than copies: the link is what the package currently ships, at every composer update and with nothing to refresh, where a copy silently describes the version installed the day it was made
+// Symlinks bundle agent skills into .claude/skills/, the only place agents read, so they always match the installed version
 class SkillsInstaller
 {
     private const string SKILLS_DIR = '.claude/skills';
@@ -29,7 +29,7 @@ class SkillsInstaller
     ) {
     }
 
-    // Links every skill the registered bundles ship into .claude/skills/ and deletes the dead links of the ones that stopped shipping theirs, read off the kernel's whole bundle list rather than off the c975L ones alone (see BundleLocator): skills/<name>/SKILL.md is the agentskills.io layout, EasyAdmin 5.6 ships one that way too, and a bundle adopting it tomorrow is installed here without a line of code
+    // Links every registered bundle's skills into .claude/skills/ and removes dead links, following the agentskills.io layout
     /** @return array{linked: list<string>, skipped: int, kept: list<string>, pruned: list<string>} */
     public function install(bool $dryRun = false): array
     {
@@ -99,7 +99,7 @@ class SkillsInstaller
         $filesystem->symlink(rtrim($filesystem->makePathRelative($source, $skillsDir), '/'), $target);
     }
 
-    // The links left behind by a skill a bundle renamed, withdrew, or took away with it when it was uninstalled - deleted, an agent reading a directory of broken links being told a skill exists that nothing answers for
+    // Deletes the broken links of skills renamed, withdrawn or uninstalled, so agents are not told of skills that no longer exist
     /** @return list<string> */
     private function pruneDeadLinks(string $skillsDir, bool $dryRun): array
     {

@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Event;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// Dispatched for each child's profile handed over to another of its parents as the account that created it leaves (deleted or anonymized), before that account's row goes: a site keeping rows of the child under its parent's account (progress, answers...) moves them to the heir here, or they go with the leaving account. Ids rather than entities, the rows being moved by the same plain SQL the profile was. #[Exclude] because services.yaml registers all of src/ as services
+// Child profile passing to another parent before the account row goes, listeners moving its rows by id
 #[Exclude]
 class ChildHandedOverEvent
 {

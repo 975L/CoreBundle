@@ -69,7 +69,7 @@ class EncryptSensitiveCommand extends Command
             }
 
             if ($this->vaultEncryptor->isEncrypted($value)) {
-                // Rewritten in the format this version writes, under the very same key: nothing here rotates a key, only the algorithm the value is held in changes. A row already in that format is left alone, so a converted site stops writing at every deployment
+                // Re-encrypts with the current algorithm under the same key, skipping rows already converted
                 if ($this->vaultEncryptor->isLegacyEncrypted($value)) {
                     $config->setValue($this->vaultEncryptor->encrypt($this->vaultEncryptor->decrypt($value)));
                     $this->manager->persist($config);
@@ -78,7 +78,7 @@ class EncryptSensitiveCommand extends Command
                     continue;
                 }
 
-                // A value this key cannot read at all lands here rather than in the branch above, and is reported as such instead of stopping the run: this command is part of a deployment, and one secret lost to a changed key must not hold a site's release back
+                // Reports unreadable values instead of stopping, so one lost secret does not block a deployment
                 if (!$this->isReadable($value)) {
                     ++$unreadable;
                     $io->text('  SKIP (not readable with this C975L_VAULT_KEY): ' . $config->getSlug());

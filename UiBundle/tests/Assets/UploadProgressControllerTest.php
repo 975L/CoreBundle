@@ -78,7 +78,7 @@ class UploadProgressControllerTest extends TestCase
     {
         $controller = $this->read(self::CONTROLLER_JS);
 
-        // Handing the submit back is UploadProgressBehaviourTest's; what stays here is the path no scenario reaches, the form coming back with the errors the server found rather than the screen being loaded again
+        // Only the untested path: the form re-shown with server errors instead of reloading; submit restore is UploadProgressBehaviourTest's
         $this->assertStringContainsString('this.form.replaceWith(form);', $controller);
     }
 

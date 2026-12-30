@@ -72,7 +72,7 @@ class UserCrudController extends AbstractCrudController
         return User::class;
     }
 
-    // Relies on EasyAdmin's auto-discovery of App\Entity\User's own fields (which vary per app), except for: the hashed password (excluded so it's never displayed or overwritten from the backoffice), creation/modification/lastLogin/inactivityNoticeSentAt (made readonly since they're set automatically), isVerified (made readonly since it must only be set by EmailVerifier upon email confirmation), isEnabled on an account nobody confirmed yet (see editsAnUnverifiedAccount()); "roles" is excluded by EasyAdmin's own auto-discovery (JSON columns are never auto-discovered), so it's added explicitly as a proper multiple-choice field
+    // App User fields auto-discovered, password excluded, some readonly, and "roles" added since JSON is not discovered
     #[\Override]
     public function configureFields(string $pageName): iterable
     {
@@ -124,7 +124,7 @@ class UserCrudController extends AbstractCrudController
         yield $rolesField;
     }
 
-    // An account nobody has confirmed is deleted, never disabled: disabled and unverified are the very same state on a fresh sign-up, so the two cannot be told apart afterwards - and RegisterFormAction, which sends a new confirmation link to any unverified address, would hand the account back its way in (see scaffold/src/Service/RegisterFormAction.php)
+    // Unconfirmed accounts are deleted, never disabled, as a new confirmation link would give the account back
     private function editsAnUnverifiedAccount(): bool
     {
         $edited = $this->adminContextProvider->getContext()?->getEntity()?->getInstance();
@@ -132,7 +132,7 @@ class UserCrudController extends AbstractCrudController
         return $edited instanceof User && !$edited->isVerified();
     }
 
-    // A super admin's roles are shown to a lesser admin, but frozen. Symfony's ChoiceType silently drops a value missing from the choices when displaying the field (unlike on submit, where it rejects it), so without this the form would come back without ROLE_SUPER_ADMIN in the submitted set - and a plain ROLE_ADMIN saving a super admin's record would demote them without ever seeing the role. Second line of defence since UserManagementVoter: the edit page of a super admin's account is no longer reachable by a lesser admin at all, unless an app overrides configureCrud() and drops the entity permission with it
+    // Keeps frozen ROLE_SUPER_ADMIN in choices, else ChoiceType would drop it and a plain admin's save would demote
     private function editsASuperAdminWithoutBeingOne(): bool
     {
         if ($this->security->isGranted('ROLE_SUPER_ADMIN')) {
@@ -156,7 +156,7 @@ class UserCrudController extends AbstractCrudController
         ));
     }
 
-    // Reads the extra roles selectable in the backoffice from the "user-roles-available" config (JSON array). ROLE_SUPER_ADMIN is decided here rather than read from the config, which no longer declares it by default (it's the owner's role, granted once by c975l:site:create): it's dropped from whatever the config holds, then put back only for an acting user who already holds it — otherwise a plain ROLE_ADMIN could grant it to themselves or anyone else and bypass ConfigBundle's "restricted" configs entirely. Out of the choices means out of the submitted form's allowed values too, Symfony's ChoiceType rejects anything outside them. Kept on a frozen field: nothing is submitted back from it, and dropping it there would just hide the role the edited user really has
+    // Extra roles from "user-roles-available", ROLE_SUPER_ADMIN offered only to a holder to prevent self-grant
     private function roleChoices(bool $keepSuperAdmin): array
     {
         $roles = array_values(array_filter(
@@ -164,7 +164,7 @@ class UserCrudController extends AbstractCrudController
             static fn (string $role): bool => 'ROLE_SUPER_ADMIN' !== $role,
         ));
 
-        // Same reasoning as ROLE_SUPER_ADMIN, for any other role: one the edited user holds while the config stopped listing it would be hidden on display and missing from the submitted set, taking it away on the next save without anyone seeing it. Adding it back to the choices doesn't let it be granted to someone who doesn't have it - it isn't offered on their own edit page
+        // Keeps a user's unlisted roles in choices so saving does not silently remove them
         foreach ($this->editedRoles() as $role) {
             if ('ROLE_SUPER_ADMIN' !== $role && !in_array($role, $roles, true)) {
                 $roles[] = $role;
@@ -192,7 +192,7 @@ class UserCrudController extends AbstractCrudController
         $cancelAction = Action::new('cancel', $this->translator->trans('action.cancel', [], 'EasyAdminBundle'), 'fa fa-times')
             ->linkToCrudAction(Action::INDEX);
 
-        // Erases an account by hand (a bounced address, an erasure asked by email), exactly as its owner or c975l:config:users-cleanup would - built as a url rather than linked to the crud action, so the csrf token the action checks travels with it
+        // Erases an account by hand as users-cleanup would, built as a url so the csrf token travels
         $anonymizeAction = Action::new('anonymize', t('action.anonymize', [], 'config'), 'fa fa-user-slash')
             ->linkToUrl(fn (object $user): string => $this->actionUrl('anonymize', self::ANONYMIZE_CSRF_TOKEN, $user))
             ->displayIf(fn (object $user): bool => $this->isAnonymizable($user))
@@ -238,14 +238,14 @@ class UserCrudController extends AbstractCrudController
     {
         return $crud
             ->showEntityActionsInlined()
-            // Per-row permission (see UserManagementVoter), which the plain "site-role-admin" role this used to hold couldn't express: it also keeps a lesser admin away from a super admin's own account, whatever the action
+            // Per-row voter that also keeps lesser admins away from a super admin account
             ->setEntityPermission(UserManagementVoter::MANAGE)
             ->overrideTemplate('crud/index', '@c975LConfig/management/user_crud_index.html.twig')
             ->overrideTemplate('crud/edit', '@c975LConfig/management/user_crud_edit.html.twig')
         ;
     }
 
-    // Anonymizes the account with the very sequence of AccountDeleteController, so a listener detaching what it owns runs before the flush. The entity permission only hides the row button, the voter is asked again here
+    // Anonymizes like AccountDeleteController, listeners running before flush, rechecking the voter
     #[AdminRoute('/{entityId}/anonymize')]
     public function anonymize(AdminContext $context, Request $request): Response
     {
@@ -284,7 +284,7 @@ class UserCrudController extends AbstractCrudController
         return $this->redirect($this->indexUrl());
     }
 
-    // The DELETE action and its batch twin: the listeners of an anonymization detach what the account owns first, as the foreign keys pointing at it would otherwise either block the removal or leave that data orphaned
+    // Delete and batch delete let anonymization listeners detach owned data before foreign keys block or orphan it
     public function deleteEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
         if ($entityInstance instanceof InactivityAwareInterface) {
@@ -294,7 +294,7 @@ class UserCrudController extends AbstractCrudController
         parent::deleteEntity($entityManager, $entityInstance);
     }
 
-    // Offered on an account the site can anonymize and that isn't already: never the owner's (nobody left could hand ROLE_SUPER_ADMIN back, as in AccountDeleteController), nor the acting admin's own, which goes through the account page
+    // Offered only for anonymizable accounts, never the owner's nor the acting admin's own
     private function isAnonymizable(mixed $user): bool
     {
         return $user instanceof InactivityAwareInterface

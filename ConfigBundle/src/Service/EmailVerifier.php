@@ -24,7 +24,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 
-// Moved from the app-copied scaffold (previously App\Security\EmailVerifier) so it's shared, tested bundle code instead of duplicated per app - see UPGRADE.md. Only relies on UserInterface::getUserIdentifier() (guaranteed) plus method_exists() duck-typing for getId()/setIsVerified()/setIsEnabled(), which aren't part of any Security interface - App\Entity\User (app-space, this bundle can't reference it directly) is expected to expose them.
+// Moved from the scaffolded App\Security\EmailVerifier (see UPGRADE.md), duck-typing getId()/setIsVerified()/setIsEnabled() on App\Entity\User
 class EmailVerifier
 {
     // The admin-editable EmailTemplate this email is composed of, seeded by UserFormSeeder
@@ -46,7 +46,7 @@ class EmailVerifier
     ) {
     }
 
-    // Rendered here rather than from a Twig file: the layout wrapping it comes from whichever bundle registers an EmailLayoutProviderInterface (SiteBundle's branded one when installed, UiBundle's plain fallback otherwise), so this bundle sends the same email whether or not a site foundation sits on top of it. Through EmailService, so registration gets the same "email-debug" preview as every other email. False when the template was renamed or deleted from the back-office, an empty email being worse than none - and false too where the address was written to less than an hour ago
+    // Rendered through the registered EmailLayoutProviderInterface and sent via EmailService; false if the template is gone or one was sent within the hour
     public function sendEmailConfirmation(string $verifyEmailRouteName, UserInterface $user, string $subject, string $to): bool
     {
         // Where the visitor was heading travels in the link, so that signing in lands there whichever device opens it
@@ -59,11 +59,11 @@ class EmailVerifier
         return $this->sendSignedLink(self::EMAIL_TEMPLATE, $verifyEmailRouteName, $user, $params, $subject, $to);
     }
 
-    // A signed link to that route, bound to the account's id and to $boundTo (its identifier by default), sent in that named template to that address - what the registration and the change of address (see EmailChanger) both send. $extraParams travel in the signed URL, so none of them can be altered on the way back. Same cooldown and same false as sendEmailConfirmation()
+    // Signed link bound to the account id and $boundTo, with $extraParams signed, sent in the named template; same cooldown as sendEmailConfirmation()
     /** @param array<string, scalar|null> $extraParams */
     public function sendSignedLink(string $template, string $routeName, UserInterface $user, array $extraParams, string $subject, string $to, ?string $boundTo = null): bool
     {
-        // The registration form answers the same thing whether or not the address is already taken, so anyone may post a stranger's address and have this email sent to them. The form's rate limiter counts the caller and nothing else, and one address after another out of one's own IPv6 block walks straight through it: the ceiling that matters here is the one on the mailbox being written to
+        // Anyone can post a stranger's address to the registration form and IPv6 evades the caller limit, so the cap is on the recipient mailbox
         if ($this->withinCooldown($to)) {
             return false;
         }
@@ -115,13 +115,13 @@ class EmailVerifier
         $this->cache->save($item);
     }
 
-    // Hashed, an address holding characters PSR-6 reserves ("@" among them) and being no business of whoever reads a cache directory. Cased and spaced alike, or the very same mailbox would open a bucket per spelling
+    // Hashed, as addresses hold characters PSR-6 reserves and must not be readable; normalised, so each spelling does not get its own bucket
     private function cooldownKey(string $to): string
     {
         return 'c975l_email_confirmation_' . hash('xxh128', mb_strtolower(trim($to)));
     }
 
-    // Confirms the address from the signed link, keeps the page it carries for the sign-in, and dispatches UserCreatedEvent the first time only: the account becomes usable here, so a link clicked twice welcomes nobody twice and an address never confirmed was never welcomed
+    // Confirms the address via the signed link, keeps its target page, and dispatches UserCreatedEvent only once, when the account becomes usable
     public function handleEmailConfirmation(Request $request, UserInterface $user): void
     {
         $this->verifyEmailHelper->validateEmailConfirmationFromRequest($request, (string) $this->getUserId($user), $user->getUserIdentifier());

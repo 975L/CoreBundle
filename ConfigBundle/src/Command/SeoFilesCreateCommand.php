@@ -17,7 +17,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Schedule it right after c975l:sitemaps:create: robots.txt only declares the sitemap index once that command has really written one, and llms.txt is built from the very urls the sitemap providers declare
+// Schedule after c975l:sitemaps:create, since robots.txt and llms.txt depend on what it writes
 #[AsCommand(
     name: 'c975l:seo:files:create',
     description: 'Creates public/robots.txt, public/humans.txt and public/llms.txt from the "seo" configs and the urls every registered SitemapProvider declares'

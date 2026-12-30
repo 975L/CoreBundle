@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Attribute;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// Keeps an entity out of the activity log (see ActivityLogListener): for what the machine writes while someone stands in the back office, a health check result or an AI usage count, rather than what that someone decided. Any bundle can put it on its own entities, the listener knowing none of them. #[Exclude] because services.yaml registers all of src/ as services, and an attribute class is never one
+// Excludes an entity from the activity log, for machine writes, #[Exclude] since src/ is registered as services
 #[Exclude]
 #[\Attribute(\Attribute::TARGET_CLASS)]
 final class ActivityLogIgnored

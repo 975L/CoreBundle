@@ -407,7 +407,7 @@ class FormSubmissionTypeTest extends TestCase
         $this->assertSame("Logo (400\u{00A0}€)", $this->buildAddedFields([$field])['logo']['options']['label']);
     }
 
-    // Firefox restores moved controls on reload, contradicting the results printed for the defaults: the controls a formula reads opt out, the visitor's own details keep their autofill, and a checkbox, on which HTML forbids the attribute, is left to calculator.js
+    // Firefox restores values on reload, contradicting printed defaults: formula controls opt out, visitor details keep autofill, checkboxes via JS
     public function testTheControlsAFormulaReadsAreNeverRestoredByTheBrowser(): void
     {
         $added = $this->buildAddedFields([
@@ -488,7 +488,7 @@ class FormSubmissionTypeTest extends TestCase
         $this->assertFalse($added['receiveCopy']['options']['required']);
     }
 
-    // The checkbox is the one protection field whose answer an action reads back (SendEmailFormAction turns it into the copy it sends), and FormController hands the action nothing but the form's own data - which an unmapped child never appears in. Left unmapped, every visitor asking for a copy silently got none. Driven over a real form rather than the builder stub above: "mapped" is honoured inside Symfony, so only an actual submission proves the answer arrives where the action looks for it.
+    // The checkbox feeds SendEmailFormAction's copy and FormController passes only form data, so it must be mapped, tested with a real submit
     public function testReceiveCopyAnswerReachesTheSubmittedData(): void
     {
         $form = Forms::createFormFactoryBuilder()
@@ -501,7 +501,7 @@ class FormSubmissionTypeTest extends TestCase
         $this->assertTrue($form->getData()['receiveCopy'] ?? null, 'The visitor checked "receive a copy" and the action was handed no such key, so no copy was ever sent.');
     }
 
-    // A consent the visitor cannot refuse without giving up the form is not a consent (GDPR article 4.11), and answering them rests on the site's legitimate interest anyway: what they are owed is the information line Form.html.twig renders, never a box
+    // Consent that cannot be refused is no consent (GDPR art. 4.11); answering rests on legitimate interest, so an information line, not a box
     public function testNoGdprCheckboxIsEverAdded(): void
     {
         $this->assertArrayNotHasKey('gdpr', $this->buildAddedFields([]));
@@ -523,7 +523,7 @@ class FormSubmissionTypeTest extends TestCase
         $this->assertSame('ui_form', $added['captcha']['options']['action_name']);
     }
 
-    // See FormPrefillHelper - a field matching a prefill key gets its value as initial data and becomes readonly (still submitted, just not editable), same UX as ContactFormBundle's own locked "subject" field
+    // A field matching a prefill key gets its value and becomes readonly, still submitted (see FormPrefillHelper)
     public function testPrefilledFieldGetsDataAndReadonlyAttr(): void
     {
         $added = $this->buildAddedFields(

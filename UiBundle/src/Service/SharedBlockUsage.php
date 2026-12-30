@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\SharedBlock;
 use c975L\UiBundle\Repository\BlockRepository;
 
-// Where a shared block is shown, read from the pointers naming it. Block::$data is JSON, so the slug is matched in PHP once the rows are narrowed to the pointer kind - the rule PageRepository follows for the same reason
+// Where a shared block is shown, matching the slug in PHP since Block::$data is JSON
 class SharedBlockUsage
 {
     public function __construct(private readonly BlockRepository $blockRepository)

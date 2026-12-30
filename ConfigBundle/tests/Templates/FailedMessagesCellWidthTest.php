@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The failed-message table truncates its cells, an exception message running to several lines otherwise pushing the table past the screen. Those widths used to be style="" attributes, which the EasyAdmin layout's nonce on style-src drops - so they are classes now, and a class nothing declares truncates nothing without a single error to show for it.
+// Cell truncation uses classes, as style="" is dropped by the CSP nonce, and an undeclared class fails silently
 class FailedMessagesCellWidthTest extends TestCase
 {
     private const array CSS = ['/public/css/management.css', '/public/css/management.min.css'];

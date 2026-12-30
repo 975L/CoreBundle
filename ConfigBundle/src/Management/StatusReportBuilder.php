@@ -17,13 +17,13 @@ use Composer\InstalledVersions;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Kernel;
 
-// Builds the report the /status/report route serves and the c975l:status:dump command prints: what this site runs, and what its health checks last found. Read-only and side-effect free, so it can be asked for as often as wanted - which is what lets a console ask rather than wait to be told. Everything it collects is already known to the site - it aggregates, it never checks anything itself (see HealthCheckProviderInterface for that)
+// Builds the report of /status/report and c975l:status:dump, what the site runs and its last health checks, read-only and side-effect free
 class StatusReportBuilder
 {
     // Bumped whenever the payload's shape changes in a way a receiver has to care about, so a console can keep reading older sites while they are being updated
     public const VERSION = 2;
 
-    // Caps the error rows carried by one report. A site with hundreds of broken pages would otherwise send a payload sized by its content rather than by its state - the counts stay exact, only the list is cut, and issuesTruncated says so rather than letting a receiver read a short list as "that's all of them"
+    // Caps the error rows per report, so the payload is not sized by the content; counts stay exact and issuesTruncated says the list is cut
     private const int MAX_ISSUES = 20;
 
     // Checker messages carried per error row: five say what to fix, the rest being more of the same on a page whoever fixes it is about to open anyway
@@ -58,7 +58,7 @@ class StatusReportBuilder
         ];
     }
 
-    // The bundles this site runs, and their versions. Bundles rather than dependencies: listing what the application requires meant a few dozen lines where "symfony/mime" sat next to EasyAdmin, and no maintainer ever compares those across sites. Whether a bundle is a direct requirement or came with another one doesn't matter here - what is installed is what runs
+    // The bundles this site runs and their versions, listed as installed rather than as the application's dependencies, which were too long to compare
     private function getPackages(): array
     {
         $packages = [];
@@ -77,9 +77,7 @@ class StatusReportBuilder
         return $packages;
     }
 
-    // Everything installed, name and version, for a receiver to look up against a vulnerability database - which is the one question "packages" above cannot answer: a CVE lands just as often on dompdf, Doctrine or Twig as on a bundle, and none of those is a symfony-bundle. Sent rather than checked here on purpose, and the report stays as side-effect free as its comment promises: a console holding thirty sites' lists resolves them all in a single call to the advisory API, where thirty sites checking themselves would mean thirty sites making a network call on a schedule to learn what one lookup already knows. It also stays true to what the checks are for (see SecurityMisconfigurationHealthCheckProvider: a vulnerable dependency is answered from the code, not from a run against a deployed site) - the difference being that a console asks every day, and "composer audit" in the CI only answers on the days someone pushes.
-    //
-    // Platform entries (php, ext-*, composer-*) are left out, having no slash and no advisory to match, and PHP's own version is already its own field. So are the replaced and provided packages, which carry no version to compare
+    // Everything installed with its version, for the receiver to check for CVEs in one call; platform, replaced and provided packages are left out
     private function getDependencies(): array
     {
         $dependencies = [];
@@ -102,13 +100,13 @@ class StatusReportBuilder
         return $dependencies;
     }
 
-    // What the last health check run found, as counts plus the rows in error. HealthCheckResult::$details stays behind: it holds the checkers' raw payloads, big and occasionally revealing. Only its "errors" list travels, capped - a validator's sentences about a public page, neither big nor secret, and what turns a mailed row into something fixable from the mail rather than a count sending its reader to the site
+    // The last health check run as counts plus rows in error; raw $details stays behind as big and revealing, only its capped "errors" list travels
     private function getChecks(): ?array
     {
         try {
             $rows = $this->healthCheckResultRepository->findLatestPerUrlAndKind();
         } catch (\Throwable) {
-            // A site with the bundle installed but its migrations not run yet still has a version and a package list worth reporting - the absence of the section says the checks are unavailable, which is not the same as "no issue found"
+            // Without migrations the version and packages are still reported; a missing section means checks are unavailable, not that no issue was found
             return null;
         }
 
@@ -125,7 +123,7 @@ class StatusReportBuilder
                 $lastRunAt = $row->getCheckedAt();
             }
 
-            // Errors only: a site in warning is a site to improve, and its own dashboard already lists where. What has to travel is what needs acting on today - the warning count still shows in "counts", so a site drifting is visible without carrying every row it drifted on
+            // Only error rows travel, as they need acting on today; warnings still show in "counts", so a drifting site stays visible
             if (HealthCheckResult::STATUS_ERROR === $row->getStatus()) {
                 $acknowledged += null !== $row->getAcknowledgedAt() ? 1 : 0;
                 $issues[] = $this->getIssue($row);
@@ -154,7 +152,7 @@ class StatusReportBuilder
         ];
     }
 
-    // The checker's own messages when it lists them under "errors", as the W3C checks do - strings only, capped in number and in length, never the rest of the payload. An added key: a receiver reading a site not updated yet simply finds none. None for a backup, whose messages are mysqldump's, tar's and rclone's raw output naming the database, its user and its host
+    // The checker's "errors" messages, strings only and capped; none for a backup, as raw mysqldump, tar and rclone output names the database, user and host
     private function getErrors(HealthCheckResult $row): array
     {
         if (BackupResultRecorder::KIND === $row->getKind()) {
@@ -169,13 +167,13 @@ class StatusReportBuilder
         );
     }
 
-    // What the installed bundles chose to add, one section per provider (see StatusProviderInterface). A provider that throws must not cost the whole report: the site would then look silent to a receiver, which reads as a much worse problem than the one section that failed
+    // One section per installed StatusProvider; a throwing provider must not cost the whole report, or the site would look silent to a receiver
     private function getExtra(): \stdClass
     {
         $extra = [];
 
         foreach ($this->statusProviders as $provider) {
-            // Resolved first so the catch never has to call getStatusKey() again: were that the throwing call, naming it a second time would rethrow past the catch and cost the whole report the comment above promises to keep
+            // Resolved first so the catch never calls getStatusKey() again, which would rethrow and cost the whole report if it was the throwing call
             $key = $provider::class;
 
             try {
@@ -186,7 +184,7 @@ class StatusReportBuilder
             }
         }
 
-        // Returned as an object rather than an array: a site with no provider at all - the common case - would otherwise send "extra": [], and a receiver reading it as a keyed structure breaks on the one payload shape it will meet most often
+        // Returned as an object, since a site with no provider would send "extra": [] and break a receiver reading it as a keyed structure
         return (object) $extra;
     }
 }

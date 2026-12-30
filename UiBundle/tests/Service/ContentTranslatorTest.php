@@ -31,11 +31,8 @@ class ContentTranslatorTest extends TestCase
         return new RequestStack([$request]);
     }
 
-    /**
-     * What the table holds, owner id => field => value.
-     *
-     * @param array<int, array<string, string|null>> $values
-     */
+    // What the table holds, owner id => field => value
+    /** @param array<int, array<string, string|null>> $values */
     private function createRepository(array $values = []): TranslationRepository
     {
         $repository = $this->createStub(TranslationRepository::class);

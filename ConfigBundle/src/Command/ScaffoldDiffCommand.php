@@ -18,7 +18,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// The follow-up to "c975l:scaffold:install" reporting customized files: it names the ones whose scaffold changed since, this one says whether that change is still missing here. A change carried over by hand and one still waiting read exactly alike in that warning, and the difference is the only thing worth acting on - see ScaffoldDiffer. Writes nothing without --acknowledge, so it is safe to run on every update.
+// Says whether a changed scaffold is still missing from customized files, writing nothing without --acknowledge
 #[AsCommand(
     name: 'c975l:scaffold:diff',
     description: 'Tells the scaffold files this site customized on purpose from the ones whose scaffold has changed since'
@@ -82,7 +82,7 @@ class ScaffoldDiffCommand extends Command
         $io->newLine();
     }
 
-    // The answer to a report the site has read and decided against - typically a template it redesigned, offered something it does not want. Named one by one rather than counted: this writes into a committed file, and what it moves on has to be readable at a glance before the commit
+    // Acknowledges a report the site declined, files named one by one since this writes a committed file
     private function acknowledge(SymfonyStyle $io, array $paths): int
     {
         $result = $this->scaffoldDiffer->acknowledge($paths);
@@ -153,7 +153,7 @@ class ScaffoldDiffCommand extends Command
             return Command::SUCCESS;
         }
 
-        // Named again under the warning, and not only in the sections above: an update script scrolls hundreds of lines past this, and what its end-of-run digest keeps is the warning block - a count alone would send the reader back through the whole output to learn which file it was about
+        // Repeats file names in the warning block, the only part update script digests keep
         $io->warning($message);
         $io->listing(array_map(static fn (array $file): string => $file['file'], array_values($behind)));
 

@@ -18,12 +18,12 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\Range;
 
-// Which places a map shows, and how tall it stands. Which provider draws it is deliberately not a field here: an API key and a billing account are a site-wide decision, taken once in the settings ("ui-map-provider", "ui-map-google-api-key"), where a per-block choice would ask an editor composing a page to take it again on every map they place
+// Places and height only; the provider and its API key are site-wide settings, not a per-block choice
 class MapType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
 
-    // The zoom levels every tile provider agrees on - 0 is the whole planet in one tile, 19 is a house. Only read when the map holds a single point: several are framed by their own bounds instead (see assets/js/map.js)
+    // Zoom levels 0 to 19 shared by tile providers, only read for a single point as several are framed by bounds
     private const int ZOOM_MIN = 1;
     private const int ZOOM_MAX = 19;
 
@@ -49,7 +49,7 @@ class MapType extends AbstractBlockType
                     'label.map_height_large' => 'large',
                 ],
             ])
-            // How the places read under the map: written out one under the other, or handed to the browser's own picker - a listing of dozens of them is a page of its own, and the picker reaches a name by its first letters
+            // Places listed under the map or in the browser's native picker, which suits long lists by first letter
             ->add('list', ChoiceType::class, [
                 'label' => 'label.map_list',
                 'choices' => [

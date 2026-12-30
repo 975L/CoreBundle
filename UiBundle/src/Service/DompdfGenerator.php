@@ -19,17 +19,7 @@ use Dompdf\Options;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Environment;
 
-/**
- * The PDF engine this bundle ships: pure PHP, so it runs wherever Composer does.
- *
- * Chosen over the engines that draw better - a headless browser, or one of the Python renderers - for one reason:
- * this bundle is installed by whoever runs `composer require`, and it cannot impose a Python runtime, a Chromium
- * binary or a Docker daemon on them. A site whose own server carries what a better engine needs aliases
- * PdfGeneratorInterface onto its own class and nothing else moves.
- *
- * What that costs is CSS: no flexbox, no grid, no custom properties. Print templates are written against that
- * - absolute positioning, stated lengths, millimetres - and never share a stylesheet with the screen.
- */
+// Pure PHP PDF engine needing only Composer, without flexbox, grid or custom properties, so print templates avoid them
 class DompdfGenerator implements PdfGeneratorInterface
 {
     // Millimetres to the points a PDF is measured in, which is what a paper size stated as [width, height] is converted with
@@ -108,13 +98,13 @@ class DompdfGenerator implements PdfGeneratorInterface
     {
         $engine = new Options();
 
-        // Never: a print template is rendered server-side, so an "src" pointing anywhere would let whatever wrote that markup make this server fetch a url of its choosing - the shape of every SSRF there is. Every picture a document draws is a local file under the base path above
+        // Remote resources stay disabled, else admin markup could make the server fetch any url (SSRF)
         $engine->setIsRemoteEnabled(false);
 
         // The document root a local path may not climb out of, for the same reason: a template resolving "../../.env" would otherwise read it into the file
         $engine->setChroot([$options['basePath'] ?? $this->projectDir . '/public/']);
 
-        // Off, and not because of what a template of ours would do: this bundle draws documents out of content an admin typed, and an engine executing PHP inside markup is a remote-code hole with an editor at one end
+        // PHP in markup stays off, as admin-typed content would otherwise allow remote code execution
         $engine->setIsPhpEnabled(false);
 
         $engine->setDefaultFont('DejaVu Sans');
@@ -122,11 +112,8 @@ class DompdfGenerator implements PdfGeneratorInterface
         return $engine;
     }
 
-    /**
-     * A named size as the engine knows it, or a pair of millimetres for a document that is an object rather than a page - a card, a ticket, a label.
-     *
-     * @return string|array{0: float, 1: float, 2: float, 3: float}
-     */
+    // A named size as the engine knows it, or a pair of millimetres for a document that is an object rather than a page - a card, a ticket, a label.
+    /** @return string|array{0: float, 1: float, 2: float, 3: float} */
     private function paper(string | array $paper): string | array
     {
         if (\is_string($paper)) {

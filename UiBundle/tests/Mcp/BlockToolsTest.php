@@ -202,11 +202,22 @@ class BlockToolsTest extends TestCase
         $this->blocks[2]->setKind('video');
         $contentTranslator = $this->createStub(ContentTranslator::class);
         $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
-        $contentTranslator->method('values')->willReturn(['src' => 'item-2']);
+        $contentTranslator->method('values')->willReturn(['src' => 'https://example.com/item-2']);
         $importer = $this->createMock(VideoPosterImporter::class);
-        $importer->expects($this->once())->method('importTranslated')->with($this->blocks[2], 'en', 'item-2', 'item-3');
+        $importer->expects($this->once())->method('importTranslated')->with($this->blocks[2], 'en', 'https://example.com/item-2', 'https://example.com/item-3');
 
-        $this->tools(contentTranslator: $contentTranslator, videoPosterImporter: $importer)->translate('item', 1, 2, 'en', ['src' => 'item-3']);
+        $this->tools(contentTranslator: $contentTranslator, videoPosterImporter: $importer)->translate('item', 1, 2, 'en', ['src' => 'https://example.com/item-3']);
+    }
+
+    // A video without a source address holds the one of a language to the same rule
+    public function testTranslatingAVideoWithoutASourceGuardsItsLink(): void
+    {
+        $this->blocks[2]->setKind('video')->setData([]);
+        $contentTranslator = $this->createStub(ContentTranslator::class);
+        $contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
+        $tools = $this->tools(contentTranslator: $contentTranslator);
+
+        $this->assertStringContainsString('takes a link', $this->refusal(static fn (): array => $tools->translate('item', 1, 2, 'en', ['src' => 'javascript:alert(1)'])));
     }
 
     // A language given back the source video keeps the source poster, and a link that is no web one is refused before anything is stored

@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Validator;
 use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
-// An address a visitor may be sent to from a link an editor typed: nothing a browser would run or open on the site's own origin (javascript:, data:, vbscript:, file:...). A relative url, a path, an anchor or a query go through, as do the "page:12#anchor" and "route:shop_index" targets a link field stores, which are decoded server-side and reach no browser as such (see LinkTargetType)
+// Editor links must not run or open anything on our origin (javascript:, data:, vbscript:, file:); "page:12#anchor" and "route:shop_index" targets pass
 #[\Attribute(\Attribute::TARGET_PROPERTY | \Attribute::TARGET_METHOD)]
 class SafeUrl extends Constraint
 {

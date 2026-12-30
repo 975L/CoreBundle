@@ -77,7 +77,7 @@ class MaintenanceAlertProvider implements AlertProviderInterface
         return $alerts;
     }
 
-    // The token url anyone can be handed to visit the closed site (a client signing off on the work, a colleague testing it), the token opening a 6-hour session from the first page loaded with it. MaintenanceShortcutController fills the hash when the mode is switched on, so it's only ever missing here on a site closed by editing the entry by hand
+    // Token url opening a 6-hour session on the closed site, hash missing only if switched on by hand
     private function previewUrl(): ?string
     {
         $siteUrl = rtrim((string) $this->configService->get('site-url'), '/');
@@ -90,7 +90,7 @@ class MaintenanceAlertProvider implements AlertProviderInterface
         return sprintf('%s/?t=%s', $siteUrl, $hash);
     }
 
-    // MaintenanceShortcutController stamps the modification date when the mode is toggled, so it dates the current outage. Editing the entry by hand resets it, at worst postponing the danger level; the column being non-nullable, the fallback only ever covers an entity built outside the database
+    // Modification date dates the outage, a manual edit resetting it, fallback only for entities not from the database
     private function maintenanceSince(Config $config): \DateTimeInterface
     {
         return $config->getModification() ?? new \DateTime();

@@ -27,7 +27,7 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Draws QR codes, each built once then read back from the cache: a code is derived data, rebuilt at will from what it encodes and how it is drawn - both in its key - so it never needs a file of its own. Whoever owns what a code points at drops it by one of the tags it was given when that changes (a renamed slug, a deleted shortcut)
+// QR codes cached rather than stored as files, keyed by content and style, dropped by tag when the target changes
 class QrCodeGenerator
 {
     // Carried by every code, so all of them can be dropped at once
@@ -118,7 +118,7 @@ class QrCodeGenerator
         return false === $box ? self::LABEL_MARGIN : max(self::LABEL_MARGIN, $box[1] + intdiv(self::LABEL_MARGIN, 2));
     }
 
-    // The SVG writer ignores the label: it is added below the code as the PNG writer lays it out, measured with the same font so its width matches - the viewer draws it with that family when installed, stretched to that width otherwise
+    // Adds the label the SVG writer ignores, measured with the PNG writer's font so widths match
     private function addSvgLabel(string $content, string $label, string $fontPath, int $labelBottom, QrCodeOptions $options): string
     {
         $box = imagettfbbox($options->labelFontSize, 0, $fontPath, $label);

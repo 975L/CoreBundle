@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 // Visually hidden but accessible to screen readers
 .visuallyhidden {
     position: absolute;
@@ -12,10 +18,10 @@
     border: 0;
 }
 
-// Laid out on the same measure as the body copy (--reading-max-width, declared by SiteBundle), so a slider never outruns the text it sits with Symmetric room above and below: the former "1em auto 3em" left a slider all but flush against the block introducing it
+// Slider uses --reading-max-width to match body copy, with symmetric spacing above and below
 .slider {
     position: relative;
-    // Stated, and not left to "auto": the controller sets the slider a height, and the ratio below then derived a width from it - the measure below only capped that width, so in a column narrower than it the slider overflowed onto whatever sat beside it. A width of its own is what the ratio no longer has to invent
+    // Width stated, else the ratio derived it from the controller's height and overflowed narrow columns
     width: 100%;
     margin: var(--slider-margin-block, 3em) auto;
     // Fallback so the slider never collapses to 0 height, its content being absolutely positioned
@@ -65,8 +71,7 @@
     animation: 0.5s ease-in-out both;
 }
 
-// A real class, not an inline style: a nonce-based CSP can't cover one. Set server-side on slide one
-// Declared after the rule above so its display wins on equal specificity
+// A real class, not an inline style: a nonce-based CSP can't cover one. Set server-side on slide one Declared after the rule above so its display wins on equal specificity
 .slider-item-active {
     display: block;
 }
@@ -114,7 +119,7 @@
 .slider-ratio-16-9 { aspect-ratio: 16 / 9; }
 .slider-ratio-21-9 { aspect-ratio: 21 / 9; }
 
-// The height resizeSlider() writes replaces the fallback ratio, and the ratio has to go with it: an "aspect-ratio" left standing beside a definite height drives the *width* instead, so the slider took the width of its tallest image (825px inside a 358px card) and overflowed everything around it
+// Ratio is dropped once resizeSlider() sets the height, else "aspect-ratio" drives width and overflows the card
 .slider-sized {
     aspect-ratio: auto;
 }
@@ -155,7 +160,7 @@
     object-position: center;
 }
 
-// Centered on purpose, as the caption bar below it: what is stated here is the family, which would otherwise fall to the theme's blanket "*" rule and read in the body font where every other block title reads the title one
+// Centered on purpose; the family is stated or the theme's "*" rule would use the body font
 .slider-title {
     position: absolute;
     top: 0;

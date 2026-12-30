@@ -6,14 +6,14 @@
  * with this source code in the file LICENSE.
  */
 
-// Matomo's side of audience measurement (see assets/js/analytics.js and Analytics/MatomoProvider): everything goes through its _paq queue, which applies the site id and the tracker url first whatever the order things were pushed in
+// Matomo side of analytics through its _paq queue, which applies site id and tracker url first whatever the push order
 const queue = () => (window._paq = window._paq || []);
 
 // The url of the previous view, kept for the life of the page
 let lastUrl = null;
 
 export default {
-    // Counts the page view and loads matomo.js from the instance once, the url handed already stripped of its trailing slashes. Turbo keeps the page alive across visits, so each view names its own url, title and referrer rather than the ones of the landing page
+    // Loads matomo.js once and counts page views, each Turbo visit naming its own url, title and referrer
     start(settings) {
         const url = `${settings.url}/`;
         const referrer = lastUrl ?? document.referrer;

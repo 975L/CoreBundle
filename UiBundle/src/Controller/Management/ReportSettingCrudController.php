@@ -25,7 +25,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Where a whole kind of thing (an empty key) or one thing is opened to reports or closed to them, the site's own switch being "ui-enable-reports" - a kind or a thing with no row here takes the level above (see ReportPolicy)
+// Opens or closes reports for a kind or one thing; no row takes the level above, under "ui-enable-reports"
 class ReportSettingCrudController extends AbstractCrudController
 {
     public function __construct(

@@ -11,7 +11,7 @@ export default class extends Controller {
     static targets = ["content", "toggle"];
 
     connect() {
-        // The fold itself is the stylesheet's (see sass/_readmore.scss) - what this adds is telling whether it folded anything, which no selector can ask. The observer fires once on observe, so the first measure is its own
+        // Folding is CSS (see sass/_readmore.scss); this detects whether it folded anything, the observer's first call doing the first measure
         this.measure = this.measure.bind(this);
         this.observer = new ResizeObserver(this.measure);
         this.observer.observe(this.contentTarget);
@@ -25,7 +25,7 @@ export default class extends Controller {
         this.element.classList.remove("readmore--complete");
     }
 
-    // Nothing to measure while the text is unfolded - the box then holds all of it, and reading it as "complete" would take the link away with no way back. Folding it again resizes the content, which brings the observer here
+    // Nothing to measure while unfolded, as reading it "complete" would remove the link for good; refolding resizes and triggers the observer
     measure() {
         if (this.toggleTarget.checked) {
             return;

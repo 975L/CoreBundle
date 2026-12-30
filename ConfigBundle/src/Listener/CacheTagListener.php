@@ -24,7 +24,7 @@ use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Empties the tag this bundle caches a table under when one of its rows is written or removed: the url descriptions (UrlMetadataResolver, and every {% cache %} fragment printing them), the redirects (RedirectSubscriber) and the health check results (HealthCheckResultRepository's trend)
+// Invalidates a table's cache tag on writes, for url descriptions, redirects and health check trends
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::postRemove)]

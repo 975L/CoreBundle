@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Builds the guided-tour steps from MenuBuilder's already-aggregated menus/links, covering every entry so the tour reflects the whole sidebar, then the dashboard header's buttons (see getHeaderSteps()) - a menu or a link needing a role the current user lacks (see MenuProviderInterface) is skipped though, since its sidebar target isn't even rendered for them. 'description' (see MenuProviderInterface) stays optional - a step for an item without one just shows its label, no explanatory text. Each step carries the item's own resolved URL rather than an invented id/slug: assets/js/onboarding-tour.js matches it against the sidebar's own `a[href]` (no EasyAdmin template override needed, see Sidebar/Item.html.twig)
+// Tour steps from MenuBuilder menus and links plus header buttons, matched by href, skipping those the role hides
 class OnboardingStepBuilder
 {
     public function __construct(
@@ -22,7 +22,7 @@ class OnboardingStepBuilder
     ) {
     }
 
-    // [{url, label, description}], one per menu/link (both kinds needing a role the user lacks excluded) - every entry the sidebar draws in a section, menu or internal link alike, follows MenuBuilder::getOrderedMenus(), the same essential-then-advanced-across-sections order the sidebar itself renders, with the links leaving the admin (already alphabetical/pinned-last, matching their own "Liens" section) appended after, that section being drawn last
+    // Steps in sidebar order, essential then advanced, links leaving the admin last
     public function getSteps(): array
     {
         $steps = [];
@@ -48,7 +48,7 @@ class OnboardingStepBuilder
         return $steps;
     }
 
-    // [{url, label, description, narration}], one per button of the dashboard's header after the tour's own: the guided projects' page when there is any project, then the links leaving for the ecosystem - the tour highlights any a[href] of the page, not only the sidebar's, so they are walked the same way (see management/index.html.twig)
+    // Steps for dashboard header buttons, guided projects then ecosystem links, matched by a[href]
     public function getHeaderSteps(bool $hasGuidedProjects = false): array
     {
         return [
@@ -58,7 +58,7 @@ class OnboardingStepBuilder
         ];
     }
 
-    // [{url, label, description, narration, highlight}], the dashboard's unused features panel when it shows anything - pointed at by its own selector, its links being the sidebar's own hrefs a url match would find there first (see _unused_features.html.twig)
+    // Unused features panel step, pointed by selector since its hrefs would match the sidebar first
     public function getUnusedFeaturesSteps(array $features): array
     {
         if ([] === $features) {

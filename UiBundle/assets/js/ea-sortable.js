@@ -59,7 +59,7 @@ export default class extends Controller {
         if (this.sortGroup(this.dragOriginField)) this.highlightDropTargets(this.dragOriginField);
     }
 
-    // What "dragover" used to give for free. The pointer belongs to the gesture for its whole duration, so nothing under it receives an event of its own any more and the field being flown over has to be hit-tested instead.
+    // Replaces "dragover": the pointer is captured by the gesture, so the field flown over is hit-tested
     onDragMove(item, x, y) {
         const under = document.elementFromPoint(x, y);
         if (!under) return;
@@ -96,7 +96,7 @@ export default class extends Controller {
         this.clearDrag();
     }
 
-    // Cross-field moves are offered between two fields of the same group, whatever that group holds - the Block collections were the first, they are no longer the only one. A field naming no group stays single-field, which is every sortable that never asked for more
+    // Cross-field moves are offered between fields of the same group; a field naming no group stays single-field
     acceptsDrop(field) {
         if (field === this.dragOriginField) return true;
 
@@ -205,8 +205,7 @@ export default class extends Controller {
         };
         addSortGesture(btn, gesture);
 
-        // Extended to the whole header bar so grabbing isn't limited to this small icon. Only the toolbar itself (duplicate, delete, this handle) is excluded - EasyAdmin's own title/toggle button covers most of the bar's width, and it must stay grabbable too, it just keeps toggling normally on a plain click since only an actual drag gesture (pointer movement) hijacks it instead of a click.
-        // The mouse alone, though: offering the whole bar to a finger takes "touch-action: none" over all of it, and the page would stop scrolling from everywhere a block header sits. At the finger the handle above is the one grab point, which is why it gets a bigger hit area there (see sass/management/_block-collection.scss).
+        // The whole header bar is a mouse grab area except the toolbar; fingers use only the handle, else "touch-action: none" would stop page scrolling
         const header = item.querySelector('.accordion-header');
         if (header) {
             header.classList.add('ui-sort-grabbable');
@@ -214,7 +213,7 @@ export default class extends Controller {
         }
     }
 
-    // Hides the (native EasyAdmin) delete button on a row carrying a checked ".ui-field-restricted" marker (see FormFieldType) - reorder stays available (the move handle is untouched), only removal is blocked. Purely a UX guard: the real enforcement is server-side, via the "restricted"/"type" fields both being disabled (see FormFieldType) and CollectionReconciler's caller skipping restricted entries on removal (see ContactFormCrudController).
+    // Hides delete on rows with a checked ".ui-field-restricted", a UX guard only; the server enforces it (see CollectionReconciler callers)
     applyRestriction(item) {
         const marker = item.querySelector('.ui-field-restricted');
         if (!marker?.checked) return;
@@ -254,8 +253,7 @@ export default class extends Controller {
         field.dispatchEvent(new CustomEvent('ui.collection.reordered', { bubbles: true }));
     }
 
-    // Persisted server-side rather than renamed in the form: a resubmit would delete the Block and recreate it empty, losing its media
-    // The row is never rewritten in the DOM: its id is posted to the endpoint the group declares, which is what lets two collections of different shapes exchange rows at all - a Block row and a media row hold nothing like the same fields
+    // Block moves are persisted server-side, since resubmitting would delete and recreate the block without its media; rows post ids to the group endpoint
     async moveAcrossFields(item, finalField, originContainer, originNextSibling) {
         const root = finalField.closest('[data-ui-move-url]');
         const idInput = item.querySelector('[name$="[id]"]');
@@ -282,7 +280,7 @@ export default class extends Controller {
             });
 
             if (response.ok) {
-                // Reloaded: the rest of the form was built against the pre-move indices and would misalign. What was open is remembered first, so the editor comes back to the panel they were working in rather than to a form folded shut
+                // Reloads since the form was built on old indices, remembering what was open so the editor returns there
                 this.rememberOpenPanels();
                 window.location.reload();
                 return;
@@ -296,7 +294,7 @@ export default class extends Controller {
         }
     }
 
-    // What the server answered it refused the move for, when it is something the editor can act on (see BlockMoveController); nothing for a technical failure, which only ever reads as noise next to "the move failed"
+    // The server's refusal reason when the editor can act on it, nothing for technical failures
     async refusalReason(response) {
         try {
             return (await response.json())?.message || '';

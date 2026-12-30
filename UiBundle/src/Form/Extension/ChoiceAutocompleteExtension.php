@@ -16,11 +16,10 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 
-// Decides, for every choice field of every bundle, whether it renders as a plain <select> or as EasyAdmin's searchable TomSelect widget - the rule being the size of the list, never which bundle declared the field. Written once here rather than as a "data-ea-widget" attribute repeated field by field: an attribute nobody remembers to add is what made two neighbouring selects of the same screen behave differently, one filtering as you type and the other not. Extending ChoiceType covers EntityType and EasyAdmin's own ChoiceField/AssociationField too, all three being built on it. The attribute is inert outside the admin, where no script reads it.
-// It therefore *overrides* EasyAdmin, which hands the widget to every non-expanded ChoiceField and AssociationField there is: this is the one place deciding, so a field cannot opt back into a search box below the threshold. Nothing is lost by that - a list short enough to read at a glance is faster as a native select, and it keeps its empty option selectable. What genuinely cannot be counted is the one case still exempt: a list fed by an endpoint rather than by its own options.
+// One rule by list size for select or TomSelect on every ChoiceType, overriding EasyAdmin, except remote-fed lists
 class ChoiceAutocompleteExtension extends AbstractTypeExtension
 {
-    // Below this many options a native <select> is faster to use than a search box, and it keeps its empty "none" option selectable - TomSelect drops that one from the list (allowEmptyOption), leaving the clear button as the only way back to no value
+    // Below this count a native <select> is faster and keeps the empty option, which TomSelect drops
     public const AUTOCOMPLETE_THRESHOLD = 10;
 
     public static function getExtendedTypes(): iterable
@@ -63,12 +62,12 @@ class ChoiceAutocompleteExtension extends AbstractTypeExtension
 
         $attr = $view->vars['attr'] ?? [];
 
-        // A remote-fed autocomplete keeps the widget whatever this view holds: its list is an endpoint, and the only options rendered are the value already selected - counting those would turn every one of them into a native select of a single line. Keyed on the attribute being *present* rather than on its value, EasyAdmin writing it as null when the target CRUD has no reachable route (see AssociationConfigurator): the field is a CrudAutocompleteType either way
+        // Remote autocompletes keep the widget, detected by the attribute being present even when null
         if (\array_key_exists('data-ea-autocomplete-endpoint-url', $attr)) {
             return false;
         }
 
-        // A widget of another name is a deliberate ask, and is left alone. "ea-autocomplete" is not one of those: EasyAdmin's ChoiceConfigurator writes exactly that on every non-expanded ChoiceField and AssociationField, as a form option, before this ever runs - so reading it as an ask is what kept the rule from being applied on a single admin screen, and a three-value config select rendered as a search box
+        // Other widget names are left alone, but not "ea-autocomplete", which EasyAdmin writes on every non-expanded choice
         $widget = $attr['data-ea-widget'] ?? null;
 
         return null === $widget || 'ea-autocomplete' === $widget;

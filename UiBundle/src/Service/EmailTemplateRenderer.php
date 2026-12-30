@@ -36,21 +36,8 @@ class EmailTemplateRenderer
     ) {
     }
 
-    /**
-     * Same as render(), for a template designated by name rather than held as an entity - what a bundle sending a
-     * transactional email has (a fixed name it seeded, e.g. ConfigBundle's "account_validation"), instead of a
-     * per-app Twig file it would have to know the path of.
-     *
-     * The site's own row first, the wording the bundle declares second (see declared()), null only when neither
-     * exists - a name no installed bundle knows and no admin composed, which the caller decides the meaning of
-     * rather than being handed a blank email.
-     *
-     * The locale is the recipient's, not the site's and not the request's: a reminder sent by a nightly command and
-     * a shipping notice sent by the shopkeeper's click are both written to somebody who was never party to either
-     * (see EmailTemplateRepository::findForRendering for what happens when that language has no version).
-     *
-     * @param array<string, scalar|array<string, mixed>> $variables see renderBody()
-     */
+    // Renders a named template in the recipient's locale, the site's row first, else the declared wording, else null
+    /** @param array<string, scalar|array<string, mixed>> $variables see renderBody() */
     public function renderNamed(string $name, array $variables = [], ?string $locale = null): ?string
     {
         $emailTemplate = $this->emailTemplateRepository->findForRendering($name, $locale, $this->defaultLocale)
@@ -59,14 +46,8 @@ class EmailTemplateRenderer
         return null !== $emailTemplate ? $this->render($emailTemplate, $variables) : null;
     }
 
-    /**
-     * Same as renderNamed(), but just the rows - what a layout embeds inside its own html rather than sends whole.
-     *
-     * Resolved exactly like renderNamed(): the recipient's language first, the site's own next, the wording the
-     * bundle declares last. Null when no version exists at all, which a caller renders as nothing.
-     *
-     * @param array<string, scalar|array<string, mixed>> $variables see renderBody()
-     */
+    // Only the rows, for embedding in a layout, with the same language fallbacks, null when no version exists
+    /** @param array<string, scalar|array<string, mixed>> $variables see renderBody() */
     public function renderNamedBody(string $name, array $variables = [], ?string $locale = null): ?string
     {
         $emailTemplate = $this->emailTemplateRepository->findForRendering($name, $locale, $this->defaultLocale)
@@ -75,13 +56,8 @@ class EmailTemplateRenderer
         return null !== $emailTemplate ? $this->renderBody($emailTemplate, $variables) : null;
     }
 
+    // Attachments from the site's row, so a deleted row sends none until c975l:ui:email-templates:ensure reseeds it
     /**
-     * The files that same named template says it travels with, drawn.
-     *
-     * Read from the site's own row, which is the only place the answer lives: the wording a bundle declares is a
-     * body and nothing else, so an email falling back on it (a row deleted in the back-office, see declared())
-     * goes out on its own. That gap closes the moment c975l:ui:email-templates:ensure seeds the row again.
-     *
      * @param array<string, mixed> $context what the providers are drawing about - see EmailAttachmentProviderInterface
      *
      * @return list<EmailAttachment>
@@ -94,18 +70,11 @@ class EmailTemplateRenderer
             return [];
         }
 
-        // Only merged when there is one to merge: "+" keeps the left-hand key, so an unset $locale would overwrite the one the caller already put in the context and send the terms of sale in the site's language instead of the reader's. Not $context + [...] either, which would ignore a locale the caller asked for outright
+        // Merges locale only when set, as "+" keeps the left key and would override the caller's
         return $this->emailAttachmentRegistry->resolve($emailTemplate->getAttachments(), (null !== $locale ? ['locale' => $locale] : []) + $context);
     }
 
-    /**
-     * The wording an installed bundle declares, built and rendered without ever reaching the database.
-     *
-     * What an email falls back on for the one gap c975l:ui:email-templates:ensure cannot close on its own: a row
-     * deleted in the back-office, between that click and the next deployment. It is the very declaration the row
-     * was seeded from, so the two can never say different things - which is what a Twig body sitting beside the
-     * template could not promise, and why this bundle no longer ships one.
-     */
+    // Renders the declared wording without the database, the fallback for a row deleted in the back-office
     private function declared(string $name, ?string $locale): ?EmailTemplate
     {
         $blocksByLocale = $this->emailTemplateProviderRegistry->getDeclaredTemplates()[$name] ?? null;
@@ -123,11 +92,8 @@ class EmailTemplateRenderer
         return null;
     }
 
-    /**
-     * Full standalone document, wrapped through EmailLayoutProviderInterface when one is registered.
-     *
-     * @param array<string, scalar|array<string, mixed>> $variables see renderBody()
-     */
+    // Full standalone document, wrapped through EmailLayoutProviderInterface when one is registered.
+    /** @param array<string, scalar|array<string, mixed>> $variables see renderBody() */
     public function render(EmailTemplate $emailTemplate, array $variables = []): string
     {
         $blocksHtml = $this->renderBlocks($emailTemplate, $variables);
@@ -136,12 +102,8 @@ class EmailTemplateRenderer
             ?? $this->twig->render('@c975LUi/emails/blocks/_wrapper.html.twig', ['blocksHtml' => $blocksHtml]);
     }
 
+    // Only the compiled <tr> rows in a <table>, to embed in an app or bundle email layout
     /**
-     * Just the compiled <tr> rows, wrapped in one <table> but with no surrounding <html>/<body> - meant to be
-     * embedded inside an app/bundle's own email layout (e.g. SiteBundle's fullLayout.html.twig, which brings its
-     * own Menu-driven header/footer - see c975L\UiBundle\Twig\EmailTemplateExtension::emailTemplateBody() and
-     * EmailLayoutProviderInterface, its render()-time equivalent).
-     *
      * @param array<string, scalar|array<string, mixed>> $variables resolves "{{ key }}" placeholders found in
      *                                                              heading/content/label/url/alt (see substitute() -
      *                                                              literal replacement, not real Twig evaluation),
@@ -209,13 +171,12 @@ class EmailTemplateRenderer
             'height' => $block->getHeight() ?? 24,
             'fields' => $variables['fields'] ?? [],
             'fieldUrls' => $variables['field_urls'] ?? [],
-            // Straight from the caller, past substitute() and past contentToHtml(): a slot is markup a bundle rendered, and escaping it or running admin-authored placeholders through it would either break it or make it the injection hole the rest of this class avoids
+            // Slot markup is used as-is, escaping or substituting it would break it or open an injection
             'slot' => EmailBlock::TYPE_SLOT === $block->getType() ? ($variables['slots'][$block->getLabel()] ?? '') : '',
         ];
     }
 
-    // A text block's content is prose turned into paragraphs and escaped; an html block's is markup written to be kept
-    // Placeholder values are escaped either way, so a site name holding a "<" cannot open a tag the admin never wrote
+    // Text blocks are escaped paragraphs, html blocks kept as markup, placeholder values always escaped
     private function contentFor(EmailBlock $block, array $variables): string
     {
         if (EmailBlock::TYPE_HTML !== $block->getType()) {

@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\AnalyticsProviderInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-// Audience measurement whatever service performs it (see AnalyticsProviderInterface, "analytics-provider" naming the one in use): the one place telling whether a site measures its audience, asked by the tracker snippet and by every bundle pushing a measure of its own (an order) so none of them sends to a tracker that never loads
+// Single check whether the site measures audience, whatever provider, for the snippet and bundle events
 class AnalyticsTracker
 {
     use ConfigChosenProviderTrait;

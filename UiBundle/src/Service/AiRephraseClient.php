@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Entity\AiUsage;
 
-// Rephrases - or translates - free text using the client's own key ("ui-ai-assistant-writer-*" config, distinct from the dashboard assistant's key) - stateless, nothing is ever persisted or logged beyond the request itself. The provider call itself is AbstractAiProviderClient's, shared with the site search. No interface here (unlike AiAssistantClient): there's nothing to override, a consuming app not wanting this feature simply leaves the api-key config empty. Token counts from each response are handed to AiUsageTracker - a numeric count alone reveals nothing about the rephrased content, so this doesn't compromise the "nothing is persisted" promise above
+// Stateless rephrase or translate with the client's own "ui-ai-assistant-writer-*" key; only token counts are recorded
 class AiRephraseClient extends AbstractAiProviderClient
 {
     // Wide enough for a long text rephrased, expanded or translated whole, now that every provider enforces the ceiling
@@ -77,8 +77,7 @@ class AiRephraseClient extends AbstractAiProviderClient
         );
     }
 
-    // The same key and budget as a rephrase, asked for by the same button, so an editor never reaches for a translator of their own
-    // The locale's shape is checked rather than trusted, anything else writing the caller's own sentence into the prompt
+    // Translation shares the rephrase key; the locale shape is checked, else it would inject text into the prompt
     public function translate(string $text, string $locale): ?string
     {
         if (1 !== preg_match('/^[a-z]{2,3}(?:[_-][A-Za-z]{2,4})?$/', $locale)) {

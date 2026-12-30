@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\MobileApp;
 use Psr\Log\LoggerInterface;
 
-// "Sign in with Apple", required of an iPhone app offering Google's (App Review Guideline 4.8): its answer is posted back (see OAuthLoginController::checkPosted()), the address read from the id_token, and the client secret a token the site signs itself with the "login-apple-*" configs
+// "Sign in with Apple", required of iPhone apps offering Google's (Guideline 4.8), with a POSTed answer and a client secret signed from "login-apple-*"
 class AppleOAuthLoginProvider implements NativeLoginProviderInterface
 {
     use OAuthCredentialTrait;
@@ -112,7 +112,7 @@ class AppleOAuthLoginProvider implements NativeLoginProviderInterface
         return null === $raw ? null : $unsigned . '.' . self::base64Url($raw);
     }
 
-    // The id_token came straight from Apple's token endpoint, over TLS and against the site's own signed secret: what it says is Apple's, and checking who issued it, for whom and until when is enough without fetching Apple's keys (OpenID Connect Core, 3.1.3.7). A hidden address (…@privaterelay.appleid.com) is verified like any other
+    // The id_token comes from Apple's token endpoint over TLS with our secret, so issuer, audience and expiry checks suffice without Apple's keys
     public function fetchIdentity(array $token): ?OAuthIdentity
     {
         $claims = self::claims($token['id_token'] ?? null);

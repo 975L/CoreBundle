@@ -17,7 +17,7 @@ use c975L\UiBundle\Entity\Rating;
 use c975L\UiBundle\Entity\Review;
 use Doctrine\ORM\EntityManagerInterface;
 
-// UiBundle's part of a member's export, written here as UiBundle knows nothing of accounts: the favorites, plays and ratings held under the account's key ("u<id>", see FavoriteService and RatingService), and the reviews written on this site under its address
+// UiBundle's part of the member export, favorites, plays and ratings under "u<id>" and reviews under the address
 class ActivityAccountDataProvider implements AccountDataProviderInterface
 {
     public function __construct(

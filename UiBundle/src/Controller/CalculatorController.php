@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Recomputes a calculator Form's outputs from the values currently in its inputs - deliberately apart from FormController: this is a read, answered on GET with no CSRF token, no session, no rate limiter and no flash, and a slider being dragged calls it dozens of times a minute (see assets/js/calculator.js, which debounces). Kept server-side rather than duplicated in JavaScript so a formula an admin typed has exactly one implementation
+// Recomputes calculator outputs on GET without CSRF, session or limiter as sliders call it often; server-side for one formula implementation
 class CalculatorController extends AbstractController
 {
     public function __construct(
@@ -27,7 +27,7 @@ class CalculatorController extends AbstractController
     ) {
     }
 
-    // The page's own language rides the url (see Calculator.html.twig): this is a main request of its own, which LocaleListener would otherwise answer in the language kept in session or asked by the browser - a French page read with an English browser turned "1 620 €" into "1,620 €" at the first keystroke. A route attribute, which that listener leaves alone, rather than "?_locale=", which it would write to the session as the visitor's choice. The writing language beside the others the site declares, and optional so a template overriding this one without passing it keeps working, as before
+    // Page locale set as route attribute, not "?_locale=", so number formats follow the page without changing the session choice
     #[Route(
         '/form/{name}/compute/{_locale}',
         name: 'ui_form_compute',
@@ -42,7 +42,7 @@ class CalculatorController extends AbstractController
             throw new NotFoundHttpException(sprintf('No calculator Form named "%s"', $name));
         }
 
-        // Every value is read as a plain string keyed by the field's own name and turned into a float by the evaluator, which falls back to the field's default then to 0 - nothing here trusts the query string to be complete or numeric
+        // Values are read as strings and cast by the evaluator, falling back to default then 0, never trusting the query
         $results = $this->expressionEvaluator->compute($uiForm, $request->query->all());
 
         // Answered as "private, no-store": the numbers belong to whoever typed them, and a shared cache holding one visitor's result would serve it to the next

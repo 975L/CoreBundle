@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Service;
 use HeadlessChromium\Browser;
 use HeadlessChromium\Browser\BrowserProcess;
 
-// Starts a headless Chrome the way BrowserFactory::createBrowser() does, but registers BrowserProcess::kill() at shutdown only once a browser exists: chrome-php registers it before starting, so a launch timing out between its connection and its browser left a kill() calling sendCloseMessage() on null when PHP exits, turning a caught failure or a retry that worked into an exit code of 255; a failed process is dropped instead, the Symfony Process it holds stopping Chrome when destroyed, and chrome-php/chrome being a require-dev of this bundle, nothing here ever runs on a deployed site
+// Registers the Chrome kill at shutdown only after a successful launch, else a timed-out one exits 255; dev only
 /**
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>

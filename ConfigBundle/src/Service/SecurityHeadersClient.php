@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Service;
 
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Reads a page's own HTTP response headers - no securityheaders.com scraping (no public API for automated use), the same checks it runs are cheap to reimplement directly against the site's real response. Used by SecurityHeadersHealthCheckProvider, only ever from the c975l:health-check:run command
+// Reads a page's response headers to run securityheaders.com's checks directly; used only by c975l:health-check:run
 class SecurityHeadersClient
 {
     public function __construct(
@@ -20,7 +20,7 @@ class SecurityHeadersClient
     ) {
     }
 
-    // Lowercased header name => first value. Reads headers only (no body buffering) - throws only on a real network/transport failure or a 429, not on any other non-2xx status (a page returning e.g. a 404 still has headers worth checking)
+    // Lowercased header name => first value, headers only; throws only on network failure or 429, as a 404 still has headers worth checking
     public function fetchHeaders(string $url): array
     {
         $response = $this->httpClient->request('GET', $url, ['timeout' => 30, 'buffer' => false, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);

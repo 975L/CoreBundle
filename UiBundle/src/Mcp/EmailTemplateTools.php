@@ -19,7 +19,7 @@ use c975L\UiBundle\Repository\EmailTemplateRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The e-mail templates on the site's MCP endpoint, for an account that edits them on the back office (see EmailTemplateCrudController): listed, read block by block, the words of their headings, texts, buttons and images written - markup, links, the blocks the code fills in and the layout left to a human
+// MCP email templates for back-office editors: read and write wording only, not markup, links, code blocks or layout
 class EmailTemplateTools
 {
     // The words each kind of block holds, the only ones an agent writes: markup, links, slots and fields tables stay the back office's

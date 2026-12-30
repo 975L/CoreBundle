@@ -52,7 +52,7 @@ class UserCrudControllerTest extends TestCase
     // What config/configs.json now ships: ROLE_SUPER_ADMIN is no longer declared there, the controller decides it
     private const array DEFAULT_ROLES = ['ROLE_ADMIN', 'ROLE_EDITOR'];
 
-    // AbstractCrudController::configureFields() only ever calls getDefaultFields() on whatever the container returns for FieldProvider::class - the real one is final readonly, so an anonymous object with that single method stands in for it
+    // configureFields() only calls getDefaultFields(), so an anonymous object stands in for the final readonly FieldProvider
     private function createContainer(array $defaultFields = []): Container
     {
         $container = new Container();
@@ -198,7 +198,7 @@ class UserCrudControllerTest extends TestCase
         $this->assertSame(self::AVAILABLE_ROLES, array_keys($field->getAsDto()->getCustomOption(ChoiceField::OPTION_CHOICES)));
     }
 
-    // ROLE_SUPER_ADMIN out of the choices means out of the submitted form's allowed values too (Symfony's ChoiceType rejects anything else), so a plain ROLE_ADMIN can't grant it to anyone, themselves included
+    // Dropping ROLE_SUPER_ADMIN from choices also rejects it on submit, so a ROLE_ADMIN cannot grant it, even to themselves
     public function testRolesChoicesHideSuperAdminFromALesserAdmin(): void
     {
         $field = $this->rolesField($this->createController(false, $this->createUser(['ROLE_ADMIN'])));
@@ -213,7 +213,7 @@ class UserCrudControllerTest extends TestCase
         $this->assertArrayNotHasKey('disabled', $field->getAsDto()->getFormTypeOptions());
     }
 
-    // The mirror of the above: a role a lesser admin can't grant is one they can't take away either - without the disabled field, saving a super admin's record would submit a set the role isn't in, silently demoting them
+    // A role a lesser admin can't grant they can't remove, else saving a super admin would silently demote them
     public function testRolesFieldIsFrozenForALesserAdminEditingASuperAdmin(): void
     {
         $field = $this->rolesField($this->createController(false, $this->createUser(['ROLE_SUPER_ADMIN'])));

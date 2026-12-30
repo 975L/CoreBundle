@@ -22,7 +22,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// Guards the shipped templates themselves rather than the renderer: the customization delta is keyed on "data-legal-id", so an untagged section is silently uncustomizable, a duplicated identifier customizes two places at once, and identifiers drifting apart between locales lose a client's work the day they add a language
+// Checks shipped templates: customizations key on "data-legal-id", so missing, duplicated or locale-diverging ids lose client work
 class LegalModelTemplatesTest extends TestCase
 {
     private const array LOCALES = ['fr', 'en', 'es'];
@@ -108,7 +108,7 @@ class LegalModelTemplatesTest extends TestCase
         );
     }
 
-    // The site's identity has to stay a %marker%, otherwise a rewritten section freezes whatever the site was called that day - config() is only left where it drives an {% if %}, never where it prints identity
+    // Site identity stays a %marker% so rewritten sections do not freeze the old name; config() only drives {% if %}
     #[DataProvider('models')]
     public function testIdentityValuesAreEmittedAsPlaceholders(string $model): void
     {
@@ -152,7 +152,7 @@ class LegalModelTemplatesTest extends TestCase
         }
     }
 
-    // The other documented way to put a model on a page: a plain {% include %} from an app's own template, with no renderer and therefore no post-processing. It must read as finished text, not as %site-name%
+    // A plain {% include %} with no post-processing must read as finished text, not %site-name%
     #[DataProvider('models')]
     public function testAModelIncludedDirectlyPrintsNoMarker(string $model): void
     {

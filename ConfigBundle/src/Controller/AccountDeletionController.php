@@ -15,7 +15,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// How to delete one's account, open to anyone: the address a store asks for (Google Play's account deletion link), naming the site, the steps and what is kept, before AccountDeleteController's own page, which needs a signed-in user
+// Public account deletion instructions, the address stores like Google Play require
 class AccountDeletionController extends AbstractController
 {
     public function __construct(

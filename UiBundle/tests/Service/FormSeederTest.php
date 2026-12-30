@@ -217,7 +217,7 @@ class FormSeederTest extends TestCase
         $this->assertSame([['label' => 'Sign in', 'url' => '/login']], $existing->getLinks());
     }
 
-    // Same locale resolution as the fields above, final fallback included: a bundle shipping its blocks in "fr" only used to fatal on an undefined "en" key rather than seed an empty template the admin can then fill
+    // Same locale resolution and final fallback as fields, since "fr"-only bundles used to fatal on the missing "en" key
     public function testEnsureEmailTemplateSurvivesALocaleItShipsNoBlocksFor(): void
     {
         $seeder = $this->seeder('es');
@@ -385,7 +385,7 @@ class FormSeederTest extends TestCase
         $this->assertSame('fr', $emailTemplate->getLocale());
     }
 
-    // A row written before e-mails had a language is the site's own row, given that language instead of being left beside a duplicate of itself - c975l:ui:email-templates:ensure does the same for every row at once, and neither has to run before the other
+    // Pre-language rows are given the language rather than duplicated, as c975l:ui:email-templates:ensure does for all rows
     public function testEnsureEmailTemplateAdoptsARowWrittenBeforeEmailsHadALanguage(): void
     {
         $legacy = new EmailTemplate()->setName('account_validation')->setLocale('');

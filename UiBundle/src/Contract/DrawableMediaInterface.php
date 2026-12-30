@@ -10,13 +10,7 @@
 
 namespace c975L\UiBundle\Contract;
 
-/**
- * What a component reads off a media to draw it - the counterpart, for the drawing, of the Vich* contracts above, which say how a file is stored, named and resized.
- *
- * It is for an application handing its own entity to a component rather than this bundle's Media: `<twig:c975LUi:Slider:Slider media="{{ book.images }}"/>` reads every getter below, `ImageCompare` reads the alternative text and the two sizes, `Text:Section` the alternative text. Without it those reads are guesswork against a template, and what an entity is missing is found out by a visitor opening the page rather than by PHP refusing to load the class.
- *
- * **Every value is optional.** A media answering null, an empty array or false to all of them still draws: the alternative text falls back on what the caller named, the sizes are left to the stylesheet, the caption and the classes are simply not written. Implementing this says the entity can be drawn, not that it carries anything in particular - so an entity with nothing but a file to show declares the getters and returns null from them.
- */
+// What components read off a media to draw it, for app entities; every value is optional and null still draws
 interface DrawableMediaInterface
 {
     // What the image is described as to whoever cannot see it; a component naming a fallback of its own uses that one instead when this is null
@@ -33,11 +27,8 @@ interface DrawableMediaInterface
 
     public function getHeight(): ?string;
 
-    /**
-     * The classes the site's own stylesheet styles this media with, empty for a media styled by nothing but the component.
-     *
-     * @return string[]
-     */
+    // The classes the site's own stylesheet styles this media with, empty for a media styled by nothing but the component.
+    /** @return string[] */
     public function getCssClasses(): array;
 
     // Whether the media sits above the fold, which is what has it loaded eagerly and fetched first rather than lazily like every other

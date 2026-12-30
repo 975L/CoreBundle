@@ -20,7 +20,7 @@ use c975L\UiBundle\Service\FormFieldNamer;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The forms on the site's MCP endpoint, for an account that edits them on the back office (see FormCrudController): listed, read field by field, the label and placeholder of a field written with the names the back office derives - what a form does when sent, where it sends it, what visitors sent and the fields themselves left to a human
+// MCP forms for back-office editors: labels and placeholders only, sending, submissions and fields left to a human
 class FormTools
 {
     public function __construct(

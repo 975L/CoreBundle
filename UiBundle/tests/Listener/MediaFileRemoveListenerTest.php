@@ -69,7 +69,7 @@ class MediaFileRemoveListenerTest extends TestCase
         $kernel = $this->createStub(KernelInterface::class);
         $kernel->method('getProjectDir')->willReturn($this->projectDir);
 
-        // Real Vich metadata stack (attribute reader/driver/factory), reading the fixtures' actual #[Vich\UploadableField] attributes below, exactly as the real app container does - this is what lets the test catch a getFileName()/getName() mismatch instead of hiding it behind a stub
+        // Uses the real Vich metadata stack on fixture attributes, so a getFileName()/getName() mismatch cannot hide behind a stub
         $metadataReader = new MetadataReader(
             new MetadataFactory(new AttributeDriver(new AttributeReader(), []), \Metadata\ClassHierarchyMetadata::class, false)
         );
@@ -191,7 +191,7 @@ class MediaFileRemoveListenerTest extends TestCase
         $this->assertFileExists($this->projectDir . '/private/downloads/invoice-abc123.pdf');
     }
 
-    // Vich's own delete_on_update looks for the replaced file under the mapping's public destination, where a private one is not - it stayed on disk, paid downloads piling up, until this listener took the update path too
+    // Vich's delete_on_update looks under the public destination, so replaced private files piled up until this listener handled updates
     public function testPreUpdateDeletesTheReplacedPrivateFile(): void
     {
         mkdir($this->projectDir . '/private/downloads', 0777, true);

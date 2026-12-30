@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// What the barrel and the component have to say for the controller to have anything to work with, read as text - which is what they are, and what ReadmoreBehaviourTest cannot see: it mounts markup of its own rather than this component
-// What the controller then does with that markup is that test's, run in a browser: the measure, the one skipped while the text is open, the one redone on resize, and what disconnecting leaves behind were all asserted here as lines of source
+// Checks as text what barrel and component give the controller; its behaviour is ReadmoreBehaviourTest's, which mounts its own markup
 class ReadmoreControllerTest extends TestCase
 {
     private const string BARREL = 'assets/controllers.js';

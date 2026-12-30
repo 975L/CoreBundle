@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// Three ends drift silently here, none of them raising an error: a template no longer guarded measures a site that turned tracking off, an identifier no longer registered leaves the div inert, a provider no longer in the driver map measures nothing
+// Silent drifts: an unguarded template measuring a site with tracking off, an unregistered identifier, or a provider missing from the drivers
 class AnalyticsComponentTest extends TestCase
 {
     // The guard belongs to the components rather than to each layout calling them, or a caller forgetting it tracks a site that asked not to be

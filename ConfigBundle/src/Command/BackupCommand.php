@@ -33,30 +33,8 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Process\Process;
 
+// Backs up what git cannot restore: the database and the folders in "archive" mode, sent offsite, with an e-mail summary on --report
 /**
- * Console command to back up what no git clone and no rebuild can bring back.
- *
- * Usage:
- *   php bin/console c975l:config:backup           # database table by table (plus site-backup-extra-databases), plus the files declared
- *                                                  # in "archive" mode, then both sent offsite
- *   php bin/console c975l:config:backup --report  # also send a summary email after backup
- *
- * What it does *not* archive is as deliberate as what it does. The code is in git and comes back with a
- * clone; the configuration is in the database and comes back with the dump; the uploaded files are written
- * once and never change, so they are mirrored by c975l:config:backup:offsite rather than tarred. This
- * command used to roll public/ and private/ whole into a monthly tar.bz2, which meant compressing nine
- * gigabytes of JPEG for about one percent of gain, an hour of CPU against a one-hour timeout, and a copy of
- * it all kept for the retention window - to produce an archive whose only use was to be extracted whole.
- *
- * Lives in ConfigBundle rather than in SiteBundle, where it started: backing up the database and the
- * user files is not a concern of the pages/menus/blocks domain, it's what every install needs whichever
- * satellite bundles it happens to have - and none of ShopBundle, GalleryBundle, BookBundle or
- * CrowdfundingBundle depends on SiteBundle, so a shop-only or gallery-only install used to have no backup at all.
- *
- * All settings are managed via ConfigBundle (site-backup-* keys).
- * MySQL credentials (host/user/password) are written to a temporary file at runtime
- * and deleted immediately after the backup completes.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -70,10 +48,10 @@ class BackupCommand extends Command
     private const int DEFAULT_RETENTION_DAYS = 15;
     private const int DEFAULT_OFFSITE_MAX_AGE_HOURS = 30;
 
-    // How much of a failed mirror's message the row carries. rclone names every file it couldn't move, which runs to a thousand characters of log for a single cause - enough of it to say which folder and why, the whole of it being one SSH session away in var/backup/.offsite.json
+    // Caps a failed mirror message, rclone naming every file, the full text staying in var/backup/.offsite.json
     private const int OFFSITE_ERROR_LENGTH = 200;
 
-    // A database name as it is allowed into the INFORMATION_SCHEMA query below - letters, digits and the separators hosts use, so a mistyped or malicious back-office entry can never close the string literal it is placed in
+    // Allowlisted database name so a bad back office value cannot close the INFORMATION_SCHEMA string literal
     private const string DATABASE_PATTERN = '/^[A-Za-z0-9_$-]+$/';
 
     private string $projectDir;
@@ -143,8 +121,11 @@ class BackupCommand extends Command
             $this->startedAt->format('Y-m-d')
         );
         if (!is_dir($this->finalFolder)) {
-            mkdir($this->finalFolder, 0755, true);
+            mkdir($this->finalFolder, 0700, true);
         }
+
+        // Closed to the server's other accounts, the folders of earlier runs included: a dump holds every row, and an archive the secrets
+        chmod($this->backupFolder, 0700);
 
         $this->backupAll();
 
@@ -173,26 +154,40 @@ class BackupCommand extends Command
         return $reportSent ? Command::SUCCESS : Command::FAILURE;
     }
 
-    // Every step of the backup, the temporary credentials file removed whatever happens
+    // Every step of the backup, a failing database never keeping the files from being saved
     private function backupAll(): void
     {
-        $this->credentialsFile = MySqlOptionsFile::write($this->configService, 'site_backup_');
+        $this->backupDatabases();
+        $this->backupFiles();
+        $this->writeManifest();
+        $this->cleanup();
+        $this->purgeOldBackups();
+        $this->sendArchivesOffsite();
+    }
+
+    // Dumps every database, the temporary credentials file removed whatever happens
+    private function backupDatabases(): void
+    {
+        // A refused credential is recorded and mailed like any other failure
+        try {
+            $this->credentialsFile = MySqlOptionsFile::write($this->configService, 'site_backup_');
+        } catch (\InvalidArgumentException $e) {
+            $this->errors[] = $e->getMessage();
+
+            return;
+        }
+
         try {
             foreach ($this->databases() as $database) {
                 $this->backupMySql($database);
             }
             $this->reportMissingTables();
-            $this->backupFiles();
-            $this->writeManifest();
-            $this->cleanup();
-            $this->purgeOldBackups();
-            $this->sendArchivesOffsite();
         } finally {
             unlink($this->credentialsFile);
         }
     }
 
-    // The site's database, then the other ones it relies on (a statistics tool installed beside the site, typically), dumped with the same credentials - the account has to be granted on every one of them, which a host's main database account usually is
+    // Dumps the site database and related ones with the same account, which must be granted on each
     private function databases(): array
     {
         $extras = array_map(trim(...), explode(',', (string) $this->configService->get('site-backup-extra-databases')));
@@ -274,12 +269,12 @@ class BackupCommand extends Command
         // Tables are dumped one by one, so restoring a single file in isolation must not fail on FK constraints referencing a table restored later (or not at all)
         file_put_contents($outFile, "SET FOREIGN_KEY_CHECKS=0;\n" . $process->getOutput() . "SET FOREIGN_KEY_CHECKS=1;\n");
 
-        // Reported only now that the file exists, and with its size: the table list used to be written before the dump was even attempted, so a table appearing in the report proved nothing about it having been saved
+        // Reports tables with size only once the file exists, listing before the dump having proved nothing
         ++$this->tables['dumped'];
         $this->report .= sprintf("- %s (%s)\n", $table, $this->formatBytes((int) filesize($outFile)));
     }
 
-    // A table counted in INFORMATION_SCHEMA but not dumped is an error in its own right, and not one the per-table failures always cover: a table created between the listing and the dump, or skipped for any other reason, would otherwise just be absent from a report nobody compares against anything
+    // A table counted but not dumped is an error, not always covered by per-table failures
     private function reportMissingTables(): void
     {
         $missing = $this->tables['expected'] - $this->tables['dumped'];
@@ -289,7 +284,7 @@ class BackupCommand extends Command
 
         $this->report .= sprintf("MISSING: %d of %d tables were not dumped\n", $missing, $this->tables['expected']);
 
-        // Only the difference the per-table failures above don't already account for: those have reported their own error each, naming the table, and repeating them here would double every count the dashboard shows
+        // Reports only the gap per-table failures do not explain, to avoid doubling dashboard counts
         $unexplained = $missing - \count($this->tables['missing']);
         if ($unexplained > 0) {
             $this->errors[] = sprintf('%d of %d tables were not dumped, with no failure reported for them.', $unexplained, $this->tables['expected']);
@@ -319,8 +314,7 @@ class BackupCommand extends Command
         return $this->verifyArchive($this->finalFolder . '/' . $archiveName);
     }
 
-    // Reads the archive back and checks its integrity, rather than trusting tar's exit code: a truncated or corrupted archive is exactly the kind of backup that looks fine for months and fails the day it's needed.
-    // Returns the archive size, which is also what tells an empty dump from a real one
+    // Verifies archive integrity rather than trusting tar's exit code, returning its size to spot empty dumps
     private function verifyArchive(string $path): int
     {
         if (!is_file($path)) {
@@ -346,7 +340,7 @@ class BackupCommand extends Command
         return $bytes;
     }
 
-    // The files declared in "archive" mode: small, neither in git nor in the database, and dated on every run so their history is kept. .env.local is the case that matters - a restored server with every photo and no APP_SECRET does not start, and that is the discovery nobody wants to make on the day of the incident
+    // Small untracked files archived with dated history, chiefly .env.local whose APP_SECRET a restore needs
     private function backupFiles(): void
     {
         $this->report .= sprintf("\nFiles backup for \"%s\": %s\n", $this->subjectLabel(), $this->startedAt->format('Y-m-d H:i:s'));
@@ -363,7 +357,7 @@ class BackupCommand extends Command
             $this->filesCount += FileCounter::count($this->projectDir . '/' . $path);
         }
 
-        // -C changes into the project so archive members are relative ('./.env.local'), which is where a restore has to put them back. Handed absolute paths, tar stores home/…/.env.local and an extraction lands it in a home/ folder of its own instead of overwriting the file it was meant to replace
+        // -C makes archive paths relative so a restore puts files back instead of extracting into home/
         $archive = sprintf(
             '%s/FILES_-_%s_-_%s.tar.bz2',
             $this->finalFolder,
@@ -387,7 +381,7 @@ class BackupCommand extends Command
         $this->filesBytes = $this->verifyArchive($archive);
     }
 
-    // What is mirrored rather than archived, published for whoever copies this server offsite - a puller that reads it stops having to know the site's layout, and a bundle installed tomorrow brings its own folders along without a single line changed on the machine that does the copying
+    // Publishes mirrored folders so an offsite puller need not know the site layout, new bundles included
     private function writeManifest(): void
     {
         $this->mirrorPaths = $this->pathCollector->getPaths(BackupPath::MODE_MIRROR);
@@ -407,7 +401,7 @@ class BackupCommand extends Command
             : sprintf("\nMirrored, not archived (see c975l:config:backup:offsite): %s\n", implode(', ', $this->mirrorPaths));
     }
 
-    // The archives, copied rather than synced: they are added to here and purged on the local retention window, and a sync would carry that purge over to the offsite copy - which is exactly the history it exists to keep longer. An install that has an outside machine pull instead leaves the target empty and says so with --ack
+    // Archives are copied, not synced, so local purging keeps offsite history, or --ack records an outside pull
     private function sendArchivesOffsite(): void
     {
         $this->offsite['target'] = $this->offsiteSynchronizer->getTarget();
@@ -429,7 +423,7 @@ class BackupCommand extends Command
         $maxAge = $this->offsiteMaxAgeHours();
         $state = $this->offsiteState->read($this->projectDir) ?? [];
 
-        // What the last mirror run counted at the destination, so the row says how much is held offsite rather than leaving the mirrored folders as a silent hole - the whole point of declaring them instead of excluding them
+        // What the last mirror run counted offsite, so mirrored folders are not a silent gap in the row
         $this->offsite['mirrorFiles'] = $state['files'] ?? null;
         $this->offsite['mirrorBytes'] = $state['bytes'] ?? null;
         $this->offsite['hours'] = $hours;
@@ -450,8 +444,7 @@ class BackupCommand extends Command
         $this->offsiteMirrorFailure($state);
     }
 
-    // The mirror runs in its own command, on its own night, and until now recorded its failures where nothing read them: a mirror red since January sat under a row saying "offsite ok", the archives push having refreshed the timestamp the status is computed from every six hours.
-    // Only the mirror. The archives push is this command's own, reported above the moment it fails, and reading its failure back here would say the same thing twice
+    // Reports mirror failures, previously hidden behind "offsite ok", archive push errors being reported above
     private function offsiteMirrorFailure(array $state): void
     {
         if ('failed' !== ($state['status'] ?? null) || 'mirror' !== ($state['failedWhat'] ?? null)) {
@@ -475,7 +468,7 @@ class BackupCommand extends Command
 
     private function cleanup(): void
     {
-        // An archive small enough to land here holds nothing usable, so it goes - but it goes on the record too: deleting it silently is how a table that dumped empty used to disappear without leaving any sign it had
+        // Deletes and records too-small archives, silent deletion having hidden empty table dumps
         foreach (new Finder()->files()->in($this->finalFolder)->size('< 50') as $file) {
             $this->warnings[] = sprintf('Discarded empty file %s (%d bytes).', $file->getFilename(), $file->getSize());
             $this->report .= sprintf("DISCARDED empty file: %s (%d bytes)\n", $file->getFilename(), $file->getSize());
@@ -497,8 +490,7 @@ class BackupCommand extends Command
         }
     }
 
-    // Keeps the server's own rolling window of archives, whoever copies them offsite being expected to keep a longer one
-    // Only a missing row falls back to the default. The entry is declared "int", so the field emptied at the back-office comes back as a 0 like a typed one, and both mean "keep every archive": `?: DEFAULT` read them as unset instead and purged at 15 days, BackupRetentionPurger's own "keep everything" guard never being reached
+    // Archive retention window, an emptied "int" field reading 0 and, like it, keeping everything
     private function retentionDays(): int
     {
         $configured = $this->configService->get('site-backup-retention-days');
@@ -506,8 +498,7 @@ class BackupCommand extends Command
         return null === $configured ? self::DEFAULT_RETENTION_DAYS : (int) $configured;
     }
 
-    // How old the last offsite copy may get before the row goes stale
-    // Unlike retentionDays(), a 0 here falls back too: the field emptied at the back-office comes back as a 0 for an "int" entry, and 0 hours names no window at all - it used to read as "never stale", so a mirror that stopped leaving a month ago still reported ok
+    // Staleness age of the offsite copy, 0 falling back to default since it once never read as stale
     private function offsiteMaxAgeHours(): int
     {
         $configured = (int) $this->configService->get('site-backup-offsite-max-age-hours');
@@ -575,7 +566,7 @@ class BackupCommand extends Command
         return ByteFormatter::format($bytes);
     }
 
-    // Both reports answer whether they left: EmailService returns false where MailerInterface used to throw, and a report nobody knows never arrived is worth as little as no report at all. An unconfigured mailto is no failure, nothing being owed then
+    // Reports return whether sent, since EmailService returns false, an unset mailto being no failure
     private function sendErrorReport(): bool
     {
         if (empty($this->mailto)) {
@@ -615,7 +606,7 @@ class BackupCommand extends Command
         return '' !== $this->siteDomain ? $this->siteDomain : $this->database;
     }
 
-    // An empty sender leaves EmailService with no From to resolve, which would take the whole report down with it - the recipient doubles as the sender then, an address that is by definition deliverable here
+    // Falls back to the recipient as sender, since an empty one leaves no From and loses the report
     private function emailFrom(): string
     {
         $from = (string) $this->configService->get('email-from');

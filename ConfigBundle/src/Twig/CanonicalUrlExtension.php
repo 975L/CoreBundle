@@ -15,7 +15,7 @@ use c975L\UiBundle\Service\Paginator;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFunction;
 
-// Builds the canonical url of the page being rendered, for layout.html.twig's <link rel="canonical"> and og:url. Replaces the app.request.uri both used to carry, which made every variant of a url declare itself canonical: its query string ("?fbclid=...", "?utm_source=..." then each count as a page of their own), its trailing slash (PageController rtrim()s the slug, so both forms answer the same content) and its scheme/host (www vs apex, http vs https). Deliberately not built from PagePublicUrlResolver: that one resolves a Page, whereas a "collection" block's item detail is served under the parent Page's route with a path of its own (see PageController::resolveCollectionDetail()) - resolving the Page would collapse every item of a collection onto a single canonical
+// Builds the canonical url without query string or trailing slash variants, not via PagePublicUrlResolver, which would collapse collection items
 class CanonicalUrlExtension
 {
     public function __construct(
@@ -25,7 +25,7 @@ class CanonicalUrlExtension
     ) {
     }
 
-    // Null outside an http request (an email rendered from a console command shares this layout) and before "site-url" is configured - the template then emits no canonical at all, which says less but nothing wrong, unlike one pointing at a host that isn't the site's
+    // Null outside http requests or before "site-url" is set, so no canonical is emitted rather than one pointing at a wrong host
     #[AsTwigFunction('canonical_url')]
     public function getCanonicalUrl(): ?string
     {
@@ -35,10 +35,10 @@ class CanonicalUrlExtension
             return null;
         }
 
-        // getPathInfo() leaves the query string out. The site root keeps its slash, the form sitemap-site.xml has always declared for it (see PagePublicUrlResolver), while every other path loses its own - the slashless form the sitemap declares there too
+        // getPathInfo() drops the query string; the site root keeps its slash and other paths lose theirs, as the sitemap declares them
         $path = rtrim($request->getPathInfo(), '/');
 
-        // A further page of a listing (the one UiBundle's infinite scroll fetches through its "next" link) holds items the first one doesn't, so it is canonical to itself - pointed at page 1, Google overrides it and reports "duplicate, Google chose a different canonical"
+        // A further listing page holds other items, so it is canonical to itself, else Google reports a different canonical
         $page = $this->paginator->getPage($request->query);
         $query = $page > 1 ? '?' . Paginator::PAGE_PARAMETER . '=' . $page : '';
 

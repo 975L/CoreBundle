@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Twig;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-// Deliberately dependency-free - Twig instantiates every Extension eagerly with the environment on every request (even one rendering an error page or the profiler toolbar), so CollectionRuntime (and the DB query behind its CollectionSourceRegistry) only gets built lazily by Twig the first time a template actually calls collection_render_items()
+// Dependency-free since Twig builds every Extension on each request; CollectionRuntime and its query are built lazily on first collection_render_items() call
 class CollectionExtension extends AbstractExtension
 {
     #[\Override]

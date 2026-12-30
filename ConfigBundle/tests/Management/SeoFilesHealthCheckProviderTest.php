@@ -44,7 +44,7 @@ class SeoFilesHealthCheckProviderTest extends TestCase
         return new SiteUrlResolver($configService);
     }
 
-    // humans.txt and llms.txt answer for every case a test doesn't declare them in, so each one only states the file it is about: a fine humans.txt and no llms.txt at all, which is the state of a site with nothing to index
+    // humans.txt and llms.txt answer by default, so each test states only the file it is about
     private function createClient(array $responses): SeoFilesClient
     {
         $declared = array_column($responses, 0);
@@ -184,7 +184,7 @@ class SeoFilesHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_WARNING, $provider->runChecks()[0]['status']);
     }
 
-    // The same file, on a site that asked to stay out of search engines: what is the worst misconfiguration there is anywhere else is the state this one wanted, and a monthly warning about it would train its reader to ignore the row
+    // On a site asking to stay out of search engines this state is intended, so it must not warn monthly
     public function testRunChecksAcceptsABlockingRobotsOnAPrivateSite(): void
     {
         $client = $this->createClient([
@@ -299,7 +299,7 @@ class SeoFilesHealthCheckProviderTest extends TestCase
         return new \DateTimeImmutable('-' . $daysAgo . ' days');
     }
 
-    // Well-formed XML declaring nothing at all - Search Console reports "0 page discovered" for it without a single error, which is exactly what c975l:sitemaps:create never running on a deployment leaves behind
+    // Well-formed but empty XML gets "0 page discovered", as happens when c975l:sitemaps:create never runs
     public function testRunChecksStatusIsWarningWhenTheSitemapDeclaresNoUrl(): void
     {
         $result = $this->runSitemapCheck(self::EMPTY_SITEMAP);
@@ -331,7 +331,7 @@ class SeoFilesHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $this->runSitemapCheck(self::VALID_SITEMAP)['status']);
     }
 
-    // The whole point of reading the file's own date: a site whose content is simply stable declares months-old <lastmod>s while the command keeps regenerating the file faithfully, and used to be called stale for it
+    // The file's own date is read, since stable sites have old <lastmod>s while the file is regularly regenerated
     public function testRunChecksStatusIsOkWhenTheFileIsFreshButItsLastmodsAreOld(): void
     {
         $oldDate = $this->writtenDaysAgo(90)->format('Y-m-d');

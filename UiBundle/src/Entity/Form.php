@@ -19,7 +19,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// Shared, generic "form definition" owning a sortable collection of FormField rows, so several bundles (ContactFormBundle today, a future form-builder tomorrow) can each manage their own named row (e.g. name="contact") in one table instead of each keeping a private fields table - see UiBundle Readme
+// Shared form definition with sortable FormField rows, so several bundles use one table instead of private ones
 #[ORM\Entity(repositoryClass: FormRepository::class)]
 #[ORM\Table(name: 'site_form')]
 #[UniqueEntity('name')]
@@ -40,11 +40,11 @@ class Form implements \Stringable
     #[Assert\Length(max: 50)]
     private ?string $action = null;
 
-    // Free-shape config consumed by whichever FormActionInterface "action" points to (e.g. send_email reads "to"/"from"/"subject"/"template"...) - same principle as Block::$data, interpreted differently per action, not by Form itself
+    // Free-shape config read by the FormActionInterface named in "action", like Block::$data
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $actionConfig = null;
 
-    // A Form seeded by its owning bundle (e.g. ContactFormBundle's "contact") - see FormCrudController, which disables the "name" field for such rows: still fully editable otherwise, just never renamed/duplicated into a conflicting identity
+    // A Form seeded by its bundle keeps its "name" locked, otherwise fully editable
     #[ORM\Column(options: ['default' => false])]
     private bool $restricted = false;
 
@@ -52,7 +52,7 @@ class Form implements \Stringable
     #[ORM\Column(options: ['default' => true])]
     private bool $enabled = true;
 
-    // Which of the two columns a calculator is read first - the numbers or the controls that move them. Its own setting because the two collections' own ordering cannot express it: dragging an output only moves it among the outputs, and that order is the calculation's anyway, an expression seeing nothing but what sits above it. Read by Calculator.html.twig, which hands it to sass/_calculator.scss as a class
+    // Which calculator column is read first, as collection ordering can't express it; a class for sass/_calculator.scss
     #[ORM\Column(options: ['default' => false])]
     private bool $outputsFirst = false;
 
@@ -119,7 +119,7 @@ class Form implements \Stringable
         return $this;
     }
 
-    // Virtual, not persisted - lets FormCrudController edit $actionConfig as raw JSON text instead of needing a dynamic per-action sub-form. "links" is left out: it has its own collection editor (see getLinks()), and showing it twice would let one editor silently undo the other
+    // Virtual field editing $actionConfig as raw JSON, without "links", which have their own editor
     public function getActionConfigJson(): ?string
     {
         $actionConfig = $this->actionConfig ?? [];
@@ -143,13 +143,8 @@ class Form implements \Stringable
         return $this;
     }
 
-    /**
-     * Virtual, not persisted - the links shown under the submit button (e.g. register's "already have an account?"),
-     * stored in $actionConfig rather than in a column of their own, like "offerReceiveCopy" already is: both are read
-     * by FormController/Form.html.twig, not by the FormActionInterface the rest of that config belongs to.
-     *
-     * @return list<array{label: string, url: string}>
-     */
+    // Virtual links under the submit button, stored in $actionConfig and read by FormController and Form.html.twig
+    /** @return list<array{label: string, url: string}> */
     public function getLinks(): array
     {
         return $this->actionConfig['links'] ?? [];
@@ -175,7 +170,7 @@ class Form implements \Stringable
 
         $actionConfig = $this->actionConfig ?? [];
         if ([] === $links) {
-            // Stored empty rather than dropped: that is what lets FormSeeder tell "emptied by the admin" from "never seeded" (it goes by the key being there), so an admin who clears the links keeps them cleared instead of having them seeded back on the next deploy
+            // Stored empty rather than dropped, so FormSeeder doesn't reseed links an admin cleared
             $actionConfig['links'] = [];
         } else {
             $actionConfig['links'] = array_map(static fn (array $link): array => [
@@ -280,7 +275,7 @@ class Form implements \Stringable
         return $this;
     }
 
-    // A calculator computes and displays; left without an action it never submits - no rate limiter, no honeypot, no flash - and given one it is sent like any other Form, its results travelling with it (see SendEmailFormAction). See FormController, which renders it through the very same field types all the same, so it wears the site's form theme like any other
+    // A calculator without action never submits; with one it is sent like any Form, results included
     public function isCalculator(): bool
     {
         return !$this->outputs->isEmpty();

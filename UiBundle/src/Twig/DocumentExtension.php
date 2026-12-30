@@ -28,7 +28,7 @@ class DocumentExtension
     ) {
     }
 
-    // Reuses VichPdfThumbnailListener::toWebpPath() so this only ever looks at the path that listener actually writes to. Null when no thumbnail exists under public/ (no filename at all, Ghostscript missing on the server, generation not finished for some other reason, or a fixture/placeholder media with no sidecar file at all), and for a document reserved to members, whose thumbnail is not there - see getThumbnailUrl(), which templates call
+    // Looks only at the path VichPdfThumbnailListener writes; null when no thumbnail exists under public/ or for members-only documents (see getThumbnailUrl())
     #[AsTwigFunction('document_thumbnail_path')]
     public function getThumbnailPath(Media $media): ?string
     {
@@ -42,7 +42,7 @@ class DocumentExtension
         return file_exists($this->projectDir . '/public/' . $webpFilename) ? $webpFilename : null;
     }
 
-    // Where a document's thumbnail is fetched from: its public address, or MediaController's route for a document reserved to members, which answers a member with the thumbnail and anybody else with a lock. Only the disk is read here, never the visitor - a block calling this is cached for everyone. Null when there is no thumbnail, the caller falling back to a plain placeholder instead of a broken <img>
+    // Thumbnail url: public, or MediaController's route for members-only documents, showing a lock to others; reads disk only as blocks are cached; null if none
     #[AsTwigFunction('document_thumbnail_url')]
     public function getThumbnailUrl(Media $media): ?string
     {

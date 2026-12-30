@@ -24,7 +24,7 @@ class MediaTest extends TestCase
         $this->assertSame(600, $media->getImageWidth());
     }
 
-    // Regression guard: role=null/block=null used to also mean "og-image" (a Page's own og-image override), a heuristic that broke once MediaCrudController's New action could produce that exact same state for a plain library Media - isOgImage() must no longer treat it as an og-image
+    // Regression: role=null/block=null once meant "og-image", but library medias now produce that state, so isOgImage() must not match it
     public function testIsOgImageIsFalseWithNoRoleAndNoBlock(): void
     {
         $media = new Media();

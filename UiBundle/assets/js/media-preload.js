@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// A player's metadata - a video's first frame, a recording's duration - fetched once it comes on screen rather than with the page: this delays the request, it does not shrink it, so a player on screen still pulls a whole mp3 or a fragmented mp4 to measure its duration, and only one further down is spared until reached
+// Fetches player metadata once on screen, delaying but not shrinking the request
 export default class extends Controller {
     connect() {
         this.observer = new IntersectionObserver((entries) => {

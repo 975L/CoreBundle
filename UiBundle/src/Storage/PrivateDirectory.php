@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Storage;
 use c975L\UiBundle\Contract\VichPrivateFileInterface;
 use c975L\UiBundle\Entity\Media;
 
-// Where an uploaded file lives when the web server must not hand it out: a whole entity class may be private (VichPrivateFileInterface, ShopBundle's paid downloads), a single Media row may be reserved to members (Media::isMembersOnly()). Every place moving, deleting or thumbnailing a file asks here, so the two ways of being private never drift apart
+// Private location for private classes or members-only media, asked by every move, delete and thumbnail
 final class PrivateDirectory
 {
     // The project-relative directory holding the entity's file, null when it sits under public/

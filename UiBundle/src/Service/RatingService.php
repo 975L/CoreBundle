@@ -22,7 +22,7 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 // Everything a vote decides, kept out of RatingController so the controller only ever deals with http
 class RatingService
 {
-    // The glyphs a site picks its rating icon from. A closed list on purpose: each one is a mask in sass/_rating.scss (a modifier class, not an inline style, the sites running this bundle serving a CSP with no unsafe-inline), so an icon nobody styled would paint nothing at all. ConfigsJsonTest checks the "ui-rating-icon" choices still say exactly this
+    // Closed list of rating icons, each a CSS mask since CSP forbids inline styles; ConfigsJsonTest keeps "ui-rating-icon" in sync
     public const array ICONS = ['star', 'heart', 'thumbs-up', 'face-smile'];
 
     public const string DEFAULT_ICON = 'star';
@@ -45,7 +45,7 @@ class RatingService
     ) {
     }
 
-    // How many icons the widget shows, the site's own setting unless the calling template asked for another one - a catalog of books rated out of five can still carry a plain "like" elsewhere on the same site
+    // Number of icons, the site setting unless the template asks otherwise
     public function getScale(?int $scale = null): int
     {
         $scale ??= $this->readConfigInt('ui-rating-scale', self::DEFAULT_SCALE);
@@ -69,13 +69,7 @@ class RatingService
         return $this->ratingRepository->getAggregate($ownerType, $ownerId);
     }
 
-    /**
-     * Who is voting, as the single opaque key Rating::$voter stores.
-     *
-     * An authenticated visitor is keyed on the account, so the vote follows them to another browser and cannot be renewed by clearing anything. Anyone else is keyed on a token their own browser made up and keeps: best-effort by construction - emptying the browser's storage buys another vote - but it needs no cookie banner, being neither read nor written before the visitor asks to vote, and no address of theirs is stored anywhere.
-     *
-     * Returns null when an anonymous caller sent no usable token, the vote then being refused rather than attributed to a key the server invented.
-     */
+    // Voter key: account, else a browser token needing no cookie banner or IP, null without a usable one
     public function resolveVoter(?string $token): ?string
     {
         $user = $this->security->getUser();
@@ -86,15 +80,8 @@ class RatingService
         return null !== $token && 1 === preg_match(self::TOKEN_PATTERN, $token) ? $token : null;
     }
 
-    /**
-     * Records a vote and hands back what the widget has to show afterwards.
-     *
-     * Re-sending the value already stored removes it instead of storing it twice: that is the toggle a "like" needs (a scale of 1, where clicking the single heart again means "no longer"), and on a longer scale it is how a visitor takes their score back. Any other value updates the row, so correcting a 5 into a 3 stays one vote.
-     *
-     * The score is bounded by the site's own scale and by nothing the caller sends: a template showing more icons than the site is rated out of still displays them (see getScale()), but what gets stored never goes above the setting.
-     *
-     * @return array{value: int|null, average: float, count: int} value is the voter's own score once written, null once removed
-     */
+    // Stores a vote, the same value again removing it, bounded by the site's scale rather than the caller
+    /** @return array{value: int|null, average: float, count: int} value is the voter's own score once written, null once removed */
     public function vote(string $ownerType, int $ownerId, int $value, string $voter): array
     {
         $value = max(1, min($this->getScale(), $value));
@@ -118,7 +105,7 @@ class RatingService
             $own = $value;
         }
 
-        // Two votes sent at once (a double-click, two tabs) both read no row and both insert one: the second flush hits uniq_rating_owner_voter, and a 409 says what happened where an uncaught exception would answer 500. No retry - the entity manager is closed once a flush failed, nothing can be read back through it
+        // Concurrent votes hit uniq_rating_owner_voter and get a 409, with no retry as the entity manager is closed
         try {
             $this->entityManager->flush();
         } catch (UniqueConstraintViolationException) {
@@ -128,7 +115,7 @@ class RatingService
         return ['value' => $own] + $this->ratingRepository->getAggregate($ownerType, $ownerId);
     }
 
-    // Stores a score without the toggle of vote(), for a caller that is not a visitor clicking twice: re-publishing a review must leave its score where it is. The voter key is the caller's business (see ReviewService::voterFor())
+    // Stores a score without vote()'s toggle, so re-publishing a review keeps its score
     public function record(string $ownerType, int $ownerId, int $value, string $voter): void
     {
         $value = max(1, min($this->getScale(), $value));

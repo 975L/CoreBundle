@@ -19,7 +19,7 @@ use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Lets a fragment printing an owner's rating - the widget's average, a rich result's aggregateRating - be cached: tagged with cacheTag(), it is emptied by any vote on that owner, a review's score included (see RatingService::store()). The voter's own score is never in it, read from the browser
+// Lets owner ratings be cached, any vote or review score emptying the tag; the voter's own score is never included
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]

@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-// Whether the "ai_search" block draws its field (read at render time, the block isn't cached), whether the privacy policy describes the search - on its config alone, the only thing LegalPlaceholderCacheListener can invalidate a cached legal model on - and the scope a page handed the dialog to answer its own questions
+// Whether "ai_search" draws its field and the privacy policy describes it (config only, so cached legal models can be invalidated), plus the dialog's scope
 class AiSearchExtension extends AbstractExtension
 {
     public function __construct(

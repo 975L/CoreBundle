@@ -17,7 +17,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-// Decides who may act on a given User row in the backoffice - UserCrudController hands it to EasyAdmin as the entity permission, which evaluates it per row: on the index (an inaccessible row keeps its place, minus its actions) and again before the edit/delete page is built at all. One rule covering every action, including the ones added later, rather than one guard per action
+// Decides who may act on a given User row, EasyAdmin evaluating it per row, so one rule covers every action, later ones included
 class UserManagementVoter extends Voter
 {
     public const MANAGE = 'C975L_MANAGE_USER';
@@ -33,10 +33,10 @@ class UserManagementVoter extends Voter
         return self::MANAGE === $attribute;
     }
 
-    // A super admin's account is only manageable by another super admin. Freezing the "roles" field (see UserCrudController) closes the demotion path alone: a plain admin could still change a super admin's email and have a password reset sent to their own mailbox, or simply delete the account
+    // Only a super admin manages a super admin's account, else an admin could change its email to reset the password, or delete it
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
-        // Checked before site-role-admin, not after: no role_hierarchy is shipped, so ROLE_SUPER_ADMIN doesn't imply it on its own - an account holding only the highest role would otherwise be refused every row of the very screen that could grant it the one it's missing
+        // Checked before site-role-admin as no role_hierarchy is shipped, else a ROLE_SUPER_ADMIN-only account would be refused every row
         if ($this->security->isGranted('ROLE_SUPER_ADMIN')) {
             return true;
         }

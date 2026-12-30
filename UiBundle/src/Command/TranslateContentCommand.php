@@ -22,7 +22,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-// Writes what the site says - its pages, menus, forms, whatever each bundle hands over (see TranslatableTextProviderInterface) - in another language one field at a time, through the same services as the back office "Translate" screens and its Donovan button, a field already written being left alone unless --force is passed
+// Translates each field of the site's content as the back office does with Donovan, keeping written fields unless --force
 #[AsCommand(
     name: 'c975l:translate:content',
     description: 'Translates what the site says - pages, blocks, menus, forms - into another declared language',
@@ -165,7 +165,7 @@ class TranslateContentCommand extends Command
         return [] === $failed ? Command::SUCCESS : Command::FAILURE;
     }
 
-    // One text translated a cell at a time, a comparison table's "✓ | rare" coming back as "rare" once asked whole: the neutral cells are kept as they are, the others asked for, and the text fails as soon as one of them does
+    // Translates cell by cell, as a whole "✓ | rare" returned just "rare"; neutral cells are kept and any failure fails the text
     private function translate(string $source, string $locale, int $pause): ?string
     {
         $parts = [];

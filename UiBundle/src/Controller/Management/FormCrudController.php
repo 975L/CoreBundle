@@ -60,7 +60,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Generic "manage any Form" admin screen - unlike a bundle owning its own dedicated CrudController scoped to one hardcoded name (e.g. ContactFormBundle's former ContactFormCrudController), this one lists/creates/edits every c975L\UiBundle\Entity\Form. A seeded, restricted Form (see Form::$restricted) keeps its "name" locked and can't be deleted from here - same spirit as FormField::$restricted for individual fields
+// Generic admin screen for every Form; restricted seeded Forms keep their "name" locked and can't be deleted
 class FormCrudController extends AbstractCrudController
 {
     // Same query parameter the page screen uses, so the two language selectors read the same in the url bar
@@ -83,7 +83,7 @@ class FormCrudController extends AbstractCrudController
     ) {
     }
 
-    // The language a form is being written in, when it is not the one the site was written in: read from the url the language selector links to (see form_crud_edit.html.twig), and only ever one the site declares
+    // The non-writing language being edited, from the url's language selector, only ever a declared one
     private function contentLocale(): ?string
     {
         $asked = (string) $this->requestStack->getCurrentRequest()?->query->get(self::CONTENT_LOCALE_PARAM);
@@ -139,7 +139,7 @@ class FormCrudController extends AbstractCrudController
         return $formBuilder;
     }
 
-    // The links' translations follow their words on the composing screen, read before the submission is mapped and carried once it is (see FormTranslator::followMovedLinks()); a language screen has no "links" to move
+    // Links' translations follow their words, read before mapping and carried after; language screens have no links to move
     private function addLinkTranslationListener(FormBuilderInterface $formBuilder): void
     {
         $before = null;
@@ -157,7 +157,7 @@ class FormCrudController extends AbstractCrudController
         });
     }
 
-    // Names every field and output while the submitted data is being bound, at a priority that runs before Symfony's own validation listener (POST_SUBMIT, priority 0). Doing it in persistEntity/updateEntity, as this screen used to, is too late for ValidExpressionsValidator: it would check the formulas against the names the rows carried BEFORE the save, and so miss exactly the rename that breaks them
+    // Names fields and outputs before validation runs, else expressions are checked against stale names and renames break
     private function addNamingListener(FormBuilderInterface $formBuilder): void
     {
         $formBuilder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event): void {
@@ -168,7 +168,7 @@ class FormCrudController extends AbstractCrudController
         }, 10);
     }
 
-    // Removing the very last field also leaves nothing submitted at all for "fields" (an HTML form can't represent an empty array, only an absent key), which has to be normalized to [] below or Symfony skips add/remove handling entirely for the whole field - same reconciliation as ContactFormCrudController/PageCrudController used for their own collections
+    // Removing the last field submits no "fields" key, so it is normalized to [] or Symfony skips the removal
     #[\Override]
     public function createEditFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
     {
@@ -227,7 +227,7 @@ class FormCrudController extends AbstractCrudController
         return $formBuilder;
     }
 
-    // Exports the checked Forms with their fields and their outputs as a downloadable zip, meant to be re-uploaded elsewhere through ConfigBundle's ContentImportController (see FormImportProvider) - the same admin gate the rest of this screen carries
+    // Exports checked Forms with fields and outputs as a zip for re-import, admin only like the screen
     #[AdminRoute]
     public function exportSelection(AdminContext $context, BatchActionDto $batchActionDto): Response
     {
@@ -246,15 +246,8 @@ class FormCrudController extends AbstractCrudController
         return $this->contentExporter->export(FormImportProvider::KIND, $data['items'], $data['files']);
     }
 
-    /**
-     * The very same form, offered in the language being written: its fields and its results through the types they
-     * are always edited with (see FormFieldType's "translation_locale").
-     *
-     * Neither allowAdd() nor allowDelete(), unlike the collections below: a form is composed once, and a field taken
-     * away from a language screen would be taken away from every language at once.
-     *
-     * @return iterable<FieldInterface>
-     */
+    // The same form in the edited language, without add or delete, as removing a field would remove it from every language
+    /** @return iterable<FieldInterface> */
     private function translationFields(): iterable
     {
         yield CollectionField::new('fields')
@@ -321,7 +314,7 @@ class FormCrudController extends AbstractCrudController
                 ->setLabel(t('label.restricted', [], 'ui'))
                 ->setFormTypeOption('disabled', true)
                 ->hideOnIndex(),
-            // Which column a calculator's visitor reads first, which neither collection's own ordering can say - with the two switches above rather than beside the outputs it moves, the three settings of the Form itself reading as one group before its collections. Inert on a Form owning no output
+            // Which column a calculator's visitor reads first, with the Form's other switches; inert without outputs
             BooleanField::new('outputsFirst')
                 ->setLabel(t('label.form_outputs_first', [], 'ui'))
                 ->setHelp(t('label.form_outputs_first_help', [], 'ui'))
@@ -333,7 +326,7 @@ class FormCrudController extends AbstractCrudController
                 ->allowAdd()
                 ->allowDelete()
                 ->setFormTypeOption('by_reference', false)
-                // Read by assets/js/form-field-template.js to fetch FormFieldTemplateCrudController::catalog() and offer a "pick a ready-made field" select next to this collection's own "+ Add" button - a plain form type option, not "attr", since only "row_attr" lands on the collection's own wrapping div (see EasyAdminBundle's collection_row Twig block), not the widget itself. The picker's own placeholder text is translated server-side here too, rather than hardcoded in JS - same reasoning as Blocks.html.twig's "data-edit-label"
+                // Data for form-field-template.js to offer ready-made fields, set via "row_attr", placeholder translated server-side
                 ->setFormTypeOption('row_attr', [
                     'data-form-field-template-catalog-url' => $this->adminUrlGenerator
                         ->unsetAll()
@@ -343,23 +336,23 @@ class FormCrudController extends AbstractCrudController
                     'data-form-field-template-picker-placeholder' => $this->translator->trans('label.form_field_template_picker_placeholder', [], 'ui'),
                 ])
                 ->hideOnIndex(),
-            // A Form owning at least one of these is a calculator (see Form::isCalculator()): it computes and displays, and needs no action above - given one, it is also sent, its results travelling with the submission. Declared after "fields", whose variables its expressions read
+            // A Form with any of these is a calculator, needing no action unless also sent; declared after "fields" its expressions read
             CollectionField::new('outputs')
                 ->setLabel(t('label.outputs', [], 'ui'))
                 ->setEntryType(FormOutputType::class)
                 ->allowAdd()
                 ->allowDelete()
                 ->setFormTypeOption('by_reference', false)
-                // The variable names as they stand right now, spelled out rather than left to be guessed: they are slugs derived from the labels (see FormFieldNamer), so "Prix de l'E85" is neither "prixE85" nor "prix_de_l_e85" but something only the slugger knows. A field added and not yet saved isn't in there, which the help says
+                // Shows current variable names, which are slugs from labels nobody can guess; unsaved fields are absent
                 ->setHelp($this->outputsHelp($entity instanceof Form ? $entity : null))
-                // Three attributes on the one row, all read from the client: the first is what the "ui-calculator" guided project highlights (EasyAdmin puts no id on a collection's row - see its crud/form_theme.html.twig - so a collection carrying nothing of its own is a step with nothing to point at), the next two are what assets/js/formula-variables.js builds its insert-a-variable bar out of. The names are handed over as json rather than re-derived in JS, being slugs only FormFieldNamer knows how to make
+                // Three row attributes read by the client: the guided project highlight and formula-variables.js's variables as json
                 ->setFormTypeOption('row_attr', [
                     'data-form-outputs-collection' => 'true',
                     'data-form-outputs-variables' => json_encode($entity instanceof Form ? $this->expressionEvaluator->variableNames($entity) : [], \JSON_THROW_ON_ERROR),
                     'data-form-outputs-variables-hint' => $this->translator->trans('label.formula_variables_hint', [], 'ui'),
                 ])
                 ->hideOnIndex(),
-            // Not a Doctrine association but a virtual property backed by Form::$actionConfig (see Form::getLinks()) - declared after "actionConfigJson" so a save writes the raw JSON first and these links on top of it, never the other way round
+            // Virtual property over Form::$actionConfig, declared after "actionConfigJson" so links are saved on top of the raw JSON
             CollectionField::new('links')
                 ->setLabel(t('label.form_links', [], 'ui'))
                 ->setEntryType(FormLinkType::class)
@@ -388,7 +381,7 @@ class FormCrudController extends AbstractCrudController
     {
         $role = $this->configService->get('site-role-admin');
 
-        // A plain toolbar button to FormFieldTemplateCrudController's own index, not a sidebar menu entry - same button as EmailTemplateCrudController's, this is where an admin actually uses the catalog (see the "fields" CollectionField above) so it belongs here too
+        // Toolbar button to the field template catalog, used on the "fields" collection above
         $formFieldTemplatesAction = Action::new('formFieldTemplates', t('label.form_field_templates', [], 'ui'), 'fas fa-list-check')
             ->linkToUrl($this->adminUrlGenerator->unsetAll()->setController(FormFieldTemplateCrudController::class)->generateUrl())
             ->createAsGlobalAction();
@@ -397,7 +390,7 @@ class FormCrudController extends AbstractCrudController
         $cancelAction = Action::new('cancel', $this->translator->trans('action.cancel', [], 'EasyAdminBundle'), 'fa fa-times')
             ->linkToCrudAction(Action::INDEX);
 
-        // Same "export selection" as PageCrudController::exportSelection() - a calculator is built and checked on one environment and read on another, and its formulas are the one kind of content no deployment carries
+        // Exports the selection like PageCrudController, since no deployment carries a calculator's formulas
         $exportAction = Action::new('exportSelection', t('action.export_selection', [], 'ui'), 'fa fa-file-export')
             ->createAsBatchAction()
             ->linkToCrudAction('exportSelection');

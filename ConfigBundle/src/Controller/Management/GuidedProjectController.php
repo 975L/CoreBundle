@@ -26,7 +26,7 @@ class GuidedProjectController extends AbstractController
     ) {
     }
 
-    // The list of the projects the user may follow, one section per bundle, the application's own titled with the site's name. A page of its own rather than a list unfolded on the dashboard, giving /management/guided-projects and management_guided_projects_index
+    // Lists available guided projects by bundle on a page of its own, /management/guided-projects
     #[AdminRoute(path: '/guided-projects', name: 'guided_projects_index')]
     public function index(): Response
     {
@@ -42,7 +42,7 @@ class GuidedProjectController extends AbstractController
         );
     }
 
-    // Serves one project's steps to the panel (see assets/js/guided-project.js), which knows nothing more than the slug its own browser stored. Called only while a parcours is running, so the mount element sitting on every admin page costs no request at all in normal use. Registered under the Dashboard's own path/name (EasyAdmin prefixes both), giving /management/guided-project/{slug} and management_guided_project_steps - deliberately not under a CRUD's path, where a GET would be swallowed by its own /{entityId} route
+    // Serves project steps to the panel, requested only during a parcours, under the Dashboard to avoid /{entityId}
     #[AdminRoute(path: '/guided-project/{slug}', name: 'guided_project_steps', options: ['methods' => ['GET']])]
     public function steps(string $slug): JsonResponse
     {

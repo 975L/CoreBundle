@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Entity\Font;
 
-// Guesses a Font's name/weight/style from "FamilyName-WeightStyle.ext", a best-effort saving three fields per file - several suffix segments are read, an archive naming the style apart from the weight being as common as one welding them together
+// Guesses font name, weight and style from "FamilyName-WeightStyle.ext", reading several suffix segments
 class FontFilenameParser
 {
     // Substring-matched against the last segment, longest keyword first so "extrabold" beats "bold"
@@ -56,8 +56,7 @@ class FontFilenameParser
         ];
     }
 
-    // What the filename's trailing segments stand for, and how many of them they took, or null when the last one carries neither
-    // Several segments rather than the last one alone: Google names a variable italic "SourceSans3-Italic-VariableFont_wght", putting the style before the axis segment - read from the end only, it was welded into the family name and the face declared upright
+    // Trailing filename segments and count, several since Google puts "Italic" before the axis segment
     /**
      * @param list<string> $parts
      *
@@ -107,7 +106,7 @@ class FontFilenameParser
     // Splits a camelCase family name (eg. "OpenSans", as bundled without spaces in most font archives) into words
     private function humanize(string $name): string
     {
-        // The end of an acronym, which is where the next word starts: "IBMPlexMono" gives "IBM Plex Mono" and not "IBMPlex Mono". Guarded by a following lowercase, so "PT Sans" is not cut between its two capitals
+        // Acronym boundary before a lowercase, so "IBMPlexMono" splits right and "PT Sans" stays whole
         $name = preg_replace('/(?<=[A-Z])(?=[A-Z][a-z])/', ' ', $name) ?? $name;
         $name = preg_replace('/(?<=[a-z0-9])(?=[A-Z])/', ' ', $name) ?? $name;
         // The number a family is numbered with is a word of its own: "SourceSans3" is the "Source Sans 3" of Google, and a face named "Source Sans3" answers to nothing anyone types

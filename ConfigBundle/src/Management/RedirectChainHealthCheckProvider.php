@@ -16,7 +16,7 @@ use c975L\ConfigBundle\Repository\RedirectRepository;
 use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Walks every Redirect's own chain (a redirect whose target is itself another redirect's source) purely from the database - no HTTP calls needed, RedirectSubscriber already applies each hop literally as its own Location header, so a chain/loop is fully determined by the stored fromPath/toUrl pairs alone. Only same-site, relative-path chaining is followed (see toRedirectPath()) - an absolute toUrl on another host always terminates the chain here, even if that host happens to be this site's own. Exhaustive, every Redirect being read: a deleted one has its last row dropped
+// Walks redirect chains and loops from the database alone, relative same-site hops only, dropping deleted rows
 class RedirectChainHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     public function __construct(
@@ -66,9 +66,7 @@ class RedirectChainHealthCheckProvider implements HealthCheckExhaustiveInterface
         ];
     }
 
-    // Follows toUrl -> fromPath hops as long as each target is itself a known redirect source
-    // @param array<string, Redirect> $byFromPath
-    // @return array{0: int, 1: bool} [additional hops beyond the first, whether a loop was hit]
+    // Follows redirect hops, returning additional hops beyond the first and whether it looped
     private function followChain(Redirect $redirect, array $byFromPath): array
     {
         $visited = [$redirect->getFromPath() => true];
@@ -90,7 +88,7 @@ class RedirectChainHealthCheckProvider implements HealthCheckExhaustiveInterface
         }
     }
 
-    // Null if toUrl leaves the site entirely (an absolute url) or if the row is a "gone" one carrying none at all - a chain ends there in both cases, only a relative path can chain into another Redirect's own fromPath
+    // Null for external or "gone" targets, only a relative path chaining on
     private function toRedirectPath(?string $toUrl): ?string
     {
         if (null === $toUrl) {

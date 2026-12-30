@@ -1,11 +1,11 @@
-{# Static usage : <twig:c975LUi:Audio:Audio src="your-path/file.ext" type="audio/mpeg" [title="optional title"] [description="optional description"] [sticky="true"] [class="your-css-classes"] [level="h3"]/> #}
+{# Usage: <twig:c975LUi:Audio:Audio src="..." type="audio/mpeg" [title] [description] [sticky="true"] [class] [level="h3"]/> #}
 {# The title's rank: <h3> by default, under whatever section holds the player, <h2> when the block stands straight in the page. Matched, not interpolated: it writes a tag name #}
 {% set level = level|default('') in ['h2', 'h3', 'h4'] ? level : 'h3' %}
 {# Same <figure>/title/description structure as Video:Video and Video:Iframe, so every media block is captioned identically #}
-{# Sticky: the player comes to rest against the bottom of the screen and follows the reader down the page, the way the summary of anchors rests against its top - it has to be a direct child of the column it accompanies, a sticky element never leaving its own containing block #}
+{# Sticky player follows at screen bottom; it must be a direct child of its column, sticky never leaving its container #}
 <figure class="audio-figure{% if sticky|default(false) %} audio-figure--sticky{% endif %}">
     {% if title is defined and title %}<{{ level }} class="audio-title">{{ title }}</{{ level }}>{% endif %}
-    {# Nothing fetched with the page: even "metadata" pulled a whole mp3 to measure its duration - a book's narration weighs megabytes. The mediaPreload controller asks for it once the player is on screen, which delays that request without shrinking it #}
+    {# Nothing preloaded, as even "metadata" pulled whole mp3s; the mediaPreload controller fetches once on screen #}
     <audio controls preload="none" data-controller="mediaPreload" class="{{ class|default([])|join(' ') }}">
         <source src="{{ src }}" type="{{ type|default('audio/mpeg') }}">
         <p>{{ 'label.audio_not_supported'|trans({}, "ui") }} <a href="{{ src }}">{{ 'label.download'|trans({}, "ui") }}</a></p>

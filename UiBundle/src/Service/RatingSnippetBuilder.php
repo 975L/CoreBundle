@@ -10,8 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Builds the AggregateRating node of whatever the site lets its visitors vote on, out of the very tally components/Rating/Rating.html.twig prints.
-// A fragment and not a graph of its own, which is why nothing here emits a "@context" nor a <script>: schema.org reads an aggregate rating as a property of the thing rated - a Product, a Book, an Event - so it is the bundle owning that thing which nests this in its own node (see ShopBundle's ProductSnippetBuilder). Published on its own, it would rate nothing.
+// AggregateRating fragment without "@context", nested by the bundle owning the rated thing
 class RatingSnippetBuilder
 {
     // The lowest score a visitor can give: the widget's first icon, whatever the scale the site chose above it
@@ -27,11 +26,8 @@ class RatingSnippetBuilder
         return $this->buildFromAggregate($this->ratingService->getAggregate($ownerType, $ownerId), $scale);
     }
 
-    /**
-     * The same node from a tally already read - a listing holding the aggregates of all its cards (see RatingRuntime::ratings()) has no query left to run here.
-     *
-     * @param array{average?: float, count?: int} $aggregate the keys are optional, an owner nobody voted on being handed over as an empty array
-     */
+    // The same node from a tally already read - a listing holding the aggregates of all its cards (see RatingRuntime::ratings()) has no query left to run here.
+    /** @param array{average?: float, count?: int} $aggregate the keys are optional, an owner nobody voted on being handed over as an empty array */
     public function buildFromAggregate(array $aggregate, ?int $scale = null): array
     {
         $count = (int) ($aggregate['count'] ?? 0);

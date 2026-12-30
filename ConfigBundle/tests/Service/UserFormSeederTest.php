@@ -38,7 +38,7 @@ class UserFormSeederTest extends TestCase
             $persisted[] = $entity;
         });
 
-        // An existing Form comes back with its action already set - both flows name their FormActionInterface key after the Form itself - and, unless the caller asks for a site seeded before links existed, with its links too, so nothing is left for FormSeeder to backfill
+        // An existing Form returns with its action and links already set, unless the caller asks for a pre-links site
         $formRepository = $this->createStub(FormRepository::class);
         $formRepository->method('findOneBy')->willReturnCallback(
             static function (array $criteria) use ($existingForms, $existingFormsHaveLinks): ?Form {

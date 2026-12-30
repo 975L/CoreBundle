@@ -74,7 +74,7 @@ class TextSectionTypeTest extends TestCase
         }
     }
 
-    // "secondary" is for a section standing beside a louder one; "normal" carries no placeholder, an unset value having to keep meaning exactly that - which is what every section stored before the field existed is
+    // "secondary" sits beside a louder section; "normal" has no placeholder since unset, as in all older sections, must mean that
     public function testToneOffersNormalAndSecondaryWithoutAPlaceholder(): void
     {
         $added = $this->buildAddedFields();
@@ -100,7 +100,7 @@ class TextSectionTypeTest extends TestCase
         $this->assertFalse($added['eyebrow']['required']);
     }
 
-    // Optional like the title, and for the same reason: the component prints whichever of the two is filled in, a title alone being the section heading a page needs over a row of cards. Required, it forced a paragraph nobody wanted under every such heading
+    // Optional like the title: either is printed alone, as a required paragraph was unwanted under section headings over cards
     public function testContentIsOptional(): void
     {
         $added = $this->buildAddedFields();

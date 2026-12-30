@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Map;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\MapProviderInterface;
 
-// Google's Maps JavaScript API, from "ui-map-google-api-key": it writes cookies of its own and is billed per load, hence the consent. The key is deliberately handed to the page - a browser key can only ever be public, protected by Google's HTTP-referrer restriction and not by the "sensitive" flag hiding it in the back-office
+// Google Maps sets cookies and bills per load, hence consent; the browser key is public, protected by referrer restriction
 class GoogleMapsProvider implements MapProviderInterface
 {
     // Google's Maps URLs, the free half of Google Maps: a link anyone opens, no key, no billing account and no script loaded

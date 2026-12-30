@@ -16,7 +16,7 @@ use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Repository\MediaRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Serializes site-wide graphics (favicon, apple-touch-icon, og-image, logo, error-image pool - see SiteGraphicCrudController) into the shape ContentExporter/SiteGraphicImportProvider expect, for the "export sync all" dashboard shortcut (see ConfigBundle's SyncAllExporter). These Media rows carry a "role" instead of being attached to a Block (see Media::getRole()), so they're invisible to PageExportProvider's own Block->Media traversal
+// Exports site-wide graphics for "export sync all", as role Media are invisible to PageExportProvider
 class SiteGraphicExportProvider implements ExportProviderInterface
 {
     public function __construct(
@@ -58,7 +58,7 @@ class SiteGraphicExportProvider implements ExportProviderInterface
         return ['items' => $items, 'files' => $files];
     }
 
-    // Registers the graphic's physical file for the zip archive (&$files: archive-relative path => disk path), returning the metadata entry with a 'file' reference instead of embedding its bytes - same convention as FontExportProvider::exportFontData(). A role with no readable file is skipped entirely: there's nothing meaningful to re-import
+    // Registers the graphic file for the zip with a 'file' reference, skipping roles with no readable file
     private function exportGraphicData(Media $media, array &$files): ?array
     {
         $filename = $media->getFilename();

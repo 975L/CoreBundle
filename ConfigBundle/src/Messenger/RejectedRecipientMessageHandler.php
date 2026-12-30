@@ -20,7 +20,7 @@ use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 
-// Decorates Symfony's mailer handler so a recipient or a Reply-To (the visitor's address on a form) refused for good by the SMTP server for its reputation (5.7.1 naming an address on a RBL) is dropped with a warning, instead of being retried then logged as CRITICAL
+// Decorates the mailer handler to drop, with a warning, a recipient or Reply-To the SMTP server refuses for reputation (5.7.1 RBL), instead of retrying
 class RejectedRecipientMessageHandler
 {
     // SMTP enhanced status code of a delivery refused on a policy ground

@@ -47,7 +47,7 @@ class RedirectCrudController extends AbstractCrudController
         return Redirect::class;
     }
 
-    // The path arrives prefilled when the admin comes from the broken-links screen (see NotFoundCrudController), where it was already established that this very url is being asked for and answers nothing - retyping it is the one way left to get it wrong
+    // Prefills the path from the broken-links screen so it cannot be retyped wrong
     #[\Override]
     public function createEntity(string $entityFqcn): Redirect
     {
@@ -131,7 +131,7 @@ class RedirectCrudController extends AbstractCrudController
         ;
     }
 
-    // "gone" is worth a filter of its own: the rows a satellite bundle writes when it removes a page are all of that kind (see GalleryBundle, one per deleted media), and they would otherwise bury the handful of redirects an admin actually maintains by hand
+    // Filter for "gone" rows, which bundles write on removals and would bury hand-made redirects
     #[\Override]
     public function configureFilters(Filters $filters): Filters
     {

@@ -1,6 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* REVIEWS */
 
-// The reviews of one thing, drawn on that thing's own page by components/Review/List.html.twig. Declares its own block margin rather than being named by the section reset in _page-sections.scss: it is not a block an editor drops on a page, and never sits inside .blocks
+// Reviews list (Review/List.html.twig) sets its own margin, as it never sits inside .blocks
 .reviews {
     margin-block: var(--reviews-margin-block, 2rem);
 }
@@ -81,7 +87,7 @@
     margin-inline-end: 0.25em;
 }
 
-// The score field of the review form (see templates/form/review_rating_theme.html.twig): the very row of icons a rating is read and given in everywhere else, a radio standing where Rating:Rating has a button - what is asked for then looks like what will be shown
+// Review form score uses the rating icon row, with radios (form/review_rating_theme.html.twig)
 .review-rating {
     display: flex;
     flex-wrap: wrap;
@@ -89,8 +95,7 @@
     gap: var(--review-gap, 0.5rem);
 }
 
-// Laid out right-to-left: the markup runs from five down to one, so a checked radio is followed in the DOM by every lesser icon, which is what the sibling rules below light up - a mask has no "previous siblings" selector (see sass/_rating.scss)
-// Bigger than a row that is only read: this one is aimed at and clicked
+// Markup runs five to one, right-to-left, so sibling selectors light lesser icons; larger since it is clicked
 .review-rating .rating {
     --rating-size: var(--review-rating-star-size, 2rem);
     position: relative;
@@ -120,7 +125,7 @@
     outline-offset: 2px;
 }
 
-// Under the pointer the row previews what a click would set, so the score already picked is dropped for as long as that lasts. Left out where there is no pointer to preview with, a touch screen reporting a "hover" it never leaves - same reading as the vote widget's own preview
+// Hover previews the click, dropping the picked score meanwhile, only where there is a pointer to hover
 @media (hover: hover) {
     .review-rating .rating:hover input:checked ~ .rating-star {
         background-color: var(--rating-off, color-mix(in srgb, var(--text) 25%, var(--background)));

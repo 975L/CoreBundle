@@ -18,7 +18,7 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Cross-checks what the site hands to search engines against what it forbids them: every url its sitemaps declare, tested against the robots.txt actually deployed. SeoFilesHealthCheckProvider only catches the blanket "Disallow: /" under "User-agent: *" - a rule scoped to a path keeps declared urls out of the results just as effectively, and silently, which is what Search Console reports as "Blocked by robots.txt" on urls the sitemap itself declares. A contradiction the site states about itself, like the noindex ContentQualityAnalyzer looks for, and one nothing else can see: the page answers 200 and reads perfectly well to anyone but a crawler
+// Tests declared urls against the deployed robots.txt, catching path rules Search Console reports as blocked
 class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // Checked once for the whole site, not once per page: HealthCheckController lists this kind in SITE_WIDE_KINDS
@@ -29,7 +29,7 @@ class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
         private readonly SeoFilesClient $seoFilesClient,
         private readonly TranslatorInterface $translator,
         private readonly ConfigServiceInterface $configService,
-        // Every SitemapProviderInterface implementation, whatever the bundle it comes from - the same iterator SitemapWriter is given, so the urls tested here are exactly the ones written to the sitemaps (see services.yaml)
+        // Same providers as SitemapWriter, so tested urls are exactly those written
         private readonly iterable $sitemapProviders,
     ) {
     }
@@ -46,7 +46,7 @@ class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
             return [];
         }
 
-        // A private site declares no url at all (see SitemapWriter) and closes robots.txt on purpose, so there is no contradiction to find - SeoFilesHealthCheckProvider already reports the closed file as the expected state, and the empty run clears the rows recorded while the site was still public (see HealthCheckExhaustiveInterface)
+        // A private site declares no urls, the empty run clearing old rows
         if ((bool) $this->configService->get('seo-robots-private')) {
             return [];
         }
@@ -70,10 +70,10 @@ class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
         return $this->crossCheck($robotsUrl, $file['content'], (string) parse_url($siteUrl, \PHP_URL_HOST));
     }
 
-    // The urls the site's own robots.txt refuses, one row each, plus the summary row carrying the count either way - a check whose light goes out entirely when it passes would be indistinguishable from one that never ran. An url let through again gets no row, and HealthCheckRunner drops its last ERROR rather than keep it as the current state
+    // One row per refused url plus a summary row, so passing is distinct from not running
     private function crossCheck(string $robotsUrl, string $content, string $siteHost): array
     {
-        // Read as Googlebot, not as the wildcard group: a file scoping its rules to "User-agent: Googlebot" would otherwise be cross-checked against rules that don't apply to it, and for() already falls back to the wildcard group when the file never names Googlebot - one pass covers both. It is also the crawler whose "Blocked by robots.txt" message this check reproduces
+        // Reads robots.txt as Googlebot, falling back to the wildcard group, the crawler whose message this reproduces
         $matcher = RobotsTxtMatcher::for($content, 'Googlebot');
         $rows = [];
         $checked = 0;
@@ -99,8 +99,7 @@ class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
         return $rows;
     }
 
-    // Every url declared by every sitemap provider, kept to the host robots.txt actually governs: a provider declaring an url on another host (a cdn, another site of the same admin) is not bound by this file, and testing it here would report a rule that doesn't apply to it
-    // @return list<string>
+    // Declared urls of the robots.txt host only, others not being governed by it
     private function collectUrls(string $siteHost): array
     {
         $urls = [];
@@ -121,7 +120,7 @@ class SitemapRobotsHealthCheckProvider implements HealthCheckExhaustiveInterface
         return $urls;
     }
 
-    // Taken as mixed on purpose, like SeoFilesWriter's own reader: SitemapProviderInterface declares the shape, but the implementations are other bundles' code, and one incomplete row has to be skipped rather than take the whole check down
+    // Taken as mixed since other bundles implement the provider, incomplete rows skipped
     private function location(mixed $url): ?string
     {
         $location = \is_array($url) ? ($url['loc'] ?? null) : null;

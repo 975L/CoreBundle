@@ -67,7 +67,7 @@ class FlipCardTypeTest extends TestCase
         return $types;
     }
 
-    // Every face field is optional: a card with only a front is still a card, and the template renders it as a plain one rather than as a card with a button revealing nothing (see components/FlipCard/FlipCard.html.twig)
+    // Every face field is optional: a front-only card renders as a plain card, without a button revealing nothing
     public function testEveryFaceFieldIsOptional(): void
     {
         $added = $this->buildAddedFields();

@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The sign a live search gives while it is fetching. Two things break it without a trace: "show" instead of "addClass", which a nonced style-src drops on the sites having a CSP and nowhere else (see NoncedStyleSrcTest), and a class the compiled sheet no longer declares, which leaves the toggle doing nothing at all
+// The live search loading sign breaks silently with "show" instead of "addClass" under nonced style-src, or a class missing from the compiled sheet
 class SearchBusyTest extends TestCase
 {
     private const string TEMPLATE = '/templates/components/Search/Busy.html.twig';

@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\InvitationRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// An administrator's invitation to enter the site: the address it was sent to, the hash of the token its link carries, valid a few days, and what the account is tied to once in; deleted as soon as it is accepted
+// Invitation storing address, link token hash and expiry, deleted once accepted
 #[ORM\Entity(repositoryClass: InvitationRepository::class)]
 #[ORM\Table(name: 'site_invitation')]
 class Invitation implements \Stringable

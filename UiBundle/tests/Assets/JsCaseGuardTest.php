@@ -15,8 +15,7 @@ use HeadlessChromium\Browser;
 use HeadlessChromium\Page;
 use PHPUnit\Framework\Attributes\Group;
 
-// What an attempt that fails halfway leaves behind: the docroot and the page are each shared for the whole run, so one published before it works condemns every scenario that comes after it rather than the one that met the failure
-// The two failures are provoked through the seams JsCase opens for exactly that - serve() and openPage() are protected - and the run's own state is put back before a single assertion is made, so a failing expectation never takes the suite with it
+// A docroot or page published before it works would condemn every later scenario; failures are forced via serve() and openPage(), state restored first
 #[Group('browser')]
 class JsCaseGuardTest extends JsCase
 {

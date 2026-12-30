@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Video;
 
-// What a pasted url turns out to be: a platform, the id it gives the video, and the handful of query parameters without which its player would not play (see VideoPlatform::carriedParams()) - the embed url is rebuilt from them on demand rather than kept, so a platform changing its url scheme never leaves a stale one behind (see VideoPlatform::embedUrl())
+// Platform, video id and carried query params from a pasted url; the embed url is rebuilt on demand so url scheme changes leave nothing stale
 final readonly class ResolvedVideo
 {
     public function __construct(
@@ -25,8 +25,7 @@ final readonly class ResolvedVideo
         return $this->platform->embedUrl($this->id, $this->carriedParams);
     }
 
-    // Where the video is watched on the platform itself, the embed url above being where it is played inside a page
-    // The carried params go with it, exactly as they go to the embed url: a playlist and an unlisted video have no watchable address without them
+    // The platform watch page for the video, including the carried params without which playlists and unlisted videos have no working address
     public function watchUrl(): string
     {
         return $this->platform->watchUrl($this->id, $this->carriedParams);

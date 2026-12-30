@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use Symfony\Bundle\SecurityBundle\Security;
 
-// Whether an address typed into a public form is the one of the account signed in, the only proof a form has: a visitor can type anybody's. An account never confirmed cannot sign in (see UserChecker), so a signed-in address has been proven
+// Whether a typed address is the signed-in account's, the only proof, as unconfirmed accounts can't sign in
 class CurrentAccountAddress
 {
     public function __construct(
@@ -20,7 +20,7 @@ class CurrentAccountAddress
     ) {
     }
 
-    // The address of the account signed in, as it stands: what a form offers to save typing it. The app's own User declares getEmail(), which no interface of this ecosystem does: checked rather than assumed, an account without one having no address
+    // Signed-in account's address to prefill forms, getEmail() checked since no ecosystem interface declares it
     public function address(): ?string
     {
         $user = $this->security->getUser();

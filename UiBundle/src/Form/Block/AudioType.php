@@ -15,7 +15,7 @@ use c975L\UiBundle\Form\TrixEditorType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// The file and its format both come from the media uploaded on the block (see the "ui.block.audio" tag in config/services.yaml), so this form only carries the same title/description/class display fields as VideoType/VideoIframeType - no width/height, an <audio> element has no such attributes
+// File and format come from the block's media, so only title, description and class, as <audio> takes no width or height
 class AudioType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

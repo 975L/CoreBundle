@@ -15,7 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A reusable "already complete" FormField blueprint (e.g. "Email", "Consentement RGPD") picked from a select on a Form's own field collection (see FormCrudController/assets/js/form-field-template.js) instead of composing every property by hand each time - copied client-side into a fresh FormField row, never referenced afterward, so editing/deleting a template never touches Forms that already used it
+// A reusable FormField blueprint copied client-side into a new row, so editing it never touches existing Forms
 #[ORM\Entity(repositoryClass: FormFieldTemplateRepository::class)]
 #[ORM\Table(name: 'site_form_field_template')]
 #[UniqueEntity('name')]
@@ -47,7 +47,7 @@ class FormFieldTemplate implements \Stringable
     #[ORM\Column]
     private bool $required = false;
 
-    // A template seeded by its owning bundle/app (e.g. UiBundle's own "email"/"rgpd_consent" defaults) - see FormFieldTemplateCrudController, which locks "name" and deletion for such rows, same spirit as Form::$restricted/EmailTemplate::$restricted - unlike those, every other property here stays freely editable even when restricted, since that's the whole point of letting Laurent tweak a seeded template's wording
+    // A seeded template locks "name" and deletion only, other properties staying editable for wording tweaks
     #[ORM\Column(options: ['default' => false])]
     private bool $restricted = false;
 

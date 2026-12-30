@@ -71,7 +71,7 @@ class BlockDataImporter
         return $blocks;
     }
 
-    // A container kind's (eg. flex_columns) slots are themselves full Blocks - own kind/data/medias/slots (see Block::getSlots()/BlockDataExporter::exportBlockData()) - recursed into here so a block nested in a container round-trips like a top-level one
+    // Recurses into container slots so nested blocks round-trip like top-level ones
     private function buildBlock(array $blockData, ?string $filesDir): Block
     {
         $this->formBlockDependencyRegistry->ensureDependenciesExist($blockData);
@@ -108,7 +108,7 @@ class BlockDataImporter
         }
     }
 
-    // Rebuilds a Media from its exported metadata, its file read straight from the extracted zip archive (see ContentImportController) and run through Vich's normal upload pipeline via ReplacingFile (a plain File is silently ignored by Vich's UploadHandler, see PageCrudController::cloneMedia()), so filename/size/mimeType/thumbnails all get regenerated here rather than trusting the exporting environment's values. Public: also used directly for a standalone Media not attached to any Block (eg. Page::$ogImage)
+    // Rebuilds a Media from the zip through Vich's pipeline via ReplacingFile, as a plain File is silently ignored
     public function buildMedia(array $mediaData, ?string $filesDir): Media
     {
         $values = [];
@@ -141,7 +141,7 @@ class BlockDataImporter
         return $media;
     }
 
-    // The manifest is untrusted, so each path it names goes through ArchivePath: anything outside the extracted folder is ignored, and the stored name comes from UiMediaNamer, which keeps to AllowedUploadExtension. The archive's copy is left where it is, Vich removing nothing on success or on error
+    // Untrusted manifest: paths go through ArchivePath and names come from UiMediaNamer (AllowedUploadExtension)
     private function attachFiles(Media $media, array $mediaData, ?string $filesDir): void
     {
         if (null === $filesDir) {
@@ -161,7 +161,7 @@ class BlockDataImporter
         }
     }
 
-    // Drops a language's file not named after the media's own the way MediaTranslator::stageFile names it, before its translation reaches a row MediaTranslationFileListener would one day remove it by: an archive is never trusted to name index.php
+    // Drops language files not named like MediaTranslator::stageFile does, so an archive can never name index.php
     private function withoutForeignTranslatedFiles(array $mediaData): array
     {
         if (!isset($mediaData['translations']) || !is_array($mediaData['translations'])) {
@@ -202,7 +202,7 @@ class BlockDataImporter
         }
     }
 
-    // Hands the archive's translations to TranslationCopier, which writes them once the flush has given the row its id. An archive written before they were exported says nothing about them, and the row keeps what it has. Public: also used for the entity owning the Blocks (eg. a Page's title)
+    // Hands translations to TranslationCopier for after flush; archives without any leave existing ones
     public function importTranslations(string $ownerType, object $row, array $data): void
     {
         if (null !== $this->translationCopier && isset($data['translations']) && is_array($data['translations'])) {
@@ -210,7 +210,7 @@ class BlockDataImporter
         }
     }
 
-    // The share image a Page or a UrlMetadata owns alone, marked before OgImageType's own FixedIconFormat check runs on it - null when the conversion can't handle the file, the caller then keeping the image it already has rather than one stored as SVG markup under a .webp name
+    // Page or UrlMetadata share image, marked before the format check, null if conversion fails so the current one is kept
     public function buildOgImage(array $mediaData, ?string $filesDir): ?Media
     {
         $ogImage = $this->buildMedia($mediaData, $filesDir)->markAsOgImage();

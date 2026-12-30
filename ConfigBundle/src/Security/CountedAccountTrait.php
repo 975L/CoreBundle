@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -15,7 +15,7 @@ use Symfony\Component\String\UnicodeString;
 // The account the sign-in attempts are counted on, shared by the members' door and the children's
 trait CountedAccountTrait
 {
-    // The identifier of the account found, the database ignoring the accents typed. With none found, the one typed without its accents: the count then runs out alike, and tells nobody whether the account exists
+    // The found account's identifier, accents ignored by the database; else the typed one unaccented, so throttling doesn't reveal whether it exists
     private static function countedAccount(?string $found, string $typed): string
     {
         if (null !== $found) {

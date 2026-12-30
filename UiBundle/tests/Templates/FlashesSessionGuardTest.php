@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// Reading app.flashes starts a session, so the layout only reads it for a visitor already carrying the session cookie or for a request that started the session itself, which keeps anonymous pages cacheable
+// Reading app.flashes starts a session, so only for visitors with a session cookie or a started session, keeping pages cacheable
 class FlashesSessionGuardTest extends TestCase
 {
     public function testTheLayoutGuardsOnBothTermsBeforeReadingTheFlashes(): void

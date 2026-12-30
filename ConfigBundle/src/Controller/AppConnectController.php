@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// A member's account, or a child's profile, opened to the site's own mobile app (see AppTokenManager for the why of each step). One page in the browser, where the member is signed in and agrees; then three calls the app makes by itself under "/app/api/", the stateless firewall the application declares for it (see README). A site naming no url scheme in "app-connect-schemes" has no app, and answers 404 to all of it
+// Connects an account or child profile to the site app via browser consent and "/app/api/", 404 without a url scheme
 class AppConnectController extends AbstractController
 {
     private const string CSRF_ID = 'app_connect';
@@ -31,7 +31,7 @@ class AppConnectController extends AbstractController
     ) {
     }
 
-    // The page the app opens in the browser: asks the member, signed in by whatever means the site offers, or the child signed in on the children's door, whether this app may act for them, then sends the app its one-time code
+    // Browser page asking the signed-in member or child to authorize the app, then sending it a one-time code
     #[Route('/app/connect', name: 'config_app_connect', methods: ['GET', 'POST'])]
     public function connect(Request $request): Response
     {

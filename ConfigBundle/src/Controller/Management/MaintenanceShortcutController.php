@@ -65,7 +65,7 @@ class MaintenanceShortcutController extends AbstractController
         return $this->redirectToRoute('management');
     }
 
-    // The token entry ships empty, and an empty one grants nobody anything (see MaintenanceListener::hasMaintenanceAccess()), so closing the site would leave no way in besides logging into the back-office - one is generated here instead, and MaintenanceAlertProvider hands out the url built with it
+    // Generates a maintenance token since an empty one grants nobody, leaving only the back office login to get in
     private function ensureMaintenanceHash(): void
     {
         $hash = $this->configRepository->findOneBySlug('site-maintenance-hash');

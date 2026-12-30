@@ -84,7 +84,7 @@ class BlockRegistryPass implements CompilerPassInterface
         return isset($tag[$name]) ? filter_var($tag[$name], FILTER_VALIDATE_BOOLEAN) : $default;
     }
 
-    // Every c975L bundle registers its block templates under its own "@c975LXxx/..." Twig namespace (see each bundle's src/c975LXxxBundle.php) - reused here instead of adding a new tag attribute every bundle would have to fill in, so a bundle gaining its first block kind needs zero extra wiring beyond the existing "ui.block" tag it already had to declare
+    // Reuses each bundle's "@c975LXxx/..." Twig namespace, so new block kinds need only the existing "ui.block" tag
     private function bundleFromTemplate(string $template): string
     {
         return 1 === preg_match('/^@c975L([A-Za-z0-9]+)\//', $template, $matches) ? $matches[1] : '';

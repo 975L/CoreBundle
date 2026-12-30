@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Tests\Translation;
 
 use PHPUnit\Framework\TestCase;
 
-// A key the bundle ships must be asked for in the catalogue that ships it: asked from another domain - "site", owned by SiteBundle, is the easy mistake - the translator finds nothing and the page displays the raw key
+// A shipped key must be looked up in its own domain, else the page shows the raw key
 class TranslationDomainTest extends TestCase
 {
     // The catalogues the bundle ships, keyed by the domain their name declares

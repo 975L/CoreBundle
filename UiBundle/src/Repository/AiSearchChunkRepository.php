@@ -45,7 +45,7 @@ class AiSearchChunkRepository extends ServiceEntityRepository
     // Kept at the head of a word: "contacter", "contact" and "contacté" all begin "conta", which is the stemming MariaDB's FULLTEXT index does not do
     private const int STEM_LENGTH = 5;
 
-    // The question as a BOOLEAN MODE query: each word of four letters or more that says something, cut to its first STEM_LENGTH letters and matched as a prefix. Operators a visitor could type are dropped with the rest of the punctuation. Empty when nothing is left to look for
+    // BOOLEAN MODE query of prefix stems from words of 4+ letters, visitor operators dropped; may be empty
     public static function booleanQuery(string $question): string
     {
         preg_match_all('/[\p{L}\p{N}]{4,}/u', mb_strtolower($question), $matches);
@@ -60,7 +60,7 @@ class AiSearchChunkRepository extends ServiceEntityRepository
         return implode(' ', array_keys($terms));
     }
 
-    // The passages closest to a question, best first, matched on the stems booleanQuery() keeps. Native SQL: DQL has no MATCH ... AGAINST. Narrowed to the visitor's locale when the index holds any passage in it, the whole index otherwise - a single-language site declares its pages under one locale, whatever the visitor's browser says
+    // Closest passages via native MATCH AGAINST (no DQL), limited to the visitor's locale if indexed
     /** @return list<array{url: string, title: string, content: string}> */
     public function search(string $question, string $locale, int $limit): array
     {
@@ -122,8 +122,7 @@ class AiSearchChunkRepository extends ServiceEntityRepository
         return $this->version = '' === $version ? null : $version;
     }
 
-    // Swaps the whole index in one transaction, so a visitor asking during a rebuild reads the old one or the new one, never half of each. The chunks stay managed afterwards, which a run bounded by AiSearchIndexer::MAX_PAGES can afford
-    // @param list<AiSearchChunk> $chunks
+    // Replaces the index in one transaction, so searches never see a half-built one; @param list<AiSearchChunk> $chunks
     public function replaceAll(array $chunks): void
     {
         $entityManager = $this->getEntityManager();

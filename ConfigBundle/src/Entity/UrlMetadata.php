@@ -17,8 +17,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// What an url says of itself when no entity carries it - the title, the summary and the share image of a listing, an index, a filtered listing, a tool page. Everything a Page, a product or a photo already answers for itself is none of this table's business: a row here is only ever read when the template rendering the page set nothing, so an entity always speaks first (see UrlMetadataResolver and the two layouts).
-// Keyed by path and not by route name, because one route serves many pages: "/caste/{caste}" is a single route and twelve listings that have twelve different things to say. Same reason - and same shape - as Redirect::$fromPath.
+// Metadata for urls with no entity of their own, keyed by path since one route serves many pages
 #[ORM\Entity(repositoryClass: UrlMetadataRepository::class)]
 #[ORM\Table(name: 'site_url_metadata')]
 #[UniqueEntity('path')]
@@ -34,7 +33,7 @@ class UrlMetadata implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $path = null;
 
-    // Nullable like everything else here: a row is filled in as the site is written, and an url whose title is not written yet falls back on whatever the template and the layout already do. What it must not do is force an empty <title> on a page that had one
+    // Nullable so an unwritten title falls back on the template rather than forcing an empty <title>
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $title = null;
@@ -63,7 +62,7 @@ class UrlMetadata implements \Stringable
         return $this->path;
     }
 
-    // Normalised on the way in, for the same reason Redirect::setFromPath() is: the stored path is compared to the one the request carries, and neither "animaux" nor "/animaux/" would ever equal "/animaux". Both ends are trimmed and the leading slash put back, so the site root stays "/" and every other path loses its trailing one - the form UrlMetadataResolver looks rows up by, and the one canonical_url() already declares
+    // Normalised like Redirect::setFromPath(), leading slash and no trailing one except "/", as canonical_url() does
     public function setPath(string $path): self
     {
         $this->path = '/' . trim($path, '/');

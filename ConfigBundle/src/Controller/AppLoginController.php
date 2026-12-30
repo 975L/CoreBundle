@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -36,7 +36,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Signing in from the site's own app, in its own screens: the same ways as on the site (password, child's pseudo, Google, Apple, passkey), each answering the token the app sends from then on (see AppTokenManager). No session and no cookie, so nothing for another site to ride. What only a page of the site can ask (an admin's emailed code, the questions of a first sign-up) is answered "browser": the app then opens /app/connect, as it does for a way its phone does not have
+// In-app sign-in returning a token, no session or cookie, answering "browser" where only a site page can ask
 class AppLoginController extends AbstractController
 {
     // The right to add a passkey, given by a sign-in and not by the token: a phone stolen unlocked adds no key to the account

@@ -26,7 +26,7 @@ use Symfony\Component\Security\Core\Exception\AccountStatusException;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Signing in with a fingerprint or a face, and the devices it is done from (see PasskeyManager). No custom authenticator, as for "Sign in with Google": the key proves the account, then Security::login() runs the firewall's own user checker. Everything answers 404 while "login-passkeys" is off
+// Passkey sign-in and devices via Security::login() and user checker, 404 while "login-passkeys" is off
 class PasskeyController extends AbstractController
 {
     public const string CSRF_ID = 'config_passkey';

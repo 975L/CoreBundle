@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Model;
 
-// A section a provider adds to a display page (see PageSectionProviderInterface): its stable key, its name and anchor already in the page's language, the section of the page it comes right after (the page's end when null or unknown), the fragment it prints with the variables it needs, whether it is offered in the page's opening, and whether the page may hold it in its cache - true only when the fragment prints nothing of one visitor
+// Section a PageSectionProvider adds to a page, cacheable only if the fragment prints nothing visitor-specific
 final readonly class PageSection
 {
     /** @param array<string, mixed> $context */

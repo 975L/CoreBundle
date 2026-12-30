@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Entity\Trait;
 
 use Doctrine\ORM\Mapping as ORM;
 
-// Carries the flag itself, mapping included, unlike HasBlocksTrait leaving $blocks to the entity: a relation's mapping differs at every use, a boolean column's never does
-// The flag alone is the whole mechanism, and that is the point - a delete that writes "true" here fires no cascade and no file listener, where the remove() it replaces fired both. What restores an entity is writing "false" back, so nothing has to be kept aside to restore it from
+// Soft-delete flag with its mapping; writing "true" fires no cascade or file listener, "false" restores
 trait TrashableTrait
 {
     #[ORM\Column(options: ['default' => false])]

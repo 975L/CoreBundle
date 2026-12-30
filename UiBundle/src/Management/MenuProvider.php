@@ -46,7 +46,7 @@ class MenuProvider implements MenuProviderInterface
         ];
     }
 
-    // This bundle's own CRUD entries, declared here rather than by SiteBundle as they used to be: a site running Config+Ui plus a satellite bundle (shop, book...) but no SiteBundle had no media library, no forms and no email templates in its back-office at all
+    // Declares this bundle's CRUD entries itself, as sites without SiteBundle had none of these screens
     public function getMenus(): array
     {
         $menus = [
@@ -114,7 +114,7 @@ class MenuProvider implements MenuProviderInterface
                 'role' => $this->configService->get('site-role-editor'),
                 'description' => 'label.info_site_graphic',
             ],
-            // Listed whatever "ui-enable-reviews" says: that switch governs the public side only, and imported reviews or pending ones still need a moderator - the screen itself says when the site shows none (see ReviewCrudController::configureResponseParameters())
+            // Listed whatever "ui-enable-reviews" says, since pending and imported reviews still need moderation
             'review' => [
                 'controller' => ReviewCrudController::class,
                 // Lists what happened rather than what an admin makes: empty, it is no feature left unused (see UnusedFeatureBuilder)

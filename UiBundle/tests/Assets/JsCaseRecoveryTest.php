@@ -16,8 +16,7 @@ use HeadlessChromium\Communication\Message;
 use HeadlessChromium\Communication\Session;
 use PHPUnit\Framework\Attributes\Group;
 
-// The harness itself rather than a bundle's javascript: one tab carries the whole run, and a tab that goes away under it takes with it every scenario that had not run yet
-// Seen for real on a suite whose Chrome was upgraded while it ran - the tab was destroyed between two of PaymentBundle's basket tests, and the one that came next answered "The session is destroyed" without ever running
+// Tests the harness itself: one tab carries the run and losing it takes every remaining scenario, as when Chrome was upgraded mid-run
 #[Group('browser')]
 class JsCaseRecoveryTest extends JsCase
 {
@@ -34,7 +33,7 @@ class JsCaseRecoveryTest extends JsCase
         );
     }
 
-    // The same loss heard the other way round: Chrome answers -32001 while chrome-php still holds the session as alive, which closing the tab only produces now and then, so the session is given an id Chrome never issued
+    // Same loss seen the other way: Chrome answers -32001 while chrome-php believes the session alive, so an id Chrome never issued is used
     public function testAScenarioIsRunAgainWhenChromeNoLongerKnowsTheSession(): void
     {
         $session = $this->tab()->getSession();

@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// What a visitor keeps for offline use, shared by the download button (pwa-download.js), the downloads page (pwa-downloads.js) and the service worker (templates/pwa/sw.js.twig), which serves this cache first and never drops it on a deploy
+// Offline cache shared by download button, downloads page and service worker, served first and never dropped on deploy
 export const DOWNLOADS = "c975l-pwa-downloads";
 
 // The list of downloads lives in the same cache as their files rather than in localStorage, so a browser evicting the one evicts the other and the list never names files that are gone

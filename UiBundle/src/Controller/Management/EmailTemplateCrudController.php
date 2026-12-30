@@ -109,21 +109,8 @@ class EmailTemplateCrudController extends AbstractCrudController
         return $formBuilder;
     }
 
+    // Restores dropped data blocks into the submitted array with the whole entry and same key, else Symfony removes them
     /**
-     * Puts back the data blocks a submission dropped, on a template a bundle declares.
-     *
-     * The order's lines, a form's submitted fields: what the email is actually for. An admin moves them, writes
-     * around them and edits every sentence, but taking one out leaves an order confirmation that confirms nothing -
-     * and the deletion is a DOM row removed in the browser, so refusing it has to happen here, not in the page.
-     *
-     * Put back into the submitted array rather than spared in the pruning below, and there is a reason: skipping the
-     * removal here would still leave Symfony's own allow_delete diffing to call removeBlock() while mapping. A block
-     * survives by being present in what was submitted, not by being excused afterwards.
-     *
-     * The entry is rebuilt whole and filed under the key the form child already carries. A partial entry would null
-     * every field it omits - PRE_SUBMIT clears what is missing - and a fresh key would build a second block through
-     * the prototype instead of finding the one being restored.
-     *
      * @param array<mixed> $submitted
      *
      * @return array<mixed>
@@ -198,14 +185,8 @@ class EmailTemplateCrudController extends AbstractCrudController
         ];
     }
 
-    /**
-     * The "attach" checkboxes, one per document an installed bundle is able to draw.
-     *
-     * Spread into the field list rather than hidden when empty: a site whose bundles offer nothing to attach gets
-     * no empty box asking a question it has no answer to.
-     *
-     * @return list<ChoiceField>
-     */
+    // "attach" checkboxes per drawable document, omitted when bundles offer none so no empty box appears
+    /** @return list<ChoiceField> */
     private function attachmentField(): array
     {
         $kinds = $this->emailAttachmentRegistry->getKinds();
@@ -241,7 +222,7 @@ class EmailTemplateCrudController extends AbstractCrudController
             ->setHtmlAttributes(['target' => '_blank'])
             ->displayIf(static fn (EmailTemplate $emailTemplate): bool => !$emailTemplate->getBlocks()->isEmpty());
 
-        // A plain toolbar button to FormFieldTemplateCrudController's own index, not a sidebar menu entry - both catalogs (email templates here, field templates there) live next to each other conceptually (both feed the "form" Block system), no need for a dedicated menu item just for this one
+        // Toolbar button to the FormFieldTemplateCrudController index, both catalogs feeding the "form" Block, so no menu item
         $formFieldTemplatesAction = Action::new('formFieldTemplates', t('label.form_field_templates', [], 'ui'), 'fas fa-list-check')
             ->linkToUrl($this->adminUrlGenerator->unsetAll()->setController(FormFieldTemplateCrudController::class)->generateUrl())
             ->createAsGlobalAction();
@@ -307,14 +288,7 @@ class EmailTemplateCrudController extends AbstractCrudController
         return new Response($this->withEditButton($this->emailTemplateRenderer->render($emailTemplate), $emailTemplate));
     }
 
-    /**
-     * Adds the pencil that takes the preview back to the screen this email is composed on.
-     *
-     * The same gesture as the one a page block offers, and deliberately not the same machinery: what is being
-     * looked at here is an email document opened on its own, with none of the site's stylesheets or controllers
-     * to lean on, and the blocks it is made of are all edited on one screen anyway. So one button rather than one
-     * per block, written into the document with its styles inline - the only kind an email document carries.
-     */
+    // Adds one pencil button to the email preview back to composition, styled inline as email documents carry no stylesheets
     private function withEditButton(string $html, EmailTemplate $emailTemplate): string
     {
         $url = $this->adminUrlGenerator

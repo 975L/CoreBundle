@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/password.js typed into and blurred, with the submit button read back after each field
-// The rule this controller exists for is the one across fields: a confirmation that matches must not re-open a submit an invalid password closed. Nothing but running it can tell whether it holds
+// Runs password.js: a matching confirmation must not re-enable a submit that an invalid password disabled
 #[Group('browser')]
 class PasswordBehaviourTest extends JsCase
 {

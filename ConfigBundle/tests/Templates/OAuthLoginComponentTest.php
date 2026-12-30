@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The login page reaches the OAuth buttons through a component name, which nothing resolves at compile time: rename the template's directory and the page keeps rendering, minus its buttons and without a single error to show for it. The name and the file are checked against each other here.
+// Checks the OAuth component name against its template file, as renaming one would silently drop the login buttons
 class OAuthLoginComponentTest extends TestCase
 {
     private const string COMPONENT_TAG = '<twig:c975LConfig:Security:OAuthLogin/>';
@@ -57,7 +57,7 @@ class OAuthLoginComponentTest extends TestCase
         $this->assertStringContainsString("'label.continue_with'|trans({'%provider%': provider.name}, 'config')", $component);
     }
 
-    // Where the visitor comes back to once signed in - the order they just paid for, when PaymentBundle's invitation is what they clicked. Left out, the "_target_path" the login url carries is taken, as a form login does
+    // Where the visitor returns once signed in, else the login url's "_target_path" is used as in form login
     public function testTheComponentCarriesAnOptionalRedirect(): void
     {
         $component = $this->component();

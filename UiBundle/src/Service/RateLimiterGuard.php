@@ -28,7 +28,7 @@ class RateLimiterGuard
         return $limiterFactory->create($key)->consume(1)->isAccepted();
     }
 
-    // The key a caller is counted on. An IPv4 address is scarce enough to stand for whoever holds it, an IPv6 one not at all: the smallest block handed to a subscriber holds more addresses than a limit could ever count, so one more address out of it would open a fresh bucket at no cost. So an IPv6 address is counted by its /64 and an IPv4 one whole - anonymize()'s two byte counts, none masked for v4 and the lower eight for v6, which also keeps an IPv4-mapped address the v4 it really is. A request with no client address at all (a misconfigured proxy, a kernel driven from the command line) shares the one NO_IP bucket rather than going unlimited
+    // Rate limit key: full IPv4 but IPv6 /64, as one subscriber holds countless addresses; no address shares NO_IP
     public static function callerKey(?string $ip): string
     {
         return null === $ip || '' === $ip ? self::NO_IP : IpUtils::anonymize($ip, 0, 8);

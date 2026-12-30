@@ -1,6 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* EMAIL BUTTONS */
 
-// The call to action of templates/emails/blocks/button.html.twig. Kept to the flat variants the email templates actually use: no :hover pair, a mail client having no hover to offer, and no box-shadow, which Outlook drops and the others render inconsistently around a table cell
+// Email button (emails/blocks/button.html.twig): flat only, no hover or box-shadow, which mail clients drop
 .btn {
     display: inline-block;
     border-radius: var(--radius-btn);

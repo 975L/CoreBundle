@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// icon_picker_theme.html.twig only renders the ".ui-icon-picker" markup, not this behavior: a CollectionType (e.g. SocialLinksType) starting empty renders no widget at all on first load, and EasyAdmin's field-collection.js then has to eval() the widget's own inline <script> to set it up on the row it just cloned - which a CSP without 'unsafe-eval' silently blocks. Loading this setup once as a real module sidesteps both: it runs regardless of how many pickers exist yet, and the delegated listeners below work for any ".ui-icon-picker" added to the DOM afterwards. Styling lives in sass/management/_icon-picker.scss, not injected here - a CSP with a nonce on style-src blocks any <style> created via document.createElement, unsafe-inline or not.
+// Icon picker setup as a module, since EasyAdmin would eval() its inline script, blocked by CSP; delegated listeners cover added pickers
 
 function render(picker, query) {
     const icons = JSON.parse(picker.dataset.icons || '[]');

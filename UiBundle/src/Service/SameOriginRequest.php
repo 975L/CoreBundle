@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// What stands in for a csrf token on the public json routes (rating, favorites, site search), which must never open a session on a page served cached and shared: a json body already sends a cross-origin caller through a CORS preflight they don't answer, and this closes the plain form-post a browser would deliver without one
+// CSRF substitute on public JSON routes that must not open a session: JSON forces a CORS preflight, plain form posts are closed
 final class SameOriginRequest
 {
     // Origin when the browser sent one (it always does on a fetch), the referer's origin otherwise; neither means the request did not come from a page of this site, and is turned down

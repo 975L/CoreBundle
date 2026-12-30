@@ -18,7 +18,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 
-// The rank of a media's title: <h3> for the component, whatever section holds it, <h2> for the block standing straight in the page - where an <h3> right under the page's <h1> skips a level, which is RGAA criterion 9.1 failing
+// Media title is <h3> in the component but <h2> for the standalone block, avoiding a skipped level (RGAA 9.1)
 class MediaTitleLevelTest extends TestCase
 {
     private const array COMPONENTS = [

@@ -19,7 +19,7 @@ class Nl2brExtension extends AbstractExtension
     public function getFilters(): array
     {
         return [
-            // Overrides Twig's own 'nl2br' filter, for an HTML5 <br> instead of its <br /> - 'pre_escape' is the native one's, without which {{ value|nl2br }} would come out unescaped ({{ value|raw|nl2br }} always goes through)
+            // Overrides Twig's 'nl2br' to output <br> instead of <br />, keeping 'pre_escape' so {{ value|nl2br }} stays escaped
             new TwigFilter('nl2br', self::nl2br(...), ['pre_escape' => 'html', 'is_safe' => ['html']]),
         ];
     }

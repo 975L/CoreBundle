@@ -10,14 +10,8 @@
 
 namespace c975L\UiBundle\Testing;
 
+// Finds components centred by "margin: auto" whose centering a stronger rule overwrites, within one sheet or several in load order
 /**
- * Finds the components a stylesheet centres through "margin: … auto" and the rules strong enough to write
- * that centering away - the defect that left the slider hugging the left edge in v1.12.0, with nothing in
- * its own sass changed to show for it.
- *
- * Run over one bundle's sheet it catches that bundle's own collisions; run over several in load order it
- * catches the ones between them, which is where a page-wide "section { … }" meets a component's own rule.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -31,12 +25,8 @@ final class ComponentCenteringAnalyzer
     ) {
     }
 
-    /**
-     * The class each component writes on a real element, mapped to every tag it is used on - the reset that
-     * broke the slider named no class at all, only "section", so the tag is what ties the two together.
-     *
-     * @param string ...$templateDirectories directories holding the component templates, scanned recursively
-     */
+    // Maps each component class to the tags it is used on, as a reset may target the tag alone
+    /** @param string ...$templateDirectories directories holding the component templates, scanned recursively */
     public static function tagsByClass(string ...$templateDirectories): array
     {
         $tags = [];
@@ -52,11 +42,8 @@ final class ComponentCenteringAnalyzer
         return array_map(array_keys(...), $tags);
     }
 
+    // Lists the classes and tags element by element, since a page-wide rule meets the whole element
     /**
-     * The same reading, kept element by element rather than folded onto each class: an element carries a
-     * component's own class beside the utilities written next to it, and what a page-wide rule meets is the
-     * element - a card is a "card box-shadow", and the margin ".card" states covers the box-shadow too.
-     *
      * @param string ...$templateDirectories directories holding the component templates, scanned recursively
      *
      * @return list<array{classes: list<string>, tags: list<string>}>
@@ -86,7 +73,7 @@ final class ComponentCenteringAnalyzer
         return $elements;
     }
 
-    // The tags an element is rendered as. Half the sections pick theirs at runtime ("<{{ tag }}"), so the literals of the expression are what names them - the whole of the page-section family is invisible to a reading that only takes a written-out tag.
+    // Tags an element can render as, including literals from dynamic "<{{ tag }}" expressions
     private static function tagNames(string $tag, string $twig, int $offset): array
     {
         if (!str_starts_with($tag, '{{')) {
@@ -195,7 +182,7 @@ final class ComponentCenteringAnalyzer
         );
     }
 
-    // The rules laying a component out past what holds it, through a negative inline margin - the full-bleed flats and the hero with a background. Read off the cascade, not off the templates: those classes are written by a Twig expression, so nothing in the markup names them literally. Only a selector made of classes alone: a contextual one is somebody's deliberate cancelling of the breakout, which is how a flat used as a column slot paints its column instead of the page.
+    // Rules breaking out via negative inline margins, read from CSS; only class selectors, contextual ones cancel it
     private function breakoutRules(array $rules, array $tagsByClass): array
     {
         $breakouts = [];
@@ -308,7 +295,7 @@ final class ComponentCenteringAnalyzer
         return null !== $found && $this->isCenterable($own) ? $found : null;
     }
 
-    // An "auto" margin only centers a block-level box narrower than what holds it - on anything else it computes to zero and there is nothing to protect (".btn" declares neither, so its own "margin: 1em auto" never centered a thing)
+    // "auto" margins only center a box narrower than its container, else nothing to protect
     private function isCenterable(array $declarations): bool
     {
         if (str_starts_with($declarations['display'] ?? '', 'inline')) {

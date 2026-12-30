@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\ConfigBundle\Service\HtmlDocument;
 
-// Reads what a page says out of its rendered html: the text of its <main> (the <body> when it has none), cut into passages of about CHUNK_LENGTH characters on paragraph boundaries. The site's chrome - menus, header, footer, forms, scripts - says the same on every page and would answer every question, so it is left out, as is anything marked data-ai-search-ignore
+// Extracts <main> or <body> text in ~CHUNK_LENGTH passages, skipping chrome, forms and data-ai-search-ignore
 class AiSearchPageReader
 {
     // Long enough to carry a whole answer, short enough that the six sent with a question stay a small prompt
@@ -67,9 +67,7 @@ class AiSearchPageReader
         return trim((string) preg_replace('/\s+/u', ' ', $text));
     }
 
-    // Paragraphs gathered until the next one would overflow CHUNK_LENGTH; a single paragraph longer than that is cut on its own
-    // @param list<string> $paragraphs
-    // @return list<string>
+    // Groups paragraphs up to CHUNK_LENGTH, cutting an oversized one; @param list<string> $paragraphs @return list<string>
     private function chunk(array $paragraphs): array
     {
         $chunks = [];

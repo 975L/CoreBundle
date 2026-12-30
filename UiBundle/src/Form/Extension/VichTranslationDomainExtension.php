@@ -15,8 +15,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Vich\UploaderBundle\Form\Type\VichFileType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
-// Pins the two labels VichUploaderBundle ships its own translations for - the "delete?" checkbox and the "download" link - to the domain those translations actually live in. Left alone, both options default to null, meaning "inherit the domain of the form around me": inside the admin that form is EasyAdmin's, built with the dashboard's translation domain (see ConfigBundle's DashboardController), so the keys were looked up in a domain that never held them and every upload field rendered "vich_uploader.form_label.delete_confirm" as-is
-// Written as an extension rather than as two more entries in VichImageOptions: half the upload fields of the ecosystem pass hand-written options (GalleryMedia, Font, Media...) and would each have had to remember them. Both types are listed because VichImageType only extends VichFileType in PHP, not through getParent() - an extension of the latter never reaches the former
+// Sets Vich's delete and download labels to its own domain, else raw keys show in the admin; both types need it
 class VichTranslationDomainExtension extends AbstractTypeExtension
 {
     public static function getExtendedTypes(): iterable

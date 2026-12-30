@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Repository\ConfigRepository;
 use c975L\UiBundle\Service\ConfigEditUrlResolver;
 use Twig\Attribute\AsTwigFunction;
 
-// Links straight to a given config slug's own EasyAdmin edit page, e.g. from an admin screen explaining a config-driven behavior (see email_template_crud_index.html.twig's GDPR note) - see ConfigEditUrlResolver for the fallback when that slug hasn't been loaded into DB yet, shared with AiAssistantController::configLinks()'s own setup guide
+// Links to a config slug's EasyAdmin edit page, with the fallback in ConfigEditUrlResolver when the slug is not yet in DB
 class ConfigLinkExtension
 {
     public function __construct(

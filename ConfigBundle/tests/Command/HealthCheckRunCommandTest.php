@@ -112,7 +112,7 @@ class HealthCheckRunCommandTest extends TestCase
         $this->assertStringContainsString('No provider matches the given filter', $tester->getDisplay());
     }
 
-    // The install with no provider at all is precisely the one still collecting a backup row every six hours: its history has to be purged too, which a purge wired after the "nothing to run" return would never do
+    // An install with no provider still collects backup rows, so purging must not sit after the "nothing to run" return
     public function testExecutePurgesEvenWhenNoProviderRan(): void
     {
         $healthCheckRunner = $this->createStub(HealthCheckRunner::class);

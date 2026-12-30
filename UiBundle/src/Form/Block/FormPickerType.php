@@ -28,7 +28,7 @@ class FormPickerType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // A disabled Form stays pickable but is flagged in the label, the front showing FormDisabled otherwise; one with neither an action nor outputs is served only by its own route (the report form, see ReportController), the generic one answering 404 for it
+        // Disabled Forms stay pickable but flagged; action-less, output-less ones answer 404 on the generic route
         $choices = [];
         foreach ($this->formRepository->findBy([], ['name' => 'ASC']) as $form) {
             if (null === $form->getAction() && !$form->isCalculator()) {

@@ -68,7 +68,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertSame('not-a-gd-decodable-ico', file_get_contents($icoPath));
     }
 
-    // Every <img> needs its intrinsic size to reserve its box before the file arrives, so an upload records it - the "img-responsive" class only keeps the image fluid, it can't tell the browser the proportions in advance
+    // Uploads record intrinsic size so <img> reserves its box; "img-responsive" cannot tell the browser the proportions in advance
     public function testOnPostUploadStoresTheStoredFileDimensions(): void
     {
         $pngPath = $this->projectDir . '/public/photo.png';
@@ -86,7 +86,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertSame((string) (int) ($media->getImageWidth() * 800 / 1200), $media->getHeight());
     }
 
-    // Regression: an upload narrower than the entity's target width used to be enlarged to it, producing a softer and heavier file out of pixels that were never there - and, on a VichMultiSizeImageInterface entity, a stored "medium" bigger than the "highres" derivative, which has always capped itself at the original
+    // Regression: narrower uploads were upscaled to target width, giving softer, heavier files and a "medium" larger than "highres"
     public function testOnPostUploadNeverEnlargesAnUploadSmallerThanTheTargetWidth(): void
     {
         $pngPath = $this->projectDir . '/public/small.png';
@@ -108,7 +108,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertSame(200, $dimensions[1]);
     }
 
-    // Regression: the stored file carries the role's own .ico extension whatever was uploaded (see UiMediaNamer), so deciding on the extension left every raster favicon unconverted - stored as the uploaded png under an .ico name, neither cropped to 48x48 nor wrapped as a real icon
+    // Regression: files are stored as .ico whatever uploaded, so deciding on extension left raster favicons as unconverted, uncropped png
     public function testOnPostUploadConvertsARasterUploadedForTheFaviconRole(): void
     {
         $iconPath = $this->projectDir . '/public/favicon.ico';
@@ -130,7 +130,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertSame(48, $dimensions[1]);
     }
 
-    // Regression: a fixed icon role cropped the upload square (OUTBOUND), so a logo wider than it is tall lost both its sides - it is now fitted whole inside the square, the apple-touch-icon's shorter side getting opaque white padding since iOS paints transparency black
+    // Regression: fixed icons were cropped square, cutting wide logos; now fitted whole, apple-touch-icon padded white since iOS blackens transparency
     public function testOnPostUploadPadsANonSquareUploadForAFixedIconRole(): void
     {
         // Named after the role's target format already, the namer having rewritten the extension before the upload landed (see UiMediaNamer)
@@ -165,7 +165,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertSame([230, 57, 70], [$center['red'], $center['green'], $center['blue']]);
     }
 
-    // Regression: same crop, on the favicon role. GD can't decode the .ico back, but the container this bundle writes has a fixed layout (see wrapAsIco), so its pixels are read straight out of the bytes rather than through an image library
+    // Regression: same crop on favicons; GD cannot decode .ico, so pixels are read straight from the fixed layout written by wrapAsIco
     public function testOnPostUploadPadsANonSquareUploadForTheFaviconRole(): void
     {
         $iconPath = $this->projectDir . '/public/favicon.ico';
@@ -194,7 +194,7 @@ class VichImageResizeListenerTest extends TestCase
         return ord($ico[62 + ((47 - $y) * 48 + $x) * 4 + 3]);
     }
 
-    // Regression: fitting the upload inside the square never enlarges it, so a source smaller than the target used to hand wrapAsIco() an image narrower than the width its pixel loop reads - the canvas now carries the role's own size whatever was uploaded
+    // Regression: small sources gave wrapAsIco() an image narrower than it reads, so the canvas now always has the role's size
     public function testOnPostUploadCarriesAnUndersizedUploadToTheFixedIconSize(): void
     {
         $iconPath = $this->projectDir . '/public/favicon.ico';
@@ -214,7 +214,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertSame(0, $this->icoAlphaAt((string) file_get_contents($iconPath), 0, 0));
     }
 
-    // An SVG uploaded as favicon/apple-touch-icon is rasterized upstream, then converted like any other upload - the stored file must be the role's own format, never the SVG the admin picked (see SvgRasterizer)
+    // An SVG uploaded as icon is rasterized then converted, the stored file being the role's format, never SVG (see SvgRasterizer)
     public function testOnPostUploadRasterizesAnSvgUploadedForAFixedIconRole(): void
     {
         if (!SvgRasterizer::isSupported()) {
@@ -366,7 +366,7 @@ class VichImageResizeListenerTest extends TestCase
         $this->assertDirectoryDoesNotExist($this->projectDir . '/private');
     }
 
-    // The extension is decided on the mime read off the file's own bytes, and a type off the allow-list is not kept at all - the one other source, the name the browser sent, is client input that would land on disk as a path
+    // Extension comes from the file's sniffed mime with an allow-list, never the browser-sent name, which would reach disk as a path
     public function testOnPostUploadKeepsNoOriginalForATypeOffTheAllowList(): void
     {
         $storedPath = $this->projectDir . '/public/logo.svg';
@@ -382,7 +382,7 @@ class VichImageResizeListenerTest extends TestCase
 
     // --- files that are not images -------------------------------------------------------------------------
 
-    // This listener fires once per Vich field, and its branches answer for the entity as a whole - so a second file next to the image (a gallery media and its self-hosted video) used to be copied aside as an "original", measured, and handed to a resizer that cannot read it
+    // The listener fires per Vich field but acts on the whole entity, so a gallery video beside an image was copied, measured and fed to the resizer
     public function testOnPostUploadLeavesAFileThatIsNotAnImageAlone(): void
     {
         $storedPath = $this->projectDir . '/public/medias/gallery/demo/skate-a1b2c3.mp4';
@@ -419,7 +419,7 @@ class VichImageResizeListenerTest extends TestCase
 
     // --- exif orientation ----------------------------------------------------------------------------------
 
-    // GD decodes a jpeg's pixels as stored and ignores the orientation the camera recorded next to them, so a photo shot upright used to be served on its side - and every size recorded off it described the wrong one of its two dimensions
+    // GD ignores EXIF orientation, so upright jpegs were served sideways with swapped recorded dimensions
     public function testOnPostUploadTurnsAnUploadTheWayItsExifTagAsksFor(): void
     {
         $path = $this->projectDir . '/public/portrait.jpg';
@@ -488,7 +488,7 @@ class VichImageResizeListenerTest extends TestCase
         }
     }
 
-    // The reason one stamping is enough for three files: the signature is laid on the highres at a share of its width, and every smaller size is cut from it, so it comes down with the pixels instead of being laid again against a different width
+    // Stamping the highres once is enough, since smaller sizes are cut from it and the signature scales with them
     public function testTheSignatureKeepsTheSameShareOfTheWidthInEveryDerivative(): void
     {
         $this->writeLogo('watermark.png');
@@ -521,8 +521,7 @@ class VichImageResizeListenerTest extends TestCase
 
     // --- helpers -------------------------------------------------------------------------------------------
 
-    // The watermark it is handed stamps nothing unless a signature was uploaded for one of the two site-wide roles, which is what every test but the watermarking ones wants (see ImageWatermarkerTest for the stamping itself)
-    // --- stored files ---------------------------------------------------------------------------------------
+    // The watermarker stamps nothing unless a signature is uploaded for a site-wide role (see ImageWatermarkerTest)
 
     // A jpeg written under a ".webp" name before its entity opted in is converted and brought down to the entity's width, in place
     public function testOptimizeStoredImageConvertsAndResizesAFileStoredWide(): void
@@ -730,7 +729,7 @@ class VichImageResizeListenerTest extends TestCase
         return $this->hasRed($path, $x - 20, $y - 20, $x + 20, $y + 20);
     }
 
-    // Read through imagecreatefromstring(), which sniffs the format off the bytes: the stored file keeps the name it was uploaded under, whatever the pipeline wrote into it. Loose on the channels rather than exact, everything here having been through a lossy encoder
+    // Read via imagecreatefromstring() since stored files keep the uploaded name; channel checks are loose after lossy encoding
     private function hasRed(string $path, int $fromX, int $fromY, int $toX, int $toY): bool
     {
         $image = imagecreatefromstring((string) file_get_contents($path));
@@ -842,7 +841,7 @@ class OriginalKeepableImageStub implements VichMultiSizeImageInterface, VichOrig
     }
 }
 
-// Nothing in this bundle implements VichMultiSizeImageInterface (its consumers are satellite bundles, e.g. GalleryBundle's GalleryMedia), so the derivatives it opts into need an entity of their own to be tested at all
+// Nothing here implements VichMultiSizeImageInterface (satellites do), so its derivatives need a dedicated test entity
 class MultiSizeImageStub implements VichMultiSizeImageInterface
 {
     public function __construct(

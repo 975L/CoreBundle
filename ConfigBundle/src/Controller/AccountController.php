@@ -35,7 +35,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The member's own page: the profile, the address and the password drawn here, then every section the bundles and the site contribute (see AccountSectionProviderInterface). No link anywhere, the site placing it in its navbar from the back office (see LinkableRouteProvider)
+// Member page with profile, address, password and contributed sections, linked only by the site navbar
 #[IsGranted('ROLE_USER')]
 class AccountController extends AbstractController
 {
@@ -51,7 +51,7 @@ class AccountController extends AbstractController
     ) {
     }
 
-    // Every language the site declares, as PaymentBundle's order history: what is read here is the member's own data and the bundles' catalogues. Only a GET is moved to another language, a redirect would drop what a POST carries
+    // Allows every declared language, moving only GET requests since a redirect would drop POST data
     #[Route('/{_locale}/account', name: 'config_account_localized', requirements: ['_locale' => '%c975l_config.locales_pattern%'], methods: ['GET', 'POST'])]
     #[Route('/account', name: 'config_account', methods: ['GET', 'POST'])]
     public function index(Request $request): Response
@@ -79,7 +79,7 @@ class AccountController extends AbstractController
         ]));
     }
 
-    // The page's forms, null where they do not apply. A session opened through a provider has no password, address or device form: its account holds a password nobody knows (see OAuthUserResolver), and a new address would lose the provider's way back to it, which matches by address
+    // Page forms, null where not applicable, provider sessions having no password, address or device form
     /** @return array{passwordForm: ?FormInterface, emailForm: ?FormInterface, sessionsForm: ?FormInterface, profileForm: ?FormInterface} */
     private function forms(mixed $user, bool $oauth): array
     {
@@ -138,7 +138,7 @@ class AccountController extends AbstractController
         return $this->done($request, 'flash.profile_saved');
     }
 
-    // Every other device signed out: the same password hashed again, which Symfony reads as a changed account on each session and remember-me cookie made before. This session keeps going, its token holding the very User just updated
+    // Signs out other devices by rehashing the same password, this session keeping its updated User token
     private function closeOtherSessions(?FormInterface $form, Request $request, mixed $user): ?Response
     {
         if (null === $form || !$user instanceof PasswordAuthenticatedUserInterface || !$this->submitted($form, $request)) {
@@ -183,7 +183,7 @@ class AccountController extends AbstractController
         return true;
     }
 
-    // The confirmation AccountDeleteController reads, drawn in the page's dialog, asking the current password where the password form does. Null where it would refuse: a User it cannot anonymize, and the site's owner, read off its own roles as a role preview lowers isGranted()
+    // Deletion confirmation data, null when refused for an unanonymizable user or the owner, read off real roles
     private function deleteForm(mixed $user, bool $askPassword): ?FormInterface
     {
         if (!$user instanceof InactivityAwareInterface || \in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true)) {

@@ -85,7 +85,7 @@ class ReviewCollectionSourceProviderTest extends TestCase
         $this->assertSame(2, $source['count']());
     }
 
-    // Turning the reviews off site-wide has to remove them from the pages too, not only from the management screens - a collection already pointing at the source renders empty, the registry ignoring an unknown one
+    // Disabling reviews site-wide must remove them from pages too; an unknown source renders collections empty
     public function testNoSourceIsDeclaredWhenTheReviewsAreDisabled(): void
     {
         $this->assertSame([], $this->createProviderWith(false, $this->createReview())->getSources());

@@ -13,10 +13,10 @@ namespace c975L\ConfigBundle\Service\Export;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
-// Exports a selection of nested entities (eg. a Page with its Blocks) as a downloadable zip, read back by ContentImportController/ImportDispatcher. Unlike TableExporter (flat table rows, SQL/CSV/JSON), this carries nested structures that don't fit a single SQL table dump, matched back on import by each ImportProvider's own natural key (never by the exported id, which won't match between dev and prod). Real files (eg. a Block's Media) travel as actual zip entries, not base64 inside the JSON - keeps the download a manageable size and avoids holding a huge string in memory for a selection with many/large files
+// Exports nested entities as a zip, matched back by each ImportProvider's natural key, never by id; files are zip entries, not base64
 class ContentExporter
 {
-    // $items is JSON-encoded as the archive's manifest.json. $files maps each archive-relative path referenced from within $items (eg. 'files/a1b2c3.jpg') to the real file to embed at that path - empty for a kind that never carries files (eg. site_config)
+    // $items becomes the manifest.json; $files maps archive paths referenced in $items to real files, empty for kinds without files
     public function export(string $kind, array $items, array $files = []): BinaryFileResponse
     {
         $payload = [
@@ -37,7 +37,7 @@ class ContentExporter
         return $response;
     }
 
-    // Same archive shape as export(), but the manifest carries several {kind, items} blocks under "exports" instead of a single top-level kind - used by SyncAllExporter to bundle every registered ExportProvider's whole content in one zip. $exports is a list of ['kind' => string, 'items' => array, 'files' => array]; every $files map shares the same archive, safe since each entry's path is already unique (see the callers' bin2hex() naming)
+    // Like export() but with several {kind, items} blocks under "exports", for SyncAllExporter; file paths are unique across the shared archive
     public function exportMultiple(array $exports): BinaryFileResponse
     {
         $files = [];

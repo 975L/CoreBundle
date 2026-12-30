@@ -4,9 +4,9 @@
 {# A headingless <section> is invalid HTML, hence the <div> fallback #}
 {% set hasHeading = eyebrow|default('') or title|default('') %}
 {% set tag = hasHeading ? 'section' : 'div' %}
-{# The level each project's title is drawn with. Matched against the offered ones and never interpolated, the same rule as every stored value writing a tag name; unset, it follows the head above - <h3> under it, <h2> for a grid standing on its projects alone, which is what a page's <h1> is directly followed by #}
+{# Project title level matched against choices, never interpolated; default <h3> under the head, else <h2> #}
 {% set projectLevel = level|default('') in ['h2', 'h3', 'h4'] ? level : (hasHeading ? 'h3' : 'h2') %}
-{# The pictures put forward for themselves rather than as projects a card announces. "plain" only takes the chrome off; "thumbnail" takes it off too and counts the pictures instead of reading them one at a time, at the very width a row of book covers is drawn with (--card-width-compact) #}
+{# "plain" removes card chrome; "thumbnail" also counts pictures at --card-width-compact #}
 {% set variant = variant|default('') in ['plain', 'thumbnail'] ? variant : '' %}
 {# One click opens the picture over the page (see c975LUi:Image:Zoom), the site's own call - a set of covers or of cards is looked at closely, a row of project screenshots is not #}
 {% set zoom = zoom|default(false)|to_bool %}
@@ -31,14 +31,14 @@
                 {# No "url" on this media: nothing to link to, so this must not render as an <a> at all - a href="#" would be a dead link that still looks clickable #}
                 {# A name of its own, "tag" being the container's above: Twig's "set" is not scoped to the loop, so reusing it there closed the whole section with whatever the last project rendered #}
                 {% set projectTag = m.url ? 'a' : 'div' %}
-                {# The card's accent, stored as "accent-<hue>" among the media's css classes and matched against BlockAccentChoiceType's twelve hues, never interpolated: the other classes ("img-*", "width-*") are the picture's and would break the card #}
+                {# Accent "accent-<hue>" from media classes is matched against the twelve hues, since other classes are the picture's #}
                 {% set projectAccent = (m.cssClasses|default([])|filter(c => c starts with 'accent-' and c[7:] in ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'grey'])|first)|default('') %}
                 {# Same reading as the "collection" block's own portfolio variant (see blocks/CollectionItem.html.twig): a tab of its own is for a link leaving the site, never for a page of this one #}
                 <{{ projectTag }} class="portfolio-grid__project{{ projectAccent ? ' portfolio-grid__project--' ~ projectAccent : '' }}"{% if m.url %} href="{{ m.url }}"{% if m.url starts with 'http' %} target="_blank" rel="noopener"{% endif %}{% endif %}>
                     <div class="portfolio-grid__project-img">
-                        {# A project leading somewhere is already an <a>, and the zoom writes one of its own: nesting the two would have the browser split them and leave the dialog outside the controller's element, so the outbound link wins over the zoom #}
+                        {# A linked project is an <a>, so its link wins over zoom to avoid nested anchors #}
                         {% if zoom and not m.url %}
-                            {# The stored file in both places: a block's media has no "-highres" sibling of its own (see VichMultiSizeImageInterface, which Media does not implement), and what the dialog opens is that file at its own size rather than at the width of the cell #}
+                            {# Stored file used in both places, as Media has no "-highres" sibling #}
                             {# "filename" and not vich_uploader_asset(): the component wraps what it is given in asset(), the same as the gallery's own lightbox hands it #}
                             <twig:c975LUi:Image:Zoom
                                 src="{{ m.filename }}"

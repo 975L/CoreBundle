@@ -47,13 +47,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class EmailTemplateCrudControllerTest extends TestCase
 {
-    /**
-     * The order's lines cannot be taken out of an order confirmation.
-     *
-     * Deleting a collection row is a DOM removal, so what reaches the server is simply a submission the block is
-     * missing from - there is no "delete" to refuse. It is put back here, and put back whole: an entry rebuilt with
-     * only its id would null every field it left out, PRE_SUBMIT clearing what is absent.
-     */
+    // Removing an order confirmation's lines block is just an absent submission, so it is put back whole, else PRE_SUBMIT would null omitted fields
     public function testARestrictedTemplateKeepsItsDataBlocksWhenASubmissionDropsThem(): void
     {
         $emailTemplate = new EmailTemplate()->setName('confirm_order')->setLocale('fr')->setRestricted(true);

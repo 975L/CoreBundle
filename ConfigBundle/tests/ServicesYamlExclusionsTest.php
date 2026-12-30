@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Tests;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
-// The resource scan of services.yaml reflects on every class it finds under src/, so a class that can't be loaded there fails the container compilation of every consuming app - which is why some paths are excluded. An exclusion is silent when it goes stale (a renamed directory excludes nothing at all), and only shows up as a broken app, so each one is checked here
+// Checks each services.yaml exclusion still matches a path, as a stale one breaks the container of every consuming app
 class ServicesYamlExclusionsTest extends TestCase
 {
     private const string SRC_DIR = __DIR__ . '/../src';

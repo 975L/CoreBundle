@@ -1,15 +1,22 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 import { startStimulusApp } from '@symfony/stimulus-bundle';
 import AnimateScrollController from './js/animate-scroll.js';
 import MenuController from './js/menu.js';
 
-// Front-end controllers, loaded as their own module tag (see importmap.php), joining the one Stimulus application of the page: each startStimulusApp() call also registers everything controllers.json enables, so five barrels built "live" five times
+// Front-end controllers join the page's one Stimulus application, since each startStimulusApp() re-registers controllers.json ones
 globalThis.c975lStimulusApp ??= startStimulusApp();
 const app = globalThis.c975lStimulusApp;
 app.register('animateScroll', AnimateScrollController);
 app.register('menu', MenuController);
 
-// Dynamic import() so AssetMapper marks these lazy: an importmap entry, but no <link rel="modulepreload">
-// Keys are the Stimulus identifiers as registered, matching what the templates write in data-controller
+// Dynamic import() keeps these lazy, without modulepreload; keys are the Stimulus identifiers used in data-controller
 const LAZY_CONTROLLERS = {
     // Kebab-case identifier, same reason as cookie-consent below: the "data-age-gate-*-value" bindings are derived from it
     'age-gate': () => import('./js/age-gate.js'),
@@ -71,7 +78,7 @@ const LAZY_CONTROLLERS = {
 
 const registered = new Set();
 
-// Registers only the lazy controllers this document actually contains. Stimulus connects a controller as soon as it is registered, so a late registration still picks up elements already in the DOM - there is no race to lose here.
+// Registers only lazy controllers present in the document; late registration still connects existing elements
 function registerPresentControllers() {
     for (const [identifier, load] of Object.entries(LAZY_CONTROLLERS)) {
         if (registered.has(identifier) || !document.querySelector(`[data-controller~="${identifier}"]`)) {
@@ -85,7 +92,7 @@ function registerPresentControllers() {
 
 registerPresentControllers();
 
-// Turbo swaps the <body> without re-running this module, so a page reached by navigation would otherwise never get its own lazy controllers - a slider on page 2 would simply never start after landing on page 1 first
+// Turbo swaps <body> without re-running this module, so navigated pages must register their lazy controllers again
 document.addEventListener('turbo:load', registerPresentControllers);
 
 // Markup injected after the load (the cards a site search answer brings, see ai-search.js) says so, for the same reason

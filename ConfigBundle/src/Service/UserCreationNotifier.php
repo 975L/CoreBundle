@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Tells the site that an account, or a child's profile, has just been created on it - the counterpart of the confirmation email the new user gets, for the owner who wants to know their site is being signed up to without watching the back-office. Sent to the site's own "email-to" address (the one every c975L bundle already sends to, see EmailService), no separate address to keep in sync, and only when "user-creation-notification" is on
+// Emails the site's "email-to" when an account or child profile is created, if "user-creation-notification" is on
 class UserCreationNotifier
 {
     public function __construct(
@@ -30,7 +30,7 @@ class UserCreationNotifier
     ) {
     }
 
-    // Returns false when the notification is off, or when EmailService couldn't send it (no "email-from"/"email-to" seeded, mailer down) - a registration is never worth failing over a notification the visitor knows nothing about, so the caller is free to ignore the result
+    // Returns false when off or unsent; a registration never fails over this notification, so callers may ignore it
     public function notify(UserInterface $user): bool
     {
         return $this->send('label.user_created', 'text.user_created', ['%email%' => $user->getUserIdentifier()]);

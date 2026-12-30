@@ -10,16 +10,16 @@ import * as consent from "./consent.js";
 
 import { createNoncedStyleElement } from "./nonced-style-element.js";
 
-// What a platform's player needs to work once it is framed. Not autoplay on purpose: a returning visitor who already accepted gets the iframe injected on scroll, and a src carrying the platform's own autoplay parameter would then start playing at them unasked
+// Permissions the framed player needs; autoplay is left out so a returning consenting visitor gets no video starting unasked
 const ALLOW = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
 
-// A nested browsing context takes its initial referrer policy from the framing element, so leaving this off hands the player whatever the embedding page declares - a site sending no referrer at all has its videos refused by the platforms' media servers, which check the domain they are being played on
+// The iframe inherits the page referrer policy, so without this a no-referrer site has videos refused by platforms checking the domain
 const REFERRER_POLICY = "strict-origin-when-cross-origin";
 
-// Only injects the iframe once the figure is about to enter the viewport - the player is ~1 MB of third-party JavaScript, which otherwise dominates the whole page's transfer weight for a visitor who never scrolls down to it. `iframe.loading = "lazy"` is not enough on its own: the browser only honours it for an iframe far enough down the page, and the element still belongs to the initial load when it is inserted on connect(). 200px of margin so the player is ready by the time it is actually scrolled into view.
+// Injects the ~1 MB iframe only within 200px of the viewport, since `loading="lazy"` does not cover an iframe inserted on connect()
 const ROOT_MARGIN = "200px";
 
-// Deliberately not coupled to any particular consent banner: it asks consent.js, whose adapter speaks vanilla-cookieconsent v3 (this bundle's <twig:c975LUi:Cookie:Consent/>) unless the site's own banner registers another, and which keeps the visitor's accord itself on a page with no banner.
+// Not tied to a banner: asks consent.js, whose adapter defaults to vanilla-cookieconsent v3 and keeps consent itself without a banner
 export default class extends Controller {
     static targets = ["placeholder", "consent", "play"];
     static values = { src: String, title: String, width: String, height: String };
@@ -27,12 +27,12 @@ export default class extends Controller {
     connect() {
         this.onConsent = this.onConsent.bind(this);
 
-        // Nothing to play: an empty src is not "no iframe", the browser resolves it on the document's own URL and the page loads inside itself. Leaving right away also spares a src-less player its consent listeners and its observer, the placeholder staying on screen
+        // Empty src would load the page inside itself, so leave early, which also spares consent listeners and the observer
         if (!this.srcValue) {
             return;
         }
 
-        // Applied on connect rather than when the player is injected: the consent cover stands in for the player, so it has to hold its width - a 320px thumbnail was otherwise announced by a grey box as wide as the page
+        // Set on connect so the consent cover holds the player's width instead of a grey box as wide as the page
         this.applySizing();
 
         // Asked whether or not the page carries a banner: without one, consent.js keeps the accord given in place for the visit
@@ -45,12 +45,12 @@ export default class extends Controller {
         this.listen();
     }
 
-    // The banner announces the choice on every page load once it is known (not just the first time), so returning visitors who already accepted still get the iframe without needing to click again. Listened once however often asked
+    // The banner announces the choice on every page load so returning visitors get the iframe without clicking; listened only once
     listen() {
         this.unlisten ??= consent.onChange(this.onConsent);
     }
 
-    // Turbo caches the page as it stands, so the revealed play button is put back behind its prompt here rather than left frozen in a snapshot restored before consent is checked again (same reason as flip-card.js)
+    // Turbo snapshots the page, so the play button is hidden behind its prompt again before consent is rechecked (as in flip-card.js)
     disconnect() {
         if (this.hasPlayTarget) {
             this.playTarget.hidden = true;
@@ -89,14 +89,14 @@ export default class extends Controller {
         }
     }
 
-    // Consent is no longer in the way - what happens next depends on whether there is a poster to hand the decision to the visitor with With one, the player waits for a click: it is ~1 MB of third-party JavaScript, and a grid of six of them would otherwise pull all six as they scroll past. Without one, there is nothing to look at but an empty box, so it loads on approach as it always has
+    // With a poster the ~1 MB player waits for a click; without one it loads on approach, as there is nothing to show but an empty box
     onConsentSettled() {
         if (!this.hasPlayTarget) {
             this.scheduleIframe();
             return;
         }
 
-        // The listeners go on (or stay on) while the poster waits for its click, so a withdrawal from the banner takes the button back off screen (see onConsent). Attached here rather than only in connect(): a visitor who had already accepted reaches this straight from connect() without ever having listened, and their withdrawal would otherwise be announced to nobody. addEventListener is given the same bound reference every time, so asking twice attaches once
+        // Listeners stay while the poster awaits a click so a consent withdrawal removes the button; the bound reference attaches them once
         this.listen();
 
         if (this.hasConsentTarget) {
@@ -105,7 +105,7 @@ export default class extends Controller {
         this.playTarget.hidden = false;
     }
 
-    // A withdrawal the banner never announced - its script loaded after the button was revealed, an event missed - leaves this button on screen with no consent behind it, so the click is checked against the current answer rather than against the one that revealed it, and puts the prompt back on screen instead of framing the player
+    // Rechecks consent on click, as an unannounced withdrawal leaves the button shown, and restores the prompt instead of framing
     play() {
         if (consent.isReady() && !consent.isAccepted("content")) {
             this.playTarget.hidden = true;
@@ -120,7 +120,7 @@ export default class extends Controller {
         this.renderIframe();
     }
 
-    // Consent is settled, the player may now be loaded - defers to the first time the figure nears the viewport (see ROOT_MARGIN). A visitor who clicks the placeholder's own "accept" button is looking straight at it, so the observer fires immediately in that case
+    // Consent is settled, so loading waits until the figure nears the viewport (see ROOT_MARGIN), immediately after an "accept" click
     scheduleIframe() {
         this.stopListening();
 
@@ -137,7 +137,7 @@ export default class extends Controller {
         this.observer.observe(this.element);
     }
 
-    // The requested size is carried by the component itself and not by the <iframe> alone: the cover and the player follow each other in the same box, and bounding it once puts both at the same width - a grey box in the video's ratio but as wide as the card shrank at once to the thumbnail as soon as consent was given
+    // Size is carried by the component, not the <iframe> alone, so the cover and the player keep the same width
     applySizing() {
         // Only one side is configured in practice, so the other is derived off the iframe's 300x150 default
         const RATIO = 16 / 9;

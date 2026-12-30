@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
-// Merges what used to be c975L\SiteBundle\Service\FormBotProtection's tests (timing) and c975L\ContactFormBundle\Service\ContactFormService's own rotating-honeypot behavior (not previously unit-tested in isolation)
+// Merges former SiteBundle FormBotProtection timing tests with ContactFormService rotating honeypot behavior, previously untested
 class FormBotProtectionTest extends TestCase
 {
     private function requestWithSession(): Request
@@ -171,8 +171,7 @@ class FormBotProtectionTest extends TestCase
         $this->assertFalse($botProtection->isSuspicious($request, 'test_form', 'test_started_at'));
     }
 
-    // "site-form-delay" isn't seeded when c975l/config-bundle hasn't loaded it yet - falls back to 7s
-    // Nothing in the entry, no delay to enforce: the honeypot is left to answer on its own rather than a delay nobody set
+    // Unloaded "site-form-delay" falls back to 7s; with nothing in the entry no delay is enforced, leaving the honeypot
     public function testIsSuspiciousEnforcesNoDelayWhenTheEntryIsEmpty(): void
     {
         $configService = $this->createStub(ConfigServiceInterface::class);

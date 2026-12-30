@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// go.cam's side of the age gate (see assets/js/age-gate.js and AgeVerification/GoCamProvider): its own avsJsSdkV1.js recoded, which ships with no licence and lists full urls in its permission policy where a browser expects origins
+// go.cam's side of the age gate (see age-gate.js and GoCamProvider), its unlicensed SDK recoded with origins in the permission policy
 export default {
     origin: "https://go.cam",
 

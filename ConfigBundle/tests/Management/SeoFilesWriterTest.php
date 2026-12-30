@@ -60,7 +60,7 @@ class SeoFilesWriterTest extends TestCase
         return $service;
     }
 
-    // The real templates, rendered as the app renders them: what this class produces is the file's own text, which a stubbed renderer would say nothing about. Escaping off reproduces Symfony's default "name" strategy, which disables it for a .txt.twig - html entities in a robots.txt would be read as content
+    // Real templates with escaping off, as Symfony disables it for .txt.twig and entities would be read as content
     private function createEnvironment(): Environment
     {
         $loader = new FilesystemLoader();
@@ -148,7 +148,7 @@ class SeoFilesWriterTest extends TestCase
 
         $robots = $this->read('robots.txt');
         $this->assertStringContainsString('User-agent: perplexitybot', $robots);
-        // The comment's last line, named in full: dropping PerplexityBot leaves twelve engines, so YouBot moves up into the place it held. Asserting its mere absence would prove nothing - unfiltered, it ends a batch(4) line and carries no comma
+        // The comment's last line is named in full, as merely asserting PerplexityBot's absence would prove nothing
         $this->assertStringContainsString('#   meta-externalfetcher, OAI-SearchBot, Perplexity-User, YouBot', $robots);
         $this->assertStringContainsString('Perplexity-User', $robots);
     }
@@ -161,7 +161,7 @@ class SeoFilesWriterTest extends TestCase
         $this->assertStringNotContainsString('Left allowed on purpose', $this->read('robots.txt'));
     }
 
-    // A site out of search engines closes with the one directive that says so, and nothing that describes a site meant to be indexed survives next to it - an "Allow: /" alongside would even reopen it, RFC 9309 settling a tie between two rules of equal length in favour of the least restrictive
+    // A hidden site ends with only the closing rule, as an "Allow: /" would reopen it (RFC 9309 favours the least restrictive)
     public function testRobotsClosesEverythingOnAPrivateSite(): void
     {
         file_put_contents($this->projectDir . '/public/sitemap-index.xml', '<sitemapindex/>');
@@ -186,7 +186,7 @@ class SeoFilesWriterTest extends TestCase
         $this->assertFileDoesNotExist($this->projectDir . '/public/llms.txt');
     }
 
-    // A private site declares the one rule that closes it and nothing else, its extra lines included: they are written inside the "User-agent: *" group, and an "Allow:" typed there would reopen the very site the setting closed
+    // A private site declares only the closing rule, without extra lines, which could reopen it with "Allow:"
     public function testRobotsDropsTheExtraLinesOnAPrivateSite(): void
     {
         $this->createWriter([], ['seo-robots-private' => true, 'seo-robots-extra' => 'Allow: /'])->write();
@@ -194,7 +194,7 @@ class SeoFilesWriterTest extends TestCase
         $this->assertStringNotContainsString('Allow:', $this->read('robots.txt'));
     }
 
-    // Anything the settings don't cover, written as typed - and inside the "User-agent: *" group rather than after the AI crawlers, a blank line closing no group in RFC 9309: appended last, a "Disallow:" typed here would bind to the crawlers already blocked instead of to everyone
+    // Extra lines go inside the "User-agent: *" group, else they would bind to the blocked AI crawlers (RFC 9309)
     public function testRobotsWritesTheExtraLinesInTheCatchAllGroup(): void
     {
         $this->createWriter([], ['seo-robots-extra' => 'Disallow: /search'])->write();
@@ -312,7 +312,7 @@ class SeoFilesWriterTest extends TestCase
         $this->assertFileDoesNotExist($stale);
     }
 
-    // Nothing to say is the default state of a site that has not filled the summary yet: a hand-written llms.txt must be saved rather than removed on the first run, like the two files that are always written
+    // An unfilled summary must not remove a hand-written llms.txt on the first run
     public function testAHandwrittenLlmsIsBackedUpBeforeBeingRemoved(): void
     {
         file_put_contents($this->projectDir . '/public/llms.txt', '# Example');
@@ -355,7 +355,7 @@ class SeoFilesWriterTest extends TestCase
 
         $robots = $this->read('robots.txt');
         $this->assertStringContainsString('Disallow: /private/', $robots);
-        // Directives only, the commented lines naming what is allowed holding the same words: the path above and the one closing the AI crawler group, then the catch-all and GPTBot, nothing the dropped entries left behind
+        // Directives only, since comments use the same words: nothing remains from the dropped entries
         $this->assertSame(2, preg_match_all('/^Disallow:/m', $robots));
         $this->assertSame(2, preg_match_all('/^User-agent:/m', $robots));
     }

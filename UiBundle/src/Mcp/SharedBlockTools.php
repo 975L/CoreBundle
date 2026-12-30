@@ -21,7 +21,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// The shared blocks on the site's MCP endpoint, for an account that edits them on the back office (see SharedBlockCrudController): listed with how many pages show each, read with the texts of their blocks, created under the slug a template places them by, renamed - their slug kept, so every page keeps pointing at them - their blocks composed with the ui_block tools (owner type shared_block)
+// MCP shared blocks for back-office editors: list, read, create, rename keeping the slug; blocks via ui_block tools
 class SharedBlockTools
 {
     public function __construct(

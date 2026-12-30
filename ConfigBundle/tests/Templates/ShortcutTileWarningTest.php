@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// A tile whose current state deserves attention (maintenance on, a bundle's test mode on, registration closed - see ShortcutProviderInterface) is warning-colored, so an admin reads what the site is doing without going through every label. The class the template writes and the rule the stylesheets declare are two files apart, and a class nothing paints leaves every tile looking the same.
+// Tiles needing attention are warning-colored, and a class no stylesheet paints would leave tiles looking alike
 class ShortcutTileWarningTest extends TestCase
 {
     private const array CSS = ['/public/css/management.css', '/public/css/management.min.css'];

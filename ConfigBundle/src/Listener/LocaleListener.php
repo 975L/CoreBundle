@@ -19,8 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
-// The language a request is answered in when the site declares more than one (see SiteLocales): the visitor's choice kept in session, then what their browser asks for
-// Priority 20, above Symfony's LocaleAwareListener (15) which hands the locale to the translator, and below RouterListener (32) so the route guard below still sees its attribute
+// Request language from session then browser, priority 20 between LocaleAwareListener (15) and RouterListener (32)
 #[AsEventListener(event: 'kernel.request', priority: 20)]
 #[AsEventListener(event: 'kernel.response', method: 'dropAskedLanguage')]
 class LocaleListener
@@ -28,7 +27,7 @@ class LocaleListener
     // Where the chosen language is kept, and where Symfony looks for it on its own
     public const string SESSION_KEY = '_locale';
 
-    // The back office keeps a choice of its own, under a key of its own: reading the site in English is a choice about the content, not about the screens an editor works on, and one key for both had the whole back office change language behind them the moment they clicked a flag on the front
+    // Back office keeps its own language key, so front flag clicks do not change editors' screens
     public const string SESSION_KEY_MANAGEMENT = '_locale_management';
 
     public function __construct(
@@ -47,7 +46,7 @@ class LocaleListener
         $locales = $this->siteLocales->all();
         $sessionKey = $this->sessionKey($request);
 
-        // A route carrying its own "_locale" has already said which language it serves, and that beats both the session and the browser - unless another one was just picked from the menu, which moves the visitor to that same route in the language asked
+        // A route's own "_locale" beats session and browser, unless the menu just picked another
         if (null !== $request->attributes->get('_locale')) {
             $redirect = $this->redirectToAskedLanguage($request, $locales, $sessionKey);
             if (null !== $redirect) {
@@ -78,7 +77,7 @@ class LocaleListener
             : $request->getPreferredLanguage($locales));
     }
 
-    // A front page answered after a language was picked from the menu moves to its own url without "?_locale=xx", the choice being kept in session by now: a controller already sending the visitor on to "/xx/..." is left alone, as is the back office whose EasyAdmin urls are none of the visitor's business, and a visitor with no session keeps the query rather than lose the choice
+    // Drops "?_locale=xx" after a menu pick, except back office, already redirected and sessionless visitors
     public function dropAskedLanguage(ResponseEvent $event): void
     {
         $request = $event->getRequest();
@@ -101,7 +100,7 @@ class LocaleListener
         $event->setResponse(new RedirectResponse($request->getBaseUrl() . $request->getPathInfo() . ('' === $queryString ? '' : '?' . $queryString)));
     }
 
-    // The same route in the language picked from the menu ("?_locale=xx"), for a route whose own path says its language - "/fr/preview/abc" - which the menu's single form cannot link to one by one. The language already read moves too, to the url without the query, so the choice is kept whichever entry the form was sent to. A localised twin is left out, its menu linking to the bare url that LocalizedRouteNegotiator moves on, and a language the route does not accept leaves the visitor where they are
+    // Moves to the same route in the picked language for routes with locale paths, localised twins excluded
     /** @param list<string> $locales */
     private function redirectToAskedLanguage(Request $request, array $locales, string $sessionKey): ?RedirectResponse
     {

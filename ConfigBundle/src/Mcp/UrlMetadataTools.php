@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\UrlMetadataRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The url descriptions on the site's MCP endpoint, as their back office screen allows an editor (see UrlMetadataCrudController): listed, their title and description written, the paths coming from the bundles and the share image left to a human - written through the ORM, so the cached descriptions are emptied as on the back office
+// Url descriptions over MCP as an editor may: list and write title and description, not paths or share image, via the ORM so the cache is emptied
 class UrlMetadataTools
 {
     // Descriptions a list gives by default

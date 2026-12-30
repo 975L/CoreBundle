@@ -148,7 +148,7 @@ class ScaffoldDifferTest extends TestCase
         $this->assertStringNotContainsString('mine', (string) $result['files'][0]['upstream']);
     }
 
-    // A hunk carried over by hand must stop coming back, the same warning surviving the answer being what turns this into noise again - the line is looked for wherever it landed, a customized file rarely having room for it at the same place
+    // A hand-carried hunk must stop coming back, the line being looked for wherever it landed
     public function testAnAdditionAlreadyCarriedOverByHandIsNoLongerReported(): void
     {
         $this->addScaffoldFile('src/Foo.php', "delivered\nadded upstream\nadded too\n");

@@ -38,6 +38,10 @@ this one doesn't install:
 
   <info>php %command.full_name% --file=values.json --if-empty --ignore-unknown</info>
 
+Asks for the value without showing it, for a secret to stay out of the shell history:
+
+  <info>php %command.full_name% site-api-key</info>
+
 An empty value is always skipped, so an incomplete file never blanks out a live setting.
 Sensitive entries are encrypted with C975L_VAULT_KEY, exactly as the back-office does.
 TXT)]
@@ -57,7 +61,7 @@ class ConfigSetCommand extends Command
     {
         $this
             ->addArgument('slug', InputArgument::OPTIONAL, 'Slug of the config entry to set (e.g. site-name)')
-            ->addArgument('value', InputArgument::OPTIONAL, 'Value to store')
+            ->addArgument('value', InputArgument::OPTIONAL, 'Value to store, asked hidden when omitted')
             ->addOption('file', null, InputOption::VALUE_REQUIRED, 'JSON file holding a {"slug": "value"} object, to set several entries at once')
             ->addOption('if-empty', null, InputOption::VALUE_NONE, 'Only fill entries whose value is still empty, never overwrite an existing one')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what would be changed without writing anything')
@@ -70,7 +74,7 @@ class ConfigSetCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         try {
-            $values = $this->collectValues($input);
+            $values = $this->collectValues($input, $io);
         } catch (\InvalidArgumentException $e) {
             $io->error($e->getMessage());
 
@@ -171,7 +175,7 @@ class ConfigSetCommand extends Command
     }
 
     // Returns the slug => value pairs to apply, either from the arguments or from the JSON file
-    private function collectValues(InputInterface $input): array
+    private function collectValues(InputInterface $input, SymfonyStyle $io): array
     {
         $slug = $input->getArgument('slug');
         $file = $input->getOption('file');
@@ -181,11 +185,12 @@ class ConfigSetCommand extends Command
         }
 
         if (null !== $slug) {
-            if (null === $input->getArgument('value')) {
+            $value = $input->getArgument('value') ?? ($input->isInteractive() ? $io->askHidden('Value of ' . $slug . ' (not shown)') : null);
+            if (null === $value) {
                 throw new \InvalidArgumentException('A value is required when a slug is given.');
             }
 
-            return [$slug => $input->getArgument('value')];
+            return [$slug => $value];
         }
 
         if (null === $file) {
@@ -264,7 +269,7 @@ class ConfigSetCommand extends Command
         };
     }
 
-    // The entity's own rules (a safe url on the url-* entries, a theme color, valid JSON), the ones the back-office form applies, run on a copy holding the value. The value's violations only: UniqueEntity on the slug always fails on a copy, the original holding it
+    // Applies the entity's own rules to a copy, ignoring UniqueEntity on slug which always fails there
     private function validateEntity(Config $config, string $value): ?string
     {
         foreach ($this->validator->validate((clone $config)->setValue($value)) as $violation) {

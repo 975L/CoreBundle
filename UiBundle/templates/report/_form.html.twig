@@ -1,4 +1,4 @@
-{# The report form on its own, rendered inside report/new.html.twig and served alone to the fold under the thing reported (see ReportController::new()); its fields, button and notes those of the seeded "report" Form #}
+{# Report form used by report/new.html.twig and served alone to the fold (ReportController::new()) #}
 {% trans_default_domain 'ui' %}
 {% if target.where is not null %}
     <p class="text text-muted">{{ 'label.report_form_where'|trans({'%where%': target.where}) }}</p>

@@ -30,7 +30,7 @@ use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
 use Symfony\Component\Messenger\Worker;
 use Symfony\Component\Mime\Email;
 
-// Reads/purges/retries the Doctrine Messenger failure transport ("messenger_messages" table, queue_name = 'failed'), used by MessengerCleanupCommand, MessengerAlertProvider and MessengerFailedController so the logic to decode a failed Envelope lives in one place
+// Reads, purges and retries the Messenger failure transport, so decoding a failed Envelope lives in one place
 class MessengerFailedMessageService
 {
     // Exception message keywords indicating the failure is caused by the recipient's own reputation (spammer domain on a denylist, ...) rather than an issue worth an admin's attention
@@ -50,7 +50,7 @@ class MessengerFailedMessageService
 
     public function __construct(
         private readonly Connection $connection,
-        // Wired to "messenger.transport.failed" in services.yaml, the "failed" transport name assumed by the raw SQL below, per the Symfony Messenger recipe default (framework.messenger.failure_transport: failed) - null when the app declares no failure transport, see retry()
+        // Wired to "messenger.transport.failed", the recipe's default "failed" name assumed by the raw SQL; null if none is declared
         private readonly (ReceiverInterface & ListableReceiverInterface) | null $failureReceiver,
         private readonly MessageBusInterface $messageBus,
         // Named in services.yaml: the autowiring alias of this type is deprecated since Symfony 8.2, and ScopedEventDispatcher needs the listener introspection it carries
@@ -61,7 +61,7 @@ class MessengerFailedMessageService
     // Returns every failed message, most recent first, decoded into a readable array
     public function findAll(): array
     {
-        // The Doctrine transport only creates messenger_messages on its first message, and the dashboard alert queries it on every render - a fresh install has nothing failed to report rather than a broken back-office
+        // messenger_messages is created on the first message, so a fresh install reports nothing failed instead of breaking the dashboard
         try {
             $rows = $this->connection->fetchAllAssociative(
                 "SELECT id, body, created_at FROM messenger_messages WHERE queue_name = 'failed' ORDER BY created_at DESC"
@@ -76,7 +76,7 @@ class MessengerFailedMessageService
     // Counts failed messages not classified as minor (spam-related)
     public function countImportant(): int
     {
-        // Classifying a message needs its envelope decoded, but the dashboard alert asks for this count on every render: an install with nothing failed - the normal one - answers on a COUNT alone, without fetching and unserializing a single body
+        // The dashboard alert counts on every render, so with nothing failed a COUNT answers without unserializing any body
         if (0 === $this->countRows()) {
             return 0;
         }
@@ -139,7 +139,7 @@ class MessengerFailedMessageService
         );
     }
 
-    // Replays a single failed message through the real message bus (same handler, same routing as a fresh dispatch), exactly like "messenger:failed:retry" does for one id. On success the message leaves the failure transport; on failure it is re-queued there by Symfony's own retry-strategy listener, and the new error is returned so the caller can display it
+    // Replays one failed message on the real bus like "messenger:failed:retry"; on failure it is re-queued and the error returned
     public function retry(int $id): array
     {
         // Replaying needs the transport itself, unlike listing or deleting - an app without a failure transport reports the message as gone rather than fataling
@@ -204,7 +204,7 @@ class MessengerFailedMessageService
 
         return [
             'id' => (int) $row['id'],
-            // The Doctrine transport writes created_at from new \DateTimeImmutable('UTC') into a timezone-less DATETIME column, so the stored string has to be read back as UTC - reading it in the app's timezone would shift every date and, worse, make a fresh failure look older than the last-alert marker in MessengerCleanupCommand
+            // created_at is stored as UTC without timezone, so it is read back as UTC, else fresh failures look older than the last-alert marker
             'createdAt' => new \DateTimeImmutable($row['created_at'], new \DateTimeZone('UTC')),
             'from' => $details['from'],
             'to' => $details['to'],
@@ -219,11 +219,10 @@ class MessengerFailedMessageService
         ];
     }
 
-    // The stored envelope, plus the reason it couldn't be read when that's what happened
-    // @return array{0: mixed, 1: ?string}
+    // The stored envelope, plus the reason it couldn't be read when that's what happened @return array{0: mixed, 1: ?string}
     private function unserializeBody(string $body): array
     {
-        // Symfony's default transport serializer (PhpSerializer) stores serialize($envelope) wrapped in addslashes(), with a base64 fallback for non-UTF8-safe payloads (see PhpSerializer::encode()/decode()); this mirrors that exact pre-processing so the raw SQL body can be unserialized the same way the transport itself would read it
+        // Mirrors PhpSerializer's addslashes() and base64 fallback so the raw SQL body unserializes as the transport would read it
         if (!str_ends_with($body, '}')) {
             $body = base64_decode($body);
         }

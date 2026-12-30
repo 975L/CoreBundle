@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Ai;
 use c975L\UiBundle\Contract\AiProviderInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// OpenAI's chat completions, and any API compatible with it (see EuriaProvider), called on the base URI the feature's entry carries. The ceiling goes as "max_completion_tokens", which OpenAI's reasoning models take where they refuse "max_tokens" (see ceilingParameter()); a feature with long answers (a translation) asks for a wide one
+// OpenAI-compatible chat completions on the feature's base URI, using "max_completion_tokens" as reasoning models require
 class OpenAiProvider implements AiProviderInterface
 {
     public function __construct(
@@ -60,7 +60,7 @@ class OpenAiProvider implements AiProviderInterface
         ];
     }
 
-    // The least a reasoning model thinks before it answers, its hidden reasoning counting against the ceiling: "minimal" for gpt-5, "none" for gpt-5.1 and later, "low" for the o series, null for a model that does not reason
+    // Minimal reasoning effort per model, hidden reasoning counting against the ceiling, null for non-reasoning models
     protected function lowestReasoningEffort(string $model): ?string
     {
         return match (true) {

@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Twig;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFunction;
 
-// Reading app.flashes starts the session and carries no guard of its own, so a first-time anonymous visitor would otherwise pay a connection to the session store for a bag that is always empty - see CookieNonceGenerator for what that cost on every request
+// Reading app.flashes starts the session unguarded, making anonymous first visits pay a session store connection for an empty bag (see CookieNonceGenerator)
 class FlashExtension
 {
     public function __construct(

@@ -20,7 +20,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The two components a page reading in one language whatever language the visitor arrived in hands a "locale": their own words then follow the text, not the visitor. Left out, the visitor's own is what they speak, which is a null handed to trans() and never an empty string - an empty locale reaches the translator as a locale of its own
+// These components take a "locale" so their words follow the text; omitted means null to trans(), never an empty string
 class ComponentLocaleTest extends TestCase
 {
     public function testTheFoldSpeaksTheLanguageItIsGiven(): void

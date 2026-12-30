@@ -18,11 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Hands this site's status report to whoever holds its key, so a console can ask rather than wait.
-//
-// A site that pushes can only ever say what was true when it last spoke, and cannot say it is down - the receiver has to infer that from a silence, which takes days to become certain and reads as stale data in the meantime. Asked instead, the answer is true at the moment it is read, and no answer at all is itself the answer. Nothing is sent on its own anymore: this route is the whole of what leaves the site.
-//
-// Read-only and side-effect free, StatusReportBuilder being built that way - it can be asked as often as wanted, and asking it twice costs twice nothing.
+// Read-only status report for the key holder, pulled on demand so silence means down, nothing pushed
 class StatusController extends AbstractController
 {
     // Kept here for the consoles that read it off this class (see StatusKeyGuard, which now owns it)
@@ -45,7 +41,7 @@ class StatusController extends AbstractController
 
         $response = new JsonResponse($this->statusReportBuilder->build());
 
-        // The body depends on a header, so a shared cache holding it would serve one caller's report to the next. Kept out of every store rather than varying on the key, which would put a secret in a cache index
+        // Never cached since the body depends on a header, and varying on the key would put a secret in cache indexes
         $response->setPrivate();
         $response->headers->addCacheControlDirective('no-store');
 

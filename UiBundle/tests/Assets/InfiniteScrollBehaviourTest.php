@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/infinite-scroll.js with the next page answered from the scenario itself, so what is checked is what the controller does with it
-// A listing that grows on scroll fails in ways nobody reports: the same page appended twice, a listing that stops growing halfway, a "next" link left pointing at a url resolved against the wrong page. None of it throws, and the visitor simply stops finding things
+// infinite-scroll.js with next pages served by the scenario, since duplicated pages or a stalled listing throw nothing and go unreported
 #[Group('browser')]
 class InfiniteScrollBehaviourTest extends JsCase
 {

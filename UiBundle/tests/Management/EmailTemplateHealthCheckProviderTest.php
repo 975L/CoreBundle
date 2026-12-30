@@ -19,16 +19,10 @@ use c975L\UiBundle\Registry\EmailTemplateProviderRegistry;
 use c975L\UiBundle\Repository\EmailTemplateRepository;
 use PHPUnit\Framework\TestCase;
 
-/**
- * What a site is unable to send, said out loud.
- *
- * The whole point of this check is that the failure it looks for is silent: renderNamed() hands back null, the
- * caller returns without a word, and nothing anywhere says the password reset never left. Seeding happens at
- * install, so a bundle that gains an e-mail after a site was built never reaches it on its own.
- */
+// Reports unsendable emails: renderNamed() returns null silently, and templates added by bundles after install are never seeded
 class EmailTemplateHealthCheckProviderTest extends TestCase
 {
-    // The gap this exists for: declared by a bundle, absent from the site. The email still leaves - EmailTemplateRenderer falls back on that same declaration - so what is reported is that nobody can edit its wording, not that nothing is sent
+    // Declared by a bundle but absent from the site: the email still sends from the declaration, only its wording is not editable
     public function testATemplateTheSiteHasNoRowForIsAWarning(): void
     {
         $results = $this->provider(['password_reset'], [])->runChecks();

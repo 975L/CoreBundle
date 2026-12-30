@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Opens the site search dialog (components/AiSearch/Dialog.html.twig) from anything marked data-ai-search-open, or on Ctrl/Cmd+K - listening on the document, the magnifier sitting in a navbar far from the dialog's own element
+// Opens the site search dialog from data-ai-search-open or Ctrl/Cmd+K, listening on document as the trigger is far away
 export default class extends Controller {
     openFrom(event) {
         const trigger = event.target.closest("[data-ai-search-open]");
@@ -17,7 +17,7 @@ export default class extends Controller {
         }
     }
 
-    // The shortcut every documentation search answers, left alone while the dialog is already open - Chrome's autofill fires a plain Event named "keydown" that Stimulus lets through its key filter, hence the KeyboardEvent check
+    // Ignored while the dialog is open; checks KeyboardEvent since Chrome autofill fires a plain "keydown" that passes Stimulus's filter
     shortcut(event) {
         if (!(event instanceof KeyboardEvent)) {
             return;

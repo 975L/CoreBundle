@@ -25,7 +25,7 @@ use c975L\UiBundle\Service\LegalModelRenderer;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The legal documents of the site (legal_model blocks) customized section by section as on their screen (see LegalModelController), through the same LegalModelCustomizer: the bundle's wording kept live, only what is hidden, rewritten, moved or added stored, for the editor's role
+// MCP legal models customized per section through LegalModelCustomizer, storing only changes, for the editor role
 class LegalModelTools
 {
     public function __construct(

@@ -43,7 +43,7 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Builds a plain Symfony form from a c975L\UiBundle\Entity\Form's FormField collection - one input per field, keyed by FormField::getName(), unmapped to any entity (see FormController, which hands the submitted array straight to FormActionRegistry). Also adds the same protections every c975L bundle's own public forms already share: honeypot, captcha (site-wide config, same keys contact/register/reset already read - see CaptchaType), receive-copy (per-Form, see Form::$actionConfig's "offerReceiveCopy") - all three switched off by the "protections" option for a calculator given no action, which submits nothing
+// Builds a Symfony form from FormField rows, unmapped, with honeypot, captcha and receive-copy unless "protections" is off
 class FormSubmissionType extends AbstractType
 {
     public function __construct(
@@ -58,7 +58,7 @@ class FormSubmissionType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // A calculator given no action posts nothing (see Form::isCalculator()), so it gets none of the three: a honeypot to trap a submission that never happens, a captcha to score a visitor who only moved a slider, and an acknowledgement box with no email to answer
+        // A calculator without action posts nothing, so needs no honeypot, captcha or acknowledgement box
         if ($options['protections']) {
             $this->botProtection->addHoneypotField($builder, $this->requestStack->getCurrentRequest());
         }
@@ -71,7 +71,7 @@ class FormSubmissionType extends AbstractType
         }
 
         if ($options['offerReceiveCopy'] && $options['protections']) {
-            // Mapped, unlike the captcha box below: this one is the only protection field whose answer an action has to read back, and FormController hands the action nothing but the form's own data - an unmapped child never appears there, so the copy was silently never sent
+            // Mapped, unlike captcha, since actions only get form data and the copy was silently never sent
             $builder->add('receiveCopy', CheckboxType::class, [
                 'label' => 'label.receive_copy',
                 'required' => false,
@@ -100,7 +100,7 @@ class FormSubmissionType extends AbstractType
 
         $this->applyTypeOptions($fieldOptions, $field, $prefilled);
 
-        // RepeatedType wraps two sub-fields (its own "first_options"/"second_options"), it doesn't take the same flat options as every other field type. A repeated password field always means "set a new password" (unlike a plain TYPE_PASSWORD field, which could be re-entering an existing one) - PasswordPolicy enforces the same rule ChangePasswordFormType does
+        // RepeatedType takes "first_options"/"second_options", and always sets a new password, so PasswordPolicy applies
         if (FormField::TYPE_PASSWORD_REPEATED === $field->getType()) {
             $builder->add($field->getName(), RepeatedType::class, [
                 'type' => PasswordType::class,
@@ -160,8 +160,7 @@ class FormSubmissionType extends AbstractType
         return [new Range(min: $field->getMinValue(), max: $field->getMaxValue())];
     }
 
-    // What every field is given whatever its type: its label, whether it must be answered, and the attributes of its input
-    // "translation_domain" false: a field's label is text the admin typed directly (see FormFieldType), not a translation key. When the field carries a "url" (e.g. a CGU checkbox pointing at the real terms-of-use page), the label is built as escaped HTML instead so a real <a> can be appended - see buildLabel()
+    // Common options; "translation_domain" false as labels are admin text, and a "url" makes the label escaped HTML with a link
     private function fieldOptions(FormField $field, bool $required, bool $prefilled, array $constraints): array
     {
         return [
@@ -170,12 +169,11 @@ class FormSubmissionType extends AbstractType
             'translation_domain' => false,
             'required' => $required,
             'constraints' => $constraints,
-            // "readonly", not "disabled", so a prefilled field is still submitted
-            // "new-password" stops a password manager autofilling this as a login form
+            // "readonly", not "disabled", so a prefilled field is still submitted "new-password" stops a password manager autofilling this as a login form
             'attr' => array_filter([
                 'placeholder' => $this->formTranslator->getPlaceholder($field),
                 'readonly' => $prefilled ?: null,
-                // A control a formula reads is never restored by the browser on reload (Firefox does, silently): the page then shows its defaults or what its address carries, and the results printed for them - name and email keep their autofill. A checkbox is left out, HTML allowing no "autocomplete" on it: one Firefox restores is caught by calculator.js, which asks the results again
+                // Disables browser autofill restore on formula inputs, except checkboxes, which calculator.js catches instead
                 'autocomplete' => FormField::TYPE_PASSWORD === $field->getType() ? 'new-password' : ($field->isNumeric() && FormField::TYPE_CHECKBOX !== $field->getType() ? 'off' : null),
                 'rows' => FormField::TYPE_TEXTAREA === $field->getType() ? 10 : null,
             ]),
@@ -227,7 +225,7 @@ class FormSubmissionType extends AbstractType
             'step' => $field->getStepValue(),
         ], static fn (?float $bound): bool => null !== $bound);
 
-        // A real "type=number", not NumberType's default localised text input: a decimal typed on a fr site reaches the calculator as "8.2" rather than "8,2", and the min/max/step above stop being inert on what was a text input. Never for TYPE_RANGE, whose parent TextType declares no "html5" option. A "type=number" left without a step takes the browser's default of 1, which refuses a decimal
+        // Real "type=number" so decimals arrive as "8.2" and min/max/step apply; not for TYPE_RANGE, and no step would refuse decimals
         if (FormField::TYPE_NUMBER === $field->getType()) {
             $fieldOptions['html5'] = true;
             $fieldOptions['attr']['step'] ??= 'any';
@@ -249,7 +247,7 @@ class FormSubmissionType extends AbstractType
         }
     }
 
-    // A default value is stored as a plain string, which only some types' transformer takes as is: a date wants a \DateTimeInterface and a number a numeric string, and both throw on render rather than on submit - setData() lets a TransformationFailedException through where submit() catches it, so an admin's stray default would 500 the public page
+    // Converts string defaults per type, since setData() would let a TransformationFailedException 500 the public page
     private function acceptsDefaultValue(FormField $field, ?string $default): bool
     {
         return match ($field->getType()) {
@@ -259,7 +257,7 @@ class FormSubmissionType extends AbstractType
         };
     }
 
-    // Plain admin-typed text by default; with a "url" set, the words the admin put in brackets become the link ("I accept the [terms of use]"), else a translated "(label.field_url_link)" <a> is appended - all escaped, the rest of the label never a link so clicking it still toggles a checkbox field as expected
+    // Bracketed words become the link to "url", else a translated link is appended, all escaped so the label still toggles
     private function buildLabel(FormField $field): string
     {
         // Followed by the field's price when it has one, which then also sits inside the escaped text of a label carrying a link

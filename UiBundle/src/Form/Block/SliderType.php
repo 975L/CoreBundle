@@ -68,7 +68,7 @@ class SliderType extends AbstractBlockType
                     $data = [];
                 }
 
-                // Defaults for a brand new slider only - setting these via the field's own "data" option instead would force this value on every render, silently discarding the saved value of an existing slider (Symfony's "data" option always overrides the underlying model data)
+                // Defaults for new sliders only, since Symfony's "data" option would overwrite saved values on every render
                 if (!isset($data['id']) || '' === $data['id']) {
                     $data['id'] = BlockIdGenerator::generate('slider');
                 }

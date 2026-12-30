@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Bundle\SecurityBundle\Security;
 
-// Merges the essential actions contributed by every EssentialActionProvider (ConfigBundle's own core actions, plus any bundle satellite adding its own), sorted by "order" - a deliberate sequence, not the alphabetical merge MenuBuilder/AlertBuilder use
+// Merges EssentialActionProvider actions sorted by "order", a deliberate sequence
 class EssentialActionBuilder
 {
     public function __construct(

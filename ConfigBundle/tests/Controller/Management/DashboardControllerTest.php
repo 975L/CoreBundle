@@ -68,7 +68,7 @@ class DashboardControllerTest extends TestCase
         $stylesheetManagementRegistry = $this->createStub(StylesheetManagementRegistry::class);
         $stylesheetManagementRegistry->method('all')->willReturn($managementStylesheets);
 
-        // Both bars are always set: configureMenuItems() passes the editor one straight to setPermission(), which rejects null, and index() reads them both. The contributor one completes the ladder the user menu offers
+        // Both bars are always set, as setPermission() rejects null; the contributor one completes the user menu's ladder
         $configs += ['site-role-admin' => 'ROLE_ADMIN', 'site-role-editor' => 'ROLE_EDITOR', 'site-role-contributor' => 'ROLE_CONTRIBUTOR'];
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturnCallback(fn (string $key) => $configs[$key] ?? null);
@@ -215,7 +215,7 @@ class DashboardControllerTest extends TestCase
         $this->assertTrue(DashboardController::isManagementPath('/management/config'));
     }
 
-    // The frontier the constant alone does not draw: a front route starting with the same string is no part of the back office, and would otherwise answer in its language and stay served while the site is down
+    // A front route starting with the same string is not back office, else it would use its language and stay up in maintenance
     public function testAFrontRouteMerelyStartingWithTheSameStringIsNotOne(): void
     {
         $this->assertFalse(DashboardController::isManagementPath('/management-de-projet'));
@@ -270,8 +270,7 @@ class DashboardControllerTest extends TestCase
         return null;
     }
 
-    // In dev, each bundle-contributed management stylesheet is added separately, for instant reload on every CSS edit
-    // The dashboard opens to anyone standing on the back-office floor, its blocks answering for what they may see - and the floor is a voter attribute, not one named bar: no role_hierarchy is shipped, so an account holding only the admin one passes no site-role-editor gate (see BackOfficeAccessVoter)
+    // Management CSS added separately in dev for reload; the dashboard opens at the voter floor, as ROLE_ADMIN alone fails the editor gate
     public function testIndexOpensToAnyoneOnTheBackOfficeFloor(): void
     {
         $this->assertSame(200, $this->renderIndexFor([BackOfficeAccessVoter::ACCESS])['status']);
@@ -386,7 +385,7 @@ class DashboardControllerTest extends TestCase
         $this->assertEmpty(preg_grep('#^bundles/c975lconfig#', $cssPaths));
     }
 
-    // /bundles/build/ is served "immutable" for a year by the sites' .htaccess and the compiled file is written outside any asset-manifest build step - without its mtime on the url, an admin's browser keeps the stylesheet it first loaded whatever ships afterwards
+    // /bundles/build/ is served immutable for a year and compiled outside the asset manifest, so the url carries the mtime
     public function testCompiledAdminStylesheetCarriesItsOwnMtimeAsCacheBuster(): void
     {
         $projectDir = $this->createProjectDir(['bundles/build/admin.css']);
@@ -421,7 +420,7 @@ class DashboardControllerTest extends TestCase
         $this->assertContains('https://cdn.example.com/cookieconsent.min.css', $cssPaths);
     }
 
-    // The guided-project panel has to survive the page loads a project walks the user through, so its mount element goes into the body of every admin page rather than into the dashboard template alone - EasyAdmin renders these on all of them, which spares an override of its layout
+    // The guided project mount goes on every admin page to survive page loads, avoiding a layout override
     public function testConfigureAssetsMountsTheGuidedProjectPanelOnEveryAdminPage(): void
     {
         $controller = $this->createController(true, [], [], '<div data-controller="guided-project"></div>');
@@ -455,8 +454,7 @@ class DashboardControllerTest extends TestCase
         $this->assertSame('/assets/images/logo.svg?digest', $this->getMadeByLogoSrc($controller));
     }
 
-    // A config still holding the absolute URL used before must keep working
-    // The sidebar credit follows the same wording config as the footer one: a site only running the system is "Powered by", not "Made by"
+    // A config still holding an absolute URL keeps working; the sidebar credit follows the footer wording ("Powered by" or "Made by")
     public function testMadeByMenuItemFollowsTheWordingConfig(): void
     {
         $configs = [

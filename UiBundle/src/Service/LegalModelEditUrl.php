@@ -14,9 +14,7 @@ use c975L\UiBundle\Controller\Management\LegalModelController;
 use c975L\UiBundle\Entity\Block;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// A legal_model block's row in its owner's form only holds the model it points at: what an editor reaching it from the document itself means to change is its wording, which lives on its own customization screen (see LegalModelController). Every BlockEditUrlProviderInterface implementation asks this before falling back on BlockFocusUrl, so the "Edit this block" button behaves the same whatever entity carries the document.
-//
-// Null for anything else, including a block whose model isn't one of ours - that one would 404 on the customization screen, so its owner's own form stays the right place to fix it.
+// "Edit this block" on a legal model opens its customization screen, null for others or unknown models
 class LegalModelEditUrl
 {
     public static function build(UrlGeneratorInterface $urlGenerator, LegalModelCatalog $catalog, Block $block): ?string

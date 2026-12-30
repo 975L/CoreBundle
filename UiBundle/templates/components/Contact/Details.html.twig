@@ -1,4 +1,4 @@
-{# Static usage: <twig:c975LUi:Contact:Details [schemaType=""] [name=""] [description=""] [imageUrl=""] [addressStreetAddress=""] [addressComplement=""] [addressPostalCode=""] [addressLocality=""] [addressRegion=""] [addressCountryName=""] [addressCountryCode=""] [telephone=""] [mobile=""] [email=""] [url=""] [hours=[]] [priceRange=""] [mapUrl=""] [googleMapsLink="false"] [latitude=""] [longitude=""] [id=""]/> #}
+{# Usage: <twig:c975LUi:Contact:Details [name] [address*] [telephone] [email] [url] [hours] [mapUrl] [latitude] [longitude] [id]/> #}
 {# Dynamic usage (Block system): see templates/blocks/ContactDetails.html.twig #}
 {% trans_default_domain 'ui' %}
 
@@ -95,7 +95,7 @@
         </div>
     {% endif %}
 
-    {# Resolved once, so the button and the graph's "hasMap" below never point at two different places. A url typed by hand wins: a business with a listing of its own on a map service has an address worth more than a search built from its street #}
+    {# Map url resolved once so button and "hasMap" match, a hand-typed url winning over a street search #}
     {% set mapUrl = mapUrl|default('') ?: (googleMapsLink|default(false)|to_bool ? map_place_url({
         addressStreetAddress: addressStreetAddress|default(''),
         addressPostalCode: addressPostalCode|default(''),

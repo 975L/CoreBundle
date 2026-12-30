@@ -18,7 +18,7 @@ export function load(tag, attributes) {
     });
 }
 
-// Each map provider's browser side, by the slug its PHP provider answers (see MapProviderInterface): draw(controller) builds the map over the controller's canvas and points and answers it, blocks(uri) tells a Content-Security-Policy violation of its own
+// Each provider's browser side by slug: draw(controller) builds the map, blocks(uri) recognizes its CSP violations
 const DRIVERS = {
     leaflet: () => import("./map-leaflet.js"),
     openfreemap: () => import("./map-openfreemap.js"),
@@ -37,7 +37,7 @@ const ROOT_MARGIN = "200px";
 // The side of a marker, shared by the pin sass/_map.scss draws and by an image a point names itself, so the two sorts sit at the same size on one map
 export const PIN_SIZE = 24;
 
-// Draws the places a "map" block holds with the provider the site named in "ui-map-provider" (see MapProviderInterface and Twig's ui_map_settings()), its driver doing the drawing. Nothing here is required for the block to hold: the list of places is rendered server-side and stays on screen under the map, which is also the only version of it a screen reader and a keyboard can work through - unless the map was drawn and the block offered a picker to find a marker through, which is this controller's to reveal in the list's place (see offerPicker)
+// Draws "map" places with the "ui-map-provider" driver; the server-rendered list stays unless a marker picker replaces it
 export default class extends Controller {
     static targets = ["canvas", "list", "consent", "diagnostic", "select"];
     static values = {
@@ -54,7 +54,7 @@ export default class extends Controller {
     connect() {
         this.onConsent = this.onConsent.bind(this);
 
-        // A policy refusing the provider's host blocks the fetch and says so nowhere a script can read afterwards: this event is the only account of it, and it is listened for from the start because the load may begin as soon as the box is scrolled to
+        // CSP refusals surface only through this event, listened from the start as loading may begin on scroll
         this.refused = [];
         this.onViolation = this.onViolation.bind(this);
         document.addEventListener("securitypolicyviolation", this.onViolation);
@@ -95,7 +95,7 @@ export default class extends Controller {
         this.map = null;
     }
 
-    // The room the map will take, taken before the library is asked for: revealed at the end of the load, the canvas and the dropped list reflowed the page under its reader - given back by restore() only if the library never arrives
+    // Reserves the map's room before loading to avoid reflow, given back by restore() only if the library fails
     reserve() {
         this.canvasTarget.hidden = false;
         this.offerPicker();
@@ -113,7 +113,7 @@ export default class extends Controller {
         this.listTarget.hidden = false;
     }
 
-    // The places, handed to the browser's own picker instead of written out one under the other - dozens of them are a page of their own, and a name is reached there by typing its first letters. Never offered server-side: the picker points at a marker, so a visitor whose JavaScript never ran keeps the written-out list whole
+    // Places go into the browser's picker when numerous, never server-side, so no-JS visitors keep the full list
     offerPicker() {
         if (!this.hasSelectTarget) {
             return;
@@ -217,7 +217,7 @@ export default class extends Controller {
         return libraries[this.providerValue];
     }
 
-    // A failure of any kind gives the room back and puts the list of places on screen. The canvas is already visible when the library gets it (see reserve): every provider reads its size as it builds, and a display:none box paints a grey grid
+    // Any failure restores the list; the canvas is visible before loading since providers read its size and display:none paints grey
     async draw() {
         try {
             const driver = await this.driver();
@@ -236,8 +236,7 @@ export default class extends Controller {
         this.refused.push({ uri: event.blockedURI, directive: event.effectiveDirective || event.violatedDirective });
     }
 
-    // Why the map is not there, in place, for whoever may do something about it - a visitor is shown the list of places and told nothing about a setting they cannot change
-    // Only what stopped the library from loading at all: a map that draws over a policy refusing its tiles is a grey grid nothing here can see, and that one is the health check's to raise (see MapCspHealthCheckProvider)
+    // Explains a missing library only to those who can fix it; refused tiles are raised by MapCspHealthCheckProvider
     async explain() {
         // The violation is queued rather than raised in front of the failing load, so it is read a tick later
         await new Promise((resolve) => setTimeout(resolve, 0));

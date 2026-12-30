@@ -30,7 +30,7 @@ class RedirectImportProvider implements ImportProviderInterface
         return self::KIND === $kind;
     }
 
-    // Nothing validates what is persisted here, and a non-gone row without a destination is unusable: RedirectSubscriber would have to skip it on every request anyway (see its own guard), so it is not imported in the first place
+    // Skips non-gone rows without destination, which RedirectSubscriber would ignore anyway
     private function isUsable(array $item): bool
     {
         if ($item['gone'] ?? false) {

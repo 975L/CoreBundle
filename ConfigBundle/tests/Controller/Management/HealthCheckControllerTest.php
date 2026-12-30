@@ -228,7 +228,7 @@ class HealthCheckControllerTest extends TestCase
         $controller->index();
     }
 
-    // The backup rows land here every few hours on a scheduler of their own, and would keep the page's date fresh long after the health-check one had stopped running - the very failure that date is here to make visible
+    // Frequent backup rows would keep the page date fresh after health checks stopped, the failure the date exists to show
     public function testIndexIgnoresTheBackupRowsWhenDatingTheLastCheck(): void
     {
         $pagespeedResult = new HealthCheckResult()->setKind('pagespeed')->setUrl('https://example.com/')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('ok')->setCheckedAt(new \DateTime('2026-07-20 10:00:00'));
@@ -400,7 +400,7 @@ class HealthCheckControllerTest extends TestCase
         $controller->index();
     }
 
-    // Polled before the results are read, and not after: a row landing between the two would be missing from the tables while the run had just been seen finishing, leaving a stale page with no banner left to reload it
+    // Polled before reading results, else a row landing between would be missing with the run seen finished and no banner to reload
     public function testIndexPollsTheQueuedRunBeforeReadingTheResults(): void
     {
         $calls = [];
@@ -524,7 +524,7 @@ class HealthCheckControllerTest extends TestCase
         $this->assertSame('/management', $response->getTargetUrl());
     }
 
-    // A run still going is not queued over: each kind fans out over every url the site declares, and a second run doubles that load on the very sites being measured. It guards the same administrator's impatient double-click, the progress being followed in their session
+    // A running check is not queued over, as it would double load on the sites and guards impatient double-clicks
     public function testRunQueuesNothingWhileTheSameAdministratorHasARunGoing(): void
     {
         $healthCheckRunner = $this->createStub(HealthCheckRunner::class);
@@ -565,7 +565,7 @@ class HealthCheckControllerTest extends TestCase
         $this->assertSame('/management', $response->getTargetUrl());
     }
 
-    // Before the first dispatch, and never after: a sync transport (the readme's fallback) runs every job inside dispatch() itself, and an async worker already listening records its first kind while this loop is still running - started afterwards, the run would be following a moment its own results already predate, and would sit at 0 until it timed out
+    // Started before the first dispatch, else sync or listening async transports record results the run would never count
     public function testRunStartsFollowingTheRunBeforeQueueingTheFirstJob(): void
     {
         $healthCheckRunner = $this->createStub(HealthCheckRunner::class);

@@ -225,7 +225,7 @@ class UiGuidedProjectProviderTest extends TestCase
         $this->assertSame([3010, 3020, 3030, 3040, 3050, 3060, 3070, 3080, 3090, 3100, 3110, 3120, 3130, 3140, 3150, 3160, 3170, 3180, 3190, 3200, 3210, 3220, 3230, 3240, 3250], array_column($projects, 'order'));
     }
 
-    // Orders are merged across every bundle contributing projects, and two equal ones leave their sequence to the order the providers happen to be registered in - this bundle's own block is the 3000 GuidedProjectProviderInterface reserves it
+    // Orders merge across bundles and ties depend on provider registration, so this bundle's block is the reserved 3000
     public function testEveryOrderStaysWithinThisBundlesReservedRange(): void
     {
         $orders = array_column($this->createProvider()->getGuidedProjects(), 'order', 'slug');
@@ -238,7 +238,7 @@ class UiGuidedProjectProviderTest extends TestCase
         $this->assertSameSize($orders, array_unique($orders), 'Two projects sharing an order leave their sequence to chance');
     }
 
-    // A project offered to someone the screen it opens on turns away is a parcours ending on an access-denied page - GuidedProjectBuilder drops it on "role", so each one has to state the gate its own controller sets
+    // Projects must state their controller's gate, else a refused user's tour ends on access denied
     public function testEveryProjectIsGatedByTheRoleItsOwnScreenNeeds(): void
     {
         $expected = [
@@ -356,7 +356,7 @@ class UiGuidedProjectProviderTest extends TestCase
         }
     }
 
-    // The save button of a form is `saveAndReturn`, EasyAdmin declaring no action plainly named `save`. Asserted step by step rather than against a frozen list of them: what matters is that no save step points at anything else, a count only saying how many projects there happen to be
+    // The form save button is `saveAndReturn` as EasyAdmin has no `save`; checked per step, not against a frozen count
     public function testTheSaveStepsHighlightTheSaveAndReturnButton(): void
     {
         $saveSteps = 0;
@@ -375,7 +375,7 @@ class UiGuidedProjectProviderTest extends TestCase
         $this->assertGreaterThan(0, $saveSteps, 'No save step found at all, the assertion above would pass over an empty loop');
     }
 
-    // EasyAdmin's own actions, plus the ones this bundle's controllers declare themselves: ActionFactory names a button "action-" . the action's name either way, so a custom action is just as legitimate a target as a built-in one - what stays caught is a name no one declares at all
+    // Buttons are named "action-" plus name, so custom actions are legitimate targets and only undeclared names are caught
     private function easyAdminActionNames(): array
     {
         $names = [];

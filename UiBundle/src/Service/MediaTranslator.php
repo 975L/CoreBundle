@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\Translation;
 use Symfony\Component\HttpFoundation\File\File;
 
-// What a media says in another language: the caption, the title and the text of a portfolio card, the alternative a screen reader announces, and the file itself when the picture carries words (a screenshot, a banner) or the video speaks. Link, credits and dimensions stay one value for every language. The texts live on the row rather than in Block::$data, out of ContentTranslator's reach through the block (see BlockExtension, which lays them on before a render).
+// Per-language media texts and file; links, credits and dimensions stay shared
 class MediaTranslator
 {
     // The vocabulary this bundle's rows are named with, the way Block and FormField name theirs
@@ -72,7 +72,7 @@ class MediaTranslator
                 continue;
             }
 
-            // Given nothing to lay over, translate() hands back the translated fields alone - an untranslated one is absent rather than null, which is what makes the getters fall back on the text the media was written in
+            // Returns only translated fields, missing ones absent so getters fall back to the original text
             $media->setTranslated($this->contentTranslator->translate(self::OWNER, $id, [], [...self::FIELDS, self::FILE], $locale));
         }
     }
@@ -158,7 +158,7 @@ class MediaTranslator
         $this->stageFile($media, $locale, $file instanceof File ? $file : null, true === ($submitted['removeFile'] ?? false));
     }
 
-    // What a media's file in a language may be, none for one that stays the same file in every language (a PDF, a sound): any image for an image, a video of the very same type for a video, the player announcing the type of the media itself
+    // File types allowed per language: any image, the same video type, none for PDF or sound
     /** @return list<string> */
     public static function fileMimeTypes(Media $media): array
     {
@@ -176,7 +176,7 @@ class MediaTranslator
         return is_string($path) && '' !== $path && !str_contains($path, '..') && !str_starts_with($path, '/');
     }
 
-    // Whether a path read back from a row or an archive is named the way stageFile names a language's file, an image or a video after the media's own when $mediaFilename is known: anything else ("index.php") is never written nor removed. $stored also knows a file of a format no longer accepted, which only a removal asks for
+    // Checks a language file is named as stageFile does, so "index.php" is never written or removed
     public static function isTranslatedFilePath(mixed $path, ?string $mediaFilename = null, bool $stored = false): bool
     {
         $extensions = $stored ? self::STORED_FILE_EXTENSIONS : self::FILE_EXTENSIONS;
@@ -195,7 +195,7 @@ class MediaTranslator
         return null === $id ? null : $this->contentTranslator->values(self::OWNER, $id, $locale)[self::FILE] ?? null;
     }
 
-    // Puts a file of its own on a media for one language, or takes it back with $remove: named after the media's own file with the language and a hash of its content added ("block-hero-12-ab-en-1a2b3c4d.webp"), beside it, so it is served from where the original is and a replaced file gets a new URL
+    // Adds or removes a language's own file, named with language and content hash so replacements get new urls
     public function stageFile(Media $media, string $locale, ?File $file, bool $remove = false): void
     {
         $id = $media->getId();

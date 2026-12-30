@@ -21,7 +21,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 
-// A member replacing their address from the account page: the new one confirmed before it replaces the old, so a typo never locks anybody out - the site's sole administrator first. No pending column: the new address travels in the signed link, bound to the current one, which also makes the link dead once used
+// Changes a member's address only once the new one is confirmed, via a signed link bound to the current one and dead once used
 class EmailChanger
 {
     // The admin-editable EmailTemplates, seeded by UserFormSeeder: the link sent to the new address, then the notice sent to the old one

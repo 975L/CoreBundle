@@ -44,7 +44,7 @@ class FormField implements \Stringable
     // The weight of each image a TYPE_IMAGE field accepts, a phone's photo staying well under it
     public const IMAGE_MAX_SIZE = '20M';
 
-    // Types carrying a numeric value, hence usable as a variable in a FormOutput expression - see ExpressionEvaluator/CalculatorController. A checkbox reads 1 when ticked and 0 otherwise, a yes/no switch where a two-option choice used to stand
+    // Numeric types usable as variables in FormOutput expressions; a checkbox reads 1 or 0
     public const NUMERIC_TYPES = [
         self::TYPE_NUMBER,
         self::TYPE_RANGE,
@@ -77,7 +77,7 @@ class FormField implements \Stringable
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Form $form = null;
 
-    // Required on the entity and not only on the form: the back office submits without the browser's own check, and an empty row then reached a column refusing it - a 500 where the screen should have named the line
+    // Required on the entity too, since the back office skips browser checks and an empty row caused a 500
     #[ORM\Column(length: 100)]
     #[Assert\Length(max: 100)]
     #[Assert\NotBlank]
@@ -107,11 +107,11 @@ class FormField implements \Stringable
     #[ORM\Column(nullable: true)]
     private ?int $position = null;
 
-    // A field seeded by its owning bundle as part of a form's core identity (e.g. register's "email"/"plainPassword") - see FormFieldType, which disables the "type" field and the delete button for such rows: reorderable/relabellable, never removable or reclassifiable
+    // A field seeded as core identity (register's "email"/"plainPassword"): movable and relabellable, never removed or retyped
     #[ORM\Column(options: ['default' => false])]
     private bool $restricted = false;
 
-    // Bounds and increment of a number/range field, "maxValue" being also how many photos a TYPE_IMAGE field takes, ignored by every other type - a range with no min/max would render a slider going nowhere, so FormSubmissionType falls back to 0/100 rather than emitting a broken input
+    // Bounds and step of number/range fields, "maxValue" being the photo count of TYPE_IMAGE; range falls back to 0/100
     #[ORM\Column(nullable: true)]
     private ?float $minValue = null;
 
@@ -122,7 +122,7 @@ class FormField implements \Stringable
     #[Assert\Positive]
     private ?float $stepValue = null;
 
-    // What one unit of this field costs, in cents like every amount of the c975L bundles, typed once: shown after its label ("Création du logo (400 €)", see PriceFormatter) and multiplied into the value a formula reads, in euros (see getPriceAmount()) - a ticked box then reads 400, three illustrations at 40 € read 120
+    // Unit price in cents, shown after the label and multiplied into the formula value in euros
     #[ORM\Column(nullable: true)]
     #[Assert\PositiveOrZero]
     private ?int $price = null;
@@ -334,7 +334,7 @@ class FormField implements \Stringable
         return $this;
     }
 
-    // Two options sharing a value can't be told apart: Symfony's ChoiceType then numbers every option 0, 1, 2... instead, and a formula reads those numbers rather than the values typed - "2 mois|1" and "Autre|1" have to become "Autre|1.0"
+    // Options sharing a value make ChoiceType number them 0, 1, 2, which formulas would read, so keep values distinct
     #[Assert\Callback]
     public function validateOptionValues(ExecutionContextInterface $context): void
     {
@@ -391,7 +391,7 @@ class FormField implements \Stringable
         return in_array($this->type, self::NUMERIC_TYPES, true);
     }
 
-    // The identifier this field is known by inside an expression: its own "name" with dashes turned into underscores, a dash being a subtraction to any expression parser - see FormFieldNamer, which slugs the label and so routinely produces "prix-de-l-essence"
+    // The field's expression identifier, its "name" with dashes as underscores, since a dash means subtraction
     public function getVariableName(): string
     {
         $variable = str_replace('-', '_', (string) $this->name);

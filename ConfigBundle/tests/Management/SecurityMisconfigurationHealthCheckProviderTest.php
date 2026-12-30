@@ -41,7 +41,7 @@ class SecurityMisconfigurationHealthCheckProviderTest extends TestCase
 
     private function createTranslator(): TranslatorInterface
     {
-        // The parameters are appended rather than substituted: the catalogue is not loaded here, so a placeholder-carrying key would swallow the very values these tests are about (the paths served, the flags missing)
+        // Parameters are appended, since the unloaded catalogue would swallow the values these tests check
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(
             fn (string $id, array $parameters = [], ?string $domain = null) => $id . ($parameters ? ' ' . implode(' ', $parameters) : '')

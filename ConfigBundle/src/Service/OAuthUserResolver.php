@@ -23,11 +23,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-// Turns "the provider says this address just signed in" into the account to log in - creating it, accepting it, or taking it over, and refusing outright when the address wasn't vouched for.
-//
-// Accounts are linked by email alone: no per-provider column, hence no migration on any site already running. What makes that safe is the refusal below - an address the provider doesn't mark as verified never reaches an account, since anyone could otherwise declare someone else's address at a lax provider and be handed their account.
-//
-// Builds App\Entity\User directly, as AdminUserCreator does and for the same reason: this bundle's own scaffold ships that entity (see scaffold/src/Entity/User.php), and the concrete class is what Doctrine persists
+// Turns a provider-verified address into the account (create, accept or take over), refusing unverified ones as email alone links accounts
 class OAuthUserResolver
 {
     public function __construct(
@@ -47,14 +43,14 @@ class OAuthUserResolver
         return $this->resolveAs($identity, false);
     }
 
-    // The account of a first sign-in created from the answers to the fields signUpFields() asked, unless the application turns it down; an address that found its account meanwhile signs in as resolve() would have it
+    // Creates the first sign-in account from the signUpFields() answers unless refused; an address found meanwhile signs in as resolve() would
     /** @param array<string, mixed> $submittedData */
     public function signUp(OAuthIdentity $identity, array $submittedData): OAuthResolution
     {
         return $this->resolveAs($identity, true, $submittedData);
     }
 
-    // The fields of the "register" Form a first sign-in through a provider answers before its account is created, in the Form's order; none when its action asks nothing (see OAuthSignUpInterface); an invitation adds the names it always asks
+    // The "register" Form fields a provider first sign-in must answer, in order, none when its action asks nothing (see OAuthSignUpInterface)
     /** @return list<FormField> */
     public function signUpFields(string ...$always): array
     {
@@ -94,7 +90,12 @@ class OAuthUserResolver
             return $this->createAnswered($identity->email, $answered, $submittedData);
         }
 
-        // Confirmed and disabled: an account waiting for an administrator (AccountApprover), else a ban (isVerified is the confirmation e-mail's own answer and no screen edits it, isEnabled is what the Users screen switches off). Refused here rather than left to UserChecker, which would say it after the password was already replaced below
+        // Found by an accent-insensitive collation: the provider proved a look-alike address, not the one this account holds
+        if (mb_strtolower((string) $user->getEmail()) !== mb_strtolower($identity->email)) {
+            return OAuthResolution::refused(OAuthResolution::REASON_EMAIL_NOT_VERIFIED);
+        }
+
+        // Confirmed and disabled means awaiting approval or banned; refused here, before the password gets replaced, rather than in UserChecker
         if ($user->isVerified() && !$user->isEnabled()) {
             return OAuthResolution::refused($this->accountApprover->isPending($user) ? OAuthResolution::REASON_APPROVAL_PENDING : OAuthResolution::REASON_ACCOUNT_DISABLED);
         }
@@ -107,9 +108,7 @@ class OAuthUserResolver
         return $this->opened($this->takeOver($user), true);
     }
 
-    // Registered, never confirmed - which is exactly the account anyone can create with someone else's address at the public registration form. It's blocked today (never having confirmed, it is disabled, and UserChecker refuses that before even checking the password), and enabling it as it stands would hand it over along with the password whoever created it chose.
-    //
-    // The provider just proved the address, so it becomes the only authority on that account: the existing password is replaced by one nobody holds, and the real owner gives themselves a new one through "forgot password" if they want one
+    // A never-confirmed account may be planted with someone else's address, so its password is replaced now the provider has proven ownership
     private function takeOver(User $user): User
     {
         // Registered while approvals are on, it stays closed until an administrator lets it in, written to now that the address is proven
@@ -160,7 +159,7 @@ class OAuthUserResolver
         $this->eventDispatcher->dispatch(new UserCreatedEvent($user));
     }
 
-    // The address is verified and belongs to nobody here yet. Verified and enabled straight away: the provider did what the confirmation email exists to do, and UserChecker would otherwise refuse the account on the very login that created it - unless the site approves its registrations one by one, the account then put on the list under $name
+    // A verified new address: the account is created verified and enabled, unless the site approves registrations one by one
     private function create(User $user, string $name): User
     {
         $now = new \DateTime();
@@ -175,7 +174,7 @@ class OAuthUserResolver
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 
-        // Same notification any registration sends (see UserRegistrar): an account is an account whichever door it came through, and the owner has as much reason to hear about this one. Its result is dropped on purpose, a notification the visitor knows nothing about having no business turning their sign-in into a failure
+        // Same owner notification as any registration; its result is ignored so it never fails the visitor's sign-in
         $this->userCreationNotifier->notify($user);
 
         if ($awaitsApproval) {
@@ -188,7 +187,7 @@ class OAuthUserResolver
         return $user;
     }
 
-    // The "register" Form's own switch, read by its action rather than by its name, which is editable from the Forms screen (see UserFormSeeder::REGISTER_ACTION and RegistrationStatusProvider, which answer the same question elsewhere). A form no site has seeded yet counts as closed, as it does there
+    // The "register" Form's switch, found by its action since the name is editable; an unseeded form counts as closed
     private function isRegistrationOpen(): bool
     {
         return $this->registerForm()?->isEnabled() ?? false;
@@ -209,7 +208,7 @@ class OAuthUserResolver
         return $action instanceof OAuthSignUpInterface ? $action : null;
     }
 
-    // Fills the column rather than making it nullable: the entity is copied into every site (scaffold), so a nullable password would mean a migration everywhere plus a null to guard in the login form and in the password reset. A random one nobody holds - not even the account's owner, who reaches it through "forgot password" - costs neither
+    // A random unknown password instead of a nullable column, avoiding a migration on every site and null guards; "forgot password" resets it
     private function hashRandomPassword(User $user): string
     {
         return $this->passwordHasher->hashPassword($user, bin2hex(random_bytes(32)));

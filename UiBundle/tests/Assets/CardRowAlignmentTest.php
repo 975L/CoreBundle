@@ -13,10 +13,10 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A ".cards" row lines its cards up on one top edge and one height. Two rules are what that rests on, and both broke silently: a card is only *reached* through the "display: contents" wrappers a block is rendered inside, and a flip card is only *painted* on the box the row stretched if its inner fills that box.
+// Cards in a row share top and height only if reached through "display: contents" wrappers and if the flip card's inner fills its box
 class CardRowAlignmentTest extends TestCase
 {
-    // "display: contents" - neither ever becomes the flex item, but both stay nodes in the DOM, which a child combinator reads. Two sheets: the entrance wrapper is styled with the keyframes it exists for, the editor's overlay with the rest of the page
+    // "display: contents" wrappers never become flex items but stay in the DOM for child combinators; they are styled in two separate sheets
     private const array TRANSPARENT_WRAPPERS = [
         'block-animation' => ['animations.css', 'animations.min.css'],
         'block-editable' => ['styles.css', 'styles.min.css'],
@@ -33,7 +33,7 @@ class CardRowAlignmentTest extends TestCase
         ];
     }
 
-    // Both kinds drop their own margin inside a row, the row spacing its cards with "gap". Written as a descendant so it still reaches a card wrapped for its entrance animation or for the editor's overlay: with "> " it missed exactly those, and an animated card sat a full margin below the row it belongs to
+    // Cards drop their margin inside a row via a descendant selector, since "> " missed cards wrapped for animation or the editor overlay
     #[DataProvider('stylesheetProvider')]
     public function testTheRowResetsAMarginThroughTheTransparentWrappers(string $file): void
     {
@@ -46,7 +46,7 @@ class CardRowAlignmentTest extends TestCase
         $this->assertStringNotContainsString('.cards>.flip-card{', $css, sprintf('"%s" resets a flip card\'s margin with a child combinator, which misses every card carrying an animation.', $file));
     }
 
-    // What a row holds that is not a card carries a ".width-*" utility, whose "margin: 0 auto" a flex item spends on the line's free space before "justify-content" ever sees it - the last, incomplete row of a listing drifting to the middle of a row flushed start. The child combinator is wanted here, the reset above being what reaches a card through its wrappers
+    // Non-card items with ".width-*" auto margins would drift to the middle of a last row; the child combinator is intended, cards being reset above
     #[DataProvider('stylesheetProvider')]
     public function testTheRowResetsTheMarginOfWhatIsNotACard(string $file): void
     {
@@ -71,7 +71,7 @@ class CardRowAlignmentTest extends TestCase
         }
     }
 
-    // A grid, so the inner - and the two faces stretched inside it - fills the height the row gave the card. Without it a row is as tall as its longest card while every shorter one paints a box of its own height: one card whose title wraps to a second line and its neighbours read as three different shapes
+    // A grid lets the inner and both faces fill the row's height, else shorter cards paint their own heights and look like different shapes
     #[DataProvider('stylesheetProvider')]
     public function testAFlipCardIsPaintedOnTheHeightTheRowGaveIt(string $file): void
     {
@@ -82,7 +82,7 @@ class CardRowAlignmentTest extends TestCase
         );
     }
 
-    // Normalized so the same assertions hold whatever the compiler wrapped. Collapsed rather than stripped: a space between two classes is the descendant combinator this whole file is about, and dropping it turns ".cards .card" into a compound matching neither
+    // Whitespace is collapsed, not stripped, since a space between classes is the descendant combinator this file tests
     private function normalize(string $file): string
     {
         $css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents($this->path('public/css/' . $file)));

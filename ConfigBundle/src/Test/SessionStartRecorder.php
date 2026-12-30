@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Test;
 
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
-// Whether the last main request started its session, for a functional test to read (see the scaffold's AnonymousSessionTest). A listener of the test container, as Symfony 8.2 asks, its event dispatcher being compiled and no longer taking a listener at runtime: registered by c975LConfigBundle::loadExtension() in the "test" environment only
+// Whether the last main request started its session, for functional tests; a test-env container listener as Symfony 8.2 requires
 final class SessionStartRecorder
 {
     public ?bool $started = null;

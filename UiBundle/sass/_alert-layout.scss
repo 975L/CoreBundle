@@ -1,5 +1,11 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* ALERTS - the page's own look, on top of _alerts.scss which the emails share */
-// A colored edge on the left rather than a centered box: an alert is read as a sentence, and the edge says its type before the words do. Stated rather than inherited, a theme centering its page text otherwise centering the alert's
+// Colored left edge rather than a box so the type reads first; alignment stated, as a centered theme would center alerts
 .alert {
     text-align: start;
 }

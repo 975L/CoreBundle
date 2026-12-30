@@ -50,7 +50,7 @@ class HeroTypeTest extends TestCase
         }
     }
 
-    // Nothing is required: a hero with no call to action is a legitimate composition, and so is one saying nothing at all over a background video whose own footage carries the title (see Hero.html.twig, which then prints no heading rather than an empty one)
+    // Nothing is required: a hero may have no call to action, or no text over a background video, and then prints no empty heading
     public function testNoFieldIsRequired(): void
     {
         $added = $this->buildAddedFields();

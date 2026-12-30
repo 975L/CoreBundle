@@ -15,7 +15,7 @@ use c975L\UiBundle\Contract\CaptchaProviderInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Google reCAPTCHA v3, verified against its siteverify endpoint - replaces karser/karser-recaptcha3-bundle, whose only part this ecosystem ever used was this one call. Keys from the reCAPTCHA admin console
+// Google reCAPTCHA v3 verified via siteverify, replacing karser/karser-recaptcha3-bundle for this one call
 class RecaptchaProvider implements CaptchaProviderInterface
 {
     private const string VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';

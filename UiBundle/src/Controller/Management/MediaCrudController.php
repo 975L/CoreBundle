@@ -49,7 +49,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 use function Symfony\Component\Translation\t;
 
-// Cross-bundle media library: browses every c975L\UiBundle\Entity\Media row regardless of how it is attached (Block, Page og-image, site-wide role...) and shows where each one is used, via MediaUsageRegistry (fed by any bundle implementing MediaUsageProviderInterface). Site-wide role graphics (favicon, logo, error-image...) stay read-only here - they keep being managed in SiteGraphicCrudController, which enforces the one-row-per-singleton-role rule and its own alerts.
+// Cross-bundle media library showing each usage; site role graphics stay read-only, managed by SiteGraphicCrudController
 class MediaCrudController extends AbstractCrudController
 {
     // Kept in line with php.ini's upload_max_filesize/post_max_size - MediaUploadType (the Block-attached upload form) has no such constraint of its own and simply relies on those same ini limits
@@ -80,13 +80,13 @@ class MediaCrudController extends AbstractCrudController
         return Media::class;
     }
 
-    // The same dynamic role as every other c975L CRUD, read from the config rather than hardcoded as it used to be: index() already reads "site-role-editor" off this very service for its own gallery, so the standalone-UiBundle argument the old constant carried stopped holding the day that line was written. Browsing the library, adding an image and fixing an alt text is editing content; deleting one is bounded by its usages, see delete()
+    // Role read from config like other CRUDs, since editing content needs it; deletion is bounded by usages (see delete())
     private function roleNeeded(): string
     {
         return (string) $this->configService->get('site-role-editor');
     }
 
-    // Hands the gallery template the edit url of each role-carrying row (see media_index.html.twig) - those are read-only here, so their thumbnail has to open the screen that does edit them, SiteGraphicCrudController
+    // Gives the gallery the edit url of role-carrying rows, read-only here, so thumbnails open SiteGraphicCrudController
     #[\Override]
     public function index(AdminContext $context): KeyValueStore | Response
     {
@@ -101,7 +101,7 @@ class MediaCrudController extends AbstractCrudController
         return $responseParameters;
     }
 
-    // The counterpart of opening DELETE to the editor role: a media still attached to a block, a page or a site-wide graphic can't be removed, whoever asks. The usages come from the very registry that feeds the "used in" list of the edit form (see MediaUsagesType), so what the editor reads there is exactly what blocks the deletion here
+    // A media still attached to a block, page or site graphic can't be deleted, using the same usages the edit form lists
     #[\Override]
     public function delete(AdminContext $context): KeyValueStore | Response
     {
@@ -141,7 +141,7 @@ class MediaCrudController extends AbstractCrudController
         parent::persistEntity($entityManager, $entityInstance);
     }
 
-    // Same protection as MediaUploadType's own POST_SUBMIT listener: this form exposes the very same width/height fields, so saving a row whose inputs were rendered blank would erase the size auto-detected on upload
+    // Same protection as MediaUploadType's POST_SUBMIT, else blank width/height inputs would erase the auto-detected size
     #[\Override]
     public function updateEntity(EntityManagerInterface $entityManager, mixed $entityInstance): void
     {
@@ -152,7 +152,7 @@ class MediaCrudController extends AbstractCrudController
         parent::updateEntity($entityManager, $entityInstance);
     }
 
-    // Leaves out the medias nothing on the live site draws any more: a page moved to the bin keeps its blocks, and their medias with them, which crowd the gallery with files an admin cannot act on and would not find twice. Nothing is deleted and nothing is lost - restoring the page brings them straight back, and the gallery's own link shows them meanwhile
+    // Hides medias only drawn by binned pages; nothing is deleted, restoring brings them back and a gallery link shows them
     #[\Override]
     public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
     {
@@ -215,7 +215,7 @@ class MediaCrudController extends AbstractCrudController
             ))
             // Same role as the rest of the library: an editor adds an image straight from here, which the "ui-media-add" guided project walks
             ->setPermission(Action::NEW, $this->roleNeeded())
-            // Same reason as in SiteGraphicCrudController: detail adds no information beyond what edit already shows, and it doesn't even display the file itself (only forms do). Every gallery thumbnail now opens a form - Edit here, or SiteGraphicCrudController's own for a role-carrying row (see index())
+            // Detail is disabled, adding nothing over edit and not showing the file; thumbnails open a form instead
             ->disable(Action::DETAIL)
             // EasyAdmin's batch delete calls deleteEntity() straight away, which would refuse the whole batch on the first media still in use: one media at a time, with delete()'s explanation
             ->disable(Action::BATCH_DELETE)
@@ -226,7 +226,7 @@ class MediaCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            // Forms only: the index is a flat thumbnail gallery (see media_index.html.twig), not a table of fields, and Detail is disabled above. setFormType() is what renders it - EasyAdmin's own formatValue()/templatePath pair is never applied to New/Edit forms, which otherwise fall back to rendering the raw "id" as an editable number input. On New, MediaUsagesType simply has nothing to show yet (no id).
+            // Forms only, since the index is a thumbnail gallery; setFormType() is required, or New/Edit render the raw "id" as editable
             Field::new('id')
                 ->setLabel(t('label.used_in', [], 'ui'))
                 ->setFormType(MediaUsagesType::class)
@@ -244,7 +244,7 @@ class MediaCrudController extends AbstractCrudController
                         ? $this->generateUrl(MediaController::ROUTE, ['id' => $media->getId()])
                         : $uri,
                     'asset_helper' => true,
-                    // VichImageType defaults image_uri to the uploaded file itself, which is fine for actual images but renders a dead <img> for a PDF - swap it for the .webp thumbnail (see VichPdfThumbnailListener) when one exists, same convention already used by DocumentExtension::getThumbnailPath() for the public block rendering
+                    // Uses the .webp thumbnail as image_uri for PDFs, which would otherwise render a dead <img>
                     'image_uri' => function (Media $media, ?string $originalUri): ?string {
                         if (null === $originalUri || 'application/pdf' !== $media->getMimeType()) {
                             return $originalUri;
@@ -259,7 +259,7 @@ class MediaCrudController extends AbstractCrudController
 
                         return is_file($this->projectDir . '/public/' . $webpPath) ? $webpPath : $originalUri;
                     },
-                    // Without this, the "delete file" checkbox label falls back to whatever domain EasyAdmin resolves by default for nested form widgets, which doesn't carry this key here - same fix already applied in MediaUploadType for the Block forms
+                    // Without this the "delete file" label resolves in a domain lacking the key, as fixed in MediaUploadType
                     'delete_label_translation_domain' => 'messages',
                     'constraints' => [
                         new FileConstraint(maxSize: self::MAX_FILE_SIZE),
@@ -272,7 +272,7 @@ class MediaCrudController extends AbstractCrudController
                 ->setLabel(t('label.alt_text', [], 'ui'))
                 ->hideOnIndex(),
 
-            // Slugified by UiMediaNamer into the stored/physical filename (e.g. "cv-candidat-xxx.pdf") instead of the default "block-{kind}-{id}" - only takes effect on the next upload, editing it here doesn't rename a file already on disk. Distinct from "label" below (a display caption, not filesystem-safe).
+            // Slugified into the stored filename instead of "block-{kind}-{id}", applied on the next upload only; differs from "label"
             TextField::new('name')
                 ->setLabel(t('label.file_name', [], 'ui'))
                 ->setHelp(t('label.file_name_help', [], 'ui'))
@@ -297,7 +297,7 @@ class MediaCrudController extends AbstractCrudController
                 ->setLabel(t('label.caption_above', [], 'ui'))
                 ->hideOnIndex(),
 
-            // Native ChoiceField (not Field/TextField): EasyAdmin's TextConfigurator throws on any non-string value regardless of a custom setFormType(), and a plain Field::new() on this json-typed column gets auto-promoted to ArrayField, whose default CollectionType options (entry_type, allow_add...) collide with ImageClassChoiceType (a plain ChoiceType). ChoiceField natively supports multi-valued/array-backed choices, so we replicate its options here instead of reusing the form type directly. Left non-expanded (default) so it renders as the same removable-tags autocomplete widget used for Serie and for block classes.
+            // Native ChoiceField, since TextField rejects arrays and Field becomes ArrayField colliding with ImageClassChoiceType
             ChoiceField::new('cssClasses')
                 ->setLabel(t('label.css_classes', [], 'ui'))
                 ->setTranslatableChoices(array_combine(
@@ -329,12 +329,12 @@ class MediaCrudController extends AbstractCrudController
         return [] !== ($this->mediaUsageRegistry->getUsages([$media])[$media->getId()] ?? []);
     }
 
-    // The url editing each role-carrying media (favicon, logo, error-image...) in SiteGraphicCrudController, keyed by media id - empty on a page holding only block medias, which keep their own Edit action here
+    // Edit urls in SiteGraphicCrudController for role-carrying media, keyed by id; block medias keep their Edit action
     private function siteGraphicUrls(EntityCollection $entities): array
     {
         $urls = [];
 
-        // The very permission SiteGraphicCrudController gates itself with: without it the link would only ever land on a 403, so the thumbnail is left with no url at all and stops being a link (see media_index.html.twig)
+        // Same permission as SiteGraphicCrudController, without which the thumbnail has no url instead of leading to a 403
         if (!$this->security->isGranted((string) $this->configService->get('site-role-editor'))) {
             return $urls;
         }

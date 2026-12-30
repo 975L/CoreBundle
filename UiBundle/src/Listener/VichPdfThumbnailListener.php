@@ -21,7 +21,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Filesystem\Filesystem;
 use Vich\UploaderBundle\Event\Event;
 
-// After VichImageResizeListener (priority 0), which takes a document reserved to members out of public/ first: the PDF is then read where it ended up, and its thumbnail written next to it instead of being left behind under public/
+// Runs after VichImageResizeListener moved members-only PDFs, so the thumbnail lands next to them, not under public/
 #[AsEventListener(event: 'vich_uploader.post_upload', method: 'onPostUpload', priority: -10)]
 class VichPdfThumbnailListener
 {
@@ -36,7 +36,7 @@ class VichPdfThumbnailListener
 
     private readonly Filesystem $filesystem;
 
-    // Single source of truth for the pdf -> webp naming convention this listener writes to - DocumentExtension reads it back through this same method, so the two never drift apart. Case-insensitive and anchored, a scan uploaded as ".PDF" otherwise getting its thumbnail written over itself
+    // Single source of the pdf to webp name, shared with DocumentExtension; case-insensitive so ".PDF" isn't overwritten
     public static function toWebpPath(string $pdfPath): string
     {
         return (string) preg_replace('/\.pdf$/i', '.webp', $pdfPath);
@@ -52,7 +52,7 @@ class VichPdfThumbnailListener
     {
         $entity = $event->getObject();
 
-        // No thumbnail for a private download (e.g. ShopBundle's paid files), which has no preview to show. A document reserved to members does get one, kept next to it outside public/ and only ever handed to who may open the document (see MediaController::thumbnail())
+        // No thumbnail for paid downloads; members-only ones get one outside public/, served only to who may open the document
         if ($entity instanceof VichPrivateFileInterface) {
             return;
         }
@@ -89,7 +89,7 @@ class VichPdfThumbnailListener
         $this->generateThumbnail($pdfPath, $width);
     }
 
-    // The resolution the first page is rendered at: twice the thumbnail's width, never above 300 dpi nor above MAX_PIXELS. A fixed 300 dpi turned a poster-sized page (a family tree of 90 x 170 cm) into a 200 Mpx PNG that GD could not hold in memory, the fatal error taking the whole page save down with it
+    // Render at twice the thumbnail width, capped at 300 dpi and MAX_PIXELS, as a poster page exhausted GD memory
     public static function resolution(float $pageWidth, float $pageHeight, int $width): int
     {
         $resolution = min(

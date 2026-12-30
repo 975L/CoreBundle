@@ -14,10 +14,10 @@ use EasyCorp\Bundle\EasyAdminBundle\Contracts\Router\AdminRouteGeneratorInterfac
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Merges the guided projects contributed by every GuidedProjectProvider, sorted by "order" - a deliberate sequence (create a page, then add a block to it, then put it in a menu), not the alphabetical merge MenuBuilder/AlertBuilder use, same as EssentialActionBuilder. Labels and descriptions are resolved here rather than left to the template: the panel walking a project through is JavaScript (see assets/js/guided-project.js), fed by GuidedProjectController's JSON, and there is no translator on that side
+// Merges guided projects by "order", resolving labels here since the JavaScript panel has no translator
 class GuidedProjectBuilder
 {
-    // Narrations live in a domain of their own, beside the project's: they are only ever spoken and never drawn, written in every language the bundle around them speaks. Same suffix in OnboardingStepBuilder, the tour's narrations being written the same way
+    // Narrations have their own domain, suffixed like the tour's in OnboardingStepBuilder, spoken and never drawn
     public const string NARRATION_DOMAIN_SUFFIX = '_narration';
 
     public function __construct(
@@ -30,7 +30,7 @@ class GuidedProjectBuilder
     ) {
     }
 
-    // Every project, across every provider, sorted by "order" - one needing a role the current user lacks is dropped, the screens it walks through being out of their reach anyway (same treatment as a sidebar link, see MenuProviderInterface::getLinks())
+    // All projects sorted by "order", dropping those whose role the user lacks
     public function getProjects(): array
     {
         $projects = array_filter($this->declaredProjects(), $this->isGrantedRoles(...));
@@ -38,13 +38,13 @@ class GuidedProjectBuilder
         return array_map($this->buildProject(...), array_values($projects));
     }
 
-    // Every project whatever role it asks for, which is what a documentation of the whole back office reads - where getProjects() answers one reader and drops what they could not open anyway. Nothing is exposed by listing them: a parcours is a sequence of captions, and following it still runs into the screen's own security
+    // Every project regardless of role, for documentation, each screen's security still applying
     public function getAllProjects(): array
     {
         return array_map($this->buildProject(...), $this->declaredProjects());
     }
 
-    // The projects grouped by the bundle declaring them, keyed by its name ("SiteBundle"), the application's own under "" - in the guided sequence's order, each bundle owning a thousand-block of it (see GuidedProjectProviderInterface), so a group never comes back further down
+    // Projects grouped by declaring bundle, the app under "", in sequence order
     /** @return array<string, list<array<string, mixed>>> */
     public function getProjectsByBundle(): array
     {
@@ -62,7 +62,7 @@ class GuidedProjectBuilder
         return array_all((array) ($project['role'] ?? []), fn (string $role): bool => $this->security->isGranted($role));
     }
 
-    // Merged across every provider and sorted by "order" - a deliberate sequence, not the alphabetical merge MenuBuilder/AlertBuilder use. Merged by hand rather than through ProviderMerger, each project keeping the bundle it comes from
+    // Merged by hand so each project keeps its bundle, sorted by "order"
     private function declaredProjects(): array
     {
         // Admin urls built outside EasyAdmin (front, console) find no dashboard once its route map has left the cache, which only an admin request rebuilds (EasyAdmin issue #6680)
@@ -88,7 +88,7 @@ class GuidedProjectBuilder
         return 1 === preg_match('/^c975L\\\\(\w+Bundle)\\\\/', $provider::class, $matches) ? $matches[1] : null;
     }
 
-    // One project by its slug, or null when no provider declares it anymore (a bundle uninstalled since the browser stored it) or when the current user lacks its role - a slug being theirs to forge, that second check is the only thing standing between them and another role's parcours
+    // Project by slug, null if gone or lacking role, the role check guarding forged slugs
     public function getProject(string $slug): ?array
     {
         foreach ($this->getProjects() as $project) {
@@ -122,7 +122,7 @@ class GuidedProjectBuilder
         ];
     }
 
-    // Where the project's film is shown: the site's own when it publishes one (see TutorialFilmUrlProviderInterface), the ecosystem's otherwise - an address answering a project never shot too (bundles.975l.com sends it on to its films' index), so that link is written without knowing which films exist
+    // Film url from the site when it publishes one, else the ecosystem's, written without knowing which films exist
     private function filmUrl(string $slug): string
     {
         foreach ($this->tutorialFilmUrlProviders as $provider) {

@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
-// The block's form offers an eyebrow and a "see all" link whatever the presentation picked, so both variants have to print them - the default one used to drop them silently, leaving the editor filling in fields nothing ever rendered
+// Both variants must print the eyebrow and "see all" link; the default silently dropped them
 class CollectionGridHeadTest extends TestCase
 {
     private const array ITEMS = ['<article class="card">Une fiche</article>'];

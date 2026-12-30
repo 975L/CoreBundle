@@ -16,14 +16,14 @@ use c975L\ConfigBundle\Service\AccessibilityClient;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Answers the RGAA 4.1 criteria a page's own markup can settle, one row per url the sitemaps declare - eight out of 106, contrast, focus and every judgement of relevance being out of reach without a browser, and 1.1, 8.5 and the <h1> count being left to ContentQualityAnalyzer. Exhaustive, the sitemaps being the whole of what it checks, so a url no longer declared or past MAX_URLS_PER_SOURCE has its last row dropped
+// Checks eight RGAA 4.1 criteria per sitemap url from markup, dropping rows of urls no longer checked
 #[AsHealthCheck(AsHealthCheck::FREQUENCY_MONTHLY)]
 class AccessibilityHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // The version of the reference these criterion numbers belong to - carried in every row's details, since a report read a year later has to say which edition it was judged against
     public const string RGAA_VERSION = '4.1';
 
-    // Urls checked per sitemap, so installing a gallery declaring two thousand photos doesn't turn a monthly check into a two-thousand-page crawl. Pages built by one template fail the same criteria in the same place: what is being looked for is the template's offence, not a count of how many urls repeat it
+    // Caps urls per sitemap, as pages from one template fail alike
     public const int MAX_URLS_PER_SOURCE = 50;
 
     public function __construct(
@@ -40,7 +40,7 @@ class AccessibilityHealthCheckProvider implements HealthCheckExhaustiveInterface
 
     public function runChecks(): array
     {
-        // Every request of a batch is fired before any of its responses is read, letting the HttpClient transport run them concurrently instead of paying each timeout serially - but one batch at a time (see ContentQualityAnalyzer::BATCH_SIZE), the urls being this site's own: firing them all at once has a shared hosting's php-fpm pool answer the surplus 503, reporting pages as unverifiable that were merely busy answering the check itself. AbstractW3cValidationHealthCheckProvider fires everything up front and is right to: its requests all go to the w3c validator, not to the site being checked
+        // Fires one batch at a time, since flooding our own php-fpm pool would cause 503, unlike the w3c validator
         $results = [];
         foreach (array_chunk($this->collectUrls(), ContentQualityAnalyzer::BATCH_SIZE) as $batch) {
             $pending = [];
@@ -104,7 +104,7 @@ class AccessibilityHealthCheckProvider implements HealthCheckExhaustiveInterface
         ];
     }
 
-    // Each finding read off the markup against the criterion it answers, in the reference's own order. A criterion with nothing to report is conforming rather than "not applicable": telling a page with no table at all from one whose tables are all correct is a distinction only a human audit needs, and one this check has no way to draw
+    // Findings per criterion, nothing to report counting as conforming since only a human can tell not applicable
     private function evaluate(array $analysis): array
     {
         return [
@@ -147,7 +147,7 @@ class AccessibilityHealthCheckProvider implements HealthCheckExhaustiveInterface
         return HealthCheckResult::STATUS_OK;
     }
 
-    // The criteria are named by their number rather than described: "6.2" is what an auditor, a client's accessibility statement and the reference itself all call it, and spelling out eight questions would make a table unreadable
+    // Criteria named by number, as auditors and accessibility statements do
     private function summary(array $criteria, array $failed): string
     {
         if ([] === $failed) {

@@ -1,5 +1,5 @@
 {# <twig:c975LUi:AgeGate age="{{ item.age }}">What only an adult may see</twig:c975LUi:AgeGate> #}
-{# Its content as is for an item under 18, on a site with no age verification provider in use ("age-verification-provider"), and for a visitor already verified; the provider's gate in its place otherwise. Never inside a cached fragment: the gate carries the visitor's own nonce and request (see AgeVerifier) #}
+{# Shows content for under-18 items without age verification or once verified, else the gate, never cached (AgeVerifier) #}
 
 {% set age = age | default(null) %}
 {% if age_gate_closed(age) %}

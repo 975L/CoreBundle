@@ -22,11 +22,8 @@ class EmailDebugExtension
     ) {
     }
 
-    /**
-     * Returns and clears the previews of the emails debug mode held back, newest send last.
-     *
-     * @return string[]
-     */
+    // Returns and clears the previews of the emails debug mode held back, newest send last.
+    /** @return string[] */
     #[AsTwigFunction('ui_email_debug_previews')]
     public function previews(): array
     {

@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Model;
 
-// One item of a CatalogProduct - a file sold at a price - or, read back from the shop for a one-shot import, one of its items holding a file (see ProductCatalogWriterInterface::itemsWithFile(), which fills id and the product's slug and title)
+// One priced file of a CatalogProduct, or read back from the shop with id, slug and title for a one-shot import
 final class CatalogProductItem
 {
     /** @param array<string, string> $description */

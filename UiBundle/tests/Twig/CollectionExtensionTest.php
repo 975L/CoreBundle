@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 class CollectionExtensionTest extends TestCase
 {
-    // The actual rendering logic lives in CollectionRuntime (see CollectionRuntimeTest) - this extension only declares the functions, pointing Twig at the runtime's methods so it stays uninstantiated until a template actually calls one of them
+    // Rendering lives in CollectionRuntime (see CollectionRuntimeTest); the extension only declares functions, keeping the runtime lazy
     public function testGetFunctionsRegistersCollectionFunctionPointingAtRuntime(): void
     {
         $functions = new CollectionExtension()->getFunctions();

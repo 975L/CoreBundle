@@ -83,7 +83,7 @@ class CollectionRuntimeTest extends TestCase
         ], $renderedBlock->getData());
     }
 
-    // The whole point of the random order: asking the source for three items straight away would shuffle the same three on every visit, so the source is asked for everything it holds and the limit is applied after the draw
+    // Random order asks the source for everything and limits after drawing, else the same three would be shuffled each visit
     public function testRenderItemsAsksTheSourceForEverythingBeforeDrawingAtRandom(): void
     {
         $items = array_map(
@@ -457,7 +457,7 @@ class CollectionRuntimeTest extends TestCase
         $this->assertNotSame($keys[0], $keys[1]);
     }
 
-    // The detail url is the one thing in an item's html the page holding the block decides, so it is part of the item's identity - the same project listed from two pages is two entries, each holding its own link
+    // The detail url is decided by the holding page, so it is part of item identity: two pages give two entries
     public function testTheDetailUrlIsPartOfTheItemsCacheKey(): void
     {
         $item = new CollectionItem(title: 'Project A', slug: 'project-a');
@@ -534,7 +534,7 @@ class CollectionRuntimeTest extends TestCase
         $this->assertNull($key);
     }
 
-    // A source drawing its items by a template of its own - a card this bundle never draws - hands its entity over in the item's "data", which CollectionItem.html.twig passes on to the template it names. The item keeps its own entry all the same, the template being part of its key
+    // Sources with their own template pass the entity in item "data" to it; the entry stays per item, the template being in its key
     public function testASourceNamingATemplateHasItsItemsRenderedByItAndCached(): void
     {
         $item = new CollectionItem(title: 'Château Hurlton', slug: 'chateau-hurlton', data: ['album' => 'the entity itself']);

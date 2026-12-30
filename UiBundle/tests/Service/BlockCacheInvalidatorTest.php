@@ -26,7 +26,7 @@ class BlockCacheInvalidatorTest extends TestCase
         new BlockCacheInvalidator($cache, new CacheInvalidatorRegistry())->invalidateAll();
     }
 
-    // The dashboard tile, a legal model being customized and every cache:clear all come through here - so a cache an app registered alongside the blocks (a Twig fragment, a Doctrine result cache) is emptied by the same gesture, see CacheInvalidatorInterface
+    // Dashboard tile, legal model edits and cache:clear all pass here, emptying app caches too (see CacheInvalidatorInterface)
     public function testInvalidateAllAlsoRunsTheCachesRegisteredAlongsideTheBlocks(): void
     {
         $called = false;

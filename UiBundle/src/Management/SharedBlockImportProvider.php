@@ -15,7 +15,7 @@ use c975L\UiBundle\Entity\SharedBlock;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Imports a "site_shared_block" content export (see SharedBlockExportProvider) - matches by slug, the key the pointers of the imported pages name. Blocks have no natural key of their own, so the whole run is replaced, as MenuImportProvider does for a menu
+// Imports "site_shared_block" by slug, replacing the whole block run as Blocks have no natural key
 class SharedBlockImportProvider implements ImportProviderInterface
 {
     public const string KIND = 'site_shared_block';

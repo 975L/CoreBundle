@@ -28,7 +28,7 @@ class RedirectSubscriber
     // The tag the rows are cached under, emptied by CacheTagListener when one is written or removed
     public const string CACHE_TAG = 'config_redirects';
 
-    // A path segment opening on "_" is a framework endpoint ("/fr/_components/...", "/_fragment", "/_wdt"), never a url anyone published. Checked on the requested path and not refused on the row, so a "/fr/*" row keeps covering an old site's tree without taking a localized endpoint below it down with it
+    // Skips "_" framework path segments on the requested path, so "/fr/*" rows do not swallow localized endpoints
     private const string INTERNAL_PATH_PATTERN = '#/_[^/]#';
 
     public function __construct(
@@ -52,7 +52,7 @@ class RedirectSubscriber
 
         $redirect = $this->resolve($path);
 
-        // A trailing slash does not make another url: "/contact/" and "/contact" are the same page to whoever published the link, and a row per variant would double the table. Tried only once nothing matched, so a row written with its own slash still answers for itself - and only an exact row can be gained this way, a prefix already covering whatever sits below it, slash or no slash
+        // Tries without the trailing slash only when nothing matched, so both forms need one row
         if (null === $redirect && '/' !== $path && str_ends_with($path, '/')) {
             $redirect = $this->resolve(rtrim($path, '/'));
         }
@@ -66,7 +66,7 @@ class RedirectSubscriber
             throw new GoneHttpException();
         }
 
-        // The column is nullable and only the validator forbids an empty destination on a non-gone row, so a row written around it (import, hand-made SQL) would otherwise take the whole path down with a TypeError - and this runs before the router, hence a hard 500 rather than an error page. The request simply carries on as if no row matched
+        // An empty destination written around the validator is skipped, else a TypeError before routing means a 500
         $toUrl = (string) $redirect->getToUrl();
         if ('' === $toUrl) {
             return;
@@ -78,27 +78,27 @@ class RedirectSubscriber
         $event->setResponse(new RedirectResponse($toUrl, $status));
     }
 
-    // Redirects are a url-of-a-page feature, so a request for a file that the web server did not find gets no query at all: Doctrine connects lazily and this subscriber runs on every request, so without this it is the one thing turning a missing asset into a database connection - and a page full of stale image urls into a burst of them. Uploads are left out of it: a removed file under "/medias" is a url someone did publish, and the entity refuses a row on the two prefixes covered here rather than letting it be written and never fire
+    // Missing files get no query, sparing a database connection per missing asset, uploads under "/medias" excepted
     private function isStaticAsset(string $path): bool
     {
         return 1 === preg_match(Redirect::STATIC_PATH_PATTERN, $path);
     }
 
-    // A "*" on both sides carries the tail of the path over to the destination: "/character/*" -> "/personnages/*" sends "/character/tuor" to "/personnages/tuor", which is what a renamed url tree needs. A destination without it keeps sending the whole tree to one url, which is what a tree folded into a single page needs - both are wanted, and the "*" is what tells them apart
+    // A "*" on both sides carries the path tail over, without it the whole tree goes to one url
     private function applyTail(string $path, string $fromPath, string $toUrl): string
     {
         if (!str_ends_with($fromPath, '*') || !str_ends_with($toUrl, '*')) {
             return $toUrl;
         }
 
-        // A row matched on its literal path ("/character/*" requested as such, which resolve() treats as an exact match) carries its own star over as the tail, landing on "/personnages/*" - the destination the row states, which is what makes such a row checkable by requesting it as written
+        // A literal "/character/*" request keeps its star, so the row can be checked as written
         $target = rtrim($toUrl, '*') . substr($path, \strlen(rtrim($fromPath, '*')));
 
-        // The tail is the visitor's: "/old//example.com" on a "/old/*" -> "/*" row would otherwise compute "//example.com", an absolute url a browser follows off-site, and a backslash reads as a slash to some of them
+        // Sanitizes the visitor's tail so "//example.com" or backslashes cannot redirect off-site
         return 1 === preg_match('#^[/\\\\]#', $target) ? '/' . ltrim($target, '/\\') : $target;
     }
 
-    // An exact fromPath always wins, so a single "/apidoc/*" row can cover a whole tree of removed urls while one of them keeps its own specific answer. Among prefixes the longest one wins, so "/apidoc/c975L/*" still beats a broader "/apidoc/*" covering it
+    // Exact fromPath wins over prefixes, then the longest prefix, so one URL can keep its own answer
     private function resolve(string $path): ?Redirect
     {
         $prefixMatch = null;

@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Reads an image file's intrinsic pixel size, used to fill Media::$width/$height (see VichImageResizeListener and MediaDimensionsCommand). Those two numbers are what lets a browser reserve an <img>'s box before the file is downloaded - the "img-responsive" class keeps the image fluid but says nothing about its proportions, so without them the page still shifts as each image arrives
+// Reads pixel size for Media::$width/$height, so browsers reserve image space and avoid layout shift
 class ImageDimensionsReader
 {
     // @return array{width: int, height: int}|null Null when the file is missing, or isn't an image whose size can be measured (pdf, audio, video, or an svg sized only in relative units)
@@ -29,7 +29,7 @@ class ImageDimensionsReader
         return false !== $size && $size[0] > 0 && $size[1] > 0 ? ['width' => $size[0], 'height' => $size[1]] : null;
     }
 
-    // An svg carries no binary header for getimagesize() to read - its size lives in the root element's own width/height attributes, falling back to the viewBox when those are absent or given in a unit that describes no pixel count
+    // SVG size from the root width/height attributes, else the viewBox
     private function readSvg(string $absolutePath): ?array
     {
         $useInternalErrors = libxml_use_internal_errors(true);

@@ -10,9 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Replaces every var() in a stylesheet by the value it resolves to, then drops the :root blocks that fed it. Meant for emails: a CSS inliner copies declarations into style="" attributes verbatim, so a "background-color: var(--primary)" reaches the recipient as-is - and Gmail, Outlook and most mobile clients resolve no custom property, dropping the declaration entirely. Colors simply did not apply there.
-//
-// Done here rather than at sass compile time on purpose: --primary reads "var(--c975l-color-primary, var(--button-background-primary))", and --c975l-color-primary is written at runtime by the app's own theme config (ThemeVariablesCssListener). A literal baked by sass would freeze every site on the bundle's default palette instead of the one its admin picked.
+// Resolves var() and drops :root for emails, at runtime since theme colors are set by the app, not at sass compile
 class CssVariableResolver
 {
     // A var() chain deeper than this is a cycle the CSS itself would treat as invalid
@@ -30,7 +28,7 @@ class CssVariableResolver
         return $this->stripRootBlocks($this->evaluateColorMix($this->substitute($css, $resolved, true)));
     }
 
-    // Computes the "color-mix(in srgb, <color> <p>%, <color>)" a resolved token can still hold - the footer's own border and link hover are mixed out of its background. Resolving the var() inside is not enough: color-mix is no better supported than a custom property in a mail client, so the declaration would be dropped all the same. Only the srgb form is evaluated, the only one these stylesheets use; anything else is left untouched rather than approximated in the wrong color space.
+    // Computes srgb color-mix(), unsupported by mail clients, leaving other color spaces untouched
     private function evaluateColorMix(string $css): string
     {
         // Each color is either a function call or a bare token: an "rgb(11, 55, 178)" holds commas of its own, which a plain "everything up to the comma" capture cuts in half
@@ -91,12 +89,8 @@ class CssVariableResolver
         return null;
     }
 
-    /**
-     * Every custom property declared in a :root block, later declarations winning - which is the order the
-     * layout concatenates them in: the bundle defaults first, then the site's, then the admin's own.
-     *
-     * @return array<string, string>
-     */
+    // Every custom property declared in a :root block, later declarations winning - which is the order the layout concatenates them in: the bundle defaults first, then the site's, then the admin's own.
+    /** @return array<string, string> */
     private function declaredTokens(string $css): array
     {
         preg_match_all('/:root[^{}]*\{([^{}]*)\}/', $css, $blocks);
@@ -127,13 +121,8 @@ class CssVariableResolver
         return $substituted === $value ? $value : $this->resolveValue($substituted, $tokens, $depth + 1);
     }
 
-    /**
-     * Replaces each var(--name[, fallback]) by the token's value, or by the fallback when it is undeclared.
-     * Scanned rather than matched by regex: a fallback can itself hold parentheses, which no regex closes
-     * correctly - "var(--x, color-mix(in srgb, var(--y) 50%, white))" being the case that breaks them.
-     *
-     * @param array<string, string> $tokens
-     */
+    // Replaces var() with value or fallback, scanning instead of regex since fallbacks can hold parentheses
+    /** @param array<string, string> $tokens */
     private function substitute(string $css, array $tokens, bool $isStylesheet): string
     {
         $out = '';
@@ -206,7 +195,7 @@ class CssVariableResolver
         return null;
     }
 
-    // Once every var() is resolved the :root blocks carry nothing a recipient can use, and an inliner has no element to attach them to anyway. The @layer wrapping them goes too, being both empty afterwards and unknown to most mail clients
+    // Removes the emptied :root and @layer blocks, unknown to most mail clients
     private function stripRootBlocks(string $css): string
     {
         $css = (string) preg_replace('/:root[^{}]*\{[^{}]*\}/', '', $css);

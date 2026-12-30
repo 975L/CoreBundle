@@ -14,7 +14,7 @@ use c975L\UiBundle\Model\Pagination;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// Cuts a listing into pages. A listing already read whole - every caller hands over an array, a page of books or of products being built from rows the repository has joined and sorted in php rather than from a query that could carry its own LIMIT. Replaces KnpPaginatorBundle, whose page links no listing renders any more: they all grow as the visitor scrolls (see UiBundle's infinite-scroll.js), and what is left of a paginator here is the slice and the url of the page after it
+// Slices an already loaded array into pages, replacing KnpPaginatorBundle since listings use infinite scroll
 class Paginator
 {
     // The query parameter the page is read from, short because it is shared and visible in every listing's url
@@ -53,7 +53,7 @@ class Paginator
             $perPage,
             $total,
             (string) $request?->attributes->get('_route', ''),
-            // The route's own parameters as well as the query: a listing served under "/serie/{slug}" would otherwise rebuild its next page's url without the slug it is read under, and path() would refuse to generate it
+            // Keeps route parameters too, else "/serie/{slug}" loses the slug in the next page url
             array_merge(
                 (array) $request?->attributes->get('_route_params', []),
                 $request?->query->all() ?? []

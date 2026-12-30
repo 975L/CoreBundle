@@ -57,7 +57,7 @@ class TrixExtension
             return '';
         }
 
-        // The space ahead of the break is not cosmetic: whatever reads the text without rendering it - a search engine, a screen reader - joins the two lines with nothing in between, and a title typed on two lines in the editor ("Marre" / "des radars") is read as the word "Marredes", which matches no query anyone types
+        // The space before the break matters: non-rendering readers join both lines, turning "Marre" / "des radars" into "Marredes"
         $html = (string) preg_replace('#</div>\s*<div[^>]*>#', ' <br>', trim($html));
 
         $html = (string) preg_replace('#^<div[^>]*>|</div>$#', '', $html);

@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A problem a visitor reported on one thing of the site. The thing is named rather than related (see $ownerType), and what it was called, where it was shown and which step was meant are copied at the time, so a report still reads right once the thing is renamed or gone
+// A visitor's problem report, copying the thing's title, place and step so it still reads once renamed or gone
 #[ORM\Entity(repositoryClass: ReportRepository::class)]
 #[ORM\Table(name: 'site_report')]
 #[ORM\Index(name: 'idx_report_created_at', columns: ['created_at'])]

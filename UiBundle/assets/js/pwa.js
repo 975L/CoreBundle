@@ -7,11 +7,11 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// The browser's install offer, fired once per page load: kept at the module's level so the button comes back after a Turbo visit, which swaps the body and reconnects the controller without firing it again
+// The install offer fires once per page load, so it is kept at module level to restore the button after Turbo visits
 let installPrompt = null;
 const installButtons = new Set();
 
-// iOS offers no install prompt, Safari installing from its Share menu: there the button explains how, until the site is opened as the installed app. An iPad says it is a Mac, its touch screen telling them apart
+// iOS has no install prompt, so the button explains Safari's Share menu until installed; iPads are told apart by touch
 const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || ("MacIntel" === navigator.platform && navigator.maxTouchPoints > 1);
 const isStandalone = window.matchMedia("(display-mode: standalone)").matches || true === navigator.standalone;
 const explainsIosInstall = isIos && !isStandalone;
@@ -39,7 +39,7 @@ window.addEventListener("appinstalled", () => {
     refreshInstallButtons();
 });
 
-// Registers the site's service worker (see PwaController), the browser ignoring a registration already made, and drives the install button a template may write as an "install" target, hidden until the browser offers to install
+// Registers the service worker (see PwaController) and drives the "install" button, hidden until the browser offers
 export default class extends Controller {
     static targets = ["install"];
 
@@ -58,7 +58,7 @@ export default class extends Controller {
         installButtons.delete(button);
     }
 
-    // Opens the browser's own install dialog, or on iOS the explanation the layout writes (see layout.html.twig). The offer can only be used once, whatever the answer: the browser fires a new one later if the visitor declined
+    // Opens the install dialog, or the iOS explanation; an offer is single use and a new one comes later if declined
     async install() {
         if (null === installPrompt) {
             if (explainsIosInstall) {

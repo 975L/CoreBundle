@@ -21,7 +21,7 @@ export default class extends Controller {
 
     connect() {
         this.sortState = { index: null, ascending: true };
-        // The status select opens on "unresolved" (see _table.html.twig), so the first paint has to be filtered too, not just the ones a change event triggers. Guarded: the per-page panel embeds this same table without any filter row
+        // The status select opens on "unresolved", so the first paint is filtered too, guarded for panels without a filter row
         if (this.hasStatusTarget) {
             this.filterRows();
 
@@ -53,7 +53,7 @@ export default class extends Controller {
         this.updateGrouping();
     }
 
-    // "unresolved" is the view the page opens on rather than a stored status: what is left to act upon, ie. a warning or an error nobody has declared dealt with yet. Every other value is a plain status match, and the empty one matches everything
+    // "unresolved" is the default view, not a stored status: undismissed warnings and errors; others match status, empty matches all
     matchesStatus(row, status) {
         if ('unresolved' === status) {
             return '1' !== row.dataset.acknowledged && ['warning', 'error'].includes(row.dataset.status);
@@ -72,7 +72,7 @@ export default class extends Controller {
         this.hiddenCountTarget.hidden = 0 === hidden;
     }
 
-    // Declares one row dealt with without re-running anything, or takes that back - the row leaves the default "unresolved" view on the spot, the page it was fixed from staying where it is. The dataset is only updated once the server has stored it, a row silently vanishing on a failed request being worse than one that stays
+    // Marks a row dealt with or undoes it without re-running, updating the dataset only once stored so failures never hide a row
     async acknowledge(event) {
         const button = event.currentTarget;
         const row = button.closest('tr');
@@ -124,7 +124,7 @@ export default class extends Controller {
         this.updateGrouping();
     }
 
-    // Blanks a repeated page cell and marks the row keeping it as its group's first, re-run after every sort or filter. That class only separates one page from the next (see sass/management.scss) - it carries no verdict: a row tinted with its group's worst status contradicted its own status badge, and a sort scattering a page's rows across the table made almost every row read as that page's worst one
+    // Blanks repeated page cells and marks each group's first row after sort or filter, carrying no verdict colour
     updateGrouping() {
         if (!this.groupValue) {
             return;

@@ -2,10 +2,10 @@
 {# Dynamic usage : {{ render_block(block) }} — via FormBlock.html.twig, a calculator being a Form like any other #}
 {% trans_default_domain 'ui' %}
 
-{# Given an action, the calculator is also sent like any other Form, its results travelling with it - with none, it posts nowhere, and a form element around it would let Enter submit it to the page's own URL #}
+{# Calculator posts like other Forms only with an action, else Enter would submit it to the page URL #}
 {% set submittable = uiForm.action is not null %}
 
-{# The results are already right when this renders (computed from the fields' own defaults), so a visitor with no JavaScript reads real numbers rather than empty slots — the controller below only keeps them in step as the inputs move #}
+{# Results are computed from defaults at render, so no-JS visitors read real numbers #}
 <div class="ui-form-block ui-calculator{{ uiForm.outputsFirst ? ' ui-calculator-outputs-first' }}"
      data-controller="ui-calculator"
      data-ui-calculator-url-value="{{ path('ui_form_compute', {'name': uiForm.name, '_locale': app.request ? app.request.locale : null}) }}">

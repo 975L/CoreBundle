@@ -41,7 +41,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Where reviews are decided upon and answered, whichever side they came from, not treated alike: a local review is held until published and can be dropped, an imported one keeps its text and score and is never deleted, only hidden with the "displayed" switch (the block then names the platform and links to it, as L111-7-2 asks), an abusive one being reported to the platform
+// Reviews: local ones are published or dropped; imported ones are only hidden, never edited or deleted (L111-7-2)
 class ReviewCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -102,8 +102,7 @@ class ReviewCrudController extends AbstractCrudController
     {
         $role = $this->configService->get('site-role-editor');
 
-        // The two decisions this screen exists for, as buttons rather than as a value to pick in a list and then save: what is waiting is published or turned down in one click, from the list as well as from the review itself
-        // Built as urls rather than linked to the crud action, so the csrf token each one checks travels with it: both write, and a link that writes is a link somebody else's page can make the moderator follow
+        // Publish and turn down as one-click buttons, built as urls so each carries its csrf token, both writing
         $publish = Action::new('publishReview', t('label.review_publish', [], 'ui'), 'fa fa-check')
             ->linkToUrl(fn (Review $review): string => $this->actionUrl('publishReview', $review))
             ->displayIf(static fn (Review $review): bool => $review->isLocal() && ReviewStatus::Published !== $review->getStatus())
@@ -136,16 +135,16 @@ class ReviewCrudController extends AbstractCrudController
             ->setPermission('rejectReview', $role)
             // Added rather than updated: this version of EasyAdmin puts no delete button on the edit page, and a moderator reading a review is exactly who decides to drop it
             ->add(Crud::PAGE_EDIT, Action::DELETE)
-            // Off the list on purpose: what a moderator does from there is turn a review down, which leaves the row where it is and takes its score back out. Erasing is the other gesture - an author asking for their words to go, a text that must not be held at all - and it is taken on the review itself, having read it
+            // Delete is left off the list; it erases a review for an author's request or unacceptable text, after reading it
             ->remove(Crud::PAGE_INDEX, Action::DELETE)
             // Only what this site holds alone can be deleted: removing an imported row would hide here what stays published there, and the next sync would bring it back anyway
             ->update(Crud::PAGE_EDIT, Action::DELETE, self::onLocalReviewsOnly(...))
-            // Nothing of a review is editable - its text, its score and its author are its author's - so the pencil is renamed after the one thing the page behind it is for, and shown only where an answer can actually go
+            // Review content isn't editable, so the pencil is renamed to reply and shown only where an answer can go
             ->update(Crud::PAGE_INDEX, Action::EDIT, fn (Action $action) => EasyAdminActionHelper::toIconOnly(
                 $action->setIcon('fa fa-reply')->displayIf(fn (Review $review): bool => $this->reviewService->canReply($review)),
                 $this->translator->trans('label.review_reply', [], 'ui'),
             ))
-            // Icons alone on the list, where a row carries four of them and the labels would take the width the review itself is read in - the label becomes the hover title. The edit page keeps its words, having one row of buttons and the room for them
+            // Icons only on the list to keep width for the review, labels as hover titles; the edit page keeps words
             ->update(Crud::PAGE_INDEX, 'publishReview', fn (Action $action) => EasyAdminActionHelper::toIconOnly($action, $this->translator->trans('label.review_publish', [], 'ui')))
             ->update(Crud::PAGE_INDEX, 'rejectReview', fn (Action $action) => EasyAdminActionHelper::toIconOnly($action, $this->translator->trans('label.review_reject', [], 'ui')))
             ->update(Crud::PAGE_INDEX, 'viewOnSite', fn (Action $action) => EasyAdminActionHelper::toIconOnly($action, $this->translator->trans('label.review_view_on_site', [], 'ui')))
@@ -164,13 +163,13 @@ class ReviewCrudController extends AbstractCrudController
         $review = $this->getContext()?->getEntity()->getInstance();
         $isLocal = $review instanceof Review && $review->isLocal();
 
-        // Disabled rather than hidden on an imported review, here and below: the field then says the decision is not this form's to take, where a missing one would read as a screen that forgot it - showing or hiding it is the list's switch alone, Pending meaning nothing for a review the platform moderated already
+        // Disabled rather than hidden on imported reviews, as the list's switch alone shows or hides them
         yield ChoiceField::new('status', t('label.review_status', [], 'ui'))
             // Called with the choice, not with the field: EasyAdmin passes ($value, $field) in that order, and a callable typed the other way round takes the whole screen down (see ReviewStatus::badgeFor())
             ->renderAsBadges(static fn (mixed $value): string => ReviewStatus::badgeFor($value))
             ->setDisabled(!$isLocal)
         ;
-        // One click from the list, imported reviews included: the switch toggles through the edit action, whose updateEntity() below brings the average in line. That action only accepts a field its own page declares, so the field is declared there for the switch's request alone - on the edit form, the status above already says the same thing and the two would overwrite each other
+        // One-click switch through the edit action, whose updateEntity() updates the average; the field is declared there only for that request
         $displayed = BooleanField::new('displayed', t('label.review_displayed', [], 'ui'))
             ->renderAsSwitch()
             ->setSortable(false)
@@ -181,7 +180,7 @@ class ReviewCrudController extends AbstractCrudController
         yield IntegerField::new('rating', t('label.review_rating', [], 'ui'))->setDisabled();
         yield DateTimeField::new('publishedAt', t('label.review_published_at', [], 'ui'))->setDisabled();
         yield TextField::new('source', t('label.review_source', [], 'ui'))->setDisabled()->hideOnForm();
-        // The thing the review is about, named as a visitor would name it: "book 24" says nothing to whoever has to decide on the text (the link to the page itself is the "viewOnSite" action, which works on the form too)
+        // Names the reviewed thing as visitors would, "book 24" meaning nothing to a moderator
         yield TextField::new('ownerType', t('label.review_owner', [], 'ui'))
             ->formatValue(fn (mixed $value, ?Review $review): string => $this->ownerLabel($review) ?? (string) $value)
             ->setDisabled()
@@ -289,7 +288,7 @@ class ReviewCrudController extends AbstractCrudController
             return;
         }
 
-        // Only a changed reply is sent: re-publishing an identical one would spend the platform's quota for nothing, and saving a never-answered review would delete a reply that never existed. Compared normalized on both sides, an untouched empty textarea arriving as "" where null is stored
+        // Only a changed reply is sent, to spare platform quota and not delete a missing one; compared normalized ("" vs null)
         $original = ReviewService::normalizeComment($entityManager->getUnitOfWork()->getOriginalEntityData($entityInstance)['replyComment'] ?? null);
         $reply = ReviewService::normalizeComment($entityInstance->getReplyComment());
 

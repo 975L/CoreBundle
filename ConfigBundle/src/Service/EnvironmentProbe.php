@@ -10,9 +10,7 @@
 
 namespace c975L\ConfigBundle\Service;
 
-// What the PHP process actually allows, as opposed to what a host's control panel says it allows - the two drift apart through a .user.ini, a pool override or a php.ini the panel does not show, and only the process itself can settle it. Deliberately says nothing about any host or hosting plan: it reports what it measures where it runs, and every caller decides on its own whether a missing capability matters to it.
-//
-// Every reading is SAPI-bound: php-fpm and php-cli are separate configurations, so the same site can allow a function to its web requests and refuse it to its cron, or the reverse. Nothing here can tell what the other SAPI allows - which is why getSapi() travels with the rest, a reading without it being unattributable and therefore useless to compare across sites.
+// What the PHP process actually allows, as panels drift from php.ini; SAPI-bound (fpm and cli differ), hence getSapi() travels with the reading
 class EnvironmentProbe
 {
     // Only ever a binary name here, never a path or an argument - the value reaches a shell, and the one thing that must be impossible is a caller turning a lookup into a command
@@ -42,7 +40,7 @@ class EnvironmentProbe
         return \function_exists('exec');
     }
 
-    // The version string an external binary reports, or null when it is absent, silent, or unreachable because exec() itself is unavailable. Null is deliberately the single answer to all three: a caller needing the binary is blocked the same way whichever it is, and the reason belongs to the report, not to the lookup
+    // An external binary's version, or null when absent, silent or exec() is unavailable, as the caller is blocked the same way
     public function getBinaryVersion(string $binary): ?string
     {
         if (\array_key_exists($binary, $this->binaryVersions)) {
@@ -57,11 +55,8 @@ class EnvironmentProbe
         return \extension_loaded($extension);
     }
 
-    /**
-     * The ini directives listed above, as they are actually applied.
-     *
-     * @return array<string, string>
-     */
+    // The ini directives listed above, as they are actually applied.
+    /** @return array<string, string> */
     public function getDirectives(): array
     {
         $directives = [];
@@ -73,14 +68,8 @@ class EnvironmentProbe
         return $directives;
     }
 
+    // The reading as a json array of capabilities and limits only, since full disable_functions would reveal attack surface in a payload leaving the site
     /**
-     * The whole reading, as a json-serializable array.
-     *
-     * Holds capabilities and limits, never the configuration that produced them: disable_functions in full
-     * names every function a host left reachable, which describes an attack surface rather than a capability,
-     * and this payload is built to leave the site (see StatusReportBuilder). "exec: false" is what a maintainer
-     * has to act on; the list it came from is theirs to read on their own server.
-     *
      * @param list<string> $binaries   external binaries to look up, by name
      * @param list<string> $extensions php extensions to check for
      *

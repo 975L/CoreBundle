@@ -14,7 +14,7 @@ use c975L\UiBundle\Testing\ComponentCenteringAnalyzer;
 use c975L\UiBundle\Testing\StylesheetCascade;
 use PHPUnit\Framework\TestCase;
 
-// A component laying itself out on the inline axis - centered by "margin: … auto", or broken out of the measure by a negative margin - hugs the left edge as soon as a stronger rule writes the margin shorthand, with nothing in its own sass changed to show for it: that is how the slider broke in v1.12.0, and the hero with a background and the colored flats in v1.13.0. This bundle's sheet alone; SiteBundle runs the same engine over the pair, catching what one sheet on its own cannot show
+// An inline-axis layout hugs the left when a stronger rule writes the margin shorthand, as in v1.12.0 and v1.13.0; checks this bundle's sheet only
 class ComponentCenteringTest extends TestCase
 {
     public function testNoRuleClobbersAComponentsOwnInlineLayout(): void

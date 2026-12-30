@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Service\ResetInterface;
 
-// Moves a stored PDF, and its thumbnail with it, between public/ and Media::MEMBERS_ONLY_DIRECTORY when its "members only" box is ticked or unticked without a new upload - an upload lands where the flag says on its own (see VichImageResizeListener), a file already on disk has nobody else to take it across. Deferred to postFlush like MediaFileRemoveListener, so a flush that throws leaves the file where its row still says it is
+// Moves a PDF and its thumbnail in or out of public/ when "members only" changes without a new upload, after the flush so a failure moves nothing
 #[AsDoctrineListener(event: Events::preUpdate)]
 #[AsDoctrineListener(event: Events::postFlush)]
 #[AsDoctrineListener(event: Events::onClear)]

@@ -19,7 +19,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Cleans the SVGs stored under public/medias before SvgSanitizeListener existed, as an upload now would: every bundle stores its files there. A file already clean is left alone and one that does not parse is only listed, never removed, so re-run it as often as needed
+// Cleans SVGs under public/medias stored before SvgSanitizeListener; unparsable ones are only listed, so re-run freely
 #[AsCommand(name: 'c975l:ui:media-sanitize-svg', description: 'Strips the stored SVGs of their scripts, event handlers and remote references')]
 class MediaSanitizeSvgCommand extends Command
 {

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// Guards config/vendor-assets.json, which is the only place saying which version of a third-party library this bundle ships. Offline on purpose - whether a newer version exists upstream is a question for bin/vendor-assets.sh, which is run when the dependencies are, not at every commit. What is checked here is that the manifest and the files agree: a bumped number with the old file still in place, or a refreshed file nobody declared, is a bundle telling its readers something untrue about what it serves
+// Offline check that config/vendor-assets.json versions match the shipped files; upstream newness is bin/vendor-assets.sh's job
 class VendorAssetsTest extends TestCase
 {
     public function testEveryDeclaredFileIsShipped(): void
@@ -39,7 +39,7 @@ class VendorAssetsTest extends TestCase
         }
     }
 
-    // Not every project prints a truthful version in its own banner: @hotwired/stimulus 3.2.2 still ships one reading "Stimulus 3.2.1", so no marker could prove which release is on disk. Those declare an "sha256" instead, and the guarantee is the same chain read the other way round - the url in "files" pins the version fetched, the digest pins the bytes it returned, so a file edited or swapped by hand stops being the one that url served
+    // Some banners print wrong versions (Stimulus 3.2.2 says 3.2.1), so these declare "sha256" to pin the bytes fetched from the url
     public function testALibraryWithoutAVersionBannerIsPinnedByItsDigest(): void
     {
         foreach ($this->manifest() as $library) {
@@ -54,7 +54,7 @@ class VendorAssetsTest extends TestCase
         }
     }
 
-    // A fixture the tests drive is never something a site receives, and public/ is the one place a site is served from - a fixture landing there would be a library shipped to every site by accident. It does ship, though: Testing/JsCase reads it, and it lives beside that class in src/ so the bundles depending on this one can run their own javascript through the same harness
+    // Test fixtures must never be served from public/; they ship in src/ beside Testing/JsCase so dependent bundles can use the harness
     public function testATestFixtureIsNeverServedToSites(): void
     {
         foreach ($this->manifest() as $library) {
@@ -68,8 +68,7 @@ class VendorAssetsTest extends TestCase
         }
     }
 
-    // What this bundle's own code calls on each library. A version bump is the one moment an upstream rename reaches a page, and nothing else here would notice: the version check above passes on any file carrying the new number, working or not
-    // Names, not behaviour - proving a map really draws takes a browser and a tile server, which is not what a commit can afford. What this catches is the cheap half and the one that actually happens: a public method gone or renamed between two releases
+    // Checks the names this bundle calls on each library, catching public methods gone or renamed between releases, not behaviour
     public function testEveryLibraryStillCarriesTheApiThisBundleCalls(): void
     {
         foreach ($this->manifest() as $library) {

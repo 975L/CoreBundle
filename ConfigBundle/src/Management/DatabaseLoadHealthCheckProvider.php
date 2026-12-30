@@ -18,7 +18,7 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What the database server itself did between two runs, read from its own counters (SHOW GLOBAL STATUS) - the one thing every other health check misses, all of them looking at the site from the outside. The number it watches is transactions, not queries: a page firing an n+1 is already caught by c975l:dev-profile:run, while transactions opened around nothing at all are invisible everywhere (they cost no page a millisecond a developer would notice) and are what saturates a database server first, long before its cpu
+// Reads server counters, watching empty transactions that no page check sees yet saturate the database
 class DatabaseLoadHealthCheckProvider implements HealthCheckProviderInterface
 {
     public const KIND = 'database-load';
@@ -38,7 +38,7 @@ class DatabaseLoadHealthCheckProvider implements HealthCheckProviderInterface
         'Com_delete', 'Com_delete_multi', 'Com_replace', 'Com_replace_select',
     ];
 
-    // Two readings this many seconds apart, giving the rate at the very moment of the run - the whole point being that the weekly run happens at night (see the scaffold's MaintenanceSchedule): whatever the server still does with no visitor on the site is background noise, not traffic. It sleeps, which is why nothing calls this provider from a controller (see HealthCheckProviderInterface)
+    // Two readings seconds apart at night show background load, the sleep barring controller use
     private const int SAMPLE_SECONDS = 5;
 
     // Below this, the two readings are too close together for their difference to mean anything
@@ -91,13 +91,13 @@ class DatabaseLoadHealthCheckProvider implements HealthCheckProviderInterface
             return [$this->row($url, HealthCheckResult::STATUS_SKIPPED, 'label.health_check_database_load_unavailable', ['%message%' => $e->getMessage()])];
         }
 
-        // Nothing measurable: the two readings landed too close together, or the counters went backwards between them (the server restarted mid-sample). The raw counters are still worth keeping - they're what the next run subtracts
+        // Unmeasurable if readings are too close or counters reset, raw counters kept for the next run
         $instant = $this->rates($before, $counters, $elapsed);
         if (null === $instant) {
             return [$this->row($url, HealthCheckResult::STATUS_SKIPPED, 'label.health_check_database_load_no_sample', [], ['counters' => $counters])];
         }
 
-        // The window covers days and the instant sample a few seconds, so the window is the one to judge on whenever there is one - the instant sample is what the very first run has, and what the advice compares the window against afterwards
+        // Judges on the multi-day window when present, the instant sample serving the first run
         $window = $this->windowRates($counters);
         $judged = $window ?? $instant;
 
@@ -136,7 +136,7 @@ class DatabaseLoadHealthCheckProvider implements HealthCheckProviderInterface
         return $counters;
     }
 
-    // Rates over the period separating two readings, null when the period is too short to divide by, or when the counters went backwards - they all reset when the server restarts, and a negative delta would otherwise be reported as a suspiciously quiet week
+    // Rates between readings, null if too short or counters went backwards after a restart
     private function rates(array $before, array $after, float $seconds): ?array
     {
         if ($seconds < self::MIN_SAMPLE_SECONDS) {
@@ -168,7 +168,7 @@ class DatabaseLoadHealthCheckProvider implements HealthCheckProviderInterface
         ];
     }
 
-    // The same rates against the previous run's own reading, ie. what the server averaged over the days separating them - the number a five-second sample cannot give, and the one a five-second sample is compared against
+    // Average rates since the previous run, compared against the instant sample
     private function windowRates(array $counters): ?array
     {
         $previous = $this->healthCheckResultRepository->findLatestByKind(self::KIND, 1)[0] ?? null;
@@ -184,7 +184,7 @@ class DatabaseLoadHealthCheckProvider implements HealthCheckProviderInterface
             return null;
         }
 
-        // The union fills whatever the previous run didn't store with the current reading, ie. a zero delta: a counter added to COUNTERS after that run was written has no past value, and must not be read as having jumped from nothing
+        // Union gives new counters a zero delta instead of a jump from nothing
         $rates = $this->rates($before + $counters, $counters, (float) $seconds);
 
         return null === $rates ? null : $rates + ['days' => round($seconds / 86400, 1)];

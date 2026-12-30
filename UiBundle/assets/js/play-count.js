@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { read } from "./favorite-store.js";
 
-// Counts one play when enough of the recording or film inside was played (see PlayController): a ticket asked for as it starts, handed back once the part the site sets is reached, the server alone measuring whether that much time went by - jumping ahead counts nothing. Under the token this browser already holds for its favorites, if any - none is ever made up here. Says so with a "ui-play-count:counted" event carrying the ticket, for whatever else the site gives for a play
+// Counts a play after enough was watched, via a server-timed ticket under the favorites token, then emits "ui-play-count:counted"
 export default class extends Controller {
     static values = { url: String, startUrl: String };
 

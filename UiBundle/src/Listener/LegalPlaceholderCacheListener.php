@@ -23,14 +23,14 @@ use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Drops the cached legal_model renders when one of the configs they resolve inside themselves changes - BlockCacheInvalidationListener only ever sees Block/Media, so without this an edited contact email would never reach an already published legal notice
+// Drops cached legal_model renders when a config they resolve changes, which block invalidation never sees
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::postRemove)]
 #[AsDoctrineListener(event: Events::postFlush)]
 class LegalPlaceholderCacheListener
 {
-    // The settings a model reads without ever printing, which no placeholder list knows about: a model branching on one of them depends on it exactly as much as on a marker it substitutes, and a cached render that outlives the change says what the site stopped doing
+    // Settings a model branches on without printing, which no placeholder list knows about
     private const array CONDITION_SLUGS = [
         'site-has-accounts',
         // On which the data security page says the connection is encrypted
@@ -42,7 +42,7 @@ class LegalPlaceholderCacheListener
         'ui-ai-assistant-site-model',
     ];
 
-    // The connectors a model names, each one chosen and keyed by its own family of entries: captcha_provider(), analytics_provider(), age_verification_provider(), ui_map_settings() and oauth_login_providers() answer from them, a provider added later bringing its keys under the same prefix
+    // Connectors a model names, each configured by its own prefixed entries, so new providers are covered
     private const array CONDITION_PREFIXES = [
         'captcha-',
         'analytics-',

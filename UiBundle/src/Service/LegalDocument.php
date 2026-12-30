@@ -65,12 +65,7 @@ class LegalDocument
         return substr(hash('xxh128', $this->html($model, $locale)), 0, 16);
     }
 
-    /**
-     * The document as a file, drawn once and kept until its text changes.
-     *
-     * Under "var/", not "public/": a deployment wipes it and the next visitor pays for one render, where a file
-     * left in the document root would be served after the text under it had moved on.
-     */
+    // Document cached until its text changes, under var/ so a deploy wipes it rather than serving stale files
     public function pdf(string $model, string $locale, string $template = '@c975LUi/legal/pdf.html.twig'): string
     {
         $file = $this->cacheFile($model, $locale);
@@ -109,7 +104,7 @@ class LegalDocument
         return $this->renderer->render($model, $data['latestUpdate'] ?? null, (array) ($data['customization'] ?? []), $locale);
     }
 
-    // The block the site publishes that model with: a hidden one or one out of its dates, or one on a page unpublished or in the trash, is not the text a customer reads - among the rest the oldest, stable between two requests; a block no provider locates (no page management installed) is kept, having no page to be unpublished
+    // Oldest visible published block carrying the model; hidden, expired or unpublished ones don't count
     private function block(string $model): ?Block
     {
         $candidates = array_values(array_filter(

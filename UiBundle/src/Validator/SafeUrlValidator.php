@@ -15,7 +15,7 @@ use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
-// Reads an address the way a browser's parser does, or more strictly: an entity decoded, then every control, space and invisible character taken out, a browser ignoring them at the front of an address and tabs and newlines anywhere in it ("java\tscript:")
+// Reads an address at least as strictly as browsers, decoding an entity and removing control, space and invisible characters ("java\tscript:")
 class SafeUrlValidator extends ConstraintValidator
 {
     // The value a link field stores for a page or a route of the site, the one form a colon may take outside a scheme of the list (see SiteBundle's LinkTargetChoices)

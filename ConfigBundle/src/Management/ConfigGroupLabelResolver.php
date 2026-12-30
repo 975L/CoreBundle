@@ -15,8 +15,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // What a config group is called on screen, and the order those names come in - the group itself being stored as an English slug, which is neither what the admin reads nor what they look the row up by
 class ConfigGroupLabelResolver
 {
-    // The three bands the "pick a group" screen is read in, in the order it draws them: what the site says about itself, what its bundles brought, and what is only ever touched once
-    // A drawer named by a bundle and listed in neither falls in the middle one, which is what a satellite's drawer is (see ECOSYSTEM.md §15) - so a bundle installed tomorrow lands where it belongs without naming itself here
+    // Three drawer bands, unlisted bundle drawers falling in the middle one
     public const string BAND_SITE = 'site';
 
     public const string BAND_FEATURES = 'features';
@@ -38,14 +37,8 @@ class ConfigGroupLabelResolver
         return $group ? $this->translator->trans('label.group_' . $group, [], 'config') : '';
     }
 
+    // Sorts drawers by label, with Collator when intl is available so accents sort properly
     /**
-     * Orders the rows of the "pick a group" screen on the label each one shows.
-     *
-     * Sorted on the slug, "IA", "Sauvegarde" and "Crédits" came out in the order "ai", "backup", "credits" -
-     * alphabetical to nobody reading the screen. Compared through Collator when the intl extension is there, so an
-     * accented label sorts where a reader looks for it; through a plain comparison otherwise, this bundle not
-     * requiring that extension.
-     *
      * @param array<string, int> $counts count per group, keyed by slug
      *
      * @return array<string, int>
@@ -65,8 +58,7 @@ class ConfigGroupLabelResolver
         return $counts;
     }
 
-    // The same rows, cut into the three bands the screen reads in - a hundred and sixty drawers laid flat drown the five an editor opens on the day the site goes live
-    // A band holding nothing is left out rather than drawn empty: a site without a single satellite has no features to show
+    // Cuts drawers into the three bands the screen reads in, leaving empty bands out
     /**
      * @param array<string, int> $counts count per group, keyed by slug
      *

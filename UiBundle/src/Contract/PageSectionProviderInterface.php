@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Contract;
 use c975L\UiBundle\Model\PageSection;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// Implement to add a section of your own to a display page another bundle owns (a book, a product, a campaign...): where it goes, its name and the fragment it prints, decided thing by thing, so a section with nothing to show for one thing is simply not given. The page's bundle asks PageSectionRegistry and lays the sections among its own. Picked up by autoconfiguration, nothing to declare
+// Implement to add a section to another bundle's display page, omitted when empty for that thing; autoconfigured
 #[AutoconfigureTag(self::TAG)]
 interface PageSectionProviderInterface
 {

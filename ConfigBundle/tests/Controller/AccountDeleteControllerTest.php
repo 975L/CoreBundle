@@ -43,7 +43,7 @@ use Symfony\Component\Validator\Validation;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-// The action run through a real form and validator, the collaborators around it mocked: what reaches the database, the event and the session is what is asserted. The firewall itself, sending an anonymous visitor to the login page, is covered by the scaffold's functional AccountDeleteControllerTest
+// Real form and validator with mocked collaborators, asserting database, event and session; the firewall is tested elsewhere
 class AccountDeleteControllerTest extends TestCase
 {
     use ControllerContainerTestTrait;

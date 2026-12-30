@@ -21,7 +21,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Someone invited to enter the site by email: the invitation prepared for what it ties the account to, then kept under the hash of a token only the link mailed carries (see InvitationAccepter for the other end)
+// Invites someone by email, prepared for what the account is tied to, stored under the hash of the token only the link carries
 class InvitationSender
 {
     // The site's own email, composed in the back office (see UserFormSeeder)
@@ -51,7 +51,7 @@ class InvitationSender
         return null === $subject ? null : new Invitation()->tieTo((string) $target, (string) $reference, $subject);
     }
 
-    // The invitation kept and mailed with a new link, for the first time or again: the link sent before stops working, as do the ones waiting for the same address and the same reference. False when the email did not leave, the invitation staying in the list to be sent again
+    // Keeps and mails the invitation with a new link, killing earlier ones for the address and reference; false if the email did not leave
     public function send(Invitation $invitation): bool
     {
         foreach ($this->invitationRepository->findBy(['email' => $invitation->getEmail(), 'target' => $invitation->getTarget(), 'reference' => $invitation->getReference()]) as $previous) {

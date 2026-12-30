@@ -159,7 +159,6 @@
     --toc-column-width: 220px;
     --toc-current-color: var(--primary-ink);
     --toc-gap: 0.5rem;
-    /* What the resting bar covers, which is what a section jumped to has to leave above itself - one 44px chip plus its own breathing room. Stated rather than measured: a nonced style-src drops any rule a script writes onto an element */
     --toc-height: 4rem;
     --toc-marker-width: 3px;
     /* Where the bar comes to rest - the same height a fixed header covers, which is what --scroll-offset already says. A site whose header scrolls away with the page sets this to 0 */

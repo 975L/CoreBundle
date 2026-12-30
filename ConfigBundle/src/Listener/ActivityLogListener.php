@@ -31,12 +31,12 @@ use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// Writes the activity log: whatever a signed-in account saves under the back office's path or through its agents on the MCP endpoint, whichever bundle the entity comes from. The front's own writes (a play, a favorite, a form sent) and the console's are no part of it, which is what keeps the log readable with no list of entities to maintain
+// Logs back office and MCP agent saves of any bundle, not front or console writes, with no entity list
 #[AsDoctrineListener(event: Events::onFlush)]
 #[AsDoctrineListener(event: Events::postFlush)]
 class ActivityLogListener
 {
-    // Written on every save whatever was edited: a row carrying nothing else is no decision of anyone's. "position" goes with them, as moving one block renumbers all its siblings, and so do the two fields LastLoginRecorder writes, every call of an agent being a login
+    // Ignores fields written on every save, "position" renumbering siblings, and LastLoginRecorder's two fields
     private const array IGNORED_FIELDS = ['modification', 'updatedAt', 'user', 'position', 'lastLogin', 'inactivityNoticeSentAt'];
 
     private const string TRASH_FIELD = 'isDeleted';
@@ -150,7 +150,7 @@ class ActivityLogListener
         }
     }
 
-    // The many-to-many fields rewritten, by owner: a join table is no column of the entity, so no change set names them. The owning side only, the inverse one writing nothing, and an owner being created or deleted already has its own row
+    // Records rewritten many-to-many fields, owning side only, since join tables appear in no change set
     /** @return array<int, array{owner: object, changes: array<string, bool|null>}> */
     private function relationChanges(UnitOfWork $unitOfWork): array
     {

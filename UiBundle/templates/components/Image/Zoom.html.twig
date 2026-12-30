@@ -1,18 +1,18 @@
 {# <twig:c975LUi:Image:Zoom src="path/to/medium.webp" highres="path/to/highres.webp" [highresExists=false] [alt=""] [label=""] [class=""] [priority=true] [width=""] [height=""] [linkClass=""]/> #}
-{# The picture a page displays, opening its own high resolution over the page rather than on a page of its own: a listing keeps browsing the stored (medium) files, and the heavy one is only fetched the moment a visitor asks to see it #}
-{# "src" is what the page shows, "highres" the file the zoom opens - an entity implementing VichMultiSizeImageInterface has both, the second being the "-highres.webp" its upload produced beside the first #}
+{# Listing shows medium files and opens the high resolution over the page, fetched only on demand #}
+{# "src" is the displayed image, "highres" the one the zoom opens (see VichMultiSizeImageInterface) #}
 {% set alt = alt|default('') %}
 {# A "-highres.webp" missing on disk (a media uploaded before its entity produced one) opens the stored file instead: without javascript, or on a Ctrl+click, the link would otherwise lead to a 404 #}
 {# "highresExists": true for a file served by a route, which no public file answers for #}
 {% set highres = highres|default('') is not empty and highres != src|default('') and not highresExists|default(false)|to_bool and not asset_exists(highres) ? src : highres|default('') %}
-{# The words the link is announced with. Told apart by the two files themselves: a caller handing the same file twice has no bigger one to promise - what the click does is open the picture over the page, and saying "haute résolution" there would announce a resolution that is not coming #}
+{# Link wording only promises high resolution when the two files differ #}
 {% set label = label|default('') is not empty ? label : (highres|default('') == src|default('') ? 'label.enlarge_image' : 'label.see_high_resolution')|trans({}, 'ui') %}
 {# "priority": the picture a page is built around is above the fold, so it opts out of lazy-loading by default here, unlike Image.html.twig - pass false for one further down #}
 {% set priority = priority is defined ? priority|to_bool : true %}
 {# Nothing to open: the picture is rendered on its own rather than wrapped in a link that would lead to itself #}
 {% set zoomable = highres|default('') is not empty %}
 
-{# The link and the dialog under one element carrying the controller: a Stimulus target is looked up inside its controller's own element, and a dialog left as the link's sibling would never be found. "display: contents" keeps the wrapper out of the layout, so the picture sits exactly where it would without the zoom #}
+{# Link and dialog share the controller element so Stimulus finds targets; "display: contents" keeps layout #}
 {# Never place this component inside a <p>: <dialog> closes an open paragraph implicitly, and the browser hoists it out of the wrapper, leaving the controller with no target #}
 {% if zoomable %}<div class="image-zoom" data-controller="imageZoom">{% endif %}
     {# The markup is written out rather than delegated to c975LUi:Image:Link: that component lets nothing through onto the <a> itself, and both the Stimulus action and the class belong there #}
@@ -23,6 +23,6 @@
         <img src="{{ asset(src) }}" class="img img-responsive {{ class|default('') }}" alt="{{ alt }}"{% if alt is empty %} aria-hidden="true"{% endif %}{% if width|default('') %} width="{{ width }}"{% endif %}{% if height|default('') %} height="{{ height }}"{% endif %}{% if priority %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
     {% if zoomable %}</a>
 
-    {# A native <dialog> (backdrop, escape key and focus trap included), left empty until opened since an <img> without a src is invalid HTML. No close button: a click anywhere inside closes, so a cross would only cover the image #}
+    {# Native <dialog> left empty until opened (<img> needs src), a click anywhere closes so no close button #}
     <dialog class="image-zoom__dialog" data-imageZoom-target="dialog" data-action="click->imageZoom#close"></dialog>
 </div>{% endif %}

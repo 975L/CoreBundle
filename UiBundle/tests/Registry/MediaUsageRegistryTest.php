@@ -132,7 +132,7 @@ class MediaUsageRegistryTest extends TestCase
         $this->assertSame([], $registry->getBinnedOnlyMediaIds([]));
     }
 
-    // BlockMediaUsageProvider reports every media hanging off a block without ever knowing what owns that block, so its usage carries no key at all - counting it as live would bury the answer of the provider that does know
+    // BlockMediaUsageProvider reports block media with no key, so it must not count as live and bury the owner's answer
     public function testGetBinnedOnlyMediaIdsIgnoresAUsageWithNoVerdict(): void
     {
         $knowing = $this->createStub(MediaUsageProviderInterface::class);
@@ -160,7 +160,7 @@ class MediaUsageRegistryTest extends TestCase
         $this->assertSame([], $registry->getBinnedOnlyMediaIds([]));
     }
 
-    // The real pair, as a site runs them: UiBundle reports every media hanging off a block, and would sink the verdict of the bundle that owns the page if its silence counted as "live" - which is exactly what a media of a binned page looks like
+    // With both providers as sites run them, UiBundle's silence must not count as "live", or binned page media look used
     public function testGetBinnedOnlyMediaIdsWithTheRealBlockProviderBeside(): void
     {
         $block = new Block();

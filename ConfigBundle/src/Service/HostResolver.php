@@ -10,10 +10,10 @@
 
 namespace c975L\ConfigBundle\Service;
 
-// Whether a hostname exists at all, kept out of DeploymentHealthCheckProvider so it stays testable without dns. What it is for: a failed http call means two opposite things depending on the answer here - nothing serving that hostname, or something serving it badly
+// Whether a hostname exists, apart for testing without dns, telling a failed http call's "nothing there" from "served badly"
 class HostResolver
 {
-    // Both record types are asked for in one call: a host served over IPv6 only has no A record whatsoever, and gethostbyname() would report it as not existing at all. Errors are silenced rather than raised, an unresolvable name being the very answer wanted here
+    // Asks both record types, since an IPv6-only host has no A record; errors silenced as an unresolvable name is the answer wanted
     public function resolves(string $host): bool
     {
         $records = @dns_get_record($host, \DNS_A | \DNS_AAAA);

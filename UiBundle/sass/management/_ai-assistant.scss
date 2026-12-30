@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* AI ASSISTANT (assets/js/ai-assistant.js) - chat log for the dashboard assistant page */
 .ai-assistant {
     max-width: 640px;
@@ -52,7 +58,7 @@
     flex-basis: 100%;
 }
 
-/* DONOVAN PANEL (templates/management/_donovan_panel.html.twig) - a drawer over the right of every admin page, opened from EasyAdmin's top bar or Ctrl/Cmd+K; the trigger stays fixed in the corner should that bar ever be missing */
+// Donovan panel (_donovan_panel.html.twig): right drawer on admin pages, opened from the top bar or Ctrl/Cmd+K, with a fallback trigger
 .ai-assistant-panel > .ai-assistant-trigger {
     position: fixed;
     top: .75rem;
@@ -73,7 +79,7 @@
     color: var(--bs-primary, #0d6efd);
 }
 
-// The shortcut, read by a keyboard user and hidden on a phone, which has none. EasyAdmin's key in the colours of the button around it, nested to outrank `.ea-kbd`, with its own margin inside EasyAdmin's label span where the trigger's gap no longer reaches
+// Shortcut for keyboard users, hidden on phones; EasyAdmin's key styled like the button, outranking `.ea-kbd`
 .ai-assistant-trigger .ai-assistant-trigger__shortcut {
     --kbd-bg: transparent;
     --kbd-border-color: currentColor;
@@ -106,7 +112,7 @@
     padding: 1rem;
 }
 
-// Beside the guided-project panel (22rem wide, see ConfigBundle's management.scss) rather than under it: a parcours Donovan cited is read with the answer that cited it. Too narrow for both, the parcours, drawn above, is the one read
+// Sits beside the guided-project panel (22rem, ConfigBundle management.scss), which wins when both do not fit
 @media (min-width: 64rem) {
     body:has(.guided-project-panel) .ai-assistant-panel__body {
         right: 23rem;

@@ -7,13 +7,13 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Keeps a calculator Form's results in step with its inputs. The arithmetic itself stays in PHP (see CalculatorController/ExpressionEvaluator): a formula an admin typed has one implementation, and this controller only carries values there and answers back. The page already renders correct results server-side, so nothing here is needed for the calculator to be right - only for it to follow along
+// Keeps calculator results following inputs, arithmetic staying in PHP; the server already renders correct results
 export default class extends Controller {
     static targets = ["results", "reset"];
 
     static values = { url: String };
 
-    // The only controls a formula can read (see ExpressionEvaluator) - a calculator given an action also carries a name, an email and a message, which must never ride the query string of a GET into the server's logs, nor send a request per keystroke typed in them
+    // Only controls a formula reads are sent, so names, emails and messages never reach GET logs or trigger requests
     static COMPUTED = 'input[type="number"][name], input[type="range"][name], input[type="checkbox"][name], select[name]';
 
     // Long enough that dragging a slider sends a handful of requests rather than one per pixel, short enough to read as immediate
@@ -90,7 +90,7 @@ export default class extends Controller {
         });
     }
 
-    // Writes the choices that differ from the defaults into the address, so it can be shared as is and opened on the same estimate - the controls left at their default stay out of it, and whatever else the query string held is kept
+    // Writes non-default choices to the address so estimates can be shared, keeping other query parameters
     writeUrl() {
         const url = new URLSearchParams(window.location.search);
         this.element.querySelectorAll(this.constructor.COMPUTED).forEach((input) => {
@@ -133,7 +133,7 @@ export default class extends Controller {
         this.controller?.abort();
     }
 
-    // A range input shows no value of its own, in any browser - so the one being dragged is written beside it. Built here rather than in the template: without JavaScript the slider cannot be moved to a value worth reading anyway, and an empty box would be the only thing left of it
+    // Writes a value beside the dragged range input, built in JS since it is useless without JavaScript
     readout(input) {
         if (input.type !== "range") {
             return;
@@ -150,7 +150,7 @@ export default class extends Controller {
         readout.textContent = this.grouped(input.value);
     }
 
-    // Grouped the way the page's own language groups a number - "15 000" on a French page, never "15000". The document's language and not the browser's: this sits beside results the server formatted in that same language, and a visitor arriving with an English browser must not read the two differently
+    // Numbers are grouped by the document's language, not the browser's, to match server formatting
     grouped(value) {
         const number = Number(value);
 

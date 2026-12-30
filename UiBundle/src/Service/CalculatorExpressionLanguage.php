@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Service;
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
-// The expression language a FormOutput is written in - deliberately smaller than Symfony's own: registerFunctions() is overridden WITHOUT calling the parent, which is what drops the built-in "constant()" and "enum()", the only two functions able to reach outside the values handed to evaluate(). What remains is six arithmetic helpers, and variables that ExpressionEvaluator guarantees are floats, so nothing an admin can type has an object to call a method on
+// FormOutput expression language, parent registerFunctions() skipped to drop "constant()" and "enum()", only floats as variables
 class CalculatorExpressionLanguage extends ExpressionLanguage
 {
     public const FUNCTIONS = ['abs', 'ceil', 'floor', 'max', 'min', 'round'];

@@ -14,7 +14,7 @@ use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Event\PreRemoveEventArgs;
 
-// Shared Doctrine lifecycle wiring for a listener reacting to a Block kind changing (add/edit/remove all delegate to invalidate()) - a subclass only declares which kind it filters on and which cache tag it invalidates. Lives here rather than in SiteBundle, where it started: SocialBundle had written the same wiring by hand for its own singleton blocks
+// Shared listener wiring for a Block kind's changes, subclasses declaring only the kind and the cache tag
 abstract class AbstractBlockCacheInvalidationListener
 {
     public function postPersist(PostPersistEventArgs $args): void

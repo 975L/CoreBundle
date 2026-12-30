@@ -126,6 +126,19 @@ class AppTokenManagerTest extends TestCase
         $this->assertNull($this->rows[1]->getLabel());
     }
 
+    // The tokens left idle a year are deleted as another one is made, a connection or a code
+    public function testTheIdleTokensAreDeletedAsAnotherIsMade(): void
+    {
+        $repository = $this->createMock(AppTokenRepository::class);
+        $repository->expects($this->exactly(2))->method('deleteIdle')->with($this->callback(
+            static fn (\DateTimeImmutable $before): bool => abs($before->getTimestamp() - new \DateTimeImmutable(AppTokenManager::IDLE_LIFETIME)->getTimestamp()) < 5
+        ));
+        $manager = new AppTokenManager($repository, $this->createStub(EntityManagerInterface::class), $this->createStub(ConfigServiceInterface::class), $this->createStub(ChildProfileLoader::class));
+
+        $manager->open($this->createStub(UserInterface::class), 'Pixel');
+        $this->code($manager);
+    }
+
     // Played once: the second try finds nothing
     public function testACodeWorksOnlyOnce(): void
     {

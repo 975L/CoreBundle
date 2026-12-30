@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -20,7 +20,7 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 
-// The pseudo and the password of a child's profile checked, for the children's door of the site (ChildLoginController) and the one of its app (AppLoginController) alike. Each attempt is counted as the login_throttling of a firewall counts them, per pseudo and address (c975l_child_login) then per pseudo alone (c975l_child_login_pseudo), the counts cleared once right
+// Checks a child's pseudo and password for site and app, throttled per pseudo and address, then per pseudo alone, counts cleared on success
 class ChildAuthenticator
 {
     use CountedAccountTrait;

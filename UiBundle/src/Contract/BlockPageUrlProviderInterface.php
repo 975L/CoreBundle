@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// Implement to tell where a block of some kind is shown on the front end, so a bundle links to its own block without knowing which page the site put it on - SiteBundle answers with the published Page carrying it, anchor included. Consumed by the "block_page_url" Twig function
+// Implement to tell where a block kind is shown on the front end, used by the "block_page_url" Twig function
 #[AutoconfigureTag('c975l.block_page_url_provider')]
 interface BlockPageUrlProviderInterface
 {

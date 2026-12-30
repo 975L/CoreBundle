@@ -15,8 +15,7 @@ use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Events;
 
-// Writes the wording a seeded form carries in the site's other languages, once the flush that saved it has given its fields their ids (see FormSeeder::queueTranslations)
-// The seeder never flushes - the caller decides when, a batch of seeds being one transaction - so this is the only place that knows the ids exist
+// Writes seeded form translations after the flush, the only place field ids exist since the seeder never flushes
 #[AsDoctrineListener(event: Events::postFlush)]
 class SeededTranslationWriteListener
 {

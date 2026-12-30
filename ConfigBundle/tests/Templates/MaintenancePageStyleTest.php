@@ -16,7 +16,7 @@ use Twig\Loader\ArrayLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The page served while the site is down carries no external asset at all - it has to render with everything else cut off - so its styling is a local <style>. Which a nonce'd style-src only authorizes if that element carries the nonce, and csp_nonce() only exists once a site has configured a csp section: the two cases below are both real, and the page must render in either.
+// The maintenance page inlines its <style>, needing the nonce when csp_nonce() exists, and must render either way
 class MaintenancePageStyleTest extends TestCase
 {
     // A nonce present on style-src makes 'unsafe-inline' a no-op, so without this the page renders unstyled on every site having a CSP
@@ -37,7 +37,7 @@ class MaintenancePageStyleTest extends TestCase
         $this->assertStringContainsString('label.maintenance', $html, 'The page itself no longer renders.');
     }
 
-    // The trans filter is the framework's, csp_nonce() NelmioSecurityBundle's - neither bundle is booted here. The shipped source is loaded under a name of its own per case: "guard" is resolved when the template is compiled, and Twig names a compiled class after the template name alone, so one name would have the second case reuse the first one's compilation
+    // Stubs trans and csp_nonce(), with a template name per case since Twig resolves "guard" at compile time
     private function render(bool $withNonce): string
     {
         $name = $withNonce ? 'maintenance-nonced' : 'maintenance-bare';

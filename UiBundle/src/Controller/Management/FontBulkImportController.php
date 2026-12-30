@@ -97,7 +97,7 @@ class FontBulkImportController extends AbstractController
         return $this->redirect($this->adminUrlGenerator->setController(FontCrudController::class)->setAction(Action::INDEX)->generateUrl());
     }
 
-    // Name/weight/style guessed from the filename (see FontFilenameParser), all three still editable afterwards - null for anything that isn't a usable font upload, which the caller reports back as skipped rather than failing the whole batch
+    // Name, weight and style guessed from the filename and editable later; null for unusable files, reported as skipped
     private function buildFont(mixed $file): ?Font
     {
         if (!$file instanceof UploadedFile || !$file->isValid() || !$this->isValidFontFile($file)) {

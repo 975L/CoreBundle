@@ -17,7 +17,7 @@ use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\TwigFilter;
 
-// Every page of a listing carried page 1's title and description, so a search engine folded "?p=2" into page 1 as a duplicate despite its own canonical. The statements are read out of layout.html.twig itself, so this checks the template that ships and not a copy of it
+// Listing pages shared page 1's title and description, folding "?p=2" as duplicate; checked in the shipped layout.html.twig
 class ListingPageMetaTest extends TestCase
 {
     // The layout's page suffix, title and description statements, rendered on their own with the page number in the query

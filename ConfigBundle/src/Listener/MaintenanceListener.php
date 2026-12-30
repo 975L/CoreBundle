@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Twig\Environment;
 
-// Priority 6 = after FirewallListener (8), late enough for isGranted() below to resolve the token itself on a lazy firewall - it is only reached when maintenance is on, so a request never pays for it otherwise
+// Priority 6, after FirewallListener, so isGranted() works on lazy firewalls, only called in maintenance
 #[AsEventListener(event: 'kernel.request', method: 'onKernelRequest', priority: 6)]
 class MaintenanceListener
 {
@@ -57,7 +57,7 @@ class MaintenanceListener
     {
         $response = new Response($html, 503);
 
-        // Retry-After is only a hint, never a promise: a crawler coming back too early just meets another 503 and applies its own backoff, whereas too long a delay keeps it away after the site is back - hence the deliberately short hour, whatever the maintenance's real length
+        // Short one-hour Retry-After, since crawlers back off themselves while a long one keeps them away
         $response->headers->set('Retry-After', (string) self::RETRY_AFTER);
 
         // Keeps any proxy/CDN from serving the maintenance page once the site is back up
@@ -76,7 +76,7 @@ class MaintenanceListener
             return true;
         }
 
-        // The status report is what a console reads to know a site is mid-upgrade - serving it the HTML maintenance page hides exactly the moment it is most worth reading. Read-only, and already closed to anyone without the key
+        // Status report stays served in maintenance, when it matters most, being read-only and key protected
         if (str_starts_with($path, '/status/report')) {
             return true;
         }
@@ -101,7 +101,7 @@ class MaintenanceListener
     {
         $hash = (string) $this->configService->get('site-maintenance-hash');
 
-        // Both sides cast and the empty hash excluded: the entry ships with a null value, which a visitor's absent "?t=" matched exactly, making every anonymous request exempt and the whole maintenance mode inert
+        // Casts both sides and excludes empty hash, since a null entry matched a missing "?t=" and disabled maintenance
         if ('' !== $hash && (string) $request->query->get('t') === $hash) {
             $request->getSession()->set('site-maintenance', [
                 'access' => true,

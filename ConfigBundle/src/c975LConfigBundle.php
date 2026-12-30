@@ -57,7 +57,7 @@ class c975LConfigBundle extends AbstractBundle
 {
     public function prependExtension(ContainerConfigurator $containerConfigurator, ContainerBuilder $container): void
     {
-        // The ceiling is lifted under "test": a functional suite drives its whole run from one address and meets the sixtieth request where a visitor never would, so a site's tests would answer 429 to each other rather than to a scraper. The listener stays wired and still consumes, only nothing is ever refused - what a refusal does is covered by RateLimitListenerTest, which builds its own limiter. hasParameter() guards the bundle's own tests, which prepend onto a bare ContainerBuilder holding no kernel parameter at all
+        // Limit lifted under "test", where one address runs the whole suite; hasParameter() guards tests on a bare ContainerBuilder
         $testEnvironment = $container->hasParameter('kernel.environment') && 'test' === $container->getParameter('kernel.environment');
 
         // First what ConfigBundle asks of the framework itself, none of which the 18 sites installing it should have to declare
@@ -68,7 +68,7 @@ class c975LConfigBundle extends AbstractBundle
                     __DIR__ . '/../assets' => '@c975l/config-bundle',
                 ],
             ],
-            // The store the front limiter counts in, pinned to the filesystem rather than left to cache.app: sparing the database a connection under a burst is the entire reason this exists, so a site whose application cache runs on PDO must not drag the counter there with it. Declared as a pool and not built by hand, which is what makes it a real cache.pool - visited by cache:pool:prune, where a hand-built adapter accumulates expired counter files nobody ever removes. It lives under the cache directory and is therefore emptied by cache:clear: harmless for a ten-second window, a deployment at worst letting one burst through
+            // Filesystem pool for the front limiter, sparing the database under a burst; a real cache.pool so cache:pool:prune visits it
             'cache' => [
                 'pools' => [
                     'c975l.rate_limiter' => [
@@ -79,7 +79,7 @@ class c975LConfigBundle extends AbstractBundle
             'rate_limiter' => self::rateLimiters($testEnvironment),
         ]);
 
-        // Then the user entity every c975L bundle relates to: they map against Contract\UserInterface, Doctrine resolves it to the application's own App\Entity\User. Guarded because a bundle checkout running its own tests has no DoctrineBundle registered
+        // Maps Contract\UserInterface to App\Entity\User, guarded because a bundle checkout running its tests has no DoctrineBundle
         if ($container->hasExtension('doctrine')) {
             $container->prependExtensionConfig('doctrine', [
                 'orm' => [
@@ -90,14 +90,14 @@ class c975LConfigBundle extends AbstractBundle
             ]);
         }
 
-        // Scheduled tasks keep running in the scheduler worker, where their RunCommandMessage would otherwise follow the "async" route the health check button gives it. Symfony 8.2 deprecates leaving the choice unset, its default turning to true in 9.0. Guarded because a bundle checkout running its own tests has no SchedulerBundle registered
+        // Keeps scheduled tasks in the scheduler worker, since Symfony 8.2 deprecates leaving it unset; guarded for checkouts without SchedulerBundle
         if ($container->hasExtension('scheduler')) {
             $container->prependExtensionConfig('scheduler', [
                 'use_messenger_routing' => false,
             ]);
         }
 
-        // The CSP nonce cookie, signed so only a value this server issued is ever read back: an unsigned nonce is a nonce an injected script can carry (see CookieNonceGenerator). Both names, the secure one carrying the "__Host-" prefix and this config being unable to depend on the request. hash_algo stated rather than left to the default, which nelmio/security-bundle deprecates since 3.4 and changes in 4.0 - sha256 is that current default, so cookies already signed stay valid. Prepended rather than left to each site, the cookie being the bundle's own
+        // Signed CSP nonce cookie (both names, "__Host-" included) so only server values are read back; hash_algo sha256 stated as the default changes
         if ($container->hasExtension('nelmio_security')) {
             $container->prependExtensionConfig('nelmio_security', [
                 'signed_cookie' => [
@@ -113,7 +113,7 @@ class c975LConfigBundle extends AbstractBundle
     private static function rateLimiters(bool $testEnvironment): array
     {
         return [
-            // 60 requests per 10 seconds, sliding: a page and the handful of dynamic sub-requests it pulls stay well under, while a catalogue scraper - the one measured ran at 13 req/s - is cut at its sixtieth. A per-minute ceiling loose enough for a human never catches a burst that is over in 16 seconds. Declared here rather than asked of the 18 sites installing the bundle, exactly as UiBundle declares its own; an application naming "c975l_front_request" itself still decides, its config being merged over this one
+            // 60 requests per 10 seconds sliding, above page traffic but cutting scrapers (measured 13 req/s); an app's own config wins
             'c975l_front_request' => [
                 'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',
                 'limit' => 60,
@@ -134,7 +134,7 @@ class c975LConfigBundle extends AbstractBundle
                 'interval' => '24 hours',
                 'cache_pool' => 'c975l.rate_limiter',
             ],
-            // 5 wrong passwords per child's pseudo and address in 15 minutes, then 25 per pseudo whatever the address, as the login_throttling of a members' firewall, the children signing in through a form of their own (see ChildLoginController)
+            // Child login throttling: 5 wrong passwords per pseudo and address in 15 minutes, 25 per pseudo from any address
             'c975l_child_login' => [
                 'policy' => 'sliding_window',
                 'limit' => 5,
@@ -147,7 +147,7 @@ class c975LConfigBundle extends AbstractBundle
                 'interval' => '15 minutes',
                 'cache_pool' => 'c975l.rate_limiter',
             ],
-            // 5 wrong passwords per member's address and network address in 15 minutes, then 25 per member whatever the network address: the app's stateless firewall has no login_throttling (see MemberAuthenticator)
+            // App member login throttling, as the stateless firewall has none: 5 per member and address in 15 minutes, 25 per member
             'c975l_app_login' => [
                 'policy' => 'sliding_window',
                 'limit' => 5,
@@ -245,13 +245,13 @@ class c975LConfigBundle extends AbstractBundle
                 ->tag('kernel.event_listener', ['event' => KernelEvents::RESPONSE, 'method' => 'onKernelResponse', 'priority' => -999]);
         }
 
-        // CookieNonceGenerator implements a NelmioSecurityBundle interface, so its class isn't loadable without that bundle. The package requires it now (UiBundle's layout calls csp_nonce()), the guard staying as the cheap way not to depend on that being true forever
+        // CookieNonceGenerator needs NelmioSecurityBundle's interface; the package now requires it, but the guard stays cheaply
         if (interface_exists(NonceGeneratorInterface::class)) {
             $containerConfigurator->import('../config/services_nelmio.yaml');
         }
     }
 
-    // What a localised url accepts between its slashes: "en|es" on a site declaring these beside the one it is written in, the writing language left out so it keeps the bare urls the sitemaps and the hreflang groups declare, and nothing left - a single-language site - giving a pattern matching nothing, so the localised routes exist without ever answering. Declared here rather than by each bundle owning such routes: SiteBundle had it first, and ShopBundle, which requires this bundle and not that one, needs the very same string
+    // Localised url pattern of non-writing languages, matching nothing on single-language sites; declared here as ShopBundle needs it too
     private function declareLocalesPattern(ContainerBuilder $containerBuilder): void
     {
         $locales = $containerBuilder->hasParameter('kernel.enabled_locales') ? (array) $containerBuilder->getParameter('kernel.enabled_locales') : [];

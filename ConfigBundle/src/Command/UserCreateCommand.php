@@ -19,7 +19,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Bootstraps the first account of an app that has no site foundation to run c975l:site:create on (Config + Ui + a satellite bundle alone), and adds an admin to any app afterwards. Seeds the register/reset-password Forms on the way, so the account created here has a working login/password-reset flow around it
+// Bootstraps the first account without a site foundation or adds an admin, seeding register and reset Forms
 #[AsCommand(
     name: 'c975l:config:user-create',
     description: 'Creates an admin user and seeds the account forms it needs'
@@ -37,7 +37,7 @@ class UserCreateCommand extends Command
     {
         $this
             ->addOption('email', null, InputOption::VALUE_REQUIRED, 'Email of the account, asked interactively when omitted')
-            ->addOption('password', null, InputOption::VALUE_REQUIRED, 'Password of the account (8 characters minimum), asked interactively when omitted')
+            ->addOption('password', null, InputOption::VALUE_REQUIRED, 'Password of the account (8 characters minimum), better omitted and typed hidden: an option stays in the shell history')
         ;
     }
 
@@ -65,14 +65,20 @@ class UserCreateCommand extends Command
             return Command::SUCCESS;
         }
 
-        // No confirmation prompt: the password is typed and echoed in clear text, so a typo is visible right away - this account is created outside any email-verification flow, so echoing it avoids losing it
-        $password = $input->getOption('password') ?? $io->ask('Password (8 characters minimum, echoed in clear text)', null, static function (?string $answer): string {
+        $password = $input->getOption('password') ?? $io->askHidden('Password (8 characters minimum, not shown)', static function (?string $answer): string {
             if (!$answer || \strlen($answer) < 8) {
                 throw new \RuntimeException('The password must be at least 8 characters long.');
             }
 
             return $answer;
         });
+
+        // Typed twice, a typo in a hidden password locking the first administrator out
+        if (null === $input->getOption('password') && null !== $password && $password !== $io->askHidden('The same password again')) {
+            $io->error('The two passwords differ.');
+
+            return Command::FAILURE;
+        }
 
         if (\strlen((string) $password) < 8) {
             $io->error('The password must be at least 8 characters long.');

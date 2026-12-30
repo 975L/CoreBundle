@@ -1,4 +1,4 @@
-{# <twig:c975LConfig:Security:Login :error="error" :lastUsername="last_username"/> - the whole sign-in of a site: the fingerprint or the face, the providers, the address and its password; on a site with children's profiles, two big buttons first ("under 15", "15 or over"), each opening its own form. The buttons are radios, shown as tiles and read by the stylesheet alone (sass/_login.scss): without it, or in a browser not reading :has(), both forms stand one under the other. A site draws on its tiles in "templates/security/_login_child.html.twig" and "templates/security/_login_member.html.twig", phrasing content only, both standing in a <label> #}
+{# A site's whole sign-in: passkey, providers, password, and "under 15" or "15 or over" radio tiles styled by CSS alone, overridable #}
 {% props error = null, lastUsername = '' %}
 {% trans_default_domain 'config' %}
 {% set with_children = child_profiles_enabled() %}

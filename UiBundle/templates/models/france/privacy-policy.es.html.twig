@@ -40,7 +40,7 @@
 	</section>
 	{% endif %}
 
-	{# A site with no accounts has neither account nor password to describe, and a text describing them describes processing that does not exist. A setting rather than a route or a form: the login exists everywhere for the administrator, the register form is seeded everywhere by c975l:user:create, and accounts outlive closed registrations - only the User entity would really answer, and it lives in the site's scaffold, out of a bundle's reach #}
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
 	{% if config('site-has-accounts') %}
 	<section data-legal-id="account">
 		<h2>Cuenta</h2>
@@ -76,7 +76,7 @@
 	{% endif %}
 	{% endif %}
 
-	{# The providers some features hand data to, each named only when this site uses it - the payment one and the site's own coming from PaymentBundle and from the app's templates/legal/, when they exist. No section at all when none is used #}
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
 	{% set captchaProvider = captcha_provider() %}
 	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' o ') %}
 	{% set mapSettings = ui_map_settings() %}

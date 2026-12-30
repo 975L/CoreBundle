@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The favorites and the plays of the site's mobile app. FavoriteController's routes are closed to it on purpose - they only answer a page of this site, which an app is not - so these do the same work for a caller that is no browser: no cookie to ride, hence nothing for a same-origin check to protect. Held under the very keys the site uses: the token the device keeps, then the account once the app is connected to one (ConfigBundle's AppConnectController), what the device held being handed over on the way (see FavoriteService::merge())
+// Favorites and plays for the mobile app, as FavoriteController refuses non-browsers; keyed by device token, then account
 #[Route('/app/api')]
 class AppLibraryController extends AbstractController
 {
@@ -40,7 +40,7 @@ class AppLibraryController extends AbstractController
     ) {
     }
 
-    // Everything this holder put aside and played, which is what an app shows on a new phone once connected. An app used before it was connected sends along what it held alone ("favorites" and "plays", under the keys of the answer), for the account to take it in; a device's token alone takes nothing in
+    // Everything this holder saved and played, for a new phone; a connected app merges what it held alone, a device token does not
     #[Route('/library', name: 'ui_app_library', methods: ['POST'])]
     public function library(Request $request): Response
     {
@@ -76,7 +76,7 @@ class AppLibraryController extends AbstractController
         return $this->answer($holder);
     }
 
-    // One more time this thing was played to its end, on the app's word (see PlayService::recordFromApp()): no ticket to prove it, the shipped apps taking none and counting offline listens too. A listener with no account and no token is counted all the same, in the apps' own count alone: an app counts every listen without making up anything that names the phone
+    // Counts one more play on the app's word, without ticket as shipped apps count offline; anonymous listens count only app-wide
     #[Route('/play/{ownerType}/{ownerId}', name: 'ui_app_play', requirements: self::OWNER_REQUIREMENTS, methods: ['POST'])]
     public function play(string $ownerType, int $ownerId, Request $request): Response
     {
@@ -91,7 +91,7 @@ class AppLibraryController extends AbstractController
         return null === $holder ? new Response(null, Response::HTTP_NO_CONTENT) : $this->answer($holder);
     }
 
-    // The key this caller's things are held under, null for a caller with neither an account nor a token the device made up, or a refusal for too many calls. What the device held is handed over to the account on the way
+    // The caller's storage key, null without account or device token or when rate limited; device data moves to the account
     private function holder(Request $request): string | Response | null
     {
         // Per caller, a caller with no address sharing one bucket, as FavoriteController does
@@ -117,7 +117,7 @@ class AppLibraryController extends AbstractController
         return $holder;
     }
 
-    // Adds what an app held to what its holder already holds: its favorites join the list, and each thing is counted as played at least as many times as the app says. Sent twice, the same handover changes nothing the second time
+    // Merges app favorites and play counts (at least as many as reported); sending twice changes nothing
     private function takeIn(string $holder, mixed $favorites, mixed $plays): void
     {
         $favorites = \is_array($favorites) ? array_unique(array_filter($favorites, \is_string(...))) : [];

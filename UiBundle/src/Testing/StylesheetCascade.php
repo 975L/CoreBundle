@@ -10,17 +10,8 @@
 
 namespace c975L\UiBundle\Testing;
 
+// Resolves compiled stylesheets by load order and specificity; shipped in src/ so dependent bundles can test with it, never a service
 /**
- * Reads compiled stylesheets the way the cascade does - in load order, with each rule's specificity - so a
- * test can answer "does this rule beat that one on the same element" without a browser.
- *
- * Lives in src/ rather than tests/ on purpose: a bundle's tests/ is autoload-dev and never reaches the
- * bundles that depend on it, and a stylesheet is only meaningful next to the ones loaded with it. SiteBundle
- * runs the same engine over its own sheet plus this bundle's, which is where the cross-bundle collisions are.
- *
- * Never registered as a service (see the Testing/ exclusion in config/services.yaml): it is a test utility
- * that ships, in the same spirit as Symfony's own Test namespaces.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -111,9 +102,8 @@ final class StylesheetCascade
         return $comparison > 0 || (0 === $comparison && $rule['order'] > $other['order']);
     }
 
+    // Whether any selector of the list can land on an element carrying this class.
     /**
-     * Whether any selector of the list can land on an element carrying this class.
-     *
      * @param string|list<string> $class every class the element carries, a variant being named by its base too (".hero.hero--has-bg")
      * @param list<string>        $tags  the tags it is used on, "*" standing for "any", the element being built by a template expression
      */
@@ -137,7 +127,7 @@ final class StylesheetCascade
         return false;
     }
 
-    // A rule whose subject names no class of its own only ever reaches a component through its tag. Scoped under a concrete styled ancestor, that is a coincidence of tag names rather than a collision - a card is not going to turn up inside ".menu-site-tagline" whatever the fact that both use a <div>. Scoped under nothing, or under wrappers that are no box at all, it is the opposite: those hold every block a page carries, which is exactly the shape of the reset that flattened the slider.
+    // A tag-only rule under a concrete styled ancestor is mere coincidence, but unscoped or under boxless wrappers it hits every block, like the slider-flattening reset
     private function reachesOnlyByTagUnderAConcreteAncestor(string $selector, array $wrappers): bool
     {
         $compounds = self::splitOnCombinators($selector)['compounds'];
@@ -389,8 +379,7 @@ final class StylesheetCascade
         return array_values(array_filter($rules, static fn (array $rule): bool => isset($rule['declarations'])));
     }
 
-    // Last one wins, as the browser does when a rule declares the same property twice
-    // An opening brace: a top-level rule opens its own entry, an at-rule this reading skips arms the skipping, and anything nested is passed over
+    // Last declaration wins as in browsers; an opening brace starts a top-level entry, a skipped at-rule arms skipping, and nested braces are passed over
     private static function openBlock(string $prelude, int $depth, array &$rules, ?int &$skipUntilDepth): void
     {
         if (1 === $depth && str_starts_with($prelude, '@')) {

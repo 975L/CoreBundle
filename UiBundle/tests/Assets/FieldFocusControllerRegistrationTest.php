@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// EasyAdmin's layout never sets data-controller itself, so the controller only ever connects through the barrel's own body mount, and the query param it reads is what other bundles link with - each of those three ends drifts silently, the repository having no browser to run the controller in
+// EasyAdmin never sets data-controller, so the controller connects via the barrel's body mount and reads a query param other bundles link with
 class FieldFocusControllerRegistrationTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/field-focus.js';

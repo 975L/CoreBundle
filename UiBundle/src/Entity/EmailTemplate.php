@@ -18,7 +18,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A named, admin-composed email body: a sortable collection of EmailBlock rows rendered email-safe (table layout, inline CSS, no JS) by EmailTemplateRenderer - deliberately its own small system, not a reuse of c975L\UiBundle\Entity\Block (whose kinds are open-ended/DI-registered, unfit for a closed email-safe vocabulary) - see EmailBlock::TYPES and UiBundle Readme
+// A named email body of EmailBlock rows rendered email-safe, separate from Block whose open kinds don't fit
 #[ORM\Entity(repositoryClass: EmailTemplateRepository::class)]
 #[ORM\Table(name: 'site_email_template')]
 #[ORM\UniqueConstraint(name: 'UNIQ_email_template_name_locale', columns: ['name', 'locale'])]
@@ -30,12 +30,12 @@ class EmailTemplate implements \Stringable
     #[ORM\Column]
     private ?int $id = null;
 
-    // Looked up by callers (e.g. SendEmailFormAction's "emailTemplate" actionConfig key) - unlike Form::$name, purely an internal lookup key, never shown to a visitor. Unique with the locale and not on its own: one name is one email, written once per language the site answers in
+    // Internal lookup key used by callers, never shown; unique together with the locale
     #[ORM\Column(length: 50)]
     #[Assert\Length(max: 50)]
     private ?string $name = null;
 
-    // The language this version is written in. A transactional e-mail is read by whoever the site was speaking to, not by whoever set the site up, so the name alone names an e-mail and the pair names the version of it to send (see EmailTemplateRepository::findForRendering, which falls back on the site's own language and then on any)
+    // The language of this version, emails being read by whoever the site spoke to (see findForRendering fallback)
     #[ORM\Column(length: 5)]
     #[Assert\Length(max: 5)]
     private ?string $locale = null;
@@ -44,13 +44,11 @@ class EmailTemplate implements \Stringable
     #[ORM\Column(options: ['default' => false])]
     private bool $restricted = false;
 
-    // The data blocks (slots, fields tables) this template has already been offered, whether they are still in it or not - the difference between one that never received a block its bundle declares and one whose admin took that block out.
-    //
-    // Without it a backfill has no way to tell those two apart, and would put back on every deployment what somebody removed on purpose, which is worse than never offering it at all. Names and not positions: where a block sits is the admin's business, and they move theirs around
+    // Data block names already offered, so backfill never restores one the admin removed
     #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
     private array $seededBlocks = [];
 
-    // The documents this email carries, as a list of the kinds EmailAttachmentRegistry offers. Stored here and not decided in code: whether an order confirmation travels with the terms of sale is a shopkeeper's answer about their own shop, the same as every sentence of the body beside it
+    // Attachment kinds from EmailAttachmentRegistry, stored since including terms of sale is the shopkeeper's choice
     #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
     private array $attachments = [];
 

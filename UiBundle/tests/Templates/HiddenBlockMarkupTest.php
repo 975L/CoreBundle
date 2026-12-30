@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Templates;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A hidden block, or one out of its dates, renders nothing (BlockExtension::renderBlock, covered by its own test), but a page's own run has to drop it earlier than that: the card grouping around it counts kinds, not rendered html, so a hidden card left in the list opens a ".cards" row that then gets nothing to hold
+// Hidden or out-of-date blocks must be dropped before card grouping, else a hidden card opens an empty ".cards" row
 class HiddenBlockMarkupTest extends TestCase
 {
     private const string TEMPLATE = '/templates/components/Blocks/Blocks.html.twig';
@@ -45,11 +45,8 @@ class HiddenBlockMarkupTest extends TestCase
         $this->assertLessThan($kinds, $filter, 'The kinds are counted before the hidden blocks are dropped, so a hidden card still opens an empty ".cards" row.');
     }
 
-    /**
-     * The containers laying their slots out in a cell of their own, plus the one counting them before opening a row.
-     *
-     * @return array<string, array{string}>
-     */
+    // The containers laying their slots out in a cell of their own, plus the one counting them before opening a row.
+    /** @return array<string, array{string}> */
     public static function containerProvider(): array
     {
         return [
@@ -59,7 +56,7 @@ class HiddenBlockMarkupTest extends TestCase
         ];
     }
 
-    // A slot renders nothing, but its cell is written by the container around it: left in, a hidden slot holds an empty column open - and "slots|length" would still open a row for a container whose every slot is set aside
+    // A hidden slot must be dropped by the container, else it keeps an empty column and counts towards opening a row
     #[DataProvider('containerProvider')]
     public function testAContainerDropsTheSlotsItsEditorSetAside(string $file): void
     {

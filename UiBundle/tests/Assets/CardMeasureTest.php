@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// Three cards fit a row, six compact ones do and two big ones do, whatever measure a site frames its pages on - the invariant the three width tokens exist to hold. It rests on numbers that have to keep agreeing: the gaps taken off the measure and the ones ".cards" actually puts between the cards, the divisor and the count, and the cap each token stops at against the room the default page leaves
+// Three cards, six compact or two big fit a row whatever the site's measure, so gaps, divisors, counts and caps of the width tokens must agree
 class CardMeasureTest extends TestCase
 {
     // The two chains as they read once every space is out
@@ -113,7 +113,7 @@ class CardMeasureTest extends TestCase
         }
     }
 
-    // The cap above is read but not applied on a flip card unless both its boxes can go under the min-content of what they hold: an "auto" track never does, and a card nested in a face carries "width: var(--card-width)" - a length, which counts in full towards that min-content. The track then held the asked-for width whatever box it sat in, and a phone scrolled sideways on every page carrying a flip card
+    // The cap needs both flip card boxes to shrink below min-content, else a nested card's fixed --card-width holds the track and phones scroll sideways
     #[DataProvider('stylesheetProvider')]
     public function testBothBoxesOfAFlipCardFollowThatCapDown(string $file): void
     {
@@ -145,11 +145,8 @@ class CardMeasureTest extends TestCase
         return $matches[1];
     }
 
-    /**
-     * The two numbers the token computes with: the gaps it takes off the measure, and the count it divides by.
-     *
-     * @return array{int, int}
-     */
+    // The two numbers the token computes with: the gaps it takes off the measure, and the count it divides by.
+    /** @return array{int, int} */
     private function arithmeticOf(string $css, string $token, string $file): array
     {
         $value = $this->valueOf($css, $token, $file);
@@ -161,7 +158,7 @@ class CardMeasureTest extends TestCase
         return [(int) $matches[1], (int) $matches[2]];
     }
 
-    // The gap the row itself declares, which is what the tokens have to take off the measure - written on the row or read by it off "--cards-gap", the two being the same number and the token being what a site retunes
+    // The tokens must subtract the gap the row declares, written on it or read from "--cards-gap", the token a site retunes
     private function rowGap(string $css, string $file): int
     {
         if (1 !== preg_match('/(?:^|[};])\.cards\{([^}]*)\}/', $css, $rule)) {
@@ -179,7 +176,7 @@ class CardMeasureTest extends TestCase
         $this->fail(sprintf('"%s" has no ".cards" rule spacing its cards with a "gap".', $file));
     }
 
-    // The body of a kind's own rule, told apart from the ones a row or a cell restates by the width it reads. Both kinds line up in the same ".cards" row, so both read that one token: a width written down again is a number computed against the default page, which is what dropped a flip card off a row every site framing its content tighter
+    // Both kinds read one width token in the ".cards" row; a width written out assumes the default page and once dropped a flip card off the row
     private function measuredDeclarations(string $css, string $selector, string $file): string
     {
         $declarations = $this->declarationsOf($css, $selector, $file);

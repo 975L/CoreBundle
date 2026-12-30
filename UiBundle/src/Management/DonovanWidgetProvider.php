@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Management\PageOverlayProviderInterface;
 use c975L\UiBundle\Contract\AiAssistantClientInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// A panel over every admin page rather than a dashboard card: a reader follows an answer through the menu, and the answer has to stay in sight while they do. No "not enabled yet" placeholder: the panel stays absent, AiAlertProvider being the nudge in that case
+// Panel on every admin page so answers stay visible while following the menu; absent when not enabled
 class DonovanWidgetProvider implements PageOverlayProviderInterface
 {
     public function __construct(

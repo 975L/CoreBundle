@@ -13,12 +13,11 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/ea-sortable.js reordered by an actual drag: pointer events over rows that have a real height, hit-tested at real coordinates
-// Nothing about this can be checked without laying the page out. The controller decides where a row lands by asking the browser what sits under the pointer and by measuring every row against it - two things an emulated DOM answers null and zero to, which is a reorder that always drops at the end and a suite that never notices
+// Drags ea-sortable.js over laid-out rows, since hit-testing and measuring return null and zero in an emulated DOM, dropping always at the end
 #[Group('browser')]
 class EaSortableBehaviourTest extends JsCase
 {
-    // What sass/management/_block-collection.scss declares for a drag, reduced to what the reorder depends on: without the first rule the browser answers the dragged row itself to every hit test, and nothing can be dropped anywhere
+    // The drag rules of _block-collection.scss: without the first, the dragged row answers every hit test and nothing can be dropped
     private const string CSS = '
         .ui-dragging { pointer-events: none; }
         .field-collection-item { height: 40px; background: #eee; margin: 0; }

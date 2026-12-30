@@ -23,7 +23,7 @@ class LinkifyExtension extends AbstractExtension
         ];
     }
 
-    // Splits the RAW string around http(s) URLs first (so a literal quote right after a URL still stops the match, instead of being turned into "&quot;" by an earlier escaping pass and swallowed into the link), then HTML-escapes each part separately
+    // Splits the raw string around http(s) URLs before HTML-escaping each part, so a quote after a URL is not escaped into the link
     public static function linkify(?string $string): string
     {
         $parts = preg_split('#(https?://[^\s"\'<>]+)#', $string ?? '', -1, PREG_SPLIT_DELIM_CAPTURE);

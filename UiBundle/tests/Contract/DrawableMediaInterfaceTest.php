@@ -14,7 +14,7 @@ use c975L\UiBundle\Contract\DrawableMediaInterface;
 use c975L\UiBundle\Entity\Media;
 use PHPUnit\Framework\TestCase;
 
-// The contract is only worth declaring while it says what the components really read: an application implements it instead of reading the templates, so a property a component starts reading without it being here is guesswork again, and one declared here and read nowhere is an entity made to answer for nothing
+// The contract must list exactly what components read, else implementers guess or the entity answers for nothing
 class DrawableMediaInterfaceTest extends TestCase
 {
     // The components an application hands its own media to. The blocks are left out on purpose: they draw this bundle's own Media, bound to a Block, and read more of it than anything outside ever gets to
@@ -90,7 +90,7 @@ class DrawableMediaInterfaceTest extends TestCase
         $template = __DIR__ . '/../../templates/components/' . $component;
         $this->assertFileExists($template, 'A component this contract answers for has moved or is gone, and the guard would pass by reading nothing.');
 
-        // "media.x" and "slide.image.x", the two names a media reaches these templates under - a "media.x is defined" probe (the slider's zoom asking for VichMultiSizeImageInterface) reads what another contract declares, not this one
+        // "media.x" and "slide.image.x" are the names media reach templates under; "media.x is defined" probes belong to another contract
         preg_match_all('/(?:\bmedia|\bslide\.image)\.([a-zA-Z]+)\b(?! is defined)/', (string) file_get_contents($template), $matches);
 
         return array_values(array_unique($matches[1]));

@@ -91,4 +91,20 @@ class UserCreateCommandTest extends TestCase
 
         $this->assertSame(1, $exitCode);
     }
+
+    // Typed hidden and twice, so a typo cannot lock the first administrator out
+    public function testItAsksForThePasswordTwice(): void
+    {
+        $adminUserCreator = $this->createMock(AdminUserCreator::class);
+        $adminUserCreator->method('exists')->willReturn(false);
+        $adminUserCreator->expects($this->once())->method('create')->with('admin@example.com', 'password123');
+
+        $tester = new CommandTester($this->createCommand($adminUserCreator));
+        $tester->setInputs(['password123', 'password124']);
+        $this->assertSame(1, $tester->execute(['--email' => 'admin@example.com']));
+        $this->assertStringContainsString('differ', $tester->getDisplay());
+
+        $tester->setInputs(['password123', 'password123']);
+        $this->assertSame(0, $tester->execute(['--email' => 'admin@example.com']));
+    }
 }

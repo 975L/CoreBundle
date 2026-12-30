@@ -16,7 +16,7 @@ use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Runs every registered HealthCheckProvider and persists their rows - called from c975l:health-check:run only (see HealthCheckProviderInterface), never from a controller, so a slow third-party API call never blocks a dashboard request
+// Runs all providers and persists rows, only from the command so slow APIs never block requests
 class HealthCheckRunner
 {
     public function __construct(
@@ -26,7 +26,7 @@ class HealthCheckRunner
     ) {
     }
 
-    // $onlyKinds restricts the run to the given provider kinds (see HealthCheckProviderInterface::getKind()), $frequency to the providers declaring that cadence (see AsHealthCheck) - the latter is what the scheduler asks for, so a cron entry never names kinds and a newly installed bundle is picked up without editing it. Both empty (the default, and what the dashboard's "Run health check now" button always uses) runs every registered provider. Returns the number of rows persisted, per provider kind
+    // Filters by $onlyKinds and $frequency, both empty running all, returning rows persisted per kind
     public function run(array $onlyKinds = [], ?string $frequency = null): array
     {
         $counts = [];
@@ -44,7 +44,7 @@ class HealthCheckRunner
 
             $kind = $provider->getKind();
 
-            // Collected per kind rather than purged here, because one class can be registered several times over under the same kind, one instance per source (see DeclaredUrlsHealthCheckProvider) - purging inside the loop would have each instance delete what the ones before it just produced. Cut as HealthCheckResult::setUrl() stores them, or a long url would never match its own row
+            // Purge collected per kind since one class may be registered per source, urls cut as setUrl() stores them
             if ($provider instanceof HealthCheckExhaustiveInterface) {
                 $exhaustiveUrls[$kind] = array_merge($exhaustiveUrls[$kind] ?? [], array_map(
                     static fn (string $url): string => mb_substr($url, 0, HealthCheckResult::COLUMN_LENGTH),
@@ -60,12 +60,12 @@ class HealthCheckRunner
             $this->reconnectIfLost();
         }
 
-        // Skips flush() entirely on a true no-op (no provider matched $onlyKinds, or every matched provider returned zero rows) - flush() walks the whole UnitOfWork's changeset, not just what this method touched, so there's a real cost to paying for it when nothing was persisted
+        // Skips flush() when nothing was persisted, since it walks the whole UnitOfWork
         if (array_sum($counts) > 0) {
             $this->entityManager->flush();
         }
 
-        // Drops what an exhaustive provider no longer declares (see HealthCheckExhaustiveInterface), after the flush so the rows just persisted are on the table and survive the delete on their own urls. Unconditional: a run returning nothing is exactly the case where every row of that kind is stale
+        // Drops rows of exhaustive providers no longer declared, after flush, even when a run returns nothing
         foreach ($exhaustiveUrls as $kind => $urls) {
             $this->healthCheckResultRepository->deleteByKindNotInUrls($kind, $urls);
         }
@@ -83,13 +83,12 @@ class HealthCheckRunner
         return !$frequency || $this->frequencyOf($provider) === $frequency;
     }
 
-    // What one provider has to say, or null when it threw
-    // One provider throwing must not take the run down with it: rows are only flushed once every provider has run, so an exception here would discard what the providers before it already produced, and the ones after it would never run at all
+    // Returns null on a provider exception so it cannot discard or block the others' results
     private function runProvider(object $provider): ?array
     {
         $checkedAt = new \DateTime();
 
-        // Before the provider rather than only before the flush: the one before it may have spent minutes on http requests, and a provider reading the database as it opens (see ContentQualityAnalyzer) would throw on a dropped connection - straight into the catch below, which would skip it without a trace
+        // Reconnects before each provider, as a dropped connection would silently skip it
         $this->reconnectIfLost();
 
         try {
@@ -105,7 +104,7 @@ class HealthCheckRunner
         return $rows;
     }
 
-    // Closes a connection the server has already dropped, so the next query opens a fresh one - a health check run spends minutes on http requests without touching the database, which is long enough for the server to have dropped it meanwhile, and Messenger's own ping happens before the message is handled, so it is of no help here - DBAL reconnects lazily, and the pending persists live in the UnitOfWork, not in the connection, so nothing is lost. Same shape as Symfony's DoctrinePingConnectionMiddleware: a connection never opened is left alone, a live one is only paid a "SELECT 1" for
+    // Closes a dropped connection with a "SELECT 1" check, DBAL reconnecting lazily and pending persists kept
     private function reconnectIfLost(): void
     {
         $connection = $this->entityManager->getConnection();
@@ -121,7 +120,7 @@ class HealthCheckRunner
         }
     }
 
-    // The cadence a provider declares: the instance is asked first, for the rare provider whose class is registered several times over and whose instances differ (see HealthCheckFrequencyAwareInterface), then the class attribute, then weekly. Read by reflection rather than resolved at compile time on purpose - this runs once a week from a cron, and the alternative is a second compiler pass for a string
+    // Cadence from the instance, then the class attribute, then weekly, read by reflection to avoid a compiler pass
     private function frequencyOf(HealthCheckProviderInterface $provider): string
     {
         if ($provider instanceof HealthCheckFrequencyAwareInterface) {
@@ -133,7 +132,7 @@ class HealthCheckRunner
         return $attributes ? $attributes[0]->newInstance()->frequency : AsHealthCheck::FREQUENCY_WEEKLY;
     }
 
-    // One row as its provider returned it (see HealthCheckProviderInterface::runChecks()), turned into the entity persisted for it - only url/status/summary are required, the rest is what the Health check panel shows when the provider can supply it
+    // Turns a provider row into an entity, only url, status and summary required
     private function buildResult(string $kind, array $row, \DateTime $checkedAt): HealthCheckResult
     {
         return new HealthCheckResult()
@@ -147,7 +146,7 @@ class HealthCheckRunner
             ->setCheckedAt($checkedAt);
     }
 
-    // The kinds whose provider says it checks the site once rather than page by page (see HealthCheckSiteWideInterface) - what a bundle installed beside this one has to declare its own rows site-wide, HealthCheckController's list being written here and closed to them
+    // Kinds declaring HealthCheckSiteWideInterface, so other bundles can mark rows site-wide
     public function getSiteWideKinds(): array
     {
         $kinds = [];
@@ -161,7 +160,7 @@ class HealthCheckRunner
         return array_keys($kinds);
     }
 
-    // Every registered provider's kind, deduplicated and in registration order - lets a caller queue one job per kind (see HealthCheckController::run()) rather than one job running them all, so a bundle declaring thousands of urls doesn't drag the free, fast checks down with it, nor take them with it when it fails
+    // Unique kinds in registration order, to queue one job each so failures and large ones stay separate
     public function getKinds(): array
     {
         $kinds = [];

@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use c975L\ConfigBundle\Repository\ChildRepository;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What is offered to a parent creating a child's profile, in the language of the page: a pseudo, an animal, an adjective and a number ("loutre-agile-27", "agile-otter-27"), drawn again while another profile holds it, and a password easy to remember made of the same words, one adjective more and three digits ("RenardCalmeAgile482"). The words are read in the "config" catalogue (child.pseudo_*), so a site adds a language or changes a word by translating them, a language without its own falling back as every label does
+// Suggests a child's pseudo (animal, adjective, number) and memorable password, from "config" catalogue words (child.pseudo_*) in the page language
 class ChildProfileSuggester
 {
     private const int ATTEMPTS = 10;

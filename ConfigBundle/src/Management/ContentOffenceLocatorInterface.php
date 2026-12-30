@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// Traces something ContentQualityAnalyzer found in a checked url's rendered HTML (an image with no alt text, a broken link) back to the exact screen where it can be fixed. Only the bundle owning the content behind that url can do it - SiteBundle traces a Page's image back to the Block holding it (see PageContentOffenceLocator). A bundle whose urls have no such mapping simply implements nothing: the offence is still reported, just without a link to it. Implement it and the service is auto-tagged, like every other provider interface here.
+// Implement so offences in rendered HTML link back to the screen that fixes them, auto-tagged
 interface ContentOffenceLocatorInterface
 {
     // Whether $source (the 'source' of the analyzer entry that produced this url, e.g. a Page) is one of this locator's own - the registry asks every locator, so each has to recognize what it can act on.

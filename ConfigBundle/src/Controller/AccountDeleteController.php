@@ -24,7 +24,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The account's owner deleting it (GDPR right to erasure), anonymized exactly as c975l:config:users-cleanup does: the payments, invoices and credits referring to it stay for the accounting retention, and UserAnonymizedEvent lets the site detach what the account owns. No link anywhere, each site placing its own
+// Owner deletion anonymizes like users-cleanup for GDPR, keeping accounting records and firing UserAnonymizedEvent
 class AccountDeleteController extends AbstractController
 {
     public function __construct(
@@ -46,7 +46,7 @@ class AccountDeleteController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        // The site's owner is not a visitor erasing their data: anonymized, nobody left could hand ROLE_SUPER_ADMIN back from the back office. Read off the account's own roles, a role preview answering isGranted() for a lower level
+        // Owner cannot be anonymized, nobody left to restore ROLE_SUPER_ADMIN, read off real roles despite role preview
         if (\in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true)) {
             throw $this->createAccessDeniedException();
         }

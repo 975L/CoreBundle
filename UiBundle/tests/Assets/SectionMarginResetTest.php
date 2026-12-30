@@ -51,7 +51,7 @@ class SectionMarginResetTest extends TestCase
         }
     }
 
-    // Those wrappers stack around one block - .block-editable, then .block-animation - and each measures as a zero rect, so the edit button descends until something painted is measured rather than reading one fixed child
+    // Wrappers .block-editable and .block-animation measure as zero, so the edit button descends to the first painted element
     public function testTheEditOverlayMeasuresPastEveryTransparentWrapper(): void
     {
         $js = (string) file_get_contents(dirname(__DIR__, 2) . '/assets/js/block-edit-overlay.js');
@@ -63,7 +63,7 @@ class SectionMarginResetTest extends TestCase
         );
     }
 
-    // Block axis only: on the inline axis the reset outranks every section laying itself out there, whether it centers itself through "margin: … auto" (the slider) or breaks out of the measure through a negative margin (the hero with a background, the colored flats) - which is what the "margin: 0" shorthand silently did until v1.12.3
+    // The reset is block-axis only: "margin: 0" broke sections centering or bleeding with their own inline margins until v1.12.3
     public function testTheResetNeverWritesTheInlineAxis(): void
     {
         foreach (['styles.css', 'styles.min.css'] as $file) {
@@ -79,7 +79,7 @@ class SectionMarginResetTest extends TestCase
         }
     }
 
-    // The reset names its kinds one by one rather than matching "section", which would strip the vertical room the slider sets for itself. A kind added later and left out of that list keeps SiteBundle's page-wide "1em", parting two flats meant to touch - with nothing in this bundle's sass to show why.
+    // The reset names kinds one by one so the slider keeps its room; a kind left out keeps SiteBundle's "1em" and parts two flats
     public function testEverySectionKindIsNamedByTheReset(): void
     {
         $root = dirname(__DIR__, 2);
@@ -92,7 +92,7 @@ class SectionMarginResetTest extends TestCase
                 continue;
             }
 
-            // Read on the whole element and not on each of its classes: what the page-wide rule meets is the element, so a utility written beside a component's own class is covered by whatever that class states - a card is a "card box-shadow", and ".card" states the margin for both
+            // Checked per element, not per class: a utility like "box-shadow" is covered by the component's class, as ".card" sets the margin
             if (array_any($element['classes'], fn (string $class): bool => $this->setsItsOwnBlockMargin($cascade, $class))) {
                 continue;
             }
@@ -104,7 +104,7 @@ class SectionMarginResetTest extends TestCase
         }
     }
 
-    // Its own vertical rhythm is a deliberate opt-out of the reset, which is how the slider keeps its --slider-margin-block, and how .feature-bar keeps the margin its step is made of. Both edges have to be settled: SiteBundle's shorthand writes them both, so a kind stating one only still takes "1em" on the other
+    // Kinds with their own vertical rhythm opt out of the reset and must set both edges, since SiteBundle's shorthand gives "1em" on any unset one
     private function setsItsOwnBlockMargin(StylesheetCascade $cascade, string $class): bool
     {
         $edges = [];

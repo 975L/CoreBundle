@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Where this browser keeps who it votes as, and what it voted. localStorage rather than a cookie: the token has no business travelling in a header on every request to the site, and a Set-Cookie would be answered on pages that are cached and shared between visitors
+// Voter token and vote in localStorage, not a cookie, so it is not sent on every request or set on cached pages
 const STORE = "c975l-rating";
 
 export default class extends Controller {
@@ -27,7 +27,7 @@ export default class extends Controller {
         throttledLabel: String,
     };
 
-    // Reads only - nothing is written to the browser's storage until the visitor actually clicks, which is what keeps this out of consent territory: no identifier is created for someone who merely reads the page
+    // Reads only: nothing is written to browser storage until a click, keeping this out of consent territory with no identifier for readers
     connect() {
         this.sending = false;
         this.own = this.read().votes[this.keyValue] ?? null;
@@ -47,7 +47,7 @@ export default class extends Controller {
         // The token is minted here, on the click, and not before
         store.token = store.token || this.newToken();
 
-        // Raised only once what precedes it has succeeded, and lowered by the finally below: a browser refusing to mint a token (crypto.randomUUID() needs a secure context) would otherwise leave the flag up and the widget dead for the rest of the page
+        // Raised after prior steps succeed and lowered in finally, else a failed crypto.randomUUID() (needs secure context) kills the widget
         this.sending = true;
 
         let answer;
@@ -65,7 +65,7 @@ export default class extends Controller {
             }
             answer = await response.json();
         } catch (error) {
-            // Says which of the two happened: the vote route is rate limited per address (see RatingController), and a visitor rating a whole catalog reaches that ceiling in the ordinary course of browsing. Told only that it "could not be recorded", they click the same icon again and again for nothing, where "come back in a few minutes" is the one thing that answers it. The status is the message thrown just above, and a network failure throws something else entirely - hence the strict compare rather than a truthy test
+            // Tells a 429 rate limit (see RatingController) apart from other failures so visitors wait instead of retrying, hence the strict compare
             this.tallyTarget.textContent = "429" === error.message ? this.throttledLabelValue : this.errorLabelValue;
 
             return;
@@ -120,7 +120,7 @@ export default class extends Controller {
         return window.crypto.randomUUID().replace(/-/g, "");
     }
 
-    // Storage can be unavailable (private browsing, a browser configured to refuse it): the widget then votes as a fresh visitor each time rather than throwing, which is the same degradation as a cleared browser
+    // Storage may be unavailable (private browsing), so the widget then votes as a fresh visitor each time instead of throwing
     read() {
         try {
             const stored = JSON.parse(window.localStorage.getItem(STORE) || "{}");

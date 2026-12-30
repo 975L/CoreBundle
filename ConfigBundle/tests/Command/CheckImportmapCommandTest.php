@@ -62,7 +62,7 @@ class CheckImportmapCommandTest extends TestCase
         return new BundleLocator($metadata);
     }
 
-    // The directories a Symfony application maps: its own assets/, plus the assets/ of every installed package, a bundle being free to sit a directory deeper (c975l/core-bundle). Anything else on disk is unreachable for AssetMapper, which is the whole point of what the command checks. Not in debug mode: a fabricated project doesn't have them all, and a missing one is to be skipped rather than raised
+    // The directories a Symfony application maps: assets/ and those of the packages; not in debug mode, so missing ones are skipped
     private function assetMapperRepository(): AssetMapperRepository
     {
         $paths = [$this->projectDir . '/assets' => ''];
@@ -167,7 +167,7 @@ class CheckImportmapCommandTest extends TestCase
         $this->assertSame('./vendor/c975l/core-bundle/ConfigBundle/assets/controllers-admin.js', $written['@c975l/config-bundle/controllers-admin.js']['path']);
     }
 
-    // An override may be written as a plain filesystem path, which the importmap reads as-is rather than relative to the project root - spelled out by hand, its leading slash was stripped and the file was looked for under that root instead
+    // An override may be a plain filesystem path, read as-is; its leading slash was once stripped and it was sought under the root
     public function testExecuteNeverTouchesAnOverrideWrittenAsAnAbsolutePath(): void
     {
         $override = $this->projectDir . '/assets/shared/a-custom-override-path.js';
@@ -217,7 +217,7 @@ class CheckImportmapCommandTest extends TestCase
         $this->assertStringNotContainsString("out of AssetMapper's reach", $tester->getDisplay());
     }
 
-    // The working copy's own trap: a c975L bundle symlinked into vendor/ for development resolves to its repository, and the path written then keeps pointing there once Composer puts the real package back. The file is still on disk, so "does it exist" saw nothing wrong, and the entry brought every page loading it down until it was fixed by hand
+    // A symlinked bundle writes a repository path that breaks once Composer restores the package, undetected by a file-exists check
     public function testExecuteRepointsAnEntryPointingOutsideTheMappedPaths(): void
     {
         new Filesystem()->dumpFile($this->projectDir . '/vendor/c975l/core-bundle/UiBundle/assets/js/pointer-sort.js', '');
@@ -412,7 +412,7 @@ class CheckImportmapCommandTest extends TestCase
         );
     }
 
-    // The failure this whole check exists for: a bundle's JS imports a package by bare specifier, no importmap entry declares it, and the browser then fails the entire module - every Stimulus controller it registers silently lost
+    // A bare import with no importmap entry makes the browser fail the whole module, silently losing all its Stimulus controllers
     public function testExecuteAddsAnEntryForABareSpecifierImportedByABundleAsset(): void
     {
         new Filesystem()->dumpFile($this->importmapFile, "<?php\n\nreturn [];\n");

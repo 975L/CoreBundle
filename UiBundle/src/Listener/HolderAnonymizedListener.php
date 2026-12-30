@@ -16,7 +16,7 @@ use c975L\UiBundle\Repository\PlayRepository;
 use c975L\UiBundle\Service\FavoriteService;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// An account deleted or anonymized loses what it put aside and played: both are held under "u<id>", a key no foreign key ties to the account, so nothing would erase them otherwise (see FavoriteService::holderOf())
+// Erases favorites and plays of a deleted or anonymized account, keyed "u<id>" with no foreign key
 #[AsEventListener]
 class HolderAnonymizedListener
 {

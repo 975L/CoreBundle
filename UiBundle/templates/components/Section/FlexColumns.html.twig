@@ -1,7 +1,7 @@
 {# Dynamic usage only: "slots" holds real Block entities, each rendered through render_block() #}
 {# A headingless <section> is invalid HTML, hence the <div> fallback #}
 {% set tag = (eyebrow|default('') or title|default('')) ? 'section' : 'div' %}
-{# A slot its editor set aside or out of its dates renders nothing at all (see Block::isShownAt()), so it is dropped here rather than left to open a cell with nothing in it - and the row below then counts what is actually shown, a container whose every slot is hidden rendering no row at all. Merged back into a plain array, "filter" yielding a generator that the length test below would consume before the loop ever ran #}
+{# Hidden or out-of-date slots are dropped first, merged into an array so the length test does not consume the generator #}
 {% set slots = []|merge(slots|filter(s => s is block_shown)) %}
 {# Matched, not interpolated: the value comes from stored block data and must not write any class name #}
 {% set background = background|default('') in ['muted', 'primary', 'dark'] ? ' section--bg-' ~ background : '' %}
@@ -10,7 +10,7 @@
         {{ include('@c975LUi/components/Section/_head.html.twig') }}
         {# No row at all rather than an empty one: the head's own bottom margin would otherwise hang below it #}
         {% if slots|length %}
-            {# Matched against the two that write a class, not interpolated: the value comes from stored block data. "top" is the row's own default and writes none, which is also what every row stored before the field existed renders as #}
+            {# Stored value is matched against the two class-writing choices; "top" default writes none #}
             {% set alignment = verticalAlign|default('') in ['middle', 'bottom'] ? ' flex-columns--' ~ verticalAlign : '' %}
             <div class="flex-columns{{ alignment }}">
                 {# Matched against the known twelfths, not interpolated: the width comes from stored block data #}

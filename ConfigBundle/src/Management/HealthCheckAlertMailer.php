@@ -18,7 +18,7 @@ use c975L\UiBundle\Service\EmailService;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Mails site-backup-mailto the errors a health check run has just turned up, each one once while it lasts so a known failure is not mailed at every run - the dashboard alert reaching only an admin who opens the dashboard
+// Mails new health check errors to site-backup-mailto, each only once while it lasts
 class HealthCheckAlertMailer
 {
     // The (kind, url) already mailed and still in error, kept in cache.app rather than read from the results so a send that failed is retried at the next run instead of being taken for one already done

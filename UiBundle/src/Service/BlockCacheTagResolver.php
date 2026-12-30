@@ -19,8 +19,7 @@ use c975L\UiBundle\Twig\OwnedBlocksExtension;
 
 use function Symfony\Component\Clock\now;
 
-// The whole "can this block be cached, and under which tags" decision, in one place: BlockExtension only asks, and BlockCacheTagRegistry stays the dumb kind => resolver map the providers fill.
-// It exists because that decision stopped being a per-kind flag the day containers became cacheable: a container's entry holds its slots' rendered html inline, so it inherits both their tags and their right to be cached at all.
+// Single decision on cacheability and tags, since a container inherits its slots' tags and right to be cached
 class BlockCacheTagResolver
 {
     public function __construct(
@@ -31,7 +30,7 @@ class BlockCacheTagResolver
     ) {
     }
 
-    // Every extra cache tag this block's own entry has to carry, or null when it must not be cached at all. $nextSwitch receives the earliest date ahead at which a block of that entry, itself, a slot or a shared one, appears or goes: the entry expires then, or the page would wait for an edit to show it (see Block::nextSwitchAfter())
+    // Extra tags, or null if uncacheable; $nextSwitch gets the earliest future show or hide date so the entry expires then
     /** @return string[]|null */
     public function resolve(Block $block, ?\DateTimeImmutable &$nextSwitch = null): ?array
     {
@@ -72,10 +71,8 @@ class BlockCacheTagResolver
         return $this->withSlotTags($block, $tags, $seen, $now, $nextSwitch);
     }
 
+    // Container slots add their tags, and any uncacheable one (csrf form...) makes the container uncacheable, recursively
     /**
-     * A container's slots, whose html its own entry holds verbatim: each contributes its "block_{id}" tag (so editing that slot re-renders the container too, see BlockCacheInvalidationListener) plus whatever its own kind added, and any one of them declining to be cached takes the container down with it - one form and its csrf token, one twig_content varying with the collection item being rendered, and the container's html stops being reusable.
-     * Recursive, a nested container inlining its own slots the same way.
-     *
      * @param array<int|string, true> $seen
      *
      * @return string[]|null
@@ -90,12 +87,12 @@ class BlockCacheTagResolver
         foreach ($block->getSlots() as $slot) {
             $slotKind = $slot->getKind();
 
-            // A slot saved without a kind, or whose kind is no longer registered, renders as nothing at all (see BlockExtension::renderHtml()) - it puts nothing into the container's html either, so it has nothing to invalidate on
+            // A slot without a registered kind renders nothing, so there is nothing to invalidate
             if (null === $slotKind || !$this->registry->has($slotKind)) {
                 continue;
             }
 
-            // Guarded rather than trusted, same as BlockCacheInvalidationListener::tagsUpTheChain(): a block already met on the way down is one an imported or hand-edited row put back under itself, and descending into it again would spin here forever. Its tag is already on the entry of the container that first held it, so skipping it loses nothing
+            // Skips already visited blocks to avoid infinite loops from self-containing rows, their tags being present
             $slotId = $slot->getId();
             if (null !== $slotId && isset($seen[$slotId])) {
                 continue;
@@ -114,7 +111,7 @@ class BlockCacheTagResolver
         return $tags;
     }
 
-    // A pointer holds its shared block's whole run like a container its slots: it carries that owner's tag, each block's tags, and is not cached as soon as one block is not, the slug's own tag reaching a pointer saved before its shared block existed (see SharedBlockCacheInvalidationListener)
+    // A pointer inherits its shared block's tags and cacheability, the slug tag covering blocks created later
     /**
      * @param array<int|string, true> $seen
      *

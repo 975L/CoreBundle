@@ -15,8 +15,7 @@ use c975L\ConfigBundle\Repository\ConfigRepository;
 use c975L\UiBundle\Contract\TranslatableTextProviderInterface;
 use c975L\UiBundle\Service\ContentTranslator;
 
-// What a setting says in a language other than the one it was typed in - the same layer a page's title is translated through (see ECOSYSTEM.md §26), applied to the one text a site writes once for the whole of it
-// The typed value is never moved: it stays in Config::$value and plays the part of the msgid, exactly as Page::$title does. A site declaring a single language never reaches any of this
+// A setting's translation for another language, like page titles (see ECOSYSTEM.md §26); the typed Config::$value stays as the msgid
 class ConfigTranslator implements TranslatableTextProviderInterface
 {
     // The name this bundle stores its translations under, as SiteBundle names its pages "site_page": Ui holds the table and knows nothing of a Config
@@ -28,9 +27,7 @@ class ConfigTranslator implements TranslatableTextProviderInterface
     // The kinds a sentence can be written in: a boolean, a number, a date, a font or a value picked from a fixed list says the same thing in every language, and a json holds a structure rather than words
     public const array KINDS = [Config::TYPE_TEXT, Config::TYPE_TEXTAREA, Config::TYPE_HTML];
 
-    // The settings a language may actually be written for, named one by one. Holding words is not enough: almost every text setting of a site is a url, a key, a postal address, a name or a technical directive, said the same way in every language
-    // A setting only belongs here when what renders it resolves the layer: config(slug, locale) in a template (see ConfigExtension::getConfig()), or the legal models' placeholders (see UiBundle's LegalModelPlaceholders); the SEO files and the confirmation e-mail read ConfigService::get() straight and would never see the translation, so offering those would store text nothing renders
-    // The legal identity is named for its sentences ("a site published by", "Phone:"), its plain names and postal address being left the same everywhere; a bundle shipping a setting genuinely written in words names its slug here
+    // Settings that may be translated, named one by one: only worded ones whose renderer resolves the locale, not those read by ConfigService::get()
     public const array TRANSLATABLE = ['site-age-warning', 'site-owner', 'site-producer', 'site-hosting-provider', 'site-consumer-mediator'];
 
     // The slug => id map, read once for the request: the values are handed around by slug (see ConfigService), and the translation table names its owner by id
@@ -55,8 +52,7 @@ class ConfigTranslator implements TranslatableTextProviderInterface
         return $this->contentTranslator->getTranslatableLocales();
     }
 
-    // Whether a language may be written for this setting at all: a site offering one language, a setting nothing renders per-locale, a kind holding no words, and there is nothing to translate
-    // A sensitive setting is left out whatever its slug: a secret holds no sentence, and the language screen would hand its encrypted envelope back to updateEntity() to be encrypted a second time
+    // Whether a setting can be translated: needs several languages, a per-locale renderer and words; sensitive ones are excluded to avoid re-encryption
     public function translates(Config $config): bool
     {
         return $this->isActive()
@@ -65,8 +61,7 @@ class ConfigTranslator implements TranslatableTextProviderInterface
             && \in_array((string) $config->getKind(), self::KINDS, true);
     }
 
-    // The value a setting has in the given language, or the one it was typed in where that language says nothing
-    // A merge and not a resolution, like every other read of the layer: a setting nobody translated keeps its own text, so nothing ever renders empty because a language was left aside
+    // The value in the given language, else the typed one, merged so an untranslated setting never renders empty
     public function value(string $slug, mixed $value, ?string $locale = null): mixed
     {
         // Everything the layer never covers is handed straight back, the id below being a query this must not cost on a site with one language
@@ -122,7 +117,7 @@ class ConfigTranslator implements TranslatableTextProviderInterface
         ]);
     }
 
-    // The whole map is read ahead of the first slug asked for, and so are the translations behind it: a page reading ten settings would otherwise cost ten queries, translate() descending on findValues() once per id
+    // Reads the whole map and its translations ahead of the first slug, to avoid one query per setting read
     private function idFor(string $slug, ?string $locale = null): ?int
     {
         $this->ids ??= $this->configRepository->idsBySlug();

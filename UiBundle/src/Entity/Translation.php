@@ -14,9 +14,7 @@ use c975L\UiBundle\Repository\TranslationRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One field of one thing, said in one other language: a page keeps its structure once and gains a language without gaining a row of its own
-// The default language never enters this table, staying where it is (Block::$data, Page::$title) and playing the part of the msgid
-// Named rather than related ("ui_block", "site_page"), like Favorite and Rating before it - so no foreign key takes them along, and removing an owner purges them explicitly (see TranslationPurgeListener)
+// One translated field of a thing named, not related; the default language stays in place and owners are purged explicitly
 #[ORM\Entity(repositoryClass: TranslationRepository::class)]
 #[ORM\Table(name: 'site_translation')]
 #[ORM\UniqueConstraint(name: 'uniq_translation_owner_field_locale', columns: ['owner_type', 'owner_id', 'field', 'locale'])]
@@ -34,7 +32,7 @@ class Translation implements \Stringable
     // The form itself, for the words it keeps in its action config: the labels of the links under its submit button (see FormTranslator::getLinks())
     public const string OWNER_FORM = 'ui_form';
 
-    // A media carries prose of its own - the caption under a picture, the title and the text of a portfolio card, the alternative a screen reader announces - which the block it hangs from cannot translate for it: those live on the row, not in Block::$data (see MediaTranslator)
+    // A media's own texts (caption, title, alt), translated here as they live on the row, not in Block::$data
     public const string OWNER_MEDIA = 'ui_media';
 
     #[ORM\Id]

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A hero's background media and a banner's picture are decorative grounds their own title is laid over, kept readable on screen by a fixed dark voile. Paper carries black ink (SiteBundle's sass/_print.scss drops every painted ground, that voile included), so a printed title would come out black on a photograph: the picture goes instead, and the block prints as the plain heading it holds.
+// Print drops the dark voile over hero and banner pictures, leaving black titles on photos, so the pictures are removed and a plain heading prints
 class PrintedBackgroundMediaTest extends TestCase
 {
     /**

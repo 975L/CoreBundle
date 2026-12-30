@@ -1,5 +1,5 @@
 {# <twig:c975LUi:Cookie:Consent/> #}
-{# Self-sufficient fragment: the "is it enabled" guard lives here rather than in each layout calling it, so a site with no SiteBundle gets the same banner from the minimal shell (see @c975LUi/layout.html.twig) without repeating the config check #}
+{# Self-guarded cookie banner fragment, so sites without SiteBundle get it from the minimal shell #}
 {% if config('site-enable-cookie-consent') %}
     {% set cookiesPolicyUrl = config('url-cookies-policy') %}
     {# Kebab-case on both sides: Stimulus doesn't dasherize the identifier when deriving value names #}

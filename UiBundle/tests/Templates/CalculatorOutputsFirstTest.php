@@ -20,7 +20,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-// Which column a calculator is read first is the admin's call, and the template carries it as a class rather than as a second markup: sass/_calculator.scss reorders the same DOM, so the panel keeps its place in the reading order whatever the switch says
+// Calculator column order is a class reordering the same DOM in sass/_calculator.scss, keeping reading order
 class CalculatorOutputsFirstTest extends TestCase
 {
     // The switch on, and the stylesheet has the hook it reorders on

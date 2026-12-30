@@ -17,7 +17,7 @@ use c975L\UiBundle\Repository\FontRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Vich\UploaderBundle\FileAbstraction\ReplacingFile;
 
-// Imports a "site_font" content export (see FontCrudController::exportSelection/ContentExporter) - matches by name+weight+style (Font has no single unique column, several rows share a name across weight/style cuts), always overwrites the file like PageImportProvider does for Blocks/Medias
+// Imports "site_font" exports, matched by name, weight and style, always overwriting the file as PageImportProvider does
 class FontImportProvider implements ImportProviderInterface
 {
     public const KIND = 'site_font';
@@ -66,7 +66,7 @@ class FontImportProvider implements ImportProviderInterface
         return ['created' => $created, 'updated' => $updated];
     }
 
-    // The manifest is untrusted: a path leaving the extracted folder, or a file that is not a font, is ignored, the row keeping its current file. The archive's copy is left where it is, Vich removing nothing on success or on error
+    // Untrusted manifest: escaping paths and non-fonts are ignored, keeping the current file
     private function archiveFile(?string $filesDir, mixed $relative): ?ReplacingFile
     {
         $path = null !== $filesDir ? ArchivePath::resolve($filesDir, $relative) : null;

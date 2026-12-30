@@ -21,8 +21,7 @@ class EmailTemplateExtension
     ) {
     }
 
-    // Renders nothing when unknown: a renamed template must leave a section blank, never break the email
-    // The recipient's language decides which version is read, the site's own standing in where that language has none (see EmailTemplateRenderer::renderNamedBody) - this used to take whichever row the name matched first, which on a multilingual site was whichever locale happened to be created first
+    // Renders nothing for an unknown template so emails never break; picks the recipient's language, falling back to the site's (see renderNamedBody)
     #[AsTwigFunction('email_template_body', isSafe: ['html'])]
     public function renderEmailTemplateBody(string $name, array $variables = [], ?string $locale = null): string
     {

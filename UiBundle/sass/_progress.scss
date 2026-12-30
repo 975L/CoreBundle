@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* PROGRESS */
 .progress-header {
     display: flex;
@@ -39,7 +45,7 @@
 }
 
 /* PROGRESS TRACKER */
-// A "progress_tracker" block hangs straight under ".blocks" with no ".section-wrap" around it, so it restates the page measure here - unbounded it ran the full page frame and touched the viewport edges while every section around it stopped at the shared measure. Same case, and same answer, as a bare run of cards (see sass/_cards.scss); the step above it is in sass/_page-sections.scss, where the whole page's rhythm is written
+// A bare "progress_tracker" restates the page measure; its vertical step is in sass/_page-sections.scss
 .blocks > .tracker {
     box-sizing: border-box;
     max-width: var(--section-wrap-max-width, var(--body-max-width, 1440px));
@@ -87,7 +93,7 @@
     margin-top: 12px;
 }
 
-// Three tokens rather than three values: the shape of a segment is the one thing a design changes here, and a site saying "diamond" must not have to restate the colors to say it. Rectangular by default, which is what a tracker is until someone decides otherwise
+// Three tokens so a site changes the segment shape without restating colors, rectangular by default
 .tracker-segment {
     flex: 1 1 0;
     min-width: 3px;

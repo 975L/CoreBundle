@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/video-iframe.js run against the markup templates/components/Video/Iframe.html.twig renders, with a consent banner answering as vanilla-cookieconsent does
-// Of everything this bundle ships this is the controller whose failures are worst and quietest: the iframe pulls about a megabyte of a platform's javascript and sets that platform's cookies, and every way of getting it wrong renders a page that looks entirely correct. A test reading the file as text cannot tell a guard that runs from a guard that was moved below the line it guards
+// Runs video-iframe.js on Iframe.html.twig markup with a fake consent: a wrong guard loads ~1 MB of platform JS and cookies while looking fine
 #[Group('browser')]
 class VideoIframeBehaviourTest extends JsCase
 {
@@ -24,8 +23,7 @@ class VideoIframeBehaviourTest extends JsCase
     // The banner element video-iframe.js looks for, as c975l/ui-bundle's own component writes it
     private const string BANNER = '<div data-controller="cookie-consent"></div>';
 
-    // A consent library standing where vanilla-cookieconsent stands, answering the two questions the controller asks it. The real one is exercised by CookieConsentContractTest, which is what says these two names are still the right ones
-    // A page with no banner, and no accord left by an earlier scenario in the visit's storage
+    // Consent stub answering the controller's two questions (real names checked by CookieConsentContractTest), starting without banner or stored accord
     private const string NO_BANNER = 'delete window.CookieConsent; sessionStorage.removeItem("c975l-consent-content");';
 
     private const string CONSENT = 'window.CookieConsent = {
@@ -237,7 +235,7 @@ class VideoIframeBehaviourTest extends JsCase
             self::BANNER . $this->markup(true),
             ['videoIframe' => 'video-iframe'],
             'const figure = root.querySelector("[data-videoiframe-src-value]");
-             // Detached rather than stripped of its data-controller: taking the attribute off invalidates the scope before disconnect() is called, so the controller would find no target to put back - which is not what a page swap does to it
+             // Detached rather than stripped of its data-controller, which would invalidate the scope before disconnect(), unlike a page swap
              document.createElement("div").appendChild(figure);
              await new Promise((r) => setTimeout(r, 150));
 
@@ -252,7 +250,7 @@ class VideoIframeBehaviourTest extends JsCase
         $this->assertTrue($state['prompt'], 'The prompt is not restored in the snapshot.');
     }
 
-    // The size is carried by the whole component and not by the iframe alone: cover and player follow each other in one box, or the grey box is as wide as the card and the player shrinks the moment consent is given
+    // Size is set on the whole component, else the player shrinks from the card-wide grey box once consent is given
     public function testTheRequestedSizeBoundsTheWholeComponentAndScalesDownInANarrowColumn(): void
     {
         $sizing = $this->observe(

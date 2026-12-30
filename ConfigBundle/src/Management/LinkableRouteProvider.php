@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Security\ChildProfileLoader;
 use c975L\ConfigBundle\Service\SiteLocales;
 
-// Exposes the backoffice dashboard's own route, so it can be picked as a SiteBundle Menu item (navbar/footer) - e.g. a small "Admin" link, and the member's own page. Access to either stays gated by its controller, the menu link is just a shortcut to it
+// Exposes the dashboard and account routes as menu targets, access gated by their controllers
 class LinkableRouteProvider implements LinkableRouteProviderInterface
 {
     public function __construct(

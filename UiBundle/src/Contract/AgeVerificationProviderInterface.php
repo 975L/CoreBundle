@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Contract;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\HttpFoundation\Request;
 
-// One age verification service the gate can open (go.cam ships with this bundle) - auto-tagged, so a site or a bundle adding one only implements it and names its slug in "age-verification-provider". It verifies in a frame over the page and hands the browser a result only it can have written, which AgeVerifier posts back here: the provider reads it, AgeVerifier alone decides what it is worth (nonce, session, cookie). Each provider reads its own configs, the slugs staying its business
+// An age verification service, auto-tagged and named in "age-verification-provider"; AgeVerifier alone judges the returned result
 #[AutoconfigureTag('c975l.age_verification_provider')]
 interface AgeVerificationProviderInterface
 {

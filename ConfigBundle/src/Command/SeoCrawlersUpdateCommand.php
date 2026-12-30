@@ -18,7 +18,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Scheduled nightly by ConfigMaintenanceTaskProvider, ahead of c975l:seo:files:create which carries the new list into the deployed robots.txt - run by hand, the same follow-up applies. --dry-run lists what would be added
+// Scheduled nightly before c975l:seo:files:create updates robots.txt, --dry-run listing what would be added
 #[AsCommand(
     name: 'c975l:seo:crawlers:update',
     description: 'Adds to the "seo-robots-ai-crawlers" config the AI crawlers that appeared in the community list since it was last updated'

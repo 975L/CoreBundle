@@ -35,7 +35,7 @@ class AnalyticsExtension
         return $this->analyticsTracker->getProvider();
     }
 
-    // Whether Matomo is the provider in use, kept for c975l/payment-bundle up to v6.25, which pushes its orders into Matomo's own queue - anything new asks analytics_enabled() and renders <twig:c975LUi:Analytics:Order>
+    // Whether Matomo is the provider, kept for c975l/payment-bundle up to v6.25; new code asks analytics_enabled() and renders <twig:c975LUi:Analytics:Order>
     #[AsTwigFunction('matomo_enabled')]
     public function isMatomoEnabled(): bool
     {

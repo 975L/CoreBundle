@@ -10,10 +10,9 @@
 
 namespace c975L\ConfigBundle\Service\Export;
 
-use c975L\ConfigBundle\Management\ExportProviderInterface;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
-// Gathers every registered ExportProvider (bundles depending on ConfigBundle, auto-tagged - see ExportProviderInterface) into a single re-importable zip, exposed as the "export sync all" dashboard shortcut (see ConfigShortcutController::exportSyncAll). A provider that isn't installed simply doesn't contribute a section, no configuration needed on either side
+// Gathers every ExportProvider into one re-importable zip for the "export sync all" shortcut; uninstalled providers just contribute nothing
 class SyncAllExporter
 {
     public function __construct(

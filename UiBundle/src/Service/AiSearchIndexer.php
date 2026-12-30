@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Builds the site search's index from the site itself, read as an anonymous visitor reads it: the urls every bundle already declares through its sitemap, fetched over http without a cookie, so a page reserved to members, a draft or a back-office screen can never end up in an answer. Only the urls carrying a title are read - the same curated set llms.txt is built from, which keeps a gallery's two thousand photos out of it
+// Indexes the site over HTTP without cookies from titled sitemap urls, so private pages never reach answers
 class AiSearchIndexer
 {
     // Fetched concurrently, a batch at a time, like ContentQualityAnalyzer does
@@ -39,7 +39,7 @@ class AiSearchIndexer
     ) {
     }
 
-    // Reads every page and swaps the index when what they say has changed - left alone otherwise, so the answers recorded against it stay valid. A run reading no page at all (the site down, in maintenance) keeps the index it had rather than emptying it
+    // Rebuilds the index only on content change, keeping answers valid; a run reading no page keeps the old one
     /** @return array{pages: int, chunks: int, changed: bool} */
     public function index(): array
     {
@@ -92,9 +92,7 @@ class AiSearchIndexer
         return \array_slice(array_keys($urls), 0, self::MAX_PAGES);
     }
 
-    // Every request of the batch fired before any response is read. Sent as the site's own health-check probe, so the front limiter doesn't answer the site's own run with a 429
-    // @param list<string> $urls
-    // @return array<string, string> The html of each page answering 200 with some
+    // Fires all requests at once as the health-check probe to avoid 429; @param list<string> $urls @return array<string, string>
     private function fetch(array $urls): array
     {
         $responses = [];

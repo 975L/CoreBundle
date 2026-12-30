@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Management;
 
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// EasyAdmin fixes how many rows a list shows server-side (Crud::setPaginatorPageSize) and ships no way for an admin to change it - 20 rows are plenty for a table of redirects, far too few for a gallery of media. This reads that choice from a "pageSize" query parameter instead, which management/paginator.html.twig offers as plain links under the paginator. Wired once for every CRUD of every c975L bundle in ConfigBundle's DashboardController::configureCrud(), the single Crud config each controller's own inherits from. The pagination, sorting and filtering links carry the parameter on their own, AdminUrlGenerator rebuilding every url from the current request's query parameters - but the action links (edit, delete, the clickable row) do not: ActionFactory::generateActionUrl() regenerates them through unsetAllExcept() with a closed whitelist of EasyAdmin's own parameters, and anything else is dropped. Editing a record and coming back would therefore always land on 20 rows again, hence the choice being remembered in the session as soon as it is made.
+// Adds a "pageSize" query choice to every CRUD, kept in session since EasyAdmin drops it from action links
 class PaginatorPageSize
 {
     // A whitelist, not a range: "pageSize" comes straight from the url, where anyone could otherwise ask for a LIMIT of a million rows

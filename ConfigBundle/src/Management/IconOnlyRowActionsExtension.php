@@ -16,7 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Action\ActionsExtensionInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Makes EasyAdmin's own row actions of every list (Edit, Delete, Detail) icon-only, after each CRUD controller has configured its own - an app's CRUD gets the back office's look without a line, one the controller made icon-only keeps its title
+// Makes every list's row actions icon-only after CRUD configuration, keeping titles already set
 class IconOnlyRowActionsExtension implements ActionsExtensionInterface
 {
     public function __construct(

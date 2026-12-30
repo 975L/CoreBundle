@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Contract;
 
-// An entity whose back-office delete only marks it, its row and its files staying where they are until a second, deliberate deletion (see Readme). Method names match SiteBundle's Page, which has carried the same flag by hand since before this contract existed, so it can adopt TrashableTrait without renaming anything.
+// Back office delete only marks the entity until a second deletion; method names match SiteBundle's Page so it can adopt the trait
 interface TrashableInterface
 {
     public function isDeleted(): bool;

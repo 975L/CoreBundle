@@ -6,8 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// The gesture layer every sortable in the back-office is built on, in Pointer Events - mouse, finger and stylus in one set of events. Native HTML5 drag and drop, which this replaces, is a dead end at the finger: no touch browser can be counted on to emit "dragstart" at all, and the "draggable" attribute those sortables used to arm on "mousedown" was never even set in time, a touch emitting its emulated mouse events only once the gesture is already over.
-// What it owns is the gesture and nothing else: where a dragged element should land, and what to do once it has, stay entirely with the caller (see ea-sortable.js) - the shapes differ too much between a vertical list of rows, a wrapping grid of thumbnails and a table.
+// Pointer Events gesture layer for back-office sortables, since touch may never fire "dragstart"; drop logic stays with callers
 
 // Pixels the pointer has to travel before the gesture counts as a drag rather than a click
 const DRAG_THRESHOLD = 5;
@@ -25,8 +24,7 @@ let active = null;
 // A press on a handle selects no text, the pointer otherwise stretching a selection over the whole page as it drags
 const refuseSelection = event => event.preventDefault();
 
-// Turns an element into a place a drag can be started from. Nothing happens until the pointer has actually travelled DRAG_THRESHOLD pixels, so a plain click or tap on the zone keeps doing whatever it did before.
-// Options: "item" is the element to drag (or a function receiving the pointerdown event and returning it), "touch" set to false restricts the zone to the mouse, "mouse" set to false restricts it to the finger and the stylus, "hold" set to true makes a finger stay still HOLD_DELAY ms before the drag (the page scrolling under a finger moving sooner), "ignore" is a selector a pointerdown inside of never starts a drag from, and "onStart"/"onMove"/"onDrop"/"onCancel" are the caller's four hooks - none of them ever fires for a gesture that stayed under the threshold.
+// Starts a drag after DRAG_THRESHOLD px; options item, touch, mouse, hold (HOLD_DELAY ms), ignore and four on* hooks
 export function addSortGesture(zone, options) {
     zone.addEventListener('pointerdown', event => onPointerDown(event, options));
     if (options.hold) {
@@ -35,11 +33,11 @@ export function addSortGesture(zone, options) {
         return;
     }
 
-    // Without this the browser claims the gesture for panning as soon as a finger moves and no pointermove ever reaches us. Only on zones that accept touch: one covering a whole row header would otherwise make the page unscrollable from everywhere that header sits.
+    // Without "touch-action" the browser claims the gesture for panning; only set on touch zones, else whole headers block scrolling
     if (false !== options.touch) zone.classList.add('ui-sort-zone-touch');
 }
 
-// A zone a finger picks up by holding still: it keeps the browser's scrolling, refused only once the item is held, and neither the long press menu nor the text selection show on it. The touchmove listener is the zone's own and not passive from the start, the browser deciding at the touch whether a move may still be refused
+// Hold zones keep scrolling until the item is held, without long-press menu or selection; touchmove listener must be non-passive
 function holdZone(zone) {
     zone.classList.add('ui-sort-zone-hold');
     zone.addEventListener('touchmove', event => { if (active?.held) event.preventDefault(); }, { passive: false });
@@ -74,7 +72,7 @@ function onPointerDown(event, options) {
     if (!active.held) active.timer = setTimeout(hold, HOLD_DELAY);
     document.addEventListener('selectstart', refuseSelection, true);
 
-    // On the document rather than through setPointerCapture() on the zone: reordering reparents the dragged element, and a pointer captured by an element being moved in the DOM loses that capture mid-gesture. Touch keeps its own implicit capture, and every event bubbles here either way.
+    // Listens on document rather than setPointerCapture(), since reparenting the dragged element would lose the capture
     document.addEventListener('pointermove', onPointerMove);
     document.addEventListener('pointerup', onPointerUp);
     document.addEventListener('pointercancel', onPointerCancel);
@@ -111,7 +109,7 @@ function begin() {
     active.item.classList.add('ui-dragging');
     window.getSelection()?.removeAllRanges();
 
-    // Taken out of hit-testing the way a native drag image was: a caller asking what sits under the pointer would otherwise always be answered the dragged element itself, or a collection nested inside it, instead of what it is being dropped onto
+    // The dragged element is removed from hit-testing so callers see what it is dropped onto, not itself
     document.body.classList.add('ui-dragging-body');
 
     active.options.onStart?.(active.item);
@@ -121,7 +119,7 @@ function begin() {
     active.frame = requestAnimationFrame(autoScroll);
 }
 
-// Native drag and drop scrolled the page on its own near the viewport edges; a pointer drag has to do it itself, or a collection taller than the screen can only ever be reordered as far as the screen shows - on a phone, that is most of them
+// Scrolls near viewport edges like native drag did, else tall collections only reorder within the screen
 function autoScroll() {
     if (!active) return;
 
@@ -190,8 +188,7 @@ function finish(cancelled) {
     else options.onDrop?.(item);
 }
 
-// A drag started on something clickable - a button, an accordion header - must not also fire that click on release, the way the native drag never did.
-// The listener gives up on the next pointerdown as well as on the click it eats, because a pointer that moved between down and up produces no click at all in most browsers: one waiting only for a click would sit there and swallow the user's next real one instead.
+// Swallows the click after a drag, also disarming on next pointerdown since a moved pointer often yields no click
 function suppressNextClick() {
     const stop = () => {
         document.removeEventListener('click', swallow, true);

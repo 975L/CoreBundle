@@ -16,7 +16,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Vich\UploaderBundle\Form\Type\VichFileType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
-// The upload fields of the admin used to render "vich_uploader.form_label.delete_confirm" as a raw key: VichUploaderBundle leaves both label domains at null, meaning "whatever domain the surrounding form uses", and inside EasyAdmin that is the dashboard's own domain rather than the one the bundle's translations sit in.
+// Vich leaves delete label domains null, which EasyAdmin resolves to its own domain, showing "vich_uploader.form_label.delete_confirm" raw
 class VichTranslationDomainExtensionTest extends TestCase
 {
     public function testBothVichTypesAreCovered(): void

@@ -1,5 +1,5 @@
 {# <twig:c975LUi:Scroll:Buttons/> #}
-{# The two buttons a long page is walked with, pulling to its top and to its bottom. They are ordinary anchors, working without javascript: the layout rendering them carries an "id=top" on its body and a "span id=bottom" as its last element (see @c975LUi/layout.html.twig), which is what they point at #}
+{# Top and bottom scroll anchors working without JS, targeting "id=top" and "span id=bottom" in the layout #}
 {# The arrow is an inline svg rather than an image file: painted in "currentColor", it follows "--back-pull-color" instead of staying the black a png is drawn in, and it costs no request #}
 <div data-controller="scrollButtons">
     <a href="#top" class="backTop" aria-label="{{ 'label.top'|trans({}, 'ui') }}" data-scrollButtons-target="top">

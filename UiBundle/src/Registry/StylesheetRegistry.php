@@ -39,19 +39,19 @@ class StylesheetRegistry
         return $stylesheets;
     }
 
-    // Whether a registered stylesheet path is an absolute/external URL (a CDN resource like cookieconsent.min.css) rather than a local public/ path resolved through Symfony's asset package - shared by StylesheetExtension and StylesheetCacheWarmer so "what counts as external" stays defined once
+    // Whether a stylesheet path is external (CDN) rather than a local asset, shared by extension and warmer
     public static function isExternal(string $path): bool
     {
         return str_starts_with($path, 'http');
     }
 
-    // Whether it is one of the app's own sheets under assets/ (its theme files, see SiteBundle's readme) rather than a bundle's compiled one under public/. Registering them is what puts them in the single concatenated bundles/build/site.css instead of one <link> each: AssetMapper never merges CSS, so a site splitting its theme per bundle would otherwise pay one request per file. Same reason isExternal() lives here - both callers have to agree on what a path means
+    // Whether it is an app sheet under assets/, concatenated into site.css to save requests; shared by both callers
     public static function isAppAsset(string $path): bool
     {
         return str_starts_with($path, self::APP_ASSETS_PREFIX);
     }
 
-    // Whether it is one of the sheets written at runtime under the build directory ("c975l_ui.build_dir") - the theme variables and the uploaded @font-face rules compiled from the back-office, plus the concatenated site.css itself. None of them goes through an asset manifest, so callers version them by their own mtime rather than by a hash. Same reason isExternal()/isAppAsset() live here: what a registered path means stays defined once
+    // Whether the sheet is generated under the build directory, thus versioned by its mtime rather than by an asset manifest
     public static function isGenerated(string $path, string $buildDir): bool
     {
         return str_starts_with($path, $buildDir . '/');

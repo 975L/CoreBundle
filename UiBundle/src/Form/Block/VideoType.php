@@ -16,7 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// The video file and its optional cover image are uploaded as block medias (see the "ui.block.video" tag in config/services.yaml), so this form only carries the player's own display options - neither the file path nor the format is asked for anymore, blocks/Video.html.twig reads both back from the uploaded Media itself (its stored mimeType). The title/description/width/height/class fields are deliberately the same as VideoIframeType's, both kinds rendering the same <figure> structure
+// Only player options here, as file and cover are block medias; fields match VideoIframeType's same <figure>
 class VideoType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

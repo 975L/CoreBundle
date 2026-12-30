@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Entity\FormField;
 
-// Seeds the "review" Form the review fold draws, so its labels are the admin's to word in every language and its fields theirs to add to, as the contact form's. No action: it is only ever served by its own route (see ReviewController), which knows what is reviewed; the score out of five is drawn by ReviewType, never a field of its own
+// Seeds the "review" Form, with no action as only ReviewController serves it; the score comes from ReviewType
 class ReviewFormSeeder
 {
     public const string FORM_NAME = 'review';

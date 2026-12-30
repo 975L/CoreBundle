@@ -60,6 +60,19 @@ class AppTokenRepository extends ServiceEntityRepository
         ;
     }
 
+    // The tokens unused since the given date, which open nothing any more
+    public function deleteIdle(\DateTimeImmutable $before): void
+    {
+        $this->createQueryBuilder('t')
+            ->delete()
+            ->where('t.tokenHash IS NOT NULL')
+            ->andWhere('COALESCE(t.lastUse, t.creation) < :before')
+            ->setParameter('before', $before)
+            ->getQuery()
+            ->execute()
+        ;
+    }
+
     // The codes nobody came back for: rows that never became a token
     public function deleteExpiredCodes(\DateTimeImmutable $now): void
     {

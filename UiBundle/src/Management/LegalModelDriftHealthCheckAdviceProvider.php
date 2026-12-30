@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Management\HealthCheckAdviceBuilder;
 use c975L\ConfigBundle\Management\HealthCheckAdviceProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What to do about the "legal_model" rows LegalModelDriftHealthCheckProvider writes. The row names the sections that moved; what it cannot say is that there is a decision to take and that nobody will take it in the reader's place - the bundle never merges its new wording into a passage the site rewrote, so a row left alone stays exactly as it is, for good
+// Advice for drift rows: the bundle never merges into rewritten passages, so someone has to decide
 class LegalModelDriftHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterface
 {
     public function __construct(

@@ -33,7 +33,7 @@ use Symfony\Contracts\Cache\CacheInterface;
 #[AsDoctrineListener(event: Events::postFlush)]
 class FontCssListener implements CacheWarmerInterface
 {
-    // The per-entity events only raise this flag, the whole file being rewritten once per flush - a bulk import of twenty fonts would otherwise recompile every stylesheet twenty times, inside the transaction
+    // Entity events only set a flag, so the file is rewritten once per flush, not once per imported font
     private bool $stale = false;
 
     public function __construct(
@@ -77,7 +77,7 @@ class FontCssListener implements CacheWarmerInterface
         return true;
     }
 
-    // A warmup legitimately runs before the database is ready: cache:clear is part of every composer install, so on a first install - and on any deploy that adds this bundle - "site_font" does not exist yet, the app's own migration not having run. CacheWarmerAggregate doesn't catch, so an unguarded query fails the deploy before migrations can even be reached. The file is written by the next warmup or the next Font flush instead. Only guarded here: the same failure on a flush is a real error
+    // Guards the warmup query only, as "site_font" may not exist on first install or deploy before migrations
     public function warmUp(string $cacheDir, ?string $buildDir = null): array
     {
         try {
@@ -112,7 +112,7 @@ class FontCssListener implements CacheWarmerInterface
 
         BuildFileWriter::write($this->projectDir, $this->buildDir, 'site-fonts-uploaded.css', implode("\n", $blocks));
 
-        // In prod, the real site never reads this file directly - it links UiBundle's concatenated bundles/build/site.css instead (see StylesheetExtension), which is otherwise only rebuilt on cache:warmup. Without this, uploading a font would regenerate site-fonts-uploaded.css but the live site would keep serving the previous version until the next deploy/warmup
+        // Rebuilds the concatenated site.css prod actually links, else a new font waits for the next warmup
         $this->stylesheetCacheWarmer->compileAll();
     }
 

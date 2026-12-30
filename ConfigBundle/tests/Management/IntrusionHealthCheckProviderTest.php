@@ -174,7 +174,7 @@ class IntrusionHealthCheckProviderTest extends TestCase
         $this->assertStringContainsString('label.health_check_intrusion_code_no_repository', $row['summary']);
     }
 
-    // config/reference.php is rewritten by FrameworkBundle itself on every debug-mode container compile - a deployment running its migrations in a dedicated env leaves it modified every single time, which had this row warning for good about a file nothing loads
+    // FrameworkBundle rewrites config/reference.php on each debug compile, which kept this row warning about an unloaded file
     public function testAFileTheFrameworkItselfRegeneratesIsNotReportedAsAChange(): void
     {
         $rows = $this->createProviderOnRepository(['config/reference.php' => "<?php // regenerated\n"])->runChecks();
@@ -198,11 +198,8 @@ class IntrusionHealthCheckProviderTest extends TestCase
         $this->assertSame(['M src/Controller/HomeController.php'], $row['details']['changed']);
     }
 
-    /**
-     * A provider over a real repository holding both files committed, then the given ones rewritten - the check reads git's own porcelain output, which only a real repository produces.
-     *
-     * @param array<string, string> $modifiedFiles path under the project directory => new contents
-     */
+    // A provider over a real repository with both files committed then rewritten, as the check reads git's porcelain output
+    /** @param array<string, string> $modifiedFiles path under the project directory => new contents */
     private function createProviderOnRepository(array $modifiedFiles): IntrusionHealthCheckProvider
     {
         if (null === new EnvironmentProbe()->getBinaryVersion('git')) {

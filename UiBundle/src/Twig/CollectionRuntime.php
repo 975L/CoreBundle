@@ -21,7 +21,7 @@ use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Extension\RuntimeExtensionInterface;
 
-// Holds CollectionExtension's actual dependencies, split out so Twig only builds this (and the DB query behind CollectionSourceRegistry::addProvider()) the first time a template actually calls collection_render_items() - not eagerly for every request that merely builds the Twig environment (see CollectionExtension)
+// CollectionExtension's dependencies, split out so Twig builds them and the CollectionSourceRegistry query only on first collection_render_items() call
 class CollectionRuntime implements RuntimeExtensionInterface
 {
     public function __construct(
@@ -34,8 +34,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
     ) {
     }
 
-    // Renders each item as a never-persisted "collection_item" Block - literally the same render_block() pipeline as a real, editor-placed block, just fed with data built from the source's own CollectionItem instead of a stored Block::$data; @return string[] one rendered HTML fragment per item
-    // "$level" is the heading each item's title is drawn with, resolved by the calling block (see blocks/Collection.html.twig): the item knows what it says, only the page holding it knows how deep it sits
+    // Renders each item as an unpersisted "collection_item" Block through render_block(); returns string[] of html, "$level" being the item title heading
     public function renderItems(string $source, ?int $limit, ?string $detailPage, ?string $variant = null, ?string $order = null, ?string $level = null): array
     {
         if ('random' === $order) {
@@ -51,7 +50,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
         return $rendered;
     }
 
-    // A random order has to see the whole source before it cuts: asking it for three items straight away would shuffle the same three on every visit. So the whole source is rendered once and kept, as html strings under the source's own tags, and the draw is made on that list at every render - the block itself staying live, see CollectionBlockCacheTagProvider. What the key holds is what the html varies with: the page the detail links are built from, the variant, the heading level and the language; @return string[]
+    // Random order renders the whole source once, cached under its tags, then draws on every render; the key holds page, variant, heading and language; @return string[]
     private function renderRandomItems(string $source, ?int $limit, ?string $detailPage, ?string $variant, ?string $level): array
     {
         $cacheTags = $this->sourceRegistry->cacheTags($source);
@@ -79,7 +78,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
         return null === $limit ? $rendered : array_slice($rendered, 0, $limit);
     }
 
-    // The singular of renderItems(): one item of a source, picked by "first"/"last"/its own slug, for the "collection_entry" block - an album on a home page, a member put forward. Empty string when nothing answers (unknown source, empty source, slug that matches none), which the block renders as nothing at all rather than as a hole in the page
+    // Renders one item, picked by "first", "last" or slug, for the "collection_entry" block; empty string when nothing matches
     public function renderEntry(string $source, ?string $pick, ?string $slug, ?string $detailPage = null, ?string $variant = null): string
     {
         // "first" only ever needs the head of the source, where the two others have to see the whole of it
@@ -102,7 +101,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
     {
         $detailUrl = $this->buildDetailUrl($detailPage, $item->slug);
 
-        // The source's own extra data first, so a key it hands back can never take the place of one this method computes - a "detailUrl" or a "variant" of its own would otherwise unlink the item or send it to another template
+        // The source's extra data goes first so its "detailUrl" or "variant" cannot override computed keys and unlink the item or switch its template
         $data = [
             ...$item->data,
             'title' => $item->title,
@@ -120,7 +119,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
             $data['level'] = $level;
         }
 
-        // The source's own template, included by CollectionItem.html.twig in place of the built-in card: the item then goes through the same entry cache, keyed and tagged by what its source declared - only the html is stored, never the entity the template draws
+        // The source's own template replaces the built-in card inside CollectionItem.html.twig, so the entry cache applies and only html is stored, never the entity
         $template = $this->sourceRegistry->itemTemplate($source);
         if (null !== $template) {
             $data['itemTemplate'] = $template;
@@ -143,8 +142,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
         return \is_int($id) || \is_string($id) ? 'id:' . $id : null;
     }
 
-    // The item's own identity rather than the block's, which is the whole point: one character's card is a single entry, hit by the "collection" block listing them on one page and by the one listing them on another. What the key holds is everything the html varies with - the source and the item's slug (the item's own data, invalidated by $cacheTags when it changes), the variant that picks its markup, and the two things the page holding the block decides: the detail url and the heading its titles are drawn with.
-    // Null - i.e. render live, no entry - when the source declared no tag to invalidate on, or when the item has no slug to be named by; @param string[] $cacheTags
+    // Cached per item, keyed on source, slug, variant, detail url and heading level; rendered live without $cacheTags or slug; @param string[] $cacheTags
     private function itemCacheKey(string $source, ?string $slug, ?string $variant, ?string $detailUrl, ?string $level, array $cacheTags, ?string $template = null): ?string
     {
         if ([] === $cacheTags || null === $slug) {
@@ -155,7 +153,7 @@ class CollectionRuntime implements RuntimeExtensionInterface
         return 'collection_item_' . hash('xxh128', implode("\0", [$source, $slug, (string) $variant, (string) $detailUrl, (string) $level, (string) $template]));
     }
 
-    // Only when the "collection" block author configured a detailPage AND this item's source hands back a slug: the item's title then links to /pages/{currentPage}/{itemSlug}, resolved back to the source's own "detail" callable by PageController::resolveCollectionDetail(). Tolerant on purpose, like the rest of this feature (see CollectionSourceRegistry::detail()) - anything missing (no detailPage, no slug, no current "page" route parameter) just yields no link, same as a source with no detail page at all. Reuses "page_preview" instead of "page_display" when the parent page itself is being previewed, so an editor can follow a detail link before the parent (or its detailPage) is published, without landing on a 404.
+    // Links to /pages/{currentPage}/{itemSlug} only with a detailPage and item slug, else no link; uses "page_preview" when the parent page is previewed
     private function buildDetailUrl(?string $detailPage, ?string $itemSlug): ?string
     {
         if (null === $detailPage || null === $itemSlug) {

@@ -36,8 +36,7 @@ class HeroType extends AbstractBlockType
                 'label' => 'label.badge',
                 'required' => false,
             ])
-            // TrixEditorType (not a plain TextType) so an editor can emphasize a word (<em>) the same way the reference design highlights it in red - see blocks/Hero.html.twig / _hero__title em
-            // Optional: a hero opening on a background video whose own footage carries the title has nothing left to say over it, and the component prints no heading at all rather than an empty one
+            // Trix allows <em> highlighting; optional since a background video's footage may already carry the title
             ->add('title', TrixEditorType::class, [
                 'label' => 'label.title',
                 'help' => 'label.hero_title_help',
@@ -66,7 +65,7 @@ class HeroType extends AbstractBlockType
         $this->addBackgroundField($builder);
 
         $builder
-            // How the attached medias are laid out beside the text. "slideshow" crossfades through them one at a time, "grid" shows them all at once - a logo wall, a set of icons. Ignored when hasBackgroundImage paints the first media behind the whole section instead
+            // Media layout: "slideshow" crossfades, "grid" shows all at once; ignored when hasBackgroundImage is set
             ->add('mediaLayout', ChoiceType::class, [
                 'label' => 'label.hero_media_layout',
                 'help' => 'label.hero_media_layout_help',

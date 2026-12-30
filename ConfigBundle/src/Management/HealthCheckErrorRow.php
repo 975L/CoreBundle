@@ -13,10 +13,10 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Entity\HealthCheckResult;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Builds the "the check itself blew up" row (network/API failure, not a check result) shared by every HealthCheckProviderInterface implementation wrapping a client call in a try/catch. Lives here rather than in SiteBundle, where it started as a trait: any bundle contributing a health check that calls something over the network needs the same shape, and a trait shared across bundles is only ever analysed against the users living in the same package. The row is a warning and never an error, which is the whole point of the class: an API answering 500 says the verdict is missing, not that the page is broken, and ranking the two alike had a site whose PageSpeed quota ran out announce five broken pages it had never looked at - StatusReportBuilder mails every error out, where a warning stays on this site's own dashboard
+// Builds the "check blew up" warning row, never error, so an API outage is not mailed as a broken page
 class HealthCheckErrorRow
 {
-    // Takes the exception message rather than the \Throwable itself - a provider may defer row-building past its catch block (see SiteBundle's ContentQualityHealthCheckProvider, which only keeps the message and turns it into a row later). $domain is the calling bundle's own translation domain, the summary being its wording, not this bundle's
+    // Takes the message, not the \Throwable, so rows can be built later, $domain being the caller's
     public static function build(TranslatorInterface $translator, string $domain, string $url, ?string $label, string $translationId, string $message, ?string $editUrl = null): array
     {
         return [

@@ -29,7 +29,7 @@ class UrlMetadataRepository extends ServiceEntityRepository
         return $this->findOneBy(['path' => $path]);
     }
 
-    // Every row at once, keyed by the path it describes - what UrlMetadataSynchronizer compares the declared urls against. These rows are counted in dozens (one per listing, per filtered listing, per tool page), never in thousands: an url with an entity behind it is described by that entity and has no row here
+    // Every row keyed by path, for UrlMetadataSynchronizer to compare declared urls against; rows are only dozens, entity-backed urls having none
     /**
      * @return array<string, UrlMetadata>
      */

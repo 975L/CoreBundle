@@ -13,12 +13,11 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/captcha.js with Google's api.js never reached: a stub served in its place, or a refused connection where the failure is the point
-// Two promises this controller makes are only ever kept at runtime - that a visitor who never touches the form downloads none of the ~765 KB, and that a form whose captcha is blocked still submits. The second is the one that matters: a page that silently refuses to submit is a contact form nobody can reach the site through
+// Runs captcha.js without reaching Google: untouched forms must not download the ~765 KB, and a blocked captcha must still let the form submit
 #[Group('browser')]
 class CaptchaBehaviourTest extends JsCase
 {
-    // Google's script replaced on its way into the page, by a stub or by a dead local address, so neither path ever leaves the machine. Installed once for the life of the page and switched per scenario, because a wrapper laid over the previous one would count every append twice
+    // Google's script is swapped for a stub or a dead local address, never leaving the machine; installed once per page, else each append counts twice
     private const string SEAM = 'window.__asked = [];
         if (!window.__seam) {
             window.__seam = true;
@@ -35,7 +34,7 @@ class CaptchaBehaviourTest extends JsCase
             };
         }';
 
-    // Waits for what a scenario expects rather than for a fixed delay, the driver's import() taking longer than any guess when the suite runs under load, and gives up after a while so a promise broken still reads as a failed assertion
+    // Waits for the expected state rather than a fixed delay, since import() is slow under load, and gives up eventually so failures still assert
     private const string UNTIL = 'const until = async (done) => {
             for (const end = Date.now() + 3000; !done() && Date.now() < end;) { await new Promise((r) => setTimeout(r, 20)); }
         };

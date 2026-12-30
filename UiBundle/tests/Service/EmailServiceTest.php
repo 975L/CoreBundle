@@ -326,8 +326,7 @@ class EmailServiceTest extends TestCase
         $this->assertSame('Missing email parameter(s)', $service->getLastError());
     }
 
-    // "html" (e.g. EmailTemplateRenderer output) is an alternative to "template" - see EmailSendRequest
-    // Ahead of the body the caller rendered, escaped, right after <body> on a whole document
+    // "html" (e.g. EmailTemplateRenderer output) is an alternative to "template" - see EmailSendRequest Ahead of the body the caller rendered, escaped, right after <body> on a whole document
     public function testAPrefaceGoesAheadOfAnHtmlBody(): void
     {
         $mailer = $this->createRecordingMailer();

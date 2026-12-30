@@ -37,7 +37,7 @@ use Webauthn\PublicKeyCredentialRequestOptions;
 use Webauthn\PublicKeyCredentialRpEntity;
 use Webauthn\PublicKeyCredentialUserEntity;
 
-// Signing in with a fingerprint or a face (WebAuthn, "passkeys"): the device makes a pair of keys for this site, keeps the private one behind its own lock and signs a challenge with it. Two round trips each, the options first, whose challenge waits for one answer only, in the session or, for the site's app which has none, in OneTimeStore, then that answer checked by web-auth/webauthn-lib
+// Passkeys (WebAuthn): two round trips each, the single-use challenge held in session or OneTimeStore (app), checked by web-auth/webauthn-lib
 class PasskeyManager
 {
     // The setting opening the feature, off until the site has its table
@@ -235,7 +235,7 @@ class PasskeyManager
         }
     }
 
-    // The steps of a ceremony, this very address being the only origin an answer may come from. The site's app answers from the domain of the keys on an iPhone, and from the certificate it is signed with on Android
+    // The ceremony steps, accepting only this origin; the app answers from the keys' domain on iPhone and its signing certificate on Android
     private function ceremonies(Request $request, bool $app): CeremonyStepManagerFactory
     {
         $factory = new CeremonyStepManagerFactory();

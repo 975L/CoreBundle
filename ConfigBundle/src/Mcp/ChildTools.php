@@ -19,7 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// The children's profiles of an account as an administrator reads them, as the data export gives them: created, changed and deleted by their parents alone, from their account, never by an agent nor from the back office
+// An account's child profiles as an administrator reads them; only their parents create, change or delete them, never an agent or the back office
 class ChildTools
 {
     public function __construct(

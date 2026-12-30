@@ -116,7 +116,7 @@ class UrlMetadataResolverTest extends TestCase
         $this->createResolver('/animaux', $repository, $cache)->forCurrentRequest();
     }
 
-    // A site updated but not migrated yet has no table at all. A listing without its description is worth a health check row, never a 500 on every page of the site - and once migrated, the next request sees the table
+    // An updated but unmigrated site has no table, which must not 500 every page, and is seen once migrated
     public function testAMissingTableIsNotAnErrorAndIsNotCached(): void
     {
         $repository = $this->createMock(UrlMetadataRepository::class);

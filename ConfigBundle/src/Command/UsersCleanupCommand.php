@@ -30,7 +30,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Warns twice then anonymizes the accounts left unused (GDPR storage limitation), anonymized rather than deleted so the payments, invoices and credits referring to them stay for the accounting retention; "user-inactivity-days" at 0 disables it. Usage: php bin/console c975l:config:users-cleanup
+// Warns twice then anonymizes unused accounts for GDPR, keeping referencing records, "user-inactivity-days" 0 disabling
 /**
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>

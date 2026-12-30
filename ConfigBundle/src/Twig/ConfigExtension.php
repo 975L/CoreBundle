@@ -22,7 +22,7 @@ class ConfigExtension
     ) {
     }
 
-    // The language is the one a page is read in unless it is named: a book sheet renders in the book's own (see BookBundle), which is not the visitor's. A site declaring a single language never leaves the value it was typed in (see ConfigTranslator)
+    // The language is the page's reading one unless named, as a book renders in its own; single-language sites keep the typed value
     #[AsTwigFunction('config')]
     public function getConfig(string $slug, ?string $locale = null): mixed
     {

@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// The public forms' anti-bot check whatever service performs it (see CaptchaProviderInterface, "captcha-provider" naming the one in use): what CaptchaType, its constraint and the privacy policy ask, never the service's own business. See CaptchaType/Validator\Constraints\Captcha
+// Anti-bot check of public forms, whatever provider "captcha-provider" names
 class CaptchaVerifier
 {
     use ConfigChosenProviderTrait;

@@ -22,7 +22,7 @@ export default class extends Controller {
     };
 
     connect() {
-        // https://cookieconsent.orestbida.com/ (MIT) - served from this bundle, not from a CDN: a third party must not receive the visitor's IP before any consent is given, and it keeps the CSP free of an external script/style host. Still loaded here rather than in a static bundle stylesheet list, so it only costs the pages that actually render this component, i.e. sites with `site-enable-cookie-consent` on
+        // vanilla-cookieconsent (MIT, https://cookieconsent.orestbida.com/) served locally so no IP leaks before consent, only on pages rendering the banner
         this.loadStylesheet(this.stylesheetValue);
         this.loadScript(this.scriptValue, () => {
             if (!window.CookieConsent) {
@@ -40,7 +40,7 @@ export default class extends Controller {
                 consentModal.footer = `<a href="${this.policyUrlValue}" target="_blank" rel="noopener">${this.policyLabelValue}</a>`;
             }
 
-            // A single non-essential category ("content") on purpose - covers any third-party embed (e.g. c975l/ui-bundle's video_iframe block, which reacts to window.CookieConsent on its own, see its README) - matches the binary Accept/Reject UI below, no preferences panel to build or maintain
+            // One non-essential category, "content", on purpose, covering third-party embeds and matching the Accept/Reject UI with no preferences panel
             window.CookieConsent.run({
                 categories: {
                     necessary: {

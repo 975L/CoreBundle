@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Event;
 use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// Dispatched by c975l:config:users-cleanup before it warns or anonymizes an unused account: a listener keeps the account (a running subscription...), or says what goes with it, which the warning email then names. #[Exclude] for the same reason as UserAnonymizedEvent
+// Fired by users-cleanup before warning or anonymizing, so listeners can keep the account or name what goes with it
 #[Exclude]
 class UserInactivityEvent
 {

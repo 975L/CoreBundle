@@ -15,6 +15,6 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute(\Attribute::TARGET_PROPERTY | \Attribute::TARGET_METHOD | \Attribute::TARGET_CLASS)]
 class Captcha extends Constraint
 {
-    // Same message either way on purpose: a visitor can do nothing about a missing token (JavaScript off, script blocked) any more than about a low score, and telling a bot which of the two it tripped is free information
+    // Same message on purpose: visitors can act on neither a missing token nor a low score, and bots should not learn which one they tripped
     public string $message = 'text.captcha_failed';
 }

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use c975L\UiBundle\Model\SocialContent;
 
-// Implement beside SocialContentSourceInterface when a source's contents fall into groups a publication slot may be narrowed to - a gallery's categories. Optional: a source without groups keeps implementing the base interface alone
+// Optional, beside SocialContentSourceInterface, for sources with groups a publication slot can be narrowed to
 interface ScopedSocialContentSourceInterface extends SocialContentSourceInterface
 {
     // The groups a slot may pick among, labels keyed by id

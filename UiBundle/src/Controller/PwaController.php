@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Makes the site an installable web app once "ui-pwa-enabled" is on: its manifest and icons, its service worker and the page shown when the network is gone. Everything but the worker answers 404 while it is off, the worker being replaced by one that unregisters itself, since a browser keeps a worker whose update fails
+// Makes the site a PWA when "ui-pwa-enabled"; off, all 404 but a worker that unregisters itself, as browsers keep broken ones
 class PwaController extends AbstractController
 {
     // The share of a maskable icon Android never crops, whatever shape the phone cuts it to
@@ -126,7 +126,7 @@ class PwaController extends AbstractController
         return $this->render('@c975LUi/pwa/downloads.html.twig');
     }
 
-    // The 192px and maskable icons Chrome requires and the 180px one iOS puts on its home screen, cut on the fly from the single 512px app icon so a site uploads nothing more. Their url carries the upload's date, hence the year-long cache
+    // Cuts Chrome's 192px and maskable and iOS's 180px icons from the 512px one; url dated, hence year-long cache
     #[Route('/app-icon-{variant}.png', name: 'ui_pwa_icon', requirements: ['variant' => '192|180|maskable'], methods: ['GET'])]
     public function icon(string $variant, Request $request): Response
     {

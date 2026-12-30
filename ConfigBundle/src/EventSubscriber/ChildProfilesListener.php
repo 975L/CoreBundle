@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Event\UserAnonymizedEvent;
 use c975L\ConfigBundle\Service\ChildHandOver;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// The children's profiles follow the account of the parent who created them: handed over to another parent following them, else deleted, whether the account is anonymized (its row kept, so no "CASCADE") or deleted outright (a tutorial account, the back office), UserAnonymizedEvent being dispatched before both
+// Hands child profiles to another parent or deletes them, on anonymization or deletion, both firing the event
 class ChildProfilesListener
 {
     public function __construct(private readonly ChildHandOver $childHandOver)

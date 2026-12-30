@@ -1,4 +1,4 @@
-{# <twig:c975LUi:AiSearch:Dialog/> - the site search in a modal, placed once by the layout and opened by any [data-ai-search-open] (the navbar's magnifier, see Trigger.html.twig) or by Ctrl/Cmd+K. A <dialog> opened with showModal(): the browser keeps the focus inside, Escape closes it, and the page under it is inert #}
+{# <twig:c975LUi:AiSearch:Dialog/> is the modal site search, placed once, opened by [data-ai-search-open] or Ctrl/Cmd+K #}
 {# A page answering its own questions hands it its route, placeholder and suggestions (see Model\AiSearchScope), the dialog then drawn even while the site search is off #}
 {% set scope = ai_search_scope() %}
 {% if scope or ai_search_enabled() %}

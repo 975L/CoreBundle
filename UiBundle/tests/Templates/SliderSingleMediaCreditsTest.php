@@ -18,7 +18,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The two mentions drawn over a media used to reach the slides only, so a fiche carrying a single photograph published it with neither its credit nor its rights notice - the attribution a license asks for, dropped by the count of images on the page
+// The credit and rights notice must also show when a single media is displayed
 class SliderSingleMediaCreditsTest extends TestCase
 {
     public function testASingleMediaKeepsItsCredits(): void
@@ -91,7 +91,7 @@ class SliderSingleMediaCreditsTest extends TestCase
         ]);
     }
 
-    // The bare environment the component renderer would otherwise bring. The nested <twig:...> call is left as text, which is all these assertions need - the two mentions are plain markup of this very template
+    // The bare environment the component renderer would bring; nested <twig:...> stays text, the two mentions being this template's own markup
     /** @param list<object> $media */
     private function render(array $media): string
     {

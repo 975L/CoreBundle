@@ -1,5 +1,5 @@
 {# <twig:c975LUi:Pwa:Download name="listen-12" title="The story" [label="Download to listen offline"] [image="/cover.webp"] [urls="{{ ['/audio.mp3', '/page-1.webp'] }}"] /> #}
-{# Keeps the page for offline use, with the files it names and those it has already loaded (see assets/js/pwa-download.js). Hidden until the script finds a browser able to keep them, and absent while the site is no installable app #}
+{# Offline save button (pwa-download.js), hidden until supported and absent without an installable app #}
 {% if pwa_enabled() %}
     <div class="pwa-download" data-controller="pwa-download" data-pwa-download-key-value="{{ name }}" data-pwa-download-title-value="{{ title }}" data-pwa-download-image-value="{{ image|default('') }}" data-pwa-download-urls-value="{{ urls|default([])|json_encode }}" hidden>
         <button type="button" class="btn btn-primary" data-pwa-download-target="button" data-action="pwa-download#download" hidden>{{ label|default('label.pwa_download'|trans({}, 'ui')) }}</button>

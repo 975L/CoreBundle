@@ -39,7 +39,7 @@ class ChildRepository extends ServiceEntityRepository
         return $this->parentQuery($parent)->andWhere('c.pseudo = :pseudo')->setParameter('pseudo', $pseudo)->getQuery()->getOneOrNullResult();
     }
 
-    // An account leaving: each profile it created that another parent follows is handed over to that parent, and the account stops following the others; the profiles left to it alone are then its own to delete. Returns the profiles handed over, child id => heir id, for what the site keeps under the parent's account to follow (see ChildHandOver)
+    // On account removal, hands each profile followed by another parent to them and unfollows the rest; returns child id => heir id (see ChildHandOver)
     /** @return array<int, int|string> */
     public function handOver(UserInterface $leaving): array
     {

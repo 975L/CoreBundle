@@ -47,7 +47,7 @@ class ScaffoldInstallCommandTest extends TestCase
         $this->assertStringContainsString('3 file(s) copied, 1 backed up into existingFiles/, 5 already up to date.', $tester->getDisplay());
     }
 
-    // Only --force ever writes into existingFiles/, so a run that backed nothing up must not name the directory at all - a site that never forces anything would otherwise read "0 backed up into existingFiles/" for good
+    // Only --force writes into existingFiles/, so a run that backed nothing up must not name it
     #[AllowMockObjectsWithoutExpectations]
     public function testExecuteLeavesTheBackupDirectoryOutOfTheMessageWhenNothingWasBackedUp(): void
     {
@@ -76,7 +76,7 @@ class ScaffoldInstallCommandTest extends TestCase
         $this->assertStringContainsString('themes/site.css', $tester->getDisplay());
     }
 
-    // A regression silently dropping any of the three options would overwrite files the site diverged from, so the call itself is what is asserted here, the resulting behaviour being ScaffoldInstallerTest's job
+    // Asserts the call itself, since silently dropping any of the three options would overwrite diverged files
     public function testExecutePassesThePathRestrictionAndTheDryRunFlagToTheInstaller(): void
     {
         $scaffoldInstaller = $this->createMock(ScaffoldInstaller::class);

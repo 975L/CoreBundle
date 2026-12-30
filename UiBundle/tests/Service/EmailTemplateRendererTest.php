@@ -360,12 +360,7 @@ class EmailTemplateRendererTest extends TestCase
         $this->assertNull($renderer->renderNamed('renamed_away'));
     }
 
-    /**
-     * The row deleted in the back-office, which is the one gap c975l:ui:email-templates:ensure cannot close on its own.
-     *
-     * What is rendered then is the declaration the row was seeded from, so the sentence a customer reads is the same
-     * either way - the guarantee a Twig body sitting beside the template could never give.
-     */
+    // A deleted back-office row renders from the declaration it was seeded from, so customers read the same sentence
     public function testAMissingRowFallsBackOnTheWordingItsBundleDeclares(): void
     {
         $registry = new EmailTemplateProviderRegistry();
@@ -429,10 +424,7 @@ class EmailTemplateRendererTest extends TestCase
         $this->assertSame([], $this->rendererFor(new EmailTemplate())->attachmentsFor('confirm_order'));
     }
 
-    /**
-     * A row deleted in the back-office: the wording a bundle declares is a body and nothing else, so the email goes
-     * out on its own until c975l:ui:email-templates:ensure seeds the row again.
-     */
+    // A row deleted in the back-office: the wording a bundle declares is a body and nothing else, so the email goes out on its own until c975l:ui:email-templates:ensure seeds the row again.
     public function testAnEmailFallingBackOnADeclaredBodyTravelsAlone(): void
     {
         $this->assertSame([], $this->rendererWithNoRows(new EmailTemplateProviderRegistry())->attachmentsFor('confirm_order'));

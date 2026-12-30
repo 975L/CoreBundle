@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The site search's one route, asked by the "ai_search" block. Every question may cost the site's own key, so it is guarded twice: per caller ("ui_ai_search"), and for the whole site ("ui_ai_search_site"), the ceiling a crowd of addresses can't walk through
+// The site search route for the "ai_search" block, rate limited per caller and site-wide since each question may cost the site key
 class AiSearchController extends AbstractController
 {
     public function __construct(
@@ -68,7 +68,7 @@ class AiSearchController extends AbstractController
         return $this->answer($this->withCards($result));
     }
 
-    // The sources a bundle draws as a card of its own (a product, with its price and its basket button) taken out of the plain links and handed over as html. Rendered here and never stored with the answer, so what a card says is what holds when it is read
+    // Sources drawn as their own cards are removed from plain links and rendered live, never stored, so prices stay current
     /**
      * @param array{answer: string, sources: list<array{url: string, title: string}>, found: bool} $result
      *

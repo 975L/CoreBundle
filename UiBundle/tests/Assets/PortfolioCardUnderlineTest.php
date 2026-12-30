@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The same card is drawn by two templates that link it differently: the portfolio_grid component wraps the whole tile in one anchor, where a collection item in that presentation is a container carrying the picture's link and the title's. Both have to override the theme's "a:hover" underline, and a rule written for one of them alone leaves the other underlined - which no template test can see.
+// portfolio_grid wraps the tile in one link while collection items link picture and title; both must override the theme's "a:hover" underline
 class PortfolioCardUnderlineTest extends TestCase
 {
     // The component's own markup: one anchor around the whole card, whose underline would run under every line it holds

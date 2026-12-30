@@ -14,7 +14,7 @@ use c975L\UiBundle\Storage\NestedFileSystemStorage;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\PropertyMappingInterface;
 
-// doUpload()/doRemove()/doResolvePath() are protected - exposed here as public passthroughs for NestedFileSystemStorageTest. Its own file (not inlined in the test class) - src/Tests classes are autoloadable by consuming apps, whose attribute route loader recursively reflects every class under the bundle root, and PSR-4 requires one file per class for that to work.
+// Public passthroughs to protected methods for NestedFileSystemStorageTest; own file since consuming apps autoload src/Tests
 class NestedFileSystemStorageTestSubject extends NestedFileSystemStorage
 {
     public function publicDoUpload(PropertyMappingInterface $mapping, File $file, ?string $dir, string $name): ?File

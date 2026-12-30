@@ -20,7 +20,7 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 use Symfony\Component\HttpKernel\Kernel;
 use Twig\Environment;
 
-// The bundle's two sanitizers as FrameworkBundle really builds them: its configuration tree and extension decide what an empty list or a "*" comes to mean, which a hand-built HtmlSanitizerConfig would only pretend to know. Booted once per run and shared, what the template tests read through their own bare Twig environment
+// The bundle's two sanitizers built by FrameworkBundle from the real configuration, booted once per run and shared with the template tests
 final class HtmlSanitizerKernel extends Kernel
 {
     private static ?self $shared = null;

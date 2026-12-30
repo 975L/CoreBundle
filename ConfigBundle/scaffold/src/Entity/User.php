@@ -12,7 +12,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface as SecurityUserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// c975L\ConfigBundle\Contract\UserInterface, not Symfony's own: it extends it and adds getId(), which is what the c975L bundles relate to (Page::$user, Block::$user...). ConfigBundle maps it onto this class through Doctrine's resolve_target_entities, so there is nothing to declare in config/. Implemented through InactivityAwareInterface, which extends it so c975l:config:users-cleanup can warn then anonymize the accounts left unused
+// ConfigBundle's UserInterface, adding getId() and mapped by resolve_target_entities, via InactivityAwareInterface
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 #[UniqueEntity(fields: ['email'], message: 'text.email_taken')]
@@ -127,7 +127,7 @@ class User implements InactivityAwareInterface, PasswordAuthenticatedUserInterfa
         return $data;
     }
 
-    // The session's copy against the account just reloaded, as the firewall compares them on each request: identifier, password (its crc32c fingerprint, as __serialize() keeps it), roles and activation, so an account disabled from the back office loses its open sessions at once
+    // Compares session and reloaded account like the firewall, so disabling an account ends its open sessions at once
     public function isEqualTo(SecurityUserInterface $user): bool
     {
         if (!$user instanceof self) {

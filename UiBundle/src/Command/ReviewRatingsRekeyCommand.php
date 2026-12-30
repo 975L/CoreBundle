@@ -20,7 +20,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// To run once per site after v1.85.0: the unverified reviews published before it have their score under their author's address, where anyone typing that address could overwrite it. Run again it finds nothing to do
+// Run once per site after v1.85.0: older unverified review scores sit under the author's address, overwritable by anyone typing it
 #[AsCommand(name: 'c975l:ui:review-ratings-rekey', description: 'Moves the scores of the unverified reviews already published from their address to a key per review')]
 class ReviewRatingsRekeyCommand extends Command
 {

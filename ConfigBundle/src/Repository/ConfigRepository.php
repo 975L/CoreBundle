@@ -72,7 +72,7 @@ class ConfigRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // How many configs are still waiting for a value, backing the "to fill in" row of ConfigCrudController's "pick a group" screen. Sensitive entries are counted along with the others, unlike countsByGroup(): an empty secret has nothing to hide and is precisely what this row is there to surface
+    // Configs still waiting for a value, for the "to fill in" row of the group picker; sensitive entries count too, empty secrets being what it surfaces
     public function countEmpty(bool $includeRestricted): int
     {
         $qb = $this->createQueryBuilder('c')
@@ -111,7 +111,7 @@ class ConfigRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Returns every config whose slug starts with the given prefix, whatever the group it is displayed in - what UiBundle's ThemeVariablesCssListener compiles into site-theme.css from the "theme-" ones, a satellite bundle being free to declare its own colors in its own group
+    // Returns every config whose slug starts with the prefix, in any group, as ThemeVariablesCssListener compiles the "theme-" ones into site-theme.css
     public function findBySlugPrefix(string $prefix): array
     {
         return $this->createQueryBuilder('c')
@@ -122,7 +122,7 @@ class ConfigRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Config count per group, respecting the same "sensitive"/"restricted" visibility rules as ConfigCrudController's own index query - backs its intermediate "pick a group" screen. Reads live DISTINCT group values rather than the fixed Config::GROUPS enum, so a group only present in data (e.g. a bundle's configs.json using a value not yet added to that enum) still shows up
+    // Config count per group, with the CRUD's "sensitive"/"restricted" visibility, read from live groups so ones missing from Config::GROUPS still show
     public function countsByGroup(bool $isSensitive, bool $includeRestricted): array
     {
         $qb = $this->createQueryBuilder('c')

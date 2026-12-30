@@ -1,7 +1,15 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 import { Controller } from '@hotwired/stimulus';
 import { canSpeak, silence, speak } from './speech.js';
 
-// Reads the visible text of its "text" targets aloud with the voice of the browser, in the language the text is marked with (its closest "lang"): the button, hidden in the markup, shows only where the browser can speak, and a second press stops it
+// Reads "text" targets aloud with the browser voice in their closest "lang"; the button shows only if supported, a second press stops
 export default class extends Controller {
     static targets = ['button', 'text'];
     static values = { listen: String, stop: String };

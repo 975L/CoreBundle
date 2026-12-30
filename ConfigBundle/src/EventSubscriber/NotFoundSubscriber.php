@@ -19,7 +19,7 @@ use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-// Records the 404s that came from a link, so a broken one is known before anyone reports it. Monolog is deliberately not that place: its prod handler excludes 404 precisely because the mail it would otherwise send is 99% scanners walking "/wp-admin", and the same noise would drown a table just as well - hence the Referer, which a browser following a link always sends and most scanners do not. Some forge one, which NotFoundFilter is there for
+// Records only 404s with a Referer, since Monolog excludes 404 and scanners send none, NotFoundFilter catching forgeries
 class NotFoundSubscriber
 {
     public function __construct(
@@ -48,7 +48,7 @@ class NotFoundSubscriber
             return;
         }
 
-        // A failure here is a failure to take a note, and the response being built is an error page that may well need the very connection this just tripped on - including on a site whose migration has not run yet, the table simply not existing. Nothing about it is worth turning a 404 into a 500
+        // Failing to record a 404 must not turn it into a 500, e.g. when the table is not yet migrated
         try {
             $this->notFoundRepository->record($path, $referer, $this->notFoundFilter->isInternal($referer, $request->getHost()), $this->clock->now());
         } catch (\Throwable) {

@@ -23,9 +23,8 @@ class FavoriteItemRegistry
         $this->providers[] = $provider;
     }
 
+    // Resolves a whole list in stored order, one query per kind
     /**
-     * A whole list resolved in the order it was stored, one query per kind of thing.
-     *
      * @param array<string, int[]> $ids owner type => its ids, newest first (see FavoriteRepository::findIdsByHolder())
      *
      * @return list<array{ownerType: string, ownerId: int, item: CollectionItem}> the kinds nobody resolves, and the ids nobody has anything to show for, are simply absent
@@ -53,6 +52,12 @@ class FavoriteItemRegistry
         }
 
         return $resolved;
+    }
+
+    // True when the kind has a provider and it has nothing to show for this id: a draft, something trashed, or an id that never existed; a kind nobody resolves is never refused
+    public function refuses(string $ownerType, int $ownerId): bool
+    {
+        return null !== $this->providerFor($ownerType) && [] === $this->resolve([$ownerType => [$ownerId]]);
     }
 
     private function providerFor(string $ownerType): ?FavoriteItemProviderInterface

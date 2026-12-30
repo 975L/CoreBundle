@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Management;
 
 use c975L\ConfigBundle\Management\LinkableRouteProviderInterface;
 
-// Exposes the wishlist page as a SiteBundle Menu target (navbar/footer): it is the one public page of this bundle a visitor navigates to on purpose, and it is backed by no Page, so without this entry nothing in the back office could ever point at it
-// The vote and toggle routes are left out: they answer a click and are never navigated to
+// Offers the wishlist page as a Menu target, having no Page; vote and toggle routes are not navigable
 class LinkableRouteProvider implements LinkableRouteProviderInterface
 {
     public function getLinkableRoutes(): array

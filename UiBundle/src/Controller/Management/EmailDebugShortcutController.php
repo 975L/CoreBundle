@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Flips the "email-debug" config from the dashboard rather than from the Config screen, debug mode being switched on for the length of a test and off right after - the sending itself is EmailService's affair, which renders a preview instead of sending as long as the key is on and the user is ROLE_SUPER_ADMIN
+// Toggles "email-debug" from the dashboard; EmailService previews instead of sending while on, for ROLE_SUPER_ADMIN
 class EmailDebugShortcutController extends AbstractController
 {
     // EasyAdmin prefixes this with the Dashboard's own route name, giving management_ui_email_debug_toggle

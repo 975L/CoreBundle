@@ -8,8 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { buildButton, buildElement, clearHighlight, highlight } from "./guided-ui.js";
 
-// Walks one guided project step by step across several screens, picking back up from what it stored
-// Nothing is detected and nothing read from the site: a project is a replayable exercise
+// Walks one guided project step by step across several screens, picking back up from what it stored Nothing is detected and nothing read from the site: a project is a replayable exercise
 export default class extends Controller {
     static values = {
         key: String,
@@ -43,7 +42,7 @@ export default class extends Controller {
         this.closePanel();
     }
 
-    // The projects' page list is part of the page while this element is appended to <body>, so it is wired by hand. Delegated on the document rather than bound button by button: a [data-guided-project-slug] can also be appended long after this ran, Donovan citing a parcours in an answer (see UiBundle's assets/js/ai-assistant.js)
+    // The page's project list is outside this element appended to <body>, so delegated on document, including slugs added later by Donovan
     wireList() {
         this.boundClick = this.onClick.bind(this);
         document.addEventListener('click', this.boundClick);
@@ -58,7 +57,7 @@ export default class extends Controller {
         if (button) this.open(button.dataset.guidedProjectSlug);
     }
 
-    // "Start"/"Resume"/"Replay" and the badge come from this browser's storage, the server rendering neutral. Scoped to the projects' page list: a button elsewhere carries a label of its own, Donovan's naming the parcours it cites rather than the action
+    // Start/Resume/Replay and badge come from browser storage, scoped to the project list since other buttons have their own labels
     refreshList() {
         const state = this.readState();
         const done = state.done ?? [];
@@ -89,8 +88,7 @@ export default class extends Controller {
         await this.start(slug);
     }
 
-    // Runs on every admin page, so a left-open project comes back; a slug no provider declares is dropped
-    // A paused project only comes back when asked for, hence the flag being honoured unless forced
+    // Runs on every admin page to restore open projects; unknown slugs are dropped and paused ones return only when forced
     async resume(force = false) {
         const active = this.readState().active;
         if (!active || (active.paused && !force)) return;
@@ -146,7 +144,7 @@ export default class extends Controller {
         }
 
         this.saveActive();
-        // Same-origin only: a step's url comes from the project definition, which the back-office edits, so assigning it blind would turn a "javascript:" or off-site value into a one-click redirect. An url that doesn't pass simply leaves the step rendered in place rather than navigating nowhere
+        // Same-origin only, as step urls are back-office editable and a "javascript:" or off-site value would become a one-click redirect
         if (step.url) {
             const target = new URL(step.url, window.location.origin);
             if (target.origin === window.location.origin) {

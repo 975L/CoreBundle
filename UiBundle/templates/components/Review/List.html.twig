@@ -19,7 +19,7 @@
         </div>
     {% endif %}
 
-    {# The form opens here rather than on a page of its own, and is fetched only once the fold is opened: the sheet around it carries no session and no cookie, and a visitor who never writes a review is served none (see assets/js/review-form.js) #}
+    {# Review form fetched only on open, so pages carry no session or cookie (see review-form.js) #}
     {# Without javascript the summary is a plain link to that same url, which then answers with the whole page #}
     {% if formOpen|default(false) %}
         {% set formUrl = ui_review_url(ownerType, ownerId) %}

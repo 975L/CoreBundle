@@ -15,14 +15,14 @@ use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Reports the AI crawlers that appeared in the community list and that the nightly update has not merged in, a run that keeps failing (see AiCrawlerListUpdater) - the one thing about robots.txt that goes stale on its own, nothing in the site itself changing meanwhile. Monthly: that list gains a handful of names every few months, and a weekly call to a third party for it would be noise. Exhaustive, so turning "seo-robots-block-ai" off or naming no source drops the last row
+// Monthly report of AI crawlers the nightly update failed to merge, last row dropped when disabled
 #[AsHealthCheck(frequency: AsHealthCheck::FREQUENCY_MONTHLY)]
 class AiCrawlersHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // Kind this provider reports under, shared with HealthCheckController::SITE_WIDE_KINDS - this check reads a third party rather than a page of the site, so its row belongs to the "Site" section
     public const KIND = 'ai-crawlers';
 
-    // Named in the warning rather than counted alone, so the dashboard says what would be blocked without having to run anything - beyond that the row would be unreadable, and the command prints the full list
+    // Names crawlers in the warning, the full list left to the command
     private const int NAMED_IN_SUMMARY = 5;
 
     public function __construct(

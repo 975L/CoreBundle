@@ -20,7 +20,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 
-// Registers one DeclaredUrlsHealthCheckProvider per SitemapProviderInterface found in the container, so a bundle declaring a sitemap is health-checked without implementing anything else - BookBundle, ShopBundle, GalleryBundle and CrowdfundingBundle get their books/products/photos/campaigns checked with no line of code of their own. Services are discovered by interface rather than by ConfigBundle's own tag, so this doesn't depend on which bundle's compiler pass ran first
+// One health check per SitemapProviderInterface, found by interface so compiler pass order does not matter
 class DeclaredUrlsHealthCheckPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
@@ -30,7 +30,7 @@ class DeclaredUrlsHealthCheckPass implements CompilerPassInterface
         }
 
         foreach ($container->getDefinitions() as $id => $definition) {
-            // An abstract definition is a template for other services, not a service - referencing one fails the container's compilation outright. A synthetic one is injected at runtime and may never be set at all, which is no better a thing to health-check. ConfigBundle's TaggedInterfacePass needs neither guard because it only tags what it finds, where this pass builds a Reference to it
+            // Skips abstract and synthetic definitions, referencing which would break compilation or check nothing
             if ($definition->isAbstract() || $definition->isSynthetic()) {
                 continue;
             }
@@ -49,7 +49,7 @@ class DeclaredUrlsHealthCheckPass implements CompilerPassInterface
         }
     }
 
-    // The cadence is read off the bundle's own sitemap provider, the only class that knows how much it declares: GalleryBundle marks its own #[AsHealthCheck(monthly)] because it holds one url per photo, where books and products stay on the weekly default. Nothing to add here when a new bundle ships a heavy sitemap - it says so itself
+    // Cadence read from each bundle's sitemap provider, so new heavy sitemaps declare it themselves
     private function frequencyOf(string $class): string
     {
         try {
@@ -61,7 +61,7 @@ class DeclaredUrlsHealthCheckPass implements CompilerPassInterface
         return $attributes ? $attributes[0]->newInstance()->frequency : AsHealthCheck::FREQUENCY_WEEKLY;
     }
 
-    // A sitemap whose urls already have a check of their own opts out by implementing SelfCheckedSitemapProviderInterface (SiteBundle's pages do: ContentQualityHealthCheckProvider checks every one of them in more detail) - the bundle owning the sitemap says so itself, rather than this pass naming a class from a bundle it must not depend on
+    // Sitemaps with their own check opt out via SelfCheckedSitemapProviderInterface, avoiding bundle dependencies
     private function isDeclaredUrlSource(string $class): bool
     {
         try {

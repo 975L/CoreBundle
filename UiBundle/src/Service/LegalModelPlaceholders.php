@@ -14,13 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\ConfigTranslator;
 use c975L\ConfigBundle\Service\SecurityMeasures;
 
-// The site's identity inside a legal model. The models read it through the legal_var() Twig function, which normally resolves it on the spot - so a model rendered any way at all, a block or a plain {% include %} in an app's own template, reads correctly with no post-processing.
-//
-// Under withMarkers() it writes %site-name% instead. Only unit extraction needs that (see LegalModelRenderer::units()): the customization screen has to show the marker for the client to keep using it in their own wording, and a unit's fingerprint must not move just because the site was renamed.
-// LegalModelRenderer::render() then substitutes what is left over the finished document, which is what keeps a section the client rewrote resolving its config values instead of freezing them.
-//
-// Deliberately NOT a general "any config slug" mechanism: only the keys below are substitutable, so a stored
-// %some-other-key% stays inert text and no back-office text can read a config value the models never showed.
+// Site identity via legal_var(), %site-name% markers only for unit extraction, limited to listed keys
 class LegalModelPlaceholders
 {
     // Value printed as-is, HTML-escaped

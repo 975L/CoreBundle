@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The two families of button this bundle ships read in the same font, the body one: ".btn" set the title font where ".section-btn" inherited whatever wrapped it, and two buttons of the same page came out drawn differently
+// Both button families use the body font: ".btn" set the title font while ".section-btn" inherited, so two buttons on one page looked different
 class ButtonFontFamilyTest extends TestCase
 {
     /**
@@ -66,11 +66,8 @@ class ButtonFontFamilyTest extends TestCase
         $this->fail(sprintf('No "%s" rule declaring a font-family found in "%s".', $selector, $file));
     }
 
-    /**
-     * The declarations of every rule written for exactly that selector, whitespace out so the same assertions read both the expanded and the minified sheet.
-     *
-     * @return list<string>
-     */
+    // The declarations of every rule written for exactly that selector, whitespace out so the same assertions read both the expanded and the minified sheet.
+    /** @return list<string> */
     private function rules(string $file, string $selector): array
     {
         $path = \dirname(__DIR__, 2) . '/public/css/' . $file;

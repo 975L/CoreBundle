@@ -33,11 +33,11 @@ class BlockFormController extends AbstractController
     ) {
     }
 
-    // Under the back office's own path, the sub-form being a piece of its edit screen: answered in the language the back office speaks (see LocaleListener) and behind the access_control rule a site puts on that path
+    // Under the back office path, answered in its language and behind its access_control rule
     #[Route(DashboardController::ROUTE_PATH . '/ui/block/data-form', name: 'ui_block_data_form', methods: ['GET', 'POST'])]
     public function dataForm(Request $request): Response
     {
-        // The site's access_control rule on the back office's path is the site's to write, and a member with no role would otherwise read every kind's sub-form: refused here whatever that rule says, as the other screens editing a block do
+        // Refuses members without role whatever the site's access_control says, as other block editing screens do
         $this->denyAccessUnlessGranted($this->configService->get('site-role-editor'));
 
         $kind = (string) $request->query->get('k', '');
@@ -45,7 +45,7 @@ class BlockFormController extends AbstractController
             return new Response('', Response::HTTP_NO_CONTENT);
         }
 
-        // Duplicating a block (see block-duplicate.js) posts its current "data" field values here, so the sub-form comes back pre-filled instead of empty. Deliberately NOT extended to "medias": MediaUploadType has `data_class: Media`, and Symfony's form component requires a form's view data to be an actual instance of that class (or null) when one is set - passing it a plain array throws ("the form's view data is expected to be an instance of Media, but is an array"). That only works for "data" because kind-specific form types (SliderType etc.) have `data_class: null`. Media duplication is instead handled entirely client-side.
+        // Prefills duplicated block "data" from posted values; not "medias", as MediaUploadType's data_class rejects arrays (done client-side)
         $submittedData = null;
         if ($request->isMethod('POST') && $request->request->has('data')) {
             $data = $request->request->all('data');
@@ -54,14 +54,14 @@ class BlockFormController extends AbstractController
             $submittedData = ['data' => $data];
         }
 
-        // This form is only ever rendered, never persisted from here: CSRF would add a root-level "invalid token" error to the duplication submit() below (no token is posted, and none is needed for a read-only preview), and validation would decorate the freshly-duplicated fields with violations (constraints, plus the "extra fields" one for any posted key the type doesn't declare) before the editor even touched them - they are reported for real when the whole EasyAdmin form is submitted
+        // Never persisted here, so CSRF and validation are off, as they would flag the duplicated fields before editing
         $builder = $this->formFactory
             ->createNamedBuilder('_block_', FormType::class, null, [
                 'translation_domain' => 'ui',
                 'csrf_protection' => false,
                 'validation_groups' => false,
             ])
-            // Same prefix BlockType gives its own "data" sub-form, so the fragment this returns is laid out by the very block that lays out the edit screen (see form/block_theme.html.twig, "ui_block_data_widget") - the two would otherwise disagree the moment a kind groups its fields
+            // Same prefix as BlockType's "data" sub-form, so the fragment is laid out by the same block theme
             ->add('data', $this->registry->getFormClass($kind), ['label' => false, 'block_prefix' => 'ui_block_data']);
 
         if ($this->registry->hasMediaTypes($kind)) {
@@ -105,7 +105,7 @@ class BlockFormController extends AbstractController
 
         $form = $builder->getForm();
 
-        // Submitted rather than passed as the builder's initial data: what block-duplicate.js posts is raw request strings, while initial data is model data and goes through each field's transformers the other way round - a checked CheckboxType would get the string "1" where BooleanToStringTransformer::transform() demands a real bool ("Unable to transform value for property path "[primary]": Expected a Boolean."), and the same mismatch waits for every non-string field (dates, times...). Submitting instead reverse-transforms those strings exactly as a normal form post does. `clearMissing: false` so the fields the payload doesn't carry (the "id" dropped above, "medias"/"slots") keep the defaults the kind-specific type's own PRE_SET_DATA just gave them, instead of being wiped
+        // Submits raw request strings so transformers apply (checkbox "1"), with clearMissing false to keep PRE_SET_DATA defaults
         if (null !== $submittedData) {
             $form->submit($submittedData, false);
         }

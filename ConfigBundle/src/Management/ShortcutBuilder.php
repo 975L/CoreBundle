@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Merges the dashboard shortcuts contributed by every ShortcutProvider (bundles depending on ConfigBundle) into categories (see ShortcutProviderInterface), each rendered as a titled row of tiles: an admin looking for what a tile does reads one heading rather than scanning a single grid where an export sat next to a toggle
+// Merges shortcuts into categories rendered as titled rows of tiles
 class ShortcutBuilder
 {
     // Fallback category for a shortcut not opting into one (see ShortcutProviderInterface::getShortcuts())
@@ -25,7 +25,7 @@ class ShortcutBuilder
     ) {
     }
 
-    // Returns the categories, ordered by their translated label, each holding its shortcuts ordered by their own (already translated) label - the template renders one row per category, the tiles of a same-themed group coming from any number of bundles
+    // Returns categories ordered by translated label, each with its shortcuts ordered the same way
     /** @return list<array{label: string, shortcuts: list<array<string, mixed>>}> */
     public function getCategories(): array
     {
@@ -33,7 +33,7 @@ class ShortcutBuilder
 
         $categories = [];
         foreach ($shortcuts as $shortcut) {
-            // What a tile warns about is not always the thing being on: an open registration is the normal state of a site, maintenance on is not. Filled from 'active' when the provider does not decide, so a tile toggling something on keeps painting itself as a warning (see ShortcutProviderInterface)
+            // 'warning' defaults to 'active', since an "on" state is not always what needs attention
             $shortcut['warning'] ??= $shortcut['active'] ?? false;
 
             $category = $shortcut['category'] ?? ['label' => self::OTHER_CATEGORY_LABEL, 'translation_domain' => self::OTHER_CATEGORY_TRANSLATION_DOMAIN];

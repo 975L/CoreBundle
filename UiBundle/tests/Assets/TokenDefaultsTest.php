@@ -21,8 +21,8 @@ class TokenDefaultsTest extends TestCase
     // Written by JS on the element itself, never read off :root - a default would apply to nothing
     private const array RUNTIME_ONLY = ['--image-compare-position', '--slider-freeflow-vw'];
 
-    // Held here for the satellites' picture grids (BookBundle's covers, ShopBundle's products), which read it - nothing in this bundle does
-    private const array READ_BY_SATELLITES = ['--card-grid-min'];
+    // Held here for the satellites alone: the picture grids of BookBundle and ShopBundle, the frame of SiteBundle's page
+    private const array READ_BY_SATELLITES = ['--card-grid-min', '--frame-background'];
 
     public function testEveryTokenReadHasADefaultOrAnInlineFallback(): void
     {

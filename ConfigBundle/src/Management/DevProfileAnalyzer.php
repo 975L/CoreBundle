@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Component\DependencyInjection\Attribute\When;
 
-// Turns one path's DevProfileCollector numbers into the list of what's actually wrong with it, c975l:dev-profile:run only ever printing that list. Deliberately no threshold on the timings, nor on the cache hits/misses: a dev machine's milliseconds say nothing about production (APP_DEBUG, no opcache, no preloading), and the misses only say how warm the pools happened to be when the run started - both are carried in the report as context, never as an offence, unlike the counts (queries, deprecations, missing translations, external calls) which are the same numbers prod would produce
+// Turns profile numbers into offences, ignoring timings and cache misses which say nothing about production
 #[When('dev')]
 class DevProfileAnalyzer
 {
@@ -23,15 +23,15 @@ class DevProfileAnalyzer
     public const MAX_QUERIES = 30;
     public const MAX_QUERIES_ERROR = 60;
 
-    // Repeats are grouped by sql text with the parameters left out - that grouping is what makes a real n+1 (the same query re-run per row, each with its own id) visible at all, but it also makes a block-composed page repeat a shape by construction: every sibling block of a same kind reads its own data with the same sql and its own parameters. So the tolerance is set at what a page's composition can explain (deliberately high for the same reason as MAX_TEMPLATES below), and the error level at a count no composition ever reaches - past it, something is iterating over rows
+    // Groups identical sql to catch n+1, thresholds set high since sibling blocks repeat shapes by construction
     public const MAX_DUPLICATE_QUERIES = 6;
     public const MAX_DUPLICATE_QUERIES_ERROR = 9;
 
-    // Doctrine opens one transaction per flush(), and a request has no reason to flush more than once - past that, something is flushing inside a loop, or a listener is flushing on its own. Counted apart from the queries because it costs the page nothing a developer would ever notice, and the database server a transaction to isolate whatever the page's own timings say
+    // More than one transaction per request means a flush in a loop or a listener, costing the database not the page
     public const MAX_TRANSACTIONS = 1;
     public const MAX_TRANSACTIONS_ERROR = 5;
 
-    // Deliberately high: a block-based theme legitimately renders dozens of small templates per page (a real page of a c975L site sits between 45 and 110), so this only catches a genuine runaway - a template rendered per item inside a loop
+    // Deliberately high, since block themes render 45 to 110 small templates, only catching per-item loops
     public const MAX_TEMPLATES = 150;
 
     // The sql of the worst offender is quoted in the report - kept short enough to stay readable in a terminal
@@ -65,7 +65,7 @@ class DevProfileAnalyzer
         );
     }
 
-    // A redirect is usually the firewall answering instead of the page (an admin path, a page needing a login), so it's not an offence in itself - but nothing was profiled either, which the report has to say rather than showing a page with zero queries as clean
+    // A redirect is usually the firewall, not an offence, but reported since nothing was profiled
     private function statusCodeIssue(int $statusCode): array
     {
         if ($statusCode >= 300 && $statusCode < 400) {
@@ -117,7 +117,7 @@ class DevProfileAnalyzer
         ]];
     }
 
-    // Two offences rather than one: a page can legitimately open a single transaction and still have opened it around nothing, and "one transaction, and it wrote nothing" is a different thing to go and fix than "eight transactions"
+    // Two offences, since one empty transaction is a different fix from many
     private function analyzeTransactions(array $metrics): array
     {
         $issues = [];

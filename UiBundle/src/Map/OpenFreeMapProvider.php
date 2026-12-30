@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Map;
 
-// OpenFreeMap's vector tiles drawn by MapLibre: no key, no cookie, sharp at every zoom. It extends the Leaflet provider because it falls back on it, settings and origins included, in a browser without WebGL or when OpenFreeMap does not answer (see assets/js/map-openfreemap.js), and because both link to the same OpenStreetMap pages
+// OpenFreeMap with MapLibre, no key or cookie; extends Leaflet as its fallback without WebGL or service
 class OpenFreeMapProvider extends LeafletProvider
 {
     private const string HOST = 'https://tiles.openfreemap.org';
@@ -20,7 +20,7 @@ class OpenFreeMapProvider extends LeafletProvider
         return 'openfreemap';
     }
 
-    // Leaflet's own settings, plus the style and MapLibre's files. The worker's url is handed over because the versioned file name AssetMapper serves is not the one the library looks for beside itself. The credit is carried by the style's sources
+    // Adds style and MapLibre files to Leaflet settings; the worker url is passed as AssetMapper versions its name
     public function getSettings(): array
     {
         return [

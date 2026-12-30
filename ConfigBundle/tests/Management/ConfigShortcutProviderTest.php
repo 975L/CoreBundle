@@ -43,7 +43,7 @@ class ConfigShortcutProviderTest extends TestCase
         return $translator;
     }
 
-    // The register Form's own $enabled flag drives the registration toggle - a Form not seeded yet counts as disabled. Only answers the lookup by action, the name being editable from the back-office: searching by it would lose the tile on a renamed form
+    // The register Form's $enabled drives the toggle, unseeded counting as disabled; looked up by action, as the name is editable
     private function createFormRepository(?bool $registerEnabled = false): FormRepository
     {
         $repository = $this->createStub(FormRepository::class);

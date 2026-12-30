@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-30",
+        "description": [
+            {
+                "en": "CSV exports: a text starting with =, +, - or @ is now preceded by an apostrophe, so that a spreadsheet never runs it as a formula.",
+                "fr": "Exports CSV : un texte commençant par =, +, - ou @ est désormais précédé d'une apostrophe, pour qu'un tableur ne l'exécute jamais comme une formule.",
+                "es": "Exportaciones CSV: un texto que empieza por =, +, - o @ va ahora precedido de un apóstrofo, para que una hoja de cálculo nunca lo ejecute como una fórmula."
+            }
+        ]
+    },
+    {
         "date": "2026-12-25",
         "description": [
             {

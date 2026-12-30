@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotCompromisedPassword;
 use Symfony\Component\Validator\Constraints\Regex;
 
-// The one rule a new password answers to, wherever it is chosen (registration, reset, account page): 8 characters at least with a lowercase letter, an uppercase letter, a digit and a sign, said in one message rather than PasswordStrength's entropy score nobody can aim for, and no password a breach made public
+// Single password rule everywhere: 8 characters minimum with lowercase, uppercase, digit and sign, one clear message unlike PasswordStrength's score, and no breached password
 #[\Attribute(\Attribute::TARGET_PROPERTY | \Attribute::TARGET_METHOD)]
 class PasswordPolicy extends Compound
 {

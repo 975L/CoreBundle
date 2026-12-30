@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Form\Block;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// Opt-in for any full-width section kind FormType wanting to be paintable as a colored flat - see UiBundle/README.md "Colored backgrounds". Call addBackgroundField() from buildForm(); the stored value ends up on the component as its "background" prop, which turns it into a .section--bg-* class (see sass/_page-sections.scss). Nothing else is needed: the three variants only redefine custom properties every section rule already reads, so a kind supports the option as soon as its own component passes the prop through.
+// Opt-in colored background for section kinds: call addBackgroundField() and pass the "background" prop to the component
 trait HasBackgroundFieldTrait
 {
     private function addBackgroundField(FormBuilderInterface $builder): void

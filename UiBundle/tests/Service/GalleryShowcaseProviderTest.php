@@ -137,8 +137,7 @@ class GalleryShowcaseProviderTest extends TestCase
             $this->renderedOfKind('collection_item')
         );
 
-        // Leading "/" so the src is a site-root path whatever page the showcase is rendered on
-        // The first six are the card and compact looks, which carry no image; then the portfolio and portrait ones, which are built on it; the last is the single-entry showcase, which draws the card look and so carries none either
+        // Leading "/" gives a site-root src; card and compact looks have no image, portfolio and portrait do, single entry does not
         $this->assertSame(['', '', '', '', '', '', '/showcase/sample.webp', '/showcase/sample.webp', '/showcase/sample.webp', '/showcase/sample.webp', '/showcase/sample.webp', '/showcase/sample.webp', ''], $urls);
     }
 

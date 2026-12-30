@@ -19,7 +19,7 @@ use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
-// The site's own user provider, the children's profiles added to it (see ChildUserProviderPass): a child signed in is reloaded from the session on each request and from the remember-me cookie of their device as a member is, with nothing to declare in the site's security.yaml. A profile is unknown while "child-profiles" is off or once its parent's account is switched off, which signs the child out at their next request. #[Exclude] because the pass builds one per provider decorated, its inner provider having no single implementation to autowire
+// Adds child profiles to the site's user provider, signing a child out when profiles are off or the parent disabled; #[Exclude] as built by the pass
 #[Exclude]
 class ChildUserProvider implements UserProviderInterface, PasswordUpgraderInterface
 {

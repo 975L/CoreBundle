@@ -1,4 +1,10 @@
-// Sign-in (ConfigBundle templates/components/Security/Login.html.twig): two radios drawn as big tiles, the checked one showing its form. Every rule hiding something reads :has(), so a browser without it shows both forms
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
+// Sign-in radio tiles (Security/Login.html.twig) showing the checked form; hiding uses :has(), so without it both forms show
 .login {
     display: grid;
     gap: 24px;

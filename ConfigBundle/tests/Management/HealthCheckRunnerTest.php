@@ -115,7 +115,7 @@ class HealthCheckRunnerTest extends TestCase
         $this->assertEquals($persisted[0]->getCheckedAt(), $persisted[1]->getCheckedAt());
     }
 
-    // A run checking thousands of urls spends minutes on http requests without touching the database, long enough for the server to have dropped the connection meanwhile - Messenger's own ping happens before the message is handled, so everything the providers produced would be lost on the flush ("MySQL server has gone away")
+    // Long http checks can let the server drop the database connection, and results would be lost on flush
     public function testRunClosesADroppedConnectionBeforeFlushing(): void
     {
         $platform = $this->createStub(AbstractPlatform::class);
@@ -125,7 +125,7 @@ class HealthCheckRunnerTest extends TestCase
         $connection->method('isConnected')->willReturn(true);
         $connection->method('getDatabasePlatform')->willReturn($platform);
         $connection->method('executeQuery')->willThrowException(new ConnectionLost($this->createStub(DriverException::class), null));
-        // Closing is all it takes: DBAL reconnects lazily, so the flush below opens a fresh connection on its own. Checked at least once rather than exactly once - the connection is pinged before each provider as well as before the flush, and this stub answers "gone away" every time
+        // Closing is enough as DBAL reconnects lazily; checked at least once, since pings happen before each provider and flush
         $connection->expects($this->atLeastOnce())->method('close');
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
@@ -238,7 +238,7 @@ class HealthCheckRunnerTest extends TestCase
         $this->assertSame(['pagespeed' => 0, 'wave' => 0], $counts);
     }
 
-    // A url an exhaustive provider no longer returns can never go back to green on its own: results are kept per (url, kind) and the retention purge preserves the latest row of each pair, so a re-upload naming the file anew would leave the old ERROR standing for good
+    // A url an exhaustive provider drops can never turn green, as purge keeps the latest row of each (url, kind)
     public function testRunPurgesTheUrlsAnExhaustiveProviderNoLongerReturns(): void
     {
         $provider = $this->createExhaustiveProvider('files-ui', [

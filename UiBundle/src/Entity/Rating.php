@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One visitor's score on one thing - a book, a photo, an article. The thing is named rather than related (see $ownerType), so a bundle gets ratings without mapping anything on its own entity and without this bundle ever hearing about it
+// One visitor's score on a thing named rather than related, so bundles get ratings without any mapping of their own
 #[ORM\Entity(repositoryClass: RatingRepository::class)]
 #[ORM\Table(name: 'site_rating')]
 #[ORM\UniqueConstraint(name: 'uniq_rating_owner_voter', columns: ['owner_type', 'owner_id', 'voter'])]
@@ -27,7 +27,7 @@ class Rating implements \Stringable
     #[ORM\Column]
     private ?int $id = null;
 
-    // The short stable string the owning bundle chose for its kind of thing ("book", "gallery_media"...), the same vocabulary BlockOwnerResolverInterface round-trips. A plain column rather than a relation: a rating is accumulated, not composed, and a join table per owner would make every bundle map a collection it never reads
+    // The owning bundle's kind string ("book"...), a plain column since ratings accumulate and joins would be mapped unread
     #[ORM\Column(length: 50)]
     #[Assert\Length(max: 50)]
     private string $ownerType;
@@ -35,7 +35,7 @@ class Rating implements \Stringable
     #[ORM\Column]
     private int $ownerId;
 
-    // Who voted, as one opaque key: "u42" for an authenticated visitor, a random token held by the browser otherwise (see RatingService::resolveVoter()). One column for both, so the unique constraint below is the only thing that has to enforce "one vote each"
+    // Voter as one opaque key, "u42" or a browser token, so a single unique constraint enforces one vote each
     #[ORM\Column(length: 40)]
     #[Assert\Length(max: 40)]
     private string $voter;

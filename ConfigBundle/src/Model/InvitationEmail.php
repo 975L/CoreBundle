@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Model;
 
-// The email a target writes its invitations with: its subject, the template a provider declares (see EmailTemplateProviderInterface) and what fills it, "site" and "invitation_url" being added by InvitationSender
+// The email a target writes its invitations with: subject, provider template and its data, InvitationSender adding "site" and "invitation_url"
 readonly class InvitationEmail
 {
     /** @param array<string, string> $variables */

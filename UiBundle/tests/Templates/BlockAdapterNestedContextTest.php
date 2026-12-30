@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// What a component nests is rendered from the component's own context, props included: an adapter reading "content" inside a card it nests into gets the card's empty prop rather than its own block data, silently and with no error at all. Read statically rather than rendered, these template tests running on a bare Environment that writes the "<twig:...>" calls out as text and so has no component context to shadow anything in (see CollectionItemStatVariantTest) - exactly why nothing here saw it happen
+// Nested components render in the component's context, so "content" may resolve to the card's empty prop; checked statically
 class BlockAdapterNestedContextTest extends TestCase
 {
     private const string COMPONENT = 'c975LUi:Card:Card';

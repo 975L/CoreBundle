@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Security\RolePreview;
 use Symfony\Bundle\SecurityBundle\Security;
 use Twig\Attribute\AsTwigFunction;
 
-// Hands the Security/RolePreviewBanner component the level being previewed - a function rather than a component class, the components of this ecosystem being anonymous templates (see OAuthLoginExtension)
+// Passes the previewed level to Security/RolePreviewBanner as a function, components here being anonymous templates
 class RolePreviewExtension
 {
     public function __construct(

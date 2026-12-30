@@ -369,7 +369,7 @@ class BlockRegistryTest extends TestCase
         $this->assertFalse($registry->isAllowedInContext('menu_group', 'menu_slot'));
     }
 
-    // A menu's own kinds only ever opt into the slot context of the container meant for them, so a generic container picked there would be a group nothing can be put into - offered by the picker, then refusing every drop
+    // Menu kinds opt only into their container's slot context, so a generic container there would refuse every drop
     public function testIsAllowedInContextRejectsAGenericContainerInAMenu(): void
     {
         $registry = new BlockRegistry($this->createTranslator());
@@ -591,7 +591,7 @@ class BlockRegistryTest extends TestCase
         $this->assertArrayHasKey('label.menu_link[ui]', $forMenu);
     }
 
-    // An exclusive context (MENU_NAVBAR_CONTEXT) reverses the default rule: a kind declaring no "contexts" at all, available everywhere else, is kept out of it - a navbar only ever offers the kinds that opted in ("menu_link")
+    // Exclusive contexts (MENU_NAVBAR_CONTEXT) reverse the default: kinds without "contexts" are excluded, navbars take only "menu_link"
     public function testExclusiveContextOnlyOffersKindsThatOptedIn(): void
     {
         $registry = new BlockRegistry($this->createTranslator());

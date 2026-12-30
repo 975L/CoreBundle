@@ -25,7 +25,7 @@ class ResetPasswordControllerTest extends FunctionalTestCase
         $this->assertResponseRedirects('/reset-password/reset');
     }
 
-    // A token that was never really issued by ResetPasswordHelper (e.g. tampered/expired) fails validateTokenAndFetchUser() - the visitor is sent back to the login form, where the "forgot password" link starts the flow over
+    // An invalid or expired reset token sends the visitor back to the login form to start over
     public function testResetRedirectsToLoginWhenTokenIsInvalid(): void
     {
         $client = $this->createAuthenticatedClient();

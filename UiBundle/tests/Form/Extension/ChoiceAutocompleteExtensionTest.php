@@ -20,7 +20,7 @@ use Symfony\Component\Form\Forms;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\Form\PreloadedExtension;
 
-// One rule for every choice field of every bundle: the size of the list decides the widget, not which bundle wrote the field. Driven over real forms rather than over the extension alone, the count being read off the built view - which is the only place a lazily loaded list (EntityType) knows how long it is.
+// Choice widget depends only on list size across bundles; counted from the built view, the only place a lazy EntityType knows its length
 class ChoiceAutocompleteExtensionTest extends TestCase
 {
     public function testAShortListStaysANativeSelect(): void
@@ -82,7 +82,7 @@ class ChoiceAutocompleteExtensionTest extends TestCase
         $this->assertSame('ea-autocomplete-custom', $view->vars['attr']['data-ea-widget']);
     }
 
-    // The blind spot this rule was written against, and the one it had: EasyAdmin's ChoiceConfigurator writes exactly "ea-autocomplete" on every non-expanded ChoiceField as a form option, before this extension runs. Read as a field asking for the widget, it exempted every select of every admin screen - which is how a three-value config entry went on rendering as a search box
+    // EasyAdmin sets "ea-autocomplete" on every non-expanded ChoiceField before this runs, so it cannot mean a widget request
     public function testEasyAdminsOwnDefaultIsOverriddenOnAShortList(): void
     {
         $view = $this->view(['choices' => ['a' => 'a', 'b' => 'b', 'c' => 'c'], 'attr' => ['data-ea-widget' => 'ea-autocomplete']]);
@@ -98,7 +98,7 @@ class ChoiceAutocompleteExtensionTest extends TestCase
         $this->assertSame('ea-autocomplete', $view->vars['attr']['data-ea-widget']);
     }
 
-    // A list fed by an endpoint renders only the value already selected, so counting its options would make a native select of one line out of every remote autocomplete. Keyed on the attribute's presence: EasyAdmin writes it as null when the target CRUD has no reachable route, and the field is a remote one either way
+    // Remote lists render only the selected value, so they are detected by the attribute's presence, null when the target CRUD has no route
     public function testARemoteFedAutocompleteIsLeftAlone(): void
     {
         foreach (['/admin?routeName=autocomplete', null] as $endpoint) {
@@ -111,7 +111,7 @@ class ChoiceAutocompleteExtensionTest extends TestCase
         }
     }
 
-    // The entrance animation is the field the rule was written for: eight choices plus a "none" placeholder that TomSelect drops from its own list, leaving an editor unable to remove an animation once picked
+    // The entrance animation has eight choices plus a "none" that TomSelect drops, making it impossible to remove an animation
     public function testTheAnimationFieldKeepsItsSelectableNoneOption(): void
     {
         $view = $this->factory()->create(AnimationChoiceType::class)->createView();

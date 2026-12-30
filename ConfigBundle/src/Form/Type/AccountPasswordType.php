@@ -18,7 +18,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Security\Core\Validator\Constraints\UserPassword;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
-// The password change of AccountController: the current one first, so a session left open on a shared computer cannot take the account over, then the new one under the same constraints as the scaffold's reset form
+// Password change asking the current one first, against hijack of an open session, same rules as reset
 class AccountPasswordType extends AbstractType
 {
     // Neither field is mapped, the controller hashing the new password itself

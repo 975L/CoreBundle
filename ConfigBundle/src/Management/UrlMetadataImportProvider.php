@@ -71,7 +71,7 @@ class UrlMetadataImportProvider implements ImportProviderInterface
         return ['created' => $created, 'updated' => $updated];
     }
 
-    // The ogImage is exclusively owned by this row (see UrlMetadata::$ogImage's cascade) and no listener orphan-removes it, so it is dropped by hand once its replacement is known - the same handling a Page's own gets (see SiteBundle's PageImportProvider)
+    // The ogImage is owned by this row alone and no listener orphan-removes it, so it is dropped by hand once its replacement is known
     private function replaceOgImage(UrlMetadata $urlMetadata, ?array $ogImageData, ?string $filesDir): void
     {
         $ogImage = null;

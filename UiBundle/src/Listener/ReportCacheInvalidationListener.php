@@ -24,7 +24,7 @@ use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Empties what draws a report link once a level changes - the site's switch, the report form switched on or off, or a kind or a thing set on or off - so a cached page never keeps a link that leads to a 404, nor lacks one it should offer. Rare enough that the blocks cache goes with it, a link being drawn inside any block
+// Empties report links and the blocks cache when a report setting changes, so no cached link 404s or goes missing
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::postRemove)]

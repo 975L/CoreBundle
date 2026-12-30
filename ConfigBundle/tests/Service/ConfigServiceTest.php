@@ -215,7 +215,7 @@ class ConfigServiceTest extends TestCase
         $this->assertSame('secret-api-key', $service->get('api-key'));
     }
 
-    // Every sensitive value of the site is decrypted inside one cache callback, so a single unreadable secret used to take the whole configuration down with it - a 500 on every page for a setting nothing on that page needed. It is left empty instead, as an unfilled setting is, and the rest of the site goes on being configured
+    // An unreadable secret is left empty instead of bringing down the whole configuration with a 500
     public function testLoadAllLeavesAnUnreadableSensitiveValueEmptyWithoutLosingTheOtherSettings(): void
     {
         $vaultEncryptor = new VaultEncryptor('a-test-vault-key');
@@ -276,7 +276,7 @@ class ConfigServiceTest extends TestCase
         $this->assertSame('ROLE_MANAGER', $service->get('site-role-admin'));
     }
 
-    // A schema predating the current entity answers nothing readable, and loadAll() runs on every console command through TimezoneListener - so the very commands that would migrate that schema could no longer boot
+    // An outdated schema must not stop console commands booting, loadAll() running on each, including the migrating ones
     public function testLoadAllLeavesTheConfigurationEmptyWhenTheDatabaseCannotBeRead(): void
     {
         $repository = $this->createFailingConfigRepository();
@@ -344,7 +344,7 @@ class ConfigServiceTest extends TestCase
         $this->assertSame(self::DEFAULT_ROLES, $service->loadAll());
     }
 
-    // A site that has yet to be created has no App\Entity\User for Config::$user to resolve to, so its metadata cannot be read at all - and "make:user", the very command that would write that class, boots through TimezoneListener like any other
+    // A new site has no App\Entity\User, so metadata is unreadable, yet "make:user" must still boot to write it
     public function testLoadAllLeavesTheConfigurationEmptyWhenTheMappingCannotBeResolved(): void
     {
         $repository = $this->createStub(ConfigRepository::class);
@@ -560,7 +560,7 @@ class ConfigServiceTest extends TestCase
         $this->assertSame('middle-left', $config->getValue());
     }
 
-    // A site installed before an entry gained a default holds it empty, where a fresh install holds the value - so the two answered differently on the same version, and the back office showed an empty field whose real answer lived in a fallback nobody could read
+    // Older sites held entries empty where fresh installs hold the default, so both behaved differently and the field looked blank
     #[DataProvider('provideRowsHoldingNothing')]
     public function testLoadDefaultConfigSeedsARowHoldingNothing(?string $stored): void
     {

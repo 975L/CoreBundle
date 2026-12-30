@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Service;
 use c975L\UiBundle\Entity\Media;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Guards the auto-detected pixel size of an image against the forms that expose it (MediaUploadType for a Block's uploads, MediaCrudController for the media library): both leave the admin free to type a value, but a submission with both fields blank means "unknown", not "erase" - without this, saving a form whose inputs happened to be empty writes null over what VichImageResizeListener had recorded, and the size is lost until MediaDimensionsCommand is run again
+// Blank width and height fields keep the auto-detected size rather than writing null
 class MediaDimensionsFiller
 {
     public function __construct(
@@ -30,7 +30,7 @@ class MediaDimensionsFiller
             return;
         }
 
-        // The file of a brand new upload isn't stored yet at this point (Vich moves it on flush), so this reads the media's previous file, if any - VichImageResizeListener overwrites both values with the newly stored one's right after
+        // Reads the previous file, as a new upload isn't stored until flush, when values are overwritten
         $dimensions = $this->imageDimensionsReader->read($this->projectDir . '/public/' . $media->getFilename());
         if (null === $dimensions) {
             return;

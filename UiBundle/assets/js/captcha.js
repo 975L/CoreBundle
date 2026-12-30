@@ -12,7 +12,7 @@ const DRIVERS = {
     recaptcha: () => import("./captcha-recaptcha.js"),
 };
 
-// Fills in c975L\UiBundle\Form\CaptchaType's hidden field with the provider's token, without costing anything to a visitor who never touches the form: its script is only fetched on the first interaction with the form, and the token itself is only asked for on submit - which also makes it always fresh, where a token grabbed on page load may expire. Generic: loading and minting are the driver's business
+// Fills CaptchaType's hidden field: script fetched on first interaction, token minted on submit so it is always fresh
 export default class extends Controller {
     static values = { provider: String, siteKey: String, action: String };
 
@@ -78,10 +78,10 @@ export default class extends Controller {
             const captcha = await this.warmUp();
             this.element.value = await captcha.token(this.siteKeyValue, this.actionValue);
         } catch {
-            // Blocked, offline or refused by the provider: the form is submitted all the same, with an empty token. Deciding what an unverifiable submission is worth belongs to the server (see CaptchaValidator), not to a visitor stuck on a page that silently refuses to submit
+            // If the provider is blocked or fails, submit with an empty token and let the server decide (see CaptchaValidator)
         }
 
-        // Reset right after: requestSubmit() dispatches "submit" synchronously (the pass this flag lets through), then either navigates away - in which case nothing below matters - or was stopped by the browser's own field validation, and the next attempt must fetch a fresh token rather than reuse one that may have expired in the meantime
+        // Reset right after since requestSubmit() submits synchronously; if field validation stops it, the next try mints a fresh token
         this.submitting = true;
         this.form.requestSubmit(submitter);
         this.submitting = false;

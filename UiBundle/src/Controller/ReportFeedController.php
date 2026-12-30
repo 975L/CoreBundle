@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Hands the visitors' reports to the console that already reads this site's status, behind the same key (see StatusKeyGuard): the console asks, nothing ever leaves on its own, and this site knows nothing of where a report goes next (a ticketing, an inbox...). Read-only, the console keeping its own cursor
+// Hands visitor reports to the status console, read-only behind the same key, nothing leaving on its own
 class ReportFeedController extends AbstractController
 {
     // Reports given per call, the console asking again from the last one it got
@@ -49,7 +49,7 @@ class ReportFeedController extends AbstractController
         return $response;
     }
 
-    // One report as the console and the agents read it, the visitor's words given as typed and left to the reader to treat as text; their address never leaves the site, only whether they left one, the e-mail the site received carrying it as its reply-to
+    // A report for console and agents, words as typed; the address never leaves the site, only whether one was left
     /** @return array<string, mixed> */
     public static function row(Report $report): array
     {

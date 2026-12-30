@@ -35,7 +35,7 @@ class FontRepository extends ServiceEntityRepository
         ;
     }
 
-    // @return Font[] Rows naming a file, for the check that then looks for each one on disk (see MediaFilesHealthCheckProvider) - a font whose file is gone leaves the site rendering its fallback, which no error anywhere reports
+    // @return Font[] Rows naming a file, checked on disk since a missing font silently falls back
     public function findWithFilename(): array
     {
         return $this->createQueryBuilder('f')

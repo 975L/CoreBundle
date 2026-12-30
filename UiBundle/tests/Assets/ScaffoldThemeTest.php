@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The scaffolded ui.css is a hand-maintained copy of the token defaults, so it drifts on its own. SiteBundle has the same test over its own scaffold, but it reads this one through vendor/ and skips when absent - which is how three wrong values and three missing tokens shipped here unnoticed. This one needs no vendor
+// The scaffolded ui.css copies token defaults by hand and drifts; unlike SiteBundle's test via vendor/, this one needs no vendor
 class ScaffoldThemeTest extends TestCase
 {
     // Admin-editable from the backoffice, so listing them would hand the palette to this file's editor
@@ -32,8 +32,7 @@ class ScaffoldThemeTest extends TestCase
         '--slider-freeflow-vw',
     ];
 
-    // Read, but never off :root either: the "--c975l-" ones are what the backoffice compiles into site-theme.css, and the "--bs-" ones belong to EasyAdmin
-    // Same for "--bottom-bar-height", an optional token another bundle sets on the body when it fixes a bar at the bottom of the viewport (ShopBundle's basket bar) - a value in :root would raise the scroll buttons on every site, bar or not
+    // Skips "--c975l-" (compiled into site-theme.css), "--bs-" (EasyAdmin) and "--bottom-bar-height", which other bundles set on the body
     private const array NOT_THEMABLE = [
         '--bottom-bar-height',
         '--bs-body-bg',
@@ -67,7 +66,7 @@ class ScaffoldThemeTest extends TestCase
         '--form-fieldset-border-color',
     ];
 
-    // Set inside the rules of each variant - .section--bg-* for the flats, .card--accent-* for the twelve card hues - so one value in :root would collapse every variant into a single look (the scaffold's own header says as much). A design retunes the tokens those rules point at instead: --section-bg-* for the flats, --block-accent-* for the hues, both of which the scaffold does offer. --rating-icon-on is the narrowest of the lot: one per glyph the rating offers (.rating--star, --heart, --thumbs-up, --face-smile), the color belonging to the sign rather than to the site - a value in :root would paint a heart and a star alike again, which is the whole point of it. A site wanting one accent back on every glyph sets --rating-on, which the scaffold does offer and which wins over all four. --card-accent-color and --card-accent-invert are the same shape: each of the twelve hues states its own pair (dark ink on orange, yellow, lime and teal, white on the eight others), .card-header falling back on a primary button's ink only for an unaccented band. A site retuning one hue across that line restates them in its own .card--accent-* rule - see the "Card accents" section of the README. --flip-card-ratio is the same shape one step further: only the eight .flip-card-ratio-* classes set it, one per shape an editor picks per card, and a card left on "free" declares none at all - a value in :root would give every flip card on the site one shape, which is the field's whole point undone. --block-radius and --block-shadow are that same shape again, one per step of the "rounded corners" and "shadow" fields (.block-radius-* / .block-shadow-*): the scale behind them is what a design retunes, and the scaffold does offer it as --block-radius-* / --block-shadow-*
+    // Variant tokens (flats, accent hues, rating glyphs, ratios, radius, shadow) stay off :root, else one value would flatten every variant
     private const array PER_VARIANT = [
         '--section-background',
         '--section-text',
@@ -85,7 +84,7 @@ class ScaffoldThemeTest extends TestCase
         '--block-shadow',
     ];
 
-    // SiteBundle restates these three in its own unlayered :root, which beats this bundle's @layer ui-defaults whatever the load order. The scaffold therefore shows SiteBundle's value, the one a site running it actually gets. Empty this list the day SiteBundle stops redeclaring them
+    // SiteBundle's unlayered :root beats this @layer for these three, so the scaffold shows its value; empty this list once SiteBundle stops
     private const array SITE_BUNDLE_OVERRIDES = [
         '--button-background-primary',
         '--button-background-secondary',
@@ -141,7 +140,7 @@ class ScaffoldThemeTest extends TestCase
         ));
     }
 
-    // C bis. The scaffold declares on the same selector as the bundle: inside an element carrying data-theme, a value set on ":root" alone would lose to the bundle's own default, declared on that very element by sass/_tokens.scss
+    // The scaffold uses the bundle's selector, since under data-theme a ":root" value would lose to the bundle default on that element
     public function testScaffoldDeclaresOnTheSameSelectorAsTheBundle(): void
     {
         $this->assertStringContainsString(':root, [data-theme] {', $this->scaffoldSource(), 'The scaffolded ui.css must open on ":root, [data-theme]", the selector sass/_tokens.scss declares its defaults on.');
@@ -184,11 +183,8 @@ class ScaffoldThemeTest extends TestCase
         return $tokens;
     }
 
-    /**
-     * The tokens the scaffold offers, every one of them commented out - which is what test C enforces.
-     *
-     * @return array<string, string>
-     */
+    // The tokens the scaffold offers, every one of them commented out - which is what test C enforces.
+    /** @return array<string, string> */
     private function scaffoldTokens(): array
     {
         preg_match_all('#/\* (--[a-z0-9-]+):\s*(.+?);\s*\*/#', $this->scaffoldSource(), $matches, PREG_SET_ORDER);
@@ -201,11 +197,8 @@ class ScaffoldThemeTest extends TestCase
         return $tokens;
     }
 
-    /**
-     * Every "var(--x, …)" the bundle reads, the fallback being where such a token's default lives.
-     *
-     * @return string[]
-     */
+    // Every "var(--x, …)" the bundle reads, the fallback being where such a token's default lives.
+    /** @return string[] */
     private function tokensReadFromSass(): array
     {
         $names = [];

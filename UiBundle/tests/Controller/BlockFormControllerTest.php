@@ -316,7 +316,7 @@ class BlockFormControllerTest extends TestCase
         $this->assertSame(['data' => ['duration' => '5']], $submitted);
     }
 
-    // Regression: what block-duplicate.js posts is raw request strings, so a checked checkbox arrives as "1". Handed to the form as initial data it blew up in BooleanToStringTransformer::transform() ("Unable to transform value for property path "[primary]": Expected a Boolean.", HTTP 500 in place of the duplicated block's sub-form) - it has to be submitted instead
+    // Regression: duplication posts raw strings, so a checkbox "1" as initial data crashed BooleanToStringTransformer with a 500; submit it instead
     public function testDataFormAcceptsACheckedCheckboxPostedAsAString(): void
     {
         $registry = $this->createStub(BlockRegistry::class);

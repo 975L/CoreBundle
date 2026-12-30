@@ -13,7 +13,7 @@ use c975L\UiBundle\Contract\RequiresAnonymousInterface;
 use c975L\UiBundle\Entity\Form;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// FormActionInterface provider (key "register") for the generic "form" Block/c975L\UiBundle\Controller\FormController - register is now a plain c975L\UiBundle\Entity\Form row (site_form/site_form_field) processed the same way as any admin-built form like "contact", seeded by ConfigBundle's UserFormSeeder. Auto-registered by UiBundle's ProviderPass (scans every service implementing FormActionInterface), nothing to wire in services.yaml. Also implements RequiresAnonymousInterface: an already-authenticated visitor gets an "already logged in" notice instead of the form.
+// Form action "register" for the generic form block, auto-registered by ProviderPass, anonymous visitors only
 class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterface
 {
     // What the email column of App\Entity\User holds
@@ -48,7 +48,7 @@ class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterf
         // Silently succeed without creating anything - same "never reveal" stance as password-reset, avoids leaking which emails are already registered
         $existing = $this->userRepository->findOneBy(['email' => $email]);
         if (null !== $existing) {
-            // The only way out of an undelivered or expired link, UserChecker refusing the login and nothing else ever setting isEnabled. Keyed on isVerified, which an unconfirmed account can only ever hold false: an administrator cannot disable one - the back office freezes the field until the address is confirmed (see UserCrudController::editsAnUnverifiedAccount()), such an account being deleted rather than disabled - so nothing here can hand back a way in that was taken away. Kept out of register(), which would re-hash the submitted password onto somebody else's account. Answers true even where nothing leaves: the address may have been written to less than an hour ago (see EmailVerifier::COOLDOWN), which the success message says in so many words
+            // Resends links only to unverified accounts, never re-hashing passwords, answering true even within the cooldown
             if (!$existing->isVerified()) {
                 $this->emailVerifier->sendEmailConfirmation(
                     'app_verify_email',
@@ -84,7 +84,7 @@ class RegisterFormAction implements FormActionInterface, RequiresAnonymousInterf
         return $this->configService->get('site-name') . ' - ' . $this->translator->trans('label.confirm_your_email', [], 'config');
     }
 
-    // The "register" Form is editable in the back-office, so a renamed or deleted field would otherwise turn every sign-up into an "Undefined array key" then a TypeError inside UserRegistrar - a silent 500 naming nothing. A configuration error, hence LogicException rather than a flash addressed to the visitor.
+    // LogicException when a back office edit removed a register field, instead of a silent TypeError 500
     /** @param array<string, mixed> $submittedData */
     private function requireField(array $submittedData, string $name): string
     {

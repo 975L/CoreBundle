@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// EasyAdmin's "add" click fires ea.collection.item-added synchronously, so trix-editor.js has already built an editor on the (still empty) textarea of the new row by the time the source row's values are copied into it - and Trix reads that textarea only once, when the editor is built. Duplicating a card, a step or a slide therefore has to drop that editor and have it rebuilt from the copied value, else the rich text silently stays empty. Locked statically, the repository having no browser to run the controller in
+// ea.collection.item-added builds Trix before values are copied, and it reads the textarea once, so duplication must rebuild the editor; locked statically
 class DuplicatedItemTrixContentTest extends TestCase
 {
     private function script(): string

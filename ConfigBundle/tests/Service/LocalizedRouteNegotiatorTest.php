@@ -64,7 +64,7 @@ class LocalizedRouteNegotiatorTest extends TestCase
         $this->assertStringContainsString('utm_source=newsletter', (string) $redirect?->getTargetUrl());
     }
 
-    // A visitor who asked for none of the three has no business being moved off the url they requested - and the writing language is put back on the request, whatever LocaleListener had handed the translator
+    // A visitor asking for no language stays on the requested url, with the writing language restored
     public function testAVisitorWhoAskedForNothingStaysWhereTheyAreInTheWritingLanguage(): void
     {
         // Announcing the writing language while the request carries another: Request::create() announces "en-us,en" of its own accord, which would otherwise read as a language asked for

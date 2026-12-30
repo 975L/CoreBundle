@@ -1,5 +1,23 @@
 # ChangeLog
 
+## v1.129.13
+
+Stricter checks on links, ratings, child sign-in and app tokens
+
+- `c975l:config:user-create`: password typed hidden, twice (30/12/2026)
+- `c975l:config:set`: value left out asked hidden (30/12/2026)
+- Backups and table exports: database credential holding a line break refused, and reported (30/12/2026)
+- Blocks: links of a translation checked even when the source has none (30/12/2026)
+- CSV exports: formulas typed in a form told as text (30/12/2026)
+- Backups and table exports: readable by the account of the site alone (30/12/2026)
+- Ratings: refused on a content that is not public (30/12/2026)
+- Child accounts: recovery e-mail sent to the address on record (30/12/2026)
+- OAuth sign-in: an address only looking like the one on record refused (30/12/2026)
+- App tokens: those unused for a year deleted (30/12/2026)
+- `TokenDefaultsTest`: `--frame-background`, read by SiteBundle, declared so (30/12/2026)
+- License header on every source file (30/12/2026)
+- Comments: shortened, one line each, in English (30/12/2026)
+
 ## v1.129.12
 
 Reset password scaffold typed for reset-password-bundle 1.28

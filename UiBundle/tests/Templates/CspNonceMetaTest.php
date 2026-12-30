@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// Turbo stamps the value of <meta name="csp-nonce"> on both the inline scripts it re-executes and its own progress bar <style>, so the nonce printed there has to be one style-src carries as well as script-src
+// Turbo stamps <meta name="csp-nonce"> on re-run scripts and its progress <style>, so it must be in style-src too
 class CspNonceMetaTest extends TestCase
 {
     public function testTheLayoutAsksForBothDirectives(): void

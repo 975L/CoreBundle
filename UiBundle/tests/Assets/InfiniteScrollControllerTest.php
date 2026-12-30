@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The barrel entry, and the one arming a listing that stopped growing cannot be seen from: an observer reports changes of state, and says nothing at all about a link that never left the viewport
-// What the controller does with a fetched page - what it appends, what it resolves the next url against, when it pauses and when it gives up - is InfiniteScrollBehaviourTest's, run in a browser. It used to be asserted here as lines of source
+// The barrel entry and re-arming an observer for a link that never left the viewport; page handling is InfiniteScrollBehaviourTest's
 class InfiniteScrollControllerTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/infinite-scroll.js';
@@ -38,7 +37,7 @@ class InfiniteScrollControllerTest extends TestCase
         $this->assertStringContainsString('this.observer?.observe(this.nextTarget);', $controller);
     }
 
-    // The pause lasts until the visitor scrolls by themselves, which is them reading the listing again rather than the footer they asked for - "pointerdown" among them because dragging the scrollbar fires none of the other three
+    // The pause lasts until the visitor scrolls, including "pointerdown" since dragging the scrollbar fires none of the other three events
     public function testTheListingGrowsAgainOnTheVisitorsOwnScroll(): void
     {
         $controller = $this->read(self::CONTROLLER_JS);

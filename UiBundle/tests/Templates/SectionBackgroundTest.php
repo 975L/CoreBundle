@@ -115,8 +115,7 @@ class SectionBackgroundTest extends TestCase
         $this->assertSame(self::VARIANTS, array_values(array_unique($matches[1])), 'The stylesheet knows a variant the form field does not offer, or the other way round.');
     }
 
-    // Walks the stylesheet, pairing each declaration with the selector it belongs to
-    // @return iterable<array{0: string, 1: string}>
+    // Walks the stylesheet, pairing each declaration with the selector it belongs to @return iterable<array{0: string, 1: string}>
     private function declarationsBySelector(): iterable
     {
         $selector = '';

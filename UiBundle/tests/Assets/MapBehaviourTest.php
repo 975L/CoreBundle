@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/map.js drawing over the Leaflet this bundle vendors, served from the path a site serves it from, and driven under the identifier templates/components/Map/Map.html.twig actually writes
-// LeafletContractTest proves the library still draws when driven correctly; this proves this controller drives it correctly, which is the other half. Between the two sits everything only a browser can answer: a canvas whose size is read as it is built, a map framed on its markers, and a Google map that must not appear before a visitor has been asked
+// Runs map.js on the vendored Leaflet under the component's identifier, checking canvas size, marker framing and no Google map before consent
 #[Group('browser')]
 class MapBehaviourTest extends JsCase
 {
@@ -29,7 +28,7 @@ class MapBehaviourTest extends JsCase
         acceptCategory(category) { this.granted = "content" === category; window.dispatchEvent(new CustomEvent("cc:onChange")); },
     };';
 
-    // What the map was framed on, and where each marker sits, are the map's own to answer - no class on an element says either. The library is caught as it is defined, once for the page, the controller keeping a single loader for the whole document
+    // Only the map knows its framing and marker positions, so the library is caught at definition, once per page, the controller keeping a single loader
     private const string HOOK = 'window.__maps = []; window.__markers = [];
         if (!window.__hooked) {
             window.__hooked = true;
@@ -418,8 +417,7 @@ class MapBehaviourTest extends JsCase
         $this->assertSame('La carte n\'a pas pu etre chargee.', $said, 'A stylesheet somebody else\'s policy refused was reported as the reason this map is missing.');
     }
 
-    // Google copies a nonce it finds on the page onto the <style> and <script> elements its API injects afterwards (see its Content-Security-Policy guide), which is the whole reason a site can keep "style-src: \'self\'" with a nonce and still draw a Google map - the alternative being to open every page of that site to inline styles for the sake of one block
-    // Nothing here reaches Google: the loader element is caught as it is appended, before the browser has been given anything to fetch
+    // Google copies a page nonce onto its injected <style> and <script>, so "style-src: 'self'" stays; the loader element is intercepted, nothing fetched
     public function testTheGoogleLoaderCarriesThePagesNonceAndAStyleToReadItFrom(): void
     {
         $appended = $this->loader('jeton-de-la-page');
@@ -442,7 +440,7 @@ class MapBehaviourTest extends JsCase
         $this->assertSame('', $appended[0]['nonce'], 'An empty nonce was written onto the loader.');
     }
 
-    // A listing of dozens of places is a page of its own, so the block may hand them to the browser's own picker instead - which only holds where JavaScript runs, the written-out list being what everybody else reads
+    // Dozens of places may go to the browser's own picker, which needs JavaScript; others read the written list
     public function testThePickerTakesTheListOverWhereverItIsOffered(): void
     {
         $swapped = $this->map(
@@ -643,9 +641,7 @@ class MapBehaviourTest extends JsCase
         );
     }
 
-    /**
-     * The Google loader caught as it is appended, the head standing in for itself so nothing is ever fetched.
-     */
+    // The Google loader caught as it is appended, the head standing in for itself so nothing is ever fetched.
     private function loader(?string $nonce): mixed
     {
         return $this->map(

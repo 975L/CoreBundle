@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Entity\HealthCheckResult;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Advice for the "backup" rows BackupResultRecorder writes - what failed, and how far back the server itself can still restore from, which is the question the archives being copied offsite and deleted made impossible to answer without an SSH session
+// Advice for "backup" rows, what failed and how far back the server can restore
 class BackupHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterface
 {
     public function __construct(
@@ -41,7 +41,7 @@ class BackupHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterf
         return $advice;
     }
 
-    // Errors and warnings as they were recorded, each collapsed under its own line rather than spelled out in the summary: a run that lost ten tables would otherwise push every other row of the table off the screen
+    // Errors and warnings collapsed under their own line so they do not push rows off screen
     private function problemLines(HealthCheckResult $result): array
     {
         $details = $result->getDetails() ?? [];
@@ -50,7 +50,7 @@ class BackupHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterf
         foreach ([['errors', 'label.health_check_advice_backup_errors'], ['warnings', 'label.health_check_advice_backup_warnings']] as [$key, $translationId]) {
             $messages = $details[$key] ?? [];
             if ($messages) {
-                // The count is for every admin, its detail is not: these messages carry the tools' raw stderr, which names the backup user and host - both restricted to ROLE_SUPER_ADMIN in configs.json, the same separation BackupAlertProvider's 'role' key keeps
+                // Count for all admins, details with backup user and host only for ROLE_SUPER_ADMIN
                 $lines[] = $this->line(
                     $translationId,
                     ['%count%' => \count($messages)],

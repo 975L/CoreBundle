@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Service;
 
-// The site's own root url, spelled one way for every site-wide check (TLS certificate, security headers, robots.txt/sitemaps). The Health check dashboard groups its rows by url, so "https://example.com" and "https://example.com/" would show as two permanent rows for what is one and the same target - hence a single place deciding which of the two spellings is canonical. SiteBundle's PagePublicUrlResolver resolves the home Page to this exact string, so a site with pages and one without land on the same row
+// The one spelling of the site root for site-wide checks, so the dashboard never shows two rows; matches SiteBundle's home Page url
 class SiteUrlResolver
 {
     public function __construct(

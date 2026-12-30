@@ -10,8 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// The language the screen being rendered writes in, for what cannot be handed the form's own options: a form theme block is given "form" and "attr" and nothing else, too far below the sub-form BlockType puts in translation mode to walk up to
-// Per request by definition, a request rendering one screen and a screen writing one language - null on every screen of every single-language site
+// Language the current screen writes, for form theme blocks that can't receive form options
 class TranslationFormContext
 {
     private ?string $locale = null;

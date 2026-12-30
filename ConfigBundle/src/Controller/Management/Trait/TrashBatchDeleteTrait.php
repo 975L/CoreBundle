@@ -14,7 +14,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\BatchActionDto;
 use Symfony\Component\HttpFoundation\Response;
 
-// The batch "Delete" of a recycle bin, the same on every screen holding one (see EasyAdminActionHelper::trashBatchDelete(), which posts it with "trash=1"): the admin role checked before the first row is touched, as EasyAdmin only checks the editor's one of Action::DELETE and a refusal met row by row would leave the selection half removed, then a single message for the whole selection rather than one per row. The using controller holds $configService and $translator, and its deleteEntity() removes a row of the bin for good
+// Recycle bin batch delete checking the admin role before any row, then one message for the whole selection
 trait TrashBatchDeleteTrait
 {
     public function batchDelete(AdminContext $context, BatchActionDto $batchActionDto): Response

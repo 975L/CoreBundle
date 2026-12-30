@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/cookie-consent.js driven end to end: the values templates/components/Cookie/Consent.html.twig writes on the element, the vendored library fetched from this bundle's own public/, and the banner it puts on screen
-// This controller is the one place a visitor is asked anything at all, and nearly everything that can go wrong with it is silent - a value never read leaves a banner with an empty button, a script url pointing nowhere leaves no banner at all, and the page looks perfectly fine either way
+// Drives cookie-consent.js end to end with the component's values and vendored library, since failures there show a blank or missing banner silently
 #[Group('browser')]
 class CookieConsentBehaviourTest extends JsCase
 {

@@ -123,7 +123,7 @@ class FontCrudController extends AbstractCrudController
         ;
     }
 
-    // Exports the checked fonts (name/weight/style + the real file bundled in the archive) as a downloadable zip, meant to be re-uploaded elsewhere via ConfigBundle's ContentImportController (see FontImportProvider) - restricted to site-role-admin, see configureActions()
+    // Exports checked fonts with their files as a zip for re-import via ContentImportController, restricted to site-role-admin
     #[AdminRoute]
     public function exportSelection(AdminContext $context, BatchActionDto $batchActionDto): Response
     {

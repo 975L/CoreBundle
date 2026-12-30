@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// Implement this interface to expose one of your bundle's own front-end routes (not backed by a SiteBundle Page - e.g. ContactFormBundle's "/contact") as a selectable target for a SiteBundle Menu item (navbar/footer). Lives here (not in SiteBundle) so bundles that don't depend on SiteBundle (ContactFormBundle, ShopBundle, BookBundle...) can still implement it - check readme for usage.
+// Implement to offer a bundle front route as a Menu item target, usable without SiteBundle
 interface LinkableRouteProviderInterface
 {
     // The routes this bundle offers as a menu target, [] if none - keys, per-row entries, 'picker_label' and 'locales' all described in the readme, which the class header above points at

@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { download, isSupported, readRegistry } from "./pwa-downloads-store.js";
 
-// The "Download for offline use" button a page writes (see templates/components/Pwa/Download.html.twig): keeps the page itself, the files it names and those it has already loaded, so it opens again with no network
+// "Download for offline use" button: caches the page, its files and already loaded ones so it reopens offline
 export default class extends Controller {
     static targets = ["button", "progress", "done", "error"];
     static values = { key: String, title: String, image: String, urls: Array };
@@ -49,7 +49,7 @@ export default class extends Controller {
         return window.location.href.split("#")[0];
     }
 
-    // The page, the files it names, every module of its importmap - lazy ones included, a controller may load only once offline - and its styles and images, all of this site: those are what draws it again offline, the files of a deploy being dropped from the worker's own cache by the next one. Read from the document rather than from the browser's resource timings, which under Turbo pile up every page visited since the first
+    // Caches the page, its files, all importmap modules (lazy too) and styles and images from the document, not resource timings
     urls() {
         const origin = window.location.origin;
         const importmap = document.querySelector('script[type="importmap"]');

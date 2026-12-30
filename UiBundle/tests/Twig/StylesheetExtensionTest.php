@@ -104,7 +104,7 @@ class StylesheetExtensionTest extends TestCase
         $this->assertSame(['https://example.com/assets/styles/themes/ui-abc123.css'], $extension->getBundleStylesheets());
     }
 
-    // A sheet generated under public/bundles/build/ carries no AssetMapper hash, so nothing but its own mtime can bust the browser's copy: without it, a theme color or font changed in the back-office keeps showing the previous value until a hard reload
+    // Generated sheets have no AssetMapper hash, so mtime busts browser caches, else theme changes stay until a hard reload
     public function testGetBundleStylesheetsAppendsMtimeToAGeneratedSheetInDebug(): void
     {
         $this->createCompiledSiteCss();
@@ -337,7 +337,7 @@ class StylesheetExtensionTest extends TestCase
         );
     }
 
-    // Regression guard: when the compiled file hasn't been produced yet (first request right after a deploy, before cache:warmup runs, or a failed warmup), falls back to the per-bundle list instead of linking a 404 and losing every local stylesheet at once
+    // Regression: before the compiled file exists, falls back to per-bundle sheets instead of a 404 losing all local styles
     public function testGetBundleStylesheetsFallsBackToPerBundleListWhenCompiledFileIsMissingNotDebug(): void
     {
         $registry = $this->createStub(StylesheetRegistry::class);

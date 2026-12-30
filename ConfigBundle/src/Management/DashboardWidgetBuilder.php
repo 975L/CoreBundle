@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// Merges the dashboard widgets contributed by every DashboardWidgetProvider (e.g. UiBundle's Donovan card) - order of appearance across providers doesn't matter enough to sort, unlike EssentialActionBuilder's actions
+// Merges every DashboardWidgetProvider's widgets, in provider order
 class DashboardWidgetBuilder
 {
     public function __construct(

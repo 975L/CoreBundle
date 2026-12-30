@@ -1,18 +1,18 @@
 {# <twig:c975LUi:FlipCard:FlipCard [id=""] [title=""] [level="h2"] [content=""] [backTitle=""] [backContent=""] [media="{{ [frontMedia, backMedia] }}"] [ratio="free"] [flip="false"] [class=""] /> #}
-{# Faces of your own: <twig:c975LUi:FlipCard:FlipCard title="Named for the toggle" flip="true"><twig:block name="front">markup</twig:block><twig:block name="back">markup</twig:block></twig:c975LUi:FlipCard:FlipCard>; a block replaces the face's title and body, so "title" and "backTitle" only name the toggles then, and "flip" says there is a back to turn to when none of the back props does #}
+{# Own faces via "front" and "back" blocks, titles then naming toggles only and "flip" declaring a back exists #}
 {# "media" is an ordered collection/array holding at most two images: the first is the front face's, the second the back's #}
 {% set level = level|default('h2') %}
-{# Matched against the closed list, not interpolated: the value comes from stored block data and must not write any class name (same rule as the accent in blocks/FlipCard.html.twig). "free" declares none, and the card keeps the height of its tallest face. See FlipCardType::RATIO_CHOICES, whose values these are #}
+{# Matched against FlipCardType::RATIO_CHOICES, never interpolated; "free" keeps the tallest face's height #}
 {% set ratioClass = ratio|default('free') in ['2-3', '3-4', '9-16', '1-1', '3-2', '4-3', '16-9', '21-9', 'credit-card'] ? 'flip-card-ratio-' ~ ratio : '' %}
 {% set mediaList = media|default([]) %}
 {% set frontMedia = mediaList[0]|default(null) %}
 {% set backMedia = mediaList[1]|default(null) %}
-{# Two faces are what makes this kind: with nothing at all on the back there is nothing to turn to, so it renders as the plain card it actually is rather than as a card with a control revealing an empty side #}
+{# With nothing on the back it renders as a plain card, not a control revealing an empty side #}
 {% set hasBack = flip|default(false)|to_bool or backTitle|default('') or backContent|default('') or backMedia %}
-{# The turn is a decoration the eye follows, so it is announced by the accessible name of the control that did it, not by an aria-state on a container: "Voir le verso" and "Voir le recto" say which side is up between them, and focus follows the face that just came up (see flip-card.js) #}
+{# The turn is announced by the control's accessible name and focus moving to the new face (flip-card.js) #}
 {% set showBack = 'label.flip_card_show_back'|trans({}, 'ui') %}
 {% set showFront = 'label.flip_card_show_front'|trans({}, 'ui') %}
-{# The fold is the stylesheet's, so the card is painted in shape rather than collapsing into it once the module has loaded, and the one case needing it undone - no JS at all, where the toggles below stay hidden and the back face would sit behind a rotation nothing can undo - is undone from that same stylesheet, under "@media (scripting: none)" (see sass/_flip-card.scss). It used to be a style element wrapped in a noscript and written here, which no validator accepts: a style element is metadata content, invalid anywhere but the head, and this markup is rendered mid-page #}
+{# Fold is stylesheet-only and undone under "@media (scripting: none)", as a mid-page <style> is invalid HTML #}
 <div class="flip-card {{ ratioClass }} {{ class|default('') }}"{% if id|default('') %} id="{{ id }}"{% endif %}{% if hasBack %} data-controller="flipCard"{% endif %}>
     <div class="flip-card-inner">
         <div class="flip-card-face flip-card-front" data-flipCard-target="face">
@@ -27,7 +27,7 @@
             </div>
             {% endblock %}
             {% if hasBack %}
-                {# The whole face is the control: this fills it, under the content, which is pointer-transparent so a click anywhere lands here - see sass/_flip-card.scss. Hidden until flip-card.js takes over: without it the two faces stay in normal flow, one under the other, and a control turning nothing would be a dead one #}
+                {# Whole face is the control, under pointer-transparent content, hidden until flip-card.js takes over #}
                 <button type="button" class="flip-card-toggle" data-action="flipCard#toggle" aria-label="{{ showBack }}{% if title|default('') %} : {{ title }}{% endif %}" hidden></button>
             {% endif %}
         </div>

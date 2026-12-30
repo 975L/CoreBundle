@@ -24,7 +24,7 @@ class ExpressionEvaluatorTest extends TestCase
     private function createEvaluator(string $locale = 'fr'): ExpressionEvaluator
     {
         $translator = $this->createStub(TranslatorInterface::class);
-        // The key, plus whatever was substituted into it: a lint message now carries the name that was mistyped, the one it suggests instead or the parser's own wording, and a stub answering the key alone would hide all three
+        // Stub returns key plus substitutions, else lint messages would hide the mistyped name, suggestion and parser wording
         $translator->method('trans')->willReturnCallback(
             static fn (string $id, array $parameters = []): string => [] === $parameters ? $id : $id . ' ' . implode(' ', $parameters)
         );
@@ -85,7 +85,7 @@ class ExpressionEvaluatorTest extends TestCase
         $this->assertSame(7.0, $this->createEvaluator()->compute($form, [])['total']['value']);
     }
 
-    // A yes/no switch reads 1 or 0: ticked from a POST (true) or the calculator's GET ("1"), unticked the same way, and its default only when nothing was sent at all - an unticked box falling back to a ticked default would bill an option the visitor turned off
+    // Switches read 1 or 0 from POST or GET; default only when nothing is sent, so an unticked box never bills a ticked default
     public function testACheckboxReadsOneWhenTickedAndZeroOtherwise(): void
     {
         $form = new Form();
@@ -127,7 +127,7 @@ class ExpressionEvaluatorTest extends TestCase
         $this->assertSame(0.0, $this->createEvaluator()->compute($form, [])['total']['value']);
     }
 
-    // A range with no default renders at the middle of its span and a choice on its first option, so the first render has to compute on those rather than on 0 - a visitor without JavaScript never gets a second chance to correct the figures
+    // Range defaults to mid-span, choice to first option, so no-JS visitors get correct figures on first render
     public function testComputeStartsARangeAtItsMiddleAndAChoiceOnItsFirstOption(): void
     {
         $range = $this->createField('litres', FormField::TYPE_RANGE);
@@ -274,7 +274,7 @@ class ExpressionEvaluatorTest extends TestCase
 
     public function testConstantIsNotReachableFromAnExpression(): void
     {
-        // Symfony registers constant() and enum() by default: both would let an admin-typed formula read outside the values handed to it, and CalculatorExpressionLanguage drops them by never calling the parent. Written without quotes on purpose, so what fails is the missing function and not the character allowlist
+        // CalculatorExpressionLanguage never calls parent, dropping constant() and enum(); unquoted so the failure is the missing function
         $this->assertStringContainsString('constant', (string) $this->createEvaluator()->lint('constant(a)', ['a']));
         $this->assertStringContainsString('enum', (string) $this->createEvaluator()->lint('enum(a)', ['a']));
     }

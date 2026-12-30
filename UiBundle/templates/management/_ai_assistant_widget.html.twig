@@ -17,7 +17,7 @@
         {{ 'label.ai_assistant_pending'|trans({'%name%': ai_assistant_name()}, 'ui') }}
     </p>
 
-    {# Everything the backend can answer but an answer - unreachable, unconfigured on its side, expired token - reads as one thing here: it did not answer. The reason is its operator's to read, not this reader's, and the raw error key was what used to be shown in its place #}
+    {# All backend failures read as no answer, so no operator error key is shown to the reader #}
     <p class="text-danger small" data-ai-assistant-target="error" hidden>
         {{ 'label.ai_assistant_error'|trans({'%name%': ai_assistant_name()}, 'ui') }}
         {% if help_url|default('') and help_label|default('') %}

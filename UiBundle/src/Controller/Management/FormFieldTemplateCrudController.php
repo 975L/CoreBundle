@@ -30,7 +30,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Generic "manage any FormFieldTemplate" admin screen, same spirit as FormCrudController/EmailTemplateCrudController: lists/creates/edits every c975L\UiBundle\Entity\FormFieldTemplate, the catalog picked from on a Form's own "fields" collection (see assets/js/form-field-template.js). A seeded, restricted FormFieldTemplate keeps its "name" locked and can't be deleted from here, but every other property stays editable so a seeded default (e.g. the "email" placeholder text) can still be tuned per site
+// Generic admin screen for the FormFieldTemplate catalog; restricted seeded ones keep "name" locked and can't be deleted
 class FormFieldTemplateCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -78,7 +78,7 @@ class FormFieldTemplateCrudController extends AbstractCrudController
                 ->hideOnIndex(),
             ChoiceField::new('type')
                 ->setLabel(t('label.field_type', [], 'ui'))
-                // setTranslatableChoices(), not setChoices(): a plain choice array's keys only translate correctly when EasyAdmin's own CRUD-level translation domain is "ui" (it isn't, by default) - see FormFieldType::translatableTypeChoices()
+                // setTranslatableChoices() since plain choice keys only translate with EasyAdmin's "ui" domain
                 ->setTranslatableChoices(FormFieldType::translatableTypeChoices()),
             BooleanField::new('required')
                 ->setLabel(t('label.field_required_default', [], 'ui'))
@@ -128,7 +128,7 @@ class FormFieldTemplateCrudController extends AbstractCrudController
         ;
     }
 
-    // Fetched client-side by assets/js/form-field-template.js on a Form's own edit/new screen - deliberately not a full EasyAdmin index/detail response, just the flat shape that JS needs to fill a fresh FormField row
+    // Flat shape fetched by form-field-template.js to fill a new FormField row, not an EasyAdmin response
     #[AdminRoute('/catalog', name: 'form_field_template_catalog')]
     public function catalog(FormFieldTemplateRepository $repository): JsonResponse
     {

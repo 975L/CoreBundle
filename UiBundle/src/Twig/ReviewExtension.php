@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Twig;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-// Dependency-free on purpose, same reading as RatingExtension: the queries behind ReviewRuntime are only built the first time a template actually asks for a review, not on every request that merely boots Twig
+// Dependency-free like RatingExtension: ReviewRuntime queries are built only when a template first asks for a review
 class ReviewExtension extends AbstractExtension
 {
     #[\Override]

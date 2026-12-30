@@ -22,7 +22,7 @@ class ContactExtension
     ) {
     }
 
-    // Lays the opening ranges out day by day, the whole week in order: each day gets every range naming it, earliest first, and a day no range names comes back empty - closed. A visitor looks up one day, and finds it on its own line rather than spread over the rows it was entered as
+    // Lays opening ranges out for the whole week in order, earliest first per day; a day no range names comes back empty, meaning closed
     #[AsTwigFunction('contact_week')]
     public function week(array $hours): array
     {
@@ -49,7 +49,7 @@ class ContactExtension
         return $week;
     }
 
-    // The place's address on the map service the site draws with, built from the block's own coordinates or postal address - empty when it holds neither. A plain link anyone opens, which costs nothing and loads no script
+    // Map service link built from the block's coordinates or postal address, empty without either; a plain link loading no script
     #[AsTwigFunction('map_place_url')]
     public function mapPlaceUrl(array $data): string
     {

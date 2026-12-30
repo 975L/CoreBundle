@@ -151,7 +151,7 @@ class MenuProviderTest extends TestCase
         $this->assertSame('description.messenger_failed', $links['messenger_failed']['description']);
     }
 
-    // The site link uses the site's own "name"/"url" configs (name passed as a translation parameter so the "Site :" prefix stays translated), opens in a new tab, and is pinned to always stay at the very bottom of the links section (see MenuBuilder::sortAlphabetically)
+    // The site link uses the "name"/"url" configs, opens in a new tab and stays at the bottom of the links section
     public function testGetLinksExposesThePinnedSiteLinkUsingItsNameAndUrlConfigs(): void
     {
         $provider = new MenuProvider($this->createConfigService(['site-name' => 'My Site', 'site-url' => 'https://example.test/']));

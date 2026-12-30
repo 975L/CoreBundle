@@ -12,10 +12,10 @@ namespace c975L\UiBundle\Service;
 
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// Normalizes a raw slug (accents, spaces, case) and appends -2, -3... until $collides() reports the candidate free - what every bundle with a slugged entity needs, whatever the scope its uniqueness is checked against. Static and stateless rather than the trait this used to be in SiteBundle: a trait shared across bundles is only ever analysed against the users living in the same package
+// Slugifies and suffixes -2, -3 until free, static so bundles can share it
 class UniqueSlug
 {
-    // $collides receives each candidate and answers whether it is already taken - site-wide for a Page, scoped to its own group for a CollectionItem, to its category for a Product... the scope is the caller's business, the suffixing algorithm is fixed here once
+    // $collides tells whether a candidate is taken, the uniqueness scope being the caller's
     public static function build(SluggerInterface $slugger, string $base, callable $collides): string
     {
         $slug = strtolower($slugger->slug($base)->toString());

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A "video", "video_iframe" or "audio" block dropped straight in a page has no ".section-wrap" around it: these rules are what put it on the page measure and its title at a section title's size and weight, and dropping any of them sends the figure back to the full width of the screen
+// Standalone "video", "video_iframe" or "audio" blocks have no ".section-wrap", so these rules give the page measure and section title style
 class MediaFigureMeasureTest extends TestCase
 {
     // The selectors as they read once normalized: no space around the combinators

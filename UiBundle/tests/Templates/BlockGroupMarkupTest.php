@@ -17,7 +17,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-// Both values come from stored block data, so the group is rendered rather than read as text - and every class it does build has to exist in the compiled stylesheets, a group being nothing but the layout it gives its slots
+// Stored values drive the group, so it is rendered and every built class must exist in the compiled stylesheets
 class BlockGroupMarkupTest extends TestCase
 {
     public function testTheGroupRendersEveryOneOfItsSlots(): void

@@ -16,7 +16,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 use Twig\Extension\RuntimeExtensionInterface;
 
-// Draws the "report a problem" fold under one thing, or nothing where the site, its kind or the thing itself is closed to reports. A template caching what it draws tags it with ReportPolicy::CACHE_TAG, emptied whenever a level changes
+// Draws the "report a problem" fold, or nothing if reports are closed; cached templates tag it with ReportPolicy::CACHE_TAG, cleared on level change
 class ReportRuntime implements RuntimeExtensionInterface
 {
     public function __construct(

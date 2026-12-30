@@ -13,13 +13,13 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use Symfony\Component\Clock\ClockInterface;
 
-// Decides whether a content-quality run re-checks the external links of the pages it is about to analyze, or reports back what the last run that did found (see ContentQualityAnalyzer). Internal links are this site's own server and are checked every run; external ones are somebody else's, and a site linking mostly to two or three merchants would otherwise hammer them every week from a single IP - which is how a server ends up rate limited, then blocked
+// Internal links checked every run, external ones less often to avoid hammering hosts into blocking our IP
 class ExternalLinkCheckSchedule
 {
-    // How long a set of external verdicts is reported back before the links are called again. Monthly, deliberately far below the weekly cadence the pages themselves are checked at: an external link that dies is not yours to fix on your own schedule, and a month-old verdict is worth more than a blocked IP. A constant rather than a setting - nothing about a site makes another number right, and one is enough until a site says otherwise
+    // External verdicts are reused for a month, as dead external links are not urgent and a blocked IP is worse
     public const int INTERVAL_DAYS = 30;
 
-    // The key holding, in each row's details, when its external links were last really called - written by every run, whether it called them or reported the previous ones back, so the next run reads one date rather than a history
+    // Details key dating the last real external link check, written every run
     public const string CHECKED_AT_KEY = 'externalLinksCheckedAt';
 
     public function __construct(
@@ -28,8 +28,7 @@ class ExternalLinkCheckSchedule
     ) {
     }
 
-    // The addresses one row reports as unreachable, keyed by url so a link named by several pages is counted once
-    // @return array<string, true>
+    // The addresses one row reports as unreachable, keyed by url so a link named by several pages is counted once @return array<string, true>
     private function brokenLinksOf(array $details): array
     {
         $broken = [];
@@ -43,8 +42,7 @@ class ExternalLinkCheckSchedule
         return $broken;
     }
 
-    // What the run has to do with the external links of the given page urls: 'due' says whether to call them, 'checkedAt' is the date its rows must carry (now when they are called, the previous run's date when they are not - dropping it would have the next run call them again, and monthly would quietly become weekly), and 'broken' carries back what the last real pass found, keyed by link url, so a dead external link stays reported in between two passes
-    // @return array{due: bool, checkedAt: string, broken: array<string, bool>}
+    // Returns 'due', 'checkedAt' and 'broken', keeping the old date when skipped so monthly does not become weekly
     public function decide(array $urls): array
     {
         $checkedAt = null;

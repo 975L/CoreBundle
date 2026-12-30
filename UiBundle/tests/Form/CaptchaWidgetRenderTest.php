@@ -28,7 +28,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 
-// Actually renders the widget rather than reading the template as text: overriding the block at the "c975l_ui_captcha" prefix bypasses "hidden_widget", so a missing "type" default silently produces a visible text input carrying the token - the sort of thing no unit test on CaptchaType would ever notice
+// Renders the widget: overriding "c975l_ui_captcha" bypasses "hidden_widget", so a missing "type" default shows a visible token input
 class CaptchaWidgetRenderTest extends FormIntegrationTestCase
 {
     private const array KEYS = [

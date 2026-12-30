@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[UniqueEntity('fromPath')]
 class Redirect implements \Stringable
 {
-    // A path the web server answers itself: PHP never sees a request for a file that exists, and RedirectSubscriber returns before querying for one that does not, so a row written on such a path would simply never fire. AssetMapper output is named by digest and is never a hand-written destination, hence the two prefixes rather than every folder holding files
+    // Rejects paths the web server serves itself, where redirects would never fire, and AssetMapper prefixes
     public const string STATIC_PATH_PATTERN = '#^/(?:assets|bundles)/.*\.[a-z0-9]{2,5}$#i';
 
     #[ORM\Id]
@@ -49,7 +49,7 @@ class Redirect implements \Stringable
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => true])]
     private bool $permanent = true;
 
-    // Answers 410 Gone rather than redirecting - for a url removed with no equivalent to send anyone to (a documentation folder that no longer exists, the routes of a previous architecture). Search engines drop a 410 far faster than the plain 404 the same url would otherwise return, and unlike a Page in the trash (see PageController::display(), whose own 410 only lasts as long as the page can still be restored) this one is permanent and covers any path, not just "/pages/<slug>"
+    // Permanent 410 Gone for any removed path, dropped by search engines faster than 404
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $gone = false;
 

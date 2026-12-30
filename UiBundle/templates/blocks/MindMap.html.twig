@@ -7,8 +7,8 @@
             {% set labelId = 'mind-map-' ~ block.id|default('x') %}
             <svg class="mind-map__star" data-action="click->ui-mind-map-zoom#open keydown.enter->ui-mind-map-zoom#open" tabindex="0" viewBox="-130 -30 1220 690" role="img" aria-labelledby="{{ labelId }}">
                 <title id="{{ labelId }}">{{ root|default('') }}</title>
-                {# Drawn in currentColor with fills written as attributes rather than classes, so a PDF engine that applies no stylesheet to an inline SVG (WeasyPrint) still draws it; on screen sass/_mind-map.scss repaints it from the theme #}
-                {# Each node numbered in reading order, a branch then its leaves, in data-order rather than a style attribute a nonced style-src drops, sass/_mind-map.scss turning it into --order for a site drawing the nodes one by one #}
+                {# currentColor and fill attributes so CSS-less PDF engines (WeasyPrint) draw it, repainted by _mind-map.scss #}
+                {# Reading order in data-order, not a style attribute CSP drops, turned into --order by _mind-map.scss #}
                 {% set lineHeight = constant('c975L\\UiBundle\\Service\\MindMapLayout::LINE_HEIGHT') %}
                 {% set order = 0 %}
                 {% for branch in branches %}

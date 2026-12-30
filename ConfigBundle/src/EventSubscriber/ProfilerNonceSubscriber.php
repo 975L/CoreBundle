@@ -15,8 +15,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-// Hands the web debug toolbar the visit's own nonce, so it still runs after a Turbo navigation. The toolbar nonces its two inline scripts with a nonce of its own, freshly generated on every response, and a Turbo visit re-executes them into the already-loaded document - whose CSP only ever knows the nonces of the very first response. The toolbar was therefore blocked on every page reached without a full reload, which is every page of a site running Turbo.
-// The same fix as CookieNonceGenerator's, applied to the one nonce that generator does not mint: WebProfilerBundle reuses the value named by these two headers instead of generating any (see ContentSecurityPolicyHandler::getNonces), and removes them from the response on its way out
+// Gives the debug toolbar the visit's nonce via these headers, so CSP does not block it after Turbo navigations
 #[When('dev')]
 class ProfilerNonceSubscriber
 {
@@ -48,7 +47,7 @@ class ProfilerNonceSubscriber
             $nonce = $request->cookies->get(CspNonceCookieSubscriber::cookieName($request));
         }
 
-        // Only ever reuses a nonce this visit already carries: minting one here would come too late for CspNonceCookieSubscriber (priority 10) to send its cookie, and the next request would find nothing to reuse
+        // Only reuses an existing nonce, a new one coming too late for CspNonceCookieSubscriber to set its cookie
         if (!\is_string($nonce) || 1 !== preg_match('/^[0-9a-f]{32}$/', $nonce)) {
             return;
         }

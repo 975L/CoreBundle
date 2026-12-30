@@ -12,11 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use Twig\Environment;
 
-// Renders a legal model, then applies the block's customization on top of it.
-//
-// The bundle's template stays the source of truth: what the client never touched keeps arriving with every composer update, and keeps its live %config% markers. Only what they explicitly hid, rewrote, moved or added is stored - a sparse delta, never a copy of the whole document. A block with no delta at all skips the DOM pass entirely and renders byte-for-byte what it rendered before this existed.
-//
-// Units are identified by the "data-legal-id" attribute the models carry, slugified from their English headings so an identifier means the same thing in all three locales. Two levels: a <section> (and any tagged top-level <div>/<p>), and, inside it, an <h3> with everything up to the next one.
+// Renders the bundle model then applies the sparse delta by "data-legal-id", skipping the DOM pass without one
 class LegalModelRenderer
 {
     public function __construct(
@@ -39,7 +35,7 @@ class LegalModelRenderer
         return $this->placeholders->substitute($html, $locale);
     }
 
-    // The delta as one locale renders it. Hiding and reordering are about what the document holds, so they apply in every language; wording is per language, a clause rewritten or added in French having no business on the English page
+    // Delta per locale: hiding and order apply to all languages, wording only to its own
     public function forLocale(array $customization, string $locale): array
     {
         $customization['overrides'] = self::overridesByLocale((array) ($customization['overrides'] ?? []))[$locale] ?? [];
@@ -99,7 +95,7 @@ class LegalModelRenderer
         return $texts[$locale] ?? $texts[LegalModelCatalog::FALLBACK_LOCALE] ?? (string) (reset($texts) ?: '');
     }
 
-    // The model's units as the bundle currently ships them, in document order - what the customization screen lists and what the drift check hashes. Markers left unresolved on purpose: a hash must not move just because the site was renamed.
+    // Shipped units in order, markers unresolved so renaming the site doesn't change hashes
     public function units(string $model, string $locale): array
     {
         // Markers, not values: the screen shows them to the client and the hashes must not move with the config
@@ -126,13 +122,13 @@ class LegalModelRenderer
         return $units;
     }
 
-    // Fingerprint of a unit's body as the bundle ships it, stored next to an override so the drift check can tell whether the text that override replaced has since moved. Whitespace-insensitive: re-indenting a template is not a change of wording.
+    // Whitespace-insensitive hash of a unit body, stored with an override to detect later changes
     public static function hash(string $html): string
     {
         return hash('xxh128', trim((string) preg_replace('/\s+/u', ' ', $html)));
     }
 
-    // What "did the client actually change this?" is decided on. The customization screen hands Trix the bundle's own text, and Trix re-serializes whatever it is given - it drops the class attributes the models carry, among others. Comparing raw HTML would therefore mark every single section as rewritten the first time the screen is saved, freezing the whole document, which is the exact opposite of the point. Only class/style are stripped, deliberately: an href or an alt the client edited is a real change and must still register.
+    // Compares bodies without class and style, as Trix drops them and would mark every section rewritten
     public static function comparable(string $html): string
     {
         $html = (string) preg_replace('/\s+(class|style)="[^"]*"/i', '', $html);
@@ -252,8 +248,7 @@ class LegalModelRenderer
         $this->reorder($section, $this->subUnitGroups($section), $positions);
     }
 
-    // A headingless unit given a title gets an <h2> created for it, the way an added top-level section does.
-    // The customization screen counts that title as a real edit, so dropping it would freeze the unit against an override that renders nothing
+    // A title given to a headingless unit creates an <h2>, else the screen's edit would be lost
     private function openHeading(\Dom\Element $element, ?array $override): ?\Dom\Element
     {
         if ('' === trim((string) ($override['title'] ?? ''))) {
@@ -327,7 +322,7 @@ class LegalModelRenderer
         return $units;
     }
 
-    // The same runs in the {id, nodes} shape reorder() works on, walked here rather than derived from subUnits(): a section the client added is a tagged wrapper of its own, not an <h3> opening a run, and folding it into the preceding sub-unit would make it travel with that one instead of taking its position
+    // Walks runs as {id, nodes} for reorder(), keeping added sections separate from preceding sub-units
     private function subUnitGroups(\Dom\Element $section): array
     {
         $groups = [];
@@ -394,7 +389,7 @@ class LegalModelRenderer
         }
     }
 
-    // A sub-level addition is an <h3> and its content wrapped together, a top-level one a <section> of its own - or a plain <div> when the client gave it no heading, a headingless <section> being invalid HTML
+    // Added sub-sections wrap <h3> and content, top ones are <section>, or <div> without a heading
     private function buildExtra(\Dom\Document $doc, string $id, string $title, string $content, bool $isSubLevel): \Dom\Element
     {
         $wrapper = $doc->createElement($isSubLevel || '' === $title ? 'div' : 'section');
@@ -413,7 +408,7 @@ class LegalModelRenderer
         return $wrapper;
     }
 
-    // Re-appends a scope's units in the client's order. Units keep their natural rank unless one was given an explicit position, and anything untagged (the "latest update" paragraph) never moves: it stays where the template put it, ahead of the first unit. No position set anywhere in the scope, nothing is touched.
+    // Re-appends a scope's units in client order, untagged content staying put, nothing done without positions
     private function reorder(\Dom\Element $container, array $units, array $positions): void
     {
         if ([] === $units || [] === array_intersect_key($positions, array_flip(array_column($units, 'id')))) {
@@ -423,7 +418,7 @@ class LegalModelRenderer
         $ranked = [];
         foreach ($units as $rank => $unit) {
             $ranked[] = [
-                // Its natural index in this scope, which is the very scale the stored positions are on (dense, 0-based, per scope - see LegalModelCustomizer::reorderedScopes()). Ranking an un-positioned unit above every stored one instead, as a *10 scale did, sent a section a bundle update had just added to the end of the document, while the customization screen went on listing it where the bundle put it
+                // Natural index on the stored per-scope scale, a *10 scale having sent new bundle sections to the end
                 'position' => isset($positions[$unit['id']]) ? (float) $positions[$unit['id']] : (float) $rank,
                 'rank' => $rank,
                 'nodes' => $unit['nodes'],

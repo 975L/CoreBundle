@@ -22,9 +22,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\User\UserInterface as SecurityUserInterface;
 
-// Someone entering by the link of an invitation: the link reaching their mailbox alone proves the address, and the administrator who sent it vouches for them, so their account opens confirmed and approved, registrations closed or not.
-//
-// An account already in use is never touched, whoever holds the link: its holder signs in as usual, then accepts
+// Entering by invitation proves the address and is vouched for, so the account opens confirmed and approved; accounts in use are never touched
 class InvitationAccepter
 {
     public const string STATE_INVALID = 'invalid';
@@ -48,7 +46,7 @@ class InvitationAccepter
     ) {
     }
 
-    // What the link offers whoever opens it: nothing once used or out of date, to accept for the account it was sent to, to sign in when that account is in use, to open it otherwise, an account switched off by an administrator staying so
+    // What the link offers: nothing if used or expired, accept, sign in or open the account; an admin-disabled account stays off
     public function state(?Invitation $invitation, ?SecurityUserInterface $visitor): string
     {
         if (null === $invitation || !$invitation->isValid()) {

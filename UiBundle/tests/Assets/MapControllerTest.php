@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A drawn map cannot be proven from a unit test - it is tiles fetched by a browser - so what is locked here is what makes it safe to put on a public page: nothing third-party is loaded before consent, nothing is required for the block to hold, and a place reaches a popup escaped
+// Maps cannot be unit-tested, so this locks: no third-party load before consent, nothing required for the block, and places escaped in popups
 class MapControllerTest extends TestCase
 {
     private const string MODULE = 'assets/js/map.js';
@@ -42,7 +42,7 @@ class MapControllerTest extends TestCase
         $this->assertStringContainsString('[data-controller~="cookieConsent"]', $adapter);
     }
 
-    // Served by this bundle and appended on demand, never imported: a consuming app has no package to require and no CDN host to open in its policy, and a page carrying no map downloads none of it (same reasoning as cookie-consent.js, which vendors its own banner)
+    // Served by this bundle and appended on demand, never imported, so apps need no package or CDN host and mapless pages download nothing
     public function testLeafletIsServedByThisBundleAndNeverImported(): void
     {
         $module = $this->read(self::MODULE) . $this->read(self::DRIVER);
@@ -79,7 +79,7 @@ class MapControllerTest extends TestCase
         $this->assertStringContainsString('.ui-map__pin', $this->read('sass/_map.scss'));
     }
 
-    // AssetMapper resolves a stylesheet's url() strictly: one image a vendored sheet names and the bundle does not ship fails the whole compilation, which answers 500 on every bundle stylesheet at once - not just on this one
+    // AssetMapper resolves url() strictly: one missing image in a vendored sheet fails compilation and returns 500 for every bundle stylesheet
     public function testEveryImageTheVendoredStylesheetNamesIsShipped(): void
     {
         preg_match_all('/url\((images\/[^)]+)\)/', $this->read('public/css/leaflet.css'), $matches);
@@ -104,7 +104,7 @@ class MapControllerTest extends TestCase
         $this->assertStringNotContainsString('innerHTML', $module);
     }
 
-    // The list of places is the content: a visitor with no JavaScript, an app that never required leaflet, a key Google turned down - all keep the addresses, their links, and the only version of the block a keyboard can work through
+    // The place list is the real content, keeping addresses and links for no-JS, missing leaflet, rejected Google keys and keyboard users
     public function testTheListOfPlacesIsRenderedServerSideAndTheCanvasIsNot(): void
     {
         $component = $this->read(self::COMPONENT);

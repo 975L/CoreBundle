@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Contract;
 use c975L\UiBundle\Model\PickableMedia;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
-// Implement to offer a bundle's own pictures and videos to be picked elsewhere - a gallery's photographs attached to a social post - without the bundle picking them requiring the one owning them (auto-discovered by interface, no tag needed)
+// Implement to offer a bundle's pictures and videos for picking elsewhere without the picker requiring it (auto-discovered)
 interface PickableMediaProviderInterface
 {
     // The name the medias are shown under ("Gallery")

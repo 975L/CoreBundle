@@ -17,7 +17,7 @@ use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
-// The one variant of this adapter whose markup is written out rather than drawn by the Card component: the name sits between the picture and the text, an order the component cannot give since its title is a sibling of the whole body
+// The one variant with hand-written markup: the name sits between picture and text, which Card cannot express
 class CollectionItemPortraitVariantTest extends TestCase
 {
     // What the variant exists for - the picture first, the name under it - read on the rendered order and not on the presence of each part

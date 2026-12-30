@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 
 class HostResolverTest extends TestCase
 {
-    // What the stubbed dns_get_record() at the foot of this file answers with, and what it was asked - HostResolver calls the function unqualified, so one declared in its own namespace shadows the global one and keeps these tests off the network
+    // Stubbed dns_get_record() shadowing the global one, as HostResolver calls it unqualified, keeping tests offline
     public static bool $stubbed = true;
 
     /** @var list<array<string, mixed>>|false */

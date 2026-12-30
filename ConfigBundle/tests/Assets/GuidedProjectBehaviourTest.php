@@ -12,9 +12,7 @@ namespace c975L\ConfigBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/guided-project.js walked with a project the scenario answers for and a storage it reads back
-// This is the one controller here whose whole subject is what it remembers: the panel is rebuilt from browser storage on every admin page, and what the dashboard buttons say is read from the same place. None of that can be seen in the file - a project resumed one step short, a paused one coming back unasked, or a finished one still offering to be resumed are all differences of stored state, not of code
-// The mount sits on every admin page (see GuidedProjectMountBuilder), so what it leaves listening on the document matters as much as what it draws
+// Tests guided-project.js through its browser storage state, its mount being on every admin page so leftover document listeners matter
 #[Group('browser')]
 class GuidedProjectBehaviourTest extends JsCase
 {
@@ -206,7 +204,7 @@ class GuidedProjectBehaviourTest extends JsCase
         $this->assertSame('Les pages — 2 / 3', $walked, 'A browser refusing storage takes the whole project down rather than only what could not be remembered.');
     }
 
-    // The buttons are listened for on the document, the list being rendered on the dashboard while the mount is appended elsewhere. A listener left behind opens a project from a click anywhere on any later page
+    // Buttons are listened for on the document, the list and the mount being apart, so a leftover listener opens projects on later pages
     public function testTheDocumentListenerDoesNotOutliveTheController(): void
     {
         $gone = $this->project(
@@ -305,7 +303,7 @@ class GuidedProjectBehaviourTest extends JsCase
             $this->page(),
             ['guided-project' => 'guided-project'],
             $preamble . $probe,
-            // The project route answered by the scenario, which is also what keeps this test off the network. The seed goes last: it stands for what this browser already remembers, and one scenario refuses the storage it would be written to
+            // The scenario answers the project route to stay off the network; the seed goes last, as one scenario refuses the storage
             ['before' => $this->answers() . $seed]
         );
     }

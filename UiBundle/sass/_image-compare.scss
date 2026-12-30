@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 // Same measure as a slider and as the body copy, the three sharing one column - and the same symmetric room as a slider
 .image-compare {
     max-width: var(--reading-max-width, min(75ch, 90vw));
@@ -7,7 +13,7 @@
 .image-compare-frame {
     position: relative;
     overflow: hidden;
-    // Outlined, where the other image kinds are not: the two shots are the whole point here, and a screenshot ending on white bleeds into the page with nothing to say where the comparison stops - the rounded corners alone only show on a dark one
+    // Comparison images are outlined, since a screenshot ending on white would bleed into the page
     border: var(--image-compare-border, 1px solid var(--border-color));
     border-radius: 15px;
     cursor: ew-resize;

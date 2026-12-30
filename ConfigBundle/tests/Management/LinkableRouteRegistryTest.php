@@ -78,7 +78,7 @@ class LinkableRouteRegistryTest extends TestCase
         ], $registry->all());
     }
 
-    // A menu item is written in the language being read only where its target answers in it, and an entry saying nothing is not the same as one answering "every language": the null is what tells MenuExtension to try the localised twin and fall back on it (see SiteBundle's MenuExtension::routeUrl())
+    // A menu item's null language support means try the localised twin and fall back, unlike "every language"
     public function testAnEntryKeepsTheLanguagesItDeclaresAndIsNullWhenItDeclaresNone(): void
     {
         $registry = $this->createRegistry([$this->createProvider([
@@ -109,7 +109,7 @@ class LinkableRouteRegistryTest extends TestCase
         ], $registry->get('gallery_category.12'));
     }
 
-    // A key is what a menu item stores ("route:KEY"), so it has to come out of the merge exactly as the provider wrote it - a numeric one renumbered into a position would send the item to another target, or to none
+    // Route keys must survive the merge as written, else a numeric one renumbered would target another item or none
     public function testANumericKeyIsKeptAsTheProviderWroteIt(): void
     {
         $registry = $this->createRegistry([
@@ -197,7 +197,7 @@ class LinkableRouteRegistryTest extends TestCase
         $this->assertNotNull($registry->get('contact_index'));
     }
 
-    // A provider listing its rows says which tags its bundle empties when one is saved: its entries are then read once for every request sharing the pool, and a menu item pointing at one of them can be cached under the same tags
+    // Providers declare the cache tags their bundle empties, so entries are read once per request and cached under them
     public function testAProviderDeclaringItsTagsIsReadThroughTheCache(): void
     {
         $provider = new class implements LinkableRouteProviderInterface, LinkableRouteCacheTagsInterface {

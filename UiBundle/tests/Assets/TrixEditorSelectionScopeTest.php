@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// window.getSelection() answers for the whole document, so a page holding several editors hands every toolbar the same node: without the scope check, pressing "align right" in one moved the block of whichever editor the caret was actually in. Locked statically, the repository having no browser to run the controller in
+// window.getSelection() is document-wide, so without a scope check one editor's alignment button affects another's block; locked statically
 class TrixEditorSelectionScopeTest extends TestCase
 {
     public function testTheBlockLookupIsScopedToItsOwnEditor(): void

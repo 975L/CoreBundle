@@ -1,12 +1,11 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* BLOCK SURFACE */
-// The corners and the shadow an editor picks per block, from the closed steps BlockRadiusChoiceType and
-// BlockShadowChoiceType offer. Each class only points a generic token at one of the steps defaulted in
-// sass/_tokens.scss and paints nothing itself - what paints is the kind, which reads that token through its
-// own default, so a block left on "theme" (no class at all) renders exactly as it did before the fields
-// existed. Their own file rather than _cards.scss or _flip-card.scss: the two kinds share them, and a third
-// one wanting them has nothing to move.
-// Written out rather than looped over the three step names: an interpolated var(--block-radius-#{$step}) reads
-// as no token at all to anything grepping these sources, this bundle's own TokenDefaultsTest included
+// Block radius and shadow steps only set tokens (sass/_tokens.scss) that kinds read, "theme" unchanged; written out for token tests
 .block-radius-none {
     --block-radius: 0;
 }

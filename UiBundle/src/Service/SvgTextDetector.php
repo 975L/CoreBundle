@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Finds the <text> an SVG still draws with a font instead of with paths - the one defect an author cannot see, their own machine having the font installed. Served through an <img>, an SVG is rendered as an isolated document: it reaches neither the page's @font-face rules nor its stylesheet, so the font has to be on the visitor's own machine or the glyphs fall back to whatever the renderer picks. Same story server-side, where SvgRasterizer flattens icon roles with the fonts the server happens to carry. Converting the text to paths is the only fix, and it is what this warns about (see SvgTextWarningListener and SiteBundle's SvgFontsHealthCheckProvider)
+// Finds <text> drawn with fonts, which <img> and server rendering can't load, so only paths are safe
 class SvgTextDetector
 {
     // Elements that paint glyphs, whatever namespace prefix the document gave them
@@ -22,7 +22,7 @@ class SvgTextDetector
     // Past this, a file claiming to be an SVG is not one anyone is going to fix by vectorizing its text
     private const MAX_BYTES = 8 * 1024 * 1024;
 
-    // Whether the file holds SVG markup at all, decided on content and never on the name: an icon role's stored file already carries the role's own .ico/.png extension while still holding the SVG that was uploaded (see UiMediaNamer). Asked apart from drawsText() so a caller can tell "not an SVG" from "an SVG with nothing to fix"
+    // Whether the content is SVG markup, not the name, asked separately from drawsText()
     public function isSvg(string $absolutePath): bool
     {
         return null !== $this->load($absolutePath);
@@ -48,7 +48,7 @@ class SvgTextDetector
         return false;
     }
 
-    // Font families that text depends on and the file does not embed, deduplicated and in document order, for a message naming what has to be installed or vectorized away. Empty for a file drawing no text, or text carrying no family of its own
+    // Unembedded font families the text needs, deduplicated in order, for the warning
     /** @return list<string> */
     public function fontFamilies(string $absolutePath): array
     {
@@ -109,7 +109,7 @@ class SvgTextDetector
         return array_values(array_udiff($families, $embedded, strcasecmp(...)));
     }
 
-    // Null for anything that is not an SVG document. Re-read on each call rather than memoized: a cache would put state into a service the upload listener and the health check both hold, to save one parse of a file measured in kilobytes
+    // Null for non-SVG files; re-read each call to keep the shared service stateless
     private function load(string $absolutePath): ?\SimpleXMLElement
     {
         if (!is_file($absolutePath) || filesize($absolutePath) > self::MAX_BYTES) {
@@ -131,13 +131,8 @@ class SvgTextDetector
         return false !== $svg && 'svg' === $svg->getName() ? $svg : null;
     }
 
-    /**
-     * A family lives either in the "font-family" attribute or inside "style", and the two can disagree, so
-     * both are read. Only the head of each list is kept: "'Riffic Free', sans-serif" names one font to go
-     * and find, the rest of the list being what the renderer falls back to precisely because it failed.
-     *
-     * @return list<string>
-     */
+    // Reads "font-family" and "style", keeping only the first family of each, the one meant to be used
+    /** @return list<string> */
     private function familiesOf(\SimpleXMLElement $node): array
     {
         $declarations = [(string) ($node['font-family'] ?? '')];

@@ -33,7 +33,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Public entry point rendering/handling any c975L\UiBundle\Entity\Form (see FormPickerType/FormBlock.html.twig for the "form" Block kind embedding it) - same honeypot/timing/GDPR/recaptcha protection every c975L bundle's own public form already shares (see FormSubmissionType), plus a single shared rate limiter for every generic Form ("limiter.ui_form", optional - a Form built through the admin can't be bound to its own dedicated named DI service the way ContactFormBundle's contact form is)
+// Renders and handles any generic Form with the usual spam protections and a shared optional "limiter.ui_form" rate limiter
 class FormController extends AbstractController
 {
     public function __construct(
@@ -60,7 +60,7 @@ class FormController extends AbstractController
         return $form;
     }
 
-    // Read off the request rather than through addFlash(), which reaches for the container's request_stack: the flash bag is carried by the concrete session, not declared on the interface the request hands back
+    // Read off the request, since the flash bag is on the concrete session, not the interface addFlash() uses
     private function addFlashTo(Request $request, string $type, string $message): void
     {
         $session = $request->getSession();
@@ -84,8 +84,7 @@ class FormController extends AbstractController
         return $this->actionRegistry->get($uiForm->getAction()) instanceof RequiresAnonymousInterface;
     }
 
-    // "ui_form_submit" is a page a visitor can land on (a shared link, or a login page's "forgot password" on a site with no Page carrying the matching "form" Block - see FormUrlExtension), so everything it renders goes through a layout, unlike "ui_form_fragment", which is embedded in an already-rendered page and stays bare.
-    // Never indexed: whichever Page carries the Block is the canonical address of that form, this route only the fallback - both layouts read "robots"
+    // A standalone page uses a layout unlike the embedded fragment, and is never indexed as the Block's page is canonical
     private function renderPage(Form $uiForm, string $innerTemplate, array $parameters = []): Response
     {
         return $this->render('@c975LUi/form/page.html.twig', array_merge($parameters, [
@@ -110,12 +109,12 @@ class FormController extends AbstractController
             'offerReceiveCopy' => !empty($config['offerReceiveCopy']),
             'prefill' => $prefill,
             'protections' => !$this->isComputeOnly($uiForm),
-            // A compute-only calculator posts nothing, so the token would protect nothing - and minting one starts a session, which is exactly the cost skipping startTimer() below is there to avoid: every visitor of a cached page carrying a calculator would pay a session cookie for a hidden field never sent back
+            // Compute-only calculators post nothing, so no token, which would start a session on every cached page
             'csrf_protection' => !$this->isComputeOnly($uiForm),
         ]);
     }
 
-    // The template a submittable Form renders through, and what it needs: a calculator sent along with its results carries them, computed from what the visitor typed rather than from the defaults, so a failed validation re-renders the numbers they had
+    // The template and data for rendering a submittable Form, keeping computed results from the typed values after failed validation
     private function submittableView(Form $uiForm, FormInterface $symfonyForm): array
     {
         if (!$uiForm->isCalculator()) {
@@ -161,7 +160,7 @@ class FormController extends AbstractController
         ]);
     }
 
-    // What an accepted submission is worth: the action behind the form, unless the caller has already had their share of attempts. Returns where a success sends the visitor, when the action or the Form says so - null leaves them on the page they came from
+    // Runs the Form's action unless attempts are exhausted, returning where success sends the visitor, null meaning stay
     private function runAction(Form $uiForm, mixed $data, Request $request): ?string
     {
         // Counted per caller and not per address, an IPv6 subscriber holding a block far larger than any ceiling could count - see RateLimiterGuard::isAcceptedForIp()
@@ -186,7 +185,7 @@ class FormController extends AbstractController
             return $successUrl;
         }
 
-        // A form that emails its submission (contact and the like) says so - "your message has been sent"; a registration says that its confirmation email may not have left, EmailVerifier holding an address for an hour after writing to it and this flash being the only thing the visitor ever reads back; every other action keeps the generic wording, a password reset request being no message sent by the visitor
+        // Flash wording per action: message sent, registration email may be delayed an hour, or generic for others
         $successKey = match ($action->getKey()) {
             'send_email' => 'label.form_message_sent',
             'register' => 'label.form_registered',
@@ -203,7 +202,7 @@ class FormController extends AbstractController
         return null;
     }
 
-    // The seconds this form must at least take to fill in, when its action config sets its own rather than the site-wide "site-form-delay" - a form holding a single pasted field is filled in well under the default
+    // Minimum fill time when the action config sets one instead of "site-form-delay", as single-field forms are filled quickly
     private function minDelay(Form $uiForm): ?int
     {
         $minDelay = $uiForm->getActionConfig()['minDelay'] ?? null;

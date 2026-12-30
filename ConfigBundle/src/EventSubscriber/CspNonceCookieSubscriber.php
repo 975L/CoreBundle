@@ -16,12 +16,12 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-// Sends the nonce CookieNonceGenerator had to generate, so the rest of the visit reuses it. The constants live here rather than on the generator, which implements a NelmioSecurityBundle interface and is therefore not even autoloadable without that optional bundle
+// Sends the CookieNonceGenerator nonce, constants kept here since the generator needs optional NelmioSecurityBundle
 class CspNonceCookieSubscriber
 {
     public const string COOKIE_NAME = 'csp_nonce';
 
-    // The "__Host-" prefix is what a browser refuses to accept with a Domain attribute, closing the one way a subdomain has of handing the parent domain a nonce it knows: the signature only says the server issued the value, never to whom. It requires Secure, hence the two names rather than one
+    // "__Host-" refuses a Domain, so a subdomain cannot plant a known nonce, and needs Secure, hence two names
     public const string COOKIE_NAME_SECURE = '__Host-csp_nonce';
 
     // Where the generator leaves a freshly generated nonce for this subscriber to find
@@ -33,7 +33,7 @@ class CspNonceCookieSubscriber
         return $request->isSecure() ? self::COOKIE_NAME_SECURE : self::COOKIE_NAME;
     }
 
-    // Ahead of NelmioSecurityBundle's SignedCookieListener, which signs on this same event at priority -10000: an unsigned nonce cookie is one its holder could rewrite, and a nonce the visitor chooses is a nonce an injected script can carry
+    // Runs before Nelmio's SignedCookieListener, since a rewritable unsigned nonce could be carried by injected script
     #[AsEventListener(event: KernelEvents::RESPONSE, priority: 10)]
     public function onKernelResponse(ResponseEvent $event): void
     {
@@ -47,7 +47,7 @@ class CspNonceCookieSubscriber
             return;
         }
 
-        // A cookie without expiry, so it lasts the browser session and no longer: the nonce only has to outlive the visit, exactly like the session entry it replaces. No domain and a "/" path, which "__Host-" also demands, and SameSite left to Cookie::create's own default of Lax
+        // Session cookie with "/" path and no domain as "__Host-" demands, SameSite left at Lax
         $event->getResponse()->headers->setCookie(
             Cookie::create(self::cookieName($request), $nonce, 0, '/', null, $request->isSecure(), true, false)
         );

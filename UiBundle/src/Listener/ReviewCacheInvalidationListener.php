@@ -23,7 +23,7 @@ use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The cache tag ReviewCollectionSourceProvider declares on its items: a "collection" block showing reviews only renders fresh because the tag is emptied when the entity changes, which a sync doing nothing else than persisting rows gets for free - as does a moderator publishing one, or "ui-enable-reviews" switched off, which a cached wall of reviews would otherwise outlive
+// Empties the ReviewCollectionSourceProvider tag on moderation or "ui-enable-reviews" off, so review walls stay current
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]

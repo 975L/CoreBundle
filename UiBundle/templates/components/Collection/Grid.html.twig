@@ -3,7 +3,7 @@
 {# Each "items" entry is already-rendered HTML; the "portfolio" variant borrows PortfolioGrid's grid so it matches a real one on the same page #}
 {% set isPortfolio = variant is defined and variant == 'portfolio' %}
 
-{# The same head in both variants: the block's form offers eyebrow and the "see all" link whatever the presentation, and dropping them for the default one left the editor filling in fields that never showed up #}
+{# Same head in both variants, as the form offers eyebrow and "see all" whatever the presentation #}
 {% set eyebrow = eyebrow|default('') %}
 {% set title = title|default('') %}
 {% set linkLabel = linkLabel|default('') %}

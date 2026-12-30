@@ -18,9 +18,7 @@ use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 
-// Takes a setting's translations away with the setting, the way SiteBundle's PageTranslationPurgeListener does for a page
-// Translations name their owner rather than pointing at it (see Translation), so no foreign key takes them along: a setting a bundle stopped declaring - which "c975l:config:prune" is there to remove - would leave its translated sentence in the table, and the next setting landing on that id would inherit it
-// A site declaring one language never gets here with anything to delete, having stored none
+// Deletes a setting's translations with it, no foreign key doing so, else a reused id would inherit them
 #[AsDoctrineListener(event: Events::preRemove)]
 #[AsDoctrineListener(event: Events::postRemove)]
 class ConfigTranslationPurgeListener

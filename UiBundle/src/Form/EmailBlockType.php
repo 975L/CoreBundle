@@ -101,7 +101,7 @@ class EmailBlockType extends AbstractType
 
                 CollectionReconciler::addIdField($form, $block instanceof EmailBlock ? $block->getId() : null);
 
-                // A saved data block keeps the kind it is and the fragment it names. Both are locked rather than merely hidden, retyping a "slot" into a "text" being a deletion by another road - and a disabled field is neither submitted nor overwritten. Only saved ones: the choice list still offers both kinds, which is how an admin adds a slot a bundle update has started declaring
+                // Locks kind and fragment name on saved data blocks, as retyping would delete them; new ones can still pick either
                 if ($block instanceof EmailBlock && null !== $block->getId() && $block->isDataBlock()) {
                     $this->lock($form, 'type');
                     $this->lock($form, 'label');

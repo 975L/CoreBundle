@@ -45,6 +45,14 @@ class TableExporterTest extends TestCase
         $this->assertStringContainsString('slug', $response->getContent());
     }
 
+    // A formula typed by a customer is told as text, never run by the spreadsheet opening the file
+    public function testExportCsvEscapesTheFormulas(): void
+    {
+        $response = $this->createExporter()->export(ExportFormat::Csv, 'shop_basket', [['name' => '=1+1']]);
+
+        $this->assertStringContainsString("'=1+1", (string) $response->getContent());
+    }
+
     public function testExportSqlDelegatesToSqlEncoderWithTableNameInContext(): void
     {
         $response = $this->createExporter()->export(ExportFormat::Sql, 'site_config', [['slug' => 'site-name']]);

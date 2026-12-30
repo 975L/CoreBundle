@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// What the layout says of the share image besides its url - its room and what it shows. Both are stated only where they are known, a guess being worse than a silence here. The block is read out of layout.html.twig itself rather than restated here, so this checks the template that actually ships
+// Share image size and description are stated only when known; read from the shipped layout.html.twig
 class ShareImageMetaTest extends TestCase
 {
     public function testTheImageUrlIsStatedOnItsOwnWhenNoMediaAnsweredForIt(): void

@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Form\BlockType;
 use PHPUnit\Framework\TestCase;
 
-// The crossfade's keyframes cannot read the slide count, so every turn is a hand-written rule: raising the form's cap without writing them leaves the extra images colliding with an earlier slide's timing
+// Crossfade keyframes cannot read the slide count, so raising the form cap without writing new ones makes extra images collide with earlier timing
 class HeroSlideshowTimingTest extends TestCase
 {
     /**
@@ -93,11 +93,8 @@ class HeroSlideshowTimingTest extends TestCase
         }
     }
 
-    /**
-     * The offsets at which one slide is fully opaque, read from its own keyframes.
-     *
-     * @return array<int, float>
-     */
+    // The offsets at which one slide is fully opaque, read from its own keyframes.
+    /** @return array<int, float> */
     private function opaqueOffsets(string $css, int $count): array
     {
         $matched = preg_match(sprintf('/@keyframeshero-slide-fade-%d\{(.+?)\}\}/', $count), $css, $keyframes);

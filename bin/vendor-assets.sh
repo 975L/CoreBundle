@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-
-# Les bibliothèques tierces que UiBundle sert lui-même (Leaflet, MapLibre, vanilla-cookieconsent, canvas-confetti) : elles ne passent par aucun gestionnaire de paquets, donc rien ne dit tout seul qu'une version est sortie. Ce script le demande, et rapatrie celle qu'on lui nomme.
-# Il n'a pas sa place dans un commit : il sort sur le réseau. Le bon moment est celui où les dépendances sont déjà montées (ComposerUpdate.sh). La cohérence entre le manifeste et les fichiers livrés, elle, est vérifiée hors-ligne par VendorAssetsTest, donc à chaque commit.
+# (c) 2026: 975L <contact@975l.com>
+# (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
 #
-#   bin/vendor-assets.sh              → liste les versions livrées et celles publiées
-#   bin/vendor-assets.sh leaflet 1.9.5 → rapatrie cette version et met le manifeste à jour
+# This source file is subject to the MIT license that is bundled
+# with this source code in the file LICENSE.
+
+# Lists or updates the third-party libraries UiBundle serves, which no package manager tracks
+# Run with the dependency updates as it needs the network, VendorAssetsTest checking the manifest offline
+#
+#   bin/vendor-assets.sh               lists the shipped and published versions
+#   bin/vendor-assets.sh leaflet 1.9.5 fetches that version and updates the manifest
 
 set -euo pipefail
 
@@ -16,7 +21,7 @@ if [ ! -f "$MANIFEST" ]; then
     exit 1
 fi
 
-# La dernière version publiée sur npm, sans dépendre de npm lui-même : le registre répond en JSON à une simple requête
+# Latest version published on npm, read from the registry without npm itself
 published() {
     curl -sS -f "https://registry.npmjs.org/$1/latest" | php -r 'echo json_decode(stream_get_contents(STDIN), true)["version"] ?? "?";'
 }
@@ -43,7 +48,7 @@ check() {
 update() {
     local name="$1" version="$2"
 
-    # Les chemins et les urls sortent du manifeste, jamais d'une liste tenue ici : c'est le manifeste qui fait foi (voir VendorAssetsTest)
+    # Paths and urls come from the manifest, never from a list held here
     php -r '
         $manifest = json_decode(file_get_contents($argv[1]), true);
         foreach ($manifest as $library) {
@@ -59,13 +64,12 @@ update() {
         exit(1);
     ' "$MANIFEST" "$name" "$version" | while read -r path url; do
         echo "→ $path"
-        # Le dossier peut ne pas exister encore : une feuille vendorisée amène ses propres images dans un sous-dossier que curl ne crée pas
+        # The folder may not exist yet, curl not creating it
         mkdir -p "$(dirname "$ROOT/UiBundle/$path")"
         curl -sS -f -o "$ROOT/UiBundle/$path" "$url"
     done
 
-    # Le numéro n'est bougé qu'une fois les fichiers effectivement rapatriés : l'inverse laisserait le manifeste annoncer une version que le bundle ne sert pas, ce que le test refuse
-    # L'empreinte est recalculée dans la foulée, pour les bibliothèques dont l'amont n'imprime aucune version fiable (voir VendorAssetsTest) : la laisser derrière rendrait la suite rouge sans que rien ne sache la réparer
+    # Updates the version, and the checksum of libraries printing none, only once the files are fetched
     php -r '
         $manifest = json_decode(file_get_contents($argv[1]), true);
         foreach ($manifest as &$library) {

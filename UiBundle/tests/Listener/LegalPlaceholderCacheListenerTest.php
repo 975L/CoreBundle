@@ -106,7 +106,7 @@ class LegalPlaceholderCacheListenerTest extends TestCase
         $listener->postFlush(new PostFlushEventArgs($this->entityManager()));
     }
 
-    // The bug this was written for: a model branching on a setting it never prints depends on it just as much, and "site-has-accounts" turned off left the account sections standing on an already rendered page
+    // Regression: a setting a model only branches on matters too; "site-has-accounts" off left account sections on a rendered page
     #[TestWith(['site-has-accounts'])]
     #[TestWith(['site-url'])]
     public function testASettingTheModelsOnlyBranchOnAlsoInvalidates(string $slug): void

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use c975L\UiBundle\Model\SocialContent;
 
-// Implement to hand SocialBundle's scheduled publication the contents to post on the site's networks - a photo, a story, a product. Declared here rather than in SocialBundle so the bundle owning the content implements it without requiring SocialBundle, the one publishing it keeping track of what went out where (auto-discovered by interface, no tag needed)
+// Implement to give SocialBundle contents to post, without the content bundle requiring it (auto-discovered)
 interface SocialContentSourceInterface
 {
     // Stored beside each posted id ("gallery_media"), so two sources can hand out the same numeric id without one blocking the other

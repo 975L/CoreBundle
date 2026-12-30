@@ -182,7 +182,7 @@ class VichPdfThumbnailListenerTest extends TestCase
         $this->assertFileDoesNotExist($this->projectDir . '/public/doc.webp');
     }
 
-    // A document reserved to members has already left public/ when this runs (VichImageResizeListener goes first): its thumbnail is made next to it, never under public/ where its first page would be readable by anyone. The imported thumbnail stands for the generation, with no Ghostscript needed
+    // Members-only documents leave public/ first, so thumbnails are made beside them; an imported one stands in, needing no Ghostscript
     public function testOnPostUploadKeepsTheThumbnailOfADocumentReservedToMembersNextToIt(): void
     {
         mkdir($this->projectDir . '/private', 0777, true);

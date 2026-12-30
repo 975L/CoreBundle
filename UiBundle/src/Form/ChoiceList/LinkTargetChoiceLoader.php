@@ -14,7 +14,7 @@ use Symfony\Component\Form\ChoiceList\ArrayChoiceList;
 use Symfony\Component\Form\ChoiceList\ChoiceListInterface;
 use Symfony\Component\Form\ChoiceList\Loader\ChoiceLoaderInterface;
 
-// The pages and sections a link field lists, plus whatever address it holds or is given that none of them is ("/shop", "https://…"): a link is never refused for not being in the list, and an address typed by hand shows under its own words when the field comes back
+// Lists pages and sections plus any current or typed address, which is never refused and shows as typed
 class LinkTargetChoiceLoader implements ChoiceLoaderInterface
 {
     /** @var list<string> */

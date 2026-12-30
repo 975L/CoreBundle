@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
-// Priority 200: below ValidateRequestListener (256), which is what reports a malformed forwarded header cleanly, and above SessionListener (128) so a refused request is answered before a session exists. That ordering is the whole point - a session costs a second database connection, on top of Doctrine's, and the burst this guards against is precisely the one that runs the connection budget out
+// Priority 200, before SessionListener, so refused requests open no session nor extra database connection
 #[AsEventListener(event: 'kernel.request', method: 'onKernelRequest', priority: 200)]
 class RateLimitListener
 {

@@ -97,7 +97,7 @@ class SliderTypeTest extends TestCase
         $this->assertMatchesRegularExpression('/^slider-[0-9a-f]{8}$/', $data['id']);
     }
 
-    // Documents the actual current defaults applied to a brand new slider (no "id" set at all) - note "duration" defaults to 0 (autoplay disabled, see assets/js/slider.js), not the 5000ms the field used to default to via its "data" option before this was moved into PRE_SET_DATA
+    // Documents actual new slider defaults: "duration" is 0 (autoplay off, see slider.js), not the former 5000ms
     public function testPreSetDataDefaultsForABrandNewSlider(): void
     {
         $data = $this->firePreSetData([]);

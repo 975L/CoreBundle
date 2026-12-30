@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Fetches the kind-specific "data" sub-form and injects it next to a block's kind <select>. Shared by the normal kind-change flow below and by block-duplicate.js, which posts the source block's current field values so the injected sub-form comes back pre-filled instead of empty.
+// Fetches the kind's "data" sub-form, shared by kind changes and block-duplicate.js, which posts values to pre-fill it
 export function loadBlockData(selectElement, kindUrl, kind, body) {
     const prefix   = selectElement.name.replace(/\[kind\]$/, '');
     const idPrefix = selectElement.id.replace(/_kind$/, '');
@@ -34,13 +34,13 @@ export function loadBlockData(selectElement, kindUrl, kind, body) {
     return fetch(`${kindUrl}?k=${encodeURIComponent(kind)}`, init)
         .then(r => r.text())
         .then(html => {
-            // Assigned raw on purpose: this is a Symfony-rendered form fragment coming from the bundle's own kind route, never a user-supplied string, and sanitizing it would strip the very inputs it exists to inject
+            // Raw on purpose: a Symfony fragment from the bundle's own route, and sanitizing would strip its inputs
             container.innerHTML = html
                 .replaceAll('_block_[', `${prefix}[`)
                 // Scoped to attribute-value/anchor starts (id="block_…", for="block_…", href="#block_…") rather than a blind replace, so it can't corrupt an unrelated class or text containing "block_".
                 .replace(/(["'#])block_/g, `$1${idPrefix}_`);
 
-            // The outer <form>'s enctype is fixed by Symfony at initial render, based on which fields existed server-side at that time. A newly picked kind can inject a file input here that didn't exist yet then, so the form would still submit as urlencoded and silently drop it.
+            // A kind may add a file input after the form's enctype was fixed, so it must be set or files are silently dropped
             if (container.querySelector('input[type="file"]')) {
                 const form = selectElement.closest('form');
                 if (form) form.enctype = 'multipart/form-data';
@@ -65,7 +65,7 @@ export function appendBlockField(params, name, el) {
     params.append(name, el.value);
 }
 
-// The values the kind-specific sub-form holds right now, so switching a kind can post them along and get the new sub-form back pre-filled on the fields both kinds share (a title, a text...) instead of blank - what the old kind alone declared is dropped server-side, the form being submitted there with validation off. Matched on the exact "<block>[data]" prefix rather than on the enclosing ".block-data-form": a container renders its slots' own data forms inside its own, and those belong to the slots, not to this block.
+// Current "data" values are posted on kind change to pre-fill shared fields, matched by "<block>[data]" prefix to skip slots
 function currentDataPayload(selectElement) {
     const prefix = `${selectElement.name.replace(/\[kind\]$/, '')}[data]`;
     const form = selectElement.closest('form');

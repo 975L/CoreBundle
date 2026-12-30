@@ -1,5 +1,11 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* CARDS */
-// The corner an editor picked (sass/_block-surface.scss), or the card's own token when they left it on "theme". A sass variable rather than eight hand-written var() calls: the header band has to curve on the very same value one pixel tighter, and the two drifting apart shows the card's background through as a white sliver along the top corners
+// Radius from the editor's pick (_block-surface.scss) or the card token; a sass variable so the header curves 1px tighter
 $radius: var(--block-radius, var(--radius-card));
 
 .cards {
@@ -23,7 +29,7 @@ $radius: var(--block-radius, var(--radius-card));
 .card {
     margin: 1em auto;
     width: var(--card-width);
-    // --card-width is read off the measure the *page* declares (sass/_tokens.scss), which says nothing about the box a given row sits in: a ".cards" nested in a "flex_columns" cell, in a panel or in a modal is narrower than that, and a card keeping its full width there would push its own row past the box. The width above is what a card asks for, this is what it never exceeds
+    // Caps --card-width to the box, since rows nested in flex_columns, panels or modals are narrower than the page measure
     max-width: 100%;
     // The accented card is outlined in its own hue, so the header band reads as the top of one colored object rather than as a patch sitting inside a grey box. An unaccented card keeps the neutral border
     border: 1px solid var(--card-accent, var(--input-border-color));
@@ -31,19 +37,17 @@ $radius: var(--block-radius, var(--radius-card));
     background-color: var(--card-background);
     display: flex;
     flex-direction: column;
-    // Positioning context for whatever a template places inside a card - a ribbon, a badge, an overlay.
-    // No "overflow: hidden" to go with it, so a card deliberately letting something spill out still can
+    // Positioning context for whatever a template places inside a card - a ribbon, a badge, an overlay. No "overflow: hidden" to go with it, so a card deliberately letting something spill out still can
     position: relative;
 }
 
-// A card is a flat panel until an editor asks for a shadow, so the step class is what declares one at all - a card left on "theme" carries no box-shadow declaration here, exactly as before the field existed.
-// Stated on the card *and* its own step class rather than as a "var(--block-shadow, none)" on ".card": a card carrying SiteBundle's ".box-shadow" utility from its classes field has to keep that shadow, and both sheets are contributed at the same priority - a single-class rule here would win or lose on concatenation order
+// Only the step class declares a shadow, so "theme" cards keep a ".box-shadow" utility whatever the concatenation order
 .card:is(.block-shadow-none, .block-shadow-small, .block-shadow-medium, .block-shadow-large) {
-    // The fallback is unreachable - each of the four classes above declares the token - and stated anyway: it is the card's own default, so the rule still says what a card looks like without reading another file
+    // Unreachable fallback, as all four classes declare the token, stated to show the card's default
     box-shadow: var(--block-shadow, none);
 }
 
-// The twelve hues BlockAccentChoiceType offers, each pointing --card-accent at its own token (see sass/_tokens.scss) and painting nothing itself, so a thirteenth hue is one line and a site retunes one from its theme.css without the stored color name changing. Written out rather than looped: an interpolated var(--block-accent-#{$hue}) reads as no token to anything grepping these sources, TokenDefaultsTest included. The eight below are dark enough for white text, stated rather than left to ".card-header"'s fallback - the ink read off --primary, dark on a pale primary - and as fixed values, not var(--white), which dark mode swaps for a near-black while the hue stays put
+// Twelve accent hues set --card-accent from their tokens, written out for TokenDefaultsTest; the eight dark ones fix white text
 .card--accent-red {
     --card-accent: var(--block-accent-red);
     --card-accent-color: #fff;
@@ -85,7 +89,7 @@ $radius: var(--block-radius, var(--radius-card));
     --card-accent-invert: 1;
 }
 
-// The four light enough that white text would fall under the 4.5:1 WCAG AA asks of the header's title - yellow worst at 2.2:1 - so they carry dark text and stop the icon's inversion with it. Fixed values, not var(--black), which dark mode swaps for a near-white (SiteBundle's sass/_theme-dark.scss) while the hue, a plain hex, stays put
+// The four light hues take dark text (white fails WCAG AA 4.5:1) and drop icon inversion, with fixed values unaffected by dark mode
 .card--accent-orange {
     --card-accent: var(--block-accent-orange);
     --card-accent-color: #000;
@@ -107,19 +111,17 @@ $radius: var(--block-radius, var(--radius-card));
     --card-accent-invert: 0;
 }
 
-// ".cards" already spaces its children with "gap" - a card's own margin would stack on top of it.
-// Descendant, not the child combinator: a block is rendered inside wrappers that are "display: contents" (".block-animation" for its entrance effect, ".block-editable" for the editor's overlay), which leaves the card the flex item of the row while making it a grandchild in the DOM - and a combinator reading the DOM misses exactly the cards carrying an animation
+// Resets card margins inside ".cards" gap, by descendant selector since "display: contents" wrappers make cards grandchildren
 .cards .card {
     margin: 0;
 }
 
-// What a row holds that is not a card - a book's thumbnail, a serie's - carries a ".width-*" utility, and those center themselves with "margin: 0 auto". An auto margin on a flex item eats the line's free space before "justify-content" is ever consulted, so full rows have nothing to absorb and look right while the last, incomplete one drifts to the middle of a row said to be flushed start.
-// ":not()" rather than a bare "*", for the specificity: ".width-150" weighs one class and is declared later in the sheet (sass/_sizes.scss), where the argument of ":not()" counts and puts this selector ahead. A card is left out, its own reset above being what a test locks, and a flip card too, whose "margin-inline: auto" is what centers it and which drops only its block margin in a row (see sass/_flip-card.scss)
+// Resets auto margins of ".width-*" items so incomplete rows stay flush start; ":not()" adds specificity, cards and flip cards excluded
 .cards > :not(.card, .flip-card) {
     margin: 0;
 }
 
-// A card given the site's own classes sits in a wrapper of its own (see BlockExtension::wrapInCssClasses), which is the item the row stretches: the card inside follows it, so a row of cards keeps one height whatever each one holds
+// A card with site classes sits in a wrapper (BlockExtension::wrapInCssClasses), so the card fills it to keep row heights equal
 .cards > :not(.card, .flip-card):has(> .card) {
     display: flex;
 }
@@ -128,26 +130,26 @@ $radius: var(--block-radius, var(--radius-card));
     flex: 1 1 auto;
 }
 
-// The band takes the card's own accent, so a card marked "red" is not headed with a --primary blue. The fallback is what an unaccented card has always shown - and what the ".card-header" the management accordion reuses outside any card shows, --card-accent being set by the twelve classes above and by nothing else
+// The band takes the card accent, falling back to --primary for unaccented cards and the management accordion's ".card-header"
 .card-header,
 h2.card-header {
-    // Family, size and alignment stated, not inherited: the band holds an <h2> on a card and a <div> on an accordion, and the theme's own h1-h6 rule would center the first while the second stayed flush left - and size it as a page heading, which on a card is out of all proportion. The size is the card title's own, whatever the "level" prop picks for the heading's rank, semantics and scale being two different questions
+    // Font family, size and alignment stated, as theme h1-h6 rules would otherwise center or oversize the <h2> band title
     font-family: var(--font-family-title);
     font-size: var(--card-title-size);
     text-align: start;
     background-color: var(--card-accent, var(--primary));
-    // An unaccented band is a --primary fill, so its ink is the one a primary button's label reads (--button-color, derived from that very color by ThemeVariablesCssListener and swapped with it in dark mode): a stated white disappeared on a pale primary. Never var(--white), which dark mode swaps with --black whatever the fill. The twelve hues state their own ink through --card-accent-color
+    // Unaccented band ink follows the primary button's --button-color, never white, which vanishes on a pale primary
     color: var(--card-accent-color, var(--button-color));
-    // Same hue as the band above it, so the separator disappears into it - a grey line under an accented band would cut the card's own outline in two. It stays visible on an unaccented card, where the band is --primary and the outline is the neutral border it has always been
+    // Separator takes the band hue so it does not cut the outline, staying neutral on unaccented cards
     border-bottom: 1px solid var(--card-accent, var(--input-border-color));
     padding: 0.5em 1em;
     margin: 0;
     width: 100%;
-    // One pixel under the card's *outer* radius: the band sits inside the card's 1px border, where the curve is that much tighter. Matching the outer value instead rounds the band more than the corner containing it, and the card's own background shows through as a white sliver
+    // Radius 1px under the card's outer one, as the band sits inside the border, else background shows as a white sliver
     border-radius: calc(#{$radius} - 1px) calc(#{$radius} - 1px) 0 0;
 }
 
-// A band carrying a second mention lays the two on one line, the title at the start and the mention at the end. Only then: a band with nothing beside its title is the plain block it has always been, and "flex" would change how a long title wraps in it
+// Flex layout only when the band has a second mention, as flex would change how a lone long title wraps
 .card-header:has(.card-header__aside) {
     display: flex;
     align-items: baseline;
@@ -167,7 +169,7 @@ h2.card-header {
     opacity: var(--card-header-aside-opacity);
 }
 
-// An icon is an <img> painting its SVG's own black fill rather than the header's color, so it is treated here for every card, whichever template built it (see the ".white" utility in _images.scss). "brightness(0)" flattens it to black and the inversion turns it white, so each hue switches the icon with its title through --card-accent-invert, and an unaccented band follows a primary button's icon through --button-icon-invert
+// Icons are <img> ignoring header color, so "brightness(0)" plus inversion per --card-accent-invert or --button-icon-invert
 .card-header .icon {
     filter: brightness(0) invert(var(--card-accent-invert, var(--button-icon-invert, 1)));
 }
@@ -191,14 +193,13 @@ h2.card-header {
     flex: 1;
 }
 
-// A card's tail - the text and the button the "card"/"collection" adapters wrap in ".card-data" - is pinned to the bottom of the body, so a row of cards holding images of unequal heights and texts of unequal lengths still lines every button up on one line. ".cards" already stretches the cards themselves to a common height; this is what stretches the *body* the pinning needs to have room in.
-// ":has()" keeps it to the bodies those two adapters build: a card whose body is free content stays in plain block flow, where adjacent margins still collapse
+// Pins the card tail to the body bottom so buttons align across a row, ":has()" limiting it to "card"/"collection" bodies
 .card-body:has(> .card-data) {
     display: flex;
     flex-direction: column;
 }
 
-// Padding, not margin: "margin-top" is what does the pinning now, and the 1em separating the tail from whatever precedes it has to survive on a card tall enough that there is no free space left to absorb
+// Padding, not margin, since margin-top does the pinning and the 1em gap must survive on a full-height card
 .card-data {
     margin-top: auto;
     padding-top: 1em;
@@ -221,11 +222,11 @@ h2.card-header {
     font-size: calc(12.5px * var(--font-size-eyebrow-scale, 1));
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    // A fallback, not a token declared on :root: a custom property citing another resolves where it is declared, so once and for all with the page's ink - a scope switching --text, a card of one side dropped on another's page, would have no hold on it. Written as a fallback, --text is substituted on the card itself
+    // --text as a fallback, not a :root token, so it resolves on the card and follows scopes that switch it
     color: var(--card-eyebrow-color, var(--text));
 }
 
-// A grid, not a wrapping flex row: a flow breaks on each pair's rendered width, so neighbouring cards broke 3+2 and 4+1 on values of similar length, where two fixed columns break every card at the same place. "minmax(0, 1fr)" and not "1fr", a grid column's minimum being its content, which a long value would widen at the other column's expense
+// Fixed two-column grid so cards break alike; "minmax(0, 1fr)" stops long values widening one column
 .card-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -256,7 +257,7 @@ h2.card-header {
     gap: 0.4em;
 }
 
-// The two figures of one line meet in the middle, the left one flushed right and the right one left at the inner edge: both flushed left, they opened a gap on the right that nothing filled and the line read off-center under an otherwise centered card. The column is written on the cell by the component, CSS having no way to tell which one a cell falls in
+// The two figures meet in the middle, left one flush right; the component sets the column class on the cell
 .card-stats-item--end {
     justify-content: end;
 }
@@ -273,7 +274,7 @@ h2.card-header {
     object-fit: cover;
 }
 
-// A reduced card: the same card, at the width of a thumbnail. For what a set of cards shows in the background - an accessory beside its bearer, a part beside the whole - where the full width would have every item read as a subject of its own
+// Reduced card at thumbnail width, for background items such as an accessory beside its bearer
 .card--compact {
     width: var(--card-width-compact);
 }
@@ -284,7 +285,7 @@ h2.card-header {
     font-size: var(--card-title-size-compact);
 }
 
-// An enlarged card: the same card, at half a row rather than a third. For the two-way choice a page puts to its visitor - one door against another, an offer against its alternative - where three to the row reads as a list and not as a decision
+// Enlarged card at half a row, for two-way choices such as an offer against its alternative
 .card--big {
     width: var(--card-width-big);
 }
@@ -297,14 +298,13 @@ h2.card-header {
 
 /* PORTRAIT CARD */
 
-// A card standing for someone rather than for a subject: the picture opens it, the name comes under it and everything is centered under both, where a plain card is headed with its title in a colored band. The band is the only thing it drops - the row, the outline, the shadow and the twelve accents are the card's own (see templates/blocks/CollectionItem.html.twig, which is the one place that writes this markup)
+// Portrait card for a person: picture, then centered name, without the colored band (see CollectionItem.html.twig)
 .card--portrait {
     width: var(--card-width-portrait);
     text-align: center;
 }
 
-// The name, read where the band's title would have been: the same size, painted in the card's accent rather than on it - a hue filling a whole band above a face would be read before the face
-// The fallback is --primary-ink and not --primary: the name is read as ink here where a band paints it as a fill, and dark mode lightens the one and leaves the other its hue (see PrimaryInkRoleTest)
+// Name in accent ink where the band title was, falling back to --primary-ink, lightened in dark mode (see PrimaryInkRoleTest)
 .card--portrait .card-title {
     font-family: var(--font-family-title);
     font-size: var(--card-title-size);
@@ -312,7 +312,7 @@ h2.card-header {
     margin: 0.5em 0;
 }
 
-// The name as a link: the theme's "*" and "a:hover" match the anchor directly and beat inheritance, so the accent painted just above would not reach it - the very couple the banded card carries higher up
+// The theme's "*" and "a:hover" beat inheritance, so the accent is restated on the name link
 .card--portrait .card-title a,
 .card--portrait .card-title a:visited {
     color: inherit;
@@ -333,14 +333,14 @@ h2.card-header {
 
 /* PRICING CARD */
 
-// One offer among several a page sets side by side - a plan, a pack of credits: its name and its price read first, centered, then what it includes and the button taking it. The width is the caller's, three plans or four packs to a row
+// Offer card (plan, credit pack): centered name and price, contents and button; width set by the caller
 .card--pricing {
     text-align: center;
     // Read by PaymentBundle's ".price": only a price inside an offer grows, every other price on the site keeping its size
     --price-size: var(--card-pricing-price-size, 2.25rem);
 }
 
-// The name where the band was, as the portrait card has it: in the card's accent ink rather than on a fill, so the price is the one thing that stands out. The Card component's heading and a hand-written ".card-title" read the same
+// Name in accent ink rather than a fill so the price stands out, for the Card heading and hand-written ".card-title"
 .card--pricing .card-header,
 .card--pricing h2.card-header {
     background-color: transparent;

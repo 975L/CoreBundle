@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Block;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 
-// Builds an EasyAdmin edit URL for a Block's owner, optionally jumping straight to that block's own row - what every bundle attaching blocks to an entity (see HasBlocksInterface) needs to point back at them. Static and stateless rather than the trait this used to be in SiteBundle: a trait shared across bundles is only ever analysed against the users living in the same package
+// EasyAdmin edit URL for a Block's owner jumping to its row, static so it can be shared across bundles
 class BlockFocusUrl
 {
     // $extra carries the query parameters the owning bundle adds to its edit screen - the language a page is being read in, say, which only that bundle names

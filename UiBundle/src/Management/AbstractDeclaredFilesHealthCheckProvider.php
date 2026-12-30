@@ -15,11 +15,7 @@ use c975L\ConfigBundle\Management\HealthCheckExhaustiveInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Checks that every file a bundle's rows name is actually on the server, one row per file. What it exists for is that a missing one says nothing anywhere: the database still declares it, the admin screens still list it, and only whoever loads the page it belongs to sees the hole - a watermark signature that never got deployed had every photo of a gallery signed with the other one for two days, silently (see ImageWatermarker::prepare, which falls back rather than refusing to sign).
-//
-// Read off the disk rather than over http, like SvgFontsHealthCheckProvider: these are this site's own files under public/, and one that is there but unreachable is a server's business, not a database's.
-//
-// One subclass per bundle, each naming its own rows (see MediaFilesHealthCheckProvider): the check is the same everywhere, only what declares a file changes.
+// Checks on disk that each declared file exists, a missing one being otherwise silent; one subclass per bundle
 abstract class AbstractDeclaredFilesHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // Where a declared file hangs off by default - a row saying otherwise names a directory of its own (e.g. ShopBundle's digital items, which VichImageResizeListener moves out of public/ once uploaded)
@@ -32,7 +28,7 @@ abstract class AbstractDeclaredFilesHealthCheckProvider implements HealthCheckEx
     ) {
     }
 
-    // One entry per file the bundle's rows declare, an entity holding two of them (an image and a video, say) yielding two: "label" names the row on the dashboard, "editUrl" the admin screen the file is re-uploaded from, and "directory" the project-relative root the filename hangs off, for a row whose file does not live under public/
+    // One entry per declared file: "label" on the dashboard, "editUrl" to upload it again, "directory" when not under public/
     /**
      * @return iterable<array{filename: string, label: string, editUrl: ?string, directory?: string}>
      */
@@ -51,11 +47,11 @@ abstract class AbstractDeclaredFilesHealthCheckProvider implements HealthCheckEx
                 continue;
             }
 
-            // The OK row is what lets a re-uploaded file go back to green where its filename is stable (the seven singleton roles), and the exhaustive purge is what retires the old url everywhere else - re-uploading names the file anew (see UiMediaNamer), so the green row lands on a url of its own rather than replacing the red one (see HealthCheckExhaustiveInterface)
+            // OK rows turn re-uploads green on stable names, the exhaustive purge retiring old urls elsewhere
             $found = is_file($this->projectDir . '/' . ($file['directory'] ?? self::PUBLIC_DIRECTORY) . '/' . $filename);
 
             $rows[] = [
-                // The row's identity, kept as the public url even for a file served through a controller (see VichPrivateFileInterface): what makes it unique is the filename, and an exhaustive purge retires a row by that same value - a private file simply has no address of its own to show instead
+                // Row identity stays the public url even for private files, as the purge retires rows by that value
                 'url' => $siteUrl . '/' . $filename,
                 'label' => '' === $file['label'] ? $filename : $file['label'],
                 'status' => $found ? HealthCheckResult::STATUS_OK : HealthCheckResult::STATUS_ERROR,

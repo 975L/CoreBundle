@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* PAGINATION */
 .pagination {
     display: flex;
@@ -15,7 +21,7 @@
     padding: 0.5em 1em;
 }
 
-// The page in hand is a --primary chip, so its number takes a primary button's ink (--button-color, derived from that color and swapped with it in dark mode): a stated white disappeared on a pale primary, and var(--white) is swapped with --black by dark mode whatever the fill
+// Current page chip uses --button-color ink, as white vanished on pale primaries and dark mode swaps var(--white)
 .current {
     background-color: var(--primary);
     color: var(--button-color);

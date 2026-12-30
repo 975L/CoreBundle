@@ -17,9 +17,7 @@ use c975L\UiBundle\Entity\FormOutput;
 use c975L\UiBundle\Repository\FormRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Imports a "site_form" content export (see FormExportProvider/ContentExporter) - matched by name, the column the table already keeps unique and the one a "form" block stores to point at its Form, so dev and prod ids never have to line up.
-// The fields and the outputs are both matched by name, the column each of the two tables keeps unique per Form and the one every expression reads them by, so a relabelled or reordered row travels without being rebuilt - and so an import replayed on a database that already holds the Form does not delete and re-insert the same name in one flush, which Doctrine orders INSERT first and the unique index refuses. A field the payload does not carry is removed unless it is restricted - a field its own bundle seeded and the application reads by name (a contact form's e-mail) must not be taken out from under the site by an export that predates it - while an output has no such flag, nothing but the admin ever writing one.
-// "restricted" itself, at both levels, is applied only when this import CREATES the row: a row that already exists keeps whatever its own environment marked it, so a dev database can never unmark what production's seeder maintains (FormSeeder::backfillForm only ever brings a still-restricted row up to date, so a Form unmarked here would be orphaned from it for good). Carrying it at all is what lets a Form created by this import be marked the way its own bundle would have marked it
+// Imports "site_form" by name; unrestricted missing fields are removed and "restricted" is set only on new rows
 class FormImportProvider implements ImportProviderInterface
 {
     public const KIND = 'site_form';
@@ -130,7 +128,7 @@ class FormImportProvider implements ImportProviderInterface
         }
     }
 
-    // Updated in place when it is already there, so a relabelled or reordered field travels without the row it belongs to being rebuilt - and so a restricted field keeps the flag its own environment set on it while its editable side follows the export
+    // Updates an existing row in place, keeping its own restricted flag while editable values follow the export
     private function writeField(Form $form, ?FormField $existing, string $name, array $data): void
     {
         $field = $existing ?? new FormField()->setName($name);

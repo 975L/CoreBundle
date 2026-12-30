@@ -15,7 +15,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// One entry of ContactDetailsType's "hours" collection - one row per time range, not per day, a business closing for lunch needing two ranges over the same days ("Mo-Fr 9:00-12:00" then "Mo-Fr 14:00-18:00"). A day no row names is closed.
+// One time range per row, so a lunch break needs two rows over the same days; unnamed days are closed
 class ContactHoursType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

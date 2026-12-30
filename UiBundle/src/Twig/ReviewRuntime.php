@@ -38,13 +38,8 @@ class ReviewRuntime implements RuntimeExtensionInterface
     ) {
     }
 
-    /**
-     * The published reviews of one thing, as the very CollectionItem the review wall draws its own cards from - so a book's reviews and the site's look alike without a second card to keep in step.
-     *
-     * Empty on a site that collects no reviews, rather than absent: a template asking for them then draws nothing at all, where a missing function would break the page it was added to.
-     *
-     * @return CollectionItem[]
-     */
+    // Published reviews of one thing as CollectionItems, like the review wall; empty rather than absent without reviews, so templates do not break
+    /** @return CollectionItem[] */
     public function reviews(string $ownerType, int $ownerId, ?int $limit = null): array
     {
         if (!$this->reviewService->isEnabled()) {
@@ -63,13 +58,7 @@ class ReviewRuntime implements RuntimeExtensionInterface
         return $this->reviewService->isEnabled();
     }
 
-    /**
-     * The whole reviews section of one listed thing, rendered once and kept - the same cache the blocks of the page around it are held in, tagged so that publishing a review empties it (see ReviewCacheInvalidationListener).
-     *
-     * Nothing in it is per-visitor: the published reviews, and a fold whose form is fetched separately and never printed here (see components/Review/List.html.twig). What used to be a query on every single display of every sheet is now one query per change.
-     *
-     * Rendered outside any http request - a console command, a messenger worker - it is rendered and not stored, the locale of that render being nobody's: the same reading as the blocks' own cache (see BlockExtension).
-     */
+    // Renders one item's reviews section once, cached and tagged so publishing clears it, nothing per-visitor; outside an http request it is not stored
     public function section(string $ownerType, int $ownerId): Markup
     {
         if (!$this->reviewService->isEnabled()) {
@@ -85,7 +74,7 @@ class ReviewRuntime implements RuntimeExtensionInterface
             sprintf('ui_reviews_section_%s_%d_%s', $ownerType, $ownerId, $request->getLocale()),
             function (ItemInterface $item) use ($ownerType, $ownerId): string {
                 $item->expiresAfter(null);
-                // The tag the listener empties on every review written, imported or moderated - the section of one sheet is rebuilt on the next display and no sooner - plus the one the "empty the blocks cache" tile and a deployment clear
+                // Tag cleared on every review write, import or moderation, plus the one the "empty the blocks cache" tile and deployments clear
                 $item->tag([ReviewCollectionSourceProvider::CACHE_TAG, BlockCacheInvalidator::CACHE_TAG_ALL]);
 
                 return $this->render($ownerType, $ownerId);

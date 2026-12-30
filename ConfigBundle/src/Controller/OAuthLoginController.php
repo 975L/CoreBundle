@@ -26,7 +26,7 @@ use Symfony\Component\Routing\Exception\RouteNotFoundException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// "Sign in with Google" or Apple and where it comes back to, one pair of routes for every provider OAuthLoginProviderRegistry holds. No custom authenticator: the account is logged in programmatically through Security::login(), which runs the firewall's own user checker on the way.
+// Google or Apple sign-in routes for every registry provider, via Security::login() and its user checker
 class OAuthLoginController extends AbstractController
 {
     private const string SESSION_STATE_PREFIX = 'config_oauth_state_';
@@ -60,7 +60,7 @@ class OAuthLoginController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        // Where the visitor was when they clicked, so they come back to it rather than to the home page - the order they just paid for, or the page connecting the site's app. Held in the session and never carried through the provider, which would take a tampered value straight to the callback
+        // Return page kept in session, never through the provider where it could be tampered with
         $redirect = $this->relativePath($request->query->get('redirect'));
         if ($this->getUser()) {
             return $this->redirect($redirect ?? $this->afterLoginUrl());
@@ -187,7 +187,7 @@ class OAuthLoginController extends AbstractController
         $response = $security->login($resolution->user, 'form_login');
         $request->getSession()->set(self::SESSION_OAUTH_LOGIN, $oauthProvider->getName());
 
-        // Where they clicked from wins over the firewall's own target path, which is where a form login would have gone. Read back through the same check as on the way in: a session can be written to by anything else running in the same app
+        // The click origin beats the firewall target path, rechecked since the session can be written by others
         if (is_string($redirect) && null !== $this->relativePath($redirect)) {
             return $this->redirect($redirect);
         }
@@ -196,7 +196,7 @@ class OAuthLoginController extends AbstractController
         return $response ?? $this->redirect($this->afterLoginUrl());
     }
 
-    // Apple posts its answer from its own site, which brings no session cookie along (SameSite=Lax): it's sent straight on to this same address as a GET, a top-level navigation that carries the cookie and the state to check. Nothing here may touch the session, which would start a new one over the visitor's own
+    // Apple's POST lacks the SameSite=Lax cookie, so it is redirected to GET without touching the session
     #[Route('/connect/{provider}/check', name: 'config_oauth_check_posted', methods: ['POST'])]
     public function checkPosted(Request $request, string $provider): Response
     {
@@ -213,7 +213,7 @@ class OAuthLoginController extends AbstractController
         return $this->generateUrl('config_oauth_check', ['provider' => $provider], UrlGeneratorInterface::ABSOLUTE_URL);
     }
 
-    // A path on this site and nothing else, or null, what is off it dropped rather than corrected: "//example.com" and "https://example.com" are what a browser follows off-site, some read a backslash as a slash, and one drops a tab or a line break out of a url, "/\t/example.com" reaching it as "//example.com"
+    // Local path or null, dropping "//example.com", backslashes and tab or newline tricks that browsers follow off-site
     private function relativePath(mixed $path): ?string
     {
         if (!is_string($path) || !str_starts_with($path, '/') || str_starts_with($path, '//')) {

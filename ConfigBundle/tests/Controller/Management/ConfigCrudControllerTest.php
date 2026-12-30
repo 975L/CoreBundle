@@ -251,7 +251,7 @@ class ConfigCrudControllerTest extends TestCase
 
     // --- index ------------------------------------------------------------------------------------------
 
-    // Without a "group" to scope to, index() renders the "pick a group" screen directly (bypassing EasyAdmin's own grid/parent::index()) - AbstractController::render() only needs a "twig" service in the container, so this is exercised without a real Twig environment or template file
+    // With no "group", index() renders the picker directly, needing only a "twig" service, so no real Twig is used
     public function testIndexRendersGroupsScreenWithCountsWhenNoGroupIsSelected(): void
     {
         $security = $this->createStub(Security::class);
@@ -659,7 +659,7 @@ class ConfigCrudControllerTest extends TestCase
         );
     }
 
-    // The reserved "_empty" slug scopes on the value instead of the group, and drops the sensitive toggle along the way: an empty secret has nothing to hide, and gathering every empty entry is the whole point of the view
+    // The reserved "_empty" slug filters on value and drops the sensitive toggle, as empty secrets hide nothing
     public function testCreateIndexQueryBuilderScopesToEmptyValuesAndIgnoresTheSensitiveToggle(): void
     {
         $security = $this->createStub(Security::class);
@@ -1113,7 +1113,7 @@ class ConfigCrudControllerTest extends TestCase
         $this->assertSame(Action::INDEX, $cancelAction->getCrudActionName());
     }
 
-    // The screen used to be unreachable for want of a menu entry, the dashboard being admin-only - it renders for an editor now, who has no business reading the site's own settings, so both actions state the bar rather than leave it open
+    // The screen now renders for editors, who must not read settings, so both actions state their required role
     public function testConfigureActionsStatesTheAdminBarOnIndexAndEdit(): void
     {
         $requestStack = new RequestStack([new Request()]);

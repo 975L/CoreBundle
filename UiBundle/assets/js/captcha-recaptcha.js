@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// Google reCAPTCHA v3's side of the captcha (see assets/js/captcha.js and Captcha/RecaptchaProvider): its api.js weighs ~765 KB and ~1.5 s of main thread, which is why the controller only asks for it on the first interaction with the form
+// reCAPTCHA v3 side: api.js (~765 KB, ~1.5 s main thread) is only requested on first form interaction
 export default {
     // Injects api.js, resolving once grecaptcha is usable
     load(siteKey) {

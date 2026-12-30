@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Registry;
 
 use c975L\UiBundle\Contract\InternalLinkLocalizerInterface;
 
-// Every bundle owning urls of its own gets to rewrite the ones it recognises, one after the other: SiteBundle its pages, and whichever bundle turns multilingual next its own screens. A site with none registered - one declaring a single language, above all - leaves every link exactly as it was stored
+// Each bundle rewrites the urls it recognises; with none registered links stay as stored
 class InternalLinkLocalizerRegistry
 {
     /** @var InternalLinkLocalizerInterface[] */

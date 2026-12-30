@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The two halves of the progress bar shown while a form posts files (see assets/js/upload-progress.js): what the form has to declare for the controller to arm itself, and what the controller has to be answered with once the batch is in. A service rather than a line of attributes copied into each form type - the three messages the bar states have no translator on the javascript side, and every bundle uploading anything needs the same ones
+// Attributes and messages for the upload progress bar, a service shared by every uploading bundle
 class UploadProgress
 {
     public function __construct(
@@ -41,7 +41,7 @@ class UploadProgress
         ]);
     }
 
-    // Where a controller would redirect after a submission: XMLHttpRequest follows a 302 itself, so the arrival page would be built - and its flash message read - inside a request nobody sees, leaving the screen that finally loads without the "medias added" it was meant to show. The url is handed over instead, for the bar to send the browser there
+    // Hands over the redirect url, as XHR would follow a 302 and consume the flash message unseen
     public function redirect(Request $request, string $url): Response
     {
         if ($request->isXmlHttpRequest()) {

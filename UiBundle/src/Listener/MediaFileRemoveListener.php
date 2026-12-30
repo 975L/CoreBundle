@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Contracts\Service\ResetInterface;
 use Vich\UploaderBundle\Mapping\PropertyMappingFactoryInterface;
 
-// Generic file cleanup for any bundle's media entity - each satellite bundle (Shop, Crowdfunding...) only needs its own Media hierarchy to implement VichMediaNamableInterface, no per-entity listener of its own. Only needed for what Vich cannot see - its own delete_on_remove/delete_on_update already clean up any file still under its original public mapping destination, which a private one is not, and know nothing of the -highres/-thumb siblings a multi-size image carries (see VichImageResizeListener::processMultiSizeDerivatives). Priority 100 on preUpdate runs this before Vich's own "clean" listener (priority 50, see VichUploaderExtension::registerListeners) has a chance to erase the old filename, so the mapping here still reads the file being replaced. The actual deletion is deferred to postFlush so a failed flush never removes a file its row still points at. #[AsDoctrineListener] only reads the class-level attribute (TARGET_CLASS) - Doctrine then calls whichever method matches each tagged event's name, hence one attribute per event here rather than per method.
+// File cleanup for what Vich can't see (private files, -highres/-thumb), before its clean listener, deleted at postFlush
 #[AsDoctrineListener(event: Events::preUpdate, priority: 100)]
 #[AsDoctrineListener(event: Events::preRemove)]
 #[AsDoctrineListener(event: Events::postFlush)]
@@ -79,7 +79,7 @@ class MediaFileRemoveListener implements ResetInterface
             return;
         }
 
-        // Reads the field actually configured as fileNameProperty on the entity's own mapping (e.g. "name" for VichMediaTrait users, "filename" for UiBundle's own Media/GalleryPhoto) instead of assuming a fixed getName()/getFilename() accessor, which differs per entity
+        // Reads the entity's configured fileNameProperty instead of assuming getName() or getFilename()
         $name = $this->propertyMappingFactory->fromField($entity, 'file')?->getFileName($entity);
         $this->queue(PrivateDirectory::resolve($entity) ?? self::PUBLIC_DIRECTORY, $name);
         if ($entity instanceof VichMultiSizeImageInterface) {
@@ -88,7 +88,7 @@ class MediaFileRemoveListener implements ResetInterface
         $this->queuePdfThumbnail(PrivateDirectory::resolve($entity) ?? self::PUBLIC_DIRECTORY, $name);
     }
 
-    // Where the file being replaced sits, which the entity alone may no longer say: a media whose "members only" box changes in the same submit as its upload already carries the new flag, while its old file is still where the old flag put it. The name is still the old file's at this priority, so isPdf() reads the file being replaced
+    // Locates the replaced file by the old flag, as "members only" may change in the same submit as the upload
     private function replacedFileDirectory(object $entity, PreUpdateEventArgs $args): ?string
     {
         if ($entity instanceof Media && $args->hasChangedField('membersOnly')) {
@@ -104,7 +104,7 @@ class MediaFileRemoveListener implements ResetInterface
             return;
         }
 
-        // A private file (a paid download, a media reserved to members) was moved out of public/ by VichImageResizeListener::moveFileToPrivate() or MediaMembersOnlyListener - it must be looked up there, not under public/
+        // Private files (paid or members only) were moved out of public/, so look there
         $this->pendingRemovals[] = $this->kernel->getProjectDir() . '/' . $directory . '/' . $name;
     }
 

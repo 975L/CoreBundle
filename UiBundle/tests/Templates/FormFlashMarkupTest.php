@@ -17,7 +17,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-// The form component renders the flash bag itself, for the standalone re-render a failed submission goes through - no site layout has consumed it there. Both rules below were once broken at the same spot
+// The form renders the flash bag for standalone re-renders after failure, where no layout consumed it; both rules once broke here
 class FormFlashMarkupTest extends TestCase
 {
     // FormController flashes "warning" when the rate limiter trips (see submit()), and the visitor is redirected: a type the component does not read makes that message silently disappear
@@ -43,7 +43,7 @@ class FormFlashMarkupTest extends TestCase
         $this->assertStringContainsString('&lt;script&gt;', $html);
     }
 
-    // The component only reads the bag for a visitor who can actually hold a flash, so a first-time anonymous visitor is never the reason a session starts - see FlashExtension, and CookieNonceGenerator for what that costs on every request
+    // Reads the flash bag only for visitors who can have one, so anonymous first visits never start a session
     public function testTheComponentReadsNoFlashWithoutASession(): void
     {
         $html = $this->render(['success' => ['Envoi reçu']], false);

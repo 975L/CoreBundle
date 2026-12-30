@@ -17,7 +17,7 @@ use c975L\UiBundle\Twig\BlockExtension;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-// Shows the built-in kinds no BlockFixtureProvider entry can express in a block showcase (see GalleryShowcaseRegistry): "flex_columns", "section_cards", "block_group" and "video_grid" hold their content in Block::$slots, a relation rather than the plain data array a fixture is, and "collection" pulls its items live from a CollectionSourceRegistry no showcase has. Rendered here instead with never-persisted blocks - the same pipeline a real block goes through, just fed in memory. Each one sets "kind", which suppresses the empty preview card the showcase would otherwise draw for it.
+// Renders slot-based and "collection" kinds for the showcase using unsaved blocks, setting "kind"
 class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
 {
     // The same shape CollectionRuntime::renderItems() builds from a source's own CollectionItem, so a preview item renders exactly as a real one
@@ -96,7 +96,7 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         return $this->blockExtension->renderBlock($group);
     }
 
-    // Two players under a section head, the grid only placing what its slots already are. Their source is the same wrapped placeholder "video_iframe" own fixture uses - empty when the app declares none, each player then showing the block's own consent placeholder with nothing behind it
+    // Two placeholder "video_iframe" players in a grid, empty with a consent placeholder when undeclared
     private function renderVideoGrid(): string
     {
         $grid = new Block()->setKind('video_grid')->setData([
@@ -158,7 +158,7 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         return ['' => $this->blockExtension->renderBlock($section)];
     }
 
-    // The four looks the "variant" field offers: the portfolio one borrowing PortfolioGrid's own grid and head (see Collection/Grid.html.twig), the compact one the same cards at a thumbnail's width and the portrait one a markup of its own, the picture over the name (see sass/_cards.scss)
+    // The four "variant" looks: default, portfolio grid, compact thumbnail cards and portrait
     private function collectionVariants(): array
     {
         return [
@@ -169,7 +169,7 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         ];
     }
 
-    // Rendered straight through the Grid component: the block's own template would call collection_render_items(), i.e. query a source that a showcase has no reason to have. The items themselves are real "collection_item" blocks all the same, so what the grid holds is what a real collection holds
+    // Renders the Grid component directly with real "collection_item" blocks, avoiding a source query
     private function renderCollection(?string $variant): string
     {
         $items = [];
@@ -198,7 +198,7 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         ]);
     }
 
-    // One entry under its own section head, the block's own markup: its template would call collection_render_entry(), i.e. query a source a showcase has no reason to have. A source drawing its items by a template of its own would show that template here instead - which is precisely what no showcase can fabricate
+    // Renders one entry's markup directly, as the block template would query a source the showcase lacks
     private function renderCollectionEntry(): string
     {
         $item = $this->blockExtension->renderBlock(
@@ -274,7 +274,7 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         ]);
     }
 
-    // Leading "/" so the src is a site-root path whatever page the showcase is rendered on, the registry holding web paths without one - same as BlockFixtureProvider's own video embed. Nothing declared, no image: the cards then show their text alone rather than a broken one
+    // Leading "/" so the path is site-root relative; no image declared means text-only cards
     private function placeholderImage(): string
     {
         $images = $this->placeholderMedia?->getImages() ?? [];

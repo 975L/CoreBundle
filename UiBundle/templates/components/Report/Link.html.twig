@@ -1,4 +1,4 @@
-{# The discreet "report a problem" fold under one thing, drawn by the "ui_report" Twig function only where the three levels allow it (see ReportPolicy). Its form is fetched once the fold opens, never printed with the page, as it carries a csrf token and a Set-Cookie (see ReportController); without javascript the summary is a plain link to that same url, which then answers with the whole page #}
+{# "ui_report" fold, drawn only if allowed (ReportPolicy), form fetched on open for csrf and cookie, link without JS #}
 {% trans_default_domain 'ui' %}
 <details class="report-fold"
          data-controller="ui-report-form"

@@ -23,18 +23,18 @@ use Symfony\Component\Validator\Constraints\Optional;
 
 use function Symfony\Component\Translation\t;
 
-// What a visitor fills to leave a review: the seeded "review" Form (see ReviewFormSeeder), its fields, honeypot and captcha drawn by FormSubmissionType, plus the score out of five this type adds. The lengths are checked here rather than on the entity: the same rows are also written by an import, where a platform's own idea of a valid review is the one that applies
+// Review form: the seeded "review" Form plus a score out of five, lengths checked here since imports follow their own rules
 class ReviewType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Optional on purpose: someone who wants to say something without scoring anything is still leaving a review, and forcing a number would make them invent one. Out of five and not on the site's ui-rating-scale: that setting is the ratings' own, and a review shown beside an imported one has to be read on the same scale as it (see Review::SCALE)
+        // Optional score so no one must invent one, out of five like imported reviews whatever ui-rating-scale says
         $builder->add('rating', ChoiceType::class, [
             'label' => t('label.review_form_rating', [], 'ui'),
             'choices' => array_combine(range(1, Review::SCALE), range(1, Review::SCALE)),
             'placeholder' => t('label.review_form_rating_none', [], 'ui'),
             'required' => false,
-            // Radios rather than a select, drawn as the very stars the published review will show (see form/review_rating_theme.html.twig): what is being asked for is a score out of five, and a drop-down list of five numbers says that less well than five stars do
+            // Radios drawn as the stars of the published review, clearer than a select of five numbers
             'expanded' => true,
             'block_prefix' => 'c975l_ui_review_rating',
             // Above the fields the administrator words, whatever they add

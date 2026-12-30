@@ -5,16 +5,15 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-// The read-only row (components/Progress/Rating.html.twig) and the one a visitor clicks (components/Rating/Rating.html.twig) share every class here: the second is the first with buttons in it, and a widget that changed shape once voted on would be its own surprise
+// Read-only row (Progress/Rating) and clickable one (Rating/Rating) share these classes so voting changes no shape
 
-// FontAwesome's solid glyphs, embedded as data URIs and used as *masks* rather than served as <img>: masked, the glyph is painted by "background-color", so it takes the theme's accent - an <img> paints the file's own fill and no CSS reaches it. The same paths also ship under public/icons, files to be served where these are shapes to be cut out of a color
+// FontAwesome glyphs as data URI masks so "background-color" paints them with the theme accent
 $star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath d='M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 340.1 113.2 483.9c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 340.1 542.7 225.9c8.6-8.5 11.6-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z'/%3E%3C/svg%3E");
 $heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z'/%3E%3C/svg%3E");
 $thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cg transform='translate(0,512) scale(1,-1)'%3E%3Cpath d='M313.4 479.1c26-5.2 42.9-30.5 37.7-56.5l-2.3-11.4c-5.3-26.7-15.1-52.1-28.8-75.2H464c26.5 0 48-21.5 48-48c0-18.5-10.5-34.6-25.9-42.6C497 236.6 504 223.1 504 208c0-23.4-16.8-42.9-38.9-47.1c4.4-7.3 6.9-15.8 6.9-24.9c0-21.3-13.9-39.4-33.1-45.6c.7-3.3 1.1-6.8 1.1-10.4c0-26.5-21.5-48-48-48H294.5c-19 0-37.5 5.6-53.3 16.1L202.7 73.8C176 91.6 160 121.6 160 153.7V192v48 24.9c0 29.2 13.3 56.7 36 75l7.4 5.9c26.5 21.2 44.6 51 51.2 84.2l2.3 11.4c5.2 26 30.5 42.9 56.5 37.7zM32 384H96c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32H32C14.3 96 0 110.3 0 128V352c0 17.7 14.3 32 32 32z'/%3E%3C/g%3E%3C/svg%3E");
 $face-smile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM164.1 325.5C182 346.2 212.6 368 256 368s74-21.8 91.9-42.5c5.8-6.7 15.9-7.4 22.6-1.6s7.4 15.9 1.6 22.6C349.8 372.1 311.1 400 256 400s-93.8-27.9-116.1-53.5c-5.8-6.7-5.1-16.8 1.6-22.6s16.8-5.1 22.6 1.6zM144.4 208a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm192-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z'/%3E%3C/svg%3E");
 
-// The color each glyph is read in, beside its shape: a star is golden, a heart red, a thumb blue - what those signs are painted in everywhere else, so a visitor has nothing to learn here. One accent for the four of them painted a heart and a star as the same mark twice
-// Written here and nowhere else: the color belongs to the sign, not to the site - a site wanting its own accent back on every glyph still has --rating-on, which wins over all of this
+// Each glyph has its conventional color (gold star, red heart, blue thumb), overridable for all by --rating-on
 $star-color: #f5b301;
 $icon-colors: (
     "star": $star-color,
@@ -32,8 +31,7 @@ $icons: (
 );
 
 .rating {
-    // The color of the row's own glyph, read from here by the three rules that light an icon up - the lit state, the hover preview and the focus ring - rather than each of them knowing which sign it is painting
-    // The star's, for a row carrying no modifier at all: that is the shape .rating-star falls back to, and what Progress:Rating renders
+    // The row's glyph color, read by lit, hover and focus rules; defaults to the star's
     --rating-icon-on: #{$star-color};
     display: flex;
     gap: 0.2em;
@@ -96,7 +94,7 @@ $icons: (
     outline-offset: 2px;
 }
 
-// Lights the icons up to the one under the pointer, the preview every scale of stars is expected to give. Written as one rule per position because a mask has no "previous siblings" selector - ten of them, the scale RatingService caps at. Left out where there is no pointer to preview with, a touch screen reporting a "hover" it never leaves
+// Hover preview lights icons up to the pointer, one rule per position up to ten, only with a pointer to hover
 @media (hover: hover) {
     @for $i from 1 through 10 {
         .rating-vote .rating:has(.rating-star:nth-child(#{$i}):hover) .rating-star:nth-child(-n + #{$i}) {
@@ -105,13 +103,13 @@ $icons: (
     }
 }
 
-// An icon is aimed at with a finger: where the primary pointer is coarse the row is drawn large enough to be tapped, a mouse making do with the type size. The token is restated on the widget itself, so the row read beside the tally grows with it
+// Coarse pointers get icons large enough to tap, the token set on the widget so the tally grows too
 @media (pointer: coarse) {
     .rating-vote {
         --rating-size: 2.2rem;
     }
 
-    // A compact row is read inside a catalog card, and a phone lays two of those side by side: at the size above, five icons measured 191px in a 174px card and the card clipped the outer two. Still larger than the 24px a finger is aimed with, small enough that the whole scale holds
+    // Compact rows are smaller so five icons fit a 174px phone card, still above the 24px finger target
     .rating-vote--compact {
         --rating-size: 1.6rem;
     }
@@ -130,7 +128,7 @@ $icons: (
     font-weight: 600;
 }
 
-// The widget as a catalog card carries it: the score alone under the icons, no sentence saying how many voted (see the "compact" prop). Smaller and centered, a card being read at a glance and not studied
+// Compact card widget (see "compact" prop): score only under icons, smaller and centered
 .rating-vote--compact {
     justify-content: center;
     gap: 0.35rem;

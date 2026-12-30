@@ -34,7 +34,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The invitations waiting for an answer: one made is mailed at once, sent again from its row, and deleting it cancels its link; one accepted leaves the list. Another bundle opens "new" with "target" and "reference" in the query string (see InvitationTargetInterface)
+// Pending invitations, resent or cancelled by deletion, opened with "target" and "reference" by other bundles
 class InvitationCrudController extends AbstractCrudController
 {
     private const string RESEND_CSRF_TOKEN = 'invitation_resend';

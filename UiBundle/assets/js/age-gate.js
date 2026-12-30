@@ -12,13 +12,13 @@ const DRIVERS = {
     gocam: () => import("./age-gate-gocam.js"),
 };
 
-// One frame for the whole page, however many gates it holds: each gate loading its own would fetch the provider and its models as many times. Created by the first gate, removed with the last. "pending" is a click made before the provider was ready, honoured the moment it is; "failed" a driver missing or unloadable; "run" the start under way, dropped by the last gate leaving
+// One frame for all gates, created by the first and removed with the last; "pending", "failed" and "run" track click, load and start
 const shared = { frame: null, driver: null, starting: null, gates: new Set(), ready: false, pending: false, failed: false, run: null };
 
 // How long a click waits for the provider before the visitor is told it did not answer (a frame refused by the CSP, a network down)
 const READY_TIMEOUT = 15000;
 
-// Opens the provider's verification in a frame over the page, and posts the result it hands back to the server, which alone decides (see AgeVerifier). Generic: what the frame says is its driver's business
+// Opens the provider's verification frame and posts its result to the server, which alone decides (see AgeVerifier)
 export default class extends Controller {
     static values = { provider: String, url: String, confirm: String };
     static targets = ["button", "error"];

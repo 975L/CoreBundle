@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Mounted automatically on <body> by controllers-admin.js — no layout override needed. Same idea as block-focus.js, for a plain form field rather than a block row: a link pointing here with a "focusField=<property>" query param (see SiteBundle's PageHealthCheckAdviceBuilder, whose health check advice sends the user straight to the field to fill) opens that field's own tab, scrolls to it and focuses it, instead of dropping the user at the top of a form holding dozens of fields.
+// Mounted on <body>; a "focusField=<property>" link opens the field's tab, scrolls and focuses it (see PageHealthCheckAdviceBuilder)
 export default class extends Controller {
     connect() {
         const field = new URLSearchParams(window.location.search).get('focusField');
@@ -17,7 +17,7 @@ export default class extends Controller {
         const target = this.element.querySelector(`[name$="[${field}]"]`) ?? this.collection(field);
         if (!target) return;
 
-        // A field sitting in a non-active tab has no size to scroll to until its own tab is shown. EasyAdmin's tabs are Bootstrap ones pointing at their pane through href (see its Tabs/Item.html.twig), collapsible sections through data-bs-target - both looked up, so this keeps working whichever it renders
+        // A field in an inactive tab has no size, so its tab is shown first, via href or data-bs-target
         const pane = target.closest('.tab-pane');
         const trigger = pane && document.querySelector(`[data-bs-toggle="tab"][href="#${pane.id}"], [data-bs-target="#${pane.id}"]`);
         if (trigger) trigger.click();
@@ -30,7 +30,7 @@ export default class extends Controller {
         });
     }
 
-    // A CollectionField prints no name, no id and no "for" of its own - EasyAdmin renders its label as a <legend> (see its crud/form_theme.html.twig), so the suffix match above never finds one. Its entries carry the property name instead ("Book[videos][0][url]"), and its prototype does when it holds none: the whole row is returned rather than that first input, an entry sitting in a collapsed accordion having nowhere to scroll to
+    // CollectionField has a <legend> and no id, so it is found by entry or prototype names, returning the whole row in case of collapsed entries
     collection(field) {
         const entry = this.element.querySelector(`[name*="[${field}]["]`);
 

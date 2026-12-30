@@ -12,14 +12,14 @@ namespace c975L\UiBundle\Form\Util;
 
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-// Splits a multi-file input's submitted files into individual "medias" collection entries, appended after the existing ones - each entry has the same shape a single manually-added collection row would submit ("file" => ["file" => UploadedFile]), so MediaUploadType/VichFileType process it exactly like any other new media (see BlockType, which calls this from its PRE_SUBMIT listener).
+// Splits multi-file uploads into "medias" entries shaped like manual rows, so they are processed alike
 final class MultiUploadMerger
 {
     public function __construct()
     {
     }
 
-    // $withName fills each entry's "name" from the file's own name, for the kinds whose entries carry one (a PDF's): a "document_download" shows it as the title of its card, which would otherwise be the block's label repeated on every card
+    // $withName fills each entry's "name" from the filename, else download cards all show the block's label
     public static function merge(array $medias, array $files, bool $withName = false): array
     {
         $position = count($medias);

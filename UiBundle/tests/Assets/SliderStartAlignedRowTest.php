@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// A freeflow slider whose slides snap on their start shows several at once, left-aligned (SocialBundle's google_reviews block): each turn brings the next slide to the left edge, and once the last ones are all in view the row starts over instead of standing still for a turn per slide left
+// A start-snapping freeflow slider (SocialBundle's google_reviews block) shows several slides, each turn moving one, and restarts once the last are all in view
 #[Group('browser')]
 class SliderStartAlignedRowTest extends JsCase
 {

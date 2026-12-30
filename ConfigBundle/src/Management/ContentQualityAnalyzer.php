@@ -16,13 +16,13 @@ use c975L\ConfigBundle\Service\UrlStatusChecker;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Turns a list of urls into HealthCheckResult rows - the whole content-quality check (title, meta description, H1, image alt text, Open Graph share tags, broken links), independent of where the urls came from. Lives here rather than in SiteBundle so a site with no pages at all (a shop, a catalogue, a gallery) is checked just the same. Each entry may carry an opaque 'source' object, which ContentOffenceLocatorRegistry turns back into a link to the screen holding the offence - SiteBundle contributes the one tracing a Page's image back to its Block; without any locator the offence is still reported, just without a link. No external API, only the site's own rendered HTML
+// Content-quality checks of any url list, on rendered HTML only, with optional 'source' to link offences
 class ContentQualityAnalyzer
 {
-    // How many requests are kept in flight at once, for the page analyses as well as the link checks. Symfony's HttpClient caps concurrent connections per host, so firing every url of the whole site at once only queues the surplus - while each queued request's own timeout is already running, turning perfectly valid pages/links into timeouts, and timeouts into "broken" rows. It also bounds how many responses are held in memory at once, which matters for a bundle declaring thousands of urls (see DeclaredUrlsHealthCheckProvider)
+    // Requests in flight at once, avoiding false timeouts from per-host caps and bounding memory
     public const int BATCH_SIZE = 4;
 
-    // Recommended <title> window, in characters. The upper bound is the only one search engines actually impose: past 65 the results page truncates it mid-word. The lower one is editorial, and deliberately far below the 30 characters SEO tools conventionally flag - a title is built here as "Page title - Site name" (see layout.html.twig), so a short site name alone can push a perfectly explicit title under such a threshold, and a warning raised one character short of it only teaches the reader to ignore the table. Ten catches what it is meant to catch: a title reduced to a word or two. Public so PageHealthCheckAdviceBuilder states the same numbers in its advice line rather than keeping its own copy
+    // <title> window of 10 to 65 characters, past which results truncate, public for PageHealthCheckAdviceBuilder
     public const TITLE_MIN_LENGTH = 10;
     public const TITLE_MAX_LENGTH = 65;
 
@@ -30,13 +30,13 @@ class ContentQualityAnalyzer
     public const DESCRIPTION_MIN_LENGTH = 50;
     public const DESCRIPTION_MAX_LENGTH = 160;
 
-    // The form field holding that description (on a Page it feeds both <meta name="description"> and og:description, see SiteBundle's PageCrudController). Every summary clause and advice line about it names the field by the very label the form shows, rather than by "meta description" - the user has to find that field to act on the advice, and nothing in the back office calls it that. In the 'config' domain rather than SiteBundle's own, being read from both bundles now, and a site with no pages at all still has to render this summary. Public so PageHealthCheckAdviceBuilder words its own lines identically
+    // Description field label used in advice so users find it, in 'config' domain and public for reuse
     public const DESCRIPTION_FIELD_LABEL = 'label.summary_social_network';
 
     // The directives that keep a url out of the results. "none" is the shorthand for "noindex, nofollow", and is honoured as such - a page carrying it is just as absent as one spelling it out
     public const NOINDEX_DIRECTIVES = ['noindex', 'none'];
 
-    // What a share preview actually needs to render on Facebook/LinkedIn/WhatsApp. og:url and og:type belong to the Open Graph protocol too, but nothing visible breaks without them, so they stay out rather than turning every page orange over a tag no one sees
+    // Share tags a preview needs, og:url and og:type left out as nothing visible breaks
     public const REQUIRED_SOCIAL_TAGS = ['og:title', 'og:description', 'og:image'];
 
     public function __construct(
@@ -48,10 +48,10 @@ class ContentQualityAnalyzer
     ) {
     }
 
-    // @param list<array{url: string, label: ?string, editUrl: ?string, source: ?object, indexable?: bool}> $entries - 'source' is what lets an offence be traced back to the screen holding it (see ContentOffenceLocatorInterface), so an entry without one still gets every check, just without those links. 'indexable' says the caller declares this url to search engines (a sitemap url, see DeclaredUrlsHealthCheckProvider) and is what turns the noindex check on: absent, it stays off, since a caller listing every page it holds - ContentQualityHealthCheckProvider does - passes pages that are meant to carry a noindex, and reporting those would leave them orange forever with nothing to fix
+    // Each entry holds url, label, editUrl and source, the screen its offences link to; an optional 'indexable' turns the noindex check on
     public function analyze(array $entries): array
     {
-        // Read before the first http request rather than alongside the link checks: a run analyzing thousands of urls spends minutes on those without touching the database, which is long enough for the server to have dropped the connection meanwhile (see HealthCheckRunner::reconnectIfLost())
+        // Read before the http requests, which can outlast the database connection
         $externalLinkCheck = $this->externalLinkCheckSchedule->decide(array_column($entries, 'url'));
 
         $analyses = $this->analyzeUrls($entries);
@@ -60,14 +60,14 @@ class ContentQualityAnalyzer
         return array_map(fn (array $entry) => $this->buildRow($entry, $brokenLinks, $externalLinkCheck['checkedAt']), $analyses);
     }
 
-    // Every analysis request of a batch is fired before any of its responses is read, letting the HttpClient transport run them concurrently instead of paying each page's timeout serially - but one batch at a time (see BATCH_SIZE), so a bundle declaring thousands of urls doesn't queue them all behind an already-running timeout, nor hold every response in memory at once. Failures are kept alongside successes rather than thrown away, so buildRow() can still emit a row for a page whose content couldn't be analyzed. Rows are keyed by the page's own position (not appended as each branch resolves) and ksort()ed back at the end, so a not-found/failed page in the middle of the list doesn't shuffle every row after it to the bottom
+    // Fires a batch before reading, keeping failures as rows, keyed by position and ksort()ed to keep order
     private function analyzeUrls(array $entries): array
     {
         $analyses = [];
         foreach (array_chunk($entries, self::BATCH_SIZE, true) as $batch) {
             $pending = [];
             foreach ($batch as $index => $entry) {
-                // A single HEAD before the slower analysis request, same as W3cHealthCheckProvider - and it carries the status code, so a page that doesn't answer is reported for what it answered rather than as a raw analysis failure. Only for an entry with a source though: a bare declared url gets the same verdict for free from its own analysis response, and doubling the request count of a bundle declaring thousands of urls is not free
+                // HEAD first only for entries with a source, to report the status, declared urls getting it from the analysis
                 if (null !== $entry['source']) {
                     $status = $this->urlStatusChecker->status($entry['url']);
                     if (null === $status || $status >= 400) {
@@ -84,7 +84,7 @@ class ContentQualityAnalyzer
             }
 
             foreach ($pending as $index => $entry) {
-                // The response is taken out of the entry before it is kept: nothing downstream reads it, and leaving it in would hold every batch's buffered bodies until the whole run ends, which is exactly what BATCH_SIZE is there to avoid
+                // Response removed from the entry so batch bodies are not held for the whole run
                 $response = $entry['response'];
                 unset($entry['response']);
 
@@ -106,15 +106,13 @@ class ContentQualityAnalyzer
         return array_values($analyses);
     }
 
-    // An entry no analysis could be built for, carrying whichever of the two says why: the status the url answered, or the message the request failed with
-    // @return array{analysis: null, error: ?string, httpStatus: ?int, redirect: null}
+    // Entry without analysis, carrying the answered status or the request error
     private function failedEntry(?string $error, ?int $status): array
     {
         return ['analysis' => null, 'error' => $error, 'httpStatus' => $status, 'redirect' => null];
     }
 
-    // The redirects the analysis request already followed, read off its own response info rather than paying a second request with max_redirects: 0 for it. A url declared in a sitemap is meant to be the canonical one and answer 200 directly - Search Console reports the hop as a redirect error rather than following it the way a browser silently does
-    // @return array{count: int, finalUrl: string}|null
+    // Redirects read from the analysis response info, since a sitemap url should answer 200 directly
     private function describeRedirect(ResponseInterface $response, string $url): ?array
     {
         $count = (int) $response->getInfo('redirect_count');
@@ -127,7 +125,7 @@ class ContentQualityAnalyzer
         return ['count' => $count, 'finalUrl' => '' === $finalUrl ? $url : $finalUrl];
     }
 
-    // The status behind a failed analysis when there is one that explains it - null otherwise, so the failure is reported by the message it carries: a response that never completed (timeout, DNS, refused connection) throws here and has no status at all, and one that answered 200 and still failed to parse is not explained by its code either
+    // HTTP status explaining a failed analysis, null for timeouts, DNS errors or a 200 that fails to parse
     private function failureStatus(ResponseInterface $response): ?int
     {
         try {
@@ -139,7 +137,7 @@ class ContentQualityAnalyzer
         return $status >= 400 ? $status : null;
     }
 
-    // Every link found on every page, deduped, each checked once regardless of how many pages link to it - fired in batches (see BATCH_SIZE), then whatever the HEAD pass didn't settle - what it couldn't conclude on as much as what it answered >= 400 - retried once in GET, so that only a >= 400 the GET itself confirms ever ends up reported as broken. Internal and external links are checked apart, and only because they are not batched the same way (see batchesByHost()): a batch of this site's own pages is a batch against our own server, a batch of external ones is somebody else's server to be careful with. The dedup is per group, which loses nothing - the same url cannot be internal on one page and external on another, both being decided against the same site's host
+    // Checks each unique link once, HEAD then GET retry, reporting broken only if GET confirms >= 400
     private function checkBrokenLinks(array $analyses, array $externalLinkCheck): array
     {
         $internalLinks = [];
@@ -160,7 +158,7 @@ class ContentQualityAnalyzer
             $this->checkLinkGroup(array_keys($internalLinks), fn (array $links): array => array_chunk($links, self::BATCH_SIZE)),
         );
 
-        // The external links are only called on the runs that are due for them (see ExternalLinkCheckSchedule) - the ones in between report back what that pass found, so a dead external link stays on the dashboard without its host being called again
+        // External links are called only on due runs, others reporting the last results
         if (!$externalLinkCheck['due']) {
             return $broken + $externalLinkCheck['broken'];
         }
@@ -171,12 +169,12 @@ class ContentQualityAnalyzer
         );
     }
 
-    // One group of links checked through, HEAD first then GET for whatever the HEAD didn't settle - $batcher is what decides how many of them are in flight together, and the retry goes through it again rather than through a plain chunk, so a group being careful with its hosts stays careful on the second pass too. A host that answered that it filters this client is not retried (see ContentQualityClient::LINK_FILTERED): the GET would learn nothing and call it a second time
+    // Checks a group HEAD then GET with the same batcher, not retrying LINK_FILTERED hosts
     private function checkLinkGroup(array $links, callable $batcher): array
     {
         $verdicts = $this->runLinkChecks($batcher($links), fn (string $link) => $this->contentQualityClient->requestLinkCheck($link));
 
-        // A HEAD that answered >= 400 is retried alongside the inconclusive ones, and only the GET decides: a share intent, a single-page app's route, anything routed client-side answers 404 to a HEAD its own GET serves in 200 (bsky.app/intent/compose is one), which reported a working link as dead
+        // Retries HEAD >= 400 with GET, since client-side routes like bsky.app/intent/compose answer 404 to HEAD
         $unsettled = array_keys(array_filter($verdicts, static fn (string $verdict): bool => \in_array($verdict, [ContentQualityClient::LINK_UNKNOWN, ContentQualityClient::LINK_BROKEN], true)));
         if ($unsettled) {
             $verdicts = array_replace($verdicts, $this->runLinkChecks($batcher($unsettled), fn (string $link) => $this->contentQualityClient->requestLinkCheckFallback($link)));
@@ -185,7 +183,7 @@ class ContentQualityAnalyzer
         return $verdicts;
     }
 
-    // Batches spreading the links over their hosts, at most one url per host in each - a plain chunk would fire ten requests at once at whichever host happens to come up ten times in a row, which on a site linking mostly to two or three merchants is every batch, and is what gets a server's IP rate limited then blocked. Batches stay BATCH_SIZE wide whenever there are that many distinct hosts left, so spreading costs nothing but the order the links are checked in
+    // Batches with one url per host, to avoid rate limits or IP blocks from hosts linked many times
     private function batchesByHost(array $links): array
     {
         $byHost = [];
@@ -213,7 +211,7 @@ class ContentQualityAnalyzer
         return $batches;
     }
 
-    // Each batch requested in full before any of it is read, so a batch still runs concurrently - request() itself can throw before any response exists (a malformed url), which is as inconclusive as a failed transfer
+    // Sends a whole batch before reading, request() throwing on malformed urls being inconclusive
     private function runLinkChecks(array $batches, callable $request): array
     {
         $verdicts = [];
@@ -247,20 +245,20 @@ class ContentQualityAnalyzer
         return [
             'url' => $entry['url'],
             'label' => $entry['label'],
-            // Two things make a row an error rather than a warning. A dead link on this site's own pages - a dead external one stays a warning: it isn't yours to fix on your own schedule, and it's the check most exposed to a false positive (a host down for an hour, a filter this run didn't get past). And a url its own site declares to search engines while the page tells them to drop it: the page is simply not in the results, which no amount of content quality makes up for
+            // Error for dead internal links or indexable urls with noindex, dead external links staying warnings
             'status' => match (true) {
                 [] === $issues => HealthCheckResult::STATUS_OK,
                 $details['noindex'], [] !== $details['brokenLinks'] => HealthCheckResult::STATUS_ERROR,
                 default => HealthCheckResult::STATUS_WARNING,
             },
             'summary' => $issues ? implode(' · ', $issues) : $this->translator->trans('label.health_check_content_quality_ok', [], 'config'),
-            // hasDescription/hasH1 kept alongside imagesWithoutAlt/brokenLinks (already needed for the summary/status above) so PageHealthCheckAdviceBuilder can tell issues apart without re-parsing the translated summary text. The title/description verdicts are persisted already resolved ('short'/'long'/...) rather than as raw lengths alone, so the advice builder doesn't have to re-apply the thresholds - it only needs the length to state it back to the user
+            // Persists flags and resolved title/description verdicts for PageHealthCheckAdviceBuilder
             'details' => $details,
             'editUrl' => $entry['editUrl'],
         ];
     }
 
-    // The url never got analyzed, so there is nothing to judge about its content - only what it answered. A Page answering 404 used to be reported as "not tested" (STATUS_SKIPPED, so no dashboard alert either), which hid the very 404s Search Console reports: the command is documented as running against production's own database, where a page listed in the sitemap that doesn't answer is a real defect, not an undeployed one
+    // An unreachable url is judged on its answer, so a sitemap 404 is a real defect, not skipped
     private function buildFailedRow(array $entry): array
     {
         $status = $entry['httpStatus'];
@@ -274,7 +272,7 @@ class ContentQualityAnalyzer
             return $this->failedRow($entry, HealthCheckResult::STATUS_ERROR, 'label.health_check_url_not_found', []);
         }
 
-        // The same statuses the link checks refuse to call broken (see ContentQualityClient::INCONCLUSIVE_STATUSES): they describe how the server treats this checker, not whether the page is fine, so a site behind a WAF would otherwise turn every one of its pages red without a single real defect. A warning rather than a skipped row, which would raise no alert at all - the run genuinely couldn't judge the page, and that is worth knowing
+        // INCONCLUSIVE_STATUSES give a warning, not error or skip, since a WAF would turn every page red
         if (\in_array($status, ContentQualityClient::INCONCLUSIVE_STATUSES, true)) {
             return $this->failedRow($entry, HealthCheckResult::STATUS_WARNING, 'label.health_check_url_inconclusive', ['%status%' => $status]);
         }
@@ -283,7 +281,7 @@ class ContentQualityAnalyzer
             return $this->failedRow($entry, HealthCheckResult::STATUS_ERROR, 'label.health_check_url_http_error', ['%status%' => $status]);
         }
 
-        // No status at all: either the analysis request itself failed (its message says why), or the existence HEAD never completed. Nothing was read of the page either way, so the two say the same thing - a warning, not a verdict on the page
+        // No status, failed request or HEAD, is a warning rather than a verdict on the page
         return null !== $entry['error']
             ? HealthCheckErrorRow::build($this->translator, 'config', $entry['url'], $entry['label'], 'label.health_check_content_quality_call_failed', $entry['error'], $entry['editUrl'])
             : $this->failedRow($entry, HealthCheckResult::STATUS_WARNING, 'label.health_check_url_unreachable', []);
@@ -310,7 +308,7 @@ class ContentQualityAnalyzer
         $descriptionLength = mb_strlen($analysis['description'] ?? '');
 
         return [
-            // Both read off the page as served rather than off the data that produced it: the layout emitting them is exactly what a theme override replaces (see CanonicalUrlExtension), and the sitemap is written by a command that may not have run since
+            // Both read off the served page, since theme overrides replace the layout and the sitemap file may be stale
             'noindex' => $this->declaresNoindex($entry, $analysis),
             'canonicalIssue' => $this->canonicalIssue($entry, $analysis),
             'canonical' => $analysis['canonical'] ?? '',
@@ -331,13 +329,13 @@ class ContentQualityAnalyzer
         ];
     }
 
-    // True when the page asks crawlers to drop a url its own site declares to them - the contradiction Search Console reports as "Excluded by 'noindex' tag", and one nothing else can see: the page answers 200 and reads perfectly well to anyone but a crawler. Only ever judged on an entry claiming to be indexable (see analyze()), a page meant to stay out of the results carrying these directives on purpose
+    // Whether a declared indexable url asks crawlers to drop it, which only crawlers would see
     private function declaresNoindex(array $entry, array $analysis): bool
     {
         return ($entry['indexable'] ?? false) && [] !== array_intersect(self::NOINDEX_DIRECTIVES, $analysis['robots'] ?? []);
     }
 
-    // 'missing'/'mismatch', or null when the page declares as canonical the very url that was checked. A canonical naming another url hands the whole page over to it - Search Console then reports this one as a duplicate and indexes the other, which is what a "site-url" spelled www where the sitemap declares the apex does to every page at once. Judged against the url actually served rather than the one declared, a redirect being reported on its own line already: the content answering at the end of a hop belongs to the url it ended on, and comparing here too would report one defect twice
+    // 'missing', 'mismatch' or null for the canonical against the served url, a wrong one handing the page away
     private function canonicalIssue(array $entry, array $analysis): ?string
     {
         $canonical = trim((string) ($analysis['canonical'] ?? ''));
@@ -348,7 +346,7 @@ class ContentQualityAnalyzer
         return $this->sameUrl($canonical, $entry['redirect']['finalUrl'] ?? $entry['url']) ? null : 'mismatch';
     }
 
-    // True when two urls name the same page: scheme and host are case-insensitive by definition, and a trailing slash makes no page of its own here - the site root is declared without one by the sitemap (see PagePublicUrlResolver) and with one by canonical_url(), and both mean the home page
+    // Same page when ignoring scheme and host case and trailing slash, the root having both forms
     private function sameUrl(string $one, string $other): bool
     {
         return $this->normalizeUrl($one) === $this->normalizeUrl($other);
@@ -369,7 +367,7 @@ class ContentQualityAnalyzer
             : [$this->translator->trans('label.health_check_content_quality_redirects', ['%count%' => $redirect['count'], '%url%' => $redirect['finalUrl']], 'config')];
     }
 
-    // The links of one page that the shared check found broken - internal and external are checked in the same pass (see checkBrokenLinks()) and only told apart here, by which of the analysis' two lists they came from
+    // Splits this page's broken links into internal and external by the analysis list they came from
     private function describeBrokenLinks(array $entry, array $brokenLinks, string $key): array
     {
         $analysis = $entry['analysis'];
@@ -407,7 +405,7 @@ class ContentQualityAnalyzer
         } elseif ('long' === $details['descriptionIssue']) {
             $issues[] = $this->translator->trans('label.health_check_content_quality_description_too_long', $descriptionField + ['%length%' => $details['descriptionLength']], 'config');
         }
-        // Several <h1> are valid HTML and Google copes with them, so this is a warning like the rest: what it costs is a screen reader announcing two top-level subjects for one page (typically the layout's own page title plus a "hero" block left on its h1 level - see Page::$isTitleDisplayed)
+        // Several <h1> are only a warning, costing screen readers two top-level subjects
         if (0 === $details['h1Count']) {
             $issues[] = $this->translator->trans('label.health_check_content_quality_no_h1', [], 'config');
         } elseif ($details['h1Count'] > 1) {
@@ -423,7 +421,7 @@ class ContentQualityAnalyzer
         return $issues;
     }
 
-    // The share tags absent from the page, minus the ones whose own source field is already reported missing on its own line: layout.html.twig only ever emits og:title/og:description alongside the title/description they mirror, so an empty field would otherwise be reported twice - once as the field to fill, once as the tag it didn't produce - and send the reader looking for two things to do where there is one. Both stay listed when their source is there, since the tag is then genuinely missing from the template
+    // Missing share tags, omitting those whose empty source field is already reported
     private function missingSocialTags(array $analysis): array
     {
         $missing = array_diff(self::REQUIRED_SOCIAL_TAGS, array_keys($analysis['socialTags'] ?? []));
@@ -446,7 +444,7 @@ class ContentQualityAnalyzer
         };
     }
 
-    // Each image listed with the screen holding it, so the Health check panel can show them one by one with a direct link to fix each - an unclaimed image (a theme/template one, a logo) keeps its row, just without a link, and so does every image of an entry with no source behind it at all
+    // Lists images with their fixing screen, unclaimed ones without a link
     private function describeImages(?object $source, array $sources): array
     {
         return array_map(function (string $src) use ($source): array {

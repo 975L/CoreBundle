@@ -37,7 +37,7 @@ class BlockClassChoiceTypeTest extends TestCase
         $this->assertFalse($options['required']);
     }
 
-    // Widths and nothing else: the "box-shadow" this list used to offer changed no pixel, the Card component writing that class on every card it renders and BlockShadowChoiceType being where a shadow has been chosen since
+    // Widths only: the old "box-shadow" option changed nothing since Card always writes it; shadows come from BlockShadowChoiceType
     public function testItHoldsWidthsAndNothingElse(): void
     {
         foreach (BlockClassChoiceType::CHOICES as $label => $class) {

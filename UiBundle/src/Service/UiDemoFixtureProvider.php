@@ -17,23 +17,7 @@ use c975L\UiBundle\Enum\ReviewStatus;
 use c975L\UiBundle\Registry\PlaceholderMediaRegistry;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * The reviews a demo site is browsed for, and the one screen of this bundle a dataset has anything to add to.
- *
- * Only the ones written on the site itself: a review imported from a platform is that platform's to describe, and
- * the bundle that syncs it seeds its own (see SocialBundle) - a demo installed without it then shows a site
- * collecting its own reviews and nothing more, which is what such a site is.
- *
- * The three states the moderation screen exists to tell apart are all on the list, the pending one first: a screen
- * showing only what has already been decided says nothing about what it is for.
- *
- * The e-mail templates and the health check results are deliberately not here: each is written by a command a real
- * deployment already runs, and a dataset inventing rows beside them would seed a second truth.
- *
- * A font is the exception, and only because nothing else writes one: a font is uploaded by hand, so a site that has
- * never been given one shows an empty screen where the guided project asks to correct what an import got wrong. The
- * file is the app's, not this bundle's, the same way the showcase's pictures are (see PlaceholderMediaRegistry).
- */
+// Demo data for local reviews in all three states plus a font, which nothing else seeds
 class UiDemoFixtureProvider implements DemoFixtureProviderInterface
 {
     // Written down rather than taken from the clock: a demo is reloaded often, and "posted three days ago" would say something else in every take of the same recorded sequence
@@ -70,11 +54,7 @@ class UiDemoFixtureProvider implements DemoFixtureProviderInterface
         }
     }
 
-    /**
-     * The one font a demo site holds, named and weighted exactly as a bulk import of that very file would leave it
-     * (see FontBulkImportController, which reads both off the filename through the same parser): what the screen
-     * then shows is a row somebody still has to correct, which is what the guided project walks through.
-     */
+    // The demo font named and weighted as bulk import would, leaving something for the guided project to fix
     private function font(): ?Font
     {
         $path = $this->placeholderMediaRegistry->getFont();

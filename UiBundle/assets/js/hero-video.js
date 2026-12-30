@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// A video playing by itself - a hero's background, a book's flipbook - plays through this controller rather than through an "autoplay" attribute, which no stylesheet and no preference can take back once the browser has honored it, and which fetches the whole file with the page. Nothing else has to run for the page to hold: a video whose script never loads fetches nothing ("preload" none) and paints nothing, the background image uploaded beside it, if any, being what the title reads over
+// Autoplaying videos (hero, flipbook) use this controller, not "autoplay", which cannot be revoked and fetches the whole file
 export default class extends Controller {
     connect() {
         this.motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,8 +29,7 @@ export default class extends Controller {
         this.observer.disconnect();
     }
 
-    // The background prints no pause control of any kind, so the preference is the only way out of it (WCAG 2.2.2).
-    // Paused rather than hidden: the frame it stops on goes on filling the section, where hiding the video would bare the overlay under it whenever no image was uploaded beside it
+    // Reduced-motion preference is the only pause (WCAG 2.2.2); paused, not hidden, so the frame stays and the overlay is not bared
     apply() {
         if (this.motion.matches || !this.visible) {
             this.element.pause();

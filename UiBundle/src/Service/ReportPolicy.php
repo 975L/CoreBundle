@@ -17,7 +17,7 @@ use c975L\UiBundle\Registry\ReportTargetRegistry;
 use c975L\UiBundle\Repository\FormRepository;
 use c975L\UiBundle\Repository\ReportSettingRepository;
 
-// Whether visitors may report a problem on one thing, read on three levels, each taking the one above unless it says otherwise: the site ("ui-enable-reports"), the kind of thing (as its bundle says until an administrator sets it, see ReportTargetProviderInterface::isReportedByDefault()), then the thing itself. Read where the link is drawn and again where a report is taken in, a cached page or a forged post never outliving a switch
+// Reports allowed per site, kind, then thing, checked at link and intake so cached or forged posts obey the switch
 class ReportPolicy
 {
     public const string ENABLE_SLUG = 'ui-enable-reports';

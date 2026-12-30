@@ -18,7 +18,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// A hidden field carrying the token of the captcha provider in use (see CaptchaVerifier), rendered by form/captcha_theme.html.twig and filled in by the "captcha" Stimulus controller - nothing is loaded from the provider until the visitor actually touches the form (see assets/js/captcha.js)
+// Hidden captcha token filled by the "captcha" controller, the provider loading only once the visitor touches the form
 class CaptchaType extends AbstractType
 {
     public function __construct(private readonly CaptchaVerifier $captchaVerifier)

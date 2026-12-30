@@ -15,7 +15,7 @@ use c975L\UiBundle\Validator\SafeUrl;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// The "collection_item" kind is never picked manually (see its "pickable: false" tag) - this form only documents the data contract CollectionExtension::renderItems() actually fills: the 6 fields a CollectionItem can carry, plus "detailUrl", the item's detail page link it computes from the item's own slug (see CollectionItem.html.twig)
+// Never picked manually, only documents the fields CollectionExtension::renderItems() fills, plus the computed "detailUrl"
 class CollectionItemType extends AbstractBlockType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

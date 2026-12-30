@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Contract;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
-// One LLM API the AI features can call (Anthropic, OpenAI and Infomaniak's Euria ship with this bundle) - auto-tagged, so a site or a bundle adding one only implements it and lists its slug in the choices of a feature's "<prefix>-provider". It knows its protocol, never a feature: each feature hands it the key, base URI and model of its own entries (see AbstractAiProviderClient)
+// An LLM API for the AI features, auto-tagged and listed in "<prefix>-provider", receiving each feature's key, base URI and model
 #[AutoconfigureTag('c975l.ai_provider')]
 interface AiProviderInterface
 {
@@ -25,7 +25,7 @@ interface AiProviderInterface
     // What a feature's "<prefix>-provider" names it by ("anthropic")
     public function getSlug(): string;
 
-    // The model's answer and the tokens it was billed, $images being data URIs ("data:image/jpeg;base64,...") read along with the prompt; "truncated" when the ceiling cut the answer, which the feature records as a failure. Throws on any transport or HTTP failure, which the feature logs and records
+    // Returns the answer and billed tokens, $images being data URIs; "truncated" when cut off; throws on transport or HTTP failure
     /**
      * @param list<string>                                            $images
      * @param array{api-key: string, base-uri: string, model: string} $settings

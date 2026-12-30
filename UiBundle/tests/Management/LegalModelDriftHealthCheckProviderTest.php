@@ -73,7 +73,7 @@ class LegalModelDriftHealthCheckProviderTest extends TestCase
         return $customizer;
     }
 
-    // Appends the parameters rather than substituting them like the other provider tests do: the summary is built from a key whose own text lives in the XLF files, so a strtr() stub would swallow what it carries
+    // Appends parameters instead of substituting, since summary text lives in XLF files and a strtr() stub would swallow them
     private function createTranslator(): TranslatorInterface
     {
         $translator = $this->createStub(TranslatorInterface::class);

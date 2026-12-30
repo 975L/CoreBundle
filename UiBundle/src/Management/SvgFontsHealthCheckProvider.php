@@ -23,7 +23,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Lists the SVG files the site serves and flags those still drawing their text with a font instead of with paths. The upload itself already warns (see UiBundle's SvgTextWarningListener), but only whoever was uploading saw it, and only from that day on - this is what surfaces the ones already in place, and the ones a content_import brought in with no session to flash to. Reads files off the disk rather than over http: they are this site's own, and an unreachable one is a different check's business (see SeoFilesHealthCheckProvider)
+// Flags served SVGs still drawing text with a font, including existing and imported ones, read from disk
 class SvgFontsHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // Named here rather than restated as a literal wherever a row of this kind is picked out - SvgFontsHealthCheckAdviceProvider does exactly that
@@ -52,7 +52,7 @@ class SvgFontsHealthCheckProvider implements HealthCheckExhaustiveInterface
 
         $candidates = $this->mediaRepository->findSvgCandidates();
 
-        // A file only the bin still draws is nothing anyone has to fix: the page it belongs to is not served any more, and restoring that page brings the media - and its row - back on the next run. Read once for the whole batch rather than per file
+        // Ignores files only binned pages draw, read once per batch; restoring brings them back on the next run
         $binnedOnly = array_flip($this->mediaUsageRegistry->getBinnedOnlyMediaIds($candidates));
 
         $rows = [];
@@ -64,12 +64,12 @@ class SvgFontsHealthCheckProvider implements HealthCheckExhaustiveInterface
             $filename = (string) $media->getFilename();
             $absolutePath = $this->projectDir . '/public/' . $filename;
 
-            // The query matches on the mime type and the extension, which both lie: an icon role's file was rasterized on upload and only carries the .ico/.png it was renamed to, and a row's file can be gone altogether. Only what is on disk decides
+            // Mime type and extension both lie for renamed or missing files, so only what is on disk decides
             if (!$this->svgTextDetector->isSvg($absolutePath)) {
                 continue;
             }
 
-            // The OK row is what lets a corrected file go back to green where its filename is stable, and the exhaustive purge is what retires the old url otherwise - re-uploading names the file anew (see UiMediaNamer), so the green row lands on a url of its own rather than replacing the warning (see HealthCheckExhaustiveInterface)
+            // OK rows turn corrected files green on stable names, the exhaustive purge retiring old urls elsewhere
             if (!$this->svgTextDetector->drawsText($absolutePath)) {
                 $rows[] = $this->row($media, $siteUrl, HealthCheckResult::STATUS_OK, 'label.health_check_svg_fonts_ok');
 

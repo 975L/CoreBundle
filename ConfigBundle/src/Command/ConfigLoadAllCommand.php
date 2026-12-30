@@ -72,7 +72,7 @@ class ConfigLoadAllCommand extends Command
             ]);
         }
 
-        // A file left unloaded means its bundle's new entries are simply missing from the site, and the command is run unattended by deployment scripts: without a failing exit code the '✗' above scrolls by among hundreds of lines and the batch carries on as if all was well
+        // Fails when a file is left unloaded, so unattended deployments do not carry on unnoticed
         if ($failed > 0) {
             $io->error(sprintf('%d config file(s) processed, %d could not be loaded.', count($files), $failed));
 

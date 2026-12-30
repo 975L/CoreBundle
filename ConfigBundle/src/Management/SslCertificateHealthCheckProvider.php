@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use c975L\ConfigBundle\Service\SslCertificateClient;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Checks the site's TLS certificate expiry - one check for the whole site (the certificate is issued for the host, not per-page), same "only the homepage/site-url matters" pattern as SecurityHeadersHealthCheckProvider. Auto-renewal (eg. Let's Encrypt/certbot) usually makes this a non-issue, but a silently broken renewal job is exactly the kind of failure that stays invisible until the certificate has already expired - this check is what would actually catch it
+// Checks the site's TLS certificate expiry once per site, as a silently broken renewal job stays invisible until the certificate has expired
 class SslCertificateHealthCheckProvider implements HealthCheckProviderInterface
 {
     private const int WARNING_THRESHOLD_DAYS = 30;
@@ -35,7 +35,7 @@ class SslCertificateHealthCheckProvider implements HealthCheckProviderInterface
 
     public function runChecks(): array
     {
-        // The site root as SiteUrlResolver spells it, not raw "site-url": the two spellings of that same root ("https://example.com" and "https://example.com/") would show as two rows on the Health check dashboard, which groups by url - and a site with pages resolves its home Page to this exact string
+        // The site root as SiteUrlResolver spells it, not raw "site-url", so two spellings of one root never show as two rows on the Health check dashboard
         $homeUrl = $this->siteUrlResolver->siteRoot();
         if (null === $homeUrl) {
             return [];

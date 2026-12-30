@@ -22,7 +22,7 @@ export default {
         return false;
     },
 
-    // Served from this bundle and not from a package the app has to require, nor from a CDN: a consuming site gets a working map on the bundle's own update, and a third party never receives the visitor's ip. The stylesheet is waited for, where cookie-consent.js does not wait for its own: Leaflet reads the sizes its own rules give the panes as it builds, and a map built before they apply lays its tiles out against an unstyled box
+    // Served by this bundle, not CDN or package; the stylesheet is awaited since Leaflet reads pane sizes while building
     load(settings) {
         return Promise.all([
             load("link", { rel: "stylesheet", href: settings.stylesheet }),
@@ -34,8 +34,7 @@ export default {
         const map = L.map(c.canvasTarget).setView([c.pointsValue[0].latitude, c.pointsValue[0].longitude], c.zoomValue);
         L.tileLayer(c.settingsValue.tileUrl, { attribution: c.settingsValue.attribution }).addTo(map);
 
-        // A divIcon and not Leaflet's default marker: the pin is drawn by sass/_map.scss, so it takes --ui-map-pin-color and follows the site's own palette rather than staying the library's blue. It also spares the two images only L.Icon.Default asks for, which the stylesheet never names and nothing therefore vendors (see config/vendor-assets.json)
-        // The pin sits inside the icon and is never the icon itself: Leaflet writes its own transform there, which would undo the one turning the pin upright
+        // divIcon pin drawn by _map.scss to follow the palette and need no Leaflet images; it sits inside the icon so Leaflet's transform is safe
         const pin = L.divIcon({ className: "", html: '<div class="ui-map__pin"></div>', iconSize: [PIN_SIZE, PIN_SIZE], iconAnchor: [PIN_SIZE / 2, PIN_SIZE], popupAnchor: [0, -PIN_SIZE] });
 
         // A point naming its own image is drawn with it, at the pin's size and anchored the same way, so a map mixing sorts of places reads as such; every other point keeps the pin above, shared by all of them

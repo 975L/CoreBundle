@@ -63,7 +63,7 @@ class LoginCode
             && $this->accessDecisionManager->decide($token, [(string) $this->configService->get('site-role-admin')]);
     }
 
-    // Sends a code and parks the login until it is typed. False when nothing could be sent: the login then goes through, a mailer down never locking out the admin who would fix it. An account out of failures for the day is parked exhausted, without any email, a new login never resetting what the last ones spent
+    // Sends a code and parks the login; returns false when nothing can be sent so a down mailer never locks out admins, exhausted accounts get no email
     public function start(SessionInterface $session, UserInterface $user, string $target, bool $remember = false): bool
     {
         $pending = ['attempts' => 0, 'remember' => $remember, 'target' => $target, 'user' => $user->getUserIdentifier()];

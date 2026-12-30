@@ -5,10 +5,10 @@
 {% elseif variant is defined and variant == 'portfolio' %}
     {# Reuses portfolio-grid's classes so a Collection can look like a PortfolioGrid with no override #}
     {% set href = detailUrl|default(null) ?: url|default(null) %}
-    {# Only a link leaving the site opens a tab of its own: an item's "url" is just as legitimately a page of this very site (a real Page written for that one project, which wins over the shared detail page - see SiteBundle's PageController::display()), and sending the visitor out of their tab for it would be wrong #}
+    {# Only external links open a new tab, as an item url may be a page of this site (see PageController::display()) #}
     {# Written once and carried to both links below, so the rule reading the destination lives in one place #}
     {% set linkAttributes %}{% if href %} href="{{ href }}"{% if href starts with 'http' %} target="_blank" rel="noopener"{% endif %}{% endif %}{% endset %}
-    {# The card is a container and never a link itself: the description is Trix markup that may hold a link of its own, and an anchor nested in another is markup no browser can represent - it closes the outer one early, and the rest of the card stops being clickable. The picture and the title carry the destination instead #}
+    {# The card is never a link, as Trix descriptions may hold links that cannot nest; picture and title link instead #}
     <div class="portfolio-grid__project">
         {% if imageUrl %}
             {# "imageUrl" alone is a bare string, so the dimensions come from the attached media instead #}
@@ -24,13 +24,12 @@
             {% set titleLevel = level|default('') in ['h2', 'h3', 'h4'] ? level : 'h3' %}
             {# The anchor wraps the heading rather than sitting in it, so the title keeps the color its own class paints it with #}
             {% if href %}<a{{ linkAttributes }}><{{ titleLevel }} class="portfolio-grid__project-title">{{ title }}</{{ titleLevel }}></a>{% else %}<{{ titleLevel }} class="portfolio-grid__project-title">{{ title }}</{{ titleLevel }}>{% endif %}
-            {# The description as its source wrote it, Trix HTML like the one every variant below renders: this branch was the only one printing it escaped, so a name set in italics reached the page as its own tags #}
-            {# A <div> and not a <p>, for the reason the portrait card states too: that markup is already block-level and a <p> would be split #}
+            {# Trix HTML, sanitized like in every variant below; in a <div> as a <p> would be split by its block-level markup #}
             {% if content %}<div class="portfolio-grid__project-text">{{ content|sanitize_html('c975l.rich')|nl2br }}</div>{% endif %}
         </div>
     </div>
 {% elseif variant is defined and variant == 'portrait' %}
-    {# A card standing for someone: the picture opens it and the name comes under it. Written out here rather than drawn by the Card component, whose title lives in a band that is a sibling of the whole body - a name between the picture and the text is an order no class can put back #}
+    {# Person card written out, as the Card component's title band cannot sit between picture and text #}
     {# The level the "collection" block resolved for its items, this markup's own <h3> when it drew none - see blocks/Collection.html.twig #}
     {# Matched against the offered levels and never interpolated, the same rule as every other stored value that writes a tag name: what the form holds is data, and data must not be able to write markup #}
     {% set titleLevel = level|default('') in ['h2', 'h3', 'h4'] ? level : 'h3' %}
@@ -49,18 +48,18 @@
                 <twig:c975LUi:Image:Link src="{{ imageUrl }}" url="{{ href }}" target="{{ hrefTarget }}" alt="{{ title }}" width="{{ portraitMedia ? portraitMedia.intrinsicWidth : '' }}" height="{{ portraitMedia ? portraitMedia.intrinsicHeight : '' }}"/>
             {% endif %}
             <{{ titleLevel }} class="card-title">{% if href %}<a href="{{ href }}"{% if hrefTarget %} target="{{ hrefTarget }}"{% endif %}>{{ title }}</a>{% else %}{{ title }}{% endif %}</{{ titleLevel }}>
-            {# A <div>, not a <p>: raw Trix HTML is already block-level and a <p> would be split. No ".text-center" beside it, unlike the plain card below: this card centers everything it holds, and the alignment is declared there once (see sass/_cards.scss) #}
+            {# A <div> since Trix HTML is block-level; no ".text-center", alignment is set in sass/_cards.scss #}
             {% if content|default('') %}<div>{{ content|sanitize_html('c975l.rich')|nl2br }}</div>{% endif %}
-            {# Wrapped in the very ".card-data" the other variants use, so a row of portraits of unequal lengths still lines its buttons up - the text above it is left in plain flow, where a name is read right under its face #}
+            {# Wrapped in ".card-data" like other variants so portrait buttons line up, the text above staying in flow #}
             {# The destination's own name in the default label rather than a bare "learn more": it is the text a search engine reads the link by #}
             {% if url|default('') %}<div class="card-data"><twig:c975LUi:Button:Button label="{{ buttonLabel|default(title|default('') ? 'label.learn_more_about'|trans({'%title%': title}, 'ui') : 'label.learn_more'|trans({}, 'ui')) }}" url="{{ url }}" target="{{ target|default('') }}" icon="{{ buttonIcon|default('') }}"/></div>{% endif %}
         </div>
     </article>
 {% else %}
     {% set resolvedImageUrl = imageUrl|default(null) %}
-    {# Read under its own name because the two nesting branches below happen inside the component's context, where the card's own "content" prop - empty, nothing being passed to it - takes the place of the item's description #}
+    {# Renamed because inside the component context the card's empty "content" prop shadows the item description #}
     {% set itemContent = content|default('') %}
-    {# A source may hand back anything its own item has to say (see CollectionItem::$data); these four are the ones the Card already knows how to draw, and they open its "stat" variant - a portrait, a qualifying line, a score and a row of key figures, exactly the card an app renders itself when it holds the entity rather than a collection item #}
+    {# Of an item's own data, these four are the ones the Card draws, opening its "stat" variant #}
     {% set cardClass = class|default('') %}
     {% set cardClass = cardClass is iterable ? cardClass|join(' ') : cardClass %}
     {# The "compact" variant is the same card at a thumbnail's width, so it adds a class rather than a branch of markup of its own (see sass/_cards.scss) #}
@@ -79,7 +78,7 @@
             stats="{{ stats|default([]) }}"
             class="{{ cardClass }}"
         >
-            {# No wrapper of its own here, unlike the teaser below: the stat card already carries its own alignment (see "class"), and what a source nests under its figures - a link, a line of navigation - is markup it wrote itself, which has to come out as the app's own components render it #}
+            {# No wrapper, as the stat card aligns itself and the source's nested markup must render as written #}
             {% if itemContent %}{{ itemContent|sanitize_html('c975l.rich')|nl2br }}{% endif %}
         </twig:c975LUi:Card:Card>
     {% elseif resolvedImageUrl or url %}

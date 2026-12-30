@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Follows the run queued by the "Run health check now" button, whose jobs land in a Messenger worker the page knows nothing about, and reloads as each one records its results - the rows are written straight to the database, so a reload is the whole of what's needed to show them, and the banner is rendered again from the run still being followed server-side (see HealthCheckRunProgress)
+// Follows the "Run health check now" run, whose Messenger worker writes results to the database, reloading as each arrives
 export default class extends Controller {
     static targets = ['message', 'spinner'];
     static values = {
@@ -40,7 +40,7 @@ export default class extends Controller {
             return;
         }
 
-        // Given up on server-side, every check still missing having recorded nothing at all - most often a worker that was never started. Tested before the reload below, and not after: the poll tripping the timeout can be one that also brought results in, and reloading then would lose the warning for good, that very poll having cleared the run server-side
+        // Run timed out server-side, often with no worker started; tested before reload, since that poll may bring results and clear the run
         if (progress.timedOut) {
             clearInterval(this.timer);
             this.messageTarget.textContent = this.timedOutMessageValue;

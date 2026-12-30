@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Translation;
 
 use c975L\UiBundle\Testing\CatalogueCompletenessCase;
 
-// Adding a language to a c975L site is adding its translation file and nothing else - which only holds while every
-// file of a domain says the very same things (see CatalogueCompletenessCase)
+// Adding a language to a c975L site is adding its translation file and nothing else - which only holds while every file of a domain says the very same things (see CatalogueCompletenessCase)
 class CatalogueCompletenessTest extends CatalogueCompletenessCase
 {
     protected static function translationsDirectory(): string

@@ -1,4 +1,4 @@
-{# The slider controller's previous/next, play/pause and one dot per item, shared by the Slider component and carousels drawing their own items: include('@c975LUi/components/Slider/_controls.html.twig', {count: items|length, duration: duration}, with_context = false) #}
+{# Slider controls shared with other carousels: include('@c975LUi/components/Slider/_controls.html.twig', {count, duration}) #}
 {# The words slider.js writes itself - the live region, the dot of the shown slide, the play/pause button turned over - handed in the page's language #}
 <div class="slider-controls"
      data-slider-announce-label="{{ "label.slide_position"|trans({}, "ui") }}"

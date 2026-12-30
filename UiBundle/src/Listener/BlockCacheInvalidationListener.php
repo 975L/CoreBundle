@@ -22,7 +22,7 @@ use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Fires for any Block/Media flushed through the EntityManager, regardless of which bundle or app code triggered the change (PageCrudController, an importer, another HasBlocksInterface owner in BookBundle...) - see BlockExtension::renderBlock() for what gets invalidated here postPersist matters as much as postUpdate: attaching a brand new Media to an already-cached Block (e.g. adding a slide to an existing Slider) is an INSERT, not an UPDATE - postUpdate never fires for it, so without this the block's cached render silently kept excluding it
+// Invalidates on any Block or Media flush; postPersist too, as adding a media to a cached block is an INSERT
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]
@@ -78,7 +78,7 @@ class BlockCacheInvalidationListener
         $this->queueTags($this->tagsUpTheChain($block, $em));
     }
 
-    // The block this translation dresses, when there is one - the other bundles' translations not going through the blocks cache: a media's translation names the media and the cache entry is the block's, so the block it hangs from goes stale with nothing else to reach it, a language screen changing no mapped property of the block and firing no postUpdate (see BlockExtension::renderHtml)
+    // Block the translation dresses, as a media translation stales its block's cache with no postUpdate firing
     private function resolveTranslatedBlock(Translation $translation, EntityManagerInterface $em): ?Block
     {
         return match ($translation->getOwnerType()) {
@@ -88,7 +88,7 @@ class BlockCacheInvalidationListener
         };
     }
 
-    // The block's own tag, plus one per container above it: a container's cached html holds its slots verbatim (see BlockCacheTagResolver), so a changed slot leaves every container up the chain stale - and adding or removing one makes this necessary rather than merely tidy, the new row's id never having been a tag of its container's entry
+    // Block tag plus every container above, since a container's cached html holds its slots verbatim
     /** @return string[] */
     private function tagsUpTheChain(Block $block, EntityManagerInterface $em): array
     {
@@ -108,7 +108,7 @@ class BlockCacheInvalidationListener
         return $tags;
     }
 
-    // Block::removeSlot() nulls the owning side in PHP as soon as a slot is dropped from the form's collection, same as removeMedia() below - the change set is what still holds the container it was taken out of (see resolveOwner())
+    // removeSlot() nulls the owner before flush, so the change set is what still holds the former container
     private function resolveParentBlock(Block $block, EntityManagerInterface $em): ?Block
     {
         return $this->resolveOwner($block, 'parentBlock', $block->getParentBlock(), $em);
@@ -122,13 +122,13 @@ class BlockCacheInvalidationListener
         return $media instanceof Media ? $this->resolveMediaBlock($media, $em) : null;
     }
 
-    // Block::removeMedia() nulls the owning side in PHP as soon as a Media is dropped from the form's collection - well before flush() runs - so by the time this listener fires, $media->getBlock() is already null (see resolveOwner())
+    // removeMedia() nulls $media->getBlock() well before flush, so it is already null here
     private function resolveMediaBlock(Media $media, EntityManagerInterface $em): ?Block
     {
         return $this->resolveOwner($media, 'block', $media->getBlock(), $em);
     }
 
-    // The block an entity was attached to before the flush deleting it. The change set comes first: computeChangeSets() overwrites the pre-flush snapshot with the null the collection removal wrote, so getOriginalEntityData() gives back that null by the time preRemove fires, where the change set kept the pair and its old value is the block whose cached html is now stale
+    // Change set first for the former block, as computeChangeSets() overwrites the original data with null
     private function resolveOwner(object $entity, string $field, ?Block $current, EntityManagerInterface $em): ?Block
     {
         if (null !== $current) {

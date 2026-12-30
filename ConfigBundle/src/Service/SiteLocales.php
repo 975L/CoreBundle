@@ -13,8 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Intl\Locales;
 
-// The languages a site offers, and the one place anything asks for them - read from "framework.enabled_locales" rather than configs.json, Symfony itself restricting a route's "_locale" to that list and compiling only the catalogues it names
-// A site declaring nothing gets its default locale alone, and everything below then behaves exactly as it did
+// The site's languages from "framework.enabled_locales", the one source for them; a site declaring none gets its default locale alone
 class SiteLocales
 {
     // Read once per request: LocaleListener asks on every front request, and the answer cannot change mid-request
@@ -31,11 +30,8 @@ class SiteLocales
     ) {
     }
 
-    /**
-     * Every language the site offers, the one it is written in first.
-     *
-     * @return list<string>
-     */
+    // Every language the site offers, the one it is written in first.
+    /** @return list<string> */
     public function all(): array
     {
         if (null !== $this->all) {
@@ -50,11 +46,8 @@ class SiteLocales
         return $this->all = $locales;
     }
 
-    /**
-     * The languages a translation may be written in: every language offered but the default, which is the text itself.
-     *
-     * @return list<string>
-     */
+    // The languages a translation may be written in: every language offered but the default, which is the text itself.
+    /** @return list<string> */
     public function translatable(): array
     {
         return array_values(array_filter($this->all(), fn (string $locale) => $locale !== $this->defaultLocale));
@@ -71,12 +64,8 @@ class SiteLocales
         return $this->defaultLocale;
     }
 
-    /**
-     * What the site declared, anything the Intl catalogue does not know dropped rather than refused: a typo would
-     * otherwise 500 every back-office page through EasyAdmin's own Locale::new() - the very screens that would fix it.
-     *
-     * @return list<string>
-     */
+    // Declared locales minus those unknown to Intl, since a typo would 500 every back office page through EasyAdmin's Locale::new()
+    /** @return list<string> */
     private function declared(): array
     {
         return array_values(array_filter($this->enabledLocales, Locales::exists(...)));

@@ -16,16 +16,7 @@ use c975L\UiBundle\Registry\EmailTemplateProviderRegistry;
 use c975L\UiBundle\Repository\EmailTemplateRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-/**
- * Whether the site can actually send the transactional e-mails the installed bundles say it can.
- *
- * A template a bundle declares and the site has no row for still leaves: EmailTemplateRenderer::renderNamed() falls
- * back on the declaration itself, so no customer gets an empty envelope. What the site loses is the ability to edit
- * that wording at all - the back-office has nothing to show - which is worth saying out loud rather than letting an
- * admin conclude the editor is broken.
- *
- * A row emptied by an admin is the graver case and reads as one: there the envelope leaves with nothing in it.
- */
+// Checks transactional emails can be sent: a missing row only loses editing, an emptied one sends an empty email
 class EmailTemplateHealthCheckProvider implements HealthCheckProviderInterface
 {
     public const string KIND = 'email-template';
@@ -68,10 +59,8 @@ class EmailTemplateHealthCheckProvider implements HealthCheckProviderInterface
         return $results;
     }
 
+    // Expected email languages: the site's own plus enabled ones the bundle actually wrote
     /**
-     * The languages this e-mail is expected to exist in: the site's own, plus every enabled one the declaring bundle
-     * actually wrote. A language nobody wrote is not a gap - FormSeeder seeds none, and the renderer falls back.
-     *
      * @param array<string, list<array<int, ?string>>> $blocksByLocale
      *
      * @return string[]
@@ -93,7 +82,7 @@ class EmailTemplateHealthCheckProvider implements HealthCheckProviderInterface
     {
         $label = $name . ' (' . $locale . ')';
 
-        // Missing: the email still leaves, EmailTemplateRenderer falling back on the very wording this row would have been seeded from - but nobody can edit it in the back-office until the row exists, which is a warning rather than the silence this check was written for
+        // Missing row is only a warning: the email still sends from the seeded wording but can't be edited
         if (null === $blocks) {
             return [
                 'url' => $name . '|' . $locale,

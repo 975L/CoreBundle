@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Component\DependencyInjection\Attribute\When;
 
-// Profiles every path the registered DevProfilePathProviderInterface implementations declare, and judges each one - called from c975l:dev-profile:run only. Dev-only counterpart of HealthCheckRunner, and deliberately persists nothing: the health check watches a live site over time, this one hands the developer the list of what to fix in the code sitting on their machine, right now
+// Dev-only profiling and judging of declared paths, persisting nothing
 #[When('dev')]
 class DevProfileRunner
 {
@@ -23,7 +23,7 @@ class DevProfileRunner
     ) {
     }
 
-    // $onlyPaths restricts the run to the given paths, and accepts a path no provider declares (profiling one page while working on it). Empty runs every declared path. Returns one entry per path: ['path' => string, 'label' => ?string, 'metrics' => array, 'issues' => array]
+    // $onlyPaths may name undeclared paths, empty runs all, returning path, label, metrics and issues
     public function run(array $onlyPaths = []): array
     {
         $paths = $this->collectPaths($onlyPaths);
@@ -31,7 +31,7 @@ class DevProfileRunner
             return [];
         }
 
-        // The kernel stays booted from one path to the next, so the very first one pays for everything the others will find warm (config read from the database, twig templates compiled, cache pools filled) and would be reported carrying numbers none of the following ones show. Running it once and dropping the result puts every profiled path on the same footing
+        // Runs the first path once beforehand so warmup costs do not skew it
         $this->devProfileCollector->collect(reset($paths)['path']);
 
         $report = [];

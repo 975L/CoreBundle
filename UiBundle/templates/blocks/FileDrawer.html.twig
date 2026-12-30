@@ -1,4 +1,4 @@
-{# The drawer game: the reader renames a file and watches it jump to its place among the others, sorted as a computer sorts them (ui-file-drawer). Without JavaScript the drawer shows the file under its starting name, in its place #}
+{# Drawer game: renaming a file makes it jump to its sorted place (ui-file-drawer); without JS it shows the starting name #}
 {% set files = files|default('')|split("\n")|map(f => f|trim)|filter(f => f) %}
 {% set name = name|default('')|trim %}
 {% set extension = name|split('.')|last|lower %}

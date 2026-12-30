@@ -18,7 +18,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Standalone, re-runnable equivalent of the scaffold-install step of c975l:site:create (which is gated by a one-time lock file). Meant to pull in a bundle's scaffold/{src,templates,tests,translations} after installing it into an *existing* site (e.g. "composer require c975l/shop-bundle" later on) - ScaffoldInstaller is idempotent, so running this again on an unmodified project is a no-op.
+// Re-runnable scaffold install for bundles added to an existing site, idempotent on an unmodified project
 #[AsCommand(
     name: 'c975l:scaffold:install',
     description: 'Installs (or refreshes) every installed c975L bundle\'s scaffold files into the project'
@@ -40,7 +40,7 @@ class ScaffoldInstallCommand extends Command
         ;
     }
 
-    // Named one by one with the source to compare against: these are the files carrying whatever this site does differently, and the upgrade they still need is a decision only their author can make. The pairs are listed outside the warning block, whose padding would wrap a vendor/ path mid-word - these are meant to be pasted into a diff
+    // Lists customized files with their sources outside the warning block, whose padding would wrap vendor/ paths
     private function reportDiverged(SymfonyStyle $io, array $diverged): void
     {
         if (!$diverged) {
@@ -57,7 +57,7 @@ class ScaffoldInstallCommand extends Command
         $io->newLine();
     }
 
-    // A deletion is the one thing here nobody can undo by re-running the command, so each file is named rather than counted - and named even outside a dry run, where the developer would otherwise learn what left the project from a git status. Under --force this list also holds the ones the site had customized, backed up rather than lost, and the message says where to find them back
+    // Names each deleted file, even outside dry run, saying where backups of customized ones under --force are
     private function reportDeleted(SymfonyStyle $io, array $deleted, bool $dryRun, bool $force): void
     {
         if (!$deleted) {
@@ -107,7 +107,7 @@ class ScaffoldInstallCommand extends Command
         $this->reportDeleted($io, $result['deleted'], $dryRun, $force);
         $this->reportObsolete($io, $result['obsolete']);
 
-        // Nothing is ever backed up outside --force, a customized file being left alone rather than saved elsewhere: stating the count on every run advertises a directory most sites will never see, so the fragment travels with the number it describes. A count of its own rather than a share of the copies, backups coming from the deletions too
+        // Backups only happen with --force or deletions, so they are mentioned only when there are some
         $backedUp = $result['backedUp'] > 0
             ? sprintf(
                 $dryRun ? ', %d to back up into existingFiles/' : ', %d backed up into existingFiles/',
@@ -130,7 +130,7 @@ class ScaffoldInstallCommand extends Command
             $result['skipped']
         );
 
-        // A --path naming nothing reports zero everywhere, which reads exactly like an already up-to-date site: a typo, or a path given as it stands in the bundle ('scaffold/src/Scheduler'), would otherwise go unnoticed across the dozen sites it was being propagated to - hence the non-zero exit code too, so a loop over them stops instead of scrolling green
+        // Non-zero exit for a --path matching nothing, so a typo does not look up to date across a loop of sites
         if ($result['unmatched']) {
             $io->warning($message);
             $io->error(sprintf('No scaffold file matches: %s', implode(', ', $result['unmatched'])));

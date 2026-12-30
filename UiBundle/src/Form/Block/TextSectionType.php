@@ -24,7 +24,7 @@ class TextSectionType extends AbstractBlockType
     use HasBackgroundFieldTrait;
     use HasCssClassesFieldTrait;
 
-    // Matches the ".text-section--{tone}" modifier styled in sass/_page-sections.scss; "normal" is the block's own default and writes no class, so every section stored before this field existed goes on rendering as it did
+    // ".text-section--{tone}" modifier; "normal" is the default and writes no class, so older sections render unchanged
     public const TONES = ['normal', 'secondary'];
 
     public function __construct(
@@ -47,12 +47,12 @@ class TextSectionType extends AbstractBlockType
             ->add('slug', HiddenType::class, [
                 'required' => false,
             ])
-            // Optional like the title above it, and for the same reason: the component prints whichever of the two is filled in, a title alone being a section heading - which is what a page needs over a row of cards. Required, it forced a paragraph nobody wanted under every such heading
+            // Optional like the title, either alone being valid, so a heading over cards needs no forced paragraph
             ->add('content', TrixEditorType::class, [
                 'label' => 'label.content',
                 'required' => false,
             ])
-            // Body copy is what a section standing on its own is read at. Beside a louder one - the companion paragraph of a "text_hook" in the column next to it, a note beside the text it belongs to - the same size reads as a caption dropped in the corner, hence a step above body copy and a quieter color
+            // Lead size and quieter color, as a companion paragraph at body size reads as a stray caption
             ->add('tone', ChoiceType::class, [
                 'label' => 'label.text_tone',
                 'help' => 'label.text_tone_help',
@@ -71,7 +71,7 @@ class TextSectionType extends AbstractBlockType
             FormEvents::SUBMIT,
             function (FormEvent $event): void {
                 $data = $event->getData();
-                // The eyebrow takes over as the slug's source when there is no title: it is then the section's own heading (see components/Text/Section.html.twig), and the in-page anchor must not vanish just because the heading was typed in the other field
+                // The eyebrow sources the slug when there is no title, so the in-page anchor doesn't vanish
                 $data['slug'] = $this->anchorSlugger->slugify($data['title'] ?? null, $data['eyebrow'] ?? null) ?? '';
                 $event->setData($data);
             }

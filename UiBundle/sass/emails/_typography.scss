@@ -1,12 +1,18 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* EMAIL TYPOGRAPHY */
 
-// Every element is colored directly rather than letting it inherit, same as on the page: a mail client applying its own default text color would otherwise win inside the body fragment. The color is fixed rather than themed, to stay coherent with the white background set in _base.scss: a site with a dark palette would otherwise resolve --text to a light color and send white on white
+// Every element colored directly with a fixed ink, as dark-palette --text would send white on the white background
 * {
     font-family: var(--font-family-body);
     color: #000;
 }
 
-// 0.25em rather than the page's 0.5em: an email section holds a few short lines, and the page-level spacing left it airy to the point of pushing the content below the fold. This is the rule SiteBundle used to restate in its own _email-overrides.scss, folded in here so nothing has to override anything
+// 0.25em spacing instead of the page's 0.5em, so short email sections are not too airy
 h1,
 h2,
 h3,
@@ -71,7 +77,7 @@ section {
     font-size: 90%;
 }
 
-// Stated and not read off --label-color like the page's own rule: that token is mixed out of --text and --background, which CssVariableResolver resolves against the admin's own palette right before inlining - a site with a dark palette would send a near-white grey onto the plain white a message keeps (see _base.scss), the same reason the blanket rule fixes its color too. At a grey clearing 4.5:1 on that white - the #808080 the token used to hold reads 3.95:1 there, under AA
+// Fixed grey clearing 4.5:1 on white, since --label-color would resolve against a dark palette
 .text-muted {
     color: #666;
     font-style: italic;

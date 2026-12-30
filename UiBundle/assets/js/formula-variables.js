@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Mounted automatically on <body> by controllers-admin.js — turns the variable names a calculator's formulas may read into buttons that insert them at the cursor (see FormCrudController, the only CollectionField carrying "data-form-outputs-variables" via its "row_attr" form option). A name is a slug derived from a field's label, so it is neither guessable nor short: typed from memory it is the one thing an admin gets wrong, and the parser can only say so after the save. Built here rather than server-side so the help text under the collection stays readable with no JavaScript at all — the list is the same, it just can't be clicked.
+// Mounted on <body>; turns calculator variable names into click-to-insert buttons, leaving the help text readable without JavaScript
 export default class extends Controller {
     connect() {
         this.focused = null;
@@ -19,7 +19,7 @@ export default class extends Controller {
                 return;
             }
 
-            // Anything else the admin reaches is them leaving the formula, and the chips have nowhere to write again - without this, a click in a label field followed by a chip lands the name in the formula they were in two clicks ago, where nobody is looking. The bar itself is not "anything else": a keyboard reaches a chip by tabbing onto it
+            // Focusing anything else means leaving the formula, so chips stop writing there; the chip bar itself is excluded for keyboard use
             if (!event.target.closest?.(".ui-formula-variables")) {
                 this.focused = null;
             }

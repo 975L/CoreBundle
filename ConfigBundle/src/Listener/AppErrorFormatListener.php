@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Listener;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 
-// The mobile app's API tells its errors in JSON whatever the "Accept" header: the site's html error page asks for a session and a logout its stateless firewall does not have, and turned a 403 or a 404 into a 500. On the error alone, a normal answer keeping its own type, and before Symfony's ErrorListener (-128) renders it
+// App API errors in JSON before ErrorListener (-128), as the html error page turned 403 or 404 into 500
 #[AsEventListener(event: 'kernel.exception')]
 class AppErrorFormatListener
 {

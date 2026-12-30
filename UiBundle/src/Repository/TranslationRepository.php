@@ -24,12 +24,8 @@ class TranslationRepository extends ServiceEntityRepository
         parent::__construct($registry, Translation::class);
     }
 
+    // All translated fields of the given owners in one language in one query, as scalars to avoid hydration
     /**
-     * What a whole page needs, in one query: every field of every owner given, said in that language.
-     *
-     * Read as scalars rather than hydrated: a render only ever wants the strings, and hydrating a few hundred
-     * entities to throw them away is the cost this table was designed to avoid.
-     *
      * @param list<int> $ownerIds
      *
      * @return array<int, array<string, string|null>> owner id => field => value
@@ -59,11 +55,8 @@ class TranslationRepository extends ServiceEntityRepository
         return $values;
     }
 
-    /**
-     * Every language one owner has been given, for the screen that writes them.
-     *
-     * @return array<string, array<string, string|null>> locale => field => value
-     */
+    // Every language of one owner, for the editing screen
+    /** @return array<string, array<string, string|null>> locale => field => value */
     public function findByOwner(string $ownerType, int $ownerId): array
     {
         $values = [];
@@ -93,7 +86,7 @@ class TranslationRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    // Whether another owner or another language still shows this file: a duplicated page carries its media's translations, file paths included, so the copy and the original point at the same file until one of them is given its own
+    // Whether another owner or language still uses the file, as duplicated pages share paths
     public function isValueUsedElsewhere(string $ownerType, string $field, string $value, int $ownerId, string $locale): bool
     {
         return (int) $this->createQueryBuilder('t')

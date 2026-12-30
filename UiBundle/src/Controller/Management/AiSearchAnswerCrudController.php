@@ -29,7 +29,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// What visitors asked the site search and what it answered - above all what it found nothing for, which is the content the site lacks. Read-only by nature: the rows are written by the questions themselves (see AiSiteSearch), and the one thing to do with a row is to dismiss it
+// Questions asked to the site search and its answers, especially unanswered ones; rows can only be dismissed
 class AiSearchAnswerCrudController extends AbstractCrudController
 {
     public function __construct(

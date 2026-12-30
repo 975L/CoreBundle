@@ -41,7 +41,7 @@ class CardTypeTest extends TestCase
         }
     }
 
-    // A card carries both class fields, and the split is what they answer: the closed lists are its shape, which the bundle draws itself, where the free one is its palette - a card standing for a scope only the consuming site declares
+    // Cards have two class fields: closed lists for the bundle's shapes, a free one for the consuming site's palette
     public function testItCarriesBothTheClosedListsAndTheFreeSiteClasses(): void
     {
         $added = $this->buildAddedFields();

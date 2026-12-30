@@ -104,7 +104,7 @@ class LegalModelToolsTest extends TestCase
         $this->assertStringNotContainsString('style=', json_encode($customization['extra'], \JSON_THROW_ON_ERROR));
     }
 
-    // An unknown section, a section of the site's own placed first inside another or removed without existing, a language the site does not offer, an account without the role: refused before anything is written
+    // Unknown or misplaced sections, unoffered languages or missing roles are refused before anything is written
     public function testRefusals(): void
     {
         $block = $this->block();

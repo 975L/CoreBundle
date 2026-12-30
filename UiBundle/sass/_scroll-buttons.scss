@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* SCROLL BUTTONS */
 a.pullDown,
 a.backTop {
@@ -12,14 +18,14 @@ a.backTop {
     border-radius: 50%;
     color: var(--back-pull-color);
     background-color: var(--back-pull-background-color);
-    // Dimmed with a filter rather than with "opacity": the "fade-in" class the controller adds animates the opacity up to 1 and fills forwards, which beats any opacity declared here - that is how the 0.6 this rule used to carry never applied. A filter is another property, one no animation of this bundle touches, and it dims the arrow with the disc
+    // Dimmed by filter, not "opacity", which the "fade-in" animation overrides with its fill
     filter: opacity(var(--back-pull-opacity));
     transition: filter 0.2s ease, background-color 0.2s ease;
     // Stepping over whatever a bundle fixes to the bottom of the viewport - a basket bar, a cookie banner - which publishes its own height in the token, the corner staying at 25px when nothing does
     bottom: calc(25px + var(--bottom-bar-height, 0px));
 }
 
-// Stacked over the one pulling down rather than sitting in the opposite corner: the bottom-left corner is the one a cookie banner and a basket bar land in, and only this side is offset by the token above
+// Stacked above the other button, as the bottom-left corner holds the cookie banner and basket bar
 a.backTop {
     bottom: calc(25px + var(--back-pull-size) + 8px + var(--bottom-bar-height, 0px));
 }

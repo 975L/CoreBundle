@@ -2,9 +2,9 @@
 {# Rich usage (clickable title/text per slide) : <twig:c975LUi:Slider:Slider slides="{{ [{image: media, title: '', text: '', url: ''}, ...] }}" id="id" duration="5000" /> #}
 {# Add imageLinksToUrl="true" to also make the image itself link to slide.url instead of advancing to the next slide #}
 {# Add layout="freeflow" for a full-bleed carousel: every slide stays visible side by side and overflows past the viewport's left/right edges, no horizontal scrollbar #}
-{# Add zoom="true" to open the clicked image over the page (see Image/Zoom.html.twig) instead of advancing to the next slide - arrows, dots and swipes still navigate. A media implementing VichMultiSizeImageInterface opens its "-highres.webp", any other one its own file #}
+{# zoom="true" opens the clicked image over the page, using "-highres.webp" for VichMultiSizeImageInterface media #}
 {% set label = label|default("label.pages_gallery"|trans({}, "ui")) %}
-{# What a slide is described as when its own media carries nothing: the caller names what the gallery shows ("fallbackAlt"), and a media whose alternative text was typed in the back-office always wins over it. Without it a gallery of a hundred pages publishes a hundred empty alt attributes - invisible to Google Images, and silent to a screen reader #}
+{# Alt fallback "fallbackAlt" for media with none, back-office text winning, avoiding empty alts #}
 {% set fallbackAlt = fallbackAlt|default('') %}
 {% set class = class|default([])|join(' ') %}
 {% set ratio = ratio|default("free") %}
@@ -30,7 +30,7 @@
             {% if not media.above and media.label %}<p class="text-center"><span class="img-below">{{ media.label|sanitize_html('c975l.rich') }}</span></p>{% endif %}
         {% endset %}
     {% endif %}
-    {# The credits and the rights mention are laid over the media, so a media shown on its own needs a containing block of its own: without one they would anchor to whatever positioned ancestor the page happens to carry. Sized to its content, so the band spans the media and not the column - a portrait scan in a wide column would otherwise wear a band twice its width #}
+    {# Gives a lone media its own containing block sized to content, so credits do not anchor elsewhere #}
     <div class="slider-single-media">
     {% if slide and (slide.title or slide.text) %}
         <div class="slider-single {{ class }}">
@@ -67,7 +67,7 @@
     {% endif %}
     </div>
 {% elseif mediaList|length > 1 %}
-    {# Named by aria-label rather than by a hidden heading: an <h3> under a page's <h1> skips level 2, a validation error on every page carrying a slider, for a title nobody reads - aria-label names the region just as well and leaves nothing in the outline #}
+    {# Named by aria-label, as a hidden <h3> under <h1> would skip a level and fail validation #}
     <section id="{{ id }}" class="slider {{ layout == "freeflow" ? "slider-freeflow" : "" }} {{ ratio != "free" ? "slider-ratio-" ~ ratio : "" }} {{ class }}" aria-label="{{ label|default("Image slider") }}" data-controller="slider" data-slider-id="{{ id }}" data-slider-duration="{{ duration|default(0) }}">
         <ul class="slider-list">
         {% for slideMedia in mediaList %}

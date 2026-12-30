@@ -42,7 +42,7 @@ class DeclaredUrlsHealthCheckPassTest extends TestCase
         );
     }
 
-    // This pass is the only thing allowed to instantiate the provider: autowiring it from the src/ resource scan asks for a single SitemapProviderInterface implementation, which no app has - the container then fails to compile before anything else runs
+    // Only this pass may instantiate the provider, as autowiring it from src/ scanning would fail compilation without a single implementation
     public function testServicesFileExcludesTheProviderFromAutowiring(): void
     {
         // PARSE_CUSTOM_TAGS: services.yaml uses !tagged_iterator, which the parser rejects otherwise
@@ -132,7 +132,7 @@ class DeclaredUrlsHealthCheckPassTest extends TestCase
         $this->assertSame([], $this->healthCheckDefinitions($container));
     }
 
-    // The generated providers must survive a real compilation, which is where an invalid reference would surface - collected here the same way ConfigBundle's HealthCheckRunner collects them, so they aren't removed as unused before anything gets checked
+    // Generated providers must survive compilation, collected like HealthCheckRunner does so they aren't removed as unused
     public function testTheGeneratedProvidersCompile(): void
     {
         $container = $this->createContainer();

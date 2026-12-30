@@ -25,7 +25,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The problems visitors reported, read and deleted here, their treatment living in the site's inbox or in whatever ticketing reads them (see ReportFeedController). Nothing of a report is editable: its words are its author's
+// Visitor reports, read and deleted here and treated in the inbox or ticketing; nothing is editable
 class ReportCrudController extends AbstractCrudController
 {
     public function __construct(

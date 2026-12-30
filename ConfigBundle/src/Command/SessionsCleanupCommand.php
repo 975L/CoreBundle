@@ -17,17 +17,8 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+// Deletes the expired PdoSessionHandler rows on a schedule, as PHP may never run its own garbage collection on a managed host
 /**
- * Deletes the expired rows of the PdoSessionHandler table.
- *
- * PHP's own garbage collection is probabilistic (session.gc_probability/gc_divisor) and the
- * handler only prunes when PHP happens to call it, which on a managed host can be never:
- * 14 331 rows had piled up on a site in ten days, 14 329 of them expired. This is the same
- * DELETE the handler would run, on a cadence instead of on a dice roll.
- *
- * Usage:
- *   php bin/console c975l:config:sessions-cleanup
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */

@@ -141,7 +141,7 @@ export default class extends Controller {
     }
 
     position(target) {
-        // A wrapper is display:contents and measures as a zero rect, so the descent goes on until something painted is measured: the block can sit under several of them stacked (.block-editable, then .block-animation)
+        // Descends through display:contents wrappers measuring as zero until something painted is measured
         let measured = target;
         let rect = measured.getBoundingClientRect();
         while (0 === rect.width && 0 === rect.height && measured.firstElementChild) {
@@ -152,7 +152,7 @@ export default class extends Controller {
         // Measured coordinates can't be carried by a class, and a style written from JS onto the element is never covered by a nonce, so they go into a nonce'd <style> - the only inline form a nonce authorizes
         if (!this.positionRule && !this.positionUnavailable) {
             this.positionStyle = createNoncedStyleElement();
-            // A CSP that rejected the element leaves no sheet behind. Giving up once, rather than throwing out of a mouseover handler - this is an editor's convenience, and it must not take the page down with it. Remembered, or every pointer move would append one more dead <style> to the head
+            // If CSP rejected the <style>, give up once and remember, never throwing from mouseover or appending more elements
             if (this.positionStyle.sheet) {
                 this.positionStyle.sheet.insertRule(".block-edit-overlay-btn{top:0;left:0}", 0);
                 this.positionRule = this.positionStyle.sheet.cssRules[0];
@@ -167,8 +167,7 @@ export default class extends Controller {
             return;
         }
 
-        // The rule is mutated through the CSSOM rather than rewritten: this runs on every scroll event, and rewriting textContent would re-parse the sheet each time. The <style> element stays the same one, so the nonce still covers it
-        // The block's right edge; CSS translateX(-100%) right-aligns the button on it. Clamped below the fixed header rather than the viewport's edge: on a block taller than the screen the button otherwise sat over the navbar, where nobody looks for it - same token and default as the scroll-margin-top rules (see _map.scss), read as pixels
+        // Mutates the rule via CSSOM on scroll (nonce still covers it), aligning the button on the block's right edge below the fixed header
         const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scroll-offset"));
         const headerOffset = Number.isNaN(offset) ? 80 : offset;
         this.positionRule.style.setProperty("top", `${Math.max(rect.top, headerOffset) + 8}px`);

@@ -20,21 +20,19 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Looks for the traces an intrusion leaves rather than for the doors it came through - the other security checks here (see SecurityHeadersHealthCheckProvider, SecurityMisconfigurationHealthCheckProvider) all answer "is this closed", which says nothing about whether someone already walked in. Three traces, chosen for having no innocent explanation on a deployed site: an executable file where only uploads are written, a working tree that no longer matches what was deployed, and a privileged account more than the last run counted.
-//
-// None of them proves an intrusion on its own, and none is meant to: what they have in common is that a site nobody touched produces none of them, so any one of them is worth a look. A check that cannot run says so (skipped) rather than passing, silence being what this whole provider exists to break.
+// Looks for intrusion traces, executables in uploads, changed tree or new admins, reporting skipped when it cannot run
 #[AsHealthCheck(frequency: AsHealthCheck::FREQUENCY_WEEKLY)]
 class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
 {
     public const string KIND = 'intrusion';
 
-    // Anything a web server can be talked into executing, whatever it was uploaded as. Extensions rather than mime types: a webshell is a text file by every measure but the one that matters, which is what the server does when the url is asked for
+    // Executable extensions rather than mime types, since a webshell is just a text file
     private const array EXECUTABLE_EXTENSIONS = [
         'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phps', 'phtml', 'phar', 'pht',
         'cgi', 'pl', 'py', 'sh', 'htaccess',
     ];
 
-    // Files the framework itself rewrites in the working tree, dropped from what "changed since deployment" reports. config/reference.php is dumped by FrameworkBundle on every debug-mode container compile (a console command run with any env but prod, which a deployment running its migrations in a dedicated env does): it is a versioned file nothing ever loads, written for the IDE alone, so it drifts on every deploy and would leave this row in warning for good - the one thing that makes the other traces worth reading
+    // Ignores framework-rewritten files like config/reference.php, which would keep this warning forever
     private const array GENERATED_PATHS = ['config/reference.php'];
 
     // Suffixes the three rows are keyed by, appended to the site root so each keeps its own history (results are stored per url and kind)
@@ -76,7 +74,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
         ];
     }
 
-    // Every directory a bundle declared as holding files no git clone and no dump can bring back (see BackupPathProviderInterface) - which is the same list as "everywhere this site writes what visitors and editors send it". Read off the providers rather than named here, so a bundle added later is covered without this class knowing it exists
+    // Every directory the bundles declare as holding uploads (see BackupPathProviderInterface), so a new bundle is covered without a change here
     private function checkUploadDirectories(string $siteRoot): array
     {
         $found = [];
@@ -116,7 +114,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
         $output = [];
         $returnVar = 1;
 
-        // Nothing from outside reaches this: one fixed subcommand, and the only interpolated value is the project directory the kernel itself was booted from. "--porcelain" is the stable, parseable form, and "--untracked-files=no" keeps the answer to what was deployed and has since changed - what the site writes as it runs is untracked, and listing it would make this row a permanent warning on every deployed site
+        // Fixed git subcommand with the project directory as only variable; untracked files are left out as the site writes some while running
         @\exec(\sprintf('git -C %s status --porcelain --untracked-files=no 2>/dev/null', \escapeshellarg($this->projectDir)), $output, $returnVar);
 
         if (0 !== $returnVar) {
@@ -138,7 +136,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
         );
     }
 
-    // Whether one "XY path" line of the porcelain output names something worth reporting - an empty line and the framework's own generated files are not. The path is what follows the two status columns, and a rename ("R  old -> new") is judged on the name it now carries, which is the file actually sitting in the tree
+    // Whether a porcelain line is reportable, judging renames on the new name
     private function isReportable(string $line): bool
     {
         if ('' === $line) {
@@ -150,7 +148,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
         return !\in_array(trim(end($renamed), '"'), self::GENERATED_PATHS, true);
     }
 
-    // How many accounts hold the role that opens the back office, against how many held it last time. A count rather than a list: who they are is the site's business, and the number moving on its own is the whole signal
+    // Count of back office role holders against last time, a count rather than a list
     private function checkPrivilegedAccounts(string $siteRoot): array
     {
         $adminRole = (string) $this->configService->get('site-role-admin');
@@ -183,7 +181,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
         );
     }
 
-    // The count the last run kept as reference, from the results the runner already persists - no state of its own to keep, and none to migrate. A gain an admin acknowledged becomes the new reference, one left unacknowledged never does
+    // Reference count from the last results, an acknowledged gain becoming the new reference
     private function referenceAccountCount(string $siteRoot): ?int
     {
         $result = $this->healthCheckResultRepository->findLatestByUrlAndKind($siteRoot . self::ROW_ACCOUNTS, self::KIND);
@@ -230,7 +228,7 @@ class IntrusionHealthCheckProvider implements HealthCheckProviderInterface
     {
         $found = [];
 
-        // CATCH_GET_CHILD so a sub-directory that cannot be read (permissions, a mount gone, a directory removed mid-walk) is skipped instead of aborting the walk - the alternative is an exception the runner turns into a failed command, losing the rows every other provider already produced
+        // CATCH_GET_CHILD skips an unreadable sub-directory rather than failing the command and losing the other providers' rows
         $iterator = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS),
             \RecursiveIteratorIterator::LEAVES_ONLY,

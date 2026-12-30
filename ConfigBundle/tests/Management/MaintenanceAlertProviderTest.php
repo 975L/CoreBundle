@@ -95,7 +95,7 @@ class MaintenanceAlertProviderTest extends TestCase
         $this->assertSame('description.maintenance_alert_long', $alerts[0]['description']);
     }
 
-    // The dashboard renders for an editor now, who can neither reopen the site nor read the settings screen the alert links to - both of its alerts carry the admin bar so AlertBuilder drops them for that user
+    // Editors can't reopen the site or read settings, so both dashboard alerts carry the admin bar and are dropped for them
     public function testBothAlertsCarryTheAdminRole(): void
     {
         $alerts = $this->createProvider(

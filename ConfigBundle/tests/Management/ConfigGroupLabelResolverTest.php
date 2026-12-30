@@ -18,11 +18,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // The "pick a group" screen reads in the admin's language, so it is ordered in it too
 class ConfigGroupLabelResolverTest extends TestCase
 {
-    /**
-     * The French labels of the groups that used to come out as "ai", "backup", "credits".
-     *
-     * @var array<string, string>
-     */
+    // The French labels of the groups that used to come out as "ai", "backup", "credits".
+    /** @var array<string, string> */
     private const array LABELS = [
         'ai' => 'IA',
         'backup' => 'Sauvegarde',
@@ -44,7 +41,7 @@ class ConfigGroupLabelResolverTest extends TestCase
         $this->assertSame('', $this->resolver()->label(null));
     }
 
-    // "Sécurité" before "Système" is what a reader expects and what Collator gives; the fallback the resolver keeps for an install without ext-intl cannot tell, so the expectation is only asserted where the extension is there
+    // The Sécurité before Système order needs Collator, so it is only asserted where ext-intl exists
     #[RequiresPhpExtension('intl')]
     public function testTheRowsAreOrderedOnWhatTheAdminReads(): void
     {

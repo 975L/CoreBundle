@@ -14,17 +14,13 @@ use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// Builds the diagnostic report an admin downloads off the "Health check" page to hand over to whoever fixes the site - a developer, a support desk, an AI assistant. The dashboard says what is wrong on the site; this says it in a form something else can read, which is what a screenshot of a table never is.
-//
-// It is the status report (see StatusReportBuilder: what this site runs, and what its checks last found) plus the very same run's rows carrying the "details" that report deliberately leaves out - the checkers' raw payloads, which is what makes a row actionable. Those stay out of /status/report because that payload leaves the site over the network; here the file is served to an authenticated admin who asked for it, and the whole point is the details. Whoever reads it can therefore stop at "checks" and get exactly what a console would.
-//
-// Read-only and side-effect free, so it can be asked for as often as wanted.
+// Downloadable status report plus rows with raw details, kept off /status/report which leaves over the network
 class HealthCheckReportBuilder
 {
     // Bumped whenever the payload's shape changes in a way a reader has to care about
     public const VERSION = 1;
 
-    // The rows worth carrying: an "ok" row says nothing to fix, and a "skipped" one says the check never ran. Both still show in the counts below, so a reader sees what was checked rather than reading this list as the whole run
+    // Only actionable rows, ok and skipped ones still counted below
     private const array REPORTED_STATUSES = [HealthCheckResult::STATUS_ERROR, HealthCheckResult::STATUS_WARNING];
 
     public function __construct(
@@ -44,7 +40,7 @@ class HealthCheckReportBuilder
         ];
     }
 
-    // Every row that needs acting on, details included. Nothing is capped, unlike the status report's own issue list: that one travels over the network and has to stay sized by the site's state rather than by its content, where this one is a file an admin downloads - a report cut short is a report whose reader fixes what it happened to show
+    // Every actionable row with details and no cap, since a cut report hides what to fix
     private function getResults(): array
     {
         $results = [];
@@ -72,7 +68,7 @@ class HealthCheckReportBuilder
         return $results;
     }
 
-    // A backup's errors and warnings are mysqldump's, tar's and rclone's raw output, naming the database, its user and its host: below ROLE_SUPER_ADMIN they become their count, as BackupAlertProvider shows them
+    // Below ROLE_SUPER_ADMIN backup errors become counts, since raw output names the database user and host
     private function getDetails(HealthCheckResult $row): ?array
     {
         $details = $row->getDetails();

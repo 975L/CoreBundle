@@ -5,7 +5,7 @@ namespace App\Tests\Controller;
 use c975L\ConfigBundle\Test\SessionStartRecorder;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-// A started session costs a connection to its store on every single request, so nothing rendered for an anonymous visitor may start one - see the flash guards in SiteBundle's and UiBundle's layouts, the regression this covers
+// A session costs a store connection per request, so anonymous pages must never start one
 class AnonymousSessionTest extends WebTestCase
 {
     public function testAnonymousRequestStartsNoSession(): void

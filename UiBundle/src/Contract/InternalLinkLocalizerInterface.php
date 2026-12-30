@@ -10,9 +10,9 @@
 
 namespace c975L\UiBundle\Contract;
 
-// The same link, read in the language the page around it is being read in: a card, a call to action or a word in a rich text pointing at "/pages/nos-ateliers" sends a visitor reading the site in English to "/en/pages/nos-ateliers", and never back into the language they left. Implemented by the bundle owning the pages - only it knows which urls are its own, which of them a language really answers for, and what the localised route is called; with none registered every link is left exactly as it was stored
+// Rewrites a link into the page's reading language so visitors aren't sent back; without an implementation links stay as stored
 interface InternalLinkLocalizerInterface
 {
-    // The value as the current language reads it - a bare path, or a whole rich text whose own links are rewritten - given back unchanged for anything the implementation does not recognise: an external url, an anchor, a mailto, a page saying nothing in this language, and every request served in the writing language
+    // The value in the current language, unchanged if unrecognised: external url, anchor, mailto, untranslated page or writing language
     public function localize(string $value): string;
 }

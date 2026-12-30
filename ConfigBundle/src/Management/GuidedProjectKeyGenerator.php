@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Derives the localStorage key the guided-project panel stores its progress under (see assets/js/guided-project.js). A project being a replayable exercise rather than a record, its progress isn't worth a table - but two admins sharing one browser profile would then share one key, hence this per-user scoping. Never by the user identifier itself: that's usually an email, and a localStorage key outlives the session, so the next person on a shared machine would read the previous admin's address straight from the devtools. HMAC rather than a plain digest, an email living in a space small enough to be brute-forced back from one - keyed with the application secret, the result gives nothing away
+// Per-user localStorage key as an HMAC with the app secret, so it never exposes the email on shared machines
 class GuidedProjectKeyGenerator
 {
     private const int LENGTH = 16;

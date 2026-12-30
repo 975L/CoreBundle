@@ -5,7 +5,7 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-// OpenFreeMap's side of the map (see assets/js/map.js and Map/OpenFreeMapProvider): its vector style drawn by this bundle's own copy of MapLibre, and the Leaflet driver taking over wherever that cannot be drawn
+// OpenFreeMap side: vector style drawn by vendored MapLibre, falling back to the Leaflet driver where it cannot
 import { BOUNDS_PADDING, PIN_SIZE, load } from "./map.js";
 import leaflet from "./map-leaflet.js";
 

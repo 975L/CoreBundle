@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Contract;
 
-// A user whose inactivity is tracked, so c975l:config:users-cleanup can warn then anonymize the accounts left unused (GDPR storage limitation). Optional rather than added to UserInterface: a site whose User doesn't implement it yet keeps working, the command and LastLoginSubscriber simply leaving it alone until it re-scaffolds
+// Inactivity tracking for users-cleanup, optional so sites without it keep working until re-scaffolding
 interface InactivityAwareInterface extends UserInterface
 {
     // The domain of the address an anonymized account is given, reserved by RFC 2606 so no email can ever reach it - also how the command tells those accounts apart without a column of their own
@@ -31,6 +31,6 @@ interface InactivityAwareInterface extends UserInterface
 
     public function setInactivityNoticeSentAt(?\DateTimeInterface $inactivityNoticeSentAt): static;
 
-    // Replaces every personal data by a neutral value, the row itself staying for what refers to it (payments, invoices, credits kept for the accounting retention). The app's entity knows its own fields, hence here rather than in the command
+    // Replaces personal data with neutral values, keeping the row for accounting, the app knowing its own fields
     public function anonymize(): void;
 }

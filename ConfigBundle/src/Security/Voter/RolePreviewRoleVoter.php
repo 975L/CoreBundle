@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\RoleVoter;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
-// Takes the place of Symfony's own role voter, the only one answering ROLE_* attributes: every isGranted(), #[IsGranted], EasyAdmin permission and access_control rule then sees the previewed level's roles (see RolePreview). Which of Symfony's two role voters it stands in for is decided by RolePreviewRoleVoterPass, and the site's role_hierarchy - empty unless one is declared - is still applied to the previewed roles
+// Replaces Symfony's role voter so every ROLE_* check sees the previewed roles, with the site's role_hierarchy still applied
 class RolePreviewRoleVoter extends RoleVoter
 {
     public function __construct(

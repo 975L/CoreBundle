@@ -14,7 +14,7 @@ use c975L\UiBundle\Entity\Translation;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The demo dataset said in every language the site declares, read off the very catalogues it was seeded from: a sample catalog holds translation keys rather than prose (see ShopSampleCatalog), and the same key read in another language is that row's translation, already shipped with the bundle. Two passes, a translation naming its owner by identifier: a provider stages its rows as it builds them and yields them through DemoFixtureLinkerInterface once the loader's first flush is in
+// Demo data in every site language from its seeding catalogues, in two passes since translations need ids
 class DemoFixtureTranslator
 {
     /** @var list<array{owner: object, ownerType: string, domain: string, keys: array<string, string>, format: ?callable}> */
@@ -30,9 +30,8 @@ class DemoFixtureTranslator
     ) {
     }
 
+    // An entity being seeded, with the catalogue key of each translatable field
     /**
-     * An entity being seeded, and which catalogue key each of its translatable fields was written from.
-     *
      * @param array<string, string>           $keys   field => the key the value was read from, fields carrying prose of their own left out
      * @param (callable(string): string)|null $format what the provider wrapped the words in before storing them - a block holding its prose as "<div>...</div>" stores its translation the same way, or the two read as two different texts to whatever compares them
      */
@@ -64,7 +63,7 @@ class DemoFixtureTranslator
                 foreach ($this->translatable() as $locale) {
                     $value = $this->translator->trans($key, [], $entry['domain'], $locale);
 
-                    // A catalogue saying nothing in that language gives the key back, or the very words the site is written in: an untranslated row is what a reader already sees, and a row saying that is a row saying nothing
+                    // A language without its own wording returns the key or source, so no row is stored for it
                     if ($value === $key || $value === $source) {
                         continue;
                     }
@@ -75,7 +74,7 @@ class DemoFixtureTranslator
         }
     }
 
-    // The languages a translation may be written in - every one the site declares but the one it is written in. Read off "kernel.enabled_locales" rather than off ConfigBundle's SiteLocales, which lives a layer above this one
+    // Languages to translate into, from "kernel.enabled_locales" as SiteLocales lives a layer above
     /** @return list<string> */
     private function translatable(): array
     {

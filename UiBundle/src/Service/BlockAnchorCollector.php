@@ -12,14 +12,13 @@ namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Entity\Block;
 
-// Every in-page anchor a set of Blocks declares, as "fragment => label" - single source shared by SiteBundle's MenuLinkType (listing the anchors a menu link can target) and MenuExtension (labelling an already saved "page:ID#fragment" target), so both always agree on what a block's rendered HTML id actually is. Nested container slots are walked too: the sections actually visible on a page are often those, not the container holding them
+// All in-page anchors of blocks as "fragment => label", nested slots included, shared by MenuLinkType and MenuExtension
 class BlockAnchorCollector
 {
     // Kinds whose rendered id prefixes the slug instead of using it as-is (see Article.html.twig's id="article-{slug}")
     private const array SLUG_PREFIXES = ['article' => 'article-'];
 
-    // @param iterable<Block> $blocks
-    // @return array<string, string>
+    // @param iterable<Block> $blocks @return array<string, string>
     public function collect(iterable $blocks): array
     {
         $anchors = [];
@@ -35,8 +34,7 @@ class BlockAnchorCollector
         return $anchors;
     }
 
-    // The fragment (HTML id) a block is reachable at, plus the label naming it - null when it declares no anchor at all
-    // @return array{fragment: string, label: string}|null
+    // The fragment (HTML id) a block is reachable at, plus the label naming it - null when it declares no anchor at all @return array{fragment: string, label: string}|null
     private function anchor(Block $block): ?array
     {
         $data = $block->getData();
@@ -47,7 +45,7 @@ class BlockAnchorCollector
             return null;
         }
 
-        // "anchor" (see HasAnchorFieldTrait) is rendered as "<anchor>-<blockId>" by BlockExtension::buildAnchorId(), the trailing id keeping two blocks sharing the same anchor apart; a "slug" (auto-derived from the title, e.g. "text_section") is rendered as-is
+        // "anchor" renders as "<anchor>-<blockId>" to stay unique, while an auto-derived "slug" renders as-is
         return [
             'fragment' => '' !== $anchor
                 ? $anchor . '-' . $block->getId()
@@ -56,11 +54,11 @@ class BlockAnchorCollector
         ];
     }
 
-    // The block's own title, falling back to its eyebrow (the heading of a section typed with no title, see Text/Section.html.twig) then to the raw anchor - markup is stripped because some kinds (hero, cta_band) use a TrixEditorType title, whose inline tags must not leak into a plain-text select option or a menu label
+    // Block title, else eyebrow, else anchor, with markup stripped since Trix titles carry inline tags
     private function label(array $data, string $fallback): string
     {
         foreach (['title', 'eyebrow'] as $key) {
-            // Each tag becomes a space, then entities are decoded back to the character they stand for - a Trix title stores "&" as "&amp;" and a non-breaking space as "&nbsp;", both of which would otherwise read literally in a select option. Decoded after the strip, never before, else a "&lt;b&gt;" the editor typed as text would come back as a tag
+            // Tags become spaces, then entities decode, never before, else typed "&lt;b&gt;" would become a tag
             $plain = html_entity_decode((string) preg_replace('/<[^>]*>/', ' ', (string) ($data[$key] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
             // Runs of whitespace collapse, U+00A0 included since "\s" doesn't cover it: stripping alone would weld the two lines of a "Marre<br>des radars" title into "Marredes radars"

@@ -30,11 +30,8 @@ class RoutingTest extends TestCase
         yield 'media file' => [MediaController::class, MediaController::ROUTE, 'open'];
     }
 
-    /**
-     * A route attribute binds to whichever method follows it, so a private helper extracted in between silently steals it - and the controller is then not callable at all. Loaded here as the router itself would.
-     *
-     * @param class-string $controller
-     */
+    // A route attribute binds to the next method, so an extracted private helper steals it; loaded here as the router would
+    /** @param class-string $controller */
     #[DataProvider('publicRoutes')]
     public function testRouteIsBoundToItsPublicAction(string $controller, string $routeName, string $method): void
     {
@@ -45,11 +42,8 @@ class RoutingTest extends TestCase
         $this->assertSame($controller . '::' . $method, $route->getDefault('_controller'));
     }
 
-    /**
-     * Every route of these controllers points at a public method, whatever its name.
-     *
-     * @param class-string $controller
-     */
+    // Every route of these controllers points at a public method, whatever its name.
+    /** @param class-string $controller */
     #[DataProvider('controllers')]
     public function testEveryRouteTargetsAPublicMethod(string $controller): void
     {
@@ -66,9 +60,7 @@ class RoutingTest extends TestCase
         }
     }
 
-    /**
-     * The review page carries a session-bound honeypot and a csrf token: its no-store headers must sit on the action itself, not on a helper the router never calls.
-     */
+    // The review page carries a session-bound honeypot and a csrf token: its no-store headers must sit on the action itself, not on a helper the router never calls.
     public function testReviewActionKeepsItsCacheAttribute(): void
     {
         $attributes = new \ReflectionMethod(ReviewController::class, 'new')->getAttributes(Cache::class);
@@ -81,7 +73,7 @@ class RoutingTest extends TestCase
         $this->assertTrue($cache->mustRevalidate);
     }
 
-    // Neither under /medias/ nor ending in .pdf: a site's web server answers those paths itself when no file sits there, and the request would never reach the controller. Numeric only, so nothing else is ever taken for a media id
+    // Neither under /medias/ nor ending in .pdf, which web servers answer themselves; numeric only, so nothing else is taken for a media id
     public function testMediaRouteStaysOutOfTheWebServersStaticPaths(): void
     {
         $route = new AttributeRouteControllerLoader()->load(MediaController::class)->get(MediaController::ROUTE);

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// One anti-bot service the public forms can be protected by (reCAPTCHA ships with this bundle) - auto-tagged, so a site or a bundle adding one only implements it and names its slug in "captcha-provider". Its browser script mints a token on submit, which the provider alone can check; CaptchaVerifier decides when it is asked. Each provider reads its own configs, the slugs staying its business
+// An anti-bot service for public forms (reCAPTCHA ships here), auto-tagged and named in "captcha-provider"
 #[AutoconfigureTag('c975l.captcha_provider')]
 interface CaptchaProviderInterface
 {

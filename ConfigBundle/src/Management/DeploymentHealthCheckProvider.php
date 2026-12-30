@@ -19,7 +19,7 @@ use c975L\ConfigBundle\Service\SslCertificateClient;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Three site-wide deployment checks nothing else covers, all silent when they break: that http:// actually redirects to https:// (a vhost/proxy setting no page-level check can see - the site itself answers perfectly well over https meanwhile), that an unknown url answers a real 404 carrying the site's own error page (a soft 404 answering 200 has search engines index every typo as a page), and that the site isn't served a second time under the other spelling of its host (www vs apex). All three are asked of urls nobody visits - which is precisely why nothing else reports them
+// Silent deployment checks, http to https redirect, real 404 page, and no second copy under www or apex
 class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
 {
     // Deliberately a fixed url rather than a random one: the same path is probed on every run, so it reads as this check in the access logs instead of as a rotating stream of unexplained 404s
@@ -58,7 +58,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         return array_merge($rows, $this->checkHostVariant($siteUrl));
     }
 
-    // The same site served a second time under the other spelling of its host - "www.example.com" when "site-url" declares "example.com", and the reverse. Two hosts answering the same pages are two sites to a search engine: each page exists twice, and the links and the history it earned are split between the two instead of adding up. Nothing on the site shows it, since the host that has to be asked is the one nobody ever uses. A redirect settles it, whichever of the two is kept, as long as it lands on the host "site-url" declares
+    // The other www or apex spelling must redirect to "site-url" host, else search engines split the site in two
     private function checkHostVariant(string $siteUrl): array
     {
         $host = parse_url($siteUrl, \PHP_URL_HOST);
@@ -81,14 +81,14 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         return [$this->judgeHostVariant($url, $label, $variantHost, $host, $response)];
     }
 
-    // A call that never completed says two opposite things, and used to be read as only one of them. Nothing resolving means nothing is served under that spelling, which is the pass this check looks for - but a host that does resolve and still refuses the connection is the worst of the three cases, and was being reported as that same pass. A crawler asking it for robots.txt gets no answer either, and an unreadable robots.txt is not taken as "allowed": Googlebot treats it as a blanket refusal and leaves the whole host alone, which Search Console then reports as "Blocked by robots.txt" on urls the site never blocked anywhere
+    // Unresolved host passes, but a resolving one refusing connections fails, as Googlebot treats robots.txt as blocked
     private function judgeUnreachableVariant(string $url, string $label, string $variantHost, \Throwable $exception): array
     {
         if (!$this->hostResolver->resolves($variantHost)) {
             return $this->row($url, $label, HealthCheckResult::STATUS_OK, 'label.health_check_host_variant_absent', ['%host%' => $variantHost]);
         }
 
-        // Naming what the certificate does cover is what turns "the connection failed" into the one action to take - reissuing it for both spellings of the host. A certificate that covers this host fine leaves the refusal unexplained, and saying so plainly beats blaming the wrong thing
+        // Names what the certificate covers, pointing at reissuing it for both host spellings, or says it is unexplained
         $names = $this->certificateNames($variantHost);
 
         return [] !== $names && !$this->certificateCovers($names, $variantHost)
@@ -96,8 +96,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
             : $this->row($url, $label, HealthCheckResult::STATUS_ERROR, 'label.health_check_host_variant_unreachable', ['%host%' => $variantHost, '%message%' => $exception->getMessage()], ['issue' => 'host-variant-unreachable', 'error' => $exception->getMessage()]);
     }
 
-    // The hostnames the certificate this variant presents is valid for, or none at all when it presents nothing readable - the check is already reporting a failure either way, so an unreadable certificate only costs the explanation, never the row
-    // @return list<string>
+    // Hostnames of the variant's certificate, empty if unreadable, which only costs the explanation
     private function certificateNames(string $host): array
     {
         try {
@@ -107,8 +106,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         }
     }
 
-    // Whether any name on the certificate covers this host, wildcards included - "*.example.com" covers "www.example.com" but never the apex itself, which is the asymmetry that leaves a "www" alias uncovered by a certificate issued for the apex alone (Let's Encrypt issues exactly what it was asked for, and adding the alias to the hosting panel doesn't reissue it)
-    // @param list<string> $names
+    // Whether the certificate covers the host, "*.example.com" never covering the apex
     private function certificateCovers(array $names, string $host): bool
     {
         $host = strtolower($host);
@@ -122,7 +120,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         $status = $response['statusCode'];
 
         if ($status >= 300 && $status < 400) {
-            // A relative Location ("/") redirects within the variant host itself, leaving both hosts serving the site just as much as no redirect at all - only the host it lands on settles which of the two is the site
+            // A relative Location stays on the variant host, only the final host deciding
             return parse_url((string) $response['location'], \PHP_URL_HOST) === $host
                 ? $this->row($url, $label, HealthCheckResult::STATUS_OK, 'label.health_check_host_variant_redirect_ok', ['%host%' => $variantHost])
                 : $this->row($url, $label, HealthCheckResult::STATUS_WARNING, 'label.health_check_host_variant_redirect_elsewhere', ['%url%' => (string) $response['location']], ['issue' => 'host-variant-redirect', 'location' => $response['location']]);
@@ -159,7 +157,7 @@ class DeploymentHealthCheckProvider implements HealthCheckProviderInterface
         return $this->row($url, $label, HealthCheckResult::STATUS_OK, 'label.health_check_https_redirect_ok');
     }
 
-    // "Custom" is a heuristic, same spirit as SeoFilesHealthCheckProvider's robots.txt one: an error page rendered inside the site's own layout carries the site name somewhere (header, footer, title), the framework's default one never does. It only ever downgrades an otherwise correct 404 to a warning, and is skipped altogether when no site-name is configured to match against
+    // Heuristic warning when the 404 page lacks the site name, skipped without site-name
     private function checkNotFoundPage(string $siteUrl): array
     {
         $label = $this->translator->trans('label.health_check_deployment_not_found', [], 'config');

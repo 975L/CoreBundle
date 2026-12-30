@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Form;
 
 use PHPUnit\Framework\TestCase;
 
-// Every rich-text field of the dashboard offers the rephrase toolbar, whichever of the two editors renders it: UiBundle's own TrixEditorType inside a block, EasyAdmin's TextEditorField in every other bundle's CRUD
+// Every dashboard rich-text field offers the rephrase toolbar, both UiBundle's TrixEditorType and EasyAdmin's TextEditorField
 class AiRephraseThemeTest extends TestCase
 {
     private function theme(): string

@@ -16,13 +16,16 @@ final class MySqlOptionsFile
     // Writes the file, readable by its owner alone, and returns its path: the caller removes it once done
     public static function write(ConfigServiceInterface $configService, string $prefix): string
     {
-        $path = tempnam(sys_get_temp_dir(), $prefix);
-        chmod($path, 0600);
-        file_put_contents($path, self::content(
+        // Built first, so a refused credential leaves no file behind
+        $content = self::content(
             (string) $configService->get('site-backup-db-host'),
             (string) $configService->get('site-backup-db-user'),
             (string) $configService->get('site-backup-db-password'),
-        ));
+        );
+
+        $path = tempnam(sys_get_temp_dir(), $prefix);
+        chmod($path, 0600);
+        file_put_contents($path, $content);
 
         return $path;
     }
@@ -33,9 +36,13 @@ final class MySqlOptionsFile
         return "[client]\nhost=" . self::quote($host) . "\nuser=" . self::quote($user) . "\npassword=" . self::quote($password) . "\n";
     }
 
-    // One value as the option file parser reads it back unchanged
+    // One value as the option file parser reads it back unchanged, a line break refused as it would open another option
     private static function quote(string $value): string
     {
+        if (1 === preg_match('/[\x00-\x1F\x7F]/', $value)) {
+            throw new \InvalidArgumentException('A database credential holds a control character.');
+        }
+
         return '"' . addcslashes($value, '\\"') . '"';
     }
 }

@@ -12,8 +12,7 @@ namespace c975L\ConfigBundle\Scheduler;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// One command a bundle wants run on a cadence, as declared by a MaintenanceTaskProviderInterface
-// #[Exclude] because services.yaml registers all of src/ as public autowired services, and a value object with scalar arguments can't be autowired: without it, every app installing the bundle fails to compile its container
+// One command a bundle wants run on a cadence; #[Exclude] as services.yaml autowires all of src/ and scalar arguments would break compilation
 #[Exclude]
 class MaintenanceTask
 {

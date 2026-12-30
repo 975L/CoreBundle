@@ -436,7 +436,7 @@ class ThemeVariablesCssListenerTest extends TestCase
         $this->assertSame('', file_get_contents($this->cssPath));
     }
 
-    // Guards against configs persisted before this listener existed (or restored from a backup) that never fire another Doctrine event on their own - cache:warmup/cache:clear must still produce an up-to-date file
+    // Old or restored configs may never fire a Doctrine event, so cache:warmup/cache:clear must still produce an up-to-date file
     public function testWarmUpRegeneratesFileFromCurrentConfigs(): void
     {
         $listener = $this->createListener([
@@ -468,7 +468,7 @@ class ThemeVariablesCssListenerTest extends TestCase
         $this->assertSame([], $listener->warmUp($this->projectDir));
     }
 
-    // Regression test: in prod, the real site links UiBundle's concatenated bundles/build/site.css, not site-theme.css directly - without this call, applying a preset would regenerate site-theme.css but the live site would keep serving the stale site.css until the next warmup
+    // Regression: prod links the concatenated site.css, so without this call a preset change stayed stale until the next warmup
     public function testRegenerateRecompilesTheConcatenatedStylesheet(): void
     {
         $repository = $this->createStub(ConfigRepository::class);

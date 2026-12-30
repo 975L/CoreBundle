@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The two inks of a form each read the token they belong to rather than "--black", which also carries ".lead" and SiteBundle's "--navbar-text" default: retuning a label used to mean retuning all three, and a focused field used to swap its ink under any site setting "--form-input-color" alone
+// Form inks read their own tokens, not "--black" shared with ".lead" and navbar text, so retuning labels or "--form-input-color" stays isolated
 class FormInkTest extends TestCase
 {
     /**

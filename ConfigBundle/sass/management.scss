@@ -57,8 +57,7 @@ ul {
     word-break: break-word;
 }
 
-// Separates one page's rows from the next page's, on the row carrying the page name. Deliberately colorless: status is the badges' job alone, and tinting a whole row with its group's worst verdict read as contradicting the badge sitting on it
-// On the cells, not the <tr>, whose own borders never render under border-collapse
+// Colorless separator between pages, on cells since <tr> borders do not render under border-collapse; status is the badges' job
 tr.health-check-row-first > td {
     border-top: 3px solid var(--bs-border-color, #dee2e6);
     padding-top: .75rem;
@@ -144,7 +143,7 @@ a.ea-sidebar-item-link[target="_blank"]::after {
 .shortcuts-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-    /* Every tile in a row otherwise stretches to its own column's height, so a longer 2-line label makes just that one tile taller than its neighbors - forcing every implicit row to the tallest tile's height keeps them all equal */
+    // Forces every implicit row to the tallest tile's height, so two-line labels do not leave unequal tiles
     grid-auto-rows: 1fr;
     gap: .6rem;
     margin-bottom: 1rem;
@@ -174,7 +173,7 @@ a.ea-sidebar-item-link[target="_blank"]::after {
     background: var(--bs-tertiary-bg);
 }
 
-/* The tile of a thing currently switched on, whose click turns it off (maintenance, registration, a test mode - see ShortcutProviderInterface): warning-colored, so what the site has on is seen without reading every label */
+// A currently active tile (maintenance, test mode) is warning-colored so what is on shows at a glance
 .shortcut-tile-warning {
     border-color: var(--bs-warning-border-subtle);
     background: var(--bs-warning-bg-subtle);

@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Contract;
 
 use Symfony\Component\Security\Core\User\UserInterface;
 
-// Implement on the application's "register" FormActionInterface when its sign-up asks what Google or Apple cannot answer (a date of birth, the terms of use): a first sign-in through a provider then stops on a page asking those fields of the "register" Form before any account exists (see OAuthUserResolver). A site whose action does not implement it, or names no field, creates the account straight away
+// Implement on the register action to ask fields Google or Apple cannot, before the account is created
 interface OAuthSignUpInterface
 {
     // The names of the "register" Form's fields asked before the account is created, empty for none

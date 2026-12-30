@@ -73,7 +73,7 @@ use function Symfony\Component\Translation\t;
 
 class ConfigCrudController extends AbstractCrudController
 {
-    // Reserved value of the "group" query parameter scoping the grid to the configs still waiting for a value, whatever group they belong to. Never stored: no configs.json declares it, so it cannot collide with a real group
+    // Reserved "group" value for configs awaiting a value, never declared so it cannot collide with a real group
     public const string GROUP_EMPTY = '_empty';
 
     // The query parameter the language screen is opened on, read the way SiteBundle's PageCrudController reads its own
@@ -107,7 +107,7 @@ class ConfigCrudController extends AbstractCrudController
         return Config::class;
     }
 
-    // Without a "group" to scope to, shows the intermediate "pick a group" screen instead of EasyAdmin's own grid - same reasoning/pattern as SiteBundle's CollectionItemCrudController: the flat list became unreadable once enough groups accumulated. A search query typed from that screen bypasses it though: the search box is otherwise displayed but dead (nothing on the "pick a group" screen reads it), so a non-empty query instead falls through to the grid, unscoped by group (createIndexQueryBuilder() only filters by group when currentGroup() is set), searching across every group at once
+    // Shows the group picker unless scoped, a search query falling through to the unscoped grid across groups
     #[\Override]
     public function index(AdminContext $context): KeyValueStore | Response
     {
@@ -205,8 +205,7 @@ class ConfigCrudController extends AbstractCrudController
         ];
     }
 
-    // The very same edit screen, offered in the language being written: the setting's own value, and nothing else
-    // Unmapped: what is written here belongs to the translation table, and mapped back it would overwrite the text the site itself was typed in (see ConfigTranslator)
+    // Same edit screen for another language, unmapped so translations never overwrite the source text
     /** @return iterable<FieldInterface> */
     private function translationFields(Config $config, string $locale): iterable
     {
@@ -219,8 +218,7 @@ class ConfigCrudController extends AbstractCrudController
             ->setHelp(t('help.value_translation', [], 'config'));
     }
 
-    // The language a setting is being written in, when it is not the one the site was written in: read from the url the language bar links to (see config_crud_edit.html.twig), and only ever one the site declares
-    // The setting is asked for too, the url being typed as easily as followed: a boolean has no language screen, and opening one on it would show an edit page whose every field is unmapped and stage a translation row nothing ever reads
+    // Editing language from the url, only a declared one and for translatable settings, since urls can be typed
     private function contentLocale(?Config $config): ?string
     {
         if (null === $config || !$this->configTranslator->translates($config)) {
@@ -232,7 +230,7 @@ class ConfigCrudController extends AbstractCrudController
         return \in_array($asked, $this->configTranslator->getTranslatableLocales(), true) ? $asked : null;
     }
 
-    // The value the language screen wrote, handed over the way a page's texts are: written on the flush that saves the setting, never before it, so a refused submission writes nothing (see ContentTranslator::stage)
+    // Stages translated value to be written on the flush saving the setting, so refused submits write nothing
     #[\Override]
     public function createEditFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
     {
@@ -252,7 +250,7 @@ class ConfigCrudController extends AbstractCrudController
         return $formBuilder;
     }
 
-    // Label uses a 'site_config' translation key derived from the slug (label.xxx), mirroring description's key format, and falls back to the stored label when untranslated - see ConfigLabelResolver. formatValue() only runs on index/detail (EasyAdmin skips it for disabled form fields), so the edit page's disabled input needs the resolved text injected via form data instead
+    // Label from a 'site_config' key with fallback, injected as form data since formatValue() skips disabled fields
     private function labelField(bool $isEdit, ?Config $config): TextField
     {
         $field = TextField::new('label')
@@ -269,7 +267,7 @@ class ConfigCrudController extends AbstractCrudController
         return $field;
     }
 
-    // Group is fixed by the import json, never editable through the admin. formatValue() only runs on index/detail (EasyAdmin skips it for disabled form fields), so the edit page's disabled input needs the translated text injected via form data instead
+    // Group fixed by the import json, translated text injected as form data since formatValue() skips disabled fields
     private function groupField(bool $isEdit, ?Config $config): TextField
     {
         $field = TextField::new('group')
@@ -284,7 +282,7 @@ class ConfigCrudController extends AbstractCrudController
         return $field;
     }
 
-    // Description holds a 'site_config' translation key (description.xxx) once a bundle has migrated to it; trans() safely falls back to the raw text unchanged for bundles that haven't yet. formatValue() only runs on index/detail (EasyAdmin skips it for disabled form fields), so the edit page's disabled input needs the translated text injected via form data instead. ReadonlyTextType renders a <p> instead of an <input> - see form_theme.html.twig
+    // Translates description keys with raw fallback, injected as form data, ReadonlyTextType rendering a <p>
     private function descriptionField(bool $isEdit, ?Config $config): TextField
     {
         $field = TextField::new('description')
@@ -338,7 +336,7 @@ class ConfigCrudController extends AbstractCrudController
             default => $this->kindValueField($kind, $rawValue, $config?->getChoices()),
         };
 
-        // Edit form renders field help as plain text below the widget (unlike detail/index, which use a tooltip/popover). The json kind keeps its own dedicated help instead, since it needs to explain the expected format
+        // Edit form shows help as text under the widget, json fields keeping their own format help
         if ($isEdit) {
             // Marks the whole row for the guided project's highlight: a choice kind's TomSelect or an html kind's Trix hides the #Config_value input itself
             $field = $field->setFormTypeOption('row_attr', ['data-guided-config-value' => '']);
@@ -357,11 +355,11 @@ class ConfigCrudController extends AbstractCrudController
     {
         return TextareaField::new('value')
             ->setLabel(t('label.value', [], 'config'))
-            // Only an actual secret is masked: an empty sensitive config must read as empty, otherwise the list shows "••••••••" for a setting nobody has filled in yet - and contradicts the dashboard alert telling you to fill it
+            // Masks only real secrets, so an empty one reads empty and matches the dashboard alert
             ->formatValue(fn (?string $value, Config $config): string => $config->getIsSensitive() && null !== $value && '' !== $value ? '••••••••' : htmlspecialchars($value ?? '', \ENT_NOQUOTES));
     }
 
-    // Sensitive fields are pre-filled with the decrypted raw string value in edit (must stay the raw string, not configService->get()'s kind-cast value, otherwise a sensitive bool/int/date config like site-maintenance renders as "1"/"" instead of "true"/"false") (no need to mask with a password widget, edit is the only page besides the masked index that ever shows this field). A sensitive json or textarea config (an authorized-tokens map, secret addresses one per line) still needs a multi-line widget - the single-line TextField is fine for a sensitive string/key but unusable for them
+    // Pre-fills the raw decrypted string, not the cast value, multi-line widgets for sensitive json or textarea
     private function sensitiveValueField(string $kind, ?string $rawValue): FieldInterface
     {
         $isJson = Config::TYPE_JSON === $kind;
@@ -477,7 +475,7 @@ class ConfigCrudController extends AbstractCrudController
                 ->generateUrl())
             ->createAsGlobalAction();
 
-        // The very same edit screen, opened on another language: the field is the setting's own value, filled in that language (see translationFields). Shown only on a setting a language can change - a site declaring one language, or a boolean, and there is nothing to open
+        // Edit screen in another language, only for settings a language can change on sites with several
         $translateAction = Action::new('translate', t('action.translate', [], 'config'), 'fa fa-language')
             ->linkToUrl(fn (Config $config) => $this->adminUrlGenerator
                 ->setController(self::class)
@@ -501,7 +499,7 @@ class ConfigCrudController extends AbstractCrudController
                 $action,
                 $this->translator->trans('action.translate', [], 'config'),
             ))
-            // Stated rather than left open: the screen used to be unreachable for want of a menu entry, the dashboard being admin-only - it now renders for an editor, who has no business reading the site's own settings
+            // Explicitly restricted since the screen now renders for editors, who must not read site settings
             ->setPermission(Action::INDEX, $this->configService->get('site-role-admin'))
             ->setPermission(Action::EDIT, $this->configService->get('site-role-admin'))
             ->setPermission('translate', $this->configService->get('site-role-admin'))
@@ -578,7 +576,7 @@ class ConfigCrudController extends AbstractCrudController
             ->generateUrl();
     }
 
-    // "group" is deliberately not filterable here anymore - the index is already scoped to one group via the "pick a group" screen (see index()), and a second, conflicting group filter on top of that URL-driven scoping would just AND against it and silently return zero rows
+    // "group" not filterable since the index is already scoped, a second group filter silently returning nothing
     #[\Override]
     public function configureFilters(Filters $filters): Filters
     {
@@ -606,8 +604,7 @@ class ConfigCrudController extends AbstractCrudController
     {
         $query = $searchDto->getQuery();
 
-        // Resolved in memory against translated labels: EasyAdmin's search only matches the raw translation keys
-        // The query is blanked before parent() so its own LIKE doesn't AND against zero rows
+        // Resolved in memory against translated labels: EasyAdmin's search only matches the raw translation keys The query is blanked before parent() so its own LIKE doesn't AND against zero rows
         $matchingSlugs = null;
         if ('' !== $query) {
             $matchingSlugs = $this->slugsMatchingTranslatedQuery($query);
@@ -633,14 +630,14 @@ class ConfigCrudController extends AbstractCrudController
         $group = $this->currentGroup();
         $isEmptyGroup = self::GROUP_EMPTY === $group;
 
-        // Sensitive and non-sensitive are two exclusive listings, one shown at a time by the toggle - except in the "to fill in" view, whose whole point is to gather every empty entry: an empty sensitive config reads as empty anyway (see valueField()), so there is nothing the toggle would be protecting here
+        // Shows sensitive or non-sensitive listings, except "to fill in" which gathers every empty entry
         if (!$isEmptyGroup) {
             $showSensitive = $this->requestStack->getCurrentRequest()?->query->getBoolean('showSensitive', false);
             $qb->andWhere('entity.isSensitive = :isSensitive')
                 ->setParameter('isSensitive', $showSensitive);
         }
 
-        // Configs flagged "restricted" (backup DB credentials, payment API keys...) stay out of the list entirely below ROLE_SUPER_ADMIN, see denyAccessToRestrictedConfig() (isRestricted is nullable: legacy rows not yet synced must NOT be treated as restricted)
+        // Hides restricted configs below ROLE_SUPER_ADMIN, null isRestricted legacy rows not being restricted
         if (!$this->security->isGranted('ROLE_SUPER_ADMIN')) {
             $qb->andWhere('entity.isRestricted IS NULL OR entity.isRestricted = :isRestricted')
                 ->setParameter('isRestricted', false);
@@ -663,7 +660,7 @@ class ConfigCrudController extends AbstractCrudController
         return \is_string($group) && '' !== $group ? $group : null;
     }
 
-    // The url of the "pick a group" screen with the sensitive entries shown or hidden, built here rather than in the template: ea_url() hands out one generator for the whole request, so a link unsetting a parameter takes it away from every link drawn after it
+    // Built here since ea_url() shares one generator, so unsetting a parameter would affect later links
     private function sensitiveToggleUrl(bool $showSensitive): string
     {
         $url = $this->adminUrlGenerator
@@ -749,7 +746,7 @@ class ConfigCrudController extends AbstractCrudController
         if ($config->getIsSensitive()) {
             $submitted = $config->getValue();
 
-            // Non-empty submission: encrypt the new plain-text value. A blank submission clears the value: the field is pre-filled with the decrypted value on edit, so blank means the user actively emptied it, not that they left it untouched
+            // Encrypts non-empty values, a blank clearing the value since the field was pre-filled
             if (null !== $submitted && '' !== $submitted) {
                 $config->setValue($this->vaultEncryptor->encrypt($submitted));
             }
@@ -805,7 +802,7 @@ class ConfigCrudController extends AbstractCrudController
         return $this->tableExporter->export(ExportFormat::Json, 'site_config', $this->fetchExportRows());
     }
 
-    // Same rows as exportJson, wrapped in the {kind, items} envelope ContentImportController/ConfigImportProvider expect - meant to be re-uploaded on another environment to sync configs the way exportSql already lets you do by hand, but without leaving SSH/phpMyAdmin
+    // Exports in the {kind, items} envelope for re-upload to sync configs without SSH/phpMyAdmin
     #[AdminRoute]
     public function exportContent(AdminContext $context): Response
     {
@@ -814,7 +811,7 @@ class ConfigCrudController extends AbstractCrudController
         return $this->contentExporter->export(ConfigImportProvider::KIND, $this->configExportProvider->exportAll()['items']);
     }
 
-    // Sensitive values are kept as stored (encrypted), never decrypted for export - delegates to ConfigExportProvider, the single source of truth also used by the "export sync all" dashboard shortcut (see SyncAllExporter)
+    // Keeps sensitive values encrypted, delegating to ConfigExportProvider, also used by the sync all export
     private function fetchExportRows(): array
     {
         return $this->configExportProvider->fetchRows();
@@ -869,7 +866,7 @@ class ConfigCrudController extends AbstractCrudController
     {
         $choices = array_combine($declared, $declared);
 
-        // A value stored before the entry became a choice (or since dropped from the list) is kept selectable rather than making the form unopenable - it still fails validation on save, which is how the admin learns it has to be replaced
+        // Keeps a stored value no longer among the choices selectable, failing validation on save to flag it
         if (null !== $rawValue && '' !== $rawValue && !isset($choices[$rawValue])) {
             $choices = [$rawValue => $rawValue] + $choices;
         }

@@ -14,9 +14,7 @@ use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\UiBundle\Entity\Form;
 use c975L\UiBundle\Repository\FormRepository;
 
-// Whether this site still lets a stranger create an account, which is the one thing about a site that changes its exposure without changing a line of its code. A site whose registration was opened for a campaign and never closed again looks exactly like one that never opened it - from the outside, and from its own dashboard.
-//
-// There is no config slug for this, and deliberately so: what actually decides is the register Form itself (see UserFormSeeder), so a maintainer closing registrations disables the form and a flag saying otherwise could only ever contradict it. Read from the form, this cannot drift from what the site really does.
+// Whether registration is open, read from the register Form itself so no config flag can drift from it
 class RegistrationStatusProvider implements StatusProviderInterface
 {
     public function __construct(
@@ -29,15 +27,8 @@ class RegistrationStatusProvider implements StatusProviderInterface
         return 'registration';
     }
 
-    /**
-     * "open" is the whole answer a console needs; "form" says why, so a site reporting closed can be told
-     * apart from one where the form was never seeded - the two are the same for a visitor, and not at all
-     * the same for whoever has to decide if something is missing.
-     *
-     * Only ever counts and booleans: which fields the form holds, and who filled it, stay on the site.
-     *
-     * @return array<string, mixed>
-     */
+    // "open" and "form" tell closed from never seeded, only counts and booleans leaving the site
+    /** @return array<string, mixed> */
     public function getStatusData(): array
     {
         $form = $this->formRepository->findOneBy(['action' => UserFormSeeder::REGISTER_ACTION]);

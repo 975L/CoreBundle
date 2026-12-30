@@ -23,7 +23,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// "I forgot my pseudo or my password" on the children's side: a child has no address of their own, so their parent's is typed and the answer goes there (see ChildRecoveryMailer). The page says the same whether the address is known or not
+// Recovery mails the parent's typed address, the page saying the same whether it is known or not
 class ChildRecoveryController extends AbstractController
 {
     use ChildProfilesTrait;

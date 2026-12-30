@@ -37,7 +37,7 @@ export default class extends Controller {
         }
 
         const url = new URL(link.href, window.location.href);
-        // The query is part of what tells the two apart: a link changing it asks for another listing - an order, a page, a filter - and only looks like an anchor because it ends on one, and an origin of its own is no anchor of this page either, same path or not
+        // A link changing the query or origin is another listing or page, even if it ends on an anchor
         if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.search !== window.location.search || url.hash === "") {
             return;
         }
@@ -48,7 +48,7 @@ export default class extends Controller {
         }
 
         event.preventDefault();
-        // The whole address rather than the hash alone, for the path and the query, replaced keeping Turbo's state: an entry pushed without it, once gone back to, has Turbo cache the page then shown under this address
+        // Replaces the whole address, keeping Turbo's state, else going back makes Turbo cache the shown page under this address
         history.replaceState(history.state, "", url.href);
         // A listing growing during the scroll moves the target away before it is reached: the infiniteScroll controller pauses on this event, and resumes as soon as the visitor scrolls by themselves
         document.dispatchEvent(new CustomEvent("anchor:scroll"));

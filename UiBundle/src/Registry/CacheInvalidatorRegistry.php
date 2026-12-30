@@ -23,7 +23,7 @@ class CacheInvalidatorRegistry
         $this->invalidators[] = $invalidator;
     }
 
-    // One failing invalidator must not keep the others from running, nor bring down the dashboard action that asked: what the editor wanted is every cache emptied, and a pool that was already unreachable is not made worse by saying so at the end
+    // One failing invalidator must not stop the others or break the dashboard action
     public function invalidateAll(): void
     {
         $errors = [];

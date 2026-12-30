@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// Age verification whatever service performs it (see AgeVerificationProviderInterface, "age-verification-provider" naming the one in use): the site never learns who the visitor is, only that the service found them of age. What is decided here is the service's business nowhere: the nonce the result has to bring back, the session and the cookie a verification leaves
+// Provider-agnostic age check learning no identity; handles the nonce, session and cookie
 class AgeVerifier
 {
     use ConfigChosenProviderTrait;
@@ -64,7 +64,7 @@ class AgeVerifier
         return null !== $this->getProvider();
     }
 
-    // Whether what an item declaring this age holds has to wait behind the gate: an item of age, on a site with a provider in use, for a visitor not verified yet. The age is the free text an editor typed ("18+", "16", "3-6"), read by its leading number
+    // Whether an age-rated item is gated for an unverified visitor, age read from the leading number of editor text
     public function isGateClosed(mixed $age): bool
     {
         $isAdult = (\is_int($age) || \is_string($age)) && 1 === preg_match('/^\s*(\d+)/', (string) $age, $matches) && (int) $matches[1] >= self::ADULT_AGE;
@@ -88,7 +88,7 @@ class AgeVerifier
         return $request->hasSession() && true === $request->getSession()->get(self::SESSION_VERIFIED);
     }
 
-    // The url the provider's frame opens, carrying the session's nonce, so none without a session: the result has to bring it back, so a result obtained by someone else cannot be replayed here. Drawn once per session and spent on success, so two tabs share it rather than the last one voiding the first's
+    // Provider frame url with the session nonce against replay, drawn once and spent on success so tabs share it
     public function getIframeUrl(): ?string
     {
         $provider = $this->getProvider();

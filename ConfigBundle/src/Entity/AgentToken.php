@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\AgentTokenRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// What lets an AI agent act on the site through its MCP endpoint with an account's rights, kept to what the token allows (writing or not, the bundles named); only its sha256 is stored, the token being shown once
+// AI agent MCP access limited to the token's writing and bundles, only its sha256 stored, shown once
 #[ORM\Entity(repositoryClass: AgentTokenRepository::class)]
 #[ORM\Table(name: 'site_agent_token')]
 class AgentToken implements \Stringable

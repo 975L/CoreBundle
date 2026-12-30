@@ -15,11 +15,7 @@ use HeadlessChromium\BrowserFactory;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
-// The vendored Leaflet actually run, in a real browser, through the very sequence assets/js/map.js drives it with.
-// Where VendorAssetsTest reads the shipped file for the names this bundle calls, this one proves those names still do what the map needs - the half a version bump breaks silently (see bin/vendor-assets.sh).
-// No network: the tile url points nowhere on purpose, Leaflet building its panes and its tile elements all the same.
-// What is asserted is the DOM it built, never a pixel - a test that needed tiles to load would fail on a train.
-// The first test of this bundle to drive Chrome, hence the group: "--exclude-group browser" takes it back out.
+// Runs the vendored Leaflet in Chrome as map.js drives it, asserting the DOM not tiles; in the "browser" group, excludable with --exclude-group
 #[Group('browser')]
 class LeafletContractTest extends TestCase
 {
@@ -60,9 +56,7 @@ class LeafletContractTest extends TestCase
         $this->assertSame('Chamonix & <script>', $built['popup']);
     }
 
-    /**
-     * Runs the same sequence as assets/js/map.js and reads back what Leaflet made of it.
-     */
+    // Runs the same sequence as assets/js/map.js and reads back what Leaflet made of it.
     private function build(): array
     {
         $browser = HeadlessChrome::launch('/usr/bin/google-chrome', [

@@ -16,7 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Reads a MenuBuilder entry the way the sidebar draws it - who may see it and where it leads - for what points at the sidebar's entries from elsewhere (the guided tour, the features a site doesn't use yet), kept in sync by hand with MenuBuilder::getMenuItems() since EasyAdmin resolves both there itself
+// Reads visibility and target like the sidebar, kept in sync by hand with getMenuItems() for the tour
 class MenuEntryResolver
 {
     public function __construct(
@@ -27,7 +27,7 @@ class MenuEntryResolver
     ) {
     }
 
-    // Same defaults as MenuBuilder gives the sidebar item - a menu falls back on the admin role, a link is gated only when it names one (see buildMenuItem()/buildLinkItem()): an entry the sidebar doesn't draw has nothing to point at
+    // Same role defaults as the sidebar, since undrawn entries have nothing to point at
     public function isGranted(array $entry): bool
     {
         if (isset($entry['controller'])) {
@@ -37,7 +37,7 @@ class MenuEntryResolver
         return !isset($entry['role']) || $this->security->isGranted($entry['role']);
     }
 
-    // The href the sidebar renders for the entry, the one the guided tour matches: an item naming its action is read the same way as in MenuBuilder::getMenuItems(), and a link's literal url wins over its route, resolved absolute only when it leaves the admin
+    // The sidebar's href the tour matches, a literal link url winning and absolute only when leaving
     public function url(array $entry): string
     {
         if (isset($entry['controller'])) {

@@ -26,7 +26,7 @@ use Twig\Environment;
 
 use function Symfony\Component\Clock\now;
 
-// An owner's whole run of blocks (a page, a product sheet) as one cache entry, where render_block() keeps one per block: a hit then reads neither the blocks, their medias nor their slots, the owner's own row being all the request has to load. Tagged with every block's own tags and the owner's (ownerTag()), which OwnedBlocksCacheListener empties when a block is added, removed or moved
+// One cache entry for an owner's whole run of blocks, so a hit loads only the owner; tagged with block tags and ownerTag(), cleared by OwnedBlocksCacheListener
 class OwnedBlocksExtension
 {
     public function __construct(
@@ -83,7 +83,7 @@ class OwnedBlocksExtension
         ));
     }
 
-    // Every block's own tag and whatever its kind adds, null as soon as one of them refuses to be cached - a form and its csrf token, say: the run then falls back on render_block()'s own entries, block by block. $nextSwitch receives the earliest date ahead of the run's blocks, a block out of its dates counting by its own alone, as it renders nothing yet
+    // Collects block tags, null if any refuses caching (form CSRF), falling back to per-block entries; $nextSwitch gets the earliest upcoming block date
     /** @return string[]|null */
     private function tags(HasBlocksInterface $owner, string $ownerTag, ?\DateTimeImmutable &$nextSwitch): ?array
     {
@@ -109,7 +109,7 @@ class OwnedBlocksExtension
         return array_values(array_unique($tags));
     }
 
-    // The whole tree, slots and medias included, then its translations, in a few queries rather than one per block rendered - here and not in the run's template, which the footer and the navbar render with no entry around it: a page read from this one then pays nothing
+    // Loads the whole tree, medias and translations in a few queries, here rather than in the run's template, so cached runs cost nothing
     private function preload(HasBlocksInterface $owner): void
     {
         $this->blockRepository->preloadTree($owner->getBlocks());

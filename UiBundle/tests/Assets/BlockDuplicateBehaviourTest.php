@@ -13,12 +13,11 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/block-duplicate.js against EasyAdmin's collection markup, with the "add" button appending a row the way EasyAdmin's own does
-// The controller is mounted on <body>, so it sees every collection in the whole admin: what it must do to a block row, a media row and a nested item, and what it must leave entirely alone, is decided by reading the markup - which is exactly the kind of decision no test reading the file as text can check. And when it gets one wrong it does not fail loudly, it copies the wrong values into a row somebody then saves
+// Runs block-duplicate.js against EasyAdmin's collection markup on <body>, since a wrong row decision silently copies wrong values that get saved
 #[Group('browser')]
 class BlockDuplicateBehaviourTest extends JsCase
 {
-    // A row is a block (it has a kind selector), a media (it has a file input), a nested item (it sits in a block's data form), or none of those - and the last kind belongs to somebody else's collection elsewhere in the admin
+    // A row is a block (kind selector), media (file input), nested item (in block data form), or none, the latter belonging to another admin collection
     public function testOnlyTheRowsThisControllerOwnsGetADuplicateButton(): void
     {
         $owned = $this->observe(

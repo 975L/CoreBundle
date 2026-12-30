@@ -54,7 +54,7 @@ use Symfony\Component\Validator\Validation;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-// The action run through a real form and validator, the current password checked by Symfony's own UserPasswordValidator against a plaintext hasher. The firewall itself, sending an anonymous visitor to the login page, is covered by the scaffold's functional AccountControllerTest
+// Runs the action with real form and validator and a plaintext hasher; the firewall redirect is covered by AccountControllerTest
 class AccountControllerTest extends TestCase
 {
     use ControllerContainerTestTrait;

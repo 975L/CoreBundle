@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Entity\Child;
 use c975L\ConfigBundle\Repository\ChildRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 
-// The child's profile that may sign in, read the same way by the children's form (ChildLoginController) and by the provider reloading a child signed in (ChildUserProvider): none while "child-profiles" is off, nor once its parent's account is switched off
+// The child's profile allowed to sign in, none while "child-profiles" is off or once the parent's account is disabled
 class ChildProfileLoader
 {
     // Aliased: the class's own isEnabled(), the feature switch, would otherwise hide the trait's check of an account

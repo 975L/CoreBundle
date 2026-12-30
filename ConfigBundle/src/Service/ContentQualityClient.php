@@ -14,30 +14,30 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Parses a page's own rendered HTML (native DOMDocument/DOMXPath, no dependency) for the content-quality checks - title, meta description, H1, image alt text, Open Graph share tags, internal links (for ContentQualityHealthCheckProvider's broken-link pass). Reading the actual rendered markup rather than the block data that produced it works regardless of which block kinds/theme a page uses. Nothing is judged here (what makes a title too short, which share tags matter) - that's ContentQualityHealthCheckProvider's call, this only reports what the page holds
+// Parses rendered HTML with DOMDocument/DOMXPath for content-quality data, judging being ContentQualityHealthCheckProvider's job
 class ContentQualityClient
 {
-    // The meta names carrying indexing directives. "googlebot" is read alongside the generic "robots" and merged into the same list: it overrides it for Google specifically, and a page is just as absent from the results either way
+    // Meta names carrying indexing directives, "googlebot" merged with "robots" since it excludes a page from Google just as well
     private const array ROBOTS_META_NAMES = ['robots', 'googlebot'];
 
-    // A missing alt attribute is always an error, but an explicitly empty one (alt="") is the *correct* way to mark a decorative image - it only counts when nothing marks it as such: no aria-hidden on it or on an element holding it (a card's cover repeated in a link hidden next to its titled twin), no role="presentation"/"none", and no enclosing link/button already carrying its own accessible name. That name is read the way WCAG defines it (see AccessibilityClient::LINK_WITHOUT_NAME): an aria-label as much as the link's own text, a logo sitting next to the site name inside the same link being the very case an alt would have announced twice. An image alone in a link with nothing else in it stays reported, which is the real failure. Flagging the rest would leave a page in warning forever, since there is nothing to fix
+    // A missing alt is an error; alt="" only counts when the image is not marked decorative nor in a link or button with an accessible name
     private const string DECORATIVE_IMAGE = 'ancestor-or-self::*[@aria-hidden="true"] or @role="presentation" or @role="none" or ancestor::*[self::a or self::button][@aria-label or @aria-labelledby or normalize-space() != ""]';
 
-    // Verdicts returned by readLinkCheck()/checkLink(). LINK_UNKNOWN is deliberately not LINK_BROKEN: a timeout, a refused connection or a server that won't answer HEAD says something about the run, not about the link, and a health check reporting a live page as dead is worse than reporting nothing at all
+    // Link check verdicts; LINK_UNKNOWN differs from LINK_BROKEN, as timeouts or refused HEADs say nothing about the link itself
     public const LINK_OK = 'ok';
     public const LINK_BROKEN = 'broken';
     public const LINK_UNKNOWN = 'unknown';
 
-    // Just as inconclusive as LINK_UNKNOWN, and told apart from it for one reason: the server answered, and answered that it filters or rate limits this client (see FILTERED_STATUSES). Retrying such a url in GET learns nothing and calls a host that just said so a second time, which is how a server's IP ends up blocked - so a caller retrying its unknowns (see ContentQualityAnalyzer) leaves these alone. The public single-url helpers below keep answering LINK_UNKNOWN, this being an implementation detail of the retry
+    // Like LINK_UNKNOWN but the host said it filters or rate limits us, so no GET retry, which could get the server's IP blocked
     public const LINK_FILTERED = 'filtered';
 
-    // Statuses that describe how the *server* treats this client rather than whether the url exists: the method it refuses (405/501), the bot filtering big retailers/social sites answer datacenter IPs with (403, and LinkedIn's own non-standard 999), and rate limiting (429). All inconclusive, never broken. Public so ContentQualityAnalyzer judges a page the same way rather than keeping its own copy - a site behind a WAF would otherwise have every one of its own pages reported as an error
+    // Statuses about how the server treats this client (405/501, 403, 999, 429), always inconclusive; public so ContentQualityAnalyzer agrees
     public const INCONCLUSIVE_STATUSES = [403, 405, 429, 501, 999];
 
-    // A host that is momentarily down, overloaded or asking to be called later - the hour the link was checked at, not the url. Told apart from INCONCLUSIVE_STATUSES because that one also judges the site's own pages, where a 503 is a real incident to report in red, while a linked host in maintenance for an hour is not a dead link: reporting it broken freezes it as such for a month (see ExternalLinkCheckSchedule). A 500 is not here, being the linked page's own code failing rather than the infrastructure in front of it
+    // Temporary host failures, apart from INCONCLUSIVE_STATUSES so the site's own 503 stays red; a 500 is the page's own failure
     public const TRANSIENT_STATUSES = [408, 502, 503, 504];
 
-    // The subset of INCONCLUSIVE_STATUSES that describes a client being filtered or rate limited rather than a method being refused - the difference decides whether a second, heavier GET is worth firing at that host (see LINK_FILTERED): a 405/501 is a url that serves perfectly well in GET, a 403/429/999 is a host asking to be left alone
+    // Statuses of filtering or rate limiting (403/429/999), where no heavier GET is sent, unlike 405/501 which work fine in GET
     public const FILTERED_STATUSES = [403, 429, 999];
 
     public function __construct(
@@ -45,13 +45,13 @@ class ContentQualityClient
     ) {
     }
 
-    // Fires the request and returns immediately without waiting for a response - Symfony's HttpClient transports multiplex every in-flight response, so a caller analyzing many pages/links (ContentQualityHealthCheckProvider) can request()/requestLinkCheck() all of them up front and read()/readLinkCheck() them afterwards to run them concurrently instead of paying each timeout serially
+    // Fires the request without waiting, so callers can start all of them first and read them after, running concurrently
     public function request(string $url): ResponseInterface
     {
         return $this->httpClient->request('GET', $url, ['timeout' => 30, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);
     }
 
-    // Blocks until the given in-flight response completes and parses it - $url is the same one passed to request(), needed again here to resolve links against its own host. Returns ['title' => string, 'description' => string, 'hasDescription' => bool, 'hasH1' => bool, 'imagesWithoutAlt' => string[] (each offending img's src), 'socialTags' => array<string, string>, 'canonical' => string ('' when the page declares none), 'robots' => string[] (the indexing directives it carries), 'internalLinks' => string[] (deduped, absolute, same-host only), 'externalLinks' => string[] (same, other hosts), 'linkTexts' => array<string, string> (each link's anchor text)]
+    // Waits for the response and returns title, description, h1, images without alt, social tags, canonical, robots and links, $url resolving the links
     public function read(ResponseInterface $response, string $url): array
     {
         $xpath = HtmlDocument::xpath($response->getContent());
@@ -66,11 +66,11 @@ class ContentQualityClient
             // The description itself alongside hasDescription, since its length is checked too and "missing" and "too short" are two different things to tell the user
             'description' => $description,
             'hasDescription' => '' !== $description,
-            // The count, not just their presence: several <h1> stay valid HTML, but they announce as many top-level subjects for one page to a screen reader - reported as its own issue, see ContentQualityAnalyzer::summarizeIssues()
+            // The h1 count matters, as several <h1> are valid HTML but announce several top-level subjects to a screen reader
             'h1Count' => $xpath->query('//h1')->length,
             'imagesWithoutAlt' => $this->extractImagesWithoutAlt($xpath),
             'socialTags' => $this->extractSocialTags($xpath),
-            // The two things that decide whether this url is the one indexed at all - which url the page claims for itself, and whether it asks not to be listed. Whether either contradicts what the site declares elsewhere is ContentQualityAnalyzer's call
+            // The canonical url and noindex request decide whether this url is indexed; contradictions are judged by ContentQualityAnalyzer
             'canonical' => $this->extractCanonical($xpath, $url, $host),
             'robots' => $this->extractRobotsDirectives($xpath),
             'internalLinks' => $internalLinks,
@@ -91,13 +91,13 @@ class ContentQualityClient
         return $this->httpClient->request('HEAD', $url, ['timeout' => 15, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);
     }
 
-    // Second pass for a link the HEAD didn't settle - a fair share of servers answer 405/501 to HEAD, or drop it altogether, on urls that serve perfectly well in GET, and a client-side routed url (a share intent, a single-page app) answers a plain 404 to it
+    // Second pass for links HEAD didn't settle, as servers may answer 405/501 or 404 to HEAD on urls that work in GET
     public function requestLinkCheckFallback(string $url): ResponseInterface
     {
         return $this->httpClient->request('GET', $url, ['timeout' => 15, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);
     }
 
-    // Only a conclusive >= 400 answer means broken. A 401 is a live page asking its visitor to sign in (a members' area linked from the menu), so its link is fine. A transport failure (DNS, timeout, connection refused) yields LINK_UNKNOWN, and so does anything in INCONCLUSIVE_STATUSES or TRANSIENT_STATUSES, which describe how the server treats this client, or the hour it was called at, rather than whether the url exists - all worth a requestLinkCheckFallback() retry before anything is called broken, as is a HEAD answering >= 400, which the callers here retry too
+    // Only a conclusive >= 400 is broken; 401 is live, and failures, inconclusive or transient statuses are retried before calling it broken
     public function readLinkCheck(ResponseInterface $response): string
     {
         try {
@@ -115,7 +115,7 @@ class ContentQualityClient
         };
     }
 
-    // Convenience for a single-URL check, HEAD then GET - returns LINK_OK, LINK_BROKEN or LINK_UNKNOWN, catching a synchronous failure from request() itself the same way as a failed transfer. A host answering that it filters this client is reported as unknown and not retried (see LINK_FILTERED). The GET is fired on a HEAD answering >= 400 as well, and its own verdict is the one kept: a url routed client-side (a share intent, a single-page app) answers 404 to a HEAD it serves in 200, and only a GET tells that apart from a page that is really gone
+    // Single url check, HEAD then GET returning LINK_OK/BROKEN/UNKNOWN; filtered hosts are not retried, and the GET verdict wins on HEAD >= 400
     public function checkLink(string $url): string
     {
         $verdict = $this->readLinkCheckSafely(fn (): ResponseInterface => $this->requestLinkCheck($url));
@@ -142,7 +142,7 @@ class ContentQualityClient
         }
     }
 
-    // Each offending image's own src rather than just how many there are, so the Health check panel can list them one by one (and SiteBundle's PageBlockLocator trace each one back to the block holding it). Deduped: the same image used twice on a page is a single alt text to write, not two
+    // Each offending image's src, so the Health check panel lists them and PageBlockLocator traces their blocks; deduped as one alt text to write
     private function extractImagesWithoutAlt(\DOMXPath $xpath): array
     {
         $sources = [];
@@ -157,7 +157,7 @@ class ContentQualityClient
         return array_keys($sources);
     }
 
-    // Every og:* meta tag holding an actual value, keyed by its (lowercased) name - which of them a page is expected to carry is ContentQualityHealthCheckProvider's call, not this one's. Both the "property" and the "name" attribute are read: the Open Graph protocol specifies "property", but "name" is common in the wild and works just as well. An empty content is the same as no tag at all - a share preview has nothing to render either way
+    // Every og:* meta tag with a value, by lowercased name, read from "property" or "name"; an empty content counts as no tag
     private function extractSocialTags(\DOMXPath $xpath): array
     {
         $tags = [];
@@ -173,7 +173,7 @@ class ContentQualityClient
         return $tags;
     }
 
-    // The url the page declares as its own canonical, '' when it declares none. Resolved to an absolute url through the same absoluteLink() the links go through, since a canonical may legitimately be written relative ("/pages/home") and names the very same page as its absolute form. The rel attribute is matched case-insensitively and token by token, as HTML defines it - a link carrying "canonical alternate" is still the canonical one
+    // The page's declared canonical url, '' if none, resolved to absolute since it may be relative; rel matched case-insensitively, token by token
     private function extractCanonical(\DOMXPath $xpath, string $pageUrl, ?string $host): string
     {
         foreach (HtmlDocument::elements($xpath, '//link[@rel][@href]') as $link) {
@@ -186,7 +186,7 @@ class ContentQualityClient
         return '';
     }
 
-    // Every indexing directive the page carries, lowercased and split ("noindex, follow" => ['noindex', 'follow']), deduped across the meta names that may declare them (see ROBOTS_META_NAMES). What the directives mean, and whether carrying them is a defect on this particular url, is the caller's call - a page meant to stay out of the results carries them perfectly legitimately
+    // The page's indexing directives, lowercased, split and deduped across ROBOTS_META_NAMES; judging them is the caller's call
     private function extractRobotsDirectives(\DOMXPath $xpath): array
     {
         $directives = [];
@@ -207,7 +207,7 @@ class ContentQualityClient
         return array_keys($directives);
     }
 
-    // Split into same-host links (this site's own pages) and http(s) links to another host, both absolute and deduped - anchors, mailto:/tel:/javascript: and host-less relative hrefs ("contact.html", which nothing in this bundle produces) are dropped either way. The two are kept apart rather than merged because a dead link on your own site and a merchant that took its product page down are not the same problem, nor the same severity (see ContentQualityHealthCheckProvider::buildRow()). Each link's anchor text is kept alongside it ('texts'), so a broken link can be listed by what the visitor actually clicks on rather than by its url alone - first occurrence wins, the same url linked twice with two different labels only needs fixing once
+    // Absolute deduped same-host and external links kept apart, as their severity differs, with each link's first anchor text
     private function extractInternalLinks(\DOMXPath $xpath, string $pageUrl, ?string $host): array
     {
         $links = [];
@@ -234,7 +234,7 @@ class ContentQualityClient
         return ['links' => array_keys($links), 'external' => array_keys($external), 'texts' => array_filter($texts)];
     }
 
-    // The requestable url an href points at, or null for what never is - an empty href, an anchor, a mailto:/tel:/javascript: scheme. A protocol-relative href ("//cdn.example.com/x") inherits the page's own scheme, a root-relative one its host as well
+    // The requestable url of an href, or null (empty, anchor, mailto:/tel:/javascript:); relative ones inherit the page's scheme or host
     private function absoluteLink(string $href, string $pageUrl, ?string $host): ?string
     {
         if ('' === $href || str_starts_with($href, '#') || preg_match('/^(mailto|tel|javascript):/i', $href)) {

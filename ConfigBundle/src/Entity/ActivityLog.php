@@ -72,7 +72,7 @@ class ActivityLog
         #[ORM\Column(length: 255, nullable: true)]
         #[Assert\Length(max: 255)]
         private ?string $label,
-        // The fields written, by name: no value is kept, so no secret or personal data lands here. A boolean field maps to its new value, which is the whole of what happened on "site-maintenance", and any other to null
+        // Written field names only, so no secret is logged, booleans keeping their new value and others null
         #[ORM\Column(type: Types::JSON)]
         private array $changes,
         // The back-office page the request was on: a block has no link to the page owning it, and "/management/page/12/edit" names it

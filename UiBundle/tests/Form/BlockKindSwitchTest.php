@@ -29,7 +29,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Picking another kind rebuilds the "data" sub-form client-side and nothing else, so everything the previous kind rendered around it - its medias' own metadata fields, its slots - is still posted. Left in the submission, a key no field claims fails the whole form with "This form should not contain extra fields": the save only went through on a second try, by which point the browser had re-rendered the form for the new kind and dropped what the first one carried.
+// Changing kind rebuilds only "data" client-side, so the old kind's medias and slots are still posted and would fail on extra fields
 class BlockKindSwitchTest extends TestCase
 {
     // The block keeps the medias/slots themselves, so switching back brings them straight back
@@ -80,7 +80,7 @@ class BlockKindSwitchTest extends TestCase
         $this->assertSame([$kept], array_values($container->getSlots()->toArray()));
     }
 
-    // Each kind builds its media rows with its own set of fields (a card's teaser image has no caption, no dimensions, no credits - see MediaUploadType), so the rows left behind carry keys the new kind never declares. Driven over a stand-in entry type rather than MediaUploadType itself, whose Vich field types can't be built outside a container: what is under test is that the collection's own prototype is what decides, whichever entry type it was built from
+    // Old media rows carry fields the new kind lacks, so the collection's prototype decides; a stand-in type is used as Vich types need a container
     public function testTheSubmittedRowsAreCutDownToWhatTheEntryFormDeclares(): void
     {
         $collection = Forms::createFormFactory()->create(CollectionType::class, null, [
@@ -143,7 +143,7 @@ class BlockKindSwitchTest extends TestCase
             ->getFormFactory();
     }
 
-    // "data" is declared as a bare FormType: what a kind's own sub-form holds has nothing to do with the leftovers around it. "text" is the kind with neither medias nor slots - and none of the kinds here declares media types, MediaUploadType's Vich field types not being buildable outside a container (see testTheSubmittedRowsAreCutDownToWhatTheEntryFormDeclares for that half)
+    // "data" is a bare FormType; "text" has no medias or slots, and no kind here declares media types, which need a container
     private function registry(): BlockRegistry
     {
         $registry = $this->createStub(BlockRegistry::class);

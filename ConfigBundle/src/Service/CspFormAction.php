@@ -12,10 +12,10 @@ namespace c975L\ConfigBundle\Service;
 
 use Symfony\Component\HttpFoundation\Response;
 
-// Widens the "form-action" of a response's policy, checked by the browser over the whole redirection chain: a form answered by a redirection elsewhere - a payment provider, an app's own url scheme - is otherwise stopped without a word once the policy is limited to 'self'
+// Widens the CSP "form-action", checked over the whole redirect chain, so a form redirecting to a payment provider or app scheme isn't blocked
 final class CspFormAction
 {
-    // The enforced policy and the reported one, each under the name NelmioSecurityBundle also emits for older browsers. A site setting its policy some other way is served the same way, and one setting none at all is left alone
+    // The enforced and report-only policies, with NelmioSecurityBundle's legacy header names; a site with no policy is left alone
     private const array HEADERS = [
         'Content-Security-Policy',
         'Content-Security-Policy-Report-Only',
@@ -60,7 +60,7 @@ final class CspFormAction
             static function (array $matches) use ($sources): string {
                 $current = preg_split('/\s+/', trim($matches[2]), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
-                // 'none' is only valid on its own, so a site forbidding every form has it dropped rather than being served a policy the browser throws away whole - which would lift the restriction on every other form of the site
+                // 'none' is only valid alone, so it is dropped, else the browser discards the whole policy and lifts the restriction on every form
                 $current = array_values(array_filter($current, static fn (string $source): bool => "'none'" !== strtolower($source)));
 
                 foreach ($sources as $source) {

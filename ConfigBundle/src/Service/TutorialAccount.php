@@ -16,7 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-// A throwaway account for whatever drives the back office in a browser on a development copy - a screen recorder filming tutorials, an end-to-end run, a screenshot tool: opened with a password nobody types, closed once done. It lives no longer than that, so a local database sent back to production never carries it, and one imported from production never has to keep it
+// Throwaway back office account for browser automation on dev copies, closed once done so a database sent to production never carries it
 class TutorialAccount
 {
     // A domain reserved for examples (RFC 2606): the account can never receive, nor be taken for, anyone's real address

@@ -14,7 +14,7 @@ use c975L\UiBundle\Contract\BlockCacheTagProviderInterface;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Registry\CollectionSourceRegistry;
 
-// A "collection" block's html is its source's items, which no Block/Media event ever signals a change of - so its entry is tagged with whatever the source itself declared, and invalidated by the bundle owning those entities (see CollectionSourceProviderInterface). Same for a "collection_entry", which shows one of those very items.
+// Collection html follows its source's items, so entries are tagged with the source's tags and invalidated by their bundle
 class CollectionBlockCacheTagProvider implements BlockCacheTagProviderInterface
 {
     public function __construct(private readonly CollectionSourceRegistry $sourceRegistry)
@@ -27,7 +27,7 @@ class CollectionBlockCacheTagProvider implements BlockCacheTagProviderInterface
         return ['collection' => $this->resolve(...), 'collection_entry' => $this->resolve(...)];
     }
 
-    // Null, i.e. render this block live, in the three cases where a single entry per block would be wrong: a source declaring no cache tag, saying it cannot tell when its items change; a "detailPage", whose item links are built from the page being rendered (see CollectionRuntime::buildDetailUrl()), the items themselves staying cached; a random order, which one entry would freeze into a single draw, the whole source's html being kept and drawn from at each render instead (see CollectionRuntime::renderRandomItems())
+    // Renders live when a source has no tag or uses a "detailPage"; random order keeps the source's html and draws each render
     private function resolve(Block $block): ?array
     {
         $data = $block->getData();

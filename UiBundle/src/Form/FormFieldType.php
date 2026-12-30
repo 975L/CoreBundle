@@ -29,7 +29,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 use function Symfony\Component\Translation\t;
 
-// Entry type for the "fields" CollectionField of a Form (see ContactFormBundle's ContactFormCrudController for a concrete usage), sortable via the admin-wide ea-sortable.js (targets any ".field-collection-item" row with a "position" input, nothing block-specific needed here) - unlike UiBundle's BlockType, every field type (text/textarea/email/checkbox) shares the exact same shape, so there is no per-kind dynamic sub-form to load
+// Entry type of a Form's "fields" collection, sortable by ea-sortable.js, one shared shape for every field type
 class FormFieldType extends AbstractType
 {
     public function __construct(
@@ -71,7 +71,7 @@ class FormFieldType extends AbstractType
                 'label' => 'label.field_required',
                 'required' => false,
             ])
-            // The ones below only ever mean something to a number/range/choice/checkbox field, and are left blank on every other one rather than shown conditionally: a per-row dynamic sub-form for a handful of optional inputs would cost more than it saves
+            // Options only some field types use, left blank elsewhere rather than adding per-row dynamic sub-forms
             ->add('minValue', NumberType::class, [
                 'label' => 'label.field_min',
                 'required' => false,
@@ -114,7 +114,7 @@ class FormFieldType extends AbstractType
             ->add('position', HiddenType::class, [
                 'attr' => ['class' => 'ui-sort-position'],
             ])
-            // Always disabled: never editable through this form, only ever set by a seeding command (see a future FormDefaultsImporter) - a disabled field is never bound from submitted data (real server-side enforcement, not just hidden by CSS), rendered so ea-sortable.js can still read its current value client-side to hide that row's delete button (see assets/js/ea-sortable.js)
+            // Disabled so it is never bound from submission, only seeded; ea-sortable.js reads it to hide the delete button
             ->add('restricted', CheckboxType::class, [
                 'label' => false,
                 'required' => false,
@@ -123,7 +123,7 @@ class FormFieldType extends AbstractType
             ])
         ;
 
-        // "type" is added here, not statically above, so its "disabled" option can depend on this row's own data - like "restricted" itself, a disabled field ignores whatever is submitted and keeps its current value, so a restricted field can never be reclassified even by a tampered request, only reordered/relabelled
+        // "type" added here so it can be disabled for restricted fields, which even a tampered request can't reclassify
         $builder->addEventListener(
             FormEvents::PRE_SET_DATA,
             function (PreSetDataEvent $event): void {
@@ -141,7 +141,7 @@ class FormFieldType extends AbstractType
         );
     }
 
-    // Shared with FormFieldTemplateCrudController's own "type" ChoiceField, so a template can only ever be set to one of the same real FormField::TYPE_* values - a single source of truth for the translated choice list instead of two copies drifting apart
+    // Shared with FormFieldTemplateCrudController so templates only use real FormField::TYPE_* values
     public static function typeChoices(): array
     {
         return [
@@ -161,7 +161,7 @@ class FormFieldType extends AbstractType
         ];
     }
 
-    // Same mapping as typeChoices(), reshaped for EasyAdmin's ChoiceField::setTranslatableChoices() (used by FormFieldTemplateCrudController's own "type" field): plain string choice keys only translate correctly when rendered inside a form whose own "translation_domain" is already "ui" (true for this form type itself, see configureOptions() below, but not for an EasyAdmin-generated CRUD form) - a t() object carries its own domain regardless of the surrounding form/CRUD's default one
+    // Choices as t() objects for EasyAdmin's setTranslatableChoices(), as plain keys only translate under the "ui" domain
     public static function translatableTypeChoices(): array
     {
         return array_combine(

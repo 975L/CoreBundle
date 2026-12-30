@@ -34,8 +34,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// This bundle's guided projects, running the 3000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. They open on the media library first, the one screen of this bundle the sidebar keeps essential, then the three a site puts in place as it opens (its graphics, its legal documents, the key its rephrasing runs on), the occasional ones after, the site search's setup, the installable app and its Play Store twin, the theme colours, then the third-party services each plugged in (age verification, captcha, audience, map), and last the visitors' reports, where they may be written then what they said. Each carries the role its own screen is gated by, so a parcours is never offered to someone its very first step turns away. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see ConfigBundle's assets/js/guided-project.js)
-// No parcours teaches a block kind, however much one asks for beforehand (the "map" one wants its provider picked in Configuration first): a block is composed inside a page, and a page belongs to SiteBundle, which is where that parcours goes. What is walked here is this bundle's own screens.
+// This bundle's guided projects (3000 block), role-gated, only the first step carrying a url; they never teach block kinds
 class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
     protected const string TRANSLATION_DOMAIN = 'ui';
@@ -96,7 +95,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         return $projects;
     }
 
-    // The site search is switched on by four settings and nothing else, then shows itself once the night has indexed the site - placing it inside a page being SiteBundle's parcours, the closing step only names it
+    // Site search turns on with four settings and appears after nightly indexing; page placement is SiteBundle's parcours
     private function aiSearchSetupProject(): array
     {
         // Appended after the others, at the step of 10 the interface states. The bar ConfigCrudController sets on its own index and edit
@@ -201,7 +200,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
             // The status field is still there and still editable on a local review, for a decision the two buttons below don't cover
             ['key' => 'status', 'highlight' => '#Review_status'],
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
-            // The two custom actions ReviewCrudController builds the screen around, taken last on the review's row: both of them redirect to the list, so nothing of the edit page would be left to highlight after them - EasyAdmin names their buttons after the actions themselves, same as ".action-bulkImport"
+            // Review custom actions come last, as they redirect to the list; EasyAdmin names buttons after actions
             ['key' => 'decide', 'highlight' => '.action-publishReview'],
             // The list's switch, which also covers the imported reviews the two buttons above never offer to decide
             ['key' => 'display', 'highlight' => 'tr[data-id] td[data-column="displayed"]'],
@@ -214,7 +213,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
     {
         return self::project('ui_media', 3010, $this->configService->get('site-role-editor'), [
             ['key' => 'open', 'url' => $this->indexUrl(MediaCrudController::class)],
-            // The index is a thumbnail gallery, not an EasyAdmin table (see media_index.html.twig), so there is no ".action-edit" to point at - the thumbnail is itself the link to the form. A site-wide graphic opens SiteGraphicCrudController's own form instead, which holds neither of the two fields the next steps point at, so its thumbnail is left out
+            // The gallery index has no ".action-edit" so the thumbnail is targeted, excluding site graphics whose form differs
             ['key' => 'pick', 'highlight' => '.management-media-grid__item:not(.management-media-grid__item--site-graphic)'],
             ['key' => 'alt', 'highlight' => '#Media_alt'],
             ['key' => 'credits', 'highlight' => '#Media_credits'],
@@ -231,7 +230,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         // Its own screen is the editor's (see SiteGraphicCrudController), the graphics being content like any other
         return self::project('ui_site_graphic', 3020, $this->configService->get('site-role-editor'), [
             ['key' => 'open', 'url' => $this->indexUrl(SiteGraphicCrudController::class)],
-            // The index renders one button per graphic still missing, each opening the upload form with its role pre-picked through SiteGraphicCrudController::ROLE_PARAMETER - a plainer ".action-new" would point at the generic form the screen precisely spares the user (see site_graphic_crud_index.html.twig)
+            // One button per missing graphic with its role pre-picked (SiteGraphicCrudController::ROLE_PARAMETER), unlike ".action-new"
             ['key' => 'pick', 'highlight' => 'a[href*="' . SiteGraphicCrudController::ROLE_PARAMETER . '"]'],
             ['key' => 'file', 'highlight' => '#Media_file_file'],
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
@@ -251,20 +250,20 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'unit', 'highlight' => '.field-collection-item'],
             ['key' => 'reset', 'highlight' => '[data-action="legal-model#reset"]'],
             ['key' => 'extra', 'highlight' => '[data-action="legal-model#add"]'],
-            // A plain Symfony form on its own screen, not an EasyAdmin CRUD page: there is no "saveAndReturn" action to name here, so the button carries an attribute of its own rather than being the page's first submit
+            // A plain form with no "saveAndReturn" action, so the button has its own attribute
             ['key' => 'apply', 'highlight' => '[data-legal-model-submit]'],
             ['key' => 'done'],
         ]);
     }
 
-    // Rephrasing is offered under every text field of the back office, and nobody presses a button they have never seen work once - so the parcours walks the free-standing textarea this screen holds for exactly that
+    // Walks the free textarea, as nobody uses the rephrase button before seeing it work
     private function aiAssistantProject(): array
     {
         $steps = [
             ['key' => 'open', 'url' => $this->urlGenerator->generate(AiAssistantController::INDEX_ROUTE)],
         ];
 
-        // The screen draws either the list of what is still missing or the textarea, never both (see _ai_assistant_base.html.twig), so a site yet to be set up walks the list and is asked to come back, and the textarea's steps once nothing is missing
+        // The screen shows either the missing setup list or the textarea, so steps cover both in turn
         if (!$this->aiRephraseClient->isEnabled()) {
             $steps[] = ['key' => 'setup', 'highlight' => '[data-ai-rephrase-setup]'];
             $steps[] = ['key' => 'setup_done'];
@@ -286,7 +285,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
             );
         }
 
-        // The bar index() sets on itself, and the one rephrase() answers to - the question/answer half of the screen asks for ROLE_SUPER_ADMIN and simply does not render below it, which is why no step points into it
+        // Same role bar as index() and rephrase(); the question half needs ROLE_SUPER_ADMIN, hence no step there
         return self::project('ui_ai_assistant', 3040, $this->configService->get('site-role-admin'), $steps);
     }
 
@@ -305,7 +304,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
         ];
 
-        // The language tabs sit on the edit screen, drawn on a site declaring several languages alone (see form_crud_edit.html.twig), and saving a new form returned to the index - so the parcours sends the admin back into it first, as the calculator's does for its formulas
+        // Language tabs only exist on the edit screen of multilingual sites, so go back into the saved form
         if ($this->siteLocales->isMultilingual()) {
             $steps[] = ['key' => 'reopen', 'highlight' => '.action-edit'];
             $steps[] = ['key' => 'translate', 'highlight' => '[data-content-locales]'];
@@ -317,7 +316,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         return self::project('ui_form', 3050, $this->configService->get('site-role-admin'), $steps);
     }
 
-    // The same screen as the project above, walked for what turns a form into a calculator - kept apart rather than tacked onto it: a contact form has no formula to write, and the two orders that matter here (save the fields before naming their variables, place an output under the ones it reads) are the whole of what an admin gets wrong on their own
+    // Separate calculator walkthrough of the form screen, stressing field-save and output order
     private function calculatorProject(): array
     {
         // Right after the form it extends, and before the field catalog both of them pick from. The screen's own gate, the same FormCrudController sets
@@ -343,9 +342,9 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
     // A field set up once is dropped into any form in one click, always worded the same way - the catalog the "fields" collection of the previous project picks from, which no sidebar entry ever names
     private function formFieldTemplateProject(): array
     {
-        // Slotted between the forms and the e-mail templates, the two screens whose own toolbar opens this catalog, rather than appended after the sequence it belongs in the middle of. The gate FormFieldTemplateCrudController sets on every one of its actions, its own catalog() included
+        // Placed between forms and email templates, whose toolbars open it, with FormFieldTemplateCrudController's gate
         return self::project('ui_form_field_template', 3070, $this->configService->get('site-role-admin'), [
-            // No sidebar entry opens this screen: it is reached by the "formFieldTemplates" toolbar button of FormCrudController and EmailTemplateCrudController alike, which is exactly why it deserves a parcours of its own
+            // Opened only by the "formFieldTemplates" toolbar button, hence a parcours of its own
             ['key' => 'open', 'url' => $this->indexUrl(FormFieldTemplateCrudController::class)],
             ['key' => 'new', 'description' => null, 'highlight' => '.action-new'],
             ['key' => 'name', 'highlight' => '#FormFieldTemplate_name'],
@@ -365,7 +364,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'open', 'url' => $this->indexUrl(EmailTemplateCrudController::class)],
             ['key' => 'edit', 'description' => null, 'highlight' => '.action-edit'],
             ['key' => 'blocks', 'highlight' => '[data-ea-collection-field]'],
-            // An expanded multiple ChoiceField, so Symfony puts the field's own id on the box wrapping the checkboxes rather than on an input. attachmentField() drops it entirely when no bundle offers anything to attach - this one always ships LegalDocumentAttachmentProvider, so the box is there wherever this parcours is
+            // Expanded ChoiceField puts the id on the wrapper; present here as LegalDocumentAttachmentProvider always exists
             ['key' => 'attachments', 'highlight' => '#EmailTemplate_attachments'],
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
             // Back on the index, the action each row carries once its template holds a block
@@ -399,12 +398,12 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
             // EasyAdmin's own "check them all" box, in the index header - the batch actions stay hidden until at least one row is checked, so this step comes before the export button below
             ['key' => 'select', 'highlight' => '#form-batch-checkbox-all'],
             ['key' => 'run', 'highlight' => '.action-exportSelection'],
-            // The zip is re-uploaded from ConfigBundle's own import screen, a stricter one this parcours does not walk into - the step names it rather than sending the user there, along with the other contents that leave the same way (FontCrudController's own exportSelection, the graphics SiteGraphicExportProvider hands to the dashboard's sync export)
+            // Names ConfigBundle's import screen without walking into it, along with other exports leaving the same way
             ['key' => 'import'],
         ]);
     }
 
-    // The question box rides over every admin page as a panel, so nothing in the menu says it is there - the parcours opens it once, and names what its sources do: a link opens a page, a parcours starts right here
+    // The question panel floats on every admin page unlisted, so the parcours opens it once
     private function donovanAskProject(): array
     {
         // The bar DonovanWidgetProvider sets on the panel
@@ -438,7 +437,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // The Android app wrapping the installable site is tied to it by two settings published in /.well-known/assetlinks.json - the second one and the screenshots only named, the screen walked being the first one's
+    // Android app tied by two settings in /.well-known/assetlinks.json; only the first screen is walked
     private function pwaPlayStoreProject(): array
     {
         // Same as the installable app's: both entries are restricted, kept out of the list below this role
@@ -460,7 +459,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // The brand colour paints every button, band, heading and link, and a dark page needs a lighter one - a light primary being darkened for its ink on its own (see ThemeVariablesCssListener::primaryInkLines())
+    // The brand colour paints everything and dark pages need a lighter one; light primaries get darker ink automatically
     private function themeColorsProject(): array
     {
         // The bar ConfigCrudController sets on its own index and edit
@@ -481,7 +480,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // "age-verification-provider" picks the service and its own entries plug it in (go.cam's three keys, for the one shipped), putting every content declared 18+ behind the age verification - but the site's own headers have to let the service's frame in first: the closing step only names them, the app owning its policy
+    // "age-verification-provider" plus its keys gates 18+ content, the site's CSP having to allow its frame
     private function ageVerificationSetupProject(): array
     {
         // The "age-verification-*" entries are restricted: ConfigCrudController keeps them out of the list below this role
@@ -504,7 +503,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // "captcha-provider" picks the anti-bot service every public form is scored by and its own entries plug it in (reCAPTCHA's two keys, for the one shipped) - a strict policy having to let its script and frame in, which the closing step only names
+    // "captcha-provider" plus its keys scores public forms, a strict CSP having to allow its script and frame
     private function captchaSetupProject(): array
     {
         // The "captcha-*" entries are restricted: ConfigCrudController keeps them out of the list below this role
@@ -527,7 +526,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // "analytics-provider" picks the audience measurement and its own entries plug it in (Matomo's address and site id, for the one shipped), the cookies policy model then naming it, which the closing step says
+    // "analytics-provider" plus its entries measures audience, then named by the cookies policy
     private function analyticsSetupProject(): array
     {
         // The "analytics-*" entries are restricted: ConfigCrudController keeps them out of the list below this role
@@ -549,7 +548,7 @@ class UiGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // "ui-map-provider" picks who draws every map and contact block, Leaflet and OpenFreeMap needing nothing more and Google its key - the site's policy having to name the provider's hosts, which the closing step only names
+    // "ui-map-provider" picks who draws maps (only Google needs a key), its hosts to be allowed by the CSP
     private function mapSetupProject(): array
     {
         // The bar ConfigCrudController sets on its own index and edit, the "ui-map-*" entries being unrestricted

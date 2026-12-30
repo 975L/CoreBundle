@@ -148,7 +148,7 @@ class ConfigTranslatorTest extends TestCase
         }
     }
 
-    // A secret holds no sentence, and the language screen leaves Config::$value carrying its encrypted envelope: offering it would have updateEntity() encrypt that envelope a second time, and the setting would never read back
+    // A secret is never offered for translation, else updateEntity() would encrypt its envelope twice
     public function testASensitiveSettingIsNeverTranslated(): void
     {
         $this->contentTranslator->method('isActive')->willReturn(true);

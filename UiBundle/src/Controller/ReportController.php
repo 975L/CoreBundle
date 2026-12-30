@@ -29,7 +29,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Served two ways from one route, like the review form: as a page of its own, and - to the fold under the thing reported (see components/Report/Link.html.twig) - as the form alone, fetched once the fold opens so the page around it carries no session. The form is the seeded "report" one, its fields the administrator's (see ReportFormSeeder); what is reported is named by the route and resolved by its owner, never read from the form
+// Serves the report form as a page or alone for the fold, sessionless until opened; target comes from the route
 class ReportController extends AbstractController
 {
     private const string SESSION_KEY = 'ui_report_started_at';

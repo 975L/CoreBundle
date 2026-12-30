@@ -73,7 +73,7 @@ class ChildInvitationController extends AbstractController
         return $this->redirect($this->localizedUrl->path('config_children'), Response::HTTP_SEE_OTHER);
     }
 
-    // The link of an invitation: what it offers, then the profile attached to the account once confirmed, a link no longer valid, sent to another address or opened by a parent of the profile already saying so
+    // Invitation link attaching a profile once confirmed, reporting invalid, wrong-address or already-done cases
     #[Route('/{_locale}/account/children/invitation/{token}', name: 'config_child_invitation_localized', requirements: ['_locale' => '%c975l_config.locales_pattern%', 'token' => '[a-f0-9]{64}'], methods: ['GET', 'POST'])]
     #[Route('/account/children/invitation/{token}', name: 'config_child_invitation', requirements: ['token' => '[a-f0-9]{64}'], methods: ['GET', 'POST'])]
     public function invitation(string $token, Request $request, ChildInvitationRepository $invitationRepository): Response

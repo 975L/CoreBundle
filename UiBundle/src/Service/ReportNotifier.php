@@ -16,7 +16,7 @@ use c975L\UiBundle\Model\EmailSendRequest;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Tells the site that a visitor reported a problem, at its own "email-to" address, the visitor's address as the reply-to so answering is one click - nothing is ever sent to that address by the site itself
+// Emails a problem report to "email-to" with the visitor as reply-to, never emailing the visitor
 class ReportNotifier
 {
     public function __construct(

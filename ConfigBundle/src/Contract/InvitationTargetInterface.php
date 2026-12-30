@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Contract;
 
-// Implement to give an invitation something of the bundle's own to tie the invited account to (a sheet of the tree, an event...): collected by InvitationTargetRegistry with nothing to declare. Its screen links to InvitationCrudController's "new" with "target" and "reference" in the query string, and the account is handed to acceptInvitation() once its holder entered
+// Implement to tie an invited account to a bundle's own record, linking with "target" and "reference" in the query
 interface InvitationTargetInterface
 {
     // The key an invitation names this target by, 50 characters at most
@@ -19,6 +19,6 @@ interface InvitationTargetInterface
     // What the reference is, in the words the administrator reads in the list, null when it leads to nothing: no invitation is made for it then
     public function getInvitationSubject(string $reference): ?string;
 
-    // Ties the account, which has its id, to the reference and answers where its holder arrives, null for the home page. Runs within the transaction that opens the account, whose end flushes: a reference gone since is ignored, never an exception, which would keep the holder out
+    // Ties the account to the reference and returns the landing page, ignoring a gone reference rather than throwing
     public function acceptInvitation(string $reference, UserInterface $user): ?string;
 }

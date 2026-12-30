@@ -45,7 +45,7 @@ class ImportmapRegistry
         return $this->entries;
     }
 
-    // Where the declaring bundle sits, seen from the project root - so no bundle has to spell out its own place under vendor/, which is exactly what the ConfigBundle+UiBundle merge invalidated. No prefix for a provider the application ships itself: its paths are already the project root's own
+    // Bundle path from the project root, no prefix for the application's own providers
     private function prefixFor(string $providerClass): string
     {
         $directory = $this->bundleLocator->directoryForClass($providerClass);

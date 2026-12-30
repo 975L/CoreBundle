@@ -14,7 +14,7 @@ use c975L\UiBundle\Testing\ComponentCenteringAnalyzer;
 use c975L\UiBundle\Testing\StylesheetCascade;
 use PHPUnit\Framework\TestCase;
 
-// ComponentCenteringTest runs this analyzer over the real compiled sheet and asserts it finds nothing, which an analyzer returning nothing at all would also satisfy - these run it over sheets written to collide, so what is being locked is that it reports the collision and skips what only looks like one
+// An analyzer returning nothing would pass the centering test, so it is run on colliding sheets to check it reports and skips correctly
 class ComponentCenteringAnalyzerTest extends TestCase
 {
     private string $directory;
@@ -145,7 +145,7 @@ class ComponentCenteringAnalyzerTest extends TestCase
         $this->assertSame([], $result['violations']);
     }
 
-    // A rule naming no class of its own reaches the component through its tag alone, which under a concrete styled ancestor is a coincidence of tag names - a slider is not going to turn up inside ".menu-site-tagline"
+    // A tag-only rule under a concrete styled ancestor is mere coincidence of tag names, like a slider inside ".menu-site-tagline"
     public function testSkipsATagOnlyRuleScopedUnderAConcreteAncestor(): void
     {
         $result = $this->analyse(
@@ -189,7 +189,7 @@ class ComponentCenteringAnalyzerTest extends TestCase
         $this->assertSame(['div', 'section'], $found);
     }
 
-    // What a page-wide rule meets is the element and not one of its classes: folded onto each class, a card is a "card" and a "box-shadow" standing apart, and the margin ".card" states no longer covers the utility written beside it
+    // Page-wide rules meet elements, so per class a "card box-shadow" would no longer let ".card" margin cover the utility
     public function testElementsKeepsTheClassesOfOneElementTogether(): void
     {
         $tags = $this->writeTemplate('Card.html.twig', '<article class="card box-shadow">x</article>');

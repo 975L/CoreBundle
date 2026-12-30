@@ -23,7 +23,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Url;
 
-// Every field is optional: the template renders only what was filled in, and ContactSnippetBuilder drops the rest from the published graph rather than emitting it empty - which is what a microdata-based kind could not do.
+// All fields optional: unfilled ones are neither rendered nor emitted by ContactSnippetBuilder
 class ContactDetailsType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
@@ -109,7 +109,7 @@ class ContactDetailsType extends AbstractBlockType
                 'required' => false,
             ])
             ->add('mapUrl', UrlType::class, array_merge($this->urlOptions(), ['label' => 'label.map_url', 'help' => 'label.map_url_help']))
-            // Ticked, the block builds the link itself out of the coordinates or the postal address above, towards the map service the site draws with (see MapLinkBuilder), so nobody has to search for their own business and paste the url back. Named "googleMapsLink" from when Google was the only service, a stored block keeping it. The field above still wins when both are filled: a business with a listing of its own has an address worth more than a search
+            // Builds the map link from coordinates or address (MapLinkBuilder) unless one is filled, "googleMapsLink" kept for old blocks
             ->add('googleMapsLink', CheckboxType::class, [
                 'label' => 'label.google_maps_link',
                 'help' => 'label.google_maps_link_help',
@@ -125,7 +125,7 @@ class ContactDetailsType extends AbstractBlockType
             ]);
     }
 
-    // "default_protocol" prepends on submit, so a bare "example.com" is stored absolute: a relative href resolves against SiteBundle's sitewide <base href> - it would point back at the site - and schema.org takes no such URL
+    // "default_protocol" makes "example.com" absolute, else it resolves against <base href> back to this site
     private function urlOptions(): array
     {
         return [

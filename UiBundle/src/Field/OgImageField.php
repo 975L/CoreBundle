@@ -15,7 +15,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Contracts\Field\FieldInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FieldTrait;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
-// The share image an entity owns alone - SiteBundle's Page::$ogImage and ConfigBundle's UrlMetadata::$ogImage - drawn by the upload widget OgImageType renders. A field of its own rather than one of EasyAdmin's: an untyped field resolves off the Doctrine mapping and an association becomes an AssociationField, force-injecting options OgImageType doesn't declare, while a TextField refuses the Media outright ("can't be converted into a string", thrown by its configurator on every page, forms included, as soon as an image is set)
+// Upload widget for Page::$ogImage and UrlMetadata::$ogImage, since EasyAdmin's Field and TextField both fail on a Media
 final class OgImageField implements FieldInterface
 {
     use FieldTrait;

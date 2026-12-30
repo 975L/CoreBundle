@@ -18,13 +18,13 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Serves a file that already lives under public/, twice over: "download_file" forces the browser to save it, "asset_file" opens it in place. Both exist for what the web server alone cannot do - name the disposition, and answer behind the firewall, a site putting either path under an access_control rule to reserve its own files. Deliberately NOT merged with PrivateFileResponseFactory, which serves the digital items bought through ShopBundle/CrowdfundingBundle from outside public/ and must keep its own access checks
+// Serves public/ files as download or inline for disposition control and firewall access; kept separate from PrivateFileResponseFactory
 class DownloadController extends AbstractController
 {
     // What "asset_file" opens in place, matched on the start of the detected type: a scanned deed, a photograph, a pdf book, a film or a recording
     private const array VIEWABLE_TYPES = ['image/', 'video/', 'audio/', 'application/pdf'];
 
-    // What is source code rather than a file to hand out, wherever the name carries it: a "config.php.bak" is that same source. An "inc" only as the last extension, a scan being free to be called "Acme.Inc.pdf"
+    // Source code extensions are refused anywhere in the name ("config.php.bak"), "inc" only as the last one
     private const string PHP_LIKE_PATTERN = '/\.(?:(?:php\d*|phtml?|phps|phar)(?:\.|$)|inc$)/i';
 
     #[Route(
@@ -38,7 +38,7 @@ class DownloadController extends AbstractController
         return $this->serve($file, ResponseHeaderBag::DISPOSITION_ATTACHMENT, false);
     }
 
-    // The same file, opened in the browser rather than saved - what a scanned deed, a photograph or a pdf book is looked at through. Its requirement takes anything, unlike the route above: the files a site displays this way are named by whoever scanned them, spaces, accents and parentheses included, where a download is offered on a media the back office named. Which is why this one, and only this one, checks the path and the type of what it serves itself
+    // Serves a file inline; its names are uncontrolled, so this route alone checks path and content type itself
     #[Route(
         path: '/asset/{file}',
         requirements: ['file' => '^.*$'],
@@ -50,12 +50,12 @@ class DownloadController extends AbstractController
         return $this->serve($file, ResponseHeaderBag::DISPOSITION_INLINE, true);
     }
 
-    // $private is what the inline route asks for and the download one does not: a file opened in place is normally one a firewall reserves to its members, where a download is offered on a page anybody reads, and marking it private would only stop a shared cache from doing its work
+    // $private marks inline responses, often firewalled, while public downloads may still use shared caches
     private function serve(string $file, string $disposition, bool $private): Response
     {
         $filePath = $this->getParameter('kernel.project_dir') . '/public/' . ltrim($file, '/');
 
-        // The path asked for has to stay under public/: without this a "../.env" would climb out of the served tree, which the download route's own requirement forbids but the asset one's does not. Read off the path as it was asked for, rather than off realpath(): a site is free to mount its medias directory elsewhere and symlink it under public/, and resolving the link would turn every one of its files into a 404
+        // The path must stay under public/, or "../.env" could be read; checked as asked rather than by realpath(), as medias may be symlinked
         if (\in_array('..', explode('/', str_replace('\\', '/', $file)), true)) {
             throw $this->createNotFoundException('Le fichier demandé n\'existe pas.');
         }
@@ -73,7 +73,7 @@ class DownloadController extends AbstractController
         $response = new BinaryFileResponse($filePath);
         $response->setContentDisposition($disposition, basename($filePath));
 
-        // Private, and kept private: a file served from behind a firewall is the visitor's own, never an intermediary's to hold (same reading as PrivateFileResponseFactory). BinaryFileResponse marks itself public, which is what AbstractSessionListener reacts to on a request carrying a session - it would take the hour back down to zero, hence the header that tells it to leave these headers alone
+        // Kept private for firewalled files, with a header stopping AbstractSessionListener from zeroing the cache lifetime
         if ($private) {
             $response->setPrivate();
             $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
@@ -93,7 +93,7 @@ class DownloadController extends AbstractController
         return array_any($segments, static fn (string $segment): bool => str_starts_with($segment, '.')) || 1 === preg_match(self::PHP_LIKE_PATTERN, $file);
     }
 
-    // Read off the content rather than the extension, which a file named by whoever scanned it may lack or misstate - a whitelist rather than a list of what to refuse, so nothing a site drops in public/ tomorrow slips through
+    // Type read from content, not extension, against a whitelist so nothing new in public/ slips through
     private function isViewable(string $filePath): bool
     {
         $mimeType = (string) new File($filePath)->getMimeType();

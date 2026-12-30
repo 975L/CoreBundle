@@ -4,7 +4,7 @@
 {% block main %}
     <twig:ea:PageHeader title="{{ 'label.config'|trans({}, 'config') }}" description="{{ 'description.config'|trans({}, 'config') }}" />
 
-    {# The toggle EasyAdmin draws on its grid, which this screen has to draw itself since it replaces the index page and its global actions. Without it, a group holding only sensitive entries - the payment keys - was reachable only by showing them from another group's listing first #}
+    {# The EasyAdmin grid toggle, redrawn since this screen replaces the index, else groups of only sensitive entries were unreachable #}
     {% if canShowSensitive|default(false) %}
         <p>
             <twig:ea:Button htmlElement="a" href="{{ sensitiveToggleUrl }}" color="warning" variant="{{ showSensitive|default(false) ? 'solid' : 'outline' }}" size="sm" icon="fa fa-eye{{ showSensitive|default(false) ? '-slash' : '' }}" data-config-sensitive-toggle>

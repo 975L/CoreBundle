@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// Implement this to have your bundle's latest content served as an Atom feed at /feed/<getFeedName()>.xml and announced in every page's <head> - collected by FeedRenderer, see readme. Lives here rather than in SiteBundle for the same reason as SitemapProviderInterface
+// Implement to serve the bundle's latest content as an Atom feed, collected by FeedRenderer
 interface FeedProviderInterface
 {
     // Name identifying the feed, used as-is in its url: 'strip' gives /feed/strip.xml. Lowercase letters only, short and stable
@@ -19,7 +19,7 @@ interface FeedProviderInterface
     // Title of the feed, as a feed reader shows it. Must not query the database: it is read on every page to build the <head> links
     public function getFeedTitle(): string;
 
-    // The latest entries, newest first, at most $limit, 'url' and 'image' absolute. Return [] when the content is off the site (route disabled, no "site-url" configured): the feed is then neither served nor announced
+    // Newest entries up to $limit with absolute urls, [] disabling the feed when content is off the site
     /** @return list<array{url: string, title: string, updated: \DateTimeInterface, summary?: ?string, image?: ?string}> */
     public function getEntries(int $limit): array;
 }

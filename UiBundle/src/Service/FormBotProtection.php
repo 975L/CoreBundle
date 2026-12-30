@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\HttpFoundation\Request;
 
-// Shared honeypot + submission-timing anti-bot check, used by every public form that needs it (contact, registration, reset-password request...) so the heuristic lives in one place instead of being copy-pasted into each Form/Controller pair. Merges what used to be two separate implementations (c975L\SiteBundle\Service\FormBotProtection - fixed field name - and c975L\ContactFormBundle\Service\ContactFormService's own rotating honeypot) into one, keeping the rotating behavior.
+// Shared honeypot and timing anti-bot check for all public forms, with a rotating honeypot
 class FormBotProtection
 {
     private const string SESSION_HONEYPOT_FIELD = 'ui_honeypot_field';
@@ -74,8 +74,7 @@ class FormBotProtection
         );
     }
 
-    // Honeypot, taken off-screen by a class: a non-empty value means a bot filled everything
-    // $request is nullable, a caller outside a live HTTP request skipping the honeypot rather than crashing
+    // Honeypot, taken off-screen by a class: a non-empty value means a bot filled everything $request is nullable, a caller outside a live HTTP request skipping the honeypot rather than crashing
     public function addHoneypotField(FormBuilderInterface $builder, ?Request $request): void
     {
         if (null === $request) {
@@ -86,10 +85,9 @@ class FormBotProtection
 
         $builder->add($this->honeypotFieldName($request), null, [
             'label' => $label,
-            // The label is a decoy picked at random from HONEYPOT_LABELS, never seen by a human and meaningless to translate - without this, the form theme hands it to the translator, which reports one missing key per label the honeypot happens to pick (see ConfigBundle's c975l:dev-profile:run, which is what surfaced it)
+            // Random decoy label, kept out of translation so no missing keys are reported
             'translation_domain' => false,
-            // A class, never the "style" attribute it used to be: a nonce-based style-src makes 'unsafe-inline' a no-op, and no nonce can ever authorize an attribute - the two rules were dropped and the decoy field showed up in the middle of the form, asking every visitor for a "Department" (see sass/_forms.scss).
-            // The class name says nothing on purpose - it travels in the compiled stylesheet, where "honeypot" would be one grep away for the very scripts this is meant to catch, and the field's own name and label are already drawn at random per session
+            // Hidden by a neutral class, as a nonce CSP ignores style attributes and "honeypot" would be greppable
             'label_attr' => ['class' => 'ui-field-aside'],
             'required' => false,
             'mapped' => false,
@@ -104,7 +102,7 @@ class FormBotProtection
         ]);
     }
 
-    // Timestamps when the form was displayed, to later measure how fast it was filled - call right before rendering the form, after any submission was handled, so a form re-displayed after a validation error is timed from that display
+    // Records display time; call just before rendering, after handling any submission
     public function startTimer(Request $request, string $sessionKey): void
     {
         $session = $request->getSession();
@@ -113,20 +111,20 @@ class FormBotProtection
         }
     }
 
-    // Whether this POST has no display timed before it while the visitor holds a session: a second tab whose twin was already sent, a session expired while the visitor wrote. Asked before isSuspicious(), so the caller shows the form back, filled and with a word on why, rather than drop what a visitor typed - the action is never run, a bot gaining nothing
+    // POST with a session but no timed display (second tab, expiry), so the form is shown back instead of dropped
     public function isUntimed(Request $request, string $sessionKey): bool
     {
         return $request->hasPreviousSession() && null === $request->getSession()->get($sessionKey);
     }
 
-    // Bot detection: a POST with no session cookie and no form displayed, honeypot field filled, form submitted faster than a human could fill it (site-form-delay, in seconds), or an e-mail address of a domain SenderDenylist refuses - $checkSender false for a form whose address is an existing account's (the password reset request), a domain denied since never locking its owner out. Reads the honeypot straight off the raw request, so the caller checks this before handleRequest() and skips validation entirely for a suspicious submission - silently, with no hint to the bot. The timer is consumed, the honeypot stays the same for the whole session so a form re-displayed after an error keeps its field. $minDelay overrides site-form-delay for a form filled in faster than most by design (a single url pasted in)
+    // Silently flags bots (no session and display, honeypot, too fast, denied domain); check before handleRequest()
     public function isSuspicious(Request $request, string $formName, string $sessionKey, ?int $minDelay = null, bool $checkSender = true): bool
     {
         $session = $request->getSession();
         $startedAt = $session->get($sessionKey);
         $session->remove($sessionKey);
 
-        // No display before it and no session either: it never went through the form, and costs nothing more than this check. With a session, the caller's isUntimed() tells the visitor, and a caller not asking it lets the submission through
+        // No display and no session means the form was never loaded; with a session isUntimed() informs the visitor
         if (null === $startedAt && !$request->hasPreviousSession()) {
             return true;
         }

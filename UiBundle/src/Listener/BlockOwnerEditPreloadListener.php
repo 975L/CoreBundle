@@ -16,7 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Event\BeforeCrudActionEvent;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// The edit screen of a block owner (a page, a menu, a book...) reads its whole tree of blocks, slots and medias up front, in one query per level, rather than one per container and per slot as BlockType walks it
+// Loads a block owner's whole tree on the edit screen, one query per level instead of per container and slot
 #[AsEventListener(event: BeforeCrudActionEvent::class)]
 class BlockOwnerEditPreloadListener
 {

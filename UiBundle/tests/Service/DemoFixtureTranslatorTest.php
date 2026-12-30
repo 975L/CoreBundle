@@ -88,7 +88,7 @@ class DemoFixtureTranslatorTest extends TestCase
         $this->assertSame([], $this->translations($demoFixtureTranslator));
     }
 
-    // A provider that wrapped its words before storing them stores its translations the same way, or the two read as two different texts to whatever compares them - a block holding its prose as "<div>...</div>" being the case this exists for
+    // Providers wrapping words store translations the same way, else comparisons see two texts, as with "<div>...</div>" blocks
     public function testWhatTheProviderWrappedItsWordsInIsKept(): void
     {
         $demoFixtureTranslator = $this->createTranslator(['fr', 'en']);

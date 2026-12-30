@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Listener;
 
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Cache tags gathered during a flush and emptied once its transaction is committed: invalidated inside it, a concurrent request would cache the old state again, with no expiry. The listener using it declares the postFlush event and answers tagCache()
+// Empties gathered cache tags after commit, else a concurrent request caches the old state with no expiry
 trait PostFlushTagInvalidationTrait
 {
     /** @var array<string, true> */

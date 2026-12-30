@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A calculator is right with no JavaScript at all - the page is rendered with the results its defaults give. What the controller adds is the only thing the server cannot: following the inputs as they move
+// The page renders correct default results without JavaScript; the controller only follows the inputs as they change
 class CalculatorControllerAssetsTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/calculator.js';

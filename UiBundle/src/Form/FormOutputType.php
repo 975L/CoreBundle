@@ -26,7 +26,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
-// Entry type for the "outputs" CollectionField of a Form (see FormCrudController), sortable by the admin-wide ea-sortable.js like the fields above it - and sortable for a reason the fields don't have: an expression only sees the outputs placed before it, so moving a row changes what it can read
+// Entry type of a Form's "outputs", sortable since an expression only sees the outputs placed before it
 class FormOutputType extends AbstractType
 {
     public function __construct(
@@ -47,7 +47,7 @@ class FormOutputType extends AbstractType
         }
 
         $builder
-            // An emptied label arrives as '' rather than null, so NotBlank refuses it instead of the setter throwing; the column's own width, like the expression below, is refused here rather than truncated on the way to the database
+            // Empty label becomes '' so NotBlank rejects it, and the column width is checked here rather than truncated
             ->add('label', TextType::class, [
                 'label' => 'label.output_label',
                 'empty_data' => '',

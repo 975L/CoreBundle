@@ -12,8 +12,7 @@ namespace c975L\ConfigBundle\Service;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// Decides whether a robots.txt allows a given path, following the matching rules Google documents: the group naming the crawler wins over the wildcard one, then the longest matching rule decides, an Allow beating a Disallow of the same length. Built for one crawler at a time and immutable, so cross-checking a sitemap's whole url list parses the file once instead of once per url (see SitemapRobotsHealthCheckProvider)
-// #[Exclude] because services.yaml registers all of src/ as autowired services, and this is a value object built through for() rather than one
+// Whether robots.txt allows a path per Google's rules (specific group, longest match, Allow wins ties); #[Exclude] as a value object
 #[Exclude]
 final class RobotsTxtMatcher
 {
@@ -26,7 +25,7 @@ final class RobotsTxtMatcher
     ) {
     }
 
-    // The rules that apply to one crawler: its own group when the file names it, the wildcard group otherwise, and no rule at all when the file names neither - an unmatched crawler being allowed everywhere. Matched on the exact name rather than by substring, which is enough for the two this bundle ever asks about ('*' and 'Googlebot') and never guesses a group the file didn't mean
+    // The crawler's own group, else the wildcard, else none (all allowed); matched by exact name, enough for '*' and 'Googlebot'
     public static function for(string $content, string $userAgent = '*'): self
     {
         $groups = self::parseGroups($content);
@@ -35,7 +34,7 @@ final class RobotsTxtMatcher
         return new self($groups[$agent] ?? $groups['*'] ?? []);
     }
 
-    // True unless a Disallow matches the path more specifically than any Allow - the longest matching pattern decides, so a "Disallow: /pages/" and an "Allow: /pages/contact" coexist as the file intends. No matching rule at all means allowed, which is robots.txt's default
+    // True unless a Disallow matches more specifically than any Allow, the longest pattern deciding; allowed when nothing matches
     public function allows(string $path): bool
     {
         $path = '' === $path ? '/' : $path;
@@ -55,8 +54,7 @@ final class RobotsTxtMatcher
         return null === $best || $best['allow'];
     }
 
-    // The rules of every group in the file, keyed by the crawler each one names. Consecutive User-agent lines share the rules that follow them, and a User-agent line coming after a rule opens a new group - the grouping robots.txt defines, and what tells a file scoping "Disallow: /" to one bot apart from one applying it to all
-    // @return array<string, list<array{allow: bool, pattern: string}>>
+    // Rules of each group keyed by crawler, a User-agent after a rule opening a new group @return array<string, list<array{allow: bool, pattern: string}>>
     private static function parseGroups(string $content): array
     {
         $groups = [];
@@ -91,7 +89,7 @@ final class RobotsTxtMatcher
 
             $expectingAgents = false;
 
-            // A group naming a crawler exists as soon as it carries a rule field, empty or not - registered before the empty value is dropped below, otherwise "User-agent: Googlebot / Disallow:" would leave no group at all and for() would fall back on the wildcard one, applying to Googlebot the very rules the file wrote it out of
+            // A group is registered even with an empty rule, else "Disallow:" for Googlebot would fall back to the wildcard group
             foreach ($agents as $agent) {
                 $groups[$agent] ??= [];
             }
@@ -109,7 +107,7 @@ final class RobotsTxtMatcher
         return $groups;
     }
 
-    // A pattern is matched against a path, so it starts at the root whether or not the file spelled the leading slash - a "Disallow: pages/" means the same thing as "/pages/", and treating it as a path that can never match would silently ignore the rule. A wildcard opening the pattern is left alone, it already matches from anywhere
+    // Patterns start at the root even without a leading slash, so rules aren't silently ignored; a leading wildcard is left alone
     private static function normalizePattern(string $pattern): string
     {
         return str_starts_with($pattern, '/') || str_starts_with($pattern, '*') ? $pattern : '/' . $pattern;

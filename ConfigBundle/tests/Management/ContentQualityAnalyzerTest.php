@@ -87,7 +87,7 @@ class ContentQualityAnalyzerTest extends TestCase
         return $schedule;
     }
 
-    // read() answers the canonical of whichever url it was handed, so a clean analysis stays clean for every url a test declares - a page claiming another url as its canonical is what a test sets up on purpose
+    // read() returns the canonical of the url given, so clean analyses stay clean unless a test sets another canonical
     private function readsCleanly(array $analysis = self::GOOD_ANALYSIS): callable
     {
         return static fn (ResponseInterface $response, string $url): array => $analysis + ['canonical' => $url];
@@ -273,7 +273,7 @@ class ContentQualityAnalyzerTest extends TestCase
         $this->assertCount(1, $rows[1]['details']['brokenExternalLinks']);
     }
 
-    // Ten requests fired at once at whichever host comes up ten times in a row is what gets a server's IP rate limited, then blocked - external links are spread over their hosts, at most one per batch, so the same host is never called twice concurrently
+    // External links are spread at most one per host per batch, since hammering a host gets the server's IP blocked
     public function testAnalyzeSpreadsExternalLinkChecksOverTheirHosts(): void
     {
         $calls = [];
@@ -301,7 +301,7 @@ class ContentQualityAnalyzerTest extends TestCase
         );
     }
 
-    // In between two monthly passes the external links are not called at all, and what the last pass found is reported back - the dashboard keeps showing a dead external link without its host being called every week
+    // Between monthly passes external links aren't called and the last results are reported, keeping dead links visible
     public function testAnalyzeReportsBackTheExternalVerdictsOfAPassNotDueAgain(): void
     {
         $client = $this->createMock(ContentQualityClient::class);
@@ -366,7 +366,7 @@ class ContentQualityAnalyzerTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $rows[0]['status']);
     }
 
-    // A HEAD answering 404 is retried too, and the GET decides: a share intent, a single-page app's route (bsky.app/intent/compose) answers 404 to a HEAD it serves in 200, which had a working share button reported as a dead link
+    // A HEAD 404 is retried with GET, as share intents and SPA routes answer 404 to HEAD and 200 to GET
     public function testAnalyzeRetriesALinkTheHeadCalledBrokenBeforeReportingIt(): void
     {
         $client = $this->createMock(ContentQualityClient::class);

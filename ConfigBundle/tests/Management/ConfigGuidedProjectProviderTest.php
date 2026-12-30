@@ -72,7 +72,7 @@ class ConfigGuidedProjectProviderTest extends TestCase
         );
     }
 
-    // The one effect this screen never shows: a "system" entry answering the visitor rather than the administrator reading it. Last on purpose, and on both kinds of site - it names no entry and points at nothing, so no tab of any language decides whether it is walked
+    // A "system" entry answering the visitor, walked last on both kinds of site since it points at nothing
     public function testTheSettingsProjectClosesOnWhatReachesTheVisitor(): void
     {
         foreach ([true, false] as $multilingual) {
@@ -139,7 +139,7 @@ class ConfigGuidedProjectProviderTest extends TestCase
             ['config-settings', 'config-health-check', 'config-maintenance', 'config-login-code', 'config-registration', 'config-not-found', 'config-redirect', 'config-url-metadata', 'config-seo', 'config-user-role', 'config-user-approve', 'config-invitation', 'config-user-anonymize', 'config-role-preview', 'config-agent-token', 'config-messenger-failed', 'config-content-export', 'config-content-import', 'config-activity-log', 'config-prune'],
             array_column($projects, 'slug')
         );
-        // 1040 rather than a value after 1050: the missing pages are walked to the redirects, the screen the url metadata has nothing to do with. 1035 and 1038 keep the login code and the registration beside the maintenance, the three dashboard toggles, and 1055 the SEO tiles beside the url metadata
+        // Ids 1035 to 1055 are ordered so each step's screen follows the related ones, with 1040 kept before 1050
         $this->assertSame([1010, 1020, 1030, 1035, 1038, 1040, 1045, 1050, 1055, 1060, 1062, 1063, 1065, 1070, 1075, 1080, 1085, 1090, 1095, 1100], array_column($projects, 'order'));
     }
 
@@ -232,7 +232,7 @@ class ConfigGuidedProjectProviderTest extends TestCase
         }
     }
 
-    // EasyAdmin's own actions, plus the ones this bundle's controllers declare themselves: ActionFactory names a button "action-" . the action's name either way, so a custom action is just as legitimate a target as a built-in one - what stays caught is a name no one declares at all
+    // Buttons are named "action-" plus name, so custom actions are legitimate targets and only undeclared names are caught
     private function easyAdminActionNames(): array
     {
         $constants = new \ReflectionClass(Action::class)->getConstants();

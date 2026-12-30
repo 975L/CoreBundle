@@ -14,15 +14,14 @@ use c975L\ConfigBundle\Entity\UrlMetadata;
 use c975L\ConfigBundle\Service\UrlMetadataResolver;
 use Twig\Attribute\AsTwigFunction;
 
-// Hands the layouts what the url being rendered says of itself, for the pages no entity answers for - a listing, a filtered listing, a tool page (see UrlMetadata). Both layouts call it last, after whatever the rendering template set: an entity always speaks first, and a row here only fills a silence
+// Gives layouts the url metadata for pages no entity answers for, called last so entities and templates speak first
 class UrlMetadataExtension
 {
     public function __construct(private readonly UrlMetadataResolver $urlMetadataResolver)
     {
     }
 
-    // Null when nothing was written for this url, which is the normal state of a site whose listings have not been described yet - the layouts then emit no more than they did before, and the content quality health check is what says so.
-    // The path argument is for the template serving several urls where only one of them is described: a stepped form, a paginated listing, a wizard - it names the url the row was written for, ideally through path() rather than as a literal. Left out, the row of the page being rendered is returned
+    // Null when no metadata was written for this url; $path names another url when one template serves several, preferably via path()
     #[AsTwigFunction('url_metadata')]
     public function getUrlMetadata(?string $path = null): ?UrlMetadata
     {
@@ -31,7 +30,7 @@ class UrlMetadataExtension
             : $this->urlMetadataResolver->forPath($path);
     }
 
-    // What a listing sets its own title from. The layouts only read a row for what the rendering template left unsaid, so a listing setting its translated label unconditionally made its own row unreachable - it hands that label here instead, and what an editor wrote wins over it
+    // A listing passes its translated label here, so an editor's stored title wins over it instead of being unreachable
     #[AsTwigFunction('url_metadata_title')]
     public function getTitle(string $fallback, ?string $path = null): string
     {

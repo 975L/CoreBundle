@@ -6,18 +6,16 @@
  * with this source code in the file LICENSE.
  */
 /* CALCULATOR */
-// What a field's row actually is: a div holding a field. Matched that way and not as "> div", because form_widget() on the root form wraps every row in one container div of its own (Symfony's form_div_layout does) - the rows sit a level deeper than the template suggests, and a form theme is free to move that level again
+// A field row is matched as a div holding a field, since form_widget() and form themes may nest rows deeper than "> div"
 $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
 
-// The "form" Block rendering a Form that owns FormOutput rows (components/Form/Calculator.html.twig): the fields a visitor moves on one side, the panel the numbers are read in on the other. The inputs are dressed by _forms.scss like any other form's - only what a slider and a result need on top is written here. The order the two columns and the fields inside them are read in is the admin's, as the form builder ordered them: nothing here reorders anything
+// "form" block with FormOutput rows (Calculator.html.twig): inputs beside results, styled by _forms.scss, order set by the admin
 .ui-calculator {
     display: grid;
     gap: 2em;
 }
 
-// A bare "form" block hangs straight under ".blocks", with no ".section-wrap" to measure it, so it ran the full page width and touched the viewport edges while every section around it stopped at the shared measure - the same treatment sass/_contact-details.scss gives its own panel
-// Mobile first: the calculator takes the room it is given and only stops growing once it reaches that measure
-// Gutters as margins, not padding: the results panel paints a border and a background, which stay inside them, and the calc() takes them off the measure so the fields line up with a neighbouring ".section-wrap"
+// A bare "form" block gets the shared measure, mobile first, with margins not padding so the bordered panel lines up with sections
 .blocks > .ui-calculator,
 .block-animation > .ui-calculator,
 .block-editable > .ui-calculator {
@@ -53,7 +51,7 @@ $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
     gap: 1em;
 }
 
-// The admin's own call, from the "outputs first" switch on the Form (see Calculator.html.twig): the numbers read before the controls that move them - above them on a phone, in the left column once the two sit side by side. Visual order only, and safe to part from the DOM's: the panel holds no focusable element, so nothing is reached in an order it is not read in
+// "Outputs first" switch on the Form: visual order only, safe since the results panel holds nothing focusable
 .ui-calculator-outputs-first .ui-calculator-results {
     order: -1;
 }
@@ -65,7 +63,7 @@ $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
     gap: 1.5em;
 }
 
-// The row turned into a two-column grid: the value being dragged then sits on its label's own line rather than under the slider, which is the only place an <output> can be inserted from (see assets/js/calculator.js)
+// Two-column grid so the dragged value shares its label's line, the only place for <output> (see assets/js/calculator.js)
 #{$row} {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -90,7 +88,7 @@ $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
     grid-row: 1;
 }
 
-// The row gap above is what spaces the fields now, so the margins _forms.scss gives an input on its own no longer apply - the ":has()" already carries the specificity that file's own rules would otherwise win on, this one being compiled first
+// The row gap now spaces fields, so _forms.scss input margins are reset, ":has()" providing the needed specificity
 #{$row} > input,
 #{$row} > select {
     margin-block: 0;
@@ -116,7 +114,7 @@ $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
     white-space: nowrap;
 }
 
-// A <select> gets none of the treatment _forms.scss gives the text inputs, and a calculator puts one straight beside them - it is given the same underline here rather than there, where it would move every form in every c975L bundle at once
+// A <select> gets the text inputs' underline here only, since changing _forms.scss would affect every c975L bundle
 .ui-calculator select {
     width: 100%;
     padding: 6px 12px;
@@ -163,10 +161,10 @@ $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
     white-space: nowrap;
 }
 
-// The one result the visitor came for - a card of its own inside the panel, label above and figure below, where the rows around it read label-left value-right. It carries an outline as well as a surface: on a site whose brand colour is its own ink, a highlight mixed out of a near-black is the panel's own grey again, and the edge is what still detaches it. Several highlighted outputs simply all get it, the emphasis being the admin's call and not this stylesheet's
+// The highlighted result is its own card with an outline, visible even when the brand color is the ink; several may be highlighted
 .ui-calculator-result-highlighted {
     display: grid;
-    // Both are needed: the first centres the single column the two lines share inside the card, the second centres each of them inside that column - the row this rule overrides lays its label and its value out with "space-between", which would push the column back to the left edge
+    // Both are needed to center the single column and each line, overriding the row's "space-between"
     justify-content: center;
     justify-items: center;
     gap: 0.15em;
@@ -190,7 +188,7 @@ $row: '.ui-calculator-fields div:has(> input, > select, > textarea)';
     color: var(--calculator-highlight-color);
 }
 
-// A yes/no field is a checkbox (see FormField::NUMERIC_TYPES), dressed as the same switch the back office shows: the label on the left, the switch lined up on the right like the values of the other rows. More specific than _forms.scss' checkbox row, whose flex it keeps but no longer reverses: the label comes first in the markup
+// A yes/no checkbox styled as the back-office switch, label left and switch right, more specific than _forms.scss
 .ui-calculator-fields div:has(> input[type="checkbox"]) {
     flex-direction: row;
     justify-content: space-between;

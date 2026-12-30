@@ -6,12 +6,7 @@ services:
 
     c975L\ConfigBundle\:
         resource: '../src/'
-        # Security/CookieNonceGenerator excluded: it implements a NelmioSecurityBundle interface, so its class isn't even autoloadable without that optional bundle - registered separately in services_nelmio.yaml (see c975LConfigBundle::loadExtension)
-        # Management/DeclaredUrlsHealthCheckProvider excluded: it takes one SitemapProviderInterface, which has no single implementation to autowire - DeclaredUrlsHealthCheckPass registers one instance per sitemap provider found in the container
-        # Model excluded: those are readonly value objects whose constructor takes scalars, which the scan would try to autowire (same as SocialBundle's own src/Model)
-        # Mcp/McpTool excluded: a readonly description of one tool, built by each provider with scalars the scan would try to autowire
-        # Mcp/McpLogger excluded: built by McpServer, the scan would otherwise alias LoggerInterface to it, its only implementation in here
-        # Test excluded: those classes extend PHPUnit's TestCase, a require-dev dependency absent in production - the resource scan reflects on every class it finds, so leaving them in would fail the container compilation of every consuming app
+        # Excludes classes needing optional bundles, scalar args or PHPUnit, and ones registered elsewhere, else container compilation fails
         exclude: '../src/{DependencyInjection,Entity,Messenger,Model,Test,Mcp/McpLogger.php,Mcp/McpTool.php,Management/DeclaredUrlsHealthCheckProvider.php,Security/CookieNonceGenerator.php}'
 
     c975L\ConfigBundle\Management\MenuBuilder:
@@ -73,7 +68,7 @@ services:
 
     c975L\ConfigBundle\Management\MessengerStatusProvider:
         arguments:
-            # Both optional: a site can run without Messenger, and one running it without a failure_transport has no such alias - a report is worth more with one section missing than a container that refuses to compile
+            # Both optional: a site may lack Messenger or a failure_transport, and a report missing a section beats a failed container
             $receiverLocator: '@?messenger.receiver_locator'
             $failureReceiver: '@?messenger.failure_transports.default'
 
@@ -155,7 +150,7 @@ services:
         arguments:
             $providers: !tagged_iterator c975l.importmap_provider
 
-    # An app without framework.messenger.failure_transport has no "messenger.transport.failed" service at all, and a hard reference would break its container compilation - "@?" leaves the receiver null there, which only disables retrying a failed message, everything else going through the Doctrine connection
+    # Without failure_transport there is no "messenger.transport.failed", so "@?" leaves it null, only disabling retries
     c975L\ConfigBundle\Service\MessengerFailedMessageService:
         arguments:
             $failureReceiver: '@?messenger.transport.failed'
@@ -172,7 +167,7 @@ services:
         tags:
             - { name: 'ui.admin_script' }
 
-    # The limiter and its store are declared by c975LConfigBundle::prependExtension(), which lets the framework build both - only the binding is left here, "limiter.<name>" being the service id framework.rate_limiter registers
+    # Limiter and store are built by the framework via prependExtension(); only the "limiter.<name>" binding is here
     c975L\ConfigBundle\Listener\RateLimitListener:
         arguments:
             $frontRequestLimiter: '@limiter.c975l_front_request'
@@ -192,7 +187,7 @@ services:
             $mcpLimiter: '@limiter.c975l_mcp'
 
 
-# Wiring for c975l:dev-profile:run, kept under when@dev on purpose: its classes are all marked #[When('dev')], and an entry in the block above would put them back in every environment, prod included, where the "profiler" service doesn't exist. _defaults has to be repeated, a when@ block being parsed as its own root
+# c975l:dev-profile:run wiring stays in when@dev, its #[When('dev')] classes lacking "profiler" in prod; _defaults must be repeated
 when@dev:
     services:
         _defaults:

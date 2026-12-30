@@ -13,24 +13,22 @@ namespace c975L\ConfigBundle\Service;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Reads a page's rendered HTML for what the RGAA 4.1 can be answered from the markup alone (see AccessibilityHealthCheckProvider, which maps each finding below to its criterion). Nothing is judged here - which finding is a non-conformity and which is a doubt is the provider's call, this only reports what the page holds, the same division as ContentQualityClient.
-//
-// Only what a DOM can settle with no false positive: a criterion needing computed styles (contrast), a focus ring, a tab order or a human's judgement of relevance is not attempted at all rather than guessed at. That is a small share of the 106 criteria, and it is the honest share - a compliance report is worth exactly what its weakest line is worth
+// Reads rendered HTML for what RGAA 4.1 can settle from markup with no false positive; judging findings is AccessibilityHealthCheckProvider's job
 class AccessibilityClient
 {
-    // Offences kept per finding. The point is the offending markup pattern, which repeats: a template whose every card link is an unlabelled icon produces one fix and forty rows, and the count beside the samples still says how wide it spreads
+    // Samples kept per finding, as the offending pattern repeats and the count beside them still shows how wide it spreads
     public const int MAX_OFFENCES = 10;
 
-    // A link with no accessible name: no text of its own, no aria-label/aria-labelledby, no title, no image with an alt inside it, no <title> inside an inline svg. Absent and empty attributes are the same case here, normalize-space() answering '' for a missing one. A link both hidden from assistive technologies and taken out of the tab order is left out: it is the duplicate of a named link next to it (a card's cover beside its title), which nothing ever announces
+    // A link with no accessible name (text, aria-label, title, image alt, svg title), except hidden and untabbable duplicates of a named link
     private const string LINK_WITHOUT_NAME = '//a[@href][not(@aria-hidden="true" and @tabindex="-1")][not(normalize-space(.))][not(normalize-space(@aria-label))][not(@aria-labelledby)][not(normalize-space(@title))][not(.//img[normalize-space(@alt)])][not(.//*[local-name()="svg"]/*[local-name()="title"][normalize-space(.)])]';
 
     // The form fields carrying a label of their own. Buttons are left out - their name is their own content or value, which criterion 11.9 covers - and so are hidden fields, which nothing announces
     private const string FORM_FIELD = '//input[not(@type) or not(contains("|hidden|submit|reset|button|image|", concat("|", translate(@type, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "|")))] | //select | //textarea';
 
-    // A table holding rows but declaring no header at all, in either of the two forms criterion 5.6 accepts. It stays a doubt rather than a failure: a layout table legitimately has none - and is itself a non-conformity of 5.8, which no parser can tell apart from this one
+    // A table with rows but no header of either form of criterion 5.6; only a doubt, since layout tables legitimately have none
     private const string TABLE_WITHOUT_HEADERS = '//table[.//tr][not(.//th)][not(.//*[@role="columnheader" or @role="rowheader"])]';
 
-    // Well-formed language subtag, as criterion 8.4 asks - two or three letters, optionally followed by script/region/variant subtags. It says nothing about whether the code is the *right* one for the page's own words, which no parser can know
+    // Well-formed language subtag for criterion 8.4, which says nothing about whether it is the right one for the page
     private const string LANGUAGE_CODE = '/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i';
 
     public function __construct(
@@ -38,17 +36,14 @@ class AccessibilityClient
     ) {
     }
 
-    // Fires the request and returns immediately - a caller checking many urls requests them all up front and reads them afterwards, so the HttpClient transport runs them concurrently instead of paying each timeout serially (same as ContentQualityClient::request())
+    // Fires the request and returns at once, so callers checking many urls let HttpClient run them concurrently
     public function request(string $url): ResponseInterface
     {
         return $this->httpClient->request('GET', $url, ['timeout' => 30, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);
     }
 
-    /**
-     * Blocks until the given in-flight response completes and reads it.
-     *
-     * @return array{language: string, languageIsWellFormed: bool, framesWithoutTitle: list<string>, linksWithoutName: list<string>, fieldsWithoutLabel: list<string>, headingJumps: list<string>, hasMainLandmark: bool, tablesWithoutHeaders: int}
-     */
+    // Blocks until the given in-flight response completes and reads it.
+    /** @return array{language: string, languageIsWellFormed: bool, framesWithoutTitle: list<string>, linksWithoutName: list<string>, fieldsWithoutLabel: list<string>, headingJumps: list<string>, hasMainLandmark: bool, tablesWithoutHeaders: int} */
     public function read(ResponseInterface $response): array
     {
         $xpath = HtmlDocument::xpath($response->getContent());
@@ -72,7 +67,7 @@ class AccessibilityClient
         return $this->read($this->request($url));
     }
 
-    // The fields nothing names, criterion 11.1's own list of conditions taken one by one. The <label for> pass is done here rather than in the expression above because XPath 1.0 cannot compare an attribute against the node it is being tested on - the "for" values are collected once for the page, then each field's id is looked up in them
+    // Fields nothing names, per criterion 11.1; <label for> is checked separately as XPath 1.0 cannot compare to the tested node
     private function extractFieldsWithoutLabel(\DOMXPath $xpath): array
     {
         $labelled = [];
@@ -102,7 +97,7 @@ class AccessibilityClient
         return \array_slice(array_values(array_unique($offences)), 0, self::MAX_OFFENCES);
     }
 
-    // The places where the heading levels skip one on the way down (an <h2> followed by an <h4>), which is what criterion 9.1 asks about and all a parser can answer of it. Only the <hx> tags: test 9.1.1 counts a role="heading" with an aria-level as a heading too, and reading those in would mean trusting an author-declared level to place a tag in the document's outline - it errs towards missing a jump rather than towards announcing one that isn't there. Going back *up* several levels is normal - a new section after a deep subsection - and is not reported. Whether a heading's wording is relevant, and how many <h1> a page carries, are somebody else's checks (see ContentQualityAnalyzer for the latter)
+    // Heading levels skipped downwards (criterion 9.1), <hx> only, ignoring role="heading" to avoid false jumps; going back up is fine
     private function extractHeadingJumps(\DOMXPath $xpath): array
     {
         $jumps = [];
@@ -121,7 +116,7 @@ class AccessibilityClient
         return \array_slice(array_values(array_unique($jumps)), 0, self::MAX_OFFENCES);
     }
 
-    // Each offending element named by the attribute that identifies it best, so the report says which one to go and fix rather than only how many there are. Deduped: the same unlabelled icon link repeated down a listing is one fix
+    // Names each offending element by its best identifying attribute, deduped since a repeated unlabelled icon link is one fix
     private function describe(\DOMXPath $xpath, string $expression, string $attribute): array
     {
         $offences = [];

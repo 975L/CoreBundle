@@ -19,11 +19,8 @@ class AppleOAuthLoginProviderTest extends TestCase
 {
     private const string SERVICES_ID = 'com.example.login';
 
-    /**
-     * A key made for the test, of the kind Apple hands out: an EC key on P-256, exported as the .p8 file holds it.
-     *
-     * @return array{0: string, 1: \OpenSSLAsymmetricKey}
-     */
+    // A key made for the test, of the kind Apple hands out: an EC key on P-256, exported as the .p8 file holds it.
+    /** @return array{0: string, 1: \OpenSSLAsymmetricKey} */
     private function appleKey(): array
     {
         $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
@@ -62,11 +59,8 @@ class AppleOAuthLoginProviderTest extends TestCase
         return (string) base64_decode(strtr($value, '-_', '+/'), true);
     }
 
-    /**
-     * An id_token as Apple's token endpoint answers it, its signature left out: nothing reads it (see fetchIdentity()).
-     *
-     * @param array<string, mixed> $claims
-     */
+    // An id_token as Apple's token endpoint answers it, its signature left out: nothing reads it (see fetchIdentity()).
+    /** @param array<string, mixed> $claims */
     private static function idToken(array $claims): string
     {
         $encode = static fn (array $part): string => rtrim(strtr(base64_encode((string) json_encode($part)), '+/', '-_'), '=');
@@ -112,7 +106,7 @@ class AppleOAuthLoginProviderTest extends TestCase
         $this->assertNull($this->createProvider(['login-apple-private-key' => 'not a key'] + $this->credentials($pem))->getClientSecret());
     }
 
-    // What Apple checks: its team as issuer, the Services ID as subject, its own address as audience, a short life, the key named in the header - and an ES256 signature in the raw 64-byte form a JWT wants, not OpenSSL's DER
+    // Apple checks: team as issuer, Services ID as subject, its own audience, short life, key id and a raw 64-byte ES256 signature
     public function testTheClientSecretIsAJwtSignedWithTheSitesKey(): void
     {
         [$pem, $key] = $this->appleKey();

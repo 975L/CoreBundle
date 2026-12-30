@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/upload-progress.js driven through a request that reports its own progress, standing in for a browser uploading a batch of photos
-// The whole controller is a state machine over one request, and every state it can get wrong is a page that looks like it has stopped: a bar frozen at 100 while the server works, a submit handed back too early and the batch sent twice, a failure leaving the button disabled with nothing to click
+// Drives upload-progress.js with a self-reporting request, since bad states freeze the bar, re-send the batch or leave submit disabled
 #[Group('browser')]
 class UploadProgressBehaviourTest extends JsCase
 {
@@ -155,7 +154,7 @@ class UploadProgressBehaviourTest extends JsCase
         $this->assertFalse($panels['bar'], 'The bar hidden by the previous failure was not shown again for the new attempt.');
     }
 
-    // The clicked button goes in as an entry of its own, which is how EasyAdmin knows what screen to land on once saved - and it is read before the wait disables it, a disabled control being left out of what a form sends
+    // The clicked button is added as its own entry for EasyAdmin's next screen, read before it is disabled and left out of form data
     public function testTheClickedButtonIsPartOfWhatIsSent(): void
     {
         $this->assertTrue(

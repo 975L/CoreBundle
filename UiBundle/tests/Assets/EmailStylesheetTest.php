@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// An email carries no <link>: its CSS travels inside the message, sourced and inlined by the sending bundle's own layout. Nothing there falls back to a page stylesheet, so a token this file reads without declaring is simply an invalid declaration the client throws away - which is how the footer briefly lost every one of its --footer-* rules when the base moved here. The page has TokenDefaultsTest for the same reason; this is its email counterpart, and it only checks what UiBundle ships on its own.
+// Emails carry no <link>, so an undeclared token makes a declaration the client drops; checks that UiBundle's email CSS declares all it reads
 class EmailStylesheetTest extends TestCase
 {
     public function testEveryTokenTheRulesReadIsDeclared(): void
@@ -36,7 +36,7 @@ class EmailStylesheetTest extends TestCase
         $this->assertStringContainsString(':root', $this->compiled(), 'The compiled email stylesheet declares no :root, so every token it reads resolves to nothing.');
     }
 
-    // The background is plain white (see emails/_base.scss), and CssVariableResolver resolves every var() with the site's own theme right before inlining: a "color: var(--text)" on the blanket rule would send white on white to any site with a dark palette, which is why that one color is fixed too
+    // Text color is fixed: CssVariableResolver inlines the site theme on a plain white background, so var(--text) from a dark palette would be invisible
     public function testTheBlanketTextColorIsFixedRatherThanThemed(): void
     {
         // The blanket rule alone, not the "*, *::before, *::after" one setting box-sizing
@@ -50,7 +50,7 @@ class EmailStylesheetTest extends TestCase
         );
     }
 
-    // Second color fixed for the reason above: --label-color is mixed out of --text and --background, which resolve to the admin's own palette, and a dark one lands a near-white grey on the fixed white of a message
+    // Fixed for the same reason: --label-color mixes --text and --background, which on a dark admin palette is near-white on white
     public function testTheMutedTextColorIsFixedRatherThanThemed(): void
     {
         preg_match('/\.text-muted\s*\{([^}]*)\}/', $this->compiled(), $matches);
@@ -81,8 +81,7 @@ class EmailStylesheetTest extends TestCase
         return array_unique($matches[1]);
     }
 
-    // Read outside a :root block, i.e. by a rule that paints something rather than by another token's value.
-    // Only the reads with no fallback: "var(--alert-max-width, 700px)" is a deliberate override hook - the declaration stays valid with the token undeclared, and CssVariableResolver substitutes the fallback before the message is inlined
+    // Only var() reads in painting rules without fallback; a fallback like "var(--alert-max-width, 700px)" is an intended override hook
     /** @return string[] */
     private function tokensReadByRules(string $css): array
     {

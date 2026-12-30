@@ -48,11 +48,8 @@ class CardIconTest extends TestCase
         $this->assertStringContainsString('height="22"', $html);
     }
 
-    /**
-     * The bare environment the component renderer would otherwise bring: the "props" tag and the "attributes" it empties, without which the template no longer parses.
-     *
-     * @param array<string, mixed> $context
-     */
+    // The bare environment the component renderer would otherwise bring: the "props" tag and the "attributes" it empties, without which the template no longer parses.
+    /** @param array<string, mixed> $context */
     private function render(array $context): string
     {
         $twig = HtmlSanitizerKernel::register(new Environment(new FilesystemLoader(dirname(__DIR__, 2) . '/templates')));

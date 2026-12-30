@@ -19,7 +19,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A named run of blocks written once and shown wherever a "shared_block" pointer names it - the call to action closing every page, a banner repeated on a dozen of them. An owner like a Page or a Menu, so editing, caching and drag & drop work on it with nothing of their own (see SharedBlockCrudController)
+// A named run of blocks shown wherever a "shared_block" pointer names it, edited like any other block owner
 #[ORM\Entity(repositoryClass: SharedBlockRepository::class)]
 #[ORM\Table(name: 'site_shared_block')]
 #[UniqueEntity('slug')]

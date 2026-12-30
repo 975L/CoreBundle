@@ -21,7 +21,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 class EncryptSensitiveCommandTest extends TestCase
 {
-    // A row as the aes-256-cbc this bundle no longer writes stored it, under the key used throughout - captured from that version, so what it proves is that a site's existing rows convert, not that two implementations agree
+    // A row as old aes-256-cbc stored it, captured from that version, proving existing rows convert
     private const string LEGACY_PAYLOAD = 'C975L:2w9FrnRq99FtTi9eKuCCLOZ6aWWRiCK0FVqd2zyk9WYR9o7sgHCO8yp+tFVZ1YNv';
 
     private const string LEGACY_PAYLOAD_PLAIN = 'sk_live_secret_value';

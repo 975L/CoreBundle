@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* BUTTONS */
 .btn {
     border-radius: var(--radius-btn);
@@ -14,7 +20,7 @@
     touch-action: manipulation;
 }
 
-// The icon a button carries, painted with the button's own ink rather than by a "white" class on the markup: an <img> takes no currentColor, so every template placing one had to state a color the site could then retune under it. "brightness(0)" flattens the file to black, and the inversion after is what turns that black white
+// Icons are painted with the button's ink via "brightness(0)" plus inversion, as an <img> takes no currentColor
 .btn .icon {
     filter: brightness(0) invert(var(--button-icon-invert, 1));
 }
@@ -86,8 +92,7 @@
     background-color: var(--button-background-danger-dark);
 }
 
-// The green and the red are constants of the library, so their label keeps a white of its own: --button-color follows the site's primary colour and turns black under a pale one, which has nothing to say about what is written on these two
-// Classes doubled and the four states spelled out for the same reason as .btn-secondary above: "a.btn:hover" outweighs a single class
+// Green and red are fixed, so their label stays white; doubled classes and four states outweigh "a.btn:hover"
 .btn.btn-success,
 .btn.btn-success:visited,
 .btn.btn-success:hover,
@@ -175,7 +180,7 @@ a.btn:visited:hover {
     text-decoration: none;
 }
 
-// Set apart from the ink above, which has to be restated in each state to outweigh the global "a:hover": repeated there, the layout came back with a pseudo-class in its selector and outweighed anything a row of buttons had said about it - hovering one of them put it back where it was before the row grouped them (see .flex-center)
+// Layout set apart from the per-state ink, else its pseudo-class would outweigh row rules and break grouping (see .flex-center)
 a.btn {
     display: block;
     margin: 0 auto;

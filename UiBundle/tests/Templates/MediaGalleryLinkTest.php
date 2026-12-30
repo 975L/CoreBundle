@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// The media library is a gallery of thumbnails, each one a link (see media_index.html.twig). Where that link goes used to be left entirely to EasyAdmin's default row action, which - Edit being hidden for a site-wide graphic - sent those to a detail page showing neither the image nor a single action. This reads the very expression that ships, the template extending EasyAdmin's own index and so not renderable on its own
+// Checks the shipped expression for thumbnail links, since default row action sent site-wide graphics to an empty detail page
 class MediaGalleryLinkTest extends TestCase
 {
     private function openingTag(): string
@@ -59,7 +59,7 @@ class MediaGalleryLinkTest extends TestCase
         $this->assertSame('<a href="/management/media/edit?entityId=8" class="management-media-grid__item">', $tag);
     }
 
-    // Nothing to open: an admin who may not edit the site graphics gets no url for them (see MediaCrudController::siteGraphicUrls()), and their Edit action being hidden here leaves EasyAdmin's own default row action empty too. The thumbnail stays visible, as plain content rather than as a link landing on a 403
+    // Admins without graphic edit rights get no url and no default action, so the thumbnail is plain content, not a 403 link
     public function testAThumbnailWithNoUrlIsNotALinkAtAll(): void
     {
         $tag = $this->render([
@@ -71,7 +71,7 @@ class MediaGalleryLinkTest extends TestCase
         $this->assertSame('<a class="management-media-grid__item">', $tag);
     }
 
-    // The guided project sends the user to the media library then points at "alt" and "credits", two fields SiteGraphicCrudController's form does not hold - so it excludes the thumbnails opening it, by the very modifier written above. Renaming one without the other leaves a step highlighting a link that walks away from the parcours
+    // The guided project highlights "alt" and "credits", absent from SiteGraphicCrudController, so its thumbnails are excluded
     public function testTheGuidedProjectExcludesTheSiteGraphicThumbnails(): void
     {
         $tag = $this->render([

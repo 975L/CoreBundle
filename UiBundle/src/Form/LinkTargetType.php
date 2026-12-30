@@ -18,7 +18,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// A link a block points at, picked the way a menu link is - the same searchable list of pages and sections - or typed by hand ("/shop", "https://…", "mailto:…"), which the list takes as a new entry of its own (see LinkTargetChoiceLoader)
+// Link picked from the searchable pages and sections list, or typed by hand as a new entry (LinkTargetChoiceLoader)
 class LinkTargetType extends AbstractType
 {
     public function __construct(private readonly LinkTargetRegistry $registry)
@@ -35,7 +35,7 @@ class LinkTargetType extends AbstractType
             'placeholder' => '',
             // One loader per field: it remembers the address this very field holds, so it can show it
             'choice_loader' => fn (Options $options): LinkTargetChoiceLoader => new LinkTargetChoiceLoader($this->registry->all()),
-            // Read by EasyAdmin's autocomplete, which then lets a value typed into its search box become the field's own (see ChoiceAutocompleteExtension, which keeps the widget on it whatever the length of the list)
+            // Lets EasyAdmin's autocomplete accept typed values, keeping the widget whatever the list size
             'attr' => ['data-ea-autocomplete-allow-item-create' => 'true'],
             // A typed address is the editor's own words: listed or not, nothing a browser would run goes through
             'constraints' => [new SafeUrl()],

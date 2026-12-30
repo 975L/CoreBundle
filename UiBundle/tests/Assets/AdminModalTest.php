@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A back-office message is shown in a Bootstrap modal, not in a native alert() that freezes the tab and looks like nothing else on the screen. None of this is provable from a unit test - it is a browser dialog - so what is locked is that the pieces making it a modal stay in place.
+// Back-office messages use a Bootstrap modal, not alert(); unprovable by unit test, so the pieces making it a modal are locked
 class AdminModalTest extends TestCase
 {
     public function testTheMessageIsShownInABootstrapModal(): void
@@ -23,7 +23,7 @@ class AdminModalTest extends TestCase
         $this->assertStringContainsString('window.bootstrap.Modal.getOrCreateInstance', $js, 'Nothing opens a Bootstrap modal any more.');
     }
 
-    // EasyAdmin's shared confirmation modal keeps whatever handler the last opened action attached to its button, so dismissing a message could run a delete - this one builds its own element instead of querying for that one
+    // EasyAdmin's shared confirmation modal keeps the last action's handler, so this one builds its own element to avoid triggering a delete
     public function testItBuildsItsOwnModalElement(): void
     {
         $js = $this->js('admin-modal.js');

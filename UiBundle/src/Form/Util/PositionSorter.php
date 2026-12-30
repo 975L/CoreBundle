@@ -10,10 +10,10 @@
 
 namespace c975L\UiBundle\Form\Util;
 
-// Orders the rows of a sortable collection stored as a plain array (a Block's JSON "data"), where the array order is what gets rendered: ea-sortable.js writes each row's "position", this reads it back on submit and drops it
+// Orders array-stored rows (Block JSON "data") by the "position" ea-sortable.js writes, then drops it
 final class PositionSorter
 {
-    // A single row without a position (never dragged, nothing renumbered yet) keeps the submitted order for all of them, two rows on the same position keep the order they were submitted in (usort is stable), and a non-array entry (a forged POST) is left for the form's validation
+    // Any missing position keeps submitted order, ties stay stable and non-arrays are left to validation
     public static function sort(array $rows): array
     {
         $ranked = [];

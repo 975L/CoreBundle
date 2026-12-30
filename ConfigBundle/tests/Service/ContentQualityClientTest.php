@@ -148,7 +148,7 @@ class ContentQualityClientTest extends TestCase
         $this->assertSame([], $client->analyze('https://example.com/one')['robots']);
     }
 
-    // The setting is process-wide: left on, it silences the parse errors every other libxml reader of the process relies on - UiBundle's own SVG rasterizer included, which then accepts a malformed file instead of refusing it
+    // The libxml setting is process-wide and left on would make UiBundle's SVG rasterizer accept malformed files
     public function testAnalyzeRestoresLibxmlInternalErrors(): void
     {
         $client = new ContentQualityClient($this->htmlResponse('<html><head></head><body><h1 <broken></body></html>'));
@@ -332,7 +332,7 @@ class ContentQualityClientTest extends TestCase
         }
     }
 
-    // A host down or overloaded for an hour is not a dead link, and a verdict is reported back for a month before it is called again (see ExternalLinkCheckSchedule) - a maintenance window would otherwise leave a working link on the dashboard as broken all that time
+    // A host down for an hour is not a dead link, and a verdict sticks for a month before rechecking
     public function testCheckLinkTreatsATemporarilyUnavailableHostAsInconclusive(): void
     {
         foreach (ContentQualityClient::TRANSIENT_STATUSES as $status) {
@@ -471,7 +471,7 @@ class ContentQualityClientTest extends TestCase
         $this->assertSame(1, $calls);
     }
 
-    // A url routed client-side (bsky.app/intent/compose, and every share intent or single-page app route like it) answers 404 to a HEAD it serves in 200 - the GET's verdict is the one kept, otherwise a working share button is reported as a dead link on every page carrying it
+    // Client-side routes answer 404 to HEAD but 200 to GET, so the GET verdict is kept or share buttons look dead
     public function testCheckLinkRetriesInGetWhenHeadAnswers404(): void
     {
         $methods = [];

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// One audience measurement service (Matomo ships with this bundle) - auto-tagged, so a site or a bundle adding one only implements it and names its slug in "analytics-provider". Its browser driver counts the page views and the orders AnalyticsTracker lets through; each provider reads its own configs, the slugs staying its business
+// An audience measurement service (Matomo ships here), auto-tagged and named in "analytics-provider"
 #[AutoconfigureTag('c975l.analytics_provider')]
 interface AnalyticsProviderInterface
 {

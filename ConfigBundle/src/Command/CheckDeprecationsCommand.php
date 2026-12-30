@@ -28,7 +28,7 @@ class CheckDeprecationsCommand extends Command
     // A fully-qualified class name as a deprecation message quotes it
     private const string FQCN_PATTERN = '/"([A-Za-z0-9_]+(?:\\\\[A-Za-z0-9_]+)+)"/';
 
-    // A Composer package name as a deprecation message writes it: two segments beginning and ending on a letter or a digit, with nothing of a path around them. A message quoting a template's location would otherwise hand out "templates/components", "vendor/c975l" or, a hyphen opening a segment just as a slash does, "-header/menu", and every file merely naming that directory would come back as a possible hit
+    // A Composer package name in a message, with no path around it, else a template's location would pass for a package
     private const string PACKAGE_PATTERN = '/(?<![\w\/.-])([a-z0-9]+(?:[_-][a-z0-9]+)*\/[a-z0-9]+(?:[_-][a-z0-9]+)*)(?![\w\/.-])/';
 
     public function __construct(
@@ -174,7 +174,7 @@ class CheckDeprecationsCommand extends Command
         return $report;
     }
 
-    // A low-confidence token only counts when the file also names one of the classes the message quotes: code writing "use Foo\Bar\Annotation as X;" then "X\Uploadable" spells out "Uploadable" somewhere, while a file merely importing another class of the same namespace, or naming the package in a comment, never does. A message quoting no class at all - a deprecated method reads "Foo\Bar::baz()", which the pattern does not catch - has no short name to require, and the token stands on its own as it always did
+    // A low-confidence token counts only if the file also names a class quoted in the message
     private function mentionsAnyShortName(string $file, array $shortNames): bool
     {
         if (!$shortNames) {
@@ -200,7 +200,7 @@ class CheckDeprecationsCommand extends Command
         return array_unique($shortNames);
     }
 
-    // Candidate tokens: fully-qualified class names quoted in the message are "exact" (high-confidence) matches. Composer package names and each FQCN's parent namespace are kept as lower-confidence tokens - code that imports a class via "use Foo\Bar\Annotation as X;" and references "X\Uploadable" never spells out the full "Foo\Bar\Annotation\Uploadable" string, only the "use" line does, and a bundle can mention a package name (e.g. in a comment or composer.json) without using the specific deprecated class it ships - both match just as easily without proving real usage, hence "possible" and not "actionable"
+    // Quoted FQCNs are exact matches, package names and parent namespaces only possible, lacking proof of use
     private function extractTokens(string $message): array
     {
         preg_match_all(self::FQCN_PATTERN, $message, $fqcnMatches);
@@ -210,7 +210,7 @@ class CheckDeprecationsCommand extends Command
         foreach ($fqcnMatches[1] as $token) {
             $tokens[$token] = true;
         }
-        // Composer package names (e.g. "symfony/maker-bundle") are too generic to count as exact: a bundle mentioning the package name in a comment or composer.json, without actually using the deprecated class, matches just as easily
+        // Composer package names are too generic for exact matches, a mention not proving use of the class
         foreach ($pkgMatches[1] as $token) {
             $tokens[$token] ??= false;
         }

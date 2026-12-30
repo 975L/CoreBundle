@@ -154,7 +154,7 @@ class LocalizedUrlGeneratorTest extends TestCase
             $request->attributes->set('_canonical_route', $canonicalRoute);
         }
 
-        // Only "shop_index" and "product_display" are declared twice; "basket_display" is the route a bundle answers once, "preview" says its language in its own path, accepting "fr" and "en" only, "legal" is declared per language by Symfony, and "about" only has "fr" as a default
+        // Only "shop_index" and "product_display" are twinned; the others cover once-declared, path-language and default cases
         $router = $this->createStub(UrlGeneratorInterface::class);
         $router->method('generate')->willReturnCallback(
             static function (string $route, array $parameters = [], int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH): string {

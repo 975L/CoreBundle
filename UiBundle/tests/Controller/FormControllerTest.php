@@ -332,7 +332,7 @@ class FormControllerTest extends TestCase
         $this->assertSame(200, $response->getStatusCode());
     }
 
-    // A disabled Form (see Form::$enabled - lets an admin pause it without unpublishing its Page or clearing "action") shows a notice instead of the form, on both the Block-embedded fragment and the bare submit route
+    // A disabled Form (see Form::$enabled) shows a notice instead, on both the Block fragment and the bare submit route
     public function testFragmentRendersDisabledNoticeWhenFormIsDisabled(): void
     {
         $repository = $this->createStub(FormRepository::class);
@@ -345,7 +345,7 @@ class FormControllerTest extends TestCase
         $this->assertSame('<form></form>', $response->getContent());
     }
 
-    // RegisterFormAction (scaffold) and ResetPasswordRequestFormAction (ConfigBundle) implement RequiresAnonymousInterface - an already-authenticated visitor gets a notice instead of the form, on both routes
+    // RegisterFormAction and ResetPasswordRequestFormAction require anonymity, so logged-in visitors get a notice on both routes
     private function createRequiresAnonymousActionRegistry(string $key): FormActionRegistry
     {
         $action = new readonly class ($key) implements FormActionInterface, RequiresAnonymousInterface {
@@ -418,7 +418,7 @@ class FormControllerTest extends TestCase
         $this->assertSame('<already-authenticated>', $response->getContent());
     }
 
-    // The bare route is a page of its own: served as a fragment it carried neither the stylesheet hiding the honeypot field nor the importmap the "captcha" Stimulus controller needs to fill its token, which CaptchaValidator then rejected as a bot. Never indexed either, the Page carrying the "form" Block being the canonical address
+    // The bare route is a full page: a fragment lacked the honeypot CSS and captcha importmap; never indexed, the Page block being canonical
     public function testSubmitWrapsTheFormInTheStandalonePageShell(): void
     {
         $twig = $this->createMock(Environment::class);
@@ -699,7 +699,7 @@ class FormControllerTest extends TestCase
         );
     }
 
-    // The registration flash is the only place a visitor ever learns that a confirmation email may not have left: EmailVerifier holds an address for an hour after writing to it and answers false without sending anything
+    // The registration flash alone tells a visitor the confirmation email may not have left, since EmailVerifier holds an address for an hour
     public function testSubmitFlashesTheRegistrationWordingOnARegistration(): void
     {
         $action = new class implements FormActionInterface {

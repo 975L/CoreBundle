@@ -49,7 +49,7 @@ class MediaUploadTypeTest extends TestCase
         return new MediaUploadType(new MediaDimensionsFiller(new ImageDimensionsReader(), $this->projectDir));
     }
 
-    // Records every listener buildForm() registers, keyed by event name - the type registers more than one (PRE_SET_DATA for the "file" widget, POST_SUBMIT for the dimensions), so each helper below picks the one it actually exercises
+    // Records buildForm() listeners by event name, the type registering several (PRE_SET_DATA for "file", POST_SUBMIT for dimensions)
     private function captureListeners(object $builder, ?string $accept, ?string $context): array
     {
         $listeners = [];
@@ -66,7 +66,7 @@ class MediaUploadTypeTest extends TestCase
         return $listeners;
     }
 
-    // buildForm() only branches on $options['accept']/$options['context'] - a mocked builder that just records "add()" calls is enough to assert which fields end up on the form, without having to resolve VichImageType/VichFileType's own (Vich-bundle) constructor dependencies. "file"'s *final* type is decided later, in the PRE_SET_DATA listener (see buildFieldNamesForEntry()) - buildForm() itself only ever adds a VichFileType placeholder, so it keeps rendering as the first field.
+    // A mocked builder recording add() suffices; "file" starts as a VichFileType placeholder and gets its real type in PRE_SET_DATA
     private function buildFieldNames(?string $accept, ?string $context): array
     {
         $added = [];
@@ -83,7 +83,7 @@ class MediaUploadTypeTest extends TestCase
         return $added;
     }
 
-    // Captures the PRE_SET_DATA listener and fires it with $media as the entry's data, simulating what happens once a real (possibly already-uploaded) Media flows into the form - this is where "file" gets its real VichImageType/VichFileType decision, based on $media's own mimetype when it has one
+    // Fires PRE_SET_DATA with $media as entry data, where "file" becomes VichImageType or VichFileType from its mimetype
     private function buildFieldNamesForEntry(?string $accept, ?string $context, ?Media $media): array
     {
         $added = [];
@@ -143,7 +143,7 @@ class MediaUploadTypeTest extends TestCase
         $this->assertSame(VichFileType::class, $added['file']);
     }
 
-    // The bug this covers: a Slider's entry_options always advertise "image/*,video/*" (a slide can be either), which used to force every slide onto VichFileType - image slides included - losing their thumbnail preview in the admin form. An already-uploaded slide must go off its own real mimetype instead, so an image slide gets its VichImageType preview back and a video slide still gets VichFileType
+    // Uploaded slides use their own mimetype, since "image/*,video/*" forced image slides to VichFileType and lost their preview
     public function testPreSetDataForSliderPicksTypeFromTheEntrysOwnMimeTypeNotTheSharedAcceptList(): void
     {
         $image = new Media();
@@ -174,7 +174,7 @@ class MediaUploadTypeTest extends TestCase
         }
     }
 
-    // A PDF (e.g. document_download) gets no image metadata at all, but does get "name" - an admin-typed value UiMediaNamer slugifies into the stored filename instead of the default "block-{kind}-{id}" - and the "members only" switch
+    // A PDF gets no image metadata but gets "name", slugified by UiMediaNamer as the stored filename, and the "members only" switch
     public function testBuildFormAddsNameAndMembersOnlyFieldsForPdfAcceptOnly(): void
     {
         $added = $this->buildFieldNames('application/pdf', null);
@@ -370,7 +370,7 @@ class MediaUploadTypeTest extends TestCase
         return $media;
     }
 
-    // The bug this covers: saving a block whose width/height inputs were rendered empty (a form opened before MediaDimensionsCommand ever filled them) wrote null over the auto-detected size, silently losing it
+    // Regression: empty width/height inputs on a form opened before MediaDimensionsCommand ran wrote null over the detected size
     public function testPostSubmitRefillsBlankDimensionsFromTheStoredFile(): void
     {
         $this->writePng('medias/photo.png', 800, 600);
@@ -427,7 +427,7 @@ class MediaUploadTypeTest extends TestCase
         }
     }
 
-    // "accept" is a file-dialog hint that never reaches the server, and mobile-file-accept.js drops it entirely on touch devices (an images-only list makes Android open its gallery-only photo picker) - so the kind's media types have to be enforced here, on the placeholder field as well as on the one PRE_SET_DATA replaces it with. The wildcards are passed through as written: Symfony's File constraint matches "image/*" against a mimetype's own discrete part.
+    // "accept" never reaches the server and is dropped on touch devices, so media types are enforced on both "file" fields, wildcards as written
     public function testFileFieldConstrainsTheMimeTypeToTheKindsMediaTypes(): void
     {
         foreach ([$this->buildFileOptions('image/*,video/*'), $this->buildFileOptionsForEntry('image/*,video/*', null, new Media())] as $options) {
@@ -440,7 +440,7 @@ class MediaUploadTypeTest extends TestCase
         }
     }
 
-    // An explicit list ("video/mp4,video/webm,video/ogg,image/*", the "video" kind) is trimmed the same way it is for the accept attribute, so a tag written with spaces doesn't produce a mimetype nothing can ever match
+    // Explicit mimetype lists are trimmed like the accept attribute, so spaces do not produce a type nothing can match
     public function testFileFieldTrimsTheDeclaredMediaTypes(): void
     {
         $constraints = $this->buildFileOptions('video/mp4, image/*')['constraints'];

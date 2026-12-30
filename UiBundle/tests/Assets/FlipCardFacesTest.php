@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A caller may hand the flip card faces of its own, through the "front" and "back" blocks, where a title and a rich text are not what it shows: the default faces stay inside those blocks, so every card written before them renders as it did, and "flip" says there is a back when no back prop does
+// Callers may give their own faces via the "front" and "back" blocks; defaults stay inside them, and "flip" signals a back without a back prop
 class FlipCardFacesTest extends TestCase
 {
     private const string COMPONENT = 'templates/components/FlipCard/FlipCard.html.twig';

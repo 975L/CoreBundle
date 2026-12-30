@@ -174,7 +174,7 @@ class DeclaredUrlsHealthCheckProviderTest extends TestCase
         $this->assertStringContainsString('label.health_check_content_quality_no_description', $result['summary']);
     }
 
-    // A sitemap url is declared to search engines by construction, so the page answering "noindex" is a contradiction the bundle states about itself - the entries carry 'indexable', which is what turns that check on
+    // A sitemap url answering "noindex" contradicts itself, so entries carry 'indexable' to enable that check
     public function testRunChecksReportsADeclaredUrlAnsweringNoindex(): void
     {
         $provider = new DeclaredUrlsHealthCheckProvider(
@@ -188,7 +188,7 @@ class DeclaredUrlsHealthCheckProviderTest extends TestCase
         $this->assertSame('label.health_check_content_quality_noindex', $result['summary']);
     }
 
-    // Unlike a Page (which exists in database whether or not it's deployed), a declared url answering 404 is the declaring bundle's own defect - it's advertising a resource that isn't there, which is exactly what these checks exist to surface
+    // A declared url answering 404 is the declaring bundle's defect, unlike a Page that may not be deployed
     public function testRunChecksReportsADeclaredUrlAnsweringNotFoundAsAnError(): void
     {
         $provider = new DeclaredUrlsHealthCheckProvider(
@@ -226,7 +226,7 @@ class DeclaredUrlsHealthCheckProviderTest extends TestCase
         }
     }
 
-    // The statuses describing how the server treats this checker rather than whether the page is fine (see ContentQualityClient::INCONCLUSIVE_STATUSES) - a site behind a WAF would otherwise have every one of its declared urls reported as an error. A warning, not a skipped row: the run genuinely couldn't judge the page
+    // Server-treatment statuses are warnings, not errors, so a WAF does not flag every declared url
     public function testRunChecksWarnsOnAUrlWhoseStatusIsInconclusive(): void
     {
         foreach (ContentQualityClient::INCONCLUSIVE_STATUSES as $status) {

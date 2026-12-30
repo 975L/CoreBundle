@@ -29,7 +29,7 @@ class UiBackupPathProviderTest extends TestCase
         }
     }
 
-    // A role with a fixed icon spec only ever lands in that one format, the others keep whatever they were uploaded as - an SVG logo used to fall outside the list along with the webp one it was assumed to be
+    // Fixed-icon roles land in one format, others keep their upload format, including SVG logos once wrongly excluded
     public function testTheDeclaredExtensionsFollowEachRolesOwnFormat(): void
     {
         $paths = array_map(fn (BackupPath $path) => $path->path, new UiBackupPathProvider()->getBackupPaths());

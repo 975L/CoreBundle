@@ -57,11 +57,8 @@ class PrimaryInkRoleTest extends TestCase
         ));
     }
 
-    /**
-     * Walked rather than globbed, so "sass/management/" and any directory opened later are covered too.
-     *
-     * @return string[]
-     */
+    // Walked rather than globbed, so new subdirectories are covered too
+    /** @return string[] */
     private function sassFiles(): array
     {
         $files = [];

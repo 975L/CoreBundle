@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Mounted automatically on <body> by controllers-admin.js — no layout override needed. A saved data block (the order's lines, a form's submitted fields) is what its email is for, so EmailTemplateCrudController puts it back when a submission drops it. This takes away the button that would do the dropping: a control that appears to work and is undone on save reads as a bug. Moving the block is untouched — it is deletion alone that is refused.
+// Mounted on <body>; removes the delete button of saved data blocks, which EmailTemplateCrudController would restore anyway; moving still works
 export default class extends Controller {
     connect() {
         this.hideDeleteButtons();

@@ -15,10 +15,10 @@ use c975L\ConfigBundle\Contract\UserInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-// Creates the bootstrap account a fresh install needs to reach its own back-office - shared by c975l:config:user-create and SiteBundle's c975l:site:create wizard, so both produce exactly the same account instead of one of them drifting. Builds App\Entity\User directly (this bundle's own scaffold ships it, see scaffold/src/Entity/User.php), the concrete class being what Doctrine persists
+// Creates the bootstrap back office account, shared by c975l:config:user-create and c975l:site:create so both produce the same one
 class AdminUserCreator
 {
-    // Every role the back-office knows: this account is the site's owner (producer or self-hoster). ROLE_SUPER_ADMIN is the only one allowed to see/edit the "backup" config group (DB credentials, see ConfigCrudController), and ROLE_EDITOR has to be granted explicitly since no role_hierarchy is shipped - ROLE_ADMIN alone wouldn't pass the "site-role-editor" gated actions
+    // Every back office role for the site owner; ROLE_EDITOR is explicit since no role_hierarchy is shipped, ROLE_SUPER_ADMIN alone sees "backup"
     public const OWNER_ROLES = ['ROLE_EDITOR', 'ROLE_ADMIN', 'ROLE_SUPER_ADMIN'];
 
     public function __construct(
@@ -32,7 +32,7 @@ class AdminUserCreator
         return null !== $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
     }
 
-    // Returned as the Contract\UserInterface every c975L entity relates to, not as App\Entity\User: a bundle calling this can then hold the result without the app-space class having to be autoloadable from its own checkout. Verified and enabled up front: there is no email to confirm for an account created from the console, and an admin locked out of the site they just installed would have nothing to unlock it with
+    // Returned as Contract\UserInterface so callers need not autoload App\Entity\User; verified and enabled since no email could unlock it
     public function create(string $email, string $plainPassword, array $roles = self::OWNER_ROLES): UserInterface
     {
         $now = new \DateTime();

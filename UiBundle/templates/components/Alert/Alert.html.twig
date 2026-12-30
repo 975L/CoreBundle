@@ -1,4 +1,4 @@
-{# Static usage: <twig:c975LUi:Alert:Alert type="info">Your content</twig:c975LUi:Alert:Alert>, or message="Your message"/content="Your content" as a prop. Dynamic usage (Block system): see templates/blocks/Alert.html.twig. A word names the type above the text, label="false" dropping it #}
+{# Usage: <twig:c975LUi:Alert:Alert type="info">content</twig:c975LUi:Alert:Alert> or message/content props, label="false" drops the type word #}
 
 {% set type = type | default('info') %}
 {% set message = message | default('') %}

@@ -19,7 +19,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Replaces the screens an installed web app shows in Android's install dialog (see PwaController) with the images of a folder, in their name order - what the Films workshop sends after photographing the site as an app. The site graphics import does the work, the role being a repeatable one whose whole pool it rebuilds
+// Replaces the Android install dialog screenshots of the web app (see PwaController) with a folder's images in name order
 #[AsCommand(name: 'c975l:ui:app-screenshots', description: 'Replaces the app screenshots with the images of a folder')]
 class AppScreenshotsCommand extends Command
 {

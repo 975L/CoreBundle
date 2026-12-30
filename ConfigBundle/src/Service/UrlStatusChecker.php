@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Service;
 
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Cheap existence check (single HEAD request) before a slower page-content check (W3C validators, content-quality analysis) spends a call on a url that doesn't resolve - a page present in a lower environment's database but never deployed to the checked url (see PagePublicUrlResolver/"site-url") 404s here, which those checks would otherwise report as a confusing raw HTTP error. Shared by every HealthCheckProviderInterface implementation that needs it, rather than each reimplementing the same HEAD request
+// Single HEAD request before costly content checks, so undeployed pages aren't reported as raw HTTP errors, shared by all health checks
 class UrlStatusChecker
 {
     public function __construct(
@@ -27,7 +27,7 @@ class UrlStatusChecker
         return null !== $status && $status < 400;
     }
 
-    // The url's own status code, or null when the request never completed (timeout, DNS, refused connection) - "the page answers 404" and "the host didn't answer at all" are two different verdicts to report, and exists() flattens both into the same false (see ContentQualityAnalyzer, which needs the code itself)
+    // The url's status code, or null if the request never completed, a 404 and an unanswered host being different verdicts
     public function status(string $url): ?int
     {
         try {

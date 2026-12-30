@@ -54,7 +54,7 @@ class OffsiteSynchronizerTest extends TestCase
         $this->assertStringContainsString('not configured', $synchronizer->getUnavailabilityReason());
     }
 
-    // The entry is editable from the back-office, so what it holds reaches a Process: anything that isn't a plain rclone target is refused before that, an admin account being one compromise away from arbitrary arguments
+    // The back office entry reaches a Process, so anything but a plain rclone target is refused to block argument injection
     #[DataProvider('provideInvalidTargets')]
     public function testATargetThatIsNotAPlainRcloneRemoteIsRefused(string $target): void
     {
@@ -93,7 +93,7 @@ class OffsiteSynchronizerTest extends TestCase
         $this->assertNull($this->createSynchronizer('storagebox:example.com')->getConfigFile());
     }
 
-    // The failure this guards against: rclone resolves HOME, which an interactive SSH session has and a task scheduler often hasn't, and starts with no remote configured at all - reported as an unknown target, which reads exactly like "rclone doesn't work on this host"
+    // Guards against rclone lacking HOME under a scheduler and reporting an unknown target instead
     public function testTheProjectsOwnConfigFileIsUsedWhenPresent(): void
     {
         touch($this->projectDir . '/rclone.conf');
@@ -104,7 +104,7 @@ class OffsiteSynchronizerTest extends TestCase
         );
     }
 
-    // var/ is a runtime scratch folder, and the local backup scripts that skip it would skip this file too - a copy left there after the move must not silently keep working, or the two locations diverge without anyone noticing
+    // A copy in var/ must not keep working, as backup scripts skip var/ and the locations would diverge silently
     public function testAConfigFileLeftUnderVarIsNotPickedUp(): void
     {
         touch($this->projectDir . '/var/rclone.conf');

@@ -324,7 +324,7 @@ class OnboardingStepBuilderTest extends TestCase
         $this->assertSame('label.site_link {"%name%":"My site"}', $builder->getSteps()[0]['label']);
     }
 
-    // getSteps() must not re-sort MenuBuilder::getOrderedMenus()'s own order (it's already the sidebar's own essential-then-advanced order, see MenuBuilder). A link staying inside the admin is drawn in its bundle's section, so it is walked there and not again at the end - getLinks() carries it too, only the ones leaving the admin belonging to the "Liens" section the sidebar draws last
+    // getSteps() keeps getOrderedMenus()'s order; admin links are walked in their section, only external ones at the end
     public function testGetStepsWalksAnInternalLinkInPlaceAndAppendsOnlyThoseLeavingTheAdmin(): void
     {
         $whatsnew = ['name' => 'management_whatsnew_index', 'label' => 'label.whatsnew', 'translation_domain' => 'config', 'icon' => 'fa fa-bullhorn'];

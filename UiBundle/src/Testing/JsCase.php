@@ -20,11 +20,7 @@ use HeadlessChromium\Exception\TargetDestroyed;
 use HeadlessChromium\Page;
 use PHPUnit\Framework\TestCase;
 
-// Runs a bundle's javascript the way a page does, and reads back what it made of the DOM. Every other test under tests/Assets/ reads the same files as text, which passes on a line sitting in a branch nothing ever reaches, and fails on a rename that changed no behaviour at all
-// A real browser rather than a DOM emulated in node: 24 of this bundle's 59 scripts call scrollHeight, getBoundingClientRect, ResizeObserver, IntersectionObserver or matchMedia, and an emulated DOM lays nothing out - it answers 0 to every measure without erroring, so readmore's "scrollHeight <= clientHeight + 1" reads 0 <= 1 and the suite goes green over a broken controller. Chrome is already a dev dependency here (see LayoutAuditor), so this adds none
-// The usual cost objection runs the other way round: the browser and its server start once for the whole run in well under a second, and a scenario on the reused page costs about a millisecond, which is less than a node runner spends booting
-// Lives in src/ rather than tests/ for the same reason as StylesheetCascade beside it: a bundle's tests/ is autoload-dev and never reaches the bundles that depend on it. A satellite bundle extends this, points bundleRoot() at itself, and drives its own controllers - this bundle's assets are served alongside either way, Stimulus and the vendored libraries living here
-// Never registered as a service (see the Testing/ exclusion in config/services.yaml): a test utility that ships, in the same spirit as Symfony's own Test namespaces
+// Runs bundle javascript in real Chrome, as emulated DOMs lay nothing out; in src/ so satellite bundles can extend it
 abstract class JsCase extends TestCase
 {
     private const string CHROME = '/usr/bin/google-chrome';
@@ -48,11 +44,8 @@ abstract class JsCase extends TestCase
 
     private static int $copies = 0;
 
-    /**
-     * The bundle trees already copied under the docroot, as absolute root => the name they are served under.
-     *
-     * @var array<string, string>
-     */
+    // Bundle trees already copied under the docroot, as absolute root => the name they are served under
+    /** @var array<string, string> */
     private static array $published = [];
 
     protected function setUp(): void
@@ -80,7 +73,7 @@ abstract class JsCase extends TestCase
                 throw $failure;
             }
 
-            // The tab the whole run shares has gone away under it - Chrome upgraded while the suite was running, a renderer taken for its memory - or left a message unanswered under a loaded machine, its scenario still running and bound to write its answer over the next one's: every scenario after this one would read the same dead or crossed session
+            // The shared tab died or left a message unanswered while its scenario still runs, so every later scenario would read the same dead or crossed session
             $this->reopen();
             $answer = $this->runScenario($html, $controllers, $probe, $options);
         }
@@ -92,7 +85,7 @@ abstract class JsCase extends TestCase
         return $answer['value'];
     }
 
-    // One attempt at the scenario, both halves belonging to it: the libraries it asks for are put on the page, where the scripts put() loads live rather than in the scenario, then the scenario is run against it
+    // One attempt at a scenario: its libraries are put on the page, where put() loads live, then the scenario runs against it
     /** @return array<string, mixed> */
     private function runScenario(string $html, array $controllers, string $probe, array $options): array
     {
@@ -113,17 +106,11 @@ abstract class JsCase extends TestCase
         }
     }
 
-    /**
-     * The controllers started over the fixture, and the plain modules handed to the probe as its second argument.
-     *
-     * Not everything a bundle ships is a Stimulus controller: block-picker.js and pointer-sort.js are plain modules,
-     * one delegating from the document and the other exporting a function.
-     *
-     * @return array{0: string, 1: string}
-     */
+    // Controllers started over the fixture, and plain modules such as block-picker.js and pointer-sort.js passed to the probe as its second argument
+    /** @return array{0: string, 1: string} */
     private function imports(array $controllers, array $options): array
     {
-        // A module keeps whatever it holds at its top level for as long as the document lives, and the browser hands back the same copy for the same url. A scenario describing what a module does the first time - map.js caching its loader, and clearing it again when that load fails - asks for a copy of its own
+        // A module keeps its top-level state as long as the document lives, so a scenario testing first-time behaviour, such as map.js caching, asks for its own copy
         $fresh = ($options['fresh'] ?? false) ? '?copy=' . ++self::$copies : '';
 
         $registrations = [];
@@ -139,20 +126,13 @@ abstract class JsCase extends TestCase
         return [implode("\n                    ", $registrations), '{ ' . implode(', ', $modules) . ' }'];
     }
 
-    /**
-     * The bundle whose assets a test drives: a bare module name is looked up in its assets/js, and a path in its own tree.
-     *
-     * Overridden by a satellite bundle to point at itself. This bundle's assets are served beside it either way,
-     * under "c975lui", Stimulus and the vendored libraries living here.
-     */
+    // Bundle whose assets a test drives, overridden by satellite bundles; a bare module name is looked up in its assets/js, a path in its own tree
     protected function bundleRoot(): string
     {
         return self::uiRoot();
     }
 
-    /**
-     * The url a file is served from, for a controller taking one as a value.
-     */
+    // The url a file is served from, for a controller taking one as a value.
     protected function url(string $path): string
     {
         $this->page();
@@ -166,9 +146,7 @@ abstract class JsCase extends TestCase
         return sprintf('http://127.0.0.1:%d/%s', self::$port, $path);
     }
 
-    /**
-     * Reads a file the bundle under test ships, for a test asserting on what it contains rather than on what it does.
-     */
+    // Reads a file the bundle under test ships, for a test asserting on what it contains rather than on what it does.
     protected function shipped(string $path): string
     {
         return (string) file_get_contents($this->bundleRoot() . '/' . $path);
@@ -186,27 +164,27 @@ abstract class JsCase extends TestCase
         // Stimulus swallows what a controller throws while connecting and only logs it, which would reach a test as "nothing happened" rather than as the error it is
         return sprintf(
             'window.__out = null; (async () => {
-                // The page is shared by the whole run, so a scenario starts from whatever the previous one left on it: a cookie a library stored, and anything appended outside the container - vanilla-cookieconsent renders its banner straight into the body
+                // The page is shared by the whole run: clears the cookies and whatever the previous scenario appended to the body
                 for (const pair of document.cookie.split(";")) {
                     const name = pair.split("=")[0].trim();
                     if (name) { document.cookie = name + "=;max-age=0;path=/"; }
                 }
                 const untouched = new Set(document.body.children);
 
-                // And from wherever the previous one left the page: a scenario reading a scroll position, or aiming a pointer at coordinates it measured, starts from the top or it measures against somebody else\'s scroll
+                // Back to the top, as scenarios read scroll positions and aim pointers at coordinates
                 window.scrollTo(0, 0);
 
-                // A drag ended in the previous scenario leaves pointer-sort.js waiting to swallow the click that follows it (see suppressNextClick), and the next scenario\'s first click is the one it eats. This is what a real page does next, and what that listener gives up on
+                // Releases the click pointer-sort.js would swallow after a drag of the previous scenario (see suppressNextClick)
                 document.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
 
-                // A modal dialog left open sits in the top layer over the whole page, so every hit test answers its backdrop rather than what the scenario put on screen
+                // Closes open dialogs, whose backdrop would answer every hit test
                 for (const dialog of document.querySelectorAll("dialog[open]")) { dialog.close(); }
 
-                // Emptied, and given back to the window: a scenario standing in for a browser that refuses storage defines an accessor of its own over it, and that refusal would otherwise be every later scenario\'s too. Restored from the descriptor taken when the page opened, because on a window these are own properties - deleting one does not uncover anything, it destroys it
+                // Restores the storages a scenario may have overridden, from the descriptors saved at opening as deleting these own properties would destroy them
                 for (const [name, descriptor] of Object.entries(window.__storage)) { Object.defineProperty(window, name, descriptor); }
                 try { window.localStorage.clear(); window.sessionStorage.clear(); } catch { /* a browser refusing it for real */ }
 
-                // The same for what a scenario stands in for rather than refuses: a media query answered differently, a network answered by hand, a request driven step by step. Left in place, one scenario\'s reduced-motion stub is every later scenario\'s answer too
+                // Restores the globals a scenario may have stubbed: media queries, network, animation frames
                 for (const [name, value] of Object.entries(window.__globals)) { window[name] = value; }
 
                 const box = document.createElement("div");
@@ -214,7 +192,7 @@ abstract class JsCase extends TestCase
                 let mount = null;
                 let answer = null;
                 try {
-                    // Whatever has to be true before a controller connects: a global reset, a stub standing in for a library, a media query answered differently
+                    // The setup to run before a controller connects: reset, stub or media query
                     %s
 
                     const style = document.createElement("style");
@@ -241,13 +219,13 @@ abstract class JsCase extends TestCase
                 } catch (error) {
                     answer = { ok: false, error: String(error && error.stack ? error.stack : error) };
                 } finally {
-                    // Emptied while the application is still running, and a tick given for it to notice. Stopping an application only stops it watching the DOM - it disconnects nothing already connected - and detaching the root it watches produces no mutation inside that root either, so neither of the two obvious moves gets a controller to let go. A controller left connected keeps whatever it set running: an interval, a listener on the window, an observer - on the very next scenario as much as on its own
+                    // Emptied while the application still runs, as stopping it or detaching its root would leave the controllers connected for the next scenario
                     mount?.replaceChildren();
                     await new Promise((r) => setTimeout(r, 0));
                     app?.stop();
                     box.remove();
 
-                    // A library rebuilding its own root on every run (vanilla-cookieconsent) has to find the body as it was; a module owning a single element for the life of the page (the dialog block-picker builds) keeps a reference to it, and taking it away leaves the module driving something detached
+                    // Removes what a library appended to the body, unless a module keeps a reference to its own element for the life of the page
                     if (%s) {
                         for (const element of [...document.body.children]) {
                             if (!untouched.has(element)) { element.remove(); }
@@ -270,7 +248,7 @@ abstract class JsCase extends TestCase
         );
     }
 
-    // The probe answers on window rather than through a returned promise, and the scenario ends on void 0 so chrome-php doesn't await it within its own 5s, which would leave the loop below and its failure message never reached
+    // The probe answers on window and the scenario ends on void 0, so chrome-php does not await a promise within its 5s and skip the loop and failure message below
     private function evaluate(string $js, int $timeout): array
     {
         $page = $this->page();
@@ -293,8 +271,7 @@ abstract class JsCase extends TestCase
         return ['ok' => false, 'error' => sprintf('The scenario never answered within %d ms - something it awaits never settles.', $timeout)];
     }
 
-    // A vendored library put on the page and awaited there: appending a script only queues it, and a scenario reading its global before it ran would fail on the ordering rather than on the library
-    // Put back for every scenario that asks for it rather than once for the page: a scenario standing in for the library - confetti.js is handed a stub of its own - leaves that stub on the global, and the next scenario wanting the real one would find it gone. The file is served from the docroot and already in the browser\'s cache, so this costs a parse
+    // Puts a vendored library on the page and awaits it, again for every scenario asking, since a scenario may leave its own stub on the global
     private function put(string $path, string $kind): void
     {
         $url = $this->url($path);
@@ -325,8 +302,7 @@ abstract class JsCase extends TestCase
         $this->fail(sprintf('"%s" never finished loading in the page.', $path));
     }
 
-    // One browser, one server and one page for the whole run, which is what makes a scenario cost a millisecond instead of the half second a fresh page costs
-    // Served over http rather than opened as a file, for two reasons that both turned up in practice: a file:// document has no cookie jar, so vanilla-cookieconsent accepted a category and remembered nothing, and a module served from a data: url cannot resolve a relative import (video-iframe.js imports ./nonced-style-element.js)
+    // One browser, server and page per run for speed, served over http since file:// has no cookie jar and data: url modules cannot resolve relative imports
     private function page(): Page
     {
         if (null !== self::$page) {
@@ -340,7 +316,7 @@ abstract class JsCase extends TestCase
             copy(__DIR__ . '/stimulus.js', $docroot . '/vendor/stimulus.js');
             file_put_contents($docroot . '/index.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>c975L</title></head><body></body></html>');
 
-            // The browser outlives every test class on purpose, so it is closed with the process rather than by any one of them. Registered before the server is asked for, so an attempt that never gets one still has its temporary docroot removed
+            // The browser outlives test classes and closes with the process; registered before asking for the server so a failed attempt still removes its temporary docroot
             register_shutdown_function(static function () use ($docroot): void {
                 self::$browser?->close();
                 self::$browser = null;
@@ -373,7 +349,7 @@ abstract class JsCase extends TestCase
         $page = self::$browser?->createPage() ?? throw new \RuntimeException('No browser is open to make a page on.');
         $page->navigate(sprintf('http://127.0.0.1:%d/', self::$port))->waitForNavigation();
 
-        // Headless Chrome announces itself through navigator.webdriver, and a library that hides from bots then behaves for the tests as it never would for a visitor: vanilla-cookieconsent's "hideFromBots" is on by default, so the banner simply never rendered. Denying the flag puts the page back in the state being described, and leaves this bundle's own configuration untouched, which is the point
+        // Denies navigator.webdriver so bot-hiding libraries, such as vanilla-cookieconsent's "hideFromBots", behave as for a visitor without changing bundle config
         $page->evaluate('Object.defineProperty(navigator, "webdriver", { get: () => false, configurable: true });')->getReturnValue();
 
         // Kept aside while nothing has touched them, so a scenario standing in for a browser that refuses storage - or for a network, a request, a media query - can be undone before the next one starts
@@ -383,7 +359,7 @@ abstract class JsCase extends TestCase
         return $page;
     }
 
-    // The tab the run shares, for a test describing the harness itself - the only thing that has any business speaking to the tab rather than to the page it carries. Named apart from page(), which a test class of any bundle is free to shadow with a helper of its own
+    // The run's shared tab, for tests of the harness only; named apart from page(), which any bundle's test class may shadow with its own helper
     protected function tab(): Page
     {
         return $this->page();
@@ -404,9 +380,7 @@ abstract class JsCase extends TestCase
         $this->page();
     }
 
-    // Opens the browser, and once more if the first attempt dies on its way up
-    // The run's first test pays for the coldest launch of the whole CI job, and that launch has been seen printing its debugging endpoint and then dying before the first message reached it, while the one the next test made worked (run 33774815362)
-    // Twice rather than indefinitely, so a Chrome that is genuinely broken still fails the suite rather than doubling its time
+    // Opens the browser, retrying once since a cold CI launch can die before the first message, while a truly broken Chrome still fails the suite
     private static function launch(int $attempts = 2): Browser
     {
         try {
@@ -432,8 +406,7 @@ abstract class JsCase extends TestCase
             // Same reason as LayoutAuditor: the sandbox refuses to start for the user a CI image runs as
             'noSandbox' => true,
             'windowSize' => [1200, 900],
-            // Chrome keeps a tab's shared memory under /dev/shm, and an image that sizes it small kills the tab instead of saying so
-            // WebGL drawn by the processor: a headless Chrome has no graphics card to give MapLibre
+            // A small /dev/shm kills Chrome tabs silently, and headless Chrome has no graphics card, so MapLibre's WebGL is drawn by the processor
             'customFlags' => ['--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
         ];
     }
@@ -446,21 +419,14 @@ abstract class JsCase extends TestCase
             || $exception->getPrevious() instanceof OperationTimedOut;
     }
 
-    // The bundles' assets copied under a docroot rather than served from the working tree: the copy is where the bare "@hotwired/stimulus" every controller imports is rewritten towards the vendored fixture, which is the only thing standing between a controller and a browser that has never heard of an import map
-    /**
-     * Copies a bundle's assets under the docroot and answers the name they are served under.
-     *
-     * Lazily, and once per bundle: the server lives for the whole run, and a test class of another bundle
-     * reaches it long after it started - which is also why each tree is served under its own name rather
-     * than under a shared one the first class to run would have claimed.
-     */
+    // Copies a bundle's assets under the docroot once and returns their served name, so the bare Stimulus import can be rewritten
     private function publish(string $root): string
     {
         if (isset(self::$published[$root])) {
             return self::$published[$root];
         }
 
-        // This bundle first whatever is under test, its own name being needed before anything importing from it can be rewritten: a satellite's controller borrows by name, PaymentBundle's basket handlers the language reading held here and GalleryBundle's media sort the drag gesture
+        // This bundle is copied first whatever is under test, as satellites' controllers import from it by name and its name is needed to rewrite those imports
         if ($root !== self::uiRoot()) {
             $this->publish(self::uiRoot());
         }
@@ -482,18 +448,13 @@ abstract class JsCase extends TestCase
         return $name;
     }
 
-    // This bundle's own root, read from where this file sits and never from the consumer's layout: installed as a dependency it lives in vendor/c975l/ui-bundle, with no repository root above it to count from
+    // This bundle's root, read from this file's location, never the consumer's layout: installed, it sits in vendor/c975l/ui-bundle with no repository root above
     private static function uiRoot(): string
     {
         return \dirname(__DIR__, 2);
     }
 
-    /**
-     * Where a bare "@c975l/ui-bundle/..." specifier points, resolved the way importmap.php does.
-     *
-     * The name is an alias rather than a path (see UiBundle's ImportmapProvider): "pointer-sort.js" is served
-     * from assets/js while the two barrels sit at the root of assets, so it is looked up rather than guessed at.
-     */
+    // Resolves a bare "@c975l/ui-bundle/..." specifier like importmap.php does, looking the file up in assets/js or at the root of assets
     private function resolve(string $module): string
     {
         $ui = self::$published[self::uiRoot()];
@@ -543,7 +504,7 @@ abstract class JsCase extends TestCase
         }
     }
 
-    // A port taken at random and tried until its own server answers on it: the suite may well be run beside a site's own server or a parallel copy of itself (bin/ci.sh), whose server would otherwise answer for a port this one could not bind. Protected so a test describing the harness can refuse to serve and watch what the failure leaves behind
+    // Random ports are tried until this server answers, as a site server or parallel bin/ci.sh may hold one; protected so tests can watch the failure path
     protected function serve(string $docroot): int
     {
         for ($attempt = 0; $attempt < 20; ++$attempt) {

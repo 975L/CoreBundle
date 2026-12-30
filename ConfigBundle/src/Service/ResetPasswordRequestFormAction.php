@@ -23,7 +23,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\ResetPassword\Exception\ResetPasswordExceptionInterface;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 
-// FormActionInterface provider (key "reset_password_request") for the generic "form" Block/c975L\UiBundle\Controller\FormController - the Form itself is seeded by UserFormSeeder. An app providing an action of the same key keeps the hand (see FormActionRegistry). Also implements RequiresAnonymousInterface: an already-authenticated visitor gets an "already logged in" notice instead of the form.
+// FormActionInterface for "reset_password_request", Form seeded by UserFormSeeder, overridable by the app and only for anonymous visitors
 class ResetPasswordRequestFormAction implements FormActionInterface, RequiresAnonymousInterface
 {
     public function __construct(
@@ -42,7 +42,7 @@ class ResetPasswordRequestFormAction implements FormActionInterface, RequiresAno
         return 'reset_password_request';
     }
 
-    // Always returns true, whether or not the submitted email matches an account - never reveals which, same generic "form_submitted" flash either way (see c975L\UiBundle\Controller\FormController::submit())
+    // Always returns true, never revealing whether the email matches an account
     public function handle(Form $form, array $submittedData): bool
     {
         $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $this->requireEmail($submittedData)]);
@@ -56,7 +56,7 @@ class ResetPasswordRequestFormAction implements FormActionInterface, RequiresAno
             return true;
         }
 
-        // Composed from the admin-editable "password_reset" EmailTemplate and wrapped by whichever bundle registers an EmailLayoutProviderInterface (SiteBundle's branded layout when installed, UiBundle's plain fallback otherwise) - no per-app Twig email file to keep in sync
+        // Built from the admin-editable "password_reset" EmailTemplate, wrapped by the registered EmailLayoutProviderInterface
         $html = $this->emailTemplateRenderer->renderNamed('password_reset', [
             'reset_url' => $this->urlGenerator->generate('app_reset_password', ['token' => $resetToken->getToken()], UrlGeneratorInterface::ABSOLUTE_URL),
             'expires_at' => $this->translator->trans('text.link_expires_in', [], 'config')
@@ -81,7 +81,7 @@ class ResetPasswordRequestFormAction implements FormActionInterface, RequiresAno
         return true;
     }
 
-    // The "reset_password_request" Form is editable in the back-office, so a renamed or deleted field would otherwise turn every request into an "Undefined array key" - a silent 500 naming nothing. A configuration error, hence LogicException rather than a flash addressed to the visitor.
+    // A renamed or deleted field of the editable Form is a configuration error, hence LogicException rather than a silent 500 or a visitor flash
     /** @param array<string, mixed> $submittedData */
     private function requireEmail(array $submittedData): string
     {

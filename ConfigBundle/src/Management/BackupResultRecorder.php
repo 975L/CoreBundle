@@ -15,13 +15,13 @@ use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Turns what c975l:config:backup just did into a HealthCheckResult row, so every run leaves a trace instead of only the one that happens to carry --report. Deliberately not a HealthCheckProviderInterface: a provider is re-run by c975l:health-check:run, and re-running a backup to find out how the last one went is not a check, it's another backup
+// Records each backup as a HealthCheckResult, not a provider since re-running a backup is no check
 class BackupResultRecorder
 {
     // Reported as its own kind rather than folded into an existing one, so it gets its own row in the Health check page's site-wide section (see HealthCheckController::SITE_WIDE_KINDS)
     public const KIND = 'backup';
 
-    // Below this share of the previous run's SQL archive, the run is downgraded to a warning: a dump that suddenly holds half of what it held last week is the failure mode no per-table error ever reports, the tables all having dumped "successfully" into a truncated result
+    // Warns when the SQL archive shrinks below this share of the previous run, the sign of a truncated dump
     private const float SHRINK_RATIO = 0.5;
 
     public function __construct(
@@ -58,7 +58,7 @@ class BackupResultRecorder
         };
     }
 
-    // Compared against the previous run of this kind, never against a fixed size: what a healthy archive weighs is entirely site-specific, and the only meaningful reference is what the same site produced last time
+    // Compared with the previous run, since healthy size is site-specific
     private function shrinkWarnings(array $outcome): array
     {
         $previous = $this->previousSqlBytes();
@@ -117,7 +117,7 @@ class BackupResultRecorder
             : $this->translator->trans('label.health_check_backup_files_none', [], 'config');
     }
 
-    // The half of the row that used to be missing entirely. A dump that ran, was verified and never left the machine is a dump the fire takes with the server, and "backup ok" said exactly the same thing either way
+    // Records whether the backup left the server, since a fire takes a local-only dump with it
     private function offsiteSummary(array $outcome): string
     {
         $offsite = $outcome['offsite'];

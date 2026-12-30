@@ -124,7 +124,7 @@ class MessengerCleanupCommandTest extends TestCase
         $this->assertFalse($stats['alerted']);
     }
 
-    // "0" says keep everything, as it does for the backup and health check retentions - and it is the one value that must never reach purgeOlderThan(), which would then delete every failed message rather than none. A field cleared at the back-office says the same, the entry being declared "int"
+    // "0" keeps everything and must never reach purgeOlderThan(), which would delete all failed messages; a cleared field is 0 too
     public function testCleanupPurgesNothingWithARetentionOfZero(): void
     {
         foreach (['0', ''] as $days) {

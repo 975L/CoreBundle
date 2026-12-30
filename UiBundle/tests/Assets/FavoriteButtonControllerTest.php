@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The visitor's own list lives in their browser and nowhere else, the page carrying a heart being cached and shared. What that costs is checked across the files no browser runs here, so each end is held to what the others assume
+// The favorites list lives only in the browser since the page is cached and shared, so each end is held to what the others assume
 class FavoriteButtonControllerTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/favorite.js';
@@ -94,7 +94,7 @@ class FavoriteButtonControllerTest extends TestCase
         $this->assertStringContainsString('data-ui-favorite-throttled-label-value="', $this->read(self::COMPONENT));
     }
 
-    // The button is a shape cut out of a color: it carries no visible text and is in no live region, so a message written into its "aria-label" is neither seen nor announced - and it would hold the button's own name until the next successful toggle. It goes into a line of its own, the way the rating widget writes into its tally
+    // The heart button has no text or live region, so messages go in a line of their own, as in the rating widget, not in its "aria-label"
     public function testARefusedChangeIsSaidInALiveRegionAndNotInTheButtonsName(): void
     {
         $controller = $this->read(self::CONTROLLER_JS);
@@ -112,7 +112,7 @@ class FavoriteButtonControllerTest extends TestCase
         $this->assertStringNotContainsString('setAttribute("aria-label"', $catch);
     }
 
-    // A second refusal has to be read out again, which a live region only does on a change: the line is emptied by the click that follows, and by no earlier one - an ignored double click must not wipe a message still worth reading
+    // A live region only announces changes, so the line is emptied by the next click, never by an ignored double click that would wipe the message
     public function testTheLineIsEmptiedByTheClickThatIsTakenAndNotByOneThatIsIgnored(): void
     {
         $controller = $this->read(self::CONTROLLER_JS);
@@ -124,7 +124,7 @@ class FavoriteButtonControllerTest extends TestCase
         $this->assertGreaterThan($guard, $clear);
     }
 
-    // One bucket per address covers the toggle and the listing alike (see FavoriteController), so a visitor who has just put a run of things aside opens this page onto a 429: saying the list is broken would be false, it is intact and only has to be waited for
+    // Toggle and listing share one rate bucket (see FavoriteController), so a 429 means wait, not that the list is broken
     public function testTheListingSaysTheSameThingRatherThanAnnouncingABreakdown(): void
     {
         $page = $this->read(self::PAGE_JS);

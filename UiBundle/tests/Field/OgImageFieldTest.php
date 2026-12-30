@@ -37,7 +37,7 @@ class OgImageFieldTest extends TestCase
         $this->assertSame([Crud::PAGE_NEW, Crud::PAGE_EDIT], array_keys($field->getDisplayedOn()->all()));
     }
 
-    // The very reason this field exists: EasyAdmin's TextConfigurator claims the two classes below and throws "can't be converted into a string" for a Media on every page it configures, forms included, so a TextField carrying this form type broke the edit screen of any row whose image had been uploaded
+    // Exists because EasyAdmin's TextConfigurator claims these two classes and throws on a Media, breaking edit screens of rows with uploaded images
     public function testItIsNotOneOfTheTextFieldsWhichWouldRefuseTheMedia(): void
     {
         // The collection is what stamps a field with its own class, and that class is what a configurator picks on

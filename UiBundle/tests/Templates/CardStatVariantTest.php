@@ -129,9 +129,8 @@ class CardStatVariantTest extends TestCase
         $this->assertStringContainsString('<div class="card box-shadow', $this->render(['title' => 'Item Un']));
     }
 
+    // The bare environment the component renderer would otherwise bring: the "props" tag and the "attributes" it empties, without which the template no longer parses.
     /**
-     * The bare environment the component renderer would otherwise bring: the "props" tag and the "attributes" it empties, without which the template no longer parses.
-     *
      * @param array<string, mixed>       $context
      * @param array<string, string|bool> $attributes what a caller wrote on top of the declared props
      */

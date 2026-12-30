@@ -175,7 +175,6 @@
   flex-basis: 100%;
 }
 
-/* DONOVAN PANEL (templates/management/_donovan_panel.html.twig) - a drawer over the right of every admin page, opened from EasyAdmin's top bar or Ctrl/Cmd+K; the trigger stays fixed in the corner should that bar ever be missing */
 .ai-assistant-panel > .ai-assistant-trigger {
   position: fixed;
   top: 0.75rem;
@@ -390,12 +389,6 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-/* THE SILHOUETTES OF THIS BUNDLE'S BLOCK KINDS, and the frame and five parts every bundle draws its own with.
-   Kept apart from the picker's own chrome (sass/management/_block-picker.scss, back-office only) because two
-   very different pages need them: the kind picker of the back-office, and the public block showcase of a site
-   listing what a bundle offers. Compiled on its own to public/css/block-thumbs.min.css for the second, and
-   pulled into the management sheet for the first. */
-/* THE SILHOUETTE - five parts, always the same markup, arranged per kind by the rules below. Drawn rather than photographed on purpose: a capture of the real block goes stale the day a template or the theme moves, and weighs its megabytes in the bundle */
 .ui-block-thumb {
   position: relative;
   display: flex;
@@ -410,8 +403,6 @@
   border-radius: 0.25rem;
 }
 
-/* Every part is drawn in the tile's own text colour rather than in a grey of its own: at this size a silhouette only reads if it carries real contrast, and currentcolor is the one value that holds it on the light back-office and on the dark one alike.
-   Written on the four classes and never on the "b" element they happen to be: an element selector inside the frame would score higher than the single class of every rule below it, and would then win the display, the flex and the opacity those rules exist to set - which is how the media part stayed visible on kinds that hide it, and stayed a thin strip on the grids that grow it. */
 .ui-block-thumb__media,
 .ui-block-thumb__title,
 .ui-block-thumb__line,
@@ -452,13 +443,11 @@
   opacity: 1;
 }
 
-/* By default a kind reads as text: a title and two lines. Every kind below draws its own shape from there - one rule each, read off what the block actually renders, so two blocks that lay out differently never share a silhouette. A kind with no rule at all - one shipped by a bundle that has not drawn its own yet - keeps this default rather than an empty frame. */
 .ui-block-thumb__media,
 .ui-block-thumb__action {
   display: none;
 }
 
-/* Where a block writes its text over its own picture, the media is taken out of the flow (position: absolute) and the parts that follow are lifted back above it with position: relative - the frame itself is the positioning context (see .ui-block-thumb above) */
 /* SECTIONS DE PAGE */
 /* Hero: a full-bleed picture with the badge, the title, the subtitle and the buttons written over it */
 .ui-block-thumb--hero {
@@ -827,7 +816,6 @@
   width: auto;
 }
 
-/* Une colonne, celle qu'une section en tient plusieurs */
 .ui-block-thumb--flex_column {
   align-items: center;
   justify-content: center;
@@ -1330,9 +1318,6 @@
   cursor: zoom-out;
 }
 
-/* BLOCK PICKER (assets/js/block-picker.js) - the visual kind palette that stands in front of the block's <select>. The silhouettes it shows are not here: they are drawn in sass/_block-thumbs.scss, which the public block showcase of a site needs just as much as this picker does. */
-/* Written mobile-first: the bare rules are the phone (one full-height sheet, two columns, thumb-sized targets), the min-width queries below turn it into a centered desktop modal. Composing a page from a phone is the case that has to work, not the one that gets what's left over */
-/* Set by the script on the kind row once its trigger is in place, so without JavaScript the <select> stays exactly where it was. A site turning EasyAdmin's autocomplete on for this field gets TomSelect, which wraps that select in a widget of its own on a listener whose timing the script can't count on - hiding both from CSS covers whichever is there */
 .ui-block-picker-on select,
 .ui-block-picker-on .ts-wrapper {
   display: none;

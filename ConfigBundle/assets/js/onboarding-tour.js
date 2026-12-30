@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { buildButton, buildElement, clearHighlight, highlight } from "./guided-ui.js";
 
-// Walks the dashboard's onboardingSteps, matching them against the page's rendered a[href] - the sidebar's, then the header's links out to the ecosystem - or a panel by the selector a step names instead. The panel is wired by hand, being appended to <body> outside this controller's element
+// Matches onboardingSteps against rendered a[href] or a named selector; the panel is wired by hand, being appended to <body>
 export default class extends Controller {
     static values = {
         steps: Array,

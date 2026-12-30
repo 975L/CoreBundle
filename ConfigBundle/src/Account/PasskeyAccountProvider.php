@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Entity\Passkey;
 use c975L\ConfigBundle\Repository\PasskeyRepository;
 use c975L\ConfigBundle\Service\PasskeyManager;
 
-// The devices opening the account with a fingerprint or a face, on the member's page (/account) and in the export of their data; nothing while the site does not offer it, its table perhaps not even there
+// Fingerprint or face devices on /account and in the export, nothing while the site does not offer it, table maybe absent
 class PasskeyAccountProvider implements AccountSectionProviderInterface, AccountDataProviderInterface
 {
     public function __construct(

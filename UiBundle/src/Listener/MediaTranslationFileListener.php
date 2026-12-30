@@ -21,7 +21,7 @@ use Doctrine\ORM\Events;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\File;
 
-// The files a media shows in another language (see MediaTranslator::stageFile), which Vich knows nothing of: written once the flush saving their block goes through, taken off the disk with the media, when the media is given a new picture or when a language is given another one, unless another media still shows it (see TranslationRepository::isValueUsedElsewhere). Its postFlush runs after TranslationCopyListener's, so a reimport putting a file back at the path its old media leaves is seen by that guard (an order no unit test can pin). Its preUpdate runs ahead of Vich's own upload (priority 0), while the media still carries the name its languages' files were made after
+// Manages per-language media files Vich ignores; postFlush must run after TranslationCopyListener's, preUpdate before Vich
 #[AsDoctrineListener(event: Events::preRemove)]
 #[AsDoctrineListener(event: Events::preUpdate, priority: 100)]
 #[AsDoctrineListener(event: Events::postFlush, priority: -10)]

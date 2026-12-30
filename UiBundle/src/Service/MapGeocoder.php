@@ -14,8 +14,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Turns the address an editor typed into the coordinates a map is drawn from, once, when the block is saved - so a page carrying a map never geocodes anything while a visitor waits for it
-// Nominatim whatever the provider the site draws with: a Google key restricted by HTTP referrer, which is the only thing protecting a key a page necessarily publishes, is refused on a server-to-server call - supporting Google here would mean asking a site for a second, unrestricted key just to resolve a handful of addresses a year
+// Geocodes on save via Nominatim, not Google, whose referrer-restricted keys fail server side
 class MapGeocoder implements MapGeocoderInterface
 {
     private const string ENDPOINT = 'https://nominatim.openstreetmap.org/search';
@@ -51,7 +50,7 @@ class MapGeocoder implements MapGeocoderInterface
                 'timeout' => self::TIMEOUT,
             ])->toArray();
         } catch (ExceptionInterface | \JsonException $exception) {
-            // Logged and not rethrown: the caller reads a null as "this address did not resolve" and says so on the field, which is what an editor can act on - where an exception would take down the whole block form
+            // Logged, not rethrown: null means unresolved, shown on the field instead of breaking the form
             $this->logger->warning('Geocoding "{address}" failed: {message}', [
                 'address' => $address,
                 'message' => $exception->getMessage(),

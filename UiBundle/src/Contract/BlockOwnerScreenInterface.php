@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Contract;
 
-// What a BlockOwnerResolverInterface tells of the screen its owners' blocks are composed on, for the blocks to be composed elsewhere (the MCP tools) under the same rules: the role that screen asks and the context its block picker offers; a resolver not implementing it has its owners composed by an administrator, in no context
+// The role and block picker context of the owner's screen, so MCP tools compose under the same rules; else admin only, no context
 interface BlockOwnerScreenInterface
 {
     // The config entry naming the role the owner's screen asks, "site-role-editor" or "site-role-admin"

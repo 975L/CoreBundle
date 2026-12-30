@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// EasyAdmin's batch modal says every action "cannot be undone": that line only stays for a danger one, the move to the recycle bin being a warning (see EasyAdminActionHelper::trashBatchDelete()). A plain module delegating from the document, as the batch buttons are EasyAdmin's own
+// EasyAdmin's batch "cannot be undone" line stays only for danger actions, recycle bin moves being warnings (see trashBatchDelete())
 document.addEventListener('click', (event) => {
     const action = event.target.closest?.('[data-action-batch]');
     const content = document.querySelector('#batch-action-confirmation-message + p');

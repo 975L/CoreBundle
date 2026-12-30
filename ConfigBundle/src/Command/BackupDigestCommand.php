@@ -21,20 +21,8 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+// E-mails the backup digest from the recorded results, independently of the backup runs so that a silent stop gets noticed
 /**
- * Console command sending the recurring backup digest email.
- *
- * Usage:
- *   php bin/console c975l:config:backup:digest              # last 7 days, mailed to site-backup-mailto
- *   php bin/console c975l:config:backup:digest --days=30    # any other window
- *   php bin/console c975l:config:backup:digest --dry-run    # print it, send nothing
- *
- * Runs no backup of its own: it reads back the HealthCheckResult rows c975l:config:backup leaves behind,
- * which is what lets it be scheduled independently of them. `c975l:config:backup --report` rides on a
- * backup run and only exists if that run reaches its last line, so a dead consumer, a crontab lost on a
- * server move or a fatal mid-dump all send nothing - and a mail that never arrives is not something anyone
- * notices on a site whose dashboard they don't open daily. This one arrives either way, and says so.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */

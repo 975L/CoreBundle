@@ -1,4 +1,4 @@
-{# The sign-in form of a child, shared by the children's own page (child_login.html.twig) and the members' one (components/Security/Login.html.twig), which says so by "from_login" for a refusal to come back to it. "state" is the sign-in just refused, null otherwise #}
+{# Child sign-in form shared by children and members pages ("from_login" returns refusals there); "state" is the refused attempt or null #}
 {% trans_default_domain 'config' %}
 <form method="post" action="{{ localized_path('config_child_login') }}" class="child-login">
     <p class="text">{{ 'text.child_login'|trans }}</p>

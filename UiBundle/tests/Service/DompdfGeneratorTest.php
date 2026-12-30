@@ -17,7 +17,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// The engine this bundle ships, checked on what a caller is promised: bytes that are a PDF, a paper size an object-shaped document can state in millimetres, and a renderer that reaches for nothing outside the site's own files
+// Checks the bundled PDF engine's promise: PDF bytes, a paper size in millimetres, and no reach outside the site's files
 class DompdfGeneratorTest extends TestCase
 {
     public function testItAnswersTheBytesOfARealPdf(): void

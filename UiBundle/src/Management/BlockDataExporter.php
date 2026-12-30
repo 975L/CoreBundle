@@ -20,7 +20,7 @@ use c975L\UiBundle\Service\MediaTranslator;
 use c975L\UiBundle\Storage\PrivateDirectory;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Shared Block/Media serialization for every Sync export carrying a Block collection (Page, Menu) - keeps the recursive container-slot walk in one place instead of duplicated per entity. Mirrors BlockDataImporter on the way back in
+// Shared Block and Media serialization for Page and Menu Sync exports, mirroring BlockDataImporter
 class BlockDataExporter
 {
     public function __construct(
@@ -42,7 +42,7 @@ class BlockDataExporter
         return $data;
     }
 
-    // A container kind's (eg. flex_columns) slots are themselves full Blocks - own kind/data/medias/slots (see Block::getSlots()) - recursed into here so a block nested in a container isn't silently dropped from the export
+    // Recurses into container slots, full Blocks, so nested ones aren't dropped from the export
     private function exportBlockData(Block $block, array &$files): array
     {
         $medias = [];
@@ -71,7 +71,7 @@ class BlockDataExporter
         ], Translation::OWNER_BLOCK, $block->getId());
     }
 
-    // Reads the Media's physical file from disk and registers it for the zip archive (&$files: archive-relative path => disk path), returning the metadata entry with a 'file' reference instead of embedding its bytes - same disk-path convention as PageCrudController::cloneMedia(). Returns null (skipped by the caller) when there is no file or it can't be read, rather than exporting a broken reference. Public: also used directly for a standalone Media not attached to any Block (eg. Page::$ogImage)
+    // Registers the media file for the zip and returns a 'file' reference, or null if unreadable
     public function exportMedia(Media $media, array &$files): ?array
     {
         $filename = $media->getFilename();
@@ -142,7 +142,7 @@ class BlockDataExporter
         return $data;
     }
 
-    // Adds what a row says in the site's other languages (locale => field => value), carried in the archive since translations name their owner by an id the importing side will not share. Left out when there are none, the shape of a single-language site's archive unchanged. Public: also used for the entity owning the Blocks (eg. a Page's title)
+    // Exports translations by locale and field, as the importing side has other ids; omitted when none
     public function withTranslations(array $data, string $ownerType, ?int $ownerId): array
     {
         $translations = null === $ownerId || null === $this->translationRepository ? [] : $this->translationRepository->findByOwner($ownerType, $ownerId);

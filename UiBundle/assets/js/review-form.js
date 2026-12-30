@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Brings the review form under the thing it is about, the first time the fold is opened. Fetched and not printed with the page: the form carries a csrf token, and the token carries a Set-Cookie no reader of the page should be served (see ReviewController)
+// Fetches the review form on first unfold rather than printing it, as its csrf token carries a Set-Cookie (see ReviewController)
 export default class extends Controller {
     static targets = ["link", "panel"];
 

@@ -79,7 +79,7 @@ class BackupOffsiteCommandTest extends TestCase
         );
     }
 
-    // Records what rclone would have been asked instead of asking it: what is under test is the arguments this command builds, and a host that happens to have a real rclone would otherwise try to reach a Storage Box
+    // Records rclone calls instead of running it, to test the built arguments without reaching a real Storage Box
     private function createRecordingSynchronizer(
         ConfigServiceInterface $configService,
         ParameterBagInterface $parameterBag,

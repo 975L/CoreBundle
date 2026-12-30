@@ -27,7 +27,7 @@ class BlockCacheClearerTest extends TestCase
         new BlockCacheClearer(new BlockCacheInvalidator($cache, new CacheInvalidatorRegistry()))->clear('/var/cache/prod');
     }
 
-    // The whole point is that cache:clear picks it up on its own - FrameworkBundle autoconfigures this interface into the "kernel.cache_clearer" tag, so dropping it would silently stop deployments from invalidating anything, with nothing failing anywhere
+    // FrameworkBundle tags this interface "kernel.cache_clearer", so dropping it would silently stop deployments invalidating
     public function testItIsACacheClearerSoDeploymentsPickItUpWithoutATagOfItsOwn(): void
     {
         $this->assertInstanceOf(CacheClearerInterface::class, new BlockCacheClearer(new BlockCacheInvalidator($this->createStub(TagAwareCacheInterface::class), new CacheInvalidatorRegistry())));

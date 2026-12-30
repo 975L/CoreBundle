@@ -270,7 +270,7 @@ class SiteGraphicCrudControllerTest extends TestCase
 
     // --- missingRoles -------------------------------------------------------------------------------------
 
-    // Nothing uploaded yet: every singleton graphic gets its button, error-image being repeatable and never "missing". The two watermark signatures are in there like the rest - a plain "create" shortcut, not a warning, and the dashboard alert keeps its own shorter list (see SiteGraphicAlertProvider) so an unsigned site is never nagged about them
+    // Every singleton graphic not yet uploaded gets its button, watermark signatures included; the dashboard alert keeps a shorter list
     public function testMissingRolesListsEverySingletonGraphicNotUploadedYet(): void
     {
         $missing = $this->missingRoles($this->createController());

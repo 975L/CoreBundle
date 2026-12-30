@@ -14,7 +14,7 @@ use c975L\UiBundle\Listener\RatingCacheListener;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-// Dependency-free on purpose, same reading as CollectionExtension: the aggregate query behind RatingRuntime is only built the first time a template actually asks for a rating, not on every request that merely boots Twig
+// Dependency-free like CollectionExtension: the RatingRuntime aggregate query is built only when a template first asks for a rating
 class RatingExtension extends AbstractExtension
 {
     #[\Override]

@@ -13,14 +13,14 @@ namespace c975L\UiBundle\Form\Util;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormInterface;
 
-// Symfony's by_reference:false adder/remover collection diffing is unreliable once nested dynamic sub-forms are involved (see BlockType/PageCrudController PRE_SUBMIT listeners): it can fail to detect that an item was removed when other items remain. This reconciles a Doctrine collection against a submitted collection-of-arrays form field by ID instead, removing whatever is no longer present.
+// Reconciles a Doctrine collection with submitted arrays by ID, as by_reference:false diffing misses removals when nested
 final class CollectionReconciler
 {
     public function __construct()
     {
     }
 
-    // Unmapped "id" hidden field carrying a collection entry's own id, read back by pruneRemoved()/dropOrphaned() above to reconcile submitted entries against existing rows - shared by every entry FormType of a sortable collection (BlockType, FormFieldType, EmailBlockType). Must be added here, during PRE_SET_DATA, with "data" set directly: setting it via setData() after a static add() gets overwritten by the default mapper for unmapped fields, which falls back to the field's original (empty) "data" option.
+    // Unmapped entry "id" for sortable collections, "data" set in add() during PRE_SET_DATA since setData() gets overwritten
     public static function addIdField(FormInterface $form, ?int $id): void
     {
         $form->add('id', HiddenType::class, [
@@ -41,7 +41,7 @@ final class CollectionReconciler
         }
     }
 
-    // Puts back, under the key its form child already carries, every existing entry $keep protects that a submission left out: a removal is only a missing row, so the server is the one place that can refuse it
+    // Restores protected entries a submission left out, as only the server can refuse a removal
     public static function restoreKept(FormInterface $collection, array $submittedEntries, callable $keep): array
     {
         $submittedIds = self::extractIds($submittedEntries);
@@ -75,7 +75,7 @@ final class CollectionReconciler
         return $data;
     }
 
-    // Drops submitted entries that neither match a surviving item by ID nor look like a genuine new entry (per $isNewEntry) - call after pruneRemoved(), passing the now-pruned collection. Guards against a malformed/partial submission for a just-deleted entry (see BlockType for the concrete case): left in the submitted array, CollectionType's own diffing (allow_add) would treat it as a new item and bind it to null data instead of dropping it.
+    // Drops entries neither matching an ID nor really new, else CollectionType binds them to null; call after pruneRemoved()
     public static function dropOrphaned(array $submittedEntries, iterable $survivors, callable $isNewEntry): array
     {
         $survivingIds = [];

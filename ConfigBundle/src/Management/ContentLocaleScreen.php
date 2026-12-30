@@ -21,7 +21,7 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
-// The plumbing behind "the same edit screen, opened on another language" - the query parameter it is asked by, the tabs that switch between them, the action that opens the first one, the hand-over of what was typed to whatever stores it - held here rather than in each CRUD controller: a product, a category, a campaign and a page all open their language screen the same way, and only what is written on it differs (see SiteBundle's PageCrudController, the original of all of it)
+// Shared language-screen plumbing for CRUD controllers, only the written content differing
 class ContentLocaleScreen
 {
     // What the language a screen is opened on is asked by - a word rather than a code ("?contenu=en"), the back office being read by whoever writes the site
@@ -35,7 +35,7 @@ class ContentLocaleScreen
     ) {
     }
 
-    // The language a row is being written in, when it is not the one the site was written in: read from the url the language tabs link to, and only ever one the site declares - anything else opens the screen the row itself is written on
+    // Editing language from the url, only a declared one, else the row's own screen
     /** @param list<string> $translatableLocales */
     public function locale(array $translatableLocales): ?string
     {
@@ -50,7 +50,7 @@ class ContentLocaleScreen
         return $locale;
     }
 
-    // Hands what a language screen wrote over on POST_SUBMIT, so it is written on the flush that saves the row and never before it, a refused submission writing nothing (see UiBundle's ContentTranslator::stage). The fields are all unmapped: mapped back, they would overwrite the text the site itself was written in
+    // Stages unmapped translation fields on POST_SUBMIT, so refused submits write nothing
     /**
      * @param list<string>                                 $fields the translatable field names, as the form names them
      * @param callable(object, array<string, mixed>): void $stage  what the owning bundle's own translator does with them
@@ -101,8 +101,7 @@ class ContentLocaleScreen
         $responseParameters->set('content_urls', $urls);
     }
 
-    // The action opening the first language screen, shown only where the site declares more than one - on a single-language site there is nothing to open
-    // The label is taken as EasyAdmin itself takes one: a plain string, something that prints as one, or a message waiting to be translated - which is what t() hands a CRUD controller, and what every caller here passes
+    // Action opening the first language screen, only with several languages, label plain, stringable or translatable
     /** @param list<string> $translatableLocales */
     public function action(string $name, string | \Stringable | TranslatableInterface $label, string $icon, array $translatableLocales): Action
     {

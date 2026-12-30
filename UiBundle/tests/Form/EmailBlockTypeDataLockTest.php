@@ -18,14 +18,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\Forms;
 use Symfony\Component\Validator\Validation;
 
-/**
- * The other half of "a data block moves but is never deleted".
- *
- * EmailTemplateCrudController puts back a data block a submission dropped, but that guard only recognises a block by
- * the kind it is: retype a "slot" into a "text" and there is nothing left for it to protect - the order's lines are
- * gone and the block is still there, so nothing looks wrong. The kind and the slot name are locked here for that
- * reason, and locked on the saved block itself rather than in the page.
- */
+// Retyping a data block would evade EmailTemplateCrudController's put-back guard and lose order lines, so kind and slot name are locked on save
 class EmailBlockTypeDataLockTest extends TestCase
 {
     // What actually matters, the disabling below being only the mechanism: a submission naming another kind changes nothing

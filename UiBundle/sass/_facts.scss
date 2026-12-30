@@ -1,6 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* FACTS */
 
-// The label/value list of the Facts component, read as the fields of Contact:Details are: auto-fit, so the same markup is a row on a full-width slot and a single column on a phone. --facts-col-min is read rather than declared, so a site setting it in :root is what applies
+// Facts component list, auto-fit like Contact:Details, with --facts-col-min read so a site can set it in :root
 .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--facts-col-min, 210px)), 1fr));

@@ -5,7 +5,6 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-/* The silhouettes on their own, for a page that draws block kinds outside the back-office - a site's public block showcase listing what each bundle offers. The back-office gets the same rules through sass/management.scss, which pulls the partial in rather than loading a second sheet. */
 /*
  * (c) 2026: 975L <contact@975l.com>
  * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
@@ -13,12 +12,6 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-/* THE SILHOUETTES OF THIS BUNDLE'S BLOCK KINDS, and the frame and five parts every bundle draws its own with.
-   Kept apart from the picker's own chrome (sass/management/_block-picker.scss, back-office only) because two
-   very different pages need them: the kind picker of the back-office, and the public block showcase of a site
-   listing what a bundle offers. Compiled on its own to public/css/block-thumbs.min.css for the second, and
-   pulled into the management sheet for the first. */
-/* THE SILHOUETTE - five parts, always the same markup, arranged per kind by the rules below. Drawn rather than photographed on purpose: a capture of the real block goes stale the day a template or the theme moves, and weighs its megabytes in the bundle */
 .ui-block-thumb {
   position: relative;
   display: flex;
@@ -33,8 +26,6 @@
   border-radius: 0.25rem;
 }
 
-/* Every part is drawn in the tile's own text colour rather than in a grey of its own: at this size a silhouette only reads if it carries real contrast, and currentcolor is the one value that holds it on the light back-office and on the dark one alike.
-   Written on the four classes and never on the "b" element they happen to be: an element selector inside the frame would score higher than the single class of every rule below it, and would then win the display, the flex and the opacity those rules exist to set - which is how the media part stayed visible on kinds that hide it, and stayed a thin strip on the grids that grow it. */
 .ui-block-thumb__media,
 .ui-block-thumb__title,
 .ui-block-thumb__line,
@@ -75,13 +66,11 @@
   opacity: 1;
 }
 
-/* By default a kind reads as text: a title and two lines. Every kind below draws its own shape from there - one rule each, read off what the block actually renders, so two blocks that lay out differently never share a silhouette. A kind with no rule at all - one shipped by a bundle that has not drawn its own yet - keeps this default rather than an empty frame. */
 .ui-block-thumb__media,
 .ui-block-thumb__action {
   display: none;
 }
 
-/* Where a block writes its text over its own picture, the media is taken out of the flow (position: absolute) and the parts that follow are lifted back above it with position: relative - the frame itself is the positioning context (see .ui-block-thumb above) */
 /* SECTIONS DE PAGE */
 /* Hero: a full-bleed picture with the badge, the title, the subtitle and the buttons written over it */
 .ui-block-thumb--hero {
@@ -450,7 +439,6 @@
   width: auto;
 }
 
-/* Une colonne, celle qu'une section en tient plusieurs */
 .ui-block-thumb--flex_column {
   align-items: center;
   justify-content: center;

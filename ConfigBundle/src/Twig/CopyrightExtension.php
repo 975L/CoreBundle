@@ -22,14 +22,14 @@ class CopyrightExtension
     ) {
     }
 
-    // "© firstYear - currentYear" (or just "© currentYear" if the site went online this year, or site-first-online-date isn't set), optionally suffixed with a locale-punctuated " : siteName"/": siteName" - was duplicated between layout.html.twig and emails/fullLayout.html.twig (using French/Spanish's own space-before-colon and English's own no-space convention respectively), now shared so a "Copyright"-page menu_link (see MenuExtension::isCopyrightPage()) can also reuse it as a live-computed link label
+    // "© firstYear - currentYear", optionally followed by the site name with the locale's punctuation, shared by layouts, e-mails and menu links
     #[AsTwigFunction('site_copyright')]
     public function getCopyright(bool $withSiteName = true): string
     {
         $firstOnlineDate = $this->configService->get('site-first-online-date');
         $currentYear = date('Y');
 
-        // A free-text config: a date strtotime() cannot read (the French "15/03/2015" shape, a typo) comes back as false, which date() would take for the epoch and render as "© 1970 - ..." on every page of the site - such a value is treated as no date at all
+        // A free-text date strtotime() can't read counts as no date, else date() would render the epoch "© 1970" on every page
         $firstTimestamp = $firstOnlineDate ? strtotime((string) $firstOnlineDate) : false;
         $firstYear = false !== $firstTimestamp ? date('Y', $firstTimestamp) : null;
 

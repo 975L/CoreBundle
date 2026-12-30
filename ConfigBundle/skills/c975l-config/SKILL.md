@@ -141,6 +141,7 @@ From the command line:
 ```bash
 php bin/console c975l:config:get site-name
 php bin/console c975l:config:set user-creation-notification false
+php bin/console c975l:config:set site-backup-db-password   # value left out: asked hidden, never in the shell history
 ```
 
 ## The languages a site offers

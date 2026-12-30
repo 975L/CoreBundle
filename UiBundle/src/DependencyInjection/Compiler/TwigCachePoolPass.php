@@ -13,7 +13,7 @@ namespace c975L\UiBundle\DependencyInjection\Compiler;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
-// Twig's {% cache %} writes into a "twig.cache" pool of its own (twig/extra-bundle), where every c975L bundle empties its tags in "cache.app.taggable": a fragment tagged "shop_products" would never hear a product saved. Pointed at the same pool, one invalidation reaches the blocks and the fragments alike
+// Points {% cache %} at "cache.app.taggable", else one tag invalidation wouldn't reach Twig fragments
 class TwigCachePoolPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void

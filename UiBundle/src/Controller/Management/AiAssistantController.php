@@ -135,7 +135,7 @@ class AiAssistantController extends AbstractController
             return new JsonResponse(['error' => 'empty_text'], 400);
         }
 
-        // A target language turns the same request into a translation - same key, same budget, only the prompt differs - and is checked against what the site declares, a request parameter being written by whoever wants
+        // A target language turns the request into a translation, checked against declared languages as the parameter is untrusted
         $locale = (string) $request->request->get('locale', '');
         if ('' !== $locale) {
             if (!\in_array($locale, $this->contentTranslator->getTranslatableLocales(), true)) {

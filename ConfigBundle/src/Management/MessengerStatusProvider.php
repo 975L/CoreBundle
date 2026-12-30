@@ -14,17 +14,10 @@ use Symfony\Component\Messenger\Transport\Receiver\MessageCountAwareInterface;
 use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
-// How much this site has left waiting in its queues, and how much it has given up on. The one state of a site that nothing else reports: a stopped worker raises no error, turns no health check red and answers every page normally - mails, scheduled commands and queued jobs simply stop coming out, and the queue they pile up in is the only place that says so.
-//
-// Two readings rather than one, because they fail in opposite ways: a message in the failure transport has exhausted its retries and waits to be replayed by hand, while messages piling up in an ordinary transport have never been tried at all. A site with a dead worker shows zero failures, which is exactly what makes the failure count alone misleading.
-//
-// Counts only, never a message: what is queued is the site's business, and a payload travels.
+// Counts waiting and failed queue messages, the only sign of a stopped worker, never exposing payloads
 class MessengerStatusProvider implements StatusProviderInterface
 {
-    /**
-     * Both nullable: a site can run without Messenger at all, and one running it without a failure transport
-     * has no such alias - neither is a reason to fail the whole report (see the "@?" in services.yaml).
-     */
+    // Both nullable: a site can run without Messenger at all, and one running it without a failure transport has no such alias - neither is a reason to fail the whole report (see the "@?" in services.yaml).
     public function __construct(
         private readonly ?ServiceProviderInterface $receiverLocator = null,
         private readonly ?ReceiverInterface $failureReceiver = null,
@@ -36,14 +29,8 @@ class MessengerStatusProvider implements StatusProviderInterface
         return 'messenger';
     }
 
-    /**
-     * One count per countable transport, plus the name of the one messages go to when they have failed for good.
-     *
-     * Transports that cannot count themselves (the scheduler's, chiefly) are left out rather than reported as
-     * zero: "nothing waiting" and "no way to tell" are the two answers this whole section exists to separate.
-     *
-     * @return array<string, mixed>
-     */
+    // Counts per countable transport and the failure transport name, uncountable ones left out rather than zero
+    /** @return array<string, mixed> */
     public function getStatusData(): array
     {
         if (null === $this->receiverLocator) {
@@ -53,7 +40,7 @@ class MessengerStatusProvider implements StatusProviderInterface
         $counts = [];
         $failureTransport = null;
 
-        // The locator holds each transport twice, under its service id and under its short name (see MessengerPass), the short name second. Keying by object rather than by name is what collapses the pair, and keeps the short name - the one a maintainer types after "messenger:consume"
+        // Keys by object since each transport is listed under service id and short name, keeping the short name
         foreach (array_keys($this->receiverLocator->getProvidedServices()) as $name) {
             try {
                 $receiver = $this->receiverLocator->get($name);

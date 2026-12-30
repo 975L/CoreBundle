@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Service;
 
 use c975L\UiBundle\Contract\BundleScriptAdminProviderInterface;
 
-// ConfigBundle's first admin-only JS (the onboarding tour, see assets/js/onboarding-tour.js) - tagged 'ui.admin_script' in services.yaml, picked up the same way UiBundle/SiteBundle already register their own
+// ConfigBundle's first admin-only JS (onboarding tour), tagged 'ui.admin_script' like UiBundle and SiteBundle's
 class ScriptProvider implements BundleScriptAdminProviderInterface
 {
     public function getAdminScripts(): array

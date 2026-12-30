@@ -16,8 +16,7 @@ use c975L\UiBundle\Repository\ReviewRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One written review, whether a visitor left it here or a platform was asked for it (see c975L\SocialBundle\Contract\ReviewsSourceInterface). The two used to be different things in different bundles and shared ten columns out of eleven; what actually separates them is $source, and what a page displays is the same card either way
-// Lives next to Rating rather than with it: a rating is one anonymous click, revocable and never moderated, where a review carries a name, a text and a decision to publish. Same owner vocabulary though (see $ownerType), so a book gathers both without mapping either
+// A written review, local or imported ($source), apart from the anonymous Rating but sharing its owner vocabulary
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
 #[ORM\Table(name: 'site_review')]
 #[ORM\UniqueConstraint(name: 'uniq_review_source_external', columns: ['source', 'external_id'])]
@@ -30,7 +29,7 @@ class Review implements \Stringable
     // What $source holds for a review written here, and the one value no ReviewsSourceInterface may declare: a sync matches on $source, so the rows this site owns are the rows no sync can reach
     public const string SOURCE_SITE = 'site';
 
-    // Five, whatever the site's ui-rating-scale says: a review is scored out of five here as it is on the platforms it is imported from, and the two would otherwise be shown side by side on scales nothing records. The ratings are the other thing, and follow the site's setting (see RatingService)
+    // Scored out of five whatever "ui-rating-scale" says, to match imported platform reviews shown side by side
     public const int SCALE = 5;
 
     #[ORM\Id]
@@ -43,12 +42,12 @@ class Review implements \Stringable
     #[Assert\Length(max: 50)]
     private string $source = self::SOURCE_SITE;
 
-    // The source's own identifier, what makes a re-sync update rather than duplicate. Null for a review written here, which nothing external names - the unique index above tolerates as many of those as the site collects, a null never colliding with a null
+    // The source's identifier so a re-sync updates, null for local reviews, which the unique index tolerates
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $externalId = null;
 
-    // What the review is about, in the vocabulary Rating already uses ("book", "gallery_media"...), so the same word answers for the score and for the text. Null when the review is about the site itself rather than about one of the things it lists, which is what a Google Business Profile review is
+    // What is reviewed, in Rating's vocabulary ("book"...), null for a review of the site itself (Google Business Profile)
     #[ORM\Column(length: 50, nullable: true)]
     #[Assert\Length(max: 50)]
     private ?string $ownerType = null;
@@ -64,7 +63,7 @@ class Review implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $authorName = null;
 
-    // Only ever filled for a review written here, and never displayed: it is how the site answers the person who wrote it, and how their score is kept apart from anyone else's (see ReviewService::voterFor())
+    // Set only for local reviews and never displayed, used to answer the author and keep their score apart
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $authorEmail = null;
@@ -96,7 +95,7 @@ class Review implements \Stringable
     #[Assert\Length(max: 512)]
     private ?string $sourceUrl = null;
 
-    // Whether the review is tied to a real transaction or account; displayed as such, L111-7-2 requiring the site to say which reviews are verified. False by default for a review written here, where nothing proves the person ever read the book
+    // Verified by a real transaction or account, shown as L111-7-2 requires; false by default for local reviews
     #[ORM\Column(options: ['default' => true])]
     private bool $verified = true;
 

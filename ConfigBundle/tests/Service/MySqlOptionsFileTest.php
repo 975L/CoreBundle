@@ -29,6 +29,29 @@ class MySqlOptionsFileTest extends TestCase
         );
     }
 
+    // A line break would let a value write an option of its own
+    public function testAValueHoldingALineBreakIsRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        MySqlOptionsFile::content("db.example.test\"\nplugin-dir=/tmp", 'site', self::PASSWORD);
+    }
+
+    // A refused credential stops before any file is created
+    public function testARefusedCredentialLeavesNoFileBehind(): void
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn("site\nplugin-dir=/tmp");
+        $prefix = 'refused_' . bin2hex(random_bytes(4)) . '_';
+
+        try {
+            MySqlOptionsFile::write($configService, $prefix);
+            $this->fail('The credential should have been refused.');
+        } catch (\InvalidArgumentException) {
+            $this->assertSame([], glob(sys_get_temp_dir() . '/' . $prefix . '*'));
+        }
+    }
+
     // The client's own parser reads the password back exactly as stored, the only proof that counts
     public function testTheClientReadsThePasswordBackUnchanged(): void
     {

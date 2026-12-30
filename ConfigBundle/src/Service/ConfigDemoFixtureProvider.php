@@ -14,17 +14,7 @@ use c975L\ConfigBundle\Entity\NotFound;
 use c975L\ConfigBundle\Entity\Redirect;
 use c975L\UiBundle\Contract\DemoFixtureProviderInterface;
 
-/**
- * The addresses a demo site is asked for and does not serve, and the one it has been taught to answer for.
- *
- * These are not content: they are what arrives from outside, the only rows of this bundle a demo cannot generate
- * for itself - a 404 is recorded when someone asks for a page, and a demo nobody has browsed has never been asked
- * for one. Everything else this bundle lists is written by a command a real deployment already runs, and is left
- * to it: the url descriptions by "c975l:url-metadata:sync", the health check by "c975l:health-check:run".
- *
- * The three are the three cases the screen exists to tell apart: an address a search engine still holds, one a
- * visitor mistyped, and one the site itself links to - the last being the one worth fixing today.
- */
+// Demo 404 rows, the only ones a demo cannot generate itself: an indexed address, a mistyped one and one the site links to
 class ConfigDemoFixtureProvider implements DemoFixtureProviderInterface
 {
     // Written down rather than taken from the clock: a demo is reloaded often, and "first seen four days ago" would say something else in every take of the same recorded sequence

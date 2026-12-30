@@ -22,12 +22,12 @@ use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Service\Attribute\Required;
 
-// Calls an LLM with the site's own key, for every feature billed to it: the rephrase and the site search differ by their config prefix and their prompts alone. The API is a connector (see AiProviderInterface), the one "<prefix>-provider" names. Nothing is defaulted in code: an empty entry keeps the feature off rather than calling an address or a model nobody chose
+// Calls the LLM of "<prefix>-provider" with the site's key; no defaults, an empty entry disables the feature
 abstract class AbstractAiProviderClient
 {
     use ConfigChosenProviderTrait;
 
-    // The providers shipped, built on the client given, so a feature constructed by hand (a subclass passing four arguments, a test) calls them all the same; the container then hands every tagged one through setProviders()
+    // Shipped providers built on the given client for hand-built instances, the container passing tagged ones via setProviders()
     public function __construct(
         HttpClientInterface $httpClient,
         private readonly ConfigServiceInterface $configService,
@@ -59,7 +59,7 @@ abstract class AbstractAiProviderClient
         );
     }
 
-    // The one place a provider is called. Null when disabled or on failure, which is logged and recorded so AiAlertProvider can raise it. $images are data URIs ("data:image/jpeg;base64,...") read along with the prompt, for a model that sees - protected like the rest, so only a feature written for it ever sends one
+    // The single provider call, null when disabled or failing (recorded for AiAlertProvider); $images are data URIs
     /** @param list<string> $images */
     protected function send(string $prompt, ?string $system = null, int $maxTokens = 2048, array $images = []): ?string
     {

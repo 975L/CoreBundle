@@ -20,8 +20,7 @@ class DeploymentClient
     ) {
     }
 
-    // max_redirects: 0, so the redirect itself is the answer rather than the https page already known to work
-    // @return array{statusCode: int, location: ?string}
+    // max_redirects: 0, so the redirect itself is the answer, not the https page already known to work @return array{statusCode: int, location: ?string}
     public function fetchWithoutRedirect(string $url): array
     {
         $response = $this->httpClient->request('GET', $url, ['timeout' => 15, 'max_redirects' => 0, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);
@@ -30,8 +29,7 @@ class DeploymentClient
         return ['statusCode' => $response->getStatusCode(), 'location' => $response->getHeaders(false)['location'][0] ?? null];
     }
 
-    // A GET, not a HEAD: the body is needed to tell the site's error page from the framework's default
-    // @return array{statusCode: int, content: string}
+    // A GET, not a HEAD: the body is needed to tell the site's error page from the framework's default @return array{statusCode: int, content: string}
     public function fetch(string $url): array
     {
         $response = $this->httpClient->request('GET', $url, ['timeout' => 15, 'headers' => ['User-Agent' => HealthCheck::USER_AGENT]]);

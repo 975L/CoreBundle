@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/edit-pencils.js over the neutral marks a cached fragment carries: what blockEditOverlay reads is the url this controller writes, and a mark it misreads is a pencil opening another entity's form
+// edit-pencils.js writes the url blockEditOverlay reads; a misread mark opens another entity's form
 #[Group('browser')]
 class EditPencilsBehaviourTest extends JsCase
 {

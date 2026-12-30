@@ -23,7 +23,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 
-// Actually renders the score field rather than reading the template as text: the stars are filled by sibling rules over the reversed markup, so the order the radios come out in - and the empty choice staying out of that run - is the whole thing that makes the widget work
+// Renders the score field: stars fill via sibling rules over reversed markup, so radio order and the empty choice staying out matter
 class ReviewRatingWidgetRenderTest extends FormIntegrationTestCase
 {
     private function renderWidget(): string

@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 
 class ReportPolicyTest extends TestCase
 {
-    // A policy over the site switch, the settings rows of the kind "page", a registry knowing "page", open by default, and "catalog", closed by default and the report form as given (an enabled one by default)
+    // Policy over site switch, "page" settings rows and registry: "page" open, "catalog" closed, report form as given (enabled by default)
     private function policy(bool $site, array $states = [], ?ReportSettingRepository $repository = null, Form | false | null $form = false, ?FormRepository $formRepository = null): ReportPolicy
     {
         $configService = $this->createStub(ConfigServiceInterface::class);

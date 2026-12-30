@@ -6,8 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// The grip every sortable of the back-office marks its drag handle with - shared by ea-sortable.js (collection rows) and ea-index-sort.js (index rows) rather than declared twice, the two handles being the same affordance.
-// No width/height here, deliberately - EasyAdmin's own icons (e.g. the delete button's) don't set them either, relying entirely on its global ".icon svg" CSS to size every icon consistently. Hard-coding a size here would make this one the odd one out instead of matching the others.
+// Drag grip shared by ea-sortable.js and ea-index-sort.js; no size set, so EasyAdmin's ".icon svg" CSS sizes it like other icons
 export const MOVE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
     + 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
     + '<polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/>'

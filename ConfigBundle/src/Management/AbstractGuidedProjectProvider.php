@@ -16,7 +16,7 @@ abstract class AbstractGuidedProjectProvider implements GuidedProjectProviderInt
     // The domain the keys are read in, the narrations being read in the same one suffixed with "_narration"
     protected const string TRANSLATION_DOMAIN = 'config';
 
-    // "key" names a step after its project: "open" of "ui_media" reads "label.guided_step_ui_media_open". Whatever else the step sets is kept as is and wins over the derived keys, null dropping one: a step with nothing to describe says "'description' => null"
+    // "key" derives step labels from project and step, other values winning and null dropping one
     /**
      * @param string|list<string>|null                       $role
      * @param list<array{key: string, ...<string, ?string>}> $steps

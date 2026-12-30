@@ -17,7 +17,7 @@ use c975L\UiBundle\Entity\Media;
 // Where this bundle's uploads land, as UiMediaNamer writes them. A path that isn't on disk is skipped, so an install using none of these declares nothing extra and reports nothing missing
 class UiBackupPathProvider implements BackupPathProviderInterface
 {
-    // A role with no fixed icon spec keeps whatever it was uploaded as: raster is converted to webp by the namer, and anything else (an SVG logo) keeps its own extension. Both are declared, the one that isn't on disk being skipped
+    // Roles without icon spec may be webp or keep their extension (SVG logo), so both are declared and missing ones skipped
     private const array FREE_EXTENSIONS = ['webp', 'svg'];
 
     public function getBackupPaths(): array
@@ -31,8 +31,7 @@ class UiBackupPathProvider implements BackupPathProviderInterface
             new BackupPath('public/medias/fonts', BackupPath::MODE_MIRROR),
         ];
 
-        // The site-wide singleton graphics, which UiMediaNamer deliberately writes at the root of public/ under the role's own name rather than under medias/ - so no folder declaration reaches them, and a backup that only looked at medias/ silently left a site with no favicon and no logo to be restored from. Archived rather than mirrored: a handful of small files, worth a history, and cheap to carry on every run.
-        // Read off the roles themselves so a role added later (the watermarks were, and went unbacked) is covered
+        // Declares singleton graphics at public/ root for backup, read off the roles so none is left out again
         foreach (Media::getSingletonRoles() as $role) {
             $spec = Media::getFixedIconSpecs()[$role] ?? null;
             $extensions = null !== $spec ? [$spec['format']] : self::FREE_EXTENSIONS;

@@ -43,7 +43,7 @@ class UrlMetadataSyncCommand extends Command
             $io->listing($result['created']);
         }
 
-        // Never deleted here: the sentence written for an url is work, and an url can leave a listing for one release and come back. Named so it can be removed from the screen, by whoever knows whether it is gone for good
+        // Never deletes url sentences, which are work and may return, naming them for removal from the screen
         if ([] !== $result['orphaned']) {
             $io->warning(sprintf('%d described urls are no longer declared by any bundle - remove them by hand if they are gone for good:', count($result['orphaned'])));
             $io->listing($result['orphaned']);

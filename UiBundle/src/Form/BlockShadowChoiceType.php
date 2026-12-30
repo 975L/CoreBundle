@@ -14,8 +14,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// How far a block is lifted off the page, on the same three fixed steps BlockRadiusChoiceType offers and for the same reasons - each one a --block-shadow-* token a site retunes from its own theme.css.
-// What "theme" means is the kind's own business, not this list's: a card carries no shadow at all until one is picked here, where a flip card has always been shadowed and this retunes the shadow it already had (see sass/_cards.scss and sass/_flip-card.scss)
+// Three --block-shadow-* steps; "theme" depends on the kind, a card having no shadow until picked, a flip card always one
 class BlockShadowChoiceType extends AbstractType
 {
     public const CHOICES = [

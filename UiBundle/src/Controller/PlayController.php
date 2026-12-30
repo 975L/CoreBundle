@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
-// One more time a page of this site played something - a story heard on the listening page. Counted in the total whoever listened, and under its holder when there is one: the account, or the token a browser already holds for its favorites. None is made up for it, a listener being no one who asked to be remembered. Only on a ticket the page took when it started playing, for enough of it to have gone by on the server's clock (see PlayTicket)
+// Counts a play under the account or favorites token, only for a PlayTicket with enough time elapsed server-side
 class PlayController extends AbstractController
 {
     private const array OWNER_REQUIREMENTS = [

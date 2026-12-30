@@ -94,7 +94,7 @@ class BlockTypeTest extends TestCase
         $this->assertSame(['Navigation' => ['Menu link' => 'menu_link']], $added['kind']['choices']);
     }
 
-    // The choice label a bare <select> shows is the label and the description run together; the visual picker gives them a line each and reads them from these attributes, or it would print the description twice over (see block-picker.js)
+    // The select shows label plus description; the visual picker reads them separately from these attributes to avoid doubling (see block-picker.js)
     public function testEachOptionCarriesItsLabelAndDescriptionApart(): void
     {
         $registry = $this->createStub(BlockRegistry::class);
@@ -198,7 +198,7 @@ class BlockTypeTest extends TestCase
         $this->assertSame($file, $result['medias'][0]['file']['file']);
     }
 
-    // "hero"'s pure-CSS crossfade only has slide rules for up to 6 images (see sass/_page-sections.scss) - this caps the field so an editor can't silently attach a 7th that would collide with an earlier slide
+    // The "hero" CSS crossfade has rules for only 6 images, so the field is capped to avoid a 7th colliding with an earlier slide
     public function testAddMediaSubFormCapsHeroMediaCountWithACountConstraint(): void
     {
         $registry = $this->createStub(BlockRegistry::class);
@@ -225,7 +225,7 @@ class BlockTypeTest extends TestCase
         $this->assertSame([], $added['medias']['constraints']);
     }
 
-    // The "medias" field's help text is whatever BlockRegistry::getMediaHelp() declares for the kind (see BlockRegistryTest for the kind-specific-vs-generic logic itself) - addMediaSubForm() just wires it through
+    // The "medias" help text is what BlockRegistry::getMediaHelp() declares for the kind; addMediaSubForm() just passes it through
     public function testAddMediaSubFormUsesTheRegistrysDeclaredMediaHelpText(): void
     {
         $registry = $this->createStub(BlockRegistry::class);
@@ -588,7 +588,7 @@ class BlockTypeTest extends TestCase
         }
     }
 
-    // The same fields, in the language being written: what a language has to say, or the source text between brackets when it has said nothing yet - both the thing to translate and the mark of a field nobody has
+    // Same fields in the written language, or the source text in brackets if untranslated, as both the text to translate and a missing mark
     public function testTranslationModeOffersTheSourceTextBetweenBracketsUntilSomethingIsWritten(): void
     {
         $block = $this->createBlockWithId(7, ['title' => 'Bonjour', 'content' => 'Bienvenue', 'anchor' => 'hello']);
@@ -649,7 +649,7 @@ class BlockTypeTest extends TestCase
         $this->dispatchTranslationPostSubmit($translator, $block, ['content' => '<div>[</div><p>Bienvenue</p><div>]</div>']);
     }
 
-    // A rich text editor hands back what it was given re-serialised: compared raw, a card nobody touched reads as a rewritten one, and one save with no change at all takes away every translation the block holds
+    // Rich text editors re-serialise content, so a raw comparison would treat untouched cards as rewritten and drop every translation
     public function testACardWhoseTextComesBackReSerialisedKeepsItsTranslations(): void
     {
         $translator = $this->createMock(ContentTranslator::class);
@@ -738,7 +738,7 @@ class BlockTypeTest extends TestCase
             ->invoke($type, $this->createBlockWithId(7, ['cards' => $cards]));
     }
 
-    // Add and Delete would each offer what nothing can carry out: an entry added on a language screen is accepted, then dropped without a word, the sub-form being unmapped and only the entries of the source ever staged
+    // Add and Delete are hidden on language screens, since the sub-form is unmapped and added entries would be silently dropped
     public function testALanguageScreenLocksTheSizeOfItsTranslatableCollections(): void
     {
         $rebuilt = $this->lockedCollectionOptions();
@@ -867,7 +867,7 @@ class BlockTypeTest extends TestCase
         }
     }
 
-    // A collection builds its entries on POST_SET_DATA, and an unmapped sub-form is given its data by the mapper that event follows: pruned any earlier, the entries are rebuilt whole moments later, and every field of every card comes back on submission as one the form never declared
+    // Collections build entries on POST_SET_DATA from mapper data, so pruning earlier would rebuild every card field as an extra one
     public function testALanguageScreenPrunesItsCollectionsOnceTheDataIsSet(): void
     {
         $this->assertArrayHasKey(FormEvents::POST_SET_DATA, $this->listenersFor('es'));
@@ -898,7 +898,7 @@ class BlockTypeTest extends TestCase
         return $listeners;
     }
 
-    // A slot rendered without the language would edit itself mapped, and what an editor writes in another language would land on the text the site was written in - one level down from the block the screen was opened on
+    // A slot rendered without the language would edit mapped data, writing translations over the original text one level down
     public function testTranslationModeTravelsDownIntoASlotsOwnForm(): void
     {
         $added = $this->slotsCollectionOptionsFor('es');
@@ -1049,7 +1049,7 @@ class BlockTypeTest extends TestCase
         return $added['slots'];
     }
 
-    // A media is the same file in every language and its texts are not: the language screen leaves the rows themselves out and offers a sub-form per card instead, holding the title and the text a visitor reads (see MediaTranslationType)
+    // Media files are shared but texts are not, so the language screen offers a sub-form per card with title and text (see MediaTranslationType)
     public function testTranslationModeOffersEachMediasOwnTexts(): void
     {
         $added = $this->mediaTranslationSubFormsFor([
@@ -1128,7 +1128,7 @@ class BlockTypeTest extends TestCase
         $this->assertSame('La boutique de démonstration', new \ReflectionProperty(Media::class, 'label')->getValue($media));
     }
 
-    // A theme that never rendered the sub-forms submits each of their fields as null, which reads exactly like a field an editor emptied on purpose - stored, it would take away on every save what the language screen or the translation pass had written
+    // A theme not rendering sub-forms submits null fields, which would erase translations on every save as if emptied on purpose
     public function testASubmissionThatNeverCarriedTheSubFormsStagesNothing(): void
     {
         $media = $this->createMediaWithId(26, 'La boutique de démonstration', null);
@@ -1173,11 +1173,8 @@ class BlockTypeTest extends TestCase
         return $media;
     }
 
-    /**
-     * Captures what onPreSetData() puts on the form for a block hanging the given medias.
-     *
-     * @param list<Media> $medias
-     */
+    // Captures what onPreSetData() puts on the form for a block hanging the given medias.
+    /** @param list<Media> $medias */
     private function mediaTranslationSubFormsFor(array $medias, ?string $locale = 'es'): array
     {
         $block = $this->createBlockWithId(7, ['title' => 'Bonjour']);
@@ -1215,7 +1212,7 @@ class BlockTypeTest extends TestCase
         return $added;
     }
 
-    // A kind adding a field back in its own PRE_SET_DATA (Collection's "limit") gets it pruned all the same: the mapper gives "data" its data again after the block's PRE_SET_DATA, and the field left there is rendered on a language screen, then refused on submission as an extra one, which rejects the whole page
+    // Fields a kind re-adds in its own PRE_SET_DATA (Collection's "limit") are pruned too, else the language screen rejects the page as extra fields
     public function testAFieldAKindAddsWhenGivenItsDataIsPrunedAllTheSame(): void
     {
         $kindType = new class extends AbstractType {

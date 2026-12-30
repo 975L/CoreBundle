@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Event;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-// Dispatched once an administrator lets an account in, on a site whose registrations are approved one by one (AccountApprover) - for an app tying the new member to what is theirs. #[Exclude] because services.yaml registers all of src/ as services, and an event carrying a user can't be autowired
+// Fired when an admin approves an account, so apps can tie in the new member
 #[Exclude]
 class UserApprovedEvent
 {

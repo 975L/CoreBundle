@@ -33,7 +33,7 @@ class Config
     public const TYPE_DATE = 'date';
     public const TYPE_JSON = 'json';
     public const TYPE_FONT = 'font';
-    // A value read back against a fixed list (a theme mode, a watermark corner, an AI provider...): whoever reads it falls back silently on anything off that list, so the admin picks from the list instead of typing it - see the "choices" key of the configs.json entry declaring it
+    // Values checked against a fixed list are picked via "choices", since readers silently ignore anything else
     public const TYPE_CHOICE = 'choice';
 
     // Always offered alongside the custom fonts, and never needing a fallback suffix of its own
@@ -70,7 +70,7 @@ class Config
     // The drawer the health check's own settings sit in, wherever they are declared from - SiteBundle files its PageSpeed key here
     public const GROUP_HEALTH_CHECK = 'health_check';
 
-    // The drawers ConfigBundle itself labels, and nothing more: a bundle either files its entry under one of them - because that is where the editor goes looking, which is what makes "legal", "shop", "security" and "email" shared - or names a drawer of its own and ships "label.group_<slug>" in the "config" domain, as BookBundle and GalleryBundle do (see ECOSYSTEM.md §15)
+    // Only ConfigBundle's own drawers labelled, bundles reusing them or shipping "label.group_<slug>"
     public const GROUPS = [
         self::GROUP_SYSTEM,
         self::GROUP_GENERAL,
@@ -105,7 +105,7 @@ class Config
     #[ORM\Column]
     private ?int $id = null;
 
-    // Defaulted rather than left uninitialized: the label is read back to be displayed (see ConfigLabelResolver), and a config built in code without one would otherwise fatal on access instead of simply having nothing to show - NotBlank still rejects an empty one on the paths that create configs for real
+    // Defaulted so a config built in code cannot fatal on access, NotBlank still rejecting empty ones
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 100)]
@@ -137,8 +137,7 @@ class Config
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $choices = null;
 
-    // Column name is backtick-quoted because `group` is a reserved SQL keyword (MySQL/MariaDB): without this, Doctrine emits unquoted `group` in generated SQL and every UPDATE/INSERT fails with a syntax error
-    // Deliberately unconstrained: a bundle names its own drawer and ships the label that goes with it (see GROUPS). The Assert\Choice this used to carry made every entry of BookBundle and GalleryBundle unsavable from the back office, the two having named theirs years after the list was written
+    // `group` is backticked as reserved SQL, and no Choice constraint since bundles name their own drawers
     #[ORM\Column(name: '`group`', length: 20, nullable: true)]
     #[Assert\Length(max: 20)]
     private ?string $group = null;
@@ -157,7 +156,7 @@ class Config
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $modification = null;
 
-    // "SET NULL" and not the default: this only records who last changed the entry, and a setting outlives whoever set it - left restricting, an account that ever touched one config entry could no longer be deleted at all
+    // "SET NULL" since a setting outlives its last editor, whose account could otherwise not be deleted
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?UserInterface $user = null;
@@ -351,7 +350,7 @@ class Config
         }
     }
 
-    // Validates that a "choice" kind config holds one of its declared values: everything reading such an entry falls back on a default for anything else (an unknown theme-mode reads as "auto", an unknown watermark corner as bottom-right, an unknown AI provider stops answering), so a typo is invisible until someone wonders why the setting does nothing
+    // Validates "choice" values, since readers silently fall back to a default on a typo
     #[Assert\Callback]
     public function validateChoiceValue(ExecutionContextInterface $context): void
     {
@@ -372,7 +371,7 @@ class Config
         }
     }
 
-    // A setting named as holding an address, whichever bundle declares it ("url-privacy-policy", "site-made-by-url"): those are printed as links, and "url-privacy-policy" inside a translated sentence going through |raw (see components/Form/_submit.html.twig)
+    // Settings named as urls are printed as links, "url-privacy-policy" even through |raw
     #[Assert\Callback]
     public function validateUrlValue(ExecutionContextInterface $context): void
     {
@@ -383,10 +382,10 @@ class Config
         $context->getValidator()->inContext($context)->atPath('value')->validate($this->value, new SafeUrl());
     }
 
-    // Any character valid in a CSS <color> (hex, rgb()/rgba(), hsl()/hsla(), named colors like "tomato"): also blocks ";", "{", "}", quotes... so a theme color can't break out of its declaration in the site-theme.css file generated by SiteBundle's ThemeVariablesCssListener
+    // Allows only CSS <color> characters, blocking ";", "{", "}" and quotes from site-theme.css
     private const string THEME_COLOR_PATTERN = '/^[#a-zA-Z0-9.,%()\s-]+$/';
 
-    // Nothing but hex digits, of a length a hex color has: the "#" was left out. The pattern above accepts it (they are all valid characters), and CSS then drops the whole declaration silently - the property falls back to its initial value, which reads as a color of its own rather than as a mistake
+    // Rejects hex without "#", which CSS silently drops, reading as a color rather than a mistake
     private const string THEME_COLOR_HEX_WITHOUT_HASH_PATTERN = '/^[0-9a-fA-F]{3,8}$/';
 
     // The settings whose value is an address
@@ -395,7 +394,7 @@ class Config
     // Theme slugs holding a CSS color value (as opposed to a font stack or the theme-mode choice)
     private const string THEME_COLOR_SLUG_PREFIX = 'theme-color-';
 
-    // Validates that a "theme-color-*" config holds a plausible CSS color, whatever the group it is displayed in - the same slug prefix ThemeVariablesCssListener compiles on, a satellite bundle keeping its own colors in its own group
+    // Validates any "theme-color-*" color, the prefix ThemeVariablesCssListener compiles, across groups
     #[Assert\Callback]
     public function validateThemeColorValue(ExecutionContextInterface $context): void
     {

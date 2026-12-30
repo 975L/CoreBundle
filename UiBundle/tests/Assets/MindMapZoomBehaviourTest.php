@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/mind-map-zoom.js over the markup templates/blocks/MindMap.html.twig writes: a native <dialog> really opening, the drawing really copied into it and really scaled, through the rule of a <style> element since a nonced style-src drops an inline style
+// mind-map-zoom.js on MindMap.html.twig markup: real <dialog>, copied and scaled drawing via <style> rule, since inline styles are dropped
 #[Group('browser')]
 class MindMapZoomBehaviourTest extends JsCase
 {

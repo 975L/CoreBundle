@@ -27,7 +27,7 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge;
 
-// The children's door: a child signs in alone with the pseudo and the password of the profile a parent created, kept signed in on their device; a parent arriving here creates their account and lands on the profiles. No firewall authenticator, as for "Sign in with Google": the password is checked by ChildAuthenticator, a plain service, then the child signed in through Security::login(), which runs the firewall's own user checker, remember-me and success handler
+// Children sign in alone via ChildAuthenticator and Security::login(), parents arriving here creating accounts
 class ChildLoginController extends AbstractController
 {
     use ChildProfilesTrait;
@@ -67,7 +67,7 @@ class ChildLoginController extends AbstractController
         ]));
     }
 
-    // The parent's way in from the children's door: the profiles kept as the page after sign-in (see SignUpTargetPath), then the same sign-up form as every member, a member already signed in going straight to them
+    // Parent entry from the children's door, the usual sign-up form, signed-in members going to profiles
     #[Route('/{_locale}/account/children/sign-up', name: 'config_child_sign_up_localized', requirements: ['_locale' => '%c975l_config.locales_pattern%'], methods: ['GET'])]
     #[Route('/account/children/sign-up', name: 'config_child_sign_up', methods: ['GET'])]
     public function signUp(Request $request, FormUrlExtension $formUrl): Response

@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/block-picker.js run over the kind row EasyAdmin renders, palette opened and a kind chosen from it
-// The picker hides the <select> it replaces, so everything it fails to do it fails to do over a control the editor can no longer reach: a trigger that never gets built leaves a row with no way to choose a kind, and a choice that dispatches no change event leaves the sub-form showing the previous kind's fields
+// Runs block-picker.js on EasyAdmin's kind row, since a hidden <select> with no trigger or change event leaves editors stuck or on stale fields
 #[Group('browser')]
 class BlockPickerBehaviourTest extends JsCase
 {

@@ -10,16 +10,7 @@
 
 namespace c975L\UiBundle\Contract;
 
-/**
- * What a bundle declares so its transactional e-mails exist as EmailTemplate rows an admin can then compose.
- *
- * Declared in one place and read by three: the command that seeds them, the health check that reports the ones a
- * site is missing, and - through the same registry - anything that needs to know which e-mails a site is supposed
- * to be able to send. A bundle that seeded its templates from inside its own installer would be invisible to the
- * other two, which is how a site ends up silently unable to send a password reset.
- *
- * Auto-discovered: implement it and the service is registered, no tag needed (see ProviderPass).
- */
+// Declares a bundle's transactional emails, read by the seeding command and health check, so none go silently missing (auto-discovered)
 interface EmailTemplateProviderInterface
 {
     /**

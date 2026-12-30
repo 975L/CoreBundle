@@ -43,7 +43,7 @@ class HealthCheckRetentionPurgerTest extends TestCase
         new HealthCheckRetentionPurger($repository, $this->configService('90'))->purge();
     }
 
-    // An entry anyone can mistype: read as "keep everything", the one reading that cannot destroy an install's whole health history. The empty string belongs with them rather than with the fallback below: the entry is declared "int", so a field cleared at the back-office reaches this as a 0 like a typed one
+    // A mistyped or cleared "int" entry reads as keep everything, the only reading that cannot destroy the health history
     public function testPurgeKeepsEverythingWhenTheRetentionIsZeroOrNegative(): void
     {
         foreach (['0', '-1', ''] as $days) {

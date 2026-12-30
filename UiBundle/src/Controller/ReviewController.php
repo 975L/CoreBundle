@@ -29,8 +29,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Served two ways from one route: as a page of its own, and - to the fold under the reviewed thing (see components/Review/List.html.twig) - as the form alone. What is reviewed is a listing page carrying no session and no cookie at all, and a form needs a csrf token and the Set-Cookie that comes with it: fetched only once a visitor opens the fold, none of it is ever handed to whoever merely reads the page
-// The route names what is reviewed through a signed token and not through its id: a public url has no business printing a database id, and /review/book/1..n would have walked the whole catalog (see ReviewTokenSigner)
+// Review form as page or fold, fetched only on open so pages stay sessionless; target named by signed token, not id
 class ReviewController extends AbstractController
 {
     private const string SESSION_KEY = 'ui_review_started_at';
@@ -48,8 +47,7 @@ class ReviewController extends AbstractController
     ) {
     }
 
-    // What the token says the review is about, or a 404 for anything this site cannot answer for
-    // @return array{ownerType: string, ownerId: mixed, resolved: array}
+    // What the token says the review is about, or a 404 for anything this site cannot answer for @return array{ownerType: string, ownerId: mixed, resolved: array}
     private function subjectOf(string $token): array
     {
         if (!$this->reviewService->isEnabled()) {
@@ -62,7 +60,7 @@ class ReviewController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        // What the review is about, resolved by whoever owns that vocabulary - the same providers a wishlist reads its entries through, rather than a contract of its own. Nothing to resolve means nothing to review: an id nobody claims, or one whose owner is not published
+        // What the review is about, resolved by the wishlist providers; unresolved or unpublished means nothing to review
         $resolved = $this->favoriteItemRegistry->resolve([$owner['ownerType'] => [$owner['ownerId']]])[0] ?? null;
         if (null === $resolved) {
             throw $this->createNotFoundException();
@@ -108,7 +106,7 @@ class ReviewController extends AbstractController
             ->setOwnerType($ownerType)
             ->setOwnerId($ownerId)
         ;
-        // Stated rather than left to the browser: injected into the page of the thing it is about (see components/Review/List.html.twig), a form with no action of its own posts to that page, which serves GET alone. The address of a signed-in visitor saves them typing it, and is what a verified review asks for (see ReviewService::submit()); this page stores nothing in a shared cache (see its #[Cache])
+        // Explicit action, else an injected form posts to the GET-only page; signed-in email is prefilled and never shared-cached
         $form = $this->createForm(ReviewType::class, null, [
             'fields' => $uiForm->getFields(),
             'prefill' => array_filter([ReviewFormSeeder::EMAIL_FIELD => $this->currentAccountAddress?->address()]),
@@ -144,7 +142,7 @@ class ReviewController extends AbstractController
         // Armed at display, once the submission is handled: a review corrected after a validation error is timed from the page that showed the error
         $this->botProtection->startTimer($request, self::SESSION_KEY);
 
-        // The fold asks for the form alone, having a page around it already - the whole page is what a visitor reaching the url directly gets; a suspicious submission is answered exactly like a first display, and stored nowhere
+        // The fold gets the form alone, a direct visit the whole page; suspicious submissions look like a first display, stored nowhere
         return $this->render(
             $request->isXmlHttpRequest() ? '@c975LUi/review/_form.html.twig' : '@c975LUi/review/new.html.twig',
             $parameters,

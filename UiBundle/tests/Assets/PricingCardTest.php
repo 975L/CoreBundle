@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The pricing card grows the price it holds through a token and not through PaymentBundle's class: every other price on a site keeps its size, which is what the sites already in production are drawn against
+// The pricing card enlarges its price via a token, not PaymentBundle's class, so other prices on production sites keep their size
 class PricingCardTest extends TestCase
 {
     /**

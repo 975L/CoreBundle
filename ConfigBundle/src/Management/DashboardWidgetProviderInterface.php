@@ -12,10 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 interface DashboardWidgetProviderInterface
 {
-    /**
-     * The dashboard template only loops and includes - it never contains business logic about what a widget is (e.g. UiBundle's DonovanWidgetProvider only returns an entry when its own isEnabled()/role check passes, so an unconfigured feature stays entirely absent rather than showing a disabled placeholder); return [] when nothing to show.
-     *
-     * @return list<array{template: string, context: array<string, mixed>}>
-     */
+    // Widgets carry their own logic, providers returning [] when nothing to show
+    /** @return list<array{template: string, context: array<string, mixed>}> */
     public function getDashboardWidgets(): array;
 }

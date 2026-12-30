@@ -14,7 +14,7 @@ use c975L\UiBundle\Form\Block\BannerTitleType;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The banner writes no CSS of its own: the height an editor picks is a step naming a class, and the picture an element the stylesheet lays over the whole block. A step reaching no rule is a stored value standing for nothing, and a picture losing its rule covers the title instead of sitting behind it
+// Banner height is a class step and the picture a stylesheet-placed element; a step without a rule does nothing, and a lost rule covers the title
 class BannerTitleLayoutTest extends TestCase
 {
     /**

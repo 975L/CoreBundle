@@ -186,7 +186,7 @@ class MediaCrudControllerTest extends TestCase
         $this->assertSame([1 => '/management/site-graphic/edit'], $urls);
     }
 
-    // SiteGraphicCrudController gates itself with the "site-role-editor" config: an admin without it would only get a 403 out of the link, so no url is handed over at all and the thumbnail stops being a link (see media_index.html.twig)
+    // SiteGraphicCrudController is gated by "site-role-editor", so admins without it get no url and the thumbnail stops being a link
     public function testSiteGraphicUrlsAreWithheldFromAnAdminWhoMayNotEditThem(): void
     {
         $urls = $this->siteGraphicUrls(

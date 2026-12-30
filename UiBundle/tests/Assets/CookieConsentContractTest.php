@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// The vendored vanilla-cookieconsent actually run, through the exact configuration assets/js/cookie-consent.js hands it
-// This is the one library here whose contract is not merely a feature: video-iframe.js asks it whether the "content" category is accepted before framing a player, and a rename on either side stops the question being asked at all - the iframe then loads for a visitor who refused, which is the failure this whole arrangement exists to prevent
+// Runs the vendored vanilla-cookieconsent with our config: video-iframe.js asks it about "content", so a rename would frame players for refusing visitors
 #[Group('browser')]
 class CookieConsentContractTest extends JsCase
 {
@@ -39,7 +38,7 @@ class CookieConsentContractTest extends JsCase
         $this->assertSame('object', $this->banner('return typeof window.CookieConsent;'));
     }
 
-    // The banner is a role="region" (a dialog only under "disablePageInteraction", which this bundle leaves off) with no title in the "bar inline" layout, so its aria-label is the only accessible name it has - without one a screen reader announces an unnamed landmark
+    // The banner is a role="region" without a title in "bar inline" layout, so its aria-label is its only accessible name
     public function testTheBannerIsARegionNamedByTheLabelThisBundlePasses(): void
     {
         $banner = $this->banner(

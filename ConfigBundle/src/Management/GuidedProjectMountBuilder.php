@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Builds the element the guided-project panel mounts on. It has to sit on every admin page, not just the dashboard: a project spans several screens, and the panel has to come back after each page load. EasyAdmin's own Assets::addHtmlContentToBody() (see DashboardController::configureAssets(), rendered by its layout.html.twig on every page, CRUD ones included) puts it there without overriding a single template - something the sidebar-only guided tour never needed. Plain markup with data-* attributes, no inline <script> nor style="": a strict CSP with a nonce covers neither
+// Panel mount on every admin page via addHtmlContentToBody(), data-* only as CSP forbids inline script and style
 class GuidedProjectMountBuilder
 {
     // Stands in for the slug in the JSON route's url, the panel only knowing which project to fetch once it has read the browser's own stored progress

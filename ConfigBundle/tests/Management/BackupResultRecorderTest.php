@@ -63,7 +63,7 @@ class BackupResultRecorderTest extends TestCase
         $repository = $this->createStub(HealthCheckResultRepository::class);
         $repository->method('findLatestByKind')->willReturn($previous);
 
-        // The placeholders live in the translated targets, not in the ids, so the stub appends the parameters instead of substituting them - that's what lets a test assert on the values the summary is built from
+        // Placeholders are in the translated targets, so the stub appends parameters for tests to assert on values
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(
             static fn (string $id, array $parameters = []) => $id . ('' === implode('', $parameters) ? '' : ' [' . implode(' ', $parameters) . ']')

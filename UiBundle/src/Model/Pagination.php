@@ -10,9 +10,8 @@
 
 namespace c975L\UiBundle\Model;
 
+// One listing page and how to reach the next, built only by Paginator with the current request's route and query
 /**
- * One page of a listing: the items it holds, and what the page after it is reached with. Built by Paginator, never by hand - the route and the query it carries are the ones of the request it was built in.
- *
  * @template T
  *
  * @implements \IteratorAggregate<int, T>
@@ -72,9 +71,8 @@ final class Pagination implements \IteratorAggregate, \Countable
         return $this->route;
     }
 
+    // The parameters the next page's url is built with, the given ones overriding what the current request carried.
     /**
-     * The parameters the next page's url is built with, the given ones overriding what the current request carried.
-     *
      * @param array<string, mixed> $overrides
      *
      * @return array<string, mixed>

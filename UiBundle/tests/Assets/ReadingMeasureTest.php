@@ -17,7 +17,7 @@ class ReadingMeasureTest extends TestCase
 {
     private const string MEASURE = 'max-width: var(--reading-max-width, min(75ch, 90vw))';
 
-    // ".legal" carries it for the whole document, headings included: "ch" is read against the font of the element the max-width is written on, so a heading stating its own would read a measure its body copy never does. A slider reads it unless its block picked a "width-*" class, which caps it instead, or it is a freeflow row, which spans the viewport
+    // ".legal" sets one measure for the whole document since "ch" depends on the element's font; sliders use it unless "width-*" or freeflow
     private const array MEASURED_RULES = ['.slider:not([class*=" width-"],.slider-freeflow)', '.slider-single', '.image-compare', '.readmore', '.legal'];
 
     /**
@@ -70,7 +70,7 @@ class ReadingMeasureTest extends TestCase
         $this->assertStringContainsString('max-width: var(--section-head-max-width, 640px)', $this->declarationsOf($css, '.section-lead', $file));
     }
 
-    // The same three blocks opt out of the section margin reset by setting their own vertical room, so that room has to be symmetric: the former "1em auto 3em" left a slider all but flush against the block introducing it. The "auto" is what centers them on the measure above, so the shorthand keeps carrying it.
+    // Blocks opting out of the margin reset need symmetric vertical room; "auto" centers them on the measure
     #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
     public function testEveryColumnWideRuleKeepsSymmetricRoomAroundIt(string $file): void
     {

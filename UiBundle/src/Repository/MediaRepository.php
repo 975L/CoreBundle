@@ -36,7 +36,7 @@ class MediaRepository extends ServiceEntityRepository
         return $this->findBy(['role' => Media::getSingletonRoles()]);
     }
 
-    // @return Media[] Rows holding a PDF, for the check that then looks for each one's thumbnail on disk (see PdfThumbnailHealthCheckProvider). Unlike findSvgCandidates() the extension alone decides: a PDF is never rewritten to another format on upload, and the mime type a browser sent for it is the unreliable half here (application/octet-stream from some clients)
+    // @return Media[] PDF rows to check for thumbnails, by extension alone since browser mime types are unreliable
     public function findPdfs(): array
     {
         return $this->createQueryBuilder('m')
@@ -47,7 +47,7 @@ class MediaRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // @return Media[] Rows whose stored file may still be SVG markup, for a check that then reads each one (see SiteBundle's SvgFontsHealthCheckProvider). Both the mime type and the extension are looked at: an icon role's file is renamed to the role's own .ico/.png on upload, so only the mime type it came in with says what it holds
+    // @return Media[] Rows possibly still SVG, by mime type and extension since icon files are renamed
     public function findSvgCandidates(): array
     {
         return $this->createQueryBuilder('m')
@@ -71,7 +71,7 @@ class MediaRepository extends ServiceEntityRepository
             ->getSingleColumnResult());
     }
 
-    // @return Media[] Rows naming a file, for the check that then looks for each one on disk (see MediaFilesHealthCheckProvider). An empty string counts as naming none, a row created for its caption alone never having held a file
+    // @return Media[] Rows naming a file, empty strings excluded, for the on-disk check
     public function findWithFilename(): array
     {
         return $this->createQueryBuilder('m')
@@ -83,7 +83,7 @@ class MediaRepository extends ServiceEntityRepository
         ;
     }
 
-    // @return Media[] The rows hanging off a Block, with it already loaded - what MediaUsageRegistry::getBinnedOnlyMediaIds() is fed to decide which medias the library leaves out. The join is inner on purpose: only a media a block draws can be used by a binned page alone, so a library holding thousands of loose rows never reads them. The select is the point: BlockMediaUsageProvider reads each block's label and kind, and a lazy relation would fetch them one row at a time
+    // @return Media[] Media of blocks, block eagerly loaded, inner join to skip loose rows; feeds getBinnedOnlyMediaIds()
     public function findAttachedToBlock(): array
     {
         return $this->createQueryBuilder('m')
@@ -94,7 +94,7 @@ class MediaRepository extends ServiceEntityRepository
         ;
     }
 
-    // @return Media[] The library as UiMcpProvider lists it, the latest first: the words looked for in the alt text, caption, name and file name, their wildcards escaped, only the rows without an alt text when asked, the block joined for MediaUsageRegistry
+    // @return Media[] Library for UiMcpProvider, latest first, search with escaped wildcards, optionally without alt only
     public function findForAgents(?string $search, bool $withoutAlt, int $limit): array
     {
         $builder = $this->createQueryBuilder('m')
@@ -112,7 +112,7 @@ class MediaRepository extends ServiceEntityRepository
         return $builder->getQuery()->getResult();
     }
 
-    // @return Media[] The pictures and videos MediaPickableMediaProvider offers, the latest first: a file named, public and free of reserved rights, no SVG the picker could not turn into a JPEG, the words looked for in the alt text, caption, name and file name, their wildcards escaped
+    // @return Media[] Pictures and videos for MediaPickableMediaProvider: public, rights-free, no SVG, searched with escaped wildcards
     public function findPickable(string $search, int $limit): array
     {
         $builder = $this->createQueryBuilder('m')
@@ -141,7 +141,7 @@ class MediaRepository extends ServiceEntityRepository
         }
     }
 
-    // @return Media[] Rows whose width or height is still unset - what MediaDimensionsCommand backfills. An empty string counts as unset: the admin form (see MediaUploadType) submits one for a field left blank, where an untouched row holds null
+    // @return Media[] Rows lacking width or height, empty string included, for MediaDimensionsCommand
     public function findWithoutDimensions(): array
     {
         return $this->createQueryBuilder('m')

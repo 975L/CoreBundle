@@ -13,24 +13,7 @@ namespace c975L\UiBundle\Service;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 
-/**
- * Which engine actually draws the pages, decided per site from its own configuration rather than from its code.
- *
- * This is the service every caller gets when it asks for PdfGeneratorInterface (see config/services.yaml, which
- * aliases the contract here): the two engines behind it are an implementation detail nothing else has to know.
- *
- * "ui-pdf-engine" takes three values:
- *
- * - "auto" (the default): WeasyPrint where its binary answers, Dompdf everywhere else. One codebase deployed
- *   across a fleet then renders as well as each server allows, with nothing to wire site by site;
- * - "dompdf": the engine this bundle ships, whatever the server carries - what a site pins when it wants every
- *   environment to draw the same document, its developer's laptop included;
- * - "weasyprint": that engine and no fallback, so a server that loses the binary says so loudly rather than
- *   quietly going back to drawing a document that has been proofread against the other.
- *
- * The answer is held for the request and no longer: asking the binary costs a process, and a document is commonly
- * drawn twice on one request - once to be shown, once to be attached.
- */
+// PDF engine per "ui-pdf-engine": "auto" (WeasyPrint if available), "dompdf" or "weasyprint" without fallback
 class PdfGenerator implements PdfGeneratorInterface
 {
     public const string ENGINE_AUTO = 'auto';

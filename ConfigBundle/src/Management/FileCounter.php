@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// How many files a declared path holds, for BackupCommand's report: static and stateless like ByteFormatter, and zero for a path that isn't there rather than the exception a RecursiveDirectoryIterator raises
+// Counts the files under a path for BackupCommand's report, zero when the path is missing
 class FileCounter
 {
     public static function count(string $path): int

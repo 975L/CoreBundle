@@ -42,10 +42,10 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     public const ROLE_APP_ICON = 'app-icon';
     public const ROLE_OG_IMAGE = 'og-image';
     public const ROLE_LOGO = 'logo';
-    // The same logo drawn for a dark page, uploaded next to the one above the way the two watermarks are: a logo whose lettering is black disappears into a dark navbar, and no filter lightens it without flattening the colours around that lettering. Optional - a site whose logo reads on both grounds uploads none, and the one above is then used in both modes (see SiteBundle's Navbar)
+    // Optional dark-mode logo, since black lettering vanishes on a dark navbar; without it the light one is used
     public const ROLE_LOGO_ON_DARK = 'logo-on-dark';
 
-    // The two signatures stamped into a corner of an uploaded photo, named after the background they are meant to be read against: a dark logo for a light corner, a light one for a dark corner. Which of the two a given photo gets is decided on that corner's own luminance (see ImageWatermarker), so a site wanting a watermark at all uploads both - one alone is used for every photo, readable or not
+    // Two watermark signatures for light and dark corners, chosen by corner luminance; one alone is used everywhere
     public const ROLE_WATERMARK_ON_LIGHT = 'watermark-on-light';
     public const ROLE_WATERMARK_ON_DARK = 'watermark-on-dark';
 
@@ -53,7 +53,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     public const ROLE_ERROR_IMAGE = 'error-image';
     // The screens an installed web app shows in Android's install dialog (see PwaController), a phone in portrait read as "narrow"
     public const ROLE_APP_SCREENSHOT = 'app-screenshot';
-    // The pictures a native app shows full screen as it opens, read by whatever API hands them out (see BookBundle's ListenJsonController): a pool, so changing it is uploading another, each upload carrying its own url
+    // Full-screen launch pictures for native apps, a pool where each upload has its own url
     public const ROLE_APP_OPENING = 'app-opening';
 
     private const array SINGLETON_ROLES = [
@@ -67,7 +67,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         self::ROLE_WATERMARK_ON_DARK,
     ];
 
-    // Roles needing a fixed target size/format regardless of the uploaded file (see UiMediaNamer/VichImageResizeListener). Favicon stays .ico (48x48 is the historical browser/OS expectation), apple-touch-icon stays .png (iOS ignores other formats)
+    // Roles with a fixed size and format: favicon .ico 48x48, apple-touch-icon .png as iOS ignores others
     private const array FIXED_ICON_SPECS = [
         self::ROLE_FAVICON => ['width' => 48, 'height' => 48, 'format' => 'ico'],
         self::ROLE_APPLE_TOUCH_ICON => ['width' => 114, 'height' => 114, 'format' => 'png'],
@@ -82,7 +82,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         self::ROLE_APP_OPENING => 1600,
     ];
 
-    // Block kinds needing a wider stored image than IMAGE_WIDTH (block medias all share role=null, so MAX_WIDTHS above can't key on them). Hero crops tightly via CSS object-fit:cover into a 4/3.2 box and can display up to 520px CSS-wide - on a retina/2x display that needs ~1040 native pixels, and the default 800 falls short, visibly pixelating once cover crops further into the image
+    // Wider stored size for kinds cropped with object-fit:cover, as the default 800px pixelates on retina Hero
     private const array BLOCK_KIND_MAX_WIDTHS = [
         'hero' => 1200,
     ];
@@ -99,7 +99,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
     private ?Block $block = null;
 
-    // Block medias all share role=null. Singleton roles (favicon, logo...) are kept to one row each, enforced at the application level (see SiteGraphicCrudController) since repeatable roles (error-image) need several rows sharing the same role - no DB-level unique constraint here
+    // Singleton roles are kept to one row by the application, since repeatable roles rule out a unique constraint
     #[ORM\Column(length: 20, nullable: true)]
     #[Assert\Length(max: 20)]
     private ?string $role = null;
@@ -137,7 +137,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     #[Assert\Length(max: 255)]
     private ?string $label = null;
 
-    // Admin-typed short name (e.g. "Rapport annuel"), slugified by UiMediaNamer into the stored/physical filename (e.g. "rapport-annuel-xxx.pdf") instead of the default "block-{kind}-{id}" - distinct from $label, which is display/caption text and isn't filesystem-safe (accents, punctuation, could contain markup)
+    // Admin short name slugified into the filename instead of "block-{kind}-{id}", unlike the display $label
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $name = null;
@@ -175,17 +175,17 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
-    // What this media says in the language being rendered, laid over its three texts and its file and stored nowhere on the row: unmapped on purpose, Doctrine computing its changeset from the mapped properties and never from these getters, so a page rendered in English cannot write English over the text the media was written in (see MediaTranslator, the only thing that sets it)
+    // Translated texts and file laid over the media, unmapped so rendering never writes them to the row
     /** @var array<string, string|null>|null */
     private ?array $translated = null;
 
-    // Transient, never persisted - set by SiteBundle's BlockDataImporter when a Sync import's archive already carries a pre-generated PDF thumbnail, so VichPdfThumbnailListener can copy it as-is instead of re-running Ghostscript, unavailable on some hosts
+    // Transient PDF thumbnail from a Sync import, copied instead of rerunning Ghostscript, unavailable on some hosts
     private ?string $importedThumbnailPath = null;
 
-    // Transient, never persisted - the share image a Page or a UrlMetadata owns alone carries role=null like a library media, so whatever builds it (OgImageType, the two import providers) says so here, before the upload is validated, named and converted
+    // Transient: an owned share image has role=null like library media, so its builder says so before upload
     private bool $ownedOgImage = false;
 
-    // Leaves "user" out of a serialized media, for the same reason as Block::__serialize(): the site graphics are cached whole (see MediaExtension::preloadSingletonRoles()), and so are the medias of a cached block, where serialize() would load the uploader's User row - or throw once that account was gone. It comes back null
+    // Leaves "user" out of cached media, as serializing would load the User row or throw once deleted
     /** @return array<string, mixed> */
     public function __serialize(): array
     {
@@ -237,7 +237,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         }
     }
 
-    // The file the language being rendered shows, when one was put on the media for it (see MediaTranslator::stageFile) - read by vich_uploader_asset() through this getter, so every template follows without knowing
+    // The language's own file when set, read by vich_uploader_asset() so templates follow automatically
     public function getFilename(): ?string
     {
         return $this->translated['filename'] ?? $this->filename;
@@ -358,7 +358,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         return $this;
     }
 
-    // $width/$height are admin-typed display values ("50%", "100px", "auto" are all valid there), while HTML's width/height attributes only accept a bare pixel count and silently discard anything else - these two return the value only when it is one, so a template can tell "intrinsic dimensions known" from "some css length". Unknown as well while a language shows a file of its own, whose dimensions were never measured: better say nothing than describe the original's
+    // Returns width/height only when a bare pixel count, else null, and also null while a translated file is shown
     public function getIntrinsicWidth(): ?int
     {
         return !isset($this->translated['filename']) && ctype_digit((string) $this->width) ? (int) $this->width : null;
@@ -448,14 +448,14 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         return $this;
     }
 
-    // Lays what a language says over the texts this media was written with, for the render being built and no longer than that - only MediaTranslator calls it, and only on the front, a form screen having to go on reading the row
+    // Lays a language's texts over the media for this render only, called by MediaTranslator on the front only
     /** @param array<string, string|null> $values field => value */
     public function setTranslated(array $values): void
     {
         $this->translated = $values;
     }
 
-    // The text the media itself carries, whatever language is being rendered - what a language screen offers as the thing to translate, and what tells an untouched field from a written one (see MediaTranslator)
+    // The media's own text in the written language, offered for translation and to detect untouched fields
     public function getUntranslated(string $field): ?string
     {
         return match ($field) {
@@ -542,7 +542,7 @@ class Media implements DrawableMediaInterface, VichImageResizableInterface, Vich
         return in_array($this->role, self::SINGLETON_ROLES, true);
     }
 
-    // Public accessor for the fixed, small SINGLETON_ROLES list - lets MediaRepository::findBySingletonRoles() batch-fetch every site-wide singleton role (logo, favicon...) in one query instead of one query per role (see MediaExtension), without duplicating the list itself
+    // Public SINGLETON_ROLES accessor, so MediaRepository::findBySingletonRoles() batches them in one query
     public static function getSingletonRoles(): array
     {
         return self::SINGLETON_ROLES;

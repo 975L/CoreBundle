@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// A card dragged elsewhere in a grid keeps the index its field names carry, so the browser posts it at its new place under its old number: CollectionType binding by index put every card straight back where it was, and the new order was lost on save without a word
+// Dragged cards keep their old field index, so CollectionType binding by index silently put them back and lost the new order on save
 class BlockCollectionOrderTest extends TestCase
 {
     public function testTheCardsAreSavedInTheOrderTheyWerePosted(): void

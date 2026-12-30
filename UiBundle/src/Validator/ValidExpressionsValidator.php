@@ -16,7 +16,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-// Runs on every save of a Form, not only when an expression was edited: FormFieldNamer re-derives each name from its label, so merely relabelling "Prix de l'E85" renames the variable the formulas read - which has to surface here as an error on the formula that lost its variable, rather than as a calculator quietly showing dashes
+// Runs on every Form save since FormFieldNamer derives names from labels, so relabelling a field surfaces the broken formula as an error
 class ValidExpressionsValidator extends ConstraintValidator
 {
     public function __construct(private readonly ExpressionEvaluator $expressionEvaluator)
@@ -33,7 +33,7 @@ class ValidExpressionsValidator extends ConstraintValidator
             return;
         }
 
-        // An expression only ever sees what is declared before it, so the list grows as the outputs are walked - which is also what stops a formula from referencing itself, or two of them from waiting on each other
+        // Expressions see only what is declared before them, so the list grows with each output, preventing self-reference and mutual waits
         $variableNames = [];
         foreach ($value->getFields() as $field) {
             if ($field->isNumeric()) {
@@ -44,7 +44,7 @@ class ValidExpressionsValidator extends ConstraintValidator
         foreach ($value->getOutputs() as $output) {
             $error = $this->expressionEvaluator->lint($output->getExpression(), $variableNames);
             if (null !== $error) {
-                // On the collection rather than on a row: removeElement() leaves holes in the keys, so a counter would point the message at the wrong output once a row has been deleted - and the message names the faulty output itself
+                // Set on the collection, not a row: removeElement() leaves key holes that would mispoint, and the message names the faulty output
                 $this->context
                     ->buildViolation('label.expression_invalid')
                     ->setParameter('%output%', (string) $output->getLabel())

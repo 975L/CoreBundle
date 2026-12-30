@@ -23,7 +23,7 @@ class FormUrlExtension
     ) {
     }
 
-    // A richer page when a bundle contributes one (SiteBundle's Page carrying the matching "form" Block, an admin-editable per-locale slug), else this bundle's own bare-form route - which always exists, so the caller never has to know which bundles are installed
+    // Uses a richer page if a bundle contributes one (SiteBundle's Page with a "form" Block), else this bundle's bare-form route, which always exists
     #[AsTwigFunction('form_url')]
     public function getFormUrl(string $formName): string
     {

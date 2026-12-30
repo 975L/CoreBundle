@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-// Decides who may open a media's file through MediaController: anybody for a public one, any signed-in visitor for one reserved to members. No role is asked on purpose - a family site hands one shared account around, and narrowing it to a role is left for the day a site needs it
+// Decides who opens a media file: public for all, members-only for any signed-in user, no role on purpose
 /** @extends Voter<string, Media> */
 class MediaVoter extends Voter
 {

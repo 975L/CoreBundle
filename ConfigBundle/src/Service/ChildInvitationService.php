@@ -21,7 +21,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Another parent invited to follow a child's profile: the invitation kept under the hash of its token and mailed to the address given, then accepted by the account holding that very address, which becomes a parent of the profile
+// Invites another parent to follow a child's profile, stored under the token hash, accepted only by the account with the invited address
 class ChildInvitationService
 {
     // The email, composed in the back office (see UserFormSeeder)
@@ -74,7 +74,7 @@ class ChildInvitationService
         ));
     }
 
-    // What an invitation's link offers the account opening it: to accept it, nothing once used up or out of date, nothing more to a parent of the profile already, nothing to an account holding another address than the one it was sent to
+    // What an invitation link offers: accept, or nothing if used, expired, already a parent, or the account has another address
     public function state(?ChildInvitation $invitation, UserInterface $user): string
     {
         return match (true) {

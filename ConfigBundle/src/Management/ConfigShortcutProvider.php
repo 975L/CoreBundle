@@ -20,7 +20,7 @@ use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\UiBundle\Repository\FormRepository;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// To add a ShortcutProvider, you need to: add the Management Folder in the src/ folder of your bundle; create a class implementing ShortcutProviderInterface, providing a getShortcuts() method (label already translated, like AlertProviderInterface); each shortcut's 'route' must accept a POST request and check its own CSRF token (see ConfigShortcutController); add the declaration of the Management folder in the services.yaml file of your bundle; ConfigBundle will automatically detect the ShortcutProvider and add it to the dashboard
+// Implement ShortcutProviderInterface in Management/, routes accepting POST with CSRF, declared in services.yaml
 
 class ConfigShortcutProvider implements ShortcutProviderInterface
 {
@@ -112,7 +112,7 @@ class ConfigShortcutProvider implements ShortcutProviderInterface
     {
         $maintenanceEnabled = (bool) $this->configService->get('site-maintenance');
         $loginCodeEnabled = true === $this->configService->get(LoginCode::CONFIG);
-        // Found by its action, the one thing an admin cannot rename from the back-office - a form renamed there would otherwise take this tile away with it, while the site kept registering people (see RegistrationStatusProvider, which reads the same field)
+        // Found by action, since renaming the form would otherwise remove the tile
         $registerForm = $this->formRepository->findOneBy(['action' => UserFormSeeder::REGISTER_ACTION]);
 
         return [
@@ -125,7 +125,7 @@ class ConfigShortcutProvider implements ShortcutProviderInterface
                 'icon' => 'fas fa-user-plus',
                 'route' => ConfigShortcutController::REGISTRATION_ENABLED_TOGGLE_ROUTE,
                 'active' => null !== $registerForm && $registerForm->isEnabled(),
-                // The one toggle whose "off" is the state to signal: a site letting nobody register (or whose form was never seeded) looks exactly like one that works, hence the flag reversed here rather than inherited from 'active' (see ShortcutProviderInterface)
+                // Signals the "off" state, since a site with closed registration looks like it works
                 'warning' => null === $registerForm || !$registerForm->isEnabled(),
                 'role' => $this->configService->get('site-role-admin'),
                 'category' => ShortcutProviderInterface::CATEGORY_TOGGLE,

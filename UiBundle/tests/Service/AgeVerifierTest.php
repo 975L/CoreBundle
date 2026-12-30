@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
-// The gate with the provider this bundle ships, go.cam, and keys drawn for the test: the provider named in config is the one used, what the site sends has to open with the partner's keys, and what comes back is only believed when signed, carrying the session's nonce, recent and a success
+// The bundled go.cam provider with test keys: config names it, output opens with partner keys, replies need signature, nonce, recency, success
 class AgeVerifierTest extends TestCase
 {
     private string $cipherKey;

@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\AppTokenRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// What lets a mobile app act as a member, or a child on the profile a parent created, without ever holding their password: a one-time code first, handed to the app through the browser the member signed in with, then the token the app trades it for (see AppTokenManager). Neither is stored, only their sha256: a copy of the table opens no account
+// App access as member or child without their password, one-time code then token, only sha256 stored
 #[ORM\Entity(repositoryClass: AppTokenRepository::class)]
 #[ORM\Table(name: 'site_app_token')]
 class AppToken

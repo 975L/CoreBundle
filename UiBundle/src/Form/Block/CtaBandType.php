@@ -50,7 +50,7 @@ class CtaBandType extends AbstractBlockType
                 'required' => false,
             ]);
 
-        // A band is a full-width section like any other, and the one most often meant to stand out from the page around it - the flat is what states that, where the class below states a scope the bundle cannot name
+        // A band is a full-width section meant to stand out, hence a flat color where the class states a site scope
         $this->addBackgroundField($builder);
 
         // A band sending the visitor to the other side of a site reads better in that side's own colors than in the ones around it - a scope class the site declares, which no list in the bundle could hold

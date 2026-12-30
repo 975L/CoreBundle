@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// The address of a place on the map service the site draws with (see MapProviderResolver), built from what a "contact_details" block already holds - so an editor ticks a box instead of searching for their own business and pasting the url back. A plain link anyone opens: no key, no billing account and no script loaded into the page
+// Plain map link for a contact block's place, with no key, billing or script
 class MapLinkBuilder
 {
     // The postal fields that name a place, in the order an address is written

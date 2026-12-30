@@ -13,8 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use c975L\ConfigBundle\Repository\UrlMetadataRepository;
 use c975L\UiBundle\Management\BlockDataExporter;
 
-// Serializes what the urls with no entity behind them say of themselves (see UrlMetadata) into the shape ContentExporter/UrlMetadataImportProvider expect, for the "export sync all" dashboard shortcut (see SyncAllExporter).
-// Carries the share image with it, unlike RedirectExportProvider which has no upload to carry: a row's ogImage is a Media of its own, and a sync dropping it would leave prod sharing the site's default picture where the site chose another - the very thing PageExportProvider had to be fixed for
+// Serializes UrlMetadata for ContentExporter/UrlMetadataImportProvider, with its share image so a sync never leaves prod on the default picture
 class UrlMetadataExportProvider implements ExportProviderInterface
 {
     public function __construct(

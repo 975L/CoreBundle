@@ -19,9 +19,7 @@ use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Copies a platform's own still into a local Media, once, when the editor asked for it by ticking "importPoster" - never on its own and never at render time
-// Importing rather than hotlinking is the whole point: the file ends up served from the site's own domain, so no third-party origin to open in the CSP, no visitor IP handed to the platform, and nothing to consent to before the poster is even visible
-// The tick is a one-shot action, not a stored preference: it is cleared here as soon as the import is done, so the editor stays free to replace the imported image by hand, and a still that changed on the platform is re-imported by ticking the box again - a flag re-fetching on every save would silently overwrite that manual replacement instead
+// Imports a platform still once when "importPoster" is ticked, avoiding third-party requests and consent
 class VideoPosterImporter
 {
     // A still is a few hundred KB; anything past this is not one, and is dropped rather than written to disk
@@ -39,7 +37,7 @@ class VideoPosterImporter
     ) {
     }
 
-    // The import runs from the form's POST_SUBMIT whatever the submission turns out to be worth - as a CollectionType entry, that listener fires before the root form is validated, so a rejected submission has downloaded its still all the same and Vich will never move it - swept here whatever the form's fate, a successful save having already had its file moved away
+    // Sweeps stills downloaded by rejected submissions, which Vich never moves
     #[AsEventListener(event: KernelEvents::TERMINATE)]
     public function removeTemporaryFiles(): void
     {
@@ -52,7 +50,7 @@ class VideoPosterImporter
         $this->temporaryPaths = [];
     }
 
-    // Imports the poster of a "video_iframe" block whose editor ticked the box, as the block's own (single) media - a no-op for every other kind, for an unticked box, and for a url belonging to no platform that serves a guessable still
+    // Imports the poster for a ticked "video_iframe", doing nothing for other kinds or unsupported urls
     public function importIfRequested(Block $block): void
     {
         $data = $block->getData();
@@ -72,7 +70,7 @@ class VideoPosterImporter
         $this->attach($block, $file);
     }
 
-    // A language given a video of its own gets that video's still as its poster's file there, the other languages keeping the source poster; a language going back to the source video loses it. Only on a change of video, so a still replaced by hand in that language stays, and only over a poster the block already has
+    // A language's own video gets its still as that language's poster, only on video change and over an existing poster
     public function importTranslated(Block $block, string $locale, ?string $before, ?string $after): void
     {
         $media = $block->getMedias()->first() ?: null;
@@ -92,7 +90,7 @@ class VideoPosterImporter
         }
     }
 
-    // Downloads the first candidate that answers, as a temporary file Vich then names, resizes and converts to webp like any upload (see UiMediaNamer / VichImageResizeListener) - null when the url belongs to no platform, the platform serves no guessable still, or none of its candidates answered
+    // Downloads the first answering still as a temporary upload, null when none is available
     public function fetch(?string $url): ?File
     {
         $video = VideoPlatform::resolve($url);
@@ -137,7 +135,7 @@ class VideoPosterImporter
         return $this->toTemporaryFile($content);
     }
 
-    // Written to disk before anything is decided about it: the mime type has to be read off the bytes rather than off the response header, which is the same rule the upload path follows (see MediaUploadType::mimeTypeConstraints)
+    // Written to disk first so the mime type is read from bytes, as on upload
     private function toTemporaryFile(string $content): ?File
     {
         $path = tempnam(sys_get_temp_dir(), 'ui_poster_');
@@ -162,7 +160,7 @@ class VideoPosterImporter
         return $file;
     }
 
-    // Replaces the block's existing poster rather than adding a second one: a player has one, and leaving the old row behind would make "which of these two is the poster" a question the template has to answer
+    // Replaces the existing poster, as a second row would leave the template to guess which one is the poster
     private function attach(Block $block, File $file): void
     {
         $media = $block->getMedias()->first() ?: null;

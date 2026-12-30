@@ -105,8 +105,7 @@ class AiCrawlerListUpdaterTest extends TestCase
         $this->assertSame([], $updater->compare()['missing']);
     }
 
-    // "none" is how a site keeps its list by hand: nothing is fetched, and nothing is ever reported
-    // An empty source says the same, but only until the next c975l:config:load-all writes the declared url back into the row - which is why the word exists at all, and why it is checked whatever its case
+    // "none", any case, keeps the list by hand; an empty source would be rewritten by the next c975l:config:load-all
     #[DataProvider('provideSourcesNamingNothing')]
     public function testCompareFetchesNothingWithoutASource(string $source): void
     {

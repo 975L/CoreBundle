@@ -20,7 +20,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Vich\UploaderBundle\FileAbstraction\ReplacingFile;
 
-// Imports a "site_graphic" content export (see SiteGraphicExportProvider) - a singleton role (favicon, apple-touch-icon, og-image, logo) matches by its own role, the one natural key it has. The repeatable "error-image" role has none (several rows share it, forming a pool with nothing else distinguishing them), so re-importing replaces its whole pool instead of piling duplicates on top of whatever already exists
+// Imports "site_graphic" exports: singleton roles match by role, while the "error-image" pool is replaced to avoid duplicates
 class SiteGraphicImportProvider implements ImportProviderInterface
 {
     public const KIND = 'site_graphic';
@@ -44,11 +44,11 @@ class SiteGraphicImportProvider implements ImportProviderInterface
         $clearedRepeatableRoles = [];
 
         foreach ($items as $item) {
-            // The manifest is untrusted: a path leaving the extracted folder is ignored, the stored name coming from UiMediaNamer, which keeps to AllowedUploadExtension. The archive's copy is left where it is, Vich removing nothing on success or on error
+            // Untrusted manifest: escaping paths are ignored and names come from UiMediaNamer (AllowedUploadExtension)
             $path = null !== $filesDir ? ArchivePath::resolve($filesDir, $item['file'] ?? null) : null;
             $file = null !== $path ? new ReplacingFile($path, true, false, false) : null;
 
-            // The upload form's own FixedIconFormat check, run on a throwaway row: a file the conversion can't handle would otherwise be stored as markup under an .ico/.png/.webp name, and the row it would replace keeps its current file. A file of a refused type (an avif) is skipped the same way
+            // Runs the FixedIconFormat check on a throwaway row, so unconvertible or refused files leave the current one in place
             if (null !== $file && (AllowedUploadExtensionValidator::hasRefusedType($file) || !$this->isConvertible($item['role'], $file))) {
                 continue;
             }
@@ -77,8 +77,7 @@ class SiteGraphicImportProvider implements ImportProviderInterface
         return 0 === count($this->validator->validate($candidate, new FixedIconFormat()));
     }
 
-    // A singleton role is updated in place, a repeatable one rebuilt, its rows dropped once per role
-    // @return array{0: Media, 1: bool} - the media to fill in, and whether it had to be created
+    // A singleton role is updated in place, a repeatable one rebuilt, its rows dropped once per role @return array{0: Media, 1: bool} - the media to fill in, and whether it had to be created
     private function resolveMedia(string $role, array &$clearedRepeatableRoles): array
     {
         if (in_array($role, Media::getSingletonRoles(), true)) {

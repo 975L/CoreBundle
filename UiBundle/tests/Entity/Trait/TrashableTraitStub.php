@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Entity\Trait;
 use c975L\UiBundle\Contract\TrashableInterface;
 use c975L\UiBundle\Entity\Trait\TrashableTrait;
 
-// Minimal TrashableInterface entity, standing in for a real one (Page, GalleryCategory...) - its own file (not inlined in the test class) since src/Tests classes are autoloadable by consuming apps, whose attribute route loader recursively reflects every class under the bundle root
+// Minimal TrashableInterface entity in its own file, since consuming apps autoload src/Tests and reflect every class under the bundle root
 class TrashableTraitStub implements TrashableInterface
 {
     use TrashableTrait;

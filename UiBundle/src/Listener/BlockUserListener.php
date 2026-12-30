@@ -36,7 +36,7 @@ class BlockUserListener
         }
     }
 
-    // Doctrine already computed the update changeset by the time preUpdate fires, so a plain setter call here would be silently dropped from the SQL UPDATE. PreUpdateEventArgs::setNewValue() looks like the lighter fix but only works for a field already present in the changeset (it throws otherwise - see assertValidField() in Doctrine's own source) - "user" usually ISN'T there yet on an update that only touches other fields, which is exactly the common case here. recomputeSingleEntityChangeSet() re-diffs the whole entity so Doctrine picks up "user" even when it's the only field that changed.
+    // Recomputes the change set in preUpdate so "user" is saved, as setNewValue() throws when the field isn't already changed
     public function preUpdate(PreUpdateEventArgs $args): void
     {
         $entity = $args->getObject();

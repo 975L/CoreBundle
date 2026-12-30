@@ -91,9 +91,8 @@ class FormCrudControllerTest extends TestCase
         );
     }
 
+    // The collaborator a test handed over, or a stub of it.
     /**
-     * The collaborator a test handed over, or a stub of it.
-     *
      * @template T of object
      *
      * @param T|null          $given

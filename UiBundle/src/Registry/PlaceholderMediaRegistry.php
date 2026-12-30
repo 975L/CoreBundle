@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Registry;
 
 use c975L\UiBundle\Contract\PlaceholderMediaProviderInterface;
 
-// Collects whatever placeholder media the app declares for its own block showcase - empty as long as nothing is declared, BlockFixtureMediaAttacher then attaching no media at all, the bundle shipping none of those files itself
+// Collects the app's placeholder media for the block showcase, the bundle shipping none
 class PlaceholderMediaRegistry
 {
     /**
@@ -25,7 +25,7 @@ class PlaceholderMediaRegistry
     {
         $declared = array_filter($provider->getPlaceholderMedia());
 
-        // "keyed_images" is merged one named thing at a time rather than wholesale: a provider declaring a single product's photographs would otherwise take away every other provider's - filtered again inside, a named thing left empty being no more an instruction to blank one out than a top-level key left empty is
+        // Merges "keyed_images" per name so one provider doesn't erase others, ignoring empty ones
         $declaredKeyed = array_filter($declared['keyed_images'] ?? []);
         $keyed = array_merge($this->media['keyed_images'] ?? [], $declaredKeyed);
         unset($declared['keyed_images']);
@@ -45,12 +45,8 @@ class PlaceholderMediaRegistry
         return $this->media['images'] ?? [];
     }
 
-    /**
-     * The pictures of one named thing, in the order they were declared - empty for anything the site has none of,
-     * which is what every site starts as and what each caller falls back from on its own.
-     *
-     * @return list<string>
-     */
+    // The pictures of one named thing, in the order they were declared - empty for anything the site has none of, which is what every site starts as and what each caller falls back from on its own.
+    /** @return list<string> */
     public function getImagesFor(string $key): array
     {
         return $this->media['keyed_images'][$key] ?? [];

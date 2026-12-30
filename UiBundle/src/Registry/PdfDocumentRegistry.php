@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Registry;
 
 use c975L\UiBundle\Contract\PdfDocumentSourceInterface;
 
-// Collects the PDF documents the satellite bundles declare, so PdfThumbnailHealthCheckProvider reports on the whole site rather than on this bundle's own library alone. Empty as long as nothing is declared, the check then reading its own medias and nothing more
+// Collects satellite bundles' PDFs for PdfThumbnailHealthCheckProvider, so the whole site is checked
 class PdfDocumentRegistry
 {
     /**

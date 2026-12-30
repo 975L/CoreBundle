@@ -17,7 +17,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Resolves, for the Media library, the medias carrying a site-wide graphic role (favicon, logo...) - they belong to no Block, so BlockMediaUsageProvider skips them, and they are edited from their own screen rather than from a page
+// Media library usage of site graphic roles, which have no Block and their own screen
 class SiteGraphicMediaUsageProvider implements MediaUsageProviderInterface
 {
     private const array ROLE_LABELS = [
@@ -55,7 +55,7 @@ class SiteGraphicMediaUsageProvider implements MediaUsageProviderInterface
                     ->setAction(Action::EDIT)
                     ->setEntityId($media->getId())
                     ->generateUrl(),
-                // A site-wide role has no bin to sit in: the favicon a site serves is served, so the verdict is given rather than left open (see MediaUsageProviderInterface) - which is what keeps a media carrying a role out of the library's hidden ones, whatever else holds it
+                // Site graphics are always served, so never binned, keeping them out of hidden media
                 'binned' => false,
             ];
         }

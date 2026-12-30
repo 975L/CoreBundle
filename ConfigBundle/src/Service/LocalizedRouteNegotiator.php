@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 
-// The three things a controller answering both "/shop" and "/en/shop" has to do, said once for every bundle declaring such a pair - refuse a language the thing says nothing in, move a visitor who asked for one, tell the caches a bare url varies on what the browser announced - with the languages passed in rather than read off an entity: a page is translated beside itself, a book is a row per language, a product will be something else again, and what they have in common is the list, not how it is arrived at (see SiteBundle's PageController, the original of all three)
+// Shared handling for "/shop" and "/en/shop" pairs: refuse an unsupported language, redirect for the asked one, set cache Vary
 class LocalizedRouteNegotiator
 {
     public function __construct(
@@ -35,7 +35,7 @@ class LocalizedRouteNegotiator
         return !\is_string($locale) || '' === $locale || \in_array($locale, $translatedLocales, true);
     }
 
-    // Where a visitor asking for another language should be sent from a bare url, and null when they should stay: only a language they actually asked for counts - the one the browser announced, the one just picked from the menu (which lands in the query, a first click having no session yet), or the one picked earlier and kept under Symfony's "_locale" session key. Announcing none of the three they stay, a crawler having no business being moved off the url it requested, and staying puts the writing language back on the request, a bare url being the writing language's own
+    // Redirect target only for a language actually asked (browser, menu query, session "_locale"), else null and the writing language is restored
     /**
      * @param list<string>         $translatedLocales
      * @param array<string, mixed> $parameters
@@ -53,7 +53,7 @@ class LocalizedRouteNegotiator
             || ($request->hasPreviousSession() && $locale === $request->getSession()->get('_locale'));
 
         if ($asked && $locale !== $this->siteLocales->getDefaultLocale() && \in_array($locale, $translatedLocales, true)) {
-            // The query string goes along: a campaign's "utm_source" or a block's own filter would otherwise be dropped by the redirect. The route's own parameters come first, and the language right after them, so a "?page=" or a "?_locale=" of the visitor's own making is absorbed by the key collision rather than sending them somewhere else
+            // Keeps the query string, with route params then language first so a visitor's own "?page=" or "?_locale=" cannot override them
             return new RedirectResponse($this->urlGenerator->generate($route . '_localized', $parameters + ['_locale' => $locale] + $request->query->all()));
         }
 
@@ -63,7 +63,7 @@ class LocalizedRouteNegotiator
         return null;
     }
 
-    // The route being served named as the bundle declared it, whichever of the pair answered: a controller comparing the current route against one of its own - a canonical url, a redirect onto another of its screens - would otherwise stop recognising itself the day the pair was declared
+    // The route as the bundle declared it, whichever of the pair answered, so controllers comparing route names still recognise it
     public function bareRoute(Request $request): ?string
     {
         $route = $request->attributes->get('_route');
@@ -76,7 +76,7 @@ class LocalizedRouteNegotiator
             : $route;
     }
 
-    // A bare url is answered in the writing language or redirected, and which of the two depends on what the browser announced: a shared cache holding one answer for every visitor has to be told. A localised url says its language in itself and varies on nothing
+    // A bare url's response depends on the browser language, which shared caches must be told; a localised url varies on nothing
     public function vary(Request $request, Response $response): Response
     {
         if (null === $request->attributes->get('_locale') && $this->siteLocales->isMultilingual()) {

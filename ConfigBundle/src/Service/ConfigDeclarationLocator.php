@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Service;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Locates every configs*.json declaring config entries - the single source of truth for what a config entry is, shared by c975l:config:load-all (what to load) and c975l:config:prune (what is no longer declared)
+// Locates every configs*.json, the single source of truth for config entries, shared by c975l:config:load-all and c975l:config:prune
 class ConfigDeclarationLocator
 {
     public function __construct(
@@ -42,7 +42,7 @@ class ConfigDeclarationLocator
         return $this->slugsIn($this->findFiles());
     }
 
-    // Returns the slugs declared by a c975L bundle Composer installed but bundles.php does not register. Invisible to findFiles() on purpose - a bundle the application does not run has no business creating rows in its database - but a caller deleting undeclared entries has to know about them: those rows are not orphans, their bundle only needs enabling (see ConfigPruneCommand)
+    // Slugs of installed but unregistered c975L bundles, which findFiles() skips; their rows are not orphans, the bundle only needs enabling
     public function findUnregisteredSlugs(): array
     {
         $files = [];
@@ -108,7 +108,7 @@ class ConfigDeclarationLocator
         }
     }
 
-    // Returns the declaration files that exist but can't be parsed - their slugs are missing from findDeclaredSlugs(), so any caller deleting undeclared entries (c975l:config:prune) must refuse to run rather than take them for orphans
+    // Unparsable declaration files; their slugs are missing from findDeclaredSlugs(), so c975l:config:prune must refuse to run
     public function findUnreadableFiles(): array
     {
         $unreadable = [];

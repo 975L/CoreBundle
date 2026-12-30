@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Twig;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// The meta tags a third-party service asks for to prove the site's owner holds its account (Pinterest, Meta, Bing…), read from one key so a new service needs no code - Google is better proved by a DNS record, which covers the whole domain
+// Ownership verification meta tags for third-party services (Pinterest, Meta, Bing), read from one key; Google is better proved by a DNS record
 class DomainVerificationExtension
 {
     public function __construct(

@@ -59,7 +59,7 @@ class RedirectCrudControllerTest extends TestCase
         );
     }
 
-    // AbstractCrudController::configureFields() only ever calls getDefaultFields() on whatever the container returns for FieldProvider::class - the real one is final readonly, so an anonymous object with that single method stands in for it
+    // configureFields() only calls getDefaultFields(), so an anonymous object stands in for the final readonly FieldProvider
     private function createFieldContainer(): Container
     {
         $container = new Container();

@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// What the markup, the barrel and the stylesheet have to say for the controller to have anything to work with - read as text, which is what they are
-// What the controller then does with it is TocBehaviourTest's, run in a browser: which entry lights up, what it announces, and what it leaves behind on disconnect were all asserted here as lines of source, which passes on a line sitting in a branch nothing reaches and fails on a rename that changed nothing
+// Checks markup, barrel and stylesheet as text; the controller's behaviour is TocBehaviourTest's
 class TocControllerTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/toc.js';
@@ -43,7 +42,7 @@ class TocControllerTest extends TestCase
         $this->assertStringNotContainsString('toc-link--current', $this->read(self::COMPONENT));
     }
 
-    // The bar comes to rest over the page, so a section jumped to would land under it. The room is left by the stylesheet alone, on .toc-target: a nonced style-src drops any rule a script writes onto an element, which is what measuring it here would have come to
+    // The fixed bar would cover jump targets, so .toc-target leaves room in CSS, as nonced style-src drops script-written rules
     public function testTheRoomLeftAboveASectionIsTheStylesheetsAndNeverWrittenByTheController(): void
     {
         $controller = $this->read(self::CONTROLLER_JS);

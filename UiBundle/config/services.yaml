@@ -6,23 +6,17 @@ services:
 
     c975L\UiBundle\:
         resource: '../src/'
-        # Maker/ excluded: it extends symfony/maker-bundle's AbstractMaker, a dev-only dependency - registered separately in services_maker.yaml, imported only when that class is available (see c975LUiBundle::loadExtension()), so a plain resource-glob scan never autoloads it in prod
-        # Model/ excluded: plain value objects (e.g. CollectionItem) built by application code, not services - autowiring one fails on its first scalar constructor argument
-        # Field/ excluded: EasyAdmin fields, built by their own static new() with a private constructor, which the container refuses to instantiate - a CRUD controller calls them directly, nothing asks the container for one
-        # Testing/ excluded: test utilities that ship so the bundles depending on this one can run the same stylesheet analysis over their own sheets, never instantiated by the application itself
-        # Video/ excluded: an enum and the value object it builds, read statically by whoever needs them - autowiring ResolvedVideo fails on the enum the container refuses to instantiate
-        # Migrations/ excluded: data migrations played by doctrine:migrations:migrate, which builds them itself
-        # Form/ChoiceList/ excluded: choice loaders built by their form type for one field at a time, over the list it hands them - autowiring one fails on that list
+        # Excludes non-services and dev-only classes (Maker/, Model/, Field/, Testing/, Video/, Migrations/, Form/ChoiceList/) from autowiring
         exclude: '../src/{DependencyInjection,Entity,Field,Form/ChoiceList,Maker,Migrations,Model,Testing,Video}'
 
-    # Not shared: each provider staging its rows gets an instance of its own, so a linker never yields what another bundle staged - those rows would be recorded under the wrong bundle, and taken back with it (see DemoFixtureTranslator)
+    # Not shared, so a linker never yields rows staged by another bundle, which would be recorded under it (see DemoFixtureTranslator)
     c975L\UiBundle\Service\DemoFixtureTranslator:
         shared: false
 
     # VichUploaderBundle registers its concrete UploaderHelper without an alias for its interface, which MediaUrlExtension autowires
     Vich\UploaderBundle\Templating\Helper\UploaderHelperInterface: '@Vich\UploaderBundle\Templating\Helper\UploaderHelper'
 
-    # Three classes implement PdfGeneratorInterface - the two engines and the service picking between them - so the contract has to say which one a caller gets. It is the picker: which engine draws a document is decided per site from "ui-pdf-engine", and nothing calling for a PDF has to know there are two (see PdfGenerator)
+    # The alias picks PdfGenerator, the service choosing an engine per site from "ui-pdf-engine", over the two engines
     c975L\UiBundle\Contract\PdfGeneratorInterface: '@c975L\UiBundle\Service\PdfGenerator'
 
     c975L\UiBundle\Service\StylesheetProvider:
@@ -30,7 +24,7 @@ services:
             - { name: 'ui.stylesheet', priority: 100 }
             - { name: 'ui.management_stylesheet', priority: 100 }
 
-    # Between the bundles (100) and an app's own theme files (auto-tagged at -100 by StylesheetRegistryPass): the admin's theme values have to override every bundle's compiled defaults, and to be overridden in turn by any token the site took back in its assets/styles/themes/*.css
+    # Priority between bundles (100) and app theme files (-100), so admin theme values override bundle defaults but not site tokens
     c975L\UiBundle\Service\ThemeVariablesStylesheetProvider:
         tags:
             - { name: 'ui.stylesheet', priority: 0 }
@@ -44,12 +38,12 @@ services:
         arguments:
             $formLimiterFactory: '@?limiter.ui_form'
 
-    # Same reading as the form limiter above: c975LUiBundle prepends "ui_rating" itself, so a public vote route is never served unlimited, and a site that took the limiter away still gets a controller rather than a container that refuses to compile
+    # The bundle prepends "ui_rating" itself, so the vote route is always limited, and removing the limiter still compiles
     c975L\UiBundle\Controller\RatingController:
         arguments:
             $ratingLimiterFactory: '@?limiter.ui_rating'
 
-    # Same reading as the two limiters above: c975LUiBundle prepends "ui_favorite" itself, so the public wishlist routes are never served unlimited, and a site that took the limiter away still gets a controller rather than a container that refuses to compile
+    # The bundle prepends "ui_favorite" itself, so wishlist routes are always limited, and removing the limiter still compiles
     c975L\UiBundle\Controller\FavoriteController:
         arguments:
             $favoriteLimiterFactory: '@?limiter.ui_favorite'
@@ -90,8 +84,7 @@ services:
         arguments:
             $secret: '%kernel.secret%'
 
-    # NelmioSecurityBundle registers its CSP listener under its own service id alone, aliasing nothing on the class - so CspNonceProvider, which type-hints that class, is not autowirable in a consuming app and brings the whole container down on the first cache:clear
-    # Wired here rather than aliased: the listener only exists once a site has configured a csp section, and a site that has not is one whose pages carry no nonce at all - it gets an empty one rather than a container that refuses to compile (see CspNonceProvider::styleNonce)
+    # NelmioSecurityBundle's CSP listener has no class alias and exists only with a csp config, so it is wired here by id (empty nonce else)
     c975L\UiBundle\Service\CspNonceProvider:
         arguments:
             $listener: '@?nelmio_security.csp_listener'
@@ -140,7 +133,7 @@ services:
               translatable: 'title, description'
               template: '@c975LUi/blocks/Audio.html.twig'
               category: 'label.category_media'
-              # Explicit list rather than "audio/*", same reasoning as the "video" kind below: these are the formats every browser's <audio> can play, and the block's own form no longer asks for the format, it's read back from the uploaded file's mimeType
+              # Explicit list, not "audio/*": formats every browser can play, the mimeType being read back from the uploaded file
               media_types: 'audio/mpeg,audio/ogg,audio/wav'
               media_help: 'label.audio_media_help'
               priority: 70
@@ -195,8 +188,7 @@ services:
               pickable: true
               cacheable: true
 
-    # Never offered in the block picker (pickable: false) - only ever built transiently by CollectionExtension::renderItems(), one per "collection" block item, see CollectionItemType
-    # Cacheable, though it has no id to be keyed on: CollectionRuntime names each item after its source and its own slug instead, so one character's card is a single entry every "collection" block pointing at that source hits, on whichever page it sits. A transient item built by anything that does NOT hand such a key (a showcase's fixtures, see GalleryShowcaseProvider) simply isn't cached, there being nothing to identify it by
+    # Not pickable, built by CollectionExtension::renderItems(); cached by source and slug across blocks, uncached without such a key
     ui.block.collection_item:
         class: stdClass
         tags:
@@ -246,7 +238,7 @@ services:
               pickable: true
               cacheable: true
 
-    # Two faces of one card, turned by a button (see assets/js/flip-card.js). Its medias are ordered like image_compare's: the first is the front face's image, the second the back's - hence multi upload, an editor picking both in one go
+    # Two-faced card turned by a button (see assets/js/flip-card.js), medias ordered front then back, hence multi upload
     ui.block.flip_card:
         class: stdClass
         tags:
@@ -259,7 +251,7 @@ services:
               template: '@c975LUi/blocks/FlipCard.html.twig'
               category: 'label.category_elements'
               media_types: 'image/*'
-              # No multi-upload here, unlike the other kinds taking more than one image: this one takes two at most, each belonging to a named face, and a bulk file input beside the collection that already adds them one by one only asked the editor which of the two to use
+              # No multi-upload: at most two images, each for a named face, so a bulk input would only confuse which one is used
               media_help: 'label.flip_card_media_help'
               # Right under "card" (100), the kind an editor reaching for this one just looked at
               priority: 99
@@ -298,7 +290,7 @@ services:
               pickable: true
               cacheable: true
 
-    # Which provider draws it and which key it draws with are site-wide settings ("ui-map-provider", "ui-map-google-api-key"), never fields of this form - see MapType. Only the title is translatable: a place is where it is in every language, and the collection holding those places is not a per-locale screen (same reading as process_steps)
+    # Provider and key are site settings ("ui-map-provider", "ui-map-google-api-key"); only the title is translatable, places are not
     ui.block.map:
         class: stdClass
         tags:
@@ -417,7 +409,7 @@ services:
               translatable: 'title, description'
               template: '@c975LUi/blocks/Video.html.twig'
               category: 'label.category_media'
-              # Explicit list rather than "video/*": these three are the formats every browser's <video> can actually play, and it's this list that fills the upload's "accept" - the block's own form no longer asks for the format, it's read back from the uploaded file's mimeType. "image/*" is the optional cover image (poster), see blocks/Video.html.twig
+              # Explicit list, not "video/*": playable formats that fill the upload's "accept"; "image/*" is the optional poster (Video.html.twig)
               media_types: 'video/mp4,video/webm,video/ogg,image/*'
               media_help: 'label.video_media_help'
               priority: 80
@@ -436,7 +428,7 @@ services:
               translatable: 'src, title, description'
               template: '@c975LUi/blocks/VideoIframe.html.twig'
               category: 'label.category_media'
-              # The single media is the player's poster - either imported from the platform by ticking the block's own "importPoster" (see VideoPosterImporter) or uploaded here by hand. Its presence is also what turns the player into click-to-play (see assets/js/video-iframe.js)
+              # The single media is the poster, imported via "importPoster" (VideoPosterImporter) or uploaded; it makes the player click-to-play
               media_types: 'image/*'
               media_help: 'label.video_iframe_media_help'
               priority: 60
@@ -455,7 +447,7 @@ services:
               translatable: 'badge, title, subtitle, primaryLabel, secondaryLabel, statValue, statLabel'
               template: '@c975LUi/blocks/Hero.html.twig'
               category: 'label.category_sections'
-              # Same three video formats as the "video" kind - the ones every browser's <video> can play - beside the images. A video is always painted behind the section, an image beside the text or behind it, told apart by mimetype in blocks/Hero.html.twig
+              # Same three video formats as "video" plus images: a video goes behind the section, an image beside or behind (see Hero.html.twig)
               media_types: 'image/*,video/mp4,video/webm,video/ogg'
               media_help: 'label.hero_media_help'
               media_multi_upload: true
@@ -508,7 +500,7 @@ services:
               pickable: true
               cacheable: true
 
-    # Slots are real nested Block rows (see Block::$slots), each picked/edited through the normal kind form - cacheable like any other kind since BlockCacheTagResolver puts every slot's own "block_{id}" on this block's entry, and BlockCacheInvalidationListener walks back up to it whenever one of them changes. A slot of a kind that can't be cached (a form, a twig_content) takes the whole container out of the cache with it, its html being held here verbatim.
+    # Slots are nested Block rows (Block::$slots), cached under their own tags; an uncacheable slot takes the whole container out of cache
     ui.block.flex_columns:
         class: stdClass
         tags:
@@ -526,9 +518,7 @@ services:
               container: true
               slot_context: 'flex_columns_slot'
 
-    # A single flex_columns column, itself grouping several other blocks (its own "slots") - only ever meant to be picked as a flex_columns row's own slot (contexts restricts it to BlockRegistry::FLEX_COLUMNS_SLOT_CONTEXT, which is exclusive, so it is also the ONLY kind offered there).
-    # Every real picker passes a context (PageCrudController 'page', MenuCrudController 'menu', BlockFormController the container's own slot context), so this kind only ever shows up in a flex_columns row's slots - a context-less caller would still list it, harmless if it ever happens, it just renders its slots with no wrapper of its own.
-    # Its priority only ever ranks it in such a context-less picker, never in a row's slots, where the exclusive context already leaves it alone in the list - so it stays where every other kind of the "sections" category puts it, rather than opening one it has no business opening.
+    # A flex_columns column grouping blocks, only offered in a row's slots via the exclusive FLEX_COLUMNS_SLOT_CONTEXT
     ui.block.flex_column:
         class: stdClass
         tags:
@@ -546,9 +536,7 @@ services:
               contexts: 'flex_columns_slot'
               slot_context: 'flex_slot_nested'
 
-    # The link to this bundle's own wishlist page, offered to whoever builds menus out of these blocks (SiteBundle's navbar and footer) rather than declared over there: the page, the heart and the count are this bundle's, so the item leading to them is too, and a menu simply lists what it is offered
-    # "menu_navbar" is an exclusive context (see BlockRegistry::EXCLUSIVE_CONTEXTS): opting into it is what gets the item offered in a navbar at all, where only links are. "menu_slot" is not this bundle's own - it is the slot context of the "menu_group" a menu builds its lines with, named here so the item can be dropped into one
-    # The site search: a field asking the site's own LLM about the site's own pages (see AiSiteSearch). Not cached: it is drawn only while the search is on, which a config change decides without touching the block
+    # Wishlist menu link ("menu_navbar" is exclusive, "menu_slot" is menu_group's) and site search (AiSiteSearch), uncached as config-driven
     ui.block.ai_search:
         class: stdClass
         tags:
@@ -563,7 +551,7 @@ services:
               pickable: true
               cacheable: false
 
-    # The site's app: the browser's install button, its Play Store listing and the screens of the manifest (see PwaController). Not cached: all of it is the site's config and its "app-screenshot" graphics, which change without touching the block
+    # The site's app: install button, Play Store listing and manifest screens (PwaController), uncached as config and graphics change
     ui.block.app_install:
         class: stdClass
         tags:
@@ -594,8 +582,7 @@ services:
               cacheable: false
               contexts: 'menu,menu_navbar,menu_slot'
 
-    # The one container with no chrome of its own: a bare row (or stack) around blocks that would otherwise sit side by side at the top level, e.g. a footer menu's social links on their own line above its links.
-    # No slot_context of its own, so its slots take BlockRegistry::SLOT_CONTEXT, where containers are excluded - a group can't hold another group, which is the depth guard a chromeless wrapper would otherwise miss.
+    # Chromeless row or stack of blocks, its slots using BlockRegistry::SLOT_CONTEXT, which excludes containers to limit depth
     ui.block.block_group:
         class: stdClass
         tags:
@@ -611,7 +598,7 @@ services:
               cacheable: true
               container: true
 
-    # A stack of full "card" blocks (or any other kind) with a section-level eyebrow/title/anchor - same container mechanism as flex_columns above, but its slots render inside ".cards" (see components/Section/Cards.html.twig), the same fixed-width flex row used when "card" blocks are placed bare and consecutively in the page flow (see Blocks.html.twig) - giving that exact look plus an anchor and section head, which bare consecutive "card" blocks can't have on their own.
+    # Stack of "card" or other blocks with eyebrow, title and anchor, slots rendered in ".cards" like bare consecutive cards
     ui.block.section_cards:
         class: stdClass
         tags:
@@ -675,7 +662,7 @@ services:
               pickable: true
               cacheable: true
 
-    # A grid of whole blocks under a section head, same container mechanism as flex_columns/section_cards above, and like section_cards it declares no slot_context: any kind can fill a cell, "video_iframe" and "video" being what it is for. Slots rather than a media collection of its own precisely so a grid of platform players inherits the consent dance (nocookie rewrite, banner contract, click-to-play, poster import) from the block that already carries it, instead of implementing it a second time
+    # Grid of whole blocks under a section head, any kind per cell; slots so video players reuse the consent handling of their blocks
     ui.block.video_grid:
         class: stdClass
         tags:
@@ -693,7 +680,7 @@ services:
               cacheable: true
               container: true
 
-    # Its items come from another bundle's own entity (see CollectionSourceProviderInterface), which BlockCacheInvalidationListener knows nothing about - so the source is the one declaring the tags its items are cached under, and its own bundle the one invalidating them. A source declaring none is still rendered live, CollectionBlockCacheTagProvider vetoing the entry rather than letting it go stale forever
+    # Items come from another bundle's entity (CollectionSourceProviderInterface), so the source declares cache tags, else rendered live
     ui.block.collection:
         class: stdClass
         tags:

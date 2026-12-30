@@ -16,7 +16,7 @@ use c975L\UiBundle\Form\FormSubmissionType;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Turns what a visitor submitted through a Form into what a person reads: each field under its label, a choice by its option, a checkbox as yes or no, a calculator's results after them. Shared by the e-mail a form sends (see SendEmailFormAction) and the visitors' reports (see ReportService)
+// Turns a Form submission into readable lines, shared by the form email and visitor reports
 class FormSubmissionLabeller
 {
     public function __construct(
@@ -27,7 +27,7 @@ class FormSubmissionLabeller
     ) {
     }
 
-    // What a submission reads as, label => value: each field as the visitor read it - a choice by its option's label, "A4" rather than the "1.6" a formula reads - then, for a calculator given this action, each visible result as the page showed it. A repeated label is disambiguated here, only "name" being unique, else one value would be lost
+    // Submission as label => value as the visitor read it, with visible results, disambiguating repeated labels
     /**
      * @param list<string> $exceptNames the fields a caller reads on its own, by name
      *
@@ -87,7 +87,7 @@ class FormSubmissionLabeller
         return array_values(array_filter(is_array($value) ? $value : [$value], static fn (mixed $file): bool => $file instanceof UploadedFile));
     }
 
-    // A choice's submitted value is what a formula reads, its label what the visitor picked - the value itself when no option matches it any more. A checkbox reads as a translated yes/no rather than a bare 1 or nothing
+    // Shows a choice's label, or its value when no option matches, and a translated yes/no for checkboxes
     private function readableValue(FormField $field, mixed $value): mixed
     {
         if (FormField::TYPE_CHECKBOX === $field->getType()) {

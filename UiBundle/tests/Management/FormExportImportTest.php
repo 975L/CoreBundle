@@ -91,7 +91,7 @@ class FormExportImportTest extends TestCase
         $this->assertSame(['litres', 'economies'], $this->names($existing->getOutputs()->toArray()));
     }
 
-    // The very case a synchronisation is made of: the Form is already there. An output re-created under a name the Form still holds would have Doctrine INSERT it before deleting the old row, and form_output_unique refuse the pair - so a homonym is updated in place instead
+    // When the Form exists, a homonym output is updated in place, else Doctrine INSERTs before DELETE and form_output_unique refuses
     public function testImportingOverAnExistingFormUpdatesAnOutputOfTheSameNameInPlace(): void
     {
         $kept = new FormOutput()->setName('litres')->setLabel('Vieux libellé')->setExpression('0')->setPosition(9);
@@ -120,7 +120,7 @@ class FormExportImportTest extends TestCase
         $this->assertContains('email', $this->names($existing->getFields()->toArray()));
     }
 
-    // A Form this import creates elsewhere has to be marked the way its own bundle would have marked it, or FormSeeder::backfillForm - which only ever brings a still-restricted row up to date - would never look at it again
+    // A Form created by this import elsewhere must be marked restricted as its bundle would, or FormSeeder::backfillForm never updates it
     public function testTheRestrictedFlagIsAppliedOnTheRowThisImportCreates(): void
     {
         $seeded = new Form()
@@ -199,10 +199,8 @@ class FormExportImportTest extends TestCase
         return new FormExportProvider($this->createStub(FormRepository::class))->serialize([$form]);
     }
 
+    // Runs the import against the Form the repository is made to answer with - $created catches the one a create writes into, the entity manager being a stub that persists nowhere.
     /**
-     * Runs the import against the Form the repository is made to answer with - $created catches the one a
-     * create writes into, the entity manager being a stub that persists nowhere.
-     *
      * @param list<array<string, mixed>> $items
      *
      * @return array{created: int, updated: int}

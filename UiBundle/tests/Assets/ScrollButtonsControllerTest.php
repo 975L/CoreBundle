@@ -121,7 +121,7 @@ class ScrollButtonsControllerTest extends TestCase
         $this->assertMatchesRegularExpression('/a\.pullDown,\s*\na\.backTop \{[^}]*filter: opacity\(var\(--back-pull-opacity\)\)/s', $this->read(self::STYLESHEET));
     }
 
-    // The arrow follows --back-pull-color instead of staying the black a png was drawn in, and the two files it used to be are deleted: an unresolvable url() fails the compilation of every bundle stylesheet at once
+    // The arrow follows --back-pull-color and the two png files are gone, since an unresolvable url() breaks every bundle stylesheet
     public function testTheArrowIsAnInlineSvgAndNoPngIsNamedAnyMore(): void
     {
         $component = $this->read(self::COMPONENT);

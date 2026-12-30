@@ -10,15 +10,15 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// What this bundle can honestly claim, and nothing more. Declaring public/medias from here would have covered every other bundle's uploads - the very habit the provider interface exists to break, and the reason a site with an unusual layout used to be backed up wrongly rather than differently. Each bundle declares its own folders
+// Declares only its own folders, each bundle declaring its uploads
 class ConfigBackupPathProvider implements BackupPathProviderInterface
 {
     public function getBackupPaths(): array
     {
         return [
-            // Neither in git nor in the database, and the one file whose absence stops a restored server from starting at all: APP_SECRET, the mailer DSN, the database url. Small enough to be archived whole on every run, so its history is kept too
+            // .env.local, unversioned and needed to start a restored server, archived with history every run
             new BackupPath('.env.local', BackupPath::MODE_ARCHIVE),
-            // The over-the-air updates of the site's mobile apps, signed and dropped by the deployment script where installed apps read them, so never moved under medias: mirrored, and kept off the intrusion check that their .htaccess would trip
+            // Mobile app OTA updates, mirrored in place and excluded from the intrusion check their .htaccess would trip
             new BackupPath('public/app-updates', BackupPath::MODE_MIRROR, false),
         ];
     }

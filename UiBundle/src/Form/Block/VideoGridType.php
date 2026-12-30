@@ -14,8 +14,7 @@ use c975L\UiBundle\Form\LinkTargetType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// The "data" sub-form of the "video_grid" container kind - the videos themselves are its slots, each a full "video_iframe" (a platform url, its own poster, its own consent) or "video" (an uploaded file) block, so nothing about a video is entered here
-// A container rather than a media collection of its own: a grid holding platform players has to carry the whole consent dance (nocookie rewrite, banner contract, click-to-play, poster import), all of which "video_iframe" already carries alone in the page flow. Duplicating it per grid item would be a second implementation of the one thing on this page that must not be got wrong
+// Sub-form of "video_grid", whose slots are full video blocks, so consent handling isn't duplicated
 class VideoGridType extends AbstractSectionHeadContainerType
 {
     #[\Override]

@@ -17,7 +17,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Whether visitors may report a problem on the thing being edited - as its kind says, on, or off - dropped in the edit screen of a bundle offering that kind (see ReportTargetProviderInterface): ReportStateField::new('book') where the template draws ui_report('book', book.id). Stored as a ReportSetting, never on the thing itself
+// Allow reports on the edited thing (kind default, on or off), stored as a ReportSetting, never on the thing
 final class ReportStateField implements FieldInterface
 {
     use FieldTrait;

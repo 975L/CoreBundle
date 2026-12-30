@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 
-// Writes one public/sitemap-<name>.xml per registered SitemapProviderInterface, plus the sitemap-index.xml declaring them all - so a bundle with public urls only ever supplies urls, and never renders or writes a sitemap itself. Lives here rather than in SiteBundle so any combination of bundles gets its sitemaps, SiteBundle installed or not (same reason HealthCheckRunner is here)
+// Writes each provider's sitemap and the index, so bundles only supply urls, without SiteBundle
 class SitemapWriter
 {
     // Applied to an url a provider left incomplete, so a missing key never produces an empty element
@@ -68,7 +68,7 @@ class SitemapWriter
             $urls = $isPrivate ? [] : $provider->getUrls();
             $sitemapFile = $this->sitemapFolder . '/sitemap-' . $name . '.xml';
 
-            // A provider with nothing to declare (a bundle installed but not used yet) gets no file at all, rather than an empty urlset the index would point at, and any file left by a previous run is removed so nothing stale keeps being served
+            // A provider with nothing to declare gets no file, and any file from a previous run is removed
             if ([] === $urls) {
                 $this->filesystem->remove($sitemapFile);
 
@@ -93,16 +93,16 @@ class SitemapWriter
         return $names;
     }
 
-    // The urls the last write() declared, read before normalizeUrls() defaults a missing lastmod to today - so IndexNowNotifier can tell a page that changed from one that only declares no date, without asking every provider for its urls a second time
+    // Urls of the last write() before lastmod defaults to today, so IndexNowNotifier detects real changes
     public function getDeclaredUrls(): array
     {
         return $this->declaredUrls;
     }
 
-    // Creates the index declaring the sub-sitemaps just written, each dated by the most recent url it holds. $lastmods is keyed by sitemap name and stays optional, an index without dates being valid on its own - it only costs the crawler the download it could have skipped
+    // Index of written sitemaps, each dated by its newest url, $lastmods optional
     public function writeIndex(array $names, array $lastmods = []): void
     {
-        // Nothing was written (a brand new site, or every page opted out of indexing), so there's nothing to declare - and a previous index has to go with the sitemaps write() just removed, or it keeps pointing search engines and SeoFilesWriter's robots.txt at files that no longer exist
+        // Removes the previous index when nothing was written, so it does not point at deleted files
         if ([] === $names) {
             $this->filesystem->remove($this->sitemapFolder . '/sitemap-index.xml');
 
@@ -123,7 +123,7 @@ class SitemapWriter
         $this->filesystem->dumpFile($this->sitemapFolder . '/sitemap-index.xml', $sitemapIndexContent);
     }
 
-    // The most recent "lastmod" among the urls a sitemap declares, which is that sitemap's own date: a crawler reads it off the index to decide whether the file is worth downloading again, and one older than an url inside would have it skip a page that did change
+    // Newest url lastmod dates the sitemap, else crawlers would skip changed pages
     private function latestLastmod(array $urls): ?string
     {
         $latest = null;
@@ -141,7 +141,7 @@ class SitemapWriter
         return $latest;
     }
 
-    // Fills in the keys a provider left out, and converts its 0-10 "priority" to the 0.0-1.0 the protocol accepts, bounded - so an incomplete or out of range url still produces a valid sitemap, and every provider keeps declaring priorities on the same admin-facing scale as Page::$priority
+    // Fills missing keys and converts 0-10 priority to bounded 0.0-1.0, so sitemaps stay valid
     private function normalizeUrls(array $urls): array
     {
         return array_map(fn (array $url): array => [
@@ -155,7 +155,7 @@ class SitemapWriter
         ], $urls);
     }
 
-    // The videos the page plays, as schema.org VideoObjects - only those carrying the four fields a <video:video> cannot go without, an incomplete one being an entry Google rejects whole (see SitemapProviderInterface)
+    // Videos the page plays as schema.org VideoObjects, only those with the four required fields, as Google rejects an incomplete <video:video> entry
     private function normalizeVideos(mixed $videos): array
     {
         return array_values(array_filter(

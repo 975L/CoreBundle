@@ -1,6 +1,6 @@
-{# <twig:c975LUi:Video:Iframe src="your-url" [title="optional title"] [description="optional description"] [poster="optional image url"] [caption="false"] [class="your-css-classes"] [width="auto"] [height="auto"] [level="h3"]/> #}
+{# <twig:c975LUi:Video:Iframe src [title] [description] [poster] [caption] [class] [width] [height] [level]/> #}
 {# The real <iframe> is created client-side behind cookie consent, so this markup stays cacheable #}
-{# "caption" only hides the heading and the legend, never the title itself: that one goes on naming the player to a screen reader, which is the one place it is not optional. For a page laying out its own heading around this component - a gallery's media page, say - where a second one would read as a duplicate #}
+{# "caption" hides heading and legend only, the title still naming the player for screen readers #}
 {% set caption = caption is defined ? caption|to_bool : true %}
 {# The title's rank: <h3> by default, under whatever section holds the player, <h2> when the block stands straight in the page. Matched, not interpolated: it writes a tag name #}
 {% set level = level|default('') in ['h2', 'h3', 'h4'] ? level : 'h3' %}

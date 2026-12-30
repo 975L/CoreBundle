@@ -30,13 +30,8 @@ class FavoriteRepository extends ServiceEntityRepository
         return $this->findOneBy(['ownerType' => $ownerType, 'ownerId' => $ownerId, 'holder' => $holder]);
     }
 
-    /**
-     * A whole list in one query, newest first: what the visitor put aside last is what they are coming back for.
-     *
-     * Grouped by kind rather than returned flat, because that is how it is drawn: one provider resolves one kind of thing, and a list of thirty entries spread over three kinds runs three queries and not thirty (see FavoriteItemRegistry).
-     *
-     * @return array<string, int[]> owner type => its ids, in the order the list shows them
-     */
+    // One query, newest first, grouped by kind so each provider resolves its own with one query
+    /** @return array<string, int[]> owner type => its ids, in the order the list shows them */
     public function findIdsByHolder(string $holder): array
     {
         $rows = $this->createQueryBuilder('f')
@@ -69,9 +64,8 @@ class FavoriteRepository extends ServiceEntityRepository
         ;
     }
 
+    // What this holder already has among the given ones, telling moves from drops on merge
     /**
-     * The things this holder already has, among those asked about - what the merge below reads to tell an entry it has to move from one it has to drop.
-     *
      * @param array<string, int[]> $ids owner type => its ids
      *
      * @return array<string, int[]> the same shape, holding only what was found
@@ -105,8 +99,7 @@ class FavoriteRepository extends ServiceEntityRepository
         return $existing;
     }
 
-    // Hands every entry of one holder over to another, which is what a visitor logging in does with the list their browser was holding.
-    // Two bulk queries rather than a row-by-row update: what the account already held would break the unique index, so those entries are dropped first and only the rest changes hands
+    // Moves a browser holder's entries to the account on login, deleting duplicates first to keep the unique index
     public function moveHolder(string $from, string $to): int
     {
         $moving = $this->findIdsByHolder($from);
@@ -140,17 +133,14 @@ class FavoriteRepository extends ServiceEntityRepository
         ;
     }
 
-    // Called when the thing put aside is deleted for good, not when it is only trashed: a restored product must find itself in the lists it was in. There is no foreign key to cascade from, $ownerType being a name and not a relation, so whoever deletes says so
+    // Called only on permanent deletion, as trashed items must reappear and no foreign key exists
     public function deleteForOwner(string $ownerType, int $ownerId): int
     {
         return $this->deleteForOwners($ownerType, [$ownerId]);
     }
 
-    /**
-     * The same deletion for a whole set of things at once.
-     *
-     * @param int[] $ownerIds
-     */
+    // The same deletion for a whole set of things at once.
+    /** @param int[] $ownerIds */
     public function deleteForOwners(string $ownerType, array $ownerIds): int
     {
         if ([] === $ownerIds) {

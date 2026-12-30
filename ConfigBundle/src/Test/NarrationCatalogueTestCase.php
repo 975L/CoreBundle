@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Test;
 
 use PHPUnit\Framework\TestCase;
 
-// A narration is never drawn, so a key missing from its catalogue shows nowhere: the films read the fallback and nobody notices until one is filmed. Extended once per bundle shipping narrations, see ConfigBundle's README
+// A missing narration key shows nowhere until filmed; extended once per bundle shipping narrations (see ConfigBundle's README)
 abstract class NarrationCatalogueTestCase extends TestCase
 {
     // Every locale a c975L bundle speaks

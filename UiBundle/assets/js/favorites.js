@@ -32,13 +32,13 @@ export default class extends Controller {
             }
             answer = await response.json();
         } catch (error) {
-            // One bucket per address covers the toggle and this list alike (see FavoriteController), so a visitor who has just put a run of things aside lands here on a 429: telling them the list is broken would be false, it is intact and only has to be waited for
+            // Toggle and listing share one rate bucket (see FavoriteController), so a 429 means wait, not a broken list
             this.loadingTarget.textContent = "429" === error.message ? this.throttledLabelValue : this.errorLabelValue;
 
             return;
         }
 
-        // What the server holds, written over what this browser assumed: one visit here and every heart of the site paints right, which is the whole of how a list follows an account onto a device that never saw it
+        // Overwrites local state with the server's, so one visit paints every heart right and the list follows the account across devices
         sync(answer.keys);
 
         // The navbar's own count hears it from the very event a card's heart announces a click with: a browser whose storage was behind would otherwise keep showing what it had assumed until the next click

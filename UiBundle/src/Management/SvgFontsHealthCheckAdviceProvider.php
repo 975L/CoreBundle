@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Management\HealthCheckAdviceBuilder;
 use c975L\ConfigBundle\Management\HealthCheckAdviceProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What to do about the "svg-fonts" rows SvgFontsHealthCheckProvider writes. The row itself names the file and the fonts it depends on, and says to vectorize - which is the verdict, not the way out: whoever reads it in the back office is rarely the person who drew the file, and "convert it to paths" is a menu entry they have never opened. The lines below name that menu entry, and say why the problem is worse than the row makes it sound
+// Advice for "svg-fonts" rows: names the menu entry to convert text to paths, which the row alone doesn't explain
 class SvgFontsHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterface
 {
     public function __construct(

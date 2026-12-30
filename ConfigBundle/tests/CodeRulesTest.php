@@ -37,6 +37,7 @@ class CodeRulesTest extends CodeRulesTestCase
                 'c975L\ConfigBundle\Repository\PasskeyRepository::deleteOfUser' => 'Passkeys are read live at each sign-in, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteOfUser' => 'App tokens are read live at each authentication, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteOfChild' => 'App tokens are read live at each authentication, never cached',
+                'c975L\ConfigBundle\Repository\AppTokenRepository::deleteIdle' => 'App tokens are read live at each authentication, never cached',
                 'c975L\ConfigBundle\Repository\AppTokenRepository::deleteExpiredCodes' => 'App tokens are read live at each authentication, never cached',
                 'c975L\ConfigBundle\Repository\ChildRepository::handOver' => 'Children\'s profiles are account data, read live by their parents\' pages and at each sign-in, never cached',
                 'c975L\ConfigBundle\Repository\ChildRepository::removeForParent' => 'Children\'s profiles are account data, read live by their parents\' pages and at each sign-in, never cached',

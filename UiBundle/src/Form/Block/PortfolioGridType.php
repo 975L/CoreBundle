@@ -39,7 +39,7 @@ class PortfolioGridType extends AbstractBlockType
                 'label' => 'label.title',
                 'required' => false,
             ])
-            // Same field, same reading and same automatic default as CollectionType's: the block's head is the <h2> of the section it opens, and each project's title hangs under it - <h3> when there is a head, <h2> when the grid stands on its projects alone, straight under the page's <h1>
+            // Same heading level field as CollectionType's: project titles are <h3> under a block head, <h2> without
             ->add('level', ChoiceType::class, [
                 'label' => 'label.collection_item_level',
                 'help' => 'label.collection_item_level_help',
@@ -61,7 +61,7 @@ class PortfolioGridType extends AbstractBlockType
                 'label' => 'label.url',
                 'required' => false,
             ])
-            // Picked up by the component to switch its markup, the same field CollectionType offers - a grid of projects reads as cards, a grid of pictures put forward for themselves (covers, posters, the cards of a game) reads better without: no ground, no border, and the ratio each file was uploaded in rather than the 16/10 a screenshot wants
+            // Switches grid markup: cards, or plain pictures in their uploaded ratio for covers and posters
             ->add('variant', ChoiceType::class, [
                 'label' => 'label.variant',
                 'required' => false,
@@ -73,7 +73,7 @@ class PortfolioGridType extends AbstractBlockType
                 // No placeholder, same reading as the level field above: the stored empty value is itself a choice - the card - and not the absence of one
                 'placeholder' => false,
             ])
-            // Off by default: a grid already published goes on rendering exactly as it did, and a project pointing somewhere keeps its link either way (the component's own rule, see components/Portfolio/Grid.html.twig)
+            // Off by default so published grids render unchanged; projects keep their links either way
             ->add('zoom', CheckboxType::class, [
                 'label' => 'label.image_zoom',
                 'help' => 'label.image_zoom_help',

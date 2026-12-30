@@ -40,7 +40,7 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 
 class c975LConfigBundleTest extends TestCase
 {
-    // Each provider mechanism (menu, whatsnew, alert, shortcut, linkable route) needs its own interface -> tag compiler pass; this exercises the passes end-to-end (via addCompilerPass + container compilation) rather than just asserting on pass count/type, since that's what actually breaks silently if an interface/tag pairing is ever mistyped
+    // Exercises each provider's interface to tag compiler pass end to end, as a mistyped pairing breaks silently
     public function testBuildRegistersACompilerPassTaggingServicesForEachProviderInterface(): void
     {
         $container = new ContainerBuilder();
@@ -117,7 +117,7 @@ class c975LConfigBundleTest extends TestCase
         $this->assertCount(1, $passes);
     }
 
-    // Mirrors how Symfony's own kernel invokes it (BundleExtension::load() builds the ContainerConfigurator and calls loadExtension() for us), so this also validates that config/services.yaml itself parses and wires without error
+    // Loads the extension as Symfony's kernel does, validating that config/services.yaml parses and wires
     public function testLoadExtensionImportsServicesYaml(): void
     {
         $container = new ContainerBuilder();
@@ -220,7 +220,7 @@ class c975LConfigBundleTest extends TestCase
         $this->assertSame([], $container->getExtensionConfig('doctrine'));
     }
 
-    // The whole guarantee behind the nonce: the cookie is signed, so a value the server never issued is dropped before CookieNonceGenerator reads it. Both names are listed, the secure one carrying the "__Host-" prefix and this config having no request to pick from
+    // The nonce cookie is signed, so unissued values are dropped; both names listed, "__Host-" included
     public function testPrependExtensionSignsBothNonceCookieNames(): void
     {
         $container = new ContainerBuilder();

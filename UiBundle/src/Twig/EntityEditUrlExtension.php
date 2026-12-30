@@ -18,7 +18,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Twig\Attribute\AsTwigFunction;
 
-// The way from an entity shown on the public site to its back-office form, for the pencil blockEditOverlay draws over a block. A cached fragment is the same for every visitor, so an url only ever lands outside it: on the wrapper of the entity (entity_edit_url, see components/Edit/Entity.html.twig), or as the pattern edit-pencils.js fills from the neutral marks the fragment carries (entity_edit_pattern, mounted by the layout). The CRUD is found by name rather than by a map: App\Entity\Resistant is edited by App\Controller\Management\ResistantCrudController, the convention every c975L bundle and site follows, so a new entity gets its pencil the day its CRUD is written
+// Back-office edit url for the pencils: cached fragments are shared, so urls stay outside them; the CRUD is found by name, Management\<Entity>CrudController
 class EntityEditUrlExtension
 {
     private const string ENTITY_SEGMENT = '\\Entity\\';
@@ -55,7 +55,7 @@ class EntityEditUrlExtension
         return $this->generate($crudController, (string) $entity->getId());
     }
 
-    // The edit url with "__kind__" and "__id__" left to fill, built off this bundle's own media CRUD so the dashboard's prefix is the router's and never restated here. Null for anyone but an editor, and on a dashboard without pretty urls, where the kind is no segment to swap
+    // Edit url with "__kind__" and "__id__" placeholders from the media CRUD, so the router supplies the prefix; null for non-editors or without pretty urls
     #[AsTwigFunction('entity_edit_pattern')]
     public function editPattern(): ?string
     {

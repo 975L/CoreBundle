@@ -25,11 +25,8 @@ class EmailAttachmentRegistry
         $this->providers[] = $provider;
     }
 
-    /**
-     * Every kind on offer, kind => how it is named.
-     *
-     * @return array<string, TranslatableInterface>
-     */
+    // Every kind on offer, kind => how it is named
+    /** @return array<string, TranslatableInterface> */
     public function getKinds(): array
     {
         $kinds = [];
@@ -42,12 +39,8 @@ class EmailAttachmentRegistry
         return $kinds;
     }
 
+    // Files to send in kind order, skipping kinds no bundle owns so order emails still go out
     /**
-     * The files to send, drawn in the order the kinds are given.
-     *
-     * A kind no installed bundle owns is skipped rather than reported: a site that removes a bundle keeps rows
-     * naming what it used to draw, and an order confirmation must still go out.
-     *
      * @param list<string>         $kinds
      * @param array<string, mixed> $context
      *

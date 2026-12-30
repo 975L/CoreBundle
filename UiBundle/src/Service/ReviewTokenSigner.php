@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Names what a review is about in a public url without printing its database id there: "book:12" travels signed and encoded, so nobody can write their own token and a walk through /review/book/1..n finds nothing
+// Signed encoded owner token for public urls, so ids can't be forged or walked
 class ReviewTokenSigner
 {
     // Long enough that guessing one is out of reach, short enough that the url stays an url - the payload it protects is two public values, not a secret
@@ -31,13 +31,8 @@ class ReviewTokenSigner
         return $payload . self::SEPARATOR . $this->signature($payload);
     }
 
-    /**
-     * What the token names, or null when it names nothing this site signed.
-     *
-     * Null covers everything a caller has to answer the same way - a forged signature, a truncated token, a payload holding no id - the route serving a 404 rather than telling which of the three it was.
-     *
-     * @return array{ownerType: string, ownerId: int}|null
-     */
+    // Owner named by a token, or null for any invalid one so the route answers a uniform 404
+    /** @return array{ownerType: string, ownerId: int}|null */
     public function unsign(string $token): ?array
     {
         $parts = explode(self::SEPARATOR, $token);

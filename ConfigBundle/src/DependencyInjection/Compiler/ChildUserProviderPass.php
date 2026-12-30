@@ -20,7 +20,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 
-// Adds the children's profiles to each "entity" user provider of the site's own users, so a child signed in (see ChildLoginController) is reloaded from the session by the firewall and from the remember-me cookie, which both go through the providers. A provider declared through security.yaml would have to be named on every firewall once a second one exists: decorating the one the site already has leaves its security.yaml as it is
+// Adds children to each user entity provider by decorating it, so security.yaml stays unchanged
 class ChildUserProviderPass implements CompilerPassInterface
 {
     // What DoctrineBundle builds an "entity" provider from, the user class being its first own argument

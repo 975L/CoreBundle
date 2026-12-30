@@ -14,7 +14,7 @@ use c975L\UiBundle\Repository\FavoriteRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One thing one visitor put aside - a product, a book, a photo. Named rather than related, exactly like Rating: a bundle gets a wishlist without mapping anything on its own entity, and this bundle never hears about what it holds (see FavoriteItemProviderInterface, which is what turns a row back into something a page can draw)
+// Something a visitor saved, named not related like Rating, so bundles get a wishlist without mapping
 #[ORM\Entity(repositoryClass: FavoriteRepository::class)]
 #[ORM\Table(name: 'site_favorite')]
 #[ORM\UniqueConstraint(name: 'uniq_favorite_owner_holder', columns: ['owner_type', 'owner_id', 'holder'])]
@@ -34,7 +34,7 @@ class Favorite implements \Stringable
     #[ORM\Column]
     private int $ownerId;
 
-    // Whose list this is, as one opaque key: "u42" for an authenticated visitor, a random token held by their browser otherwise (see FavoriteService::resolveHolder()). One column for both, which is what lets a list built anonymously be handed over to an account without moving it anywhere (see FavoriteService::merge())
+    // Opaque owner key, "u42" or a browser token, so an anonymous list can move to an account
     #[ORM\Column(length: 40)]
     #[Assert\Length(max: 40)]
     private string $holder;

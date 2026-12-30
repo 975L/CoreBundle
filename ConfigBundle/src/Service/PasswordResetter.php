@@ -22,7 +22,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Hashes the new password and persists it - the "what happens once the change-password form is valid" step, extracted out of the app-copied scaffold's ResetPasswordController (see UPGRADE.md). Token generation/validation (SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface) stays called directly from the controller: it's a thin pass-through already, wrapping it here would add indirection without extracting any real logic.
+// Hashes and persists the new password, extracted from the scaffold's ResetPasswordController; tokens stay handled in the controller
 class PasswordResetter
 {
     // The admin-editable EmailTemplate telling the account its password changed, seeded by UserFormSeeder
@@ -56,7 +56,7 @@ class PasswordResetter
 
         $this->entityManager->flush();
 
-        // A token is no session, so the changed hash signing Symfony's sessions out does nothing to it: without this, an app or an agent connected by whoever stole the account would outlive the password that was changed to get rid of them
+        // Tokens are no session, so without this an app or agent connected by an account thief would survive the password change
         if ($user instanceof UserInterface) {
             $this->appTokenRepository->deleteOfUser($user);
             $this->agentTokenRepository->deleteOfUser($user);
@@ -68,7 +68,7 @@ class PasswordResetter
         }
     }
 
-    // A new password takes the passkeys away, one added by whoever held the former one opening the account still. Kept when the same password only signs the other devices out, the member's own fingerprint having nothing to do with it
+    // A new password removes passkeys, as a former holder could have added one; kept when the same password only signs out other devices
     private function forgetPasskeys(PasswordAuthenticatedUserInterface $user): void
     {
         if ($user instanceof UserInterface) {
@@ -76,7 +76,7 @@ class PasswordResetter
         }
     }
 
-    // The account told its password changed, from its own page or through "forgot password", so a hijacked one does not go unnoticed. Nothing sent without an address, or when the template was deleted from the back office
+    // Tells the account its password changed so a hijack is noticed; nothing sent without an address or if the template was deleted
     private function notify(PasswordAuthenticatedUserInterface $user): void
     {
         $to = method_exists($user, 'getEmail') ? (string) $user->getEmail() : '';

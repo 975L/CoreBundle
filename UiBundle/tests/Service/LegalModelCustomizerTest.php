@@ -172,7 +172,7 @@ class LegalModelCustomizerTest extends TestCase
         $this->assertSame(['one', 'two', 'two.b', 'two.a'], array_column($ordered, 'id'));
     }
 
-    // A bundle update adding a section to an already-reordered scope leaves that one section un-positioned. Measured against the stored positions - dense 0-based per scope - it has to keep its natural place, and the very same place LegalModelRenderer::reorder() gives it, or the screen and the published page disagree
+    // A section added to a reordered scope keeps its natural place among dense 0-based positions, matching LegalModelRenderer::reorder()
     public function testAnUnpositionedSubSectionKeepsItsNaturalPlaceAmongPinnedSiblings(): void
     {
         $customizer = $this->customizer(self::TEMPLATE);

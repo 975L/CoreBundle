@@ -1,24 +1,29 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* FLIP CARD */
-// The corner an editor picked (sass/_block-surface.scss), or this kind's own token when they left it on "theme". A sass variable rather than three hand-written var() calls: the illustration and the focus ring are both drawn one border-width inside the face and have to follow the very same value, a curve tighter
+// Radius from the editor's pick (_block-surface.scss) or the kind's token; a sass variable for illustration and focus ring
 $radius: var(--block-radius, var(--flip-card-radius));
 
-// An object of its own, sharing nothing with ".card" but the ".cards" row it lines up in: both faces are painted, measured and spaced here, so retuning a card never moves a flip card and the other way round.
-// A flip card is something a visitor reaches for - it is outlined, rounded and titled to say so - where a card is a panel to read.
+// Flip card shares only the ".cards" row with ".card", so retuning either never affects the other
 .flip-card {
-    // The perspective lives on the outer box, not on the element that rotates: a rotateY on the element also carrying its own perspective is projected from that element's centre and reads flat, with no depth at all
+    // Perspective lives on the outer box, as on the rotating element the rotateY would read flat
     perspective: 1200px;
-    // Same measure as ".card", read off the very same token (sass/_tokens.scss): a flip card dropped in a ".cards" row lines up with the plain cards around it, and follows them when the page is framed tighter
+    // Same --card-width measure as ".card" (sass/_tokens.scss), so flip cards line up with plain ones
     width: var(--card-width);
-    // Same reason as ".card"'s own cap: --card-width is what the *page* declares, which says nothing about the box a given row sits in - a ".cards" nested in a "flex_columns" cell, in a panel or in a modal is narrower than that. The shape is untouched, the ratio being drawn off whatever width ends up applied (see .flip-card-inner::before)
+    // Same cap as ".card" for narrow nested boxes; the ratio follows the applied width (see .flip-card-inner::before)
     max-width: 100%;
     margin: 1em auto;
-    // The box the ".cards" row stretched has to be the box the card is *painted* on, so the inner - and the two faces stretched inside it - fills it rather than shrinking back to its own content. Without it a row is as tall as its longest card while every shorter one paints a box of its own height (see LayoutAudit "flip-card-row-heights")
+    // Inner and faces fill the stretched box, else shorter cards paint their own height (LayoutAudit "flip-card-row-heights")
     display: grid;
-    // An "auto" track never goes under the min-content of what it holds, and a card nested in a face carries its own "width: var(--card-width)" - a length, not a percentage, so it counts in full towards that min-content. The track then held the card's asked-for width whatever box it sat in, and the cap above was read but never applied: on a phone the row spilled past the viewport and the page scrolled sideways. "minmax(0, 1fr)" is what lets the track follow the cap back down
+    // "minmax(0, 1fr)" lets the track shrink, else a nested card's fixed --card-width min-content overflows the viewport on phones
     grid-template-columns: minmax(0, 1fr);
 }
 
-// The two other measures of the row, read off the very same tokens as the plain card's (sass/_cards.scss): a row mixing the two kinds holds together only if a flip card sized "big" is as wide as a card sized "big". The title is left alone where ".card" moves its own - a flip card's is drawn from --flip-card-title-size, its own token, and the face it sits in is redrawn from whatever width applies
+// Other two row widths from the card tokens (sass/_cards.scss) so mixed rows hold; the title keeps its own --flip-card-title-size
 .flip-card--compact {
     width: var(--card-width-compact);
 }
@@ -27,15 +32,12 @@ $radius: var(--block-radius, var(--flip-card-radius));
     width: var(--card-width-big);
 }
 
-// ".cards" already spaces its children with "gap" - the same reset ".card" gets there, for the same reason.
-// Descendant, not the child combinator: a block is rendered inside wrappers that are "display: contents" (".block-animation" for its entrance effect, ".block-editable" for the editor's overlay), which leaves the card the flex item of the row while making it a grandchild in the DOM - and a combinator reading the DOM misses exactly the cards carrying an animation.
-// "margin-block", not the shorthand: the inline "auto" above is what centers the card, and writing the shorthand over it drops that silently (see ComponentCenteringTest)
+// Resets card margins inside ".cards" by descendant selector (display: contents wrappers), "margin-block" keeping the centering "auto"
 .cards .flip-card {
     margin-block: 0;
 }
 
-// The twelve hues BlockAccentChoiceType offers, each pointing --flip-card-accent at its own token and painting nothing itself - the outline and the two titles are what show it. Its own classes and its own token, not ".card"'s: the accent lands on an outline here and on a filled header band there.
-// Written out rather than looped over the twelve names: an interpolated var(--block-accent-#{$hue}) reads as no token at all to anything grepping these sources, this bundle's own TokenDefaultsTest included
+// Twelve accent hues set --flip-card-accent, painting outline and titles, written out so TokenDefaultsTest can read the tokens
 .flip-card--accent-red {
     --flip-card-accent: var(--block-accent-red);
 }
@@ -73,7 +75,7 @@ $radius: var(--block-radius, var(--flip-card-radius));
     --flip-card-accent: var(--block-accent-grey);
 }
 
-// The two faces are the same box, told apart by their surface alone: the outline, the corners and the shadow are what make the object, and a turn that changed any of the three would read as a swap, not as a rotation
+// Both faces share outline, corners and shadow, differing only in surface, so a turn reads as rotation rather than a swap
 .flip-card-face {
     // Positioning context for the toggle below, which fills the whole face
     position: relative;
@@ -87,7 +89,7 @@ $radius: var(--block-radius, var(--flip-card-radius));
     text-align: start;
     // Both faces sit in the single cell the inner lays out below, one behind the other
     grid-area: 1 / 1;
-    // The inner takes no pointer at all (see below) and each face takes it back: inside "preserve-3d" the swaying front face has half of itself turned *behind* the inner's own flat box, and the half behind loses every hit to it. That half swaps four times a second under the sway, so a click on the card simply did nothing
+    // Inner takes no pointer and faces take it back, else the swaying face's half behind the inner loses hits and clicks do nothing
     pointer-events: auto;
     // What hides the face turned away from the eye. It hides it from the eye *only*, which is why the controller also marks it "inert" - its buttons and links stay in the tab order without that
     backface-visibility: hidden;
@@ -99,7 +101,7 @@ $radius: var(--block-radius, var(--flip-card-radius));
     transform: rotateY(180deg);
 }
 
-// Stated rather than inherited from the theme's own h1-h6 rule: the level is an editor's choice (h2/h3/h4) and the title of a flip card has one size on all three, being the face's own mark rather than a step in the page outline
+// Title size stated so it is the same on h2, h3 or h4, whatever level the editor picks
 .flip-card-title {
     font-family: var(--font-family-title);
     font-size: var(--flip-card-title-size);
@@ -110,7 +112,7 @@ $radius: var(--block-radius, var(--flip-card-radius));
     padding: 0 0.5em;
 }
 
-// The whole face is the control: a visitor clicks the card - anywhere on it - and it turns, which is the one gesture this block asks for. Transparent and borderless, and deliberately not a ".btn": it must inherit nothing from the button family, whose padding, shadow and background would all draw a control over the face
+// The whole face is the turn control, transparent and deliberately not a ".btn" so no button styling is drawn over it
 .flip-card-toggle {
     position: absolute;
     inset: 0;
@@ -126,7 +128,7 @@ $radius: var(--block-radius, var(--flip-card-radius));
     cursor: pointer;
 }
 
-// The content sits above the toggle but lets the pointer through to it, which is what makes the whole face clickable without wrapping anything in a button - a heading and a rich text are not phrasing content, and a <button> holding either is invalid where this is merely layered
+// Content sits above the toggle but passes the pointer through, as a <button> may not hold headings or rich text
 .flip-card-title,
 .flip-card-body {
     position: relative;
@@ -143,16 +145,14 @@ $radius: var(--block-radius, var(--flip-card-radius));
     pointer-events: auto;
 }
 
-// The control is invisible by design, so the ring is the only thing telling a keyboard where it stands. Drawn inside the face, the toggle being flush with a border the outline would otherwise be hidden under
+// Focus ring drawn inside the face, as the control is invisible and the border would hide an outer outline
 .flip-card-toggle:focus-visible {
     outline: 3px solid var(--flip-card-accent, var(--primary-ink));
     outline-offset: -6px;
     border-radius: calc(#{$radius} - var(--flip-card-border-width));
 }
 
-// The mark saying the card turns, gated on the control that turns it: ":has()" reads a toggle that is live - one is rendered only on a card that *has* a verso, and unhidden only once flip-card.js has connected - so the mark never appears on a card that would not turn, and a page whose module never arrived is left with no promise it cannot keep.
-// Drawn on the face and not on that toggle's own ::after, which the body would paint over: the toggle sits under the content at z-index 0 and carries a stacking context of its own, where the face is the box both are laid in and a mark drawn on it can be lifted clear of the text. Which is what lets it be summoned by the pointer rather than sitting there: nothing has to be held open for it below the content.
-// FontAwesome's solid "arrows-rotate", embedded as a data URI and used as a *mask* rather than served as an <img>: masked, the shape is painted by "background-color" and follows the accent an editor picked, where an <img> paints the file's own fill and no CSS reaches it - the star of sass/_progress.scss is cut out the same way
+// Turn mark shown only when a live toggle exists (:has()), drawn on the face as a masked FontAwesome icon following the accent
 $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M105.1 202.6c7.7-21.8 20.2-42.3 37.8-59.8c62.5-62.5 163.8-62.5 226.3 0L386.3 160H352c-17.7 0-32 14.3-32 32s14.3 32 32 32H463.5c0 0 0 0 0 0h.4c17.7 0 32-14.3 32-32V80c0-17.7-14.3-32-32-32s-32 14.3-32 32v35.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5zM39 289.3c-5 1.5-9.8 4.2-13.7 8.2c-4 4-6.7 8.8-8.1 14c-.3 1.2-.6 2.5-.8 3.8c-.3 1.7-.4 3.4-.4 5.1V432c0 17.7 14.3 32 32 32s32-14.3 32-32V396.9l17.6 17.5 0 0c87.5 87.4 229.3 87.4 316.7 0c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.5 62.5-163.8 62.5-226.3 0l-.1-.1L125.6 352H160c17.7 0 32-14.3 32-32s-14.3-32-32-32H48.4c-1.6 0-3.2 .1-4.8 .3s-3.1 .5-4.6 1z'/%3E%3C/svg%3E");
 
 .flip-card-face:has(.flip-card-toggle:not([hidden]))::after {
@@ -181,9 +181,7 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     opacity: 1;
 }
 
-// A finger summons nothing: there is no hover to fade the mark in with, and no sway either - the two things telling a mouse the card turns are both bound to a pointer a phone or a tablet does not have. So the mark is drawn from the start there, and it is the only thing left saying the card has a verso.
-// "(hover: none) and (pointer: coarse)" asks the browser what the primary pointer can do, which is what "mobile or tablet" actually means for this - a device sniff would answer a question about the user agent's name instead, and would be wrong on a touch laptop and on a tablet driven by a mouse. Same query as the one hiding the slider's arrows for a swipe (sass/_slider.scss).
-// Same selector as the rest rule above and later in the file, so it wins on source order alone - a media query adds no specificity. The two reveals above carry that same specificity and ask for the same "opacity: 1", so none of the three fight
+// Without hover (phones, tablets) the turn mark is always drawn, being the only cue there is a verso, winning on source order
 @media (hover: none) and (pointer: coarse) {
     .flip-card-face:has(.flip-card-toggle:not([hidden]))::after {
         opacity: 1;
@@ -195,8 +193,7 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     margin: 0.5rem auto;
 }
 
-// "height: auto" is not decoration: the width/height attributes the template writes are presentational hints on both properties, and a rule shaping the image without settling its height leaves the attribute in charge and the aspect-ratio below ignored (see ImageAspectRatioHeightTest)
-// The illustration takes the shape the card was given, so the image and the box it sits in read as one object. "free" declares no --flip-card-ratio at all, and 3/2 is then what an illustration falls back to
+// "height: auto" lets aspect-ratio beat the width/height attributes (ImageAspectRatioHeightTest), 3/2 fallback when "free"
 .flip-card-img {
     display: block;
     width: 100%;
@@ -224,8 +221,7 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     padding: 2px 0;
 }
 
-// A list on a card is a run of facts, not an enumeration to be counted through: the markers would triple the left gutter of every line for nothing.
-// The shorthand, not "list-style-type": SiteBundle points every ul at an angle-right image through the very same shorthand, and clearing the type alone leaves that image drawn
+// No list markers on cards; the "list-style" shorthand also clears SiteBundle's angle-right image
 .flip-card-text ul {
     list-style: none;
     padding-left: 10px;
@@ -256,18 +252,16 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 .flip-card-ratio-21-9 {
     --flip-card-ratio: 21 / 9;
 }
-// The one the slider does not offer (see FlipCardType::RATIO_CHOICES): the ID-1 format of a bank or a gift card, 85.6 by 53.98 mm. Written as the millimetres themselves rather than rounded to 3/2, which is a whole millimetre off over the width of a card and reads as a card that is not quite one
+// ID-1 bank card format, 85.6 by 53.98 mm, written in millimetres since 3/2 is off (see FlipCardType::RATIO_CHOICES)
 .flip-card-ratio-credit-card {
     --flip-card-ratio: 856 / 540;
 }
 
-// The fold is the card's own shape - this "preserve-3d" and the verso's own rotateY above - declared in the sheet rather than keyed on a class the controller adds on connect, which flashed the whole verso on every load.
-// The one case that needs it undone - a browser running no JS at all, where the toggles stay hidden and the back face would be unreachable - is undone at the end of this file, under "@media (scripting: none)".
-// That fallback covers the absence of JS, not a module that fails to load: a page whose flip-card.js never arrives keeps the fold with no toggle to undo it, as every other Stimulus-driven part of the page would
+// Fold declared in CSS to avoid the verso flashing on load, undone at file end under "@media (scripting: none)" for no-JS only
 .flip-card-inner {
-    // Grid rather than absolute positioning: both faces share one cell, so the card is as tall as its tallest face whatever an editor typed in either, where the fixed height absolute positioning needs would clip it
+    // Grid with both faces in one cell so the card is as tall as its tallest face, where absolute positioning would clip it
     display: grid;
-    // Same track as ".flip-card"'s own, and for the same reason: the two faces sharing the cell hold the nested card, whose asked-for width would otherwise set the track and spill out of the box the outer one was just capped to
+    // Same "minmax(0, 1fr)" track as ".flip-card", so the nested card's asked width cannot spill out of the capped box
     grid-template-columns: minmax(0, 1fr);
     transform-style: preserve-3d;
     transition: transform 0.7s;
@@ -275,7 +269,7 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     pointer-events: none;
 }
 
-// A ratio is a floor under the card's shape, not a crop: an empty cell-mate sized by it holds the row open, and a face holding more than that simply grows past it. Nothing declared and it collapses to nothing
+// The ratio is a floor, not a crop: fuller faces grow past it, and without a ratio it collapses to nothing
 .flip-card-inner::before {
     content: "";
     grid-area: 1 / 1;
@@ -288,9 +282,7 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     transform: rotateY(180deg);
 }
 
-// The card sways under the pointer to say it can be turned - the catalogue's own "rotateY5deg", the very keyframes ".animation.rotate-y5deg" runs (see sass/_animations.scss, compiled into animations.css, which StylesheetProvider loads before this sheet).
-// The *front face* sways, never ".flip-card-inner": an animation overrides a transition on the same property of the same element, so a sway running under the pointer swallowed the very turn the click then asked for. Two elements, two transforms, no contest - and the face is still inside the perspective, so the sway keeps its depth.
-// Kept off the turned card and off the back face, whose own rotateY(180deg) holds it away from the eye - these keyframes write the whole transform and would drop it back to the front at every cycle
+// The front face, not ".flip-card-inner", sways on hover (rotateY5deg), else the animation would override the turn transition
 .flip-card:not(.is-flipped):hover .flip-card-front {
     animation: rotateY5deg 0.5s infinite ease-in-out;
 }
@@ -306,9 +298,7 @@ $hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     }
 }
 
-// The fold undone for a browser running no JS at all: the toggles above stay hidden there, and the back face would sit behind a rotation nothing can undo - so the two faces go back into normal flow, one under the other, and everything the block holds stays readable.
-// A media query rather than the <noscript><style> the component used to carry: a style element is metadata content, invalid anywhere but the head, and a component rendered mid-page cannot put one there - the query says the very same thing from the stylesheet, with no nonce to substitute and no CSP to satisfy.
-// Last in the file on purpose: these rules beat the ones above on source order alone, a media query adding no specificity of its own
+// Without JavaScript both faces return to normal flow, via a media query (no <style> mid-page), last to win on source order
 @media (scripting: none) {
     .flip-card-inner {
         display: block;

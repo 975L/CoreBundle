@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Entity\FormField;
 
-// Seeds the "report" Form the report fold draws, so its labels are the admin's to word in every language and its fields theirs to add to, as the contact form's. No action: it is only ever served by its own route (see ReportController), which knows what is reported, never by the generic form route
+// Seeds the "report" Form, editable by the admin, with no action as only ReportController serves it
 class ReportFormSeeder
 {
     public const string FORM_NAME = 'report';

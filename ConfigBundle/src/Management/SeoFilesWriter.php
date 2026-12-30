@@ -16,10 +16,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 
-// Writes public/robots.txt, public/humans.txt and public/llms.txt from the "seo" configs and the urls the sitemap providers already declare - the same "generated static file under public/" treatment as SitemapWriter, and for the same reason: served by the web server, they keep answering 200 during a maintenance, where a controller-rendered robots.txt would 503 and stop the crawl of the whole site. Lives here rather than in SiteBundle so any combination of bundles gets its SEO files, SiteBundle installed or not
+// Writes static robots.txt, humans.txt and llms.txt so they stay served during maintenance, for any bundle set
 class SeoFilesWriter
 {
-    // Carried by every file this class writes, and how a file it wrote is told apart from one the site hand-wrote before this existed - the latter is backed up rather than silently overwritten (see backupIfHandwritten())
+    // Marker telling generated files from hand-written ones, which are backed up
     public const GENERATED_MARKER = 'c975l:seo:files:create';
 
     // Long enough to say what a page is, short enough to keep llms.txt readable when a site declares hundreds of them
@@ -34,7 +34,7 @@ class SeoFilesWriter
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly Environment $environment,
-        // Every SitemapProviderInterface implementation, whatever the bundle it comes from - the same iterator SitemapWriter gets, llms.txt being built from urls that are already declared rather than from a second contract each bundle would have to implement
+        // All SitemapProviderInterface urls, so llms.txt needs no second contract
         private readonly iterable $sitemapProviders,
         #[Autowire(param: 'kernel.project_dir')]
         string $projectDir,
@@ -54,7 +54,7 @@ class SeoFilesWriter
             $this->dump('humans.txt', $this->humansContext()),
         ];
 
-        // Nothing to index and nothing to say about the site: an llms.txt holding a bare title helps no one, and the same "no content, no file" rule as an empty sitemap applies - any file left by a previous run is removed so nothing stale keeps being served, a hand-written one being backed up first like the two files above
+        // No content, no llms.txt, removing old ones and backing up hand-written ones
         $llmsContext = $this->llmsContext();
         if (null === $llmsContext) {
             $llmsTarget = $this->publicFolder . '/llms.txt';
@@ -76,7 +76,7 @@ class SeoFilesWriter
         return $file;
     }
 
-    // A site that hand-wrote its robots.txt years ago must not lose it to the first run of this command: a file already carrying the marker is one this class wrote and is refreshed in place, anything else is moved to existingFiles/ (the same place ScaffoldInstaller puts what it replaces) and named in git-ignored territory, so the content is still there to copy back into the configs
+    // Backs up a hand-written robots.txt to existingFiles/ rather than losing it, refreshing marked ones
     private function backupIfHandwritten(string $target): void
     {
         if (!is_file($target) || str_contains((string) file_get_contents($target), self::GENERATED_MARKER)) {
@@ -96,7 +96,7 @@ class SeoFilesWriter
         ));
 
         return [
-            // Everything below describes a site meant to be indexed, and the template drops the lot rather than mixing a "Disallow: /" into it: a robots.txt holding both that and an "Allow: /" leaves the site open, RFC 9309 settling a tie between two rules of equal length in favour of the least restrictive one
+            // Private sites drop allow rules, since RFC 9309 ties favour "Allow: /" over "Disallow: /"
             'private' => $this->isPrivate(),
             'disallow' => $this->stringList($this->configService->get('seo-robots-disallow')),
             'blockAi' => (bool) $this->configService->get('seo-robots-block-ai'),
@@ -107,7 +107,7 @@ class SeoFilesWriter
         ];
     }
 
-    // The answer engines the file really lets through, named in it so a robots.txt says what it allows and not only what it blocks. Read from AiCrawlerListUpdater's own list, which is what keeps them out of the blocked one, minus any name a site added there by hand - claiming to allow a crawler the very same file blocks would be a lie, and adding one is explicitly a site's right
+    // Names allowed answer engines in robots.txt, minus any a site blocks by hand
     private function answerEnginesLeftAllowed(array $aiCrawlers): array
     {
         return array_values(array_udiff(AiCrawlerListUpdater::ANSWER_ENGINES, $aiCrawlers, 'strcasecmp'));
@@ -131,7 +131,7 @@ class SeoFilesWriter
     // @return ?array null when there is neither a summary nor a single section to declare
     private function llmsContext(): ?array
     {
-        // An index of pages published for models to read is the opposite of what a site staying out of search engines asked for, and handing one over while robots.txt forbids everything would be saying both at once
+        // No llms.txt on private sites, which would contradict robots.txt
         if ($this->isPrivate()) {
             return null;
         }
@@ -150,7 +150,7 @@ class SeoFilesWriter
         ];
     }
 
-    // One section per sitemap provider, built from the optional 'title'/'description' its urls carry (see SitemapProviderInterface). A provider declaring no title at all contributes nothing: llms.txt is meant to be a curated index, and a bare list of urls is what the sitemap already is
+    // One llms.txt section per provider with titled urls, untitled providers adding nothing
     private function llmsSections(): array
     {
         $sections = [];
@@ -172,7 +172,7 @@ class SeoFilesWriter
         return $sections;
     }
 
-    // One line of llms.txt, or null for an url that has no business there. Taken as mixed on purpose, like DeclaredUrlsHealthCheckProvider's own reader: SitemapProviderInterface declares the shape, but the implementations are other bundles' code, and one incomplete row has to be skipped rather than take the whole file down
+    // One llms.txt line or null, taken as mixed so an incomplete row from a bundle is skipped
     private function link(mixed $url): ?array
     {
         if (!is_array($url)) {
@@ -189,13 +189,13 @@ class SeoFilesWriter
         return ['title' => $title, 'url' => $location, 'description' => $this->description($url['description'] ?? null)];
     }
 
-    // Heading of a bundle's own section, from the sitemap name it already declares ('book' gives "Book"), left untranslated like the health check kinds built the same way: a site wanting its own wording overrides @c975LConfig/seo/llms.txt.twig, rather than every bundle having to declare a label in a catalogue it doesn't own
+    // Section heading from the sitemap name, untranslated, overridable via @c975LConfig/seo/llms.txt.twig
     private function sectionTitle(string $name): string
     {
         return ucfirst(str_replace('-', ' ', $name));
     }
 
-    // Only declared when the index is really deployed: a "Sitemap:" line pointing at a 404 is a Search Console error, and c975l:sitemaps:create writes no index at all until a provider has urls to declare. Never on a private site, where handing crawlers the list of everything the same file just forbade would only invite them in - the index itself is left written, being what the site's own tooling reads
+    // Declares the sitemap index only when written and not private, to avoid 404 errors or inviting crawlers
     private function sitemapIndexUrl(): ?string
     {
         if ($this->isPrivate()) {
@@ -209,7 +209,7 @@ class SeoFilesWriter
             : null;
     }
 
-    // Whether this site declared itself out of search engines - read in three places, and by SeoFilesHealthCheckProvider too, which is what keeps the "Disallow: /" it would otherwise report as the worst misconfiguration there is from being reported as one here
+    // Whether the site is private, so its "Disallow: /" is not reported as a misconfiguration
     private function isPrivate(): bool
     {
         return (bool) $this->configService->get('seo-robots-private');

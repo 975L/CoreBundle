@@ -131,7 +131,6 @@ a.ea-sidebar-item-link[target=_blank]::after {
 .shortcuts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-  /* Every tile in a row otherwise stretches to its own column's height, so a longer 2-line label makes just that one tile taller than its neighbors - forcing every implicit row to the tallest tile's height keeps them all equal */
   grid-auto-rows: 1fr;
   gap: 0.6rem;
   margin-bottom: 1rem;
@@ -161,7 +160,6 @@ a.ea-sidebar-item-link[target=_blank]::after {
   background: var(--bs-tertiary-bg);
 }
 
-/* The tile of a thing currently switched on, whose click turns it off (maintenance, registration, a test mode - see ShortcutProviderInterface): warning-colored, so what the site has on is seen without reading every label */
 .shortcut-tile-warning {
   border-color: var(--bs-warning-border-subtle);
   background: var(--bs-warning-bg-subtle);

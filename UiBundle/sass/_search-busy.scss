@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// The sign a live search gives while it is fetching (see components/Search/Busy.html.twig). Hidden rather than absent: it keeps its place when silent, so the results below it do not jump the moment it speaks
+// Live search busy sign (Search/Busy.html.twig): hidden, not removed, so results do not jump
 .search-busy {
     display: flex;
     visibility: hidden;

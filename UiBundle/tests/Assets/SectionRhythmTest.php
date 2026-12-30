@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The page's vertical rhythm: one step, declared on the top edge of every section-level block and nowhere else, so any two blocks are parted by exactly one. Every defect this locks was live at once on a production site - a kind left out of the rhythm sat flush against the one above it, and the two kinds padding their bottom too parted their pair by two steps.
+// Vertical rhythm is one step on each block's top edge only; missing kinds sat flush and double padding made two steps on a live site
 class SectionRhythmTest extends TestCase
 {
     // Read through the token, never written out: a rule carrying the value itself is one a theme cannot retune
@@ -23,7 +23,7 @@ class SectionRhythmTest extends TestCase
     // The three colored flats, as the compiled stylesheet names them
     private const string FLATS = '.section--bg-muted,.section--bg-primary,.section--bg-dark';
 
-    // Its step is a margin, the band painting its own background between its own hairlines - which is also why it is a band, and left out of the step above a flat (see testABandAboveAFlatIsLeftOutOfThatStep)
+    // Its step is a margin since the band paints its own background between hairlines, so it is left out of the step above a flat
     private const array SPACED_BY_MARGIN = ['.feature-bar'];
 
     // Laid out by their own container rather than by the page, and deliberately outside the rhythm
@@ -49,7 +49,7 @@ class SectionRhythmTest extends TestCase
         }
     }
 
-    // The step is declared on the top edge only. A bottom one is added to the next block's top one and parts that pair by two - which is what .hero and .cta-band did until the rhythm was harmonized. Two exceptions, both about a flat: the flat itself, which paints down to its own edge and whose content would otherwise sit right on it, and the block standing above one, parted from it by the rule testTheBlockAboveAFlatIsPartedFromIt locks - both say "section--bg-" in their selector, which is what this test reads them by.
+    // Only the top edge takes the step, a bottom one doubles it; flats and the block above them ("section--bg-" selectors) are the exceptions
     public function testOnlyAFlatPadsItsBottomEdge(): void
     {
         $css = $this->normalize('styles.min.css');
@@ -79,7 +79,7 @@ class SectionRhythmTest extends TestCase
         ));
     }
 
-    // The row of cards Blocks.html.twig synthesizes around consecutive "card" blocks is a page-level block with no kind of its own for the reset to name, and its cards drop their margin inside it - so the rhythm reaches it through this rule alone, without which it sits flush against the block above.
+    // The card row synthesized by Blocks.html.twig has no kind for the reset, so only this rule gives it the rhythm
     public function testTheBareRowOfCardsOwnsAStep(): void
     {
         $this->assertMatchesRegularExpression(
@@ -100,7 +100,7 @@ class SectionRhythmTest extends TestCase
         );
     }
 
-    // The "form" kind hangs its own wrapper under ".blocks" and is named by no kind either: the reset has nothing to name, its root being a <div> and not the <section> the reset cancels the margin of. It was the last page-level block outside the rhythm, sitting flush against whatever stood above it - a "banner_title" declaring no gap below itself made it plain
+    // The "form" kind's <div> wrapper is named by no kind and not a <section>, so it was the last block sitting flush outside the rhythm
     public function testTheFormBlockOwnsAStep(): void
     {
         $this->assertMatchesRegularExpression(
@@ -110,7 +110,7 @@ class SectionRhythmTest extends TestCase
         );
     }
 
-    // The three run-of-blocks contexts, as the calculator's own measure rule reads them: a form animated on scroll or shown in the editor is the same page-level block, and a rule naming ".blocks" alone leaves both flush
+    // The three block-run contexts: animated or editor-shown forms are page-level too, so naming ".blocks" alone leaves them flush
     public function testTheFormBlocksStepReachesTheAnimatedAndEditableRuns(): void
     {
         $css = $this->normalize('styles.min.css');
@@ -124,7 +124,7 @@ class SectionRhythmTest extends TestCase
         }
     }
 
-    // The rule above reaches the kind through one class, and the "form" kind renders through four templates: the form, the calculator, and the two notices standing in for a form that is closed or already answered. One losing the class is one block back out of the rhythm
+    // The "form" kind renders through four templates, form, calculator and two notices; one missing the class drops out of the rhythm
     public function testEveryRenderingOfTheFormBlockCarriesTheWrapperClass(): void
     {
         $templates = [
@@ -153,7 +153,7 @@ class SectionRhythmTest extends TestCase
         );
     }
 
-    // The one pair the top-edge rule cannot part on its own: a flat paints its own top step inside its color, so the step that parts every other pair is invisible there and the band's edge lands on the last line of the block above it. That block carries the step instead, on the page's own ground - and a band above a band is left out of the rule, two of them being meant to touch.
+    // Above a flat the step is invisible inside its color, so the block above carries it, except another band, as bands should touch
     public function testTheBlockAboveAFlatIsPartedFromIt(): void
     {
         $this->assertMatchesRegularExpression(
@@ -163,7 +163,7 @@ class SectionRhythmTest extends TestCase
         );
     }
 
-    // Both wrappers a page's blocks are rendered inside are "display: contents", so the layout sees the block where the sibling combinator, reading the DOM, sees the wrapper. Named on both ends of the pair or the step is silently dropped the day an editor ticks an animation - which is what every other rhythm rule avoids by using no sibling combinator at all
+    // Wrappers are "display: contents", so sibling combinators see them, not the block; both ends must be named or an animation drops the step
     public function testTheStepAboveAFlatSurvivesTheAnimationAndEditorWrappers(): void
     {
         $css = $this->normalize('styles.min.css');
@@ -183,7 +183,7 @@ class SectionRhythmTest extends TestCase
         );
     }
 
-    // A :has() may not be nested inside another: written as one :is() holding a :has(), the wrapped-flat branch is dropped without a word and the step comes back only for the pairs that carry no animation - which is exactly how this rule was first written and how it silently half-worked
+    // :has() cannot nest, so an :is() with :has() silently drops the wrapped-flat branch and the step is lost for unanimated pairs
     public function testTheStepAboveAFlatNestsNoHasInsideAHas(): void
     {
         preg_match_all('/:has\(([^()]|\([^()]*\))*\)/', $this->normalize('styles.min.css'), $matches);
@@ -197,7 +197,7 @@ class SectionRhythmTest extends TestCase
         }
     }
 
-    // A band paints or bleeds to its own edge, so two of them touch rather than ask each other for room - and on the three carrying their step as a margin, a padding would be painted over rather than part anything
+    // Bands paint to their edge and touch; on the three with a margin step, padding would be painted over rather than part them
     public function testABandAboveAFlatIsLeftOutOfThatStep(): void
     {
         $subject = $this->stepAboveAFlatSelector();
@@ -238,11 +238,8 @@ class SectionRhythmTest extends TestCase
         );
     }
 
-    /**
-     * The kinds the reset names, which is the list of everything laid out as a page-level block.
-     *
-     * @return list<string>
-     */
+    // The kinds the reset names, which is the list of everything laid out as a page-level block.
+    /** @return list<string> */
     private function kindsNamedByTheReset(string $css): array
     {
         preg_match('/main:is\(\.blocks,\.block-animation,\.block-editable\)>:is\(([^)]*)\)/', $css, $matches);

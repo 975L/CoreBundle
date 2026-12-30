@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Builds the "blocks" row_attr read by this bundle's own ea-sortable.js to drag a saved Block into a container - a service here rather than a trait in SiteBundle, which had to reach for the using controller's generateUrl()/csrfTokenManager/translator: every bundle attaching blocks to an entity needs the same attributes, and none of them should have to know the route id
+// Builds the "blocks" row_attr for ea-sortable.js drag and drop, a service so bundles need not know route ids
 class BlockMoveRowAttrBuilder
 {
     public const ROUTE = 'management_ui_block_move';

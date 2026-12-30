@@ -81,9 +81,7 @@ class SslCertificateClientTest extends TestCase
         new SslCertificateClient()->fetchSubjectNames('127.0.0.1', 1);
     }
 
-    // Spawns a background TLS server on a short-lived self-signed certificate for the client to reach
-    // @param list<string> $subjectAltNames
-    // @return array{0: int, 1: \DateTimeImmutable}
+    // Spawns a background TLS server on a short-lived self-signed certificate for the client to reach @param list<string> $subjectAltNames @return array{0: int, 1: \DateTimeImmutable}
     private function startTlsServer(int $validDays, array $subjectAltNames = []): array
     {
         $options = ['digest_alg' => 'sha256'] + $this->alternativeNamesOptions($subjectAltNames);
@@ -122,9 +120,7 @@ class SslCertificateClientTest extends TestCase
         return [$port, $expiresAt];
     }
 
-    // Alternative names can only be signed into a certificate through an openssl config file, so one is written for the run when a test asks for them, and none at all otherwise
-    // @param list<string> $subjectAltNames
-    // @return array<string, string>
+    // Alternative names need an openssl config file, written only when a test asks @param list<string> $subjectAltNames @return array<string, string>
     private function alternativeNamesOptions(array $subjectAltNames): array
     {
         if ([] === $subjectAltNames) {

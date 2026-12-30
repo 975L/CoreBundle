@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/image-zoom.js over the very markup templates/components/Image/Zoom.html.twig writes
-// Everything worth checking here is something a browser does rather than a value: a native <dialog> really opening, a heavy file really not being fetched before it is asked for, and a link really being kept from navigating. And the arrangement itself is what a reading misses - a dialog left as the link's sibling is outside the controller's own element, where a target is never found and the first click throws
+// Runs image-zoom.js on Zoom.html.twig markup: real <dialog>, deferred heavy file, no navigation, and a dialog inside the controller's element
 #[Group('browser')]
 class ImageZoomBehaviourTest extends JsCase
 {
@@ -65,8 +64,7 @@ class ImageZoomBehaviourTest extends JsCase
         );
     }
 
-    // Assigned on the first opening only, the browser cache serving the next ones - a src rewritten at each opening re-requests the file on a cold cache
-    // Read from the address the link carries rather than by counting the writes: the link is given a second address between the two openings, and an image that followed it was assigned twice
+    // The src is assigned once, cache serving later openings; checked via the link's address, changed between openings, not by counting writes
     public function testTheFileIsAssignedOnceForAllTheOpenings(): void
     {
         $this->assertStringEndsWith(

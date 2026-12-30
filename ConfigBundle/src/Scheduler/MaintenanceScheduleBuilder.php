@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Scheduler;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Schedule;
 
-// Adds to the app's schedule what every installed bundle declared through MaintenanceTaskProviderInterface, so the scaffolded MaintenanceSchedule lists no command of its own and stays the same file on every site
+// Adds to the app's schedule what bundles declare via MaintenanceTaskProviderInterface, so the scaffolded MaintenanceSchedule is identical on every site
 class MaintenanceScheduleBuilder
 {
     public function __construct(

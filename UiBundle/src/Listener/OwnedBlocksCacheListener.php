@@ -18,7 +18,7 @@ use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Empties an owner's run of blocks (see OwnedBlocksExtension) when it changes: a block added, removed or moved only writes the join table, which neither the owner nor the Block reports - the owner's own collection being scheduled for update is the one trace of it. The owner saved empties it too. Every block edited in place already reaches the entry through its own "block_{id}" tag
+// Empties an owner's block cache on add, remove or move, visible only as its collection scheduled for update
 #[AsDoctrineListener(event: Events::onFlush)]
 #[AsDoctrineListener(event: Events::postFlush)]
 class OwnedBlocksCacheListener

@@ -138,7 +138,7 @@ class StylesheetCacheWarmerTest extends TestCase
         $this->assertSame('', file_get_contents($this->projectDir . '/public/bundles/build/site.css'));
     }
 
-    // The concatenated sheet is served from bundles/build/, so the "../fonts/…" a site wrote in its @font-face points at nothing once inlined - only AssetMapper knows the versioned name that file is published under
+    // The concatenated sheet lives in bundles/build/, so "../fonts/" paths break; only AssetMapper knows the published versioned name
     public function testWarmUpRewritesTheRelativeUrlOfAnAppAssetThroughAssetMapper(): void
     {
         $this->createAppAssetCssFile('assets/styles/_typography.css', '@font-face{src:url("../fonts/Cabin.ttf")}');
@@ -235,7 +235,7 @@ class StylesheetCacheWarmerTest extends TestCase
         );
     }
 
-    // A site's own theme files are almost entirely comments - every token ships commented out at its default - so the concatenated sheet drops them rather than sending a quarter of its bytes to every visitor for something no browser reads
+    // Theme files are mostly commented-out defaults, so the concatenated sheet strips comments instead of shipping them to every visitor
     public function testWarmUpStripsCommentsFromTheConcatenatedStylesheet(): void
     {
         $this->createCssFile('bundles/c975lui/css/styles.min.css', "/* UiBundle */\n.ui{color:red}");
@@ -281,7 +281,7 @@ class StylesheetCacheWarmerTest extends TestCase
         );
     }
 
-    // A minified sheet puts its first rule right after the license header, and the universal selector makes that "*/*". The "/*" it holds is not a comment opening - reading it as one swallowed SiteBundle's 19 KB down to 95 bytes, and bundles/build/site.css lost every menu rule on every site
+    // In "*/*" after a minified license header, "/*" opens no comment: reading it as one emptied most of site.css
     public function testWarmUpKeepsARuleStartingWithTheUniversalSelectorRightAfterAHeader(): void
     {
         $this->createCssFile('bundles/c975lui/css/styles.min.css', '/*! modern-normalize | MIT */*,::before{box-sizing:border-box}.menu{display:flex}');

@@ -344,7 +344,7 @@ class SendEmailFormActionTest extends TestCase
         $this->assertSame('visitor@example.com', $captured->copyToEmail);
     }
 
-    // A typed address proves nothing: the message to the site keeps its attachments, and the address only gets a fixed acknowledgement carrying nothing the visitor typed, so the site relays no visitor's text to anyone
+    // A typed address proves nothing: it gets a fixed acknowledgement with no visitor text, so the site relays nothing
     public function testATypedAddressOnlyGetsAFixedAcknowledgement(): void
     {
         $sent = [];

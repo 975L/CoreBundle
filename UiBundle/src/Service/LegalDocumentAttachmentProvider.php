@@ -18,16 +18,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-/**
- * Offers every legal model the site publishes as a file an email can carry.
- *
- * Why this exists at all: where the law asks for a "durable medium" - the terms a customer accepted, handed to
- * them at the moment of the sale - a link to a page is not one, the page being rewritable afterwards (art. L221-13
- * of the Code de la consommation, and CJEU C-49/11 on the hyperlink). A file in their mailbox is.
- *
- * Which emails carry which document stays an admin's answer, ticked in the email builder: this class only says
- * that the site is able to attach them, and draws the one asked for from the single source LegalDocument holds.
- */
+// Offers published legal models as email attachments, since a link isn't a "durable medium" (art. L221-13)
 class LegalDocumentAttachmentProvider implements EmailAttachmentProviderInterface
 {
     // Namespaced so a kind is read at a glance in a template's row, and so a shop's "invoice" can never collide with a document of ours

@@ -52,7 +52,7 @@ class LegalDocumentControllerTest extends TestCase
         $this->assertSame('"abc123"', $response->getEtag());
     }
 
-    // The document is drawn in the language of whoever asked for it, and nothing in the headers said so: a shared cache would have served the first language asked for to every visitor of that hour. Revalidated instead - the tag holds the locale, so a browser holding the right version still pays an empty 304
+    // Rendered in the requester's language with no header saying so, so shared caches must revalidate; the tag holds the locale for empty 304s
     public function testTheDocumentIsRevalidatedRatherThanStoredByASharedCache(): void
     {
         $response = $this->controller()->pdf('sales/terms', new Request());

@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Where the panel keeps its conversation and whether it is open: sessionStorage, so it lives as long as the tab and no longer, suffixed with the per-account key so the next admin in the same tab starts blank
+// Conversation and open state in sessionStorage, suffixed per account so the next admin in the tab starts blank
 const STORE = 'c975l-donovan';
 
 // Enough to scroll back through, short enough that the panel never carries a whole day of questions
@@ -114,8 +114,7 @@ export default class extends Controller {
             body: new URLSearchParams({ question }),
         })
             .then(r => r.json().then(data => ({ ok: r.ok, data })))
-            // An error key ("unavailable", "invalid_csrf") is a diagnostic, not an answer: the reader gets the message the template carries, with its link, rather than that word
-            // An answer with no text is one of those failures too, whatever the status code that carried it: rendering it would add an empty line and read as nothing having happened
+            // Error keys and empty answers are failures: the reader gets the template's message and link instead
             .then(({ ok, data }) => ok && 'string' === typeof data.answer && '' !== data.answer.trim()
                 ? this.showAnswer(question, data.answer, data.sources)
                 : this.showError())
@@ -241,8 +240,7 @@ export default class extends Controller {
         log.scrollTop = log.scrollHeight;
     }
 
-    // A question the backend has never seen costs it a model call, so the wait is counted in seconds and needs to be visible: without this, a disabled field is the only sign anything is happening
-    // "Clear" waits too: the answer still on its way would otherwise land in the conversation just emptied
+    // New questions cost a model call, so the wait shows a seconds counter; "Clear" waits too, else the answer lands in the emptied chat
     showPending() {
         const pending = this.pendingEl;
         if (pending) pending.hidden = false;

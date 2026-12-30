@@ -10,10 +10,10 @@
 
 namespace c975L\UiBundle\Service;
 
-// The pieces every bundle's structured data shares - the encoding written inside a <script>, the breadcrumb, the listing, the plain text of a rich field - kept in one place so a book, a product and a photo never publish them three slightly different ways, each entity's own graph staying in its bundle (see ShopBundle's ProductSnippetBuilder)
+// Shared structured data helpers (script encoding, breadcrumb, listing, plain text), entity graphs staying in bundles
 class JsonLdBuilder
 {
-    // JSON_HEX_TAG turns a "</script>" typed into any field into <, which no browser closes the tag on; JSON_INVALID_UTF8_SUBSTITUTE keeps a stray byte from turning the whole graph into false, i.e. an empty tag
+    // JSON_HEX_TAG stops "</script>" closing the tag, JSON_INVALID_UTF8_SUBSTITUTE avoids an empty graph
     private const int FLAGS = \JSON_HEX_TAG | \JSON_HEX_AMP | \JSON_HEX_APOS | \JSON_HEX_QUOT | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_INVALID_UTF8_SUBSTITUTE;
 
     // The "@id" of whoever publishes the site, built in one place so SiteBundle's publisher node and a contact block describing the same business name one entity rather than two
@@ -28,7 +28,7 @@ class JsonLdBuilder
         return [] === $snippet ? '' : (string) json_encode($snippet, self::FLAGS);
     }
 
-    // The trail leading to a page, as the BreadcrumbList a search engine prints in place of the raw url, its levels in reading order and already resolved: only the caller can translate a name or turn a route into an address
+    // BreadcrumbList of resolved levels in order, since only the caller can translate names and urls
     /** @param list<array{name: string, url: string}> $trail */
     public function breadcrumb(array $trail): array
     {
@@ -46,7 +46,7 @@ class JsonLdBuilder
         ];
     }
 
-    // What a listing holds, as the ItemList a search engine reads a page of cards through, each element pointing at the page where the entity's own graph lives. $offset is how many the pages before already listed, so a second page numbers its cards from where the first stopped
+    // ItemList of a listing's entity pages, $offset continuing numbering across pages
     /** @param list<array{name: string, url: string}> $items */
     public function itemList(array $items, int $offset = 0): array
     {
@@ -65,7 +65,7 @@ class JsonLdBuilder
         ];
     }
 
-    // One line of plain text out of a rich field. A line break or a block tag becomes a space before the tags go, so two lines never glue together; entities are decoded before the whitespace is collapsed, and the non-breaking space an editor leaves behind, which "\s" does not match, is collapsed with it
+    // Plain one-line text from rich HTML: breaks become spaces, entities decoded, non-breaking spaces collapsed
     public function plainText(mixed $html): string
     {
         $spaced = preg_replace('/<\/?(?:br|div|p|li|ul|ol|h[1-6]|blockquote|pre|tr|td|th|figure|figcaption)\b[^>]*>/i', ' $0', (string) $html);

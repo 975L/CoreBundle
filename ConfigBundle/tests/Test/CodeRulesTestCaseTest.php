@@ -16,7 +16,7 @@ use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\SkippedTest;
 
-// The case itself, run over a fixture tree holding one good and one bad sample of each rule: every bad one is listed below, so the stale check proves it is caught, and the unlisted check proves no good one is
+// Runs the case on fixtures with a good and bad sample per rule, proving bad ones are caught and good ones not
 class CodeRulesTestCaseTest extends CodeRulesTestCase
 {
     private const string FIXTURES = 'c975L\ConfigBundle\Tests\Fixtures\CodeRules\Source';

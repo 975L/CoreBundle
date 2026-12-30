@@ -24,13 +24,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 
-/**
- * The upgrade this command has to survive: a site whose templates predate e-mails having a language.
- *
- * ComposerUpdate.sh generates the migration with doctrine:migrations:diff and plays it straight away. A diff
- * compares schemas, so it writes the ALTER and never a row update - every template a site already had lands with
- * an empty locale, and nobody gets the chance to add the UPDATE by hand.
- */
+// Sites predating email languages get an ALTER from doctrine:migrations:diff with no row update, leaving templates with an empty locale
 class EmailTemplateEnsureCommandTest extends TestCase
 {
     // Without this, seeding looks for (name, "fr"), finds nothing and writes a second row beside the admin's own

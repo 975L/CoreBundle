@@ -20,7 +20,7 @@ use c975L\ConfigBundle\Controller\Management\UserCrudController;
 use c975L\ConfigBundle\Security\Voter\BackOfficeAccessVoter;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 
-// To add a MenuProvider, you need to: add the Management Folder in the src/ folder of your bundle; create a MenuProvider.php file in it with a class that implements MenuProviderInterface, providing getMenuSection(), getMenus() and getLinks() methods; getLinks() can return [] if your bundle has no links to routes to expose (all bundles' links are merged into a single alphabetically-sorted section); add the declaration of the Management folder in the services.yaml file of your bundle; ConfigBundle will automatically detect the MenuProvider and add it to the menu of EasyAdmin
+// Implement MenuProviderInterface in Management/ with section, menus and links, declared in services.yaml
 
 class MenuProvider implements MenuProviderInterface
 {
@@ -68,7 +68,7 @@ class MenuProvider implements MenuProviderInterface
                 'role' => $this->configService->get('site-role-admin'),
                 'description' => 'label.info_invitation',
             ],
-            // Sits next to the redirects and one tier down for the same reason: what the screen lists is the paths a redirect is missing on (see NotFoundCrudController), which is the same job seen from the other end
+            // Next to redirects one tier down, listing the paths that need a redirect
             'not_found' => [
                 'controller' => NotFoundCrudController::class,
                 // Lists what happened rather than what an admin makes: empty, it is no feature left unused (see UnusedFeatureBuilder)
@@ -81,7 +81,7 @@ class MenuProvider implements MenuProviderInterface
                 'role' => $this->configService->get('site-role-editor'),
                 'description' => 'label.info_not_found',
             ],
-            // Also declared here rather than by SiteBundle: a url that changed needs a redirect whether it was a Page's or a product's, and the rows answer before the router, so they never depended on page management
+            // Declared here since redirects apply to any url, not only pages, and answer before the router
             'redirect' => [
                 'controller' => RedirectCrudController::class,
                 'label' => 'label.redirects',
@@ -167,7 +167,7 @@ class MenuProvider implements MenuProviderInterface
             ],
         ];
 
-        // Link to the site itself, using its own "name"/"url" configs - pinned so it always stays at the very bottom of the links section, regardless of its label; omitted while the site's url isn't configured yet
+        // Pinned link to the site itself at the bottom, omitted until the url is configured
         $siteUrl = $this->configService->get('site-url');
         if ($siteUrl) {
             $links['site'] = [

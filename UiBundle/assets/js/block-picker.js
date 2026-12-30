@@ -7,8 +7,7 @@
  */
 import Handlers from "./handlers.js";
 
-// Puts a visual palette in front of a block's kind <select>: a grid of silhouettes and labels, opened as a full-height sheet on a phone and as a centred dialog from a tablet up, so a page can be composed from the device it will mostly be read on. Not a Stimulus controller, for the same reason icon-picker.js isn't one: block rows are cloned into the page by EasyAdmin's collection script long after load, and a plain module with delegated listeners covers those without anything having to mount it again. Styling lives in sass/management/_block-picker.scss - a CSP with a nonce on style-src blocks any <style> this could create.
-// The <select> itself is never removed, only hidden by CSS once the trigger is in place (see .ui-block-picker-on): every kind-change rule of BlockType still reads a posted "kind", and with no JavaScript the select is simply still there.
+// Visual palette over the kind <select>, a delegated plain module for cloned rows; the select is only hidden and still posts "kind"
 
 // The five parts every silhouette is drawn from; which ones show, and how they sit, is decided per kind in the stylesheet
 const THUMB_PARTS = ['media', 'title', 'line', 'line', 'action'];
@@ -99,7 +98,7 @@ function enhance(row) {
     row.dataset.uiBlockPicker = 'on';
     const trigger = buildTrigger();
     labelTrigger(row, trigger);
-    // Appended to the row itself, never next to the select: EasyAdmin's autocomplete moves the select inside a TomSelect wrapper of its own that the stylesheet hides along with it - a trigger placed there would be hidden with them
+    // Appended to the row, since TomSelect's wrapper around the select is hidden and would hide the trigger too
     row.appendChild(trigger);
     // Added last: until the trigger is in the page, hiding the select would leave the row with no control at all
     row.classList.add('ui-block-picker-on');
@@ -155,7 +154,7 @@ function buildDialog() {
     return element;
 }
 
-// Built from the clicked row's own <select> rather than from a list of its own: which kinds a row may take depends on its context (a menu, a column of a flexible section...), and a kind the context no longer offers is still put back by BlockType for the row already holding it
+// Built from the row's own <select> since allowed kinds depend on context; BlockType restores a row's unoffered kind
 function fill(element, select) {
     const body = element.querySelector('.ui-block-picker__body');
     body.innerHTML = '';
@@ -256,7 +255,7 @@ function choose(kind) {
     const select = row?.querySelector('select');
     if (!select) return;
 
-    // EasyAdmin wraps this select with TomSelect: ChoiceAutocompleteExtension writes data-ea-widget="ea-autocomplete" on any list of ten choices or more, which the kinds are well past. TomSelect then keeps its own copy of the value that writing select.value behind its back would contradict. Told to stay silent it syncs itself without firing, so the one change event block.js needs is always the one dispatched here: letting TomSelect fire its own on top would load the kind's sub-form twice.
+    // TomSelect is synced silently, so only one change event reaches block.js and the sub-form loads once
     if (select.tomselect) {
         select.tomselect.setValue(kind, true);
     }

@@ -12,12 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 interface BundleStylesheetProviderInterface
 {
-    /**
-     * Returns the list of CSS stylesheets to inject.
-     * Use relative public paths (e.g. "bundles/c975lsite/css/styles.min.css")
-     * or absolute URLs for CDN resources (e.g. "https://...").
-     *
-     * @return string[]
-     */
+    // Returns the list of CSS stylesheets to inject. Use relative public paths (e.g. "bundles/c975lsite/css/styles.min.css") or absolute URLs for CDN resources (e.g. "https://...").
+    /** @return string[] */
     public function getStylesheets(): array;
 }

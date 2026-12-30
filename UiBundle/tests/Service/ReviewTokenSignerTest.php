@@ -57,9 +57,7 @@ class ReviewTokenSignerTest extends TestCase
         $this->assertNull($this->signer()->unsign(new ReviewTokenSigner('another-secret')->sign('book', 12)));
     }
 
-    /**
-     * Anything a route could be handed, answered the same way rather than fatally.
-     */
+    // Anything a route could be handed, answered the same way rather than fatally.
     #[\PHPUnit\Framework\Attributes\DataProvider('malformedTokens')]
     public function testAMalformedTokenIsRefused(string $token): void
     {

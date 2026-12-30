@@ -7,12 +7,12 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// The "customize a legal model" screen. Reordering is ea-sortable.js', already mounted on <body> - the template just gives it the collection markup it looks for. What is left here is adding a section of one's own, and putting a unit back to the bundle's own wording.
+// Legal model customization screen: reordering is ea-sortable.js's; this adds custom sections and resets units to the bundle wording
 export default class extends Controller {
     static targets = ["holder"];
     static values = { removeLabel: String };
 
-    // A unit named by a "focusUnit" query param - what the front's per-section "Edit" button sends (see legal-model-edit.js) - is scrolled to and given the focus, instead of dropping the user at the top of a document holding dozens of sections. Same idea as UiBundle's block-focus.js, for a unit card rather than a block row. Waits for the page to be fully loaded: Trix turns every textarea into an editor of its own height, and scrolling before that lands nowhere near the right card
+    // Scrolls to and focuses the "focusUnit" card sent by legal-model-edit.js, after full load since Trix changes heights
     connect() {
         const unitId = new URLSearchParams(window.location.search).get("focusUnit");
         if (!unitId) return;
@@ -26,7 +26,7 @@ export default class extends Controller {
         window.addEventListener("load", () => this.focusUnit(unitId), { once: true });
     }
 
-    // Rows are keyed on the model's own "data-legal-id", carried by each card's hidden id field. A section the client added of their own has one too, but sits outside the units collection, so it simply matches nothing
+    // Rows are keyed on "data-legal-id" from hidden fields; client-added sections are outside the units and match nothing
     focusUnit(unitId) {
         const idInput = [...this.element.querySelectorAll('input[name$="[id]"]')].find((el) => el.value === unitId);
         const card = idInput?.closest(".field-collection-item");

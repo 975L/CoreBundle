@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A hero's background video autoplays with no control of any kind printed beside it, so a visitor asking for reduced motion has no way out of it but this controller (WCAG 2.2.2) - and it only has that say because the markup hands the decision over to it instead of writing an "autoplay" attribute no script can take back
+// Hero video autoplays without controls, so the controller handles reduced motion (WCAG 2.2.2), with no "autoplay" attribute for it to fight
 class HeroVideoMotionTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/hero-video.js';
@@ -86,7 +86,7 @@ class HeroVideoMotionTest extends TestCase
         }
     }
 
-    // object-fit: cover crops the shot to whatever height the section ends up with, and a hero holding a short title - or none at all - is only as tall as its own paddings, leaving a strip of video instead of a picture
+    // object-fit: cover crops to the section height, and a hero with little or no title is only as tall as its paddings, leaving a strip of video
     public function testTheSectionIsGivenAHeightOfItsOwnToShowTheVideoIn(): void
     {
         foreach (['styles.css', 'styles.min.css'] as $file) {

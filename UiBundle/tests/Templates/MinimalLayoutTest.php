@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// This layout is what a site running Config+Ui plus a satellite bundle (shop, book, gallery) actually serves - it used to be a bare shell with no favicon, no theme and no cookie banner, so such a site could not go live on it at all. What each assertion locks is one thing that shipping without would be a defect, read out of the template that actually ships rather than restated from a copy of it
+// This layout serves Config+Ui sites with satellite bundles, so each assertion locks an essential like favicon, theme, cookie banner
 class MinimalLayoutTest extends TestCase
 {
     private function layout(): string
@@ -22,7 +22,7 @@ class MinimalLayoutTest extends TestCase
         return (string) file_get_contents(\dirname(__DIR__, 2) . '/templates/layout.html.twig');
     }
 
-    // The admin-editable theme reaches the page two ways: the compiled custom properties (a stylesheet, see ThemeVariablesStylesheetProvider) and this attribute, which is the only one the template itself can carry
+    // The editable theme reaches pages via compiled custom properties and this attribute, the only part the template carries
     public function testTheThemeModeDrivesTheDataThemeAttribute(): void
     {
         $this->assertMatchesRegularExpression(
@@ -96,7 +96,7 @@ class MinimalLayoutTest extends TestCase
         );
     }
 
-    // The summary a template states often comes from a rich-text column (a Page's, a gallery category's), so a raw one would publish escaped markup as the page's description - SiteBundle's layout has always reduced it, and the two being interchangeable this one has to as well. Then cut on a word to what a search engine shows
+    // Template summaries often come from rich text, so they are stripped like SiteBundle's layout does, then cut on a word to search engine length
     public function testTheSummaryIsReducedToPlainTextInTheMetas(): void
     {
         $layout = $this->layout();
@@ -121,7 +121,7 @@ class MinimalLayoutTest extends TestCase
         $this->assertSame(1, substr_count($this->layout(), 'analytics_provider()'), 'the guard belongs to the component, not here');
     }
 
-    // The snippet is fetched from a third-party host, so without this the DNS lookup and the TLS handshake only start once that JS runs. Never for an instance served by this very host, where the connection is already open, and never for a site that turned the tracking off with its instance url left filled - the connection would be opened to a host the page never sends a measure to
+    // Preconnects to the third-party snippet host, except when it is this host or tracking is off with the instance url still filled
     public function testTheAnalyticsOriginIsPreconnected(): void
     {
         $layout = $this->layout();
@@ -165,7 +165,7 @@ class MinimalLayoutTest extends TestCase
         $this->assertSame('noindex, follow', $twig->render('robots', ['status_code' => 404]));
     }
 
-    // A nonce present on a directive makes 'unsafe-inline' a no-op for it, so style-src has to be nonced on every page or not at all: nonced only where an inline <style> is rendered, it would drop a site's own inline styles on those pages alone and leave them working everywhere else
+    // A nonce disables 'unsafe-inline', so style-src is nonced on all pages or none, else inline styles break only on pages with a <style>
     public function testStyleSrcIsNoncedOnEveryPage(): void
     {
         $layout = $this->layout();
@@ -174,7 +174,7 @@ class MinimalLayoutTest extends TestCase
         $this->assertLessThan(strpos($layout, '</head>'), strpos($layout, "csp_nonce('style')"), 'The style nonce is called after the head, where the stylesheets it governs have already been linked.');
     }
 
-    // csp_nonce() is NelmioSecurityBundle's own Twig function: with that bundle merely suggested, an app running Config+Ui alone - the exact audience for this layout - got "Unknown csp_nonce function" on every single page. Moving it back out of "require" is what this locks
+    // csp_nonce() is NelmioSecurityBundle's, merely suggested, so Config+Ui apps got "Unknown csp_nonce function" on every page; locks the fix
     public function testTheCspNonceProviderIsARealDependency(): void
     {
         $this->assertStringContainsString('csp_nonce(', $this->layout(), 'this test no longer guards anything');

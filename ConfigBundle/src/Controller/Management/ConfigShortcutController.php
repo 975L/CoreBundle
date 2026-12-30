@@ -90,7 +90,7 @@ class ConfigShortcutController extends AbstractController
         ]);
     }
 
-    // Flips the register c975L\UiBundle\Entity\Form's $enabled flag - same lever the scaffolded RegisterFormAction's Form is checked against by FormController before building/submitting it. Found by its action rather than by its name, the name being editable from the back-office: the tile it feeds has to keep flipping the very form the site registers people through, whatever it ends up called
+    // Toggles the register Form's $enabled, found by action since its name is editable in the back office
     #[AdminRoute(
         path: '/config/user-registration-enabled-toggle',
         name: 'config_user_registration_enabled_toggle',
@@ -133,7 +133,7 @@ class ConfigShortcutController extends AbstractController
         return $this->redirectToRoute('management');
     }
 
-    // Downloads the site_config SQL export directly (see ConfigSqlExporter); same non-destructive upsert used by ConfigCrudController::exportSql, exposed as a dashboard shortcut so it doesn't require opening the Config CRUD
+    // Downloads the non-destructive site_config SQL export from the dashboard
     #[AdminRoute(
         path: '/config/export-sql-shortcut',
         name: 'config_export_sql_shortcut',
@@ -150,7 +150,7 @@ class ConfigShortcutController extends AbstractController
         return $this->configSqlExporter->export();
     }
 
-    // Downloads a single re-importable zip bundling the whole content of every installed bundle contributing an ExportProvider (site_page, site_font, gallery_category, site_config...) - the "sync everything to prod in one click" shortcut, re-uploaded via ContentImportController the same way each bundle's own "export selection" already is
+    // Downloads one re-importable zip of every bundle's ExportProvider content, to sync to prod in one click
     #[AdminRoute(
         path: '/config/export-sync-all-shortcut',
         name: 'config_export_sync_all_shortcut',
@@ -167,7 +167,7 @@ class ConfigShortcutController extends AbstractController
         return $this->syncAllExporter->export();
     }
 
-    // Regenerates every registered SitemapProvider's own sitemap plus the index, same job as the c975l:sitemaps:create command - so it doesn't have to wait for the next scheduler run after publishing something
+    // Regenerates all sitemaps and index like c975l:sitemaps:create, without waiting for the scheduler
     #[AdminRoute(
         path: '/config/sitemaps-create',
         name: 'config_sitemaps_create',
@@ -214,7 +214,7 @@ class ConfigShortcutController extends AbstractController
         return $this->redirectToRoute('management');
     }
 
-    // Adds the AI crawlers that appeared in the community list to the "seo-robots-ai-crawlers" config, same job as the c975l:seo:crawlers:update command - the answer engines it deliberately leaves out never reach this tile, they are the command's own printed report
+    // Adds new AI crawlers to "seo-robots-ai-crawlers" like the update command, answer engines left to its report
     #[AdminRoute(
         path: '/config/seo-crawlers-update',
         name: 'config_seo_crawlers_update',
@@ -243,7 +243,7 @@ class ConfigShortcutController extends AbstractController
         return $this->redirectToRoute('management');
     }
 
-    // Submits the urls the sitemaps just written changed to IndexNow, the reason to press this shortcut right after publishing being to get them seen today. A refusal is a warning, the sitemaps themselves being written
+    // Submits changed sitemap urls to IndexNow, a refusal only warning since sitemaps are written
     private function notifyIndexNow(): void
     {
         try {

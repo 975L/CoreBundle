@@ -188,7 +188,7 @@ class LegalModelControllerTest extends TestCase
         $this->assertSame('1|label.cookies_policy|1|1|1|1|Cookies|fr|known', $response->getContent());
     }
 
-    // A block pointing at a model the bundle does not ship still gets a row, labelled by its raw identifier - and flagged, customize() 404ing on exactly that block: the row must not offer a link into a screen that cannot open
+    // A block pointing at an unshipped model still gets a flagged row by raw identifier, with no link since customize() would 404 on it
     public function testIndexLabelsAnUnknownModelByItsIdentifierAndFlagsIt(): void
     {
         $controller = $this->createController([$this->createBlock(['model' => 'elsewhere/invented'])]);

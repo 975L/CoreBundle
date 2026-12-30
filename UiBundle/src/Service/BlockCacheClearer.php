@@ -12,15 +12,14 @@ namespace c975L\UiBundle\Service;
 
 use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 
-// Makes the deployment itself invalidate block HTML, whose cache key holds no template version
-// Autoconfigured through CacheClearerInterface, so it needs no tag in services.yaml
+// Makes the deployment itself invalidate block HTML, whose cache key holds no template version Autoconfigured through CacheClearerInterface, so it needs no tag in services.yaml
 class BlockCacheClearer implements CacheClearerInterface
 {
     public function __construct(private readonly BlockCacheInvalidator $blockCacheInvalidator)
     {
     }
 
-    // No guard around the invalidation: Symfony's own Psr6CacheClearer already fails cache:clear outright when a configured pool is unreachable, so swallowing the error here would only hide a broken backend behind silently stale pages
+    // No guard, as Psr6CacheClearer already fails loudly and swallowing would hide a broken backend
     public function clear(string $cacheDir): void
     {
         $this->blockCacheInvalidator->invalidateAll();

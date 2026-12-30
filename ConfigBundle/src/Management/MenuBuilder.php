@@ -41,18 +41,16 @@ class MenuBuilder
     ) {
     }
 
-    // One screen's entry in the bar, its action set explicitly rather than left to EasyAdmin: it only defaults to "index" on its own for a CRUD controller, and a section is also where a plain #[AdminRoute] screen belongs (a read-only overview of what the CRUD below it lists, say). Naming it here makes the url resolvable for both, and matches the action OnboardingStepBuilder already generates its own urls with - the tour highlights a step by its href, so the two have to spell it the same way
+    // Sets the action explicitly so plain #[AdminRoute] screens resolve and match tour highlights by href
     private function buildMenuItem(array $menu): MenuItemInterface
     {
         return MenuItem::linkTo($menu['controller'], new TranslatableMessage($menu['label'], [], $menu['translation_domain']), $menu['icon'])
             ->setAction($menu['action'] ?? Action::INDEX)
-            // Optional per-menu role (see MenuProviderInterface::getMenus()), falling back on the admin bar every entry used to be given: a screen open to an editor says so itself, and nothing else here can read a CRUD's own setPermission()
+            // Optional per-menu role, defaulting to the admin bar since CRUD permissions cannot be read
             ->setPermission($menu['role'] ?? $this->configService->get('site-role-admin'));
     }
 
-    // Each section is a collapsible submenu rather than a flat header: with a dozen bundles contributing screens, every item at once made a sidebar taller than the viewport. EasyAdmin expands the one holding the current page on its own (see MenuItemMatcher::doMarkExpandedMenuItem()) and its sidebar script keeps a single one open at a time, so the column shows the sections plus the items of wherever you are. The shared "management" section is the exception, kept permanently open as the one every site uses daily
-    // Items opting into the 'advanced' tier are collected into one collapsed submenu, rendered last
-    // Tier is resolved per item first, several providers commonly sharing one section
+    // Collapsible sections except "management", 'advanced' items collected into one submenu last, tier resolved per item
     public function getMenuItems(): iterable
     {
         $advancedItems = [];
@@ -77,7 +75,7 @@ class MenuBuilder
             yield $submenu;
         }
 
-        // What is left is every link leaving the admin, gathered in one section whatever bundle contributes it - a link opting into 'advanced' joins the submenu instead, which is why they are resolved before it is yielded rather than inside getLinkItems() below
+        // Gathers links leaving the admin into one section, resolved first so 'advanced' ones join the submenu
         $essentialLinks = [];
         foreach ($this->getLinks() as $link) {
             if (!self::leavesTheAdmin($link)) {
@@ -100,7 +98,7 @@ class MenuBuilder
         yield from $this->getLinkItems($essentialLinks);
     }
 
-    // One section's own entries, drawn and split in two: the ones it keeps, and the ones joining the "Avancé" submenu. A link to a back-office screen (one with no CRUD of its own, so a route rather than a controller) belongs with the entries of the bundle contributing it, sorted among them by label - only a link leaving the admin is grouped apart, in the "Liens" section
+    // Splits a section into kept and advanced entries, back office route links sorted with their bundle's
     /**
      * @return array{0: MenuItemInterface[], 1: MenuItemInterface[]}
      */
@@ -112,7 +110,7 @@ class MenuBuilder
         foreach ($this->sortAlphabetically(array_merge(array_values($section['items']), array_values(self::internalLinks($section['links'])))) as $entry) {
             $item = isset($entry['controller']) ? $this->buildMenuItem($entry) : $this->buildLinkItem($entry);
 
-            // A link's tier is its own, a section's default applying to its menus alone (see getMenuSection()) - otherwise two links a provider contributes without a tier of their own would land in different groups, according only to whether they name a target
+            // A link's tier is its own, section defaults applying only to menus
             if ('advanced' === self::entryTier($entry, $section)) {
                 $advancedItems[] = $item;
             } else {
@@ -135,8 +133,7 @@ class MenuBuilder
         return isset($entry['controller']) ? self::tier($entry, $section) : ($entry['tier'] ?? 'essential');
     }
 
-    // A link opening outside the dashboard says so by naming a target (see MenuProviderInterface::getLinks()), and the "Liens" section is exactly those - a link to a back-office screen names none and sits with its own bundle's entries instead
-    // Public: OnboardingStepBuilder splits the same two kinds apart to walk them in the sidebar's own order, and the rule has to be spelled once
+    // Links with a target leave the dashboard into "Liens", public so OnboardingStepBuilder shares the rule
     public static function leavesTheAdmin(array $link): bool
     {
         return isset($link['target']);
@@ -168,12 +165,12 @@ class MenuBuilder
             $this->linkUrl($link)
         );
 
-        // Optional per-link role (see MenuProviderInterface::getLinks()) - unlike CRUD menus above, links can point to routes needing anything from a public page to an editor-only one, so there's no single sensible default; providers not needing gating simply omit the key
+        // Optional per-link role, links ranging from public to editor-only pages so no default fits
         if (isset($link['role'])) {
             $item->setPermission($link['role']);
         }
 
-        // Optional link target (e.g. '_blank' for a link leaving the admin - see MenuProviderInterface::getLinks()) - management.scss shows an external-link glyph automatically for any target="_blank" link, no per-provider styling needed
+        // Optional link target, "_blank" getting an external-link glyph from management.scss
         if (isset($link['target'])) {
             $item->setLinkTarget($link['target']);
         }
@@ -181,7 +178,7 @@ class MenuBuilder
         return $item;
     }
 
-    // "url" (a literal, already-absolute URL) takes precedence when a provider sets it - for a link a provider wants fixed/directly editable rather than derived from a route (e.g. pointing at a specific known deployment on purpose). Otherwise "name" is a route name resolved via linkToUrl()+the plain router, not linkToRoute(): the latter resolves through EasyAdmin's own AdminUrlGenerator (see MenuFactory), which assumes the route is one of the dashboard's own registered actions and wraps it as "/management?routeName=...&..." - correct only for a route reachable *through* the dashboard. A link to a plain, unrelated route (e.g. a consuming app's own public page) needs its real path instead, which the plain router already gives via generate() - this works uniformly for both cases, since a dashboard-registered route's own real path resolves correctly through generate() too. A route-based link with a "target" is leaving the admin entirely - resolved as a full absolute URL (scheme+host), not just a path, since it's meant to stand on its own once opened in a new tab. Still generated from the current request each time, never hardcoded, so it stays correct across dev/staging/prod or any future domain change - only the route itself is a fixed reference, the same way a same-tab link already works.
+    // Literal "url" wins, else route via plain router not linkToRoute() which wraps it, absolute when leaving the admin
     private function linkUrl(array $link): string
     {
         if (isset($link['url'])) {
@@ -207,7 +204,7 @@ class MenuBuilder
         return $this->sortAlphabetically(ProviderMerger::merge($this->menuProviders, fn (MenuProviderInterface $provider) => $provider->getLinks()));
     }
 
-    // Every menu and every link staying inside the admin, flattened into the same essential-then-advanced-across-sections order the sidebar itself renders (see getMenuItems()) - every section's essential entries first (in provider/section order, alphabetical within each), then every section's advanced ones grouped together at the end (the collapsed "Avancé" submenu), rather than getMenus()'s plain alphabetical merge across all of them. An internal link is drawn among its section's entries, so it is walked there too; only a link leaving the admin is left out, being drawn last in the "Liens" section. Used by OnboardingStepBuilder so tour steps walk the sidebar in the order a user actually sees it
+    // Internal entries flattened in sidebar order, essential then advanced, so tour steps follow what users see
     public function getOrderedMenus(): array
     {
         $essential = [];
@@ -227,7 +224,7 @@ class MenuBuilder
         return $essential + $advanced;
     }
 
-    // Groups the menus by section, so providers sharing the same section (label + translation_domain) are merged - a provider's links are carried along too, those staying inside the admin being drawn in that same section (see getMenuItems())
+    // Groups menus and internal links by section, merging providers that share one
     private function getGroupedMenus(): array
     {
         $sections = [];
@@ -247,7 +244,7 @@ class MenuBuilder
         return $this->sortSections($sections);
     }
 
-    // Sections in the order the sidebar shows them: the shared "management" one first, the rest alphabetically by translated label - the same rule their items already follow. Left unsorted they came out in tagged-iterator order, i.e. the order the bundles happen to be registered in, so a bundle installed later always landed at the bottom of the sidebar, right above the "Avancé" submenu. Sorting here rather than in getMenuItems() keeps getOrderedMenus(), and with it the onboarding tour, walking the sidebar in the order it is actually drawn
+    // Sections with "management" first then by label, so later bundles do not land at the bottom
     private function sortSections(array $sections): array
     {
         uksort($sections, function (string $a, string $b) use ($sections) {
@@ -264,7 +261,7 @@ class MenuBuilder
         return $sections;
     }
 
-    // Sorts an array of menus/links by their translated label, keeping their keys - an item can set 'pinned' => true (links only, see MenuProviderInterface::getLinks()) to always sort after every non-pinned item, regardless of label (e.g. a "visit the site" link meant to stay at the very bottom of the links section), and a menu item 'first' => true to open its section, ahead of the alphabetical order (the entry a section is built around)
+    // Sorts by label keeping keys, 'pinned' links last and 'first' menus opening their section
     private function sortAlphabetically(array $items): array
     {
         uasort($items, function (array $a, array $b) {

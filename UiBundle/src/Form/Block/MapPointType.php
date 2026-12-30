@@ -23,7 +23,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Callback;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
-// One place of MapType's "points" collection. An editor says where it is one of two ways, and says so explicitly rather than leaving the form to guess from which field they filled: an address, resolved to coordinates once here (see the SUBMIT listener below), or the coordinates themselves, which is the only way to pin something a postal address does not name - a crash site, a clearing, a memorial in a field
+// A map point is located either by address, geocoded here, or by coordinates for places no address names
 class MapPointType extends AbstractType
 {
     public const string MODE_ADDRESS = 'address';
@@ -72,7 +72,7 @@ class MapPointType extends AbstractType
                 'constraints' => [new SafeUrl()],
             ]);
 
-        // SUBMIT and not POST_SUBMIT, same as HasAnchorFieldTrait: this is where a whole array of block data can still be written back, and the constraint below then validates what the geocoding actually produced rather than what was typed
+        // SUBMIT, not POST_SUBMIT, so geocoded data can still be written back and is what the constraint validates
         $builder->addEventListener(FormEvents::SUBMIT, $this->resolveCoordinates(...));
     }
 
@@ -103,7 +103,7 @@ class MapPointType extends AbstractType
         $event->setData($data);
     }
 
-    // "geocodedAddress" is kept beside the coordinates for exactly this: an address left untouched since it was resolved is not sent to Nominatim again - a courtesy its usage policy asks for, and one less call an editor waits on
+    // "geocodedAddress" avoids resending an unchanged address to Nominatim, as its usage policy asks
     private function needsGeocoding(array $data): bool
     {
         $address = trim((string) ($data['address'] ?? ''));
@@ -115,8 +115,7 @@ class MapPointType extends AbstractType
         return $address !== ($data['geocodedAddress'] ?? null) || !$this->hasCoordinates($data);
     }
 
-    // A point with nowhere to be drawn is not saved: it would leave the map short of a marker the editor believes they placed, with nothing on any screen saying otherwise
-    // Bracketed paths ("[address]", not "address"): block data is an array, so that is the property path its children are mapped under - a dotted one is read as an object property, matches no child, and leaves the message on the row itself where the field it is about shows nothing
+    // Refuses a point with no location, using bracketed paths like "[address]" since block data is an array
     private function validate(mixed $data, ExecutionContextInterface $context): void
     {
         if (!is_array($data)) {

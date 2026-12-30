@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// The e-mail domains the public forms refuse: the site's own "form-sender-denylist" plus the community list of throwaway domains at "form-sender-denylist-source", downloaded nightly by c975l:ui:sender-denylist:update into a file under var/ rather than into a config row - ten thousand domains are no setting anyone edits, and a submission must never wait on a third party
+// Refused email domains, the site's list plus a nightly downloaded file so submissions never wait on a third party
 class SenderDenylist
 {
     // What "form-sender-denylist-source" holds to say this site keeps its list by hand, an emptied field being written back to its declared url by the next c975l:config:load-all
@@ -54,7 +54,7 @@ class SenderDenylist
         return false;
     }
 
-    // Downloads the community list and replaces the stored one, returning how many domains it holds - null when the source config names none. Throws on anything but a readable list, the previous file then staying in place
+    // Downloads and replaces the community denylist, returning the count or null without a source, keeping the old file on error
     public function download(): ?int
     {
         $source = trim((string) $this->configService->get('form-sender-denylist-source'));

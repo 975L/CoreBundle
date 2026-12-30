@@ -1,6 +1,6 @@
-{# <twig:c975LUi:Rating:Rating ownerType="book" ownerId="{{ book.id }}" [scale="5"] [icon="heart"] [compact="true"] [aggregate="{{ ratings[book.id] }}"] [locale="fr"]/> - a score a visitor sets, next to Progress:Rating's read-only row #}
-{# "locale": the language the thing being scored is written in, given by a page reading in one language whatever language the visitor arrived in - a book's page, say. It carries the words the tally is written with here and the ones assets/js/rating.js is handed below, so a vote cast reads in the same language as the page it was cast on. Left out, the widget speaks the visitor's own #}
-{# The tally is rendered here and the page carrying it is usually cached and shared (a book's is public for an hour), so nothing about the visitor's own vote is printed: assets/js/rating.js reads that from their own browser, then from the answer to their vote #}
+{# <twig:c975LUi:Rating:Rating ownerType ownerId [scale] [icon] [compact] [aggregate] [locale]/> is a visitor-set score #}
+{# "locale" is the language of the thing rated, used for the tally here and in rating.js, else the visitor's own #}
+{# Tally rendered in a cached shared page, so rating.js reads the visitor's vote from their browser #}
 {# "compact": the score alone, without how many voted - what a catalog card has room for, where the visitor is choosing between items and not reading up on one #}
 {# "aggregate": the tally the listing already read for the whole page (see ui_ratings()), so thirty cards do not run thirty queries. Left out, this widget reads its own #}
 {% set compact = compact|default(false)|to_bool %}

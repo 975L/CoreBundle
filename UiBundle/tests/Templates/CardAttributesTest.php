@@ -21,7 +21,7 @@ use Twig\Runtime\EscaperRuntime;
 // Whatever a caller writes on a card beyond its declared props reaches the DOM, which is what makes a per-card color ambiance possible at all
 class CardAttributesTest extends TestCase
 {
-    // The reason the component renders "attributes": the tokens are declared on ":root, [data-theme]" (sass/_tokens.scss), so a card carrying data-theme recomputes the whole chain - but only if the attribute is written out
+    // Tokens are declared on ":root, [data-theme]", so a data-theme card recomputes them only if "attributes" is rendered
     public function testADataThemeWrittenOnACardReachesTheDom(): void
     {
         $html = $this->render(['title' => 'Title'], ['data-theme' => 'chaos']);

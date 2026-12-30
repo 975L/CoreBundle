@@ -16,7 +16,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Twig\Environment;
 use Twig\Extension\CoreExtension;
 
-// The hour every template shows, taken from "site-timezone" rather than from the machine: PHP falls back on UTC as long as date.timezone is left out of its php.ini, and a back-office two hours behind the clock is one whose dates stop being read. Only the reading is moved - PHP itself keeps writing in its own timezone, a date stored in base having no business depending on where the server sits. On the console too, a command or a Messenger worker naming a file after the hour reading it here as well
+// Shows hours in "site-timezone", storage keeping PHP's own timezone, console included
 #[AsEventListener(event: 'kernel.request', method: 'apply', priority: 7)]
 #[AsEventListener(event: 'console.command', method: 'applyOnConsole')]
 class TimezoneListener
@@ -45,7 +45,7 @@ class TimezoneListener
     {
         $timezone = $this->configService->get('site-timezone');
 
-        // An unknown identifier is left alone rather than thrown: the value is picked from a list in the back-office, but a site restored from an older base can hold anything, and a wrong timezone is no reason to answer nothing at all
+        // Ignores unknown timezones from restored bases rather than throwing
         if (!\is_string($timezone) || !\in_array($timezone, \DateTimeZone::listIdentifiers(), true)) {
             return;
         }

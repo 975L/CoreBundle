@@ -17,8 +17,7 @@ use c975L\UiBundle\Repository\TranslationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// What a page says in a language other than the one it was written in - a service rather than a trait shared by two packages, which ECOSYSTEM.md §24 warns against
-// The default language is never stored, this only ever laying something over it: a site declaring one language has isActive() false, and every call below returns what it was given
+// Non-default language texts as a service, not a shared trait; a single-language site gets input back unchanged
 class ContentTranslator
 {
     // What has already been read this request, per owner type and language: a page walks its blocks one by one, and each would otherwise cost a query of its own
@@ -44,11 +43,8 @@ class ContentTranslator
         return $this->siteLocales->isMultilingual();
     }
 
-    /**
-     * The languages a translation may be written in: every declared one but the default, which is the text itself.
-     *
-     * @return list<string>
-     */
+    // The languages a translation may be written in: every declared one but the default, which is the text itself.
+    /** @return list<string> */
     public function getTranslatableLocales(): array
     {
         return $this->siteLocales->translatable();
@@ -63,11 +59,8 @@ class ContentTranslator
         }
     }
 
-    /**
-     * Reads ahead the translations of a whole set of owners, so a page costs one query rather than one per block.
-     *
-     * @param list<int> $ownerIds
-     */
+    // Reads ahead the translations of a whole set of owners, so a page costs one query rather than one per block.
+    /** @param list<int> $ownerIds */
     public function preload(string $ownerType, array $ownerIds, ?string $locale = null): void
     {
         $locale ??= $this->currentLocale();
@@ -93,7 +86,7 @@ class ContentTranslator
         $this->loaded[$ownerType][$locale] = $known;
     }
 
-    // Reads ahead the translations of everything a page is about to render - its blocks, the slots its containers hold, and the medias hanging from any of them - so the page costs two queries where each block and each card asking for itself would run one apiece
+    // Preloads translations of all blocks, slots and media of a page, two queries instead of one per item
     /** @param iterable<Block> $blocks */
     public function preloadBlocks(iterable $blocks, ?string $locale = null): void
     {
@@ -170,7 +163,7 @@ class ContentTranslator
         return $values;
     }
 
-    // Every field a translation may cover of this very data: the plain keys, plus one name per entry the collections actually hold. Read off the data rather than declared, which is what keeps a deleted card - with nothing left to say in any language - out
+    // Translatable field names read off the data, entries included, so deleted cards are left out
     /**
      * @param array<string, mixed>        $data
      * @param list<string>                $fields      the kind's plain translatable keys
@@ -214,7 +207,7 @@ class ContentTranslator
         return $value;
     }
 
-    // Lays one value over the data, "cards.0.title" reaching into the collection the block holds as json: an entry the source no longer has is never brought back, or a deleted card would reappear in one language alone (see BlockType, which carries those rows along when the source moves and drops them when its words are gone)
+    // Lays one value into the data by path, never reviving a removed entry in one language
     /**
      * @param array<string, mixed> $values
      */
@@ -235,11 +228,8 @@ class ContentTranslator
         }
     }
 
-    /**
-     * Writes what the "Translate" screen was given: one row per field, the empty ones taken away rather than stored.
-     *
-     * @param array<string, string|null> $values field => value
-     */
+    // Writes the "Translate" screen's fields, removing empty ones
+    /** @param array<string, string|null> $values field => value */
     public function store(string $ownerType, int $ownerId, string $locale, array $values): void
     {
         if (!$this->translates($locale)) {
@@ -269,7 +259,7 @@ class ContentTranslator
         unset($this->loaded[$ownerType][$locale][$ownerId]);
     }
 
-    // What a language screen offers in a field nobody has written yet: the source text between brackets, both the thing to translate and the mark of what is left to do. A link is offered as it is, a url field refusing it between brackets, and kept as the source when it comes back unchanged
+    // Untranslated fields show the source in brackets, except links, which url fields refuse bracketed
     public static function prompt(mixed $source): ?string
     {
         if (!is_string($source) || '' === $source) {
@@ -308,7 +298,7 @@ class ContentTranslator
         return trim((string) preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($text), \ENT_QUOTES | \ENT_HTML5)));
     }
 
-    // The places a repeated text no longer says what it said, each with the place that said those words before - the same key of another entry - or null when none did: compared on the words alone, a raw !== reading an entry nobody touched as a rewritten one (see BlockType and FormTranslator::followMovedLinks())
+    // Changed repeated texts mapped to where the old words went, comparing words only so untouched entries don't count
     /**
      * @param array<string, string|null> $before "cards.0.title" => words, before the submission
      * @param array<string, string|null> $after  the same, once it is mapped
@@ -354,18 +344,15 @@ class ContentTranslator
         return null;
     }
 
-    // What a form has just been given, kept until the flush that saves its owner goes through: a POST_SUBMIT store() would persist a submission about to be refused, so TranslationWriteListener drains this on postFlush instead
+    // Staged until the owner's flush, else a submission about to be refused would be persisted
     /** @param array<string, string|null> $values field => value */
     public function stage(string $ownerType, int $ownerId, string $locale, array $values): void
     {
         $this->pending[] = [$ownerType, $ownerId, $locale, $values];
     }
 
-    /**
-     * What is waiting to be written, emptied on the way out so a second flush writes nothing twice.
-     *
-     * @return list<array{0: string, 1: int, 2: string, 3: array<string, string|null>}>
-     */
+    // What is waiting to be written, emptied on the way out so a second flush writes nothing twice.
+    /** @return list<array{0: string, 1: int, 2: string, 3: array<string, string|null>}> */
     public function takePending(): array
     {
         $pending = $this->pending;
@@ -374,17 +361,14 @@ class ContentTranslator
         return $pending;
     }
 
-    /**
-     * Every language this owner has been given, for the screen that writes them.
-     *
-     * @return array<string, array<string, string|null>> locale => field => value
-     */
+    // Every language this owner has been given, for the screen that writes them
+    /** @return array<string, array<string, string|null>> locale => field => value */
     public function all(string $ownerType, int $ownerId): array
     {
         return $this->isActive() ? $this->repository->findByOwner($ownerType, $ownerId) : [];
     }
 
-    // What one owner says in one language, read through the same cache the rendering fills: a language screen asks this once per block, and the whole tree costs the one query preload() already ran rather than one apiece
+    // One owner's translations from the rendering cache, so a language screen runs a single query for the tree
     /** @return array<string, string|null> field => value */
     public function values(string $ownerType, int $ownerId, string $locale): array
     {

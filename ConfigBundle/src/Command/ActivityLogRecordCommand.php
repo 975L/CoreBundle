@@ -21,7 +21,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Adds a row to the activity log for what no flush went through, such as SQL run directly on a server, the statement itself not being kept. Usage: php bin/console c975l:config:activity-log-record --action=update --type=site_page --label="Fixed the slug of page 12" --by=someone@example.com
+// Records an activity log row for changes no flush made, such as SQL run on a server
 /**
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>

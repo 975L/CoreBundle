@@ -39,6 +39,17 @@ class ChildRecoveryMailerTest extends TestCase
         $this->mailer(new UserStub('parent@example.test')->setIsEnabled(true), [new Child()->setPseudo('item-1'), new Child()->setPseudo('item-2')], $renderer, $emailService)->send('parent@example.test');
     }
 
+    // A look-alike address finds the account under an accent-insensitive collation: the pseudos still go to the parent alone
+    public function testTheMailGoesToTheAddressOfTheAccount(): void
+    {
+        $renderer = $this->createStub(EmailTemplateRenderer::class);
+        $renderer->method('renderNamed')->willReturn('<html>pseudos</html>');
+        $emailService = $this->createMock(EmailService::class);
+        $emailService->expects($this->once())->method('send')->with($this->callback(static fn (EmailSendRequest $request): bool => 'parent@example.test' === $request->to));
+
+        $this->mailer(new UserStub('parent@example.test')->setIsEnabled(true), [new Child()->setPseudo('item-1')], $renderer, $emailService)->send('párent@example.test');
+    }
+
     // No account, one switched off, or no profile: nothing leaves
     public function testNothingLeavesToAnybodyElse(): void
     {

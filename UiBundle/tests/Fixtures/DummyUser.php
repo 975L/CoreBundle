@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Fixtures;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 
-// Stands in for App\Entity\User (app-space, not autoloadable from this bundle checkout) where a test needs a real class to wrap in a lazy ghost, which a PHPUnit stub is not - see CachedEntitySerializationTest. It holds a property on purpose: PHP creates the ghost of a property-less class already initialized
+// Stands in for App\Entity\User where CachedEntitySerializationTest needs a lazy ghost; its property keeps PHP from creating it already initialized
 class DummyUser implements UserInterface
 {
     private string $email = 'user@example.test';

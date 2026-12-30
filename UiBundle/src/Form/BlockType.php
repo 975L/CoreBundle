@@ -45,21 +45,20 @@ use Symfony\Component\Validator\Constraints\Count;
 // Check Readme for usage instructions
 class BlockType extends AbstractType
 {
-    // "hero"'s pure-CSS crossfade slideshow only has :nth-child/[data-count] rules for up to this many images (see .hero__media--slideshow in sass/_page-sections.scss) - beyond it, extra images would silently collide with an earlier slide's animation timing instead of taking their own turn. The cap is shared with the "grid" mediaLayout, which has no timing to collide with: one number covering both is worth more than a validation branch reading a sibling field from inside this form's PRE_SUBMIT dance
+    // Max images, the crossfade CSS having :nth-child rules only up to here; shared with "grid" for a single validation
     public const int HERO_MEDIA_MAX = 9;
 
-    // Unmapped marker rendered beside a container's "slots" collection, and read back before anything is pruned: it is what tells "the editor removed the last slot" apart from "this form never carried the collection".
-    // Outside the collection's own rows on purpose, so deleting every one of them leaves it standing
+    // Unmapped marker outside the rows, telling "last slot removed" from a form that never carried the collection
     public const SLOTS_RENDERED = 'slotsRendered';
 
-    // How a language screen names the sub-form carrying one media's texts. A name of its own, never "medias": that collection has a choreography of its own around add/remove and file uploads (see onPreSubmit), which a translation has no business crossing
+    // Own name for a media translation sub-form, never "medias", whose add/remove and upload handling must not apply
     private const string MEDIA_TRANSLATION_PREFIX = 'mediaTranslation_';
 
-    // The repeated texts each block held before this submission, by block id: a translation names the place it sits at ("cards.0.title"), so a card that moved has its own carried to the index it took. Read in PRE_SUBMIT, where the form still holds the row as it was
+    // Repeated texts per block id before submit, read in PRE_SUBMIT so a moved item's translations follow it
     /** @var array<int, array<string, string|null>> */
     private array $sourceBeforeSubmit = [];
 
-    // The proof that the screen really rendered those sub-forms, on the pattern SLOTS_RENDERED already sets. A child a theme never rendered is submitted as null all the same, which reads exactly like a field an editor emptied on purpose - and stored, it would take away on every save what the language screen or the translation pass had written. Nothing is staged unless this comes back
+    // Proof the sub-forms were rendered, else null submissions would erase translations; nothing is staged without it
     private const string MEDIA_TRANSLATIONS_RENDERED = 'mediaTranslationsRendered';
 
     public function __construct(
@@ -75,7 +74,7 @@ class BlockType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Said once for the whole screen: the form theme that draws Donovan's toolbar sits several levels below the sub-form this language applies to, too far to be handed the option (see TranslationFormContext)
+        // Set once for the whole screen, as Donovan's toolbar theme sits too deep to receive the option
         if (null !== $options['translation_locale']) {
             $this->translationFormContext?->set($options['translation_locale']);
         }
@@ -86,7 +85,7 @@ class BlockType extends AbstractType
             'attr' => ['class' => 'ui-sort-position'],
         ]);
 
-        // A checkbox rather than a HiddenType, for the mapping alone: unchecked, a checkbox is simply not submitted and maps to false, where a hidden input would post the string "1"/"" onto a bool property. Its row is never shown - the state is toggled by the eye button of the row's own toolbar (see block-hide.js), not by a checkbox sitting among the kind's fields
+        // Checkbox so unchecked maps to false, never shown as block-hide.js toggles it with the toolbar's eye button
         $builder->add('hidden', CheckboxType::class, [
             'required' => false,
             'label' => false,
@@ -97,7 +96,7 @@ class BlockType extends AbstractType
         // Load the sub-form `data` dynamically according to the block kind
         $builder->addEventListener(FormEvents::PRE_SET_DATA, fn (PreSetDataEvent $event) => $this->onPreSetData($event, $options['context'], $options['translation_locale']));
 
-        // Filter a language screen again, once Symfony has given "data" its own data: that is when a collection builds its entries (ResizeFormListener, on POST_SET_DATA), and an unmapped sub-form is given its data by the mapper this event follows, running its kind's PRE_SET_DATA again - so whatever was taken off beforehand is put back moments later
+        // Filters the language screen again after "data" is set, since collections rebuild entries and undo the first pass
         if (null !== $options['translation_locale']) {
             $builder->addEventListener(FormEvents::POST_SET_DATA, fn (PostSetDataEvent $event) => $this->keepTranslatableOnceGivenData($event));
         }
@@ -105,8 +104,7 @@ class BlockType extends AbstractType
         // Re-add the sub-form `data` BEFORE Symfony maps submitted values (PRE_SUBMIT), so the correct FormType is in place when the mapping happens.
         $builder->addEventListener(FormEvents::PRE_SUBMIT, fn (FormEvent $event) => $this->onPreSubmit($event, $options['translation_locale']));
 
-        // Here rather than in a Doctrine listener (unlike the nocookie rewrite, see BlockVideoNoCookieListener): the import sets a Vich file field, which has to be in place before Vich's own prePersist/preUpdate listener runs, not alongside it
-        // Runs whatever the submission turns out to be worth - this form is always a CollectionType entry, so its POST_SUBMIT precedes the root form's validation. Nothing is flushed here, and a rejected submission's downloaded still is swept on kernel.terminate (see VideoPosterImporter::removeTemporaryFiles)
+        // Import here, not in a Doctrine listener, so the file is set before Vich runs; rejected downloads are swept on terminate
         $builder->addEventListener(FormEvents::POST_SUBMIT, fn (PostSubmitEvent $event) => $this->onPostSubmit($event, $options['translation_locale']));
     }
 
@@ -127,8 +125,7 @@ class BlockType extends AbstractType
             $this->addKindSubForms($event->getForm(), $kind, $block instanceof Block ? $block : null, $context, $translationLocale);
         }
 
-        // Added last (after "data", not statically at the top of buildForm) so they always render below the kind-specific fields (e.g. MenuLinkType's "target") instead of between "kind" and "data"
-        // An entrance effect and the dates play the same in every language: left off a language screen, where they would be offered per language and read from one
+        // Added last so they render below kind fields; effect and dates are left off language screens as they aren't per language
         if (null === $translationLocale) {
             $this->addTrailingFields($event->getForm());
         }
@@ -140,7 +137,7 @@ class BlockType extends AbstractType
         $this->addKindField($form, $context, $kind, null !== $translationLocale);
         $this->addDataSubForm($form, $kind, $block, $translationLocale);
 
-        // A language screen never renders the media rows themselves - what it offers is what hangs from them: the texts a visitor reads like any other prose, and a picture of its own for an image carrying words (see addMediaTranslationSubForms)
+        // Language screens don't render media rows, only their translatable texts and per-language pictures
         if (null === $translationLocale && $this->registry->hasMediaTypes($kind)) {
             $this->addMediaSubForm($form, $kind);
         } elseif (null !== $translationLocale && null !== $block) {
@@ -172,7 +169,7 @@ class BlockType extends AbstractType
 
         $this->addDataSubForm($event->getForm(), $kind, $block, $translationLocale);
 
-        // Picking another kind swaps the "data" sub-form client-side (see block.js) and nothing else: whatever the previous kind rendered around it - the per-image metadata of its medias, its slots - is still in the DOM and still posted. A key no field claims fails the whole form with "This form should not contain extra fields", which is why switching a kind used to take two saves, the browser having re-rendered the form for the new kind on the failed one, losing whatever was typed in between. What the new kind cannot receive is dropped from the submission below, here rather than client-side so a submission that never went through the picker is covered too
+        // Drops keys the new kind doesn't declare, left in the DOM after switching, which caused "extra fields" errors
         $previousKind = $block?->getKind();
         $kindChanged = null !== $previousKind && $previousKind !== $kind;
 
@@ -183,15 +180,14 @@ class BlockType extends AbstractType
 
         $this->applySubmittedContainer($event, $kind, $kindChanged, $translationLocale);
 
-        // "data" (and "medias"/"slots") were just (re)added above - move "animation" and the dates back below them, in case this is a brand new collection entry whose PRE_SET_DATA fired with no kind yet (so they were added there before "data" ever existed)
-        // Left out of a language screen exactly as they were left out of the render, or the fields would be declared with nothing submitted for them
+        // Moves "animation" and dates below "data" again for new entries, and leaves them off language screens
         if (null === $translationLocale) {
             $event->getForm()->remove('animation')->remove('showFrom')->remove('showUntil');
             $this->addTrailingFields($event->getForm());
         }
     }
 
-    // What only the screen a block is written on does with a submission: re-adding the media sub-form against a submission that never carried one has CollectionType's resize listener read it as "every row removed", and the block's files go with them at flush
+    // Submit handling for the writing screen only, else absent medias read as "all removed" and files are deleted at flush
     private function applySubmittedWritingScreen(FormEvent $event, string $kind, ?Block $block, bool $kindChanged): void
     {
         $this->applySubmittedMedias($event, $kind, $kindChanged);
@@ -203,7 +199,7 @@ class BlockType extends AbstractType
         }
     }
 
-    // The rows of a kind's own collections (the cards of a grid, the questions of a FAQ) renumbered in the order they were posted: a row dragged elsewhere keeps the index its field names carry, and CollectionType binding by index would put it straight back. Plain arrays with no identity of their own, so renumbered here rather than renamed in the form, where a Trix editor's input would lose track of its own field
+    // Renumbers collection rows in posted order, else CollectionType's index binding undoes a drag and drop
     private function keepSubmittedOrder(FormEvent $event): void
     {
         $submitted = $event->getData();
@@ -227,7 +223,7 @@ class BlockType extends AbstractType
 
         if (!$this->registry->hasMediaTypes($kind)) {
             if ($kindChanged) {
-                // The medias themselves are deliberately left on the block rather than removed: the new kind simply doesn't render them, and switching back brings them - their files included - straight back. Which takes both the submitted keys AND the fields PRE_SET_DATA declared for the previous kind: an absent key does not make Symfony skip a declared child, it submits it with null, and CollectionType's resize listener reads that as "every row removed" - cascade-removed and orphan-removed at flush
+                // Keeps previous medias on kind switch, removing keys and fields, else absent ones submit null and delete the rows
                 unset($submitted['medias'], $submitted['mediaUpload']);
                 $event->setData($submitted);
                 $event->getForm()->remove('medias');
@@ -242,12 +238,12 @@ class BlockType extends AbstractType
             $submitted = $this->reconcileSubmittedMedias($submitted, $block);
         }
 
-        // Removing the very last media also leaves nothing submitted at all under "medias" (an HTML form can't represent an empty array, only an absent key), which has to be normalized to [] below or Symfony skips add/remove handling for the field.
+        // Normalizes an absent "medias" to [] after removing the last one, else Symfony skips add/remove handling
         $submitted['medias'] ??= [];
         $submitted = $this->mergeMultiUpload($submitted, $kind);
         $this->addMediaSubForm($event->getForm(), $kind);
 
-        // Each kind builds its media rows with its own set of fields (a card's teaser image has no caption, no dimensions, no credits - see MediaUploadType), so the rows left behind by the previous one carry keys the new one never declares
+        // Each kind has its own media fields, so rows from the previous kind carry keys the new one never declares
         if ($kindChanged) {
             $submitted['medias'] = $this->dropForeignEntryKeys($submitted['medias'], $event->getForm()->get('medias'));
         }
@@ -264,7 +260,7 @@ class BlockType extends AbstractType
             static fn (Media $media) => $block->removeMedia($media)
         );
 
-        // A deleted media can leave a malformed remnant behind in the submission (its "delete"/css-class checkboxes resubmitted under the old array key, with no id and no actual file) - left as-is, CollectionType treats it as a genuine new entry and binds it to null data, which breaks Vich's own conditional "delete" checkbox (VichFileType only adds it when the bound object is non-null) and fails validation with "This form should not contain extra fields".
+        // Drops deleted media remnants without id or file, else bound as new null entries that fail validation as extra fields
         $submitted['medias'] = CollectionReconciler::dropOrphaned(
             $submitted['medias'] ?? [],
             $block->getMedias(),
@@ -288,7 +284,7 @@ class BlockType extends AbstractType
             return;
         }
 
-        // Switched away from a container: its slots collection and the marker beside it are still posted, with no field left to claim either. Taken off the form as well as out of the submission, and the slots kept on the block, for the very same reasons as its medias
+        // Leaving a container, takes slots and marker off form and submission but keeps them on the block, like medias
         unset($submitted['slots']);
         $event->setData($submitted);
         $event->getForm()->remove('slots');
@@ -299,7 +295,7 @@ class BlockType extends AbstractType
         }
     }
 
-    // Here rather than in a Doctrine listener (unlike the nocookie rewrite, see BlockVideoNoCookieListener): the import sets a Vich file field, which has to be in place before Vich's own prePersist/preUpdate listener runs, not alongside it
+    // Import here, not in a Doctrine listener, so the Vich file is set before Vich's prePersist/preUpdate runs
     private function onPostSubmit(PostSubmitEvent $event, ?string $translationLocale = null): void
     {
         $block = $event->getData();
@@ -320,7 +316,7 @@ class BlockType extends AbstractType
         $this->videoPosterImporter?->importIfRequested($block);
     }
 
-    // The translations of a repeated text follow its words: the text the site is written in is the msgid, so a card dragged elsewhere takes its translations along, and one whose words are gone loses them - the rule untouched() applies to a single field
+    // Translations follow their source words, so moved items keep them and removed words lose them
     private function followMovedCollectionTranslations(Block $block): void
     {
         $id = $block->getId();
@@ -366,8 +362,7 @@ class BlockType extends AbstractType
         return $texts;
     }
 
-    // Hands what was just written over to ContentTranslator, which keeps it until the flush that saves the block
-    // A field handed back still holding the bracketed source is taken back to null, or it would come out on the front as a translation reading "[Bonjour]"
+    // Hands new translations to ContentTranslator until flush; a still-bracketed source becomes null, not "[Bonjour]"
     private function stageTranslations(FormInterface $form, Block $block, string $locale): void
     {
         $id = $block->getId();
@@ -399,7 +394,7 @@ class BlockType extends AbstractType
         }
     }
 
-    // The repeated texts a language screen just wrote, flattened one entry at a time and only for the entries the source still holds: the screen is unmapped, so a card added there writes nothing anyway, and a row named after it would sit in the table for good
+    // Flattens repeated translations only for entries still in the source, else unmapped additions leave orphan rows
     /**
      * @param array<string, mixed> $original
      * @param array<string, mixed> $submitted
@@ -426,7 +421,7 @@ class BlockType extends AbstractType
         return $values;
     }
 
-    // One sub-form per media the block hangs, each carrying that media's own texts in the language being written, named by the media's id rather than gathered in a collection: nothing is added or removed here - a media is put on a block once, in the language it was composed in - so there is no resize listener to satisfy and reading the submission back is a lookup rather than a walk
+    // One sub-form per media, named by id, as nothing is added or removed here and reading back is a simple lookup
     private function addMediaTranslationSubForms(FormInterface $form, Block $block, string $locale): void
     {
         if (null === $this->mediaTranslator) {
@@ -566,7 +561,7 @@ class BlockType extends AbstractType
         return is_string($translated) && '' !== $translated ? $translated : ContentTranslator::prompt($source);
     }
 
-    // "slots" absent from the submission means one of two very different things: the editor removed the last slot - an HTML form cannot represent an empty array, only an absent key, same as "medias" - or this form never carried the collection at all. A kind just switched to a container client-side, a body PHP truncated at max_input_vars, a DOM something rewrote: all three arrive as that same absent key. Read as the first, the second deletes every slot, cascaded and orphan-removed, with nothing left to say it ever happened - which is how a live page lost the cards of a section_cards block. The marker is what tells the two apart. The submitted collection itself counts as its own proof: an edit page opened before the marker existed still carries its slots, and must go on saving rather than fail as an extra field. "Neither", and a body PHP cut short, both mean nothing submitted says what the editor removed.
+    // Absent "slots" means removed or never carried (truncated, switched kind); only the marker or slots prove removal
     private function applySubmittedSlots(FormEvent $event, string $kind, ?string $translationLocale = null): void
     {
         $submitted = $event->getData();
@@ -576,7 +571,7 @@ class BlockType extends AbstractType
         $rendered = isset($submitted[self::SLOTS_RENDERED]) || isset($submitted['slots']);
         $complete = $rendered && !$this->isTruncatedSubmission();
 
-        // Leaving the collection untouched means taking it off the form: PRE_SET_DATA already added it, and an absent key does not make Symfony skip a declared child - it submits it with null, which CollectionType's ResizeFormListener reads as "every row removed", the mapper then empties the collection and orphanRemoval deletes the rows at flush. Whatever partial rows a truncated body carried are dropped with it, so the submission fails on its own errors rather than on an extra field, and PageCrudController is what refuses it outright. The marker is put back on its own, being no proof of anything by itself
+        // Takes an uncarried collection off the form, else Symfony submits null and orphanRemoval deletes every row
         if (!$complete) {
             $form->remove('slots');
             unset($submitted['slots']);
@@ -586,7 +581,7 @@ class BlockType extends AbstractType
             return;
         }
 
-        // Nothing is added or removed from a language screen, which offers neither (see addSlotsSubForm): the page is built once and translated afterwards, and a slot taken away there would be taken away from every language at once
+        // No slot can be added or removed from a language screen, as that would apply to every language
         if (null === $translationLocale && $block instanceof Block) {
             CollectionReconciler::pruneRemoved(
                 $block->getSlots(),
@@ -604,7 +599,7 @@ class BlockType extends AbstractType
         $this->addSlotsSubForm($form, $kind, $block instanceof Block ? $block : null, $translationLocale);
     }
 
-    // Drops from each submitted row whatever key the collection's entry form does not declare - see the kind-change note in PRE_SUBMIT. Read off the collection's own prototype, built from the very entry type (and options) every row is built from, so no list of field names has to be kept in sync here
+    // Drops undeclared keys from rows, read off the collection's prototype so no field list needs syncing
     private function dropForeignEntryKeys(array $entries, FormInterface $collection): array
     {
         $prototype = $collection->getConfig()->getAttribute('prototype', null);
@@ -629,7 +624,7 @@ class BlockType extends AbstractType
     // The kind picker, added from buildForm() and rebuilt from PRE_SET_DATA when the block already holds a kind
     private function addKindField(FormBuilderInterface | FormInterface $form, ?string $context, ?string $legacyKind = null, bool $locked = false): void
     {
-        // Locked on a language screen: the kind is what the block is, not what it says, and switching it there would swap the fields of every language at once. Offered as the one choice it already holds rather than disabled, a disabled field being left out of the submission - which is what PRE_SUBMIT reads to know which sub-form to put back
+        // Locks the kind on language screens as its only choice, not disabled, since PRE_SUBMIT needs it submitted
         if ($locked && null !== $legacyKind) {
             $form->add('kind', ChoiceType::class, [
                 'label' => 'label.block_kind',
@@ -652,13 +647,13 @@ class BlockType extends AbstractType
 
         $form->add('kind', ChoiceType::class, [
             'label' => 'label.block_kind',
-            // A kind no longer offered here says so in the terms of the place it sits in: only a flex row can be told to add a Column and drag the block into it, and that wording printed in a menu named a move its editor has no way to make
+            // Words the unavailable-kind error for its place, as "add a Column" means nothing in a menu
             'help' => $isLegacy ? self::legacyKindHelp($context, 'label.block_kind_legacy_slot_help', 'label.block_kind_legacy_context_help') : null,
             // Both legacy-kind messages are warnings, not neutral field hints - the markup carrying that is in the translation, so each locale keeps a single string to review
             'help_html' => true,
             'choices' => $choices,
             'choice_translation_domain' => false,
-            // Carried onto each <option> for the visual picker built over this select (see block-picker.js), which gives the label and the description a line each - the choice label itself is the two run together ("Label (description)"), the only way a bare <select> can say what a kind does, and printing that in the palette would repeat the description twice over. Nothing but the picker reads these.
+            // Label and description on each <option> for block-picker.js, as a bare <select> label runs them together
             'choice_attr' => fn (string $kind): array => [
                 'data-label' => $this->registry->getLabel($kind),
                 'data-description' => $this->registry->getDescription($kind),
@@ -697,7 +692,7 @@ class BlockType extends AbstractType
         $options = [
             'label' => false,
             'row_attr' => ['class' => 'block-data-form'],
-            // One prefix shared by every kind's own FormType, so the layout below can be themed once for all of them rather than per kind (see form/block_theme.html.twig, "ui_block_data_widget"). Themed rather than written in form/block.html.twig, which only ever renders the fragment the kind picker loads over AJAX - the edit screen itself is rendered by EasyAdmin, which knows nothing of that template
+            // One block prefix for all kind FormTypes so layout is themed once, also covering EasyAdmin's own rendering
             'block_prefix' => 'ui_block_data',
         ];
 
@@ -716,7 +711,7 @@ class BlockType extends AbstractType
         }
     }
 
-    // The other half of keepTranslatableFields, run late: "data" is given its data again by the mapper this event follows, which builds a collection's entries from scratch and runs the kind's own PRE_SET_DATA once more - Collection adds its "limit" back there. Pruned only before, those would be rendered, then refused on submission as fields the form never declared
+    // Late half of keepTranslatableFields, as "data" is rebuilt and fields like Collection's "limit" come back
     private function keepTranslatableOnceGivenData(PostSetDataEvent $event): void
     {
         $block = $event->getData();
@@ -729,7 +724,7 @@ class BlockType extends AbstractType
         $this->pruneUntranslatable($form->get('data'), (string) $block->getKind());
     }
 
-    // A language screen offers what a language can change and nothing else: a colour, a link target or an image has one value for the whole site, and rendering it here would invite an editor to set it per language, which nothing would then read
+    // Language screens offer only translatable things, as colors, links or images have one value for the site
     private function keepTranslatableFields(FormInterface $data, string $kind): void
     {
         $collections = $this->registry->getTranslatableCollections($kind);
@@ -741,7 +736,7 @@ class BlockType extends AbstractType
             }
         }
 
-        // Read once, for the side effect: a collection's entries are built by its resize listener when the form holding it is given its data, and a sub-form added with a "data" option is only given it the first time it is read - lazily, at render. Without this the entries below do not exist yet, nothing is taken off them, and every field of every card comes back on submission as one the form never declared, which invalidates the whole page and writes nothing
+        // Reads data once to build collection entries now, else unpruned fields later come back as extra fields
         if ([] !== $collections) {
             $data->getData();
         }
@@ -769,7 +764,7 @@ class BlockType extends AbstractType
         }
     }
 
-    // A language screen offers neither Add nor Delete: a card taken away there would be taken away from every language, and one added is dropped without a word, the sub-form being unmapped. Rebuilt rather than reconfigured, a form's options being read-only once it is built
+    // Language screens can't add or delete cards, which would affect every language; form rebuilt as options are read-only
     private function lockCollectionSize(FormInterface $data, string $name): void
     {
         $collection = $data->get($name);
@@ -783,7 +778,7 @@ class BlockType extends AbstractType
         ]);
     }
 
-    // The same rule one level down, for a collection a kind declares repeated texts in: each entry keeps its prose and loses the rest, an icon or a pair of coordinates saying the same thing in every language. The entries themselves are left alone here, their number being locked above
+    // Same pruning inside repeated collections, keeping only each entry's translatable text
     /** @param list<string> $keys */
     private function keepTranslatableEntries(FormInterface $collection, array $keys): void
     {
@@ -861,7 +856,7 @@ class BlockType extends AbstractType
         $this->addSlotsMarker($form);
     }
 
-    // Rendered with the collection and read back on submit - see SLOTS_RENDERED. Unmapped, "data" set on the add() itself the way CollectionReconciler::addIdField() has to, the default mapper otherwise writing the field's empty "data" option back over anything set afterwards
+    // Rendered with the collection and read on submit (SLOTS_RENDERED), unmapped, "data" set in add() so it isn't overwritten
     private function addSlotsMarker(FormInterface $form): void
     {
         $form->add(self::SLOTS_RENDERED, HiddenType::class, [
@@ -922,9 +917,9 @@ class BlockType extends AbstractType
             'data_class' => Block::class,
             'label' => false,
             'translation_domain' => 'ui',
-            // Restricts the "kind" choices to block kinds available in this context (see BlockRegistry:: groupedByCategory()) - e.g. 'page' or 'menu'. Null (default) applies no restriction, so existing CollectionField usages that don't pass it keep seeing every pickable kind.
+            // Limits "kind" choices to a context such as 'page' or 'menu' (BlockRegistry::groupedByCategory()), null meaning all
             'context' => null,
-            // The language the block is being written in, when it is not the one the site was written in. The same fields are then rendered, filled with what that language says and nothing else, and what comes back goes to the translation table rather than onto the block (see ContentTranslator). Null - every screen until one asks otherwise - is the block itself, exactly as before.
+            // Non-default language being written: same fields, saved to the translation table (ContentTranslator), null for the block
             'translation_locale' => null,
         ]);
         $resolver->setAllowedTypes('context', ['null', 'string']);

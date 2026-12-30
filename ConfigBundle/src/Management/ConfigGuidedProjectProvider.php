@@ -28,7 +28,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// This bundle's own guided projects, running the 1000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. Each carries the role its own screen is gated by, so a parcours is never offered to someone its very first step turns away - the projects' page the list is started from opens to a contributor (same BackOfficeAccessVoter floor as the dashboard, see GuidedProjectController::index()), and ten of these nineteen walk a screen only an admin may read, two the buttons or tiles only a super admin is shown, and two a screen a super admin alone opens. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see assets/js/guided-project.js resume())
+// Guided projects in the 1000 block, each gated by its screen's role, only the first step having a url
 class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
     public function __construct(
@@ -121,7 +121,7 @@ class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
         // No role: every account standing in the back office has at least the member level below its own to look through (see RolePreview::availableLevels())
         return self::project('config_role_preview', 1070, null, [
             ['key' => 'open', 'url' => $this->urlGenerator->generate('management')],
-            // EasyAdmin's own user menu button, where DashboardController::configureUserMenu() adds "My account" then one "View as" entry per level below the account's - the desktop header's, the responsive header drawing a hidden one first
+            // EasyAdmin desktop user menu button, the responsive header drawing a hidden one first
             ['key' => 'menu', 'highlight' => '.navbar-custom-menu .user-details'],
             ['key' => 'banner', 'highlight' => '.role-preview-banner'],
             ['key' => 'done'],
@@ -148,7 +148,7 @@ class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
     // A link that leads nowhere is reported by nobody and answered by nothing until someone turns it into a redirect - the one screen where the two ends of that job meet
     private function notFoundProject(): array
     {
-        // Slipped between the maintenance rehearsal and the url metadata, next to the redirects this walks to rather than appended after the last of them. The bar NotFoundCrudController sets on its own index and on its "createRedirect", and the one RedirectCrudController sets on the "new" this ends up on
+        // Placed next to redirects, with the roles of the screens it walks
         return self::project('config_not_found', 1040, $this->configService->get('site-role-editor'), [
             ['key' => 'open', 'url' => $this->indexUrl(NotFoundCrudController::class)],
             // Sorted by "lastSeen" descending (see NotFoundCrudController::configureCrud()), so the first row EasyAdmin marks with its entity id is the link that broke most recently
@@ -217,7 +217,7 @@ class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
     {
         $steps = [
             ['key' => 'open', 'url' => $this->indexUrl(ConfigCrudController::class)],
-            // The group links carry a marker of their own: the screen holds one tbody per band, whose first row is a heading with no link at all, and the "empty entries" row above them is a state rather than a group (see config_crud_groups.html.twig)
+            // Group links marked since bands have heading rows and the "empty entries" row is not a group
             ['key' => 'group', 'highlight' => '[data-config-group-link]'],
             ['key' => 'entry', 'highlight' => '.action-edit'],
             ['key' => 'value', 'highlight' => '[data-guided-config-value]'],
@@ -225,13 +225,13 @@ class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
 
         $steps[] = ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'];
 
-        // Back on the list, the "translate" button is drawn on a site declaring several languages alone, and only on a row a language can change (see ConfigCrudController::configureActions()) - so it points at a setting the language tabs exist for, where the edit button may have opened any
+        // Points at a translatable setting, since the "translate" button shows only on such rows
         if ($this->siteLocales->isMultilingual()) {
             $steps[] = ['key' => 'translate', 'highlight' => '.action-translate'];
         }
 
         $steps[] = ['key' => 'alerts'];
-        // Closes on the one thing this screen never shows: an entry of the "system" group whose effect lands on the visitor rather than on the administrator reading it. No url and no highlight - it names no entry in particular, the project teaching how to reach any of the eighty rather than what each one does
+        // Ends on "system" settings that affect visitors, teaching how to reach any entry
         $steps[] = ['key' => 'visitor'];
 
         // The bar ConfigCrudController sets on its own index and edit

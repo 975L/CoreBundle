@@ -12,22 +12,7 @@ namespace c975L\UiBundle\Testing;
 
 use PHPUnit\Framework\TestCase;
 
-/**
- * The promise this ecosystem makes about languages: adding one is adding its translation file, and nothing else.
- *
- * That only holds while every file of a domain says the very same things. A key written in one language and missing
- * from another is a screen that falls back to the source words in the middle of a translated page - and Symfony's
- * fallback makes it silent, which is what lets it live for months.
- *
- * So: every language file of a domain carries exactly the keys of the language the bundle is written in, none of them
- * empty, and none of them holding a key the source does not. Three failures, three different mistakes: a key added
- * without its translations, a translation left blank, a key renamed on one side only.
- *
- * Lives in src/ rather than tests/ for the same reason as JsCase beside it: a bundle's tests/ is autoload-dev and
- * never reaches the bundles that depend on it. A satellite extends this and points translationsDirectory() at itself.
- *
- * Never registered as a service (see the Testing/ exclusion in config/services.yaml).
- */
+// Extend it to check every language file of a domain holds the same non-empty keys as its source, as Symfony's fallback hides the gaps
 abstract class CatalogueCompletenessCase extends TestCase
 {
     // The language a c975L bundle is written in, and the one every other file of a domain is measured against
@@ -67,11 +52,8 @@ abstract class CatalogueCompletenessCase extends TestCase
         }
     }
 
-    /**
-     * The files this bundle ships, gathered by domain: "shop.fr.xlf" and "shop.es.xlf" are one domain in two languages.
-     *
-     * @return array<string, array<string, string>> domain => locale => path
-     */
+    // This bundle's translation files grouped by domain across languages
+    /** @return array<string, array<string, string>> domain => locale => path */
     private function domains(): array
     {
         $domains = [];
@@ -87,14 +69,8 @@ abstract class CatalogueCompletenessCase extends TestCase
         return $domains;
     }
 
-    /**
-     * What one file says, keyed by what it says it about.
-     *
-     * Read with SimpleXML rather than Symfony's own loader: a loader drops an empty target silently, and a blank
-     * translation is one of the three things this is here to catch.
-     *
-     * @return array<string, string> key => the words that language holds
-     */
+    // One file's translations by key, read with SimpleXML since Symfony's loader silently drops blank targets
+    /** @return array<string, string> key => the words that language holds */
     private function units(string $file): array
     {
         $xml = simplexml_load_file($file);

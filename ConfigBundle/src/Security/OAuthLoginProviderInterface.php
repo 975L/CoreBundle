@@ -34,7 +34,7 @@ interface OAuthLoginProviderInterface
     // Kept to what a login needs and nothing more: the wider the scope, the more likely the provider asks for a review before letting the application out of test mode
     public function getScope(): string;
 
-    // This site's credentials, read by the provider itself from configs it declares in its own configs.json, null while one is missing: a value pasted as is for most providers, a secret Apple wants signed afresh by the site. Both filled is what displays the button (see OAuthLoginProviderRegistry::enabled())
+    // This site's credentials read from the provider's own configs, null while one is missing; both filled is what displays the button
     public function getClientId(): ?string;
 
     public function getClientSecret(): ?string;

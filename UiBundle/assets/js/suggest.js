@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Fills fields with what a url suggests: a button names a key of the answer (data-ui-suggest-key-param), every field marked with that key (data-ui-suggest-key) receives it, a password field turned to plain text so that whoever chose it reads it (ConfigBundle's children's profiles draw a pseudo and a password this way)
+// Fills fields from a url's suggestion: data-ui-suggest-key-param names the answer key, data-ui-suggest-key fields get it, passwords shown
 export default class extends Controller {
     static values = { url: String };
 

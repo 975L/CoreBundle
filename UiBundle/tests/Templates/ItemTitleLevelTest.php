@@ -19,7 +19,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The heading each item's title is drawn with: resolved from the block's own head unless the editor picked one, then carried down to whichever markup draws it - the same field and the same rule on the "collection" and "portfolio_grid" blocks
+// Item title heading level comes from the block head unless picked, the same for "collection" and "portfolio_grid"
 class ItemTitleLevelTest extends TestCase
 {
     // The case this exists for: a collection standing on its items alone sits straight under the page's <h1>, where an <h3> skips a level
@@ -138,7 +138,7 @@ class ItemTitleLevelTest extends TestCase
         return $this->render($this->twig(), 'blocks/CollectionItem.html.twig', $context);
     }
 
-    // A bare Environment stringifies the arrays the component syntax hands over as they are (the items, a card's "stats"), same as CollectionItemStatVariantTest: that one warning is dropped here rather than worked around in the templates
+    // A bare Environment stringifies arrays from component syntax; that warning is dropped here, not in templates
     private function render(Environment $twig, string $template, array $context): string
     {
         set_error_handler(static fn (int $severity, string $message): bool => str_contains($message, 'Array to string conversion'), \E_WARNING);

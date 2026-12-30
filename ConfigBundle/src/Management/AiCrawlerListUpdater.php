@@ -15,13 +15,13 @@ use c975L\ConfigBundle\Service\AiCrawlerListClient;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Keeps the "seo-robots-ai-crawlers" config in step with the community list at "seo-robots-ai-crawlers-source" (ai.robots.txt), which gains a handful of names every few months - a list nobody remembers to review is a robots.txt that quietly stops covering what it was written for. Merged in nightly by the scheduled c975l:seo:crawlers:update (or its dashboard tile on demand), the answer engines never imported and a site naming no source keeping its list by hand; AiCrawlersHealthCheckProvider reports what a failed run left behind
+// Nightly merge of the ai.robots.txt list into "seo-robots-ai-crawlers", answer engines excluded
 class AiCrawlerListUpdater
 {
     // What "seo-robots-ai-crawlers-source" holds to say this site reviews its list itself, see compare()
     public const NO_SOURCE = 'none';
 
-    // Never merged in, whatever the upstream list says about them: these fetch a page to answer someone's question and cite it back, so blocking them costs visibility and gains nothing - they are also what reads the llms.txt a site publishes, and keeping them out is what lets "seo-robots-block-ai" ship on. Named in the generated robots.txt by SeoFilesWriter, and reported rather than silently dropped by an update, since a site is free to add one by hand
+    // Never merged, since answer engines cite pages and read llms.txt, reported as a site may add them
     public const ANSWER_ENGINES = [
         'Applebot',
         'Bingbot',
@@ -46,9 +46,7 @@ class AiCrawlerListUpdater
     ) {
     }
 
-    // What the upstream list holds that this site's own doesn't. 'missing' is what the update would add, 'answerEngines' what it deliberately leaves out, 'source' the url read - null when the config names no source, which is how a site turns the whole thing off
-    // "none" says that in a word the row can hold, an emptied field being written back to its declared url by the next c975l:config:load-all: an empty value is how a config says "never filled in", so a site meaning to keep its list by hand has to say so with a value of its own
-    // @return array{missing: list<string>, answerEngines: list<string>, source: ?string}
+    // Returns missing agents, excluded answer engines and source, "none" disabling since an empty value is refilled
     public function compare(): array
     {
         $source = trim((string) $this->configService->get('seo-robots-ai-crawlers-source'));
@@ -77,7 +75,7 @@ class AiCrawlerListUpdater
         return ['missing' => $missing, 'answerEngines' => $answerEngines, 'source' => $source];
     }
 
-    // Adds the given agents to the config, and returns the list as it now stands. Additive on purpose: a name this site added by hand, or one upstream has since dropped, is never removed by an update it didn't ask for
+    // Adds agents without ever removing site-added or upstream-dropped names
     public function apply(array $agents): array
     {
         $updated = $this->currentAgents();
@@ -120,7 +118,7 @@ class AiCrawlerListUpdater
         )));
     }
 
-    // User agent tokens are matched case-insensitively by crawlers themselves, so "GPTBot" and "gptbot" are the same entry - adding the second because the site wrote the first in another case would grow the list forever
+    // Matches user agents case-insensitively, as crawlers do, to avoid duplicates
     private function holds(array $agents, string $agent): bool
     {
         return array_any($agents, fn ($known) => 0 === strcasecmp($known, $agent));

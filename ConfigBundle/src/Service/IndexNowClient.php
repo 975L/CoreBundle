@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Hands a batch of urls to IndexNow (https://www.indexnow.org), which shares it with every engine taking part (Bing, Yandex, Seznam, Naver...) - its own class like AiCrawlerListClient, so what talks to a third party is one stubable seam rather than an http client threaded through IndexNowNotifier
+// Submits urls to IndexNow, which shares them with participating engines; own class so third-party access is a stubbable seam
 class IndexNowClient
 {
     // The shared endpoint rather than one engine's own: a submission there reaches all of them
@@ -24,7 +24,7 @@ class IndexNowClient
     ) {
     }
 
-    // Submits up to 10 000 urls of the same host. Throws on anything but 200 (accepted) or 202 (accepted, key still being checked), so the caller keeps the urls for the next run rather than taking them for submitted
+    // Submits up to 10 000 urls of one host, throwing unless 200 or 202 so the caller keeps them for the next run
     public function submit(string $host, string $key, string $keyLocation, array $urls): void
     {
         try {

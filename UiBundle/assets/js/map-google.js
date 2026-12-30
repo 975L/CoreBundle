@@ -5,7 +5,7 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-// Google Maps' side of the map (see assets/js/map.js and Map/GoogleMapsProvider): its JavaScript API, from the browser key the provider hands the page, drawn once the visitor has accepted third-party content
+// Google Maps side of the map: JavaScript API with the provider's browser key, drawn after third-party consent
 import { BOUNDS_PADDING, PIN_SIZE } from "./map.js";
 
 // Google's loader takes a global callback, so the script is appended once per document (see map.js, which keeps the promise) and every controller on the page waits on it
@@ -31,7 +31,7 @@ export default {
             const script = document.createElement("script");
             script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(settings.apiKey)}&loading=async&callback=${GOOGLE_CALLBACK}`;
             script.async = true;
-            // Google copies this onto the <style> and <script> elements its API injects afterwards (see its Content-Security-Policy guide), which is what lets a site keep a nonced "style-src" rather than opening it to inline styles for the sake of a map
+            // Google copies this nonce onto injected <style> and <script>, keeping a nonced "style-src" without inline styles
             script.nonce = carryNonce();
             // A key Google refuses, a Content-Security-Policy that does not allow its host: the promise is rejected so the controller keeps the list of places on screen
             script.onerror = () => reject(new Error("Google Maps could not be loaded"));
@@ -93,8 +93,7 @@ export default {
     }
 };
 
-// The page's own nonce, and an empty <style> carrying it for Google to read the style one from
-// It takes the nonce of the *first* element of each kind it finds, script for the scripts it injects and style for the styles, so a page with no <style nonce> at all - which is every page until Turbo renders its progress bar - would leave the styles half unnonced. Answers "" where the site serves no policy, and nothing is appended then
+// Adds an empty nonced <style> for Google to read, else style nonces are missing until Turbo's progress bar; "" without a policy
 function carryNonce() {
     const nonce = document.querySelector('meta[name="csp-nonce"]')?.content ?? "";
 

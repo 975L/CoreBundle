@@ -19,7 +19,7 @@ use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
 
-// Empties the configuration's own cache once a flush writing a Config goes through, ahead of every other postFlush listener: a bundle emptying the tag of a block that prints a setting (shop-currency) would otherwise leave a request in between to cache that block again from the old value
+// Clears config cache before other postFlush listeners, so blocks cannot re-cache old setting values
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::postRemove)]

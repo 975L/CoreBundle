@@ -6,9 +6,9 @@
  * with this source code in the file LICENSE.
  */
 
-// The one place an embed (map.js, video-iframe.js) asks about consent, whatever banner the site runs: the banner is a connector, vanilla-cookieconsent v3 (cookie-consent.js) the one shipped. Another banner sets window.c975lConsentAdapter, read on every call, with what differs: present(), ready(), accepted(category), accept(category) and the names of the window events it fires when the choice is known or changes
+// The single consent check for embeds, a connector: vanilla-cookieconsent v3 ships, others set window.c975lConsentAdapter
 
-// Whoever provides the banner chooses the Stimulus identifier, so both spellings are matched: a missed match is not a harmless no-op, the embed concluding the page has no banner and loading before any consent has been given
+// Both identifier spellings are matched, else an embed assumes no banner and loads before consent
 const BANNER_SELECTOR = '[data-controller~="cookie-consent"], [data-controller~="cookieConsent"]';
 
 // vanilla-cookieconsent v3 (https://cookieconsent.orestbida.com/): its window.CookieConsent global and its cc:onConsent/cc:onChange events, the first one fired on every load once the choice is known
@@ -17,7 +17,7 @@ const VANILLA = {
     // An adapter answering for itself without a ready() of its own is taken as there
     ready: () => Boolean(window.CookieConsent || window.c975lConsentAdapter?.accepted),
     accepted: (category) => Boolean(window.CookieConsent?.acceptedCategory(category)),
-    // A single category given to acceptCategory() replaces the accepted set, so the ones already accepted are passed along; before the banner's script has set its global, a click is a no-op rather than a thrown error
+    // acceptCategory() replaces the accepted set, so existing ones are passed along; before the banner script loads, a click is a no-op
     accept: (category) => {
         const accepted = window.CookieConsent?.getUserPreferences().acceptedCategories ?? [];
         window.CookieConsent?.acceptCategory([...accepted, category]);
@@ -31,7 +31,7 @@ const adapter = () => ({ ...VANILLA, ...(window.c975lConsentAdapter ?? {}) });
 const LOCAL_EVENT = "c975l:consent";
 const localAccords = new Set();
 
-// The accord given while the banner's script has not answered - blocked by an ad blocker, failed or still loading. In memory only: kept any longer, it would load a third party before a refusal given in the banner since is known
+// Consent given while the banner script has not answered (blocked, failed, loading), kept in memory only so a later refusal is not overridden
 const pendingAccords = new Set();
 
 const storageKey = (category) => `c975l-consent-${category}`;

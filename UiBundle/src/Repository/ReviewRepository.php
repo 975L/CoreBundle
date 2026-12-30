@@ -30,8 +30,7 @@ class ReviewRepository extends ServiceEntityRepository
         parent::__construct($registry, Review::class);
     }
 
-    // The reviews a page displays, newest first and nothing else: the ordering criterion never looks at the rating, showing a subset being defensible only when what picks it is blind to how good it is
-    // Published only, here and in every other method serving a visitor - a review this site has not let through must not be reachable by asking for it another way
+    // Displayed reviews, newest first regardless of rating, Published only like every visitor-facing method
     /**
      * @return Review[]
      */
@@ -76,8 +75,7 @@ class ReviewRepository extends ServiceEntityRepository
         return $queryBuilder->getQuery()->getResult();
     }
 
-    // Total and average over every review held, never over the subset displayed - the figure a visitor reads has to cover the whole, or the subset above turns into a selection
-    // Reviews carrying no rating are counted in neither: they said something without scoring anything, and averaging them in as a zero would punish the site for having been talked to
+    // Total and average over all reviews, never the displayed subset; unrated ones are excluded, not counted as zero
     /**
      * @return array{count: int, average: float|null}
      */
@@ -138,7 +136,7 @@ class ReviewRepository extends ServiceEntityRepository
         return $this->findOneBy(['source' => $source, 'externalId' => $externalId]);
     }
 
-    // The rows a run no longer got from its source, so the synchronizer can remove what the platform dropped - entities rather than a bulk delete, the cache tag being emptied by a Doctrine listener that only sees managed removals
+    // Rows the source no longer returns, as entities so Doctrine listeners see removals and empty the cache
     /**
      * @param string[] $externalIds
      *

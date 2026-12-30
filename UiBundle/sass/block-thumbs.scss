@@ -6,5 +6,5 @@
  * with this source code in the file LICENSE.
  */
 
-/* The silhouettes on their own, for a page that draws block kinds outside the back-office - a site's public block showcase listing what each bundle offers. The back-office gets the same rules through sass/management.scss, which pulls the partial in rather than loading a second sheet. */
+// Block silhouettes alone for pages outside the back-office, which gets the same rules via sass/management.scss
 @use '_block-thumbs.scss';

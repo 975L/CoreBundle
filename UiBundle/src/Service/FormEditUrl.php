@@ -15,9 +15,7 @@ use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Repository\FormRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 
-// A form block's row in its owner's page form only holds the name of the form it shows: what an editor reaching it from the page itself means to change is its fields, their labels and where it posts, which live on the Form's own screen. Same rule and same place in the chain as LegalModelEditUrl, so the "Edit this block" button lands where the thing under the cursor is actually edited.
-//
-// Null for anything else, and for a name no Form answers to - that one would 404, so the page's own form stays the right place to fix it.
+// "Edit this block" on a form block opens the Form's own screen, null for others or unknown names
 class FormEditUrl
 {
     public static function build(AdminUrlGeneratorInterface $adminUrlGenerator, FormRepository $formRepository, Block $block): ?string

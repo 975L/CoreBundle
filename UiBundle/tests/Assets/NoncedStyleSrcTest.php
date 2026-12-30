@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// EasyAdmin's layout, and this bundle's own since it calls csp_nonce('style'), put a nonce on style-src - which from CSP2 on makes 'unsafe-inline' a no-op for that directive. A nonce authorizes an *element*, never an inline style *attribute*, so a rule a script writes onto an element is simply dropped by the browser: silently, on the sites having a CSP, and nowhere else. Nothing here can be proved from PHP; what is locked is that no script goes back to writing one, and that every class they toggle instead actually carries its rule.
+// A nonced style-src drops inline style attributes written by scripts, silently, so no script may write one and toggled classes must have rules
 class NoncedStyleSrcTest extends TestCase
 {
     private const array CSS = ['/public/css/management.css', '/public/css/management.min.css'];
@@ -69,7 +69,7 @@ class NoncedStyleSrcTest extends TestCase
         }
     }
 
-    // Measured coordinates can be carried by no class, so the overlay owns a sheet of its own - one element, its rule mutated through the CSSOM on every scroll rather than its text rewritten, which would re-parse the sheet each time
+    // Measured coordinates cannot be classes, so the overlay owns one <style> whose rule is mutated via CSSOM, avoiding re-parsing on each scroll
     public function testTheOverlayWritesItsCoordinatesIntoANoncedElement(): void
     {
         $js = $this->js('block-edit-overlay.js');
@@ -89,8 +89,7 @@ class NoncedStyleSrcTest extends TestCase
         $this->assertStringContainsString('style.nonce = nonce', $js, 'The nonce is read but never carried by the element.');
     }
 
-    // NelmioSecurityBundle mints one nonce value per response and shares it between the directives (ContentSecurityPolicyListener::doGetNonce memoizes it); what getNonce('style') decides is whether that value is declared in style-src at all.
-    // So the nonce read off importmap()'s <script> - the first [nonce] on one of these pages - is a value style-src may well not list, which is what got the <style> blocked. A style-src carrier has to be preferred: a stylesheet <link>, or an earlier <style>, both of which only exist because style-src was asked for its nonce
+    // The script nonce may not be listed in style-src, so a <link> or <style> carrier is preferred, existing only if style-src asked for its nonce
     public function testTheHelperPrefersACarrierStyleSrcItselfAuthorized(): void
     {
         $js = $this->js('nonced-style-element.js');
@@ -103,7 +102,7 @@ class NoncedStyleSrcTest extends TestCase
         );
     }
 
-    // Turbo swaps the <body> and leaves the <meta> the layout wrote alone, so it is the one nonce still matching the CSP header the document was served with - every element the new body brings in carries the next response's, which the browser blocks. Reading one of those left an editor's hover button unplaced from the first navigation on, and would do the same to a slider or an image comparison
+    // Turbo swaps <body> but keeps the layout's <meta>, the only nonce still matching the CSP header; new body elements carry blocked ones
     public function testTheHelperReadsTheNonceOfTheDocumentRatherThanOfTheLastResponse(): void
     {
         $js = $this->js('nonced-style-element.js');
@@ -116,7 +115,7 @@ class NoncedStyleSrcTest extends TestCase
         );
     }
 
-    // The decoy field hid itself with a "style" attribute, which a nonce can never authorize: the rules were dropped and every visitor was shown a field asking for a "Department" - a bot trap turned into a form field
+    // A decoy field hidden by a "style" attribute is shown to every visitor, as nonces never authorize style attributes
     public function testTheHoneypotIsTakenOffScreenByAClassRatherThanAStyleAttribute(): void
     {
         $php = (string) file_get_contents(\dirname(__DIR__, 2) . '/src/Service/FormBotProtection.php');

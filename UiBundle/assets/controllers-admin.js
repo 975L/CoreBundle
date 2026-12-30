@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 import { startStimulusApp } from '@symfony/stimulus-bundle';
 import AiAssistantController from './js/ai-assistant.js';
 import AiRephraseController from './js/ai-rephrase.js';
@@ -44,10 +52,10 @@ app.register('imageZoom', ImageZoomController);
 app.register('legal-model', LegalModelController);
 // Same kebab-case reasoning, the message being read from data-title-confirm-message-value
 app.register('title-confirm', TitleConfirmController);
-// Same again, the three messages being read from data-upload-progress-*-message-value - armed by any bundle's form through UploadProgress::formAttr(), never mounted on <body>: it takes over the submit of the form it sits on
+// Messages read from data-upload-progress-*-message-value, armed per form via UploadProgress::formAttr(), never on <body>
 app.register('upload-progress', UploadProgressController);
 
-// Mount eaIndexSort, eaSortable, blockCollection, blockDuplicate, blockFocus, blockHide, emailDataBlock, fieldFocus, formFieldTemplate and formulaVariables on <body> automatically: EasyAdmin's layout never sets data-controller itself, so without this none of the index-row reordering, drag-and-drop, new-block scroll/focus, duplicate-block, used-in-media-library scroll/focus, hide-block, undeletable-data-block, focus-a-named-field, add-field-from-template or insert-a-formula-variable behaviors would ever connect.
+// Mounts admin controllers on <body>, since EasyAdmin never sets data-controller, else none of these behaviors would connect
 document.body.setAttribute(
     'data-controller',
     [document.body.dataset.controller, 'eaIndexSort', 'eaSortable', 'blockCollection', 'blockDuplicate', 'blockFocus', 'blockHide', 'emailDataBlock', 'fieldFocus', 'formFieldTemplate', 'formulaVariables'].filter(Boolean).join(' ')

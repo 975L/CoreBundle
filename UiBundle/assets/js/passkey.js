@@ -26,7 +26,7 @@ async function isCapable() {
     }
 }
 
-// Signs in with the device's fingerprint or face, or adds the device to the account signed in: the options asked for, the device's answer sent back, then the page the server names (see ConfigBundle's PasskeyController)
+// Passkey sign-in or device registration: fetch options, send the device's answer, then go where the server says (PasskeyController)
 export default class extends Controller {
     static targets = ["button", "status"];
 

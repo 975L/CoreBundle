@@ -1,8 +1,8 @@
 {# Adapter mapping Block data to the FlipCard component; medias are ordered, first = front face, second = back face #}
-{# Matched against the twelve hues, not interpolated: the value comes from stored block data and must not write any class name (same rule as "background" in the section components). See BlockAccentChoiceType #}
+{# Matched against the twelve hues, as stored data must not write any class name (see BlockAccentChoiceType) #}
 {# "flip-card--accent-*" and not the card's own classes: a flip card is not a card (see sass/_flip-card.scss), and its accent lands on the outline and the two titles rather than on a filled header band #}
 {% set accentClass = accent|default('') in ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'grey'] ? 'flip-card--accent-' ~ accent : '' %}
-{# Matched against the closed steps for the same reason, and shared with the plain card rather than prefixed "flip-card-": both kinds read the very same token off these classes (see sass/_block-surface.scss). Unset writes none at all, and the card keeps whatever this site's theme gives it. See BlockRadiusChoiceType / BlockShadowChoiceType #}
+{# Matched against closed steps and shared with the plain card (_block-surface.scss); unset writes no class #}
 {# Matched against the two named steps, same as the card's: the flip card reads the very same width tokens so a row mixing the two kinds stays even. See BlockCardSizeChoiceType #}
 {% set sizeClass = size|default('') in ['compact', 'big'] ? 'flip-card--' ~ size : '' %}
 {% set radiusClass = radius|default('') in ['none', 'small', 'medium', 'large'] ? 'block-radius-' ~ radius : '' %}

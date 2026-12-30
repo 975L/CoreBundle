@@ -24,8 +24,7 @@ class BlockCacheInvalidator
     ) {
     }
 
-    // Clears the entire blocks render cache (to be called from the dashboard shortcut), plus every cache a bundle or an app registered alongside it - a Twig "{% cache %}" fragment around its own components, a Doctrine result cache on the lists an index shows, anything else keyed on nothing the block cache knows about (see CacheInvalidatorInterface)
-    // The blocks go first: they are what the tile is named after, so they are emptied even if a satellite's own invalidator throws
+    // Clears the blocks cache first, then every registered invalidator, so blocks empty even if one throws
     public function invalidateAll(): void
     {
         $this->cache->invalidateTags([self::CACHE_TAG_ALL]);

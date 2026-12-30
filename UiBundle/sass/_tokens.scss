@@ -1,11 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* TOKEN DEFAULTS */
 
-// Default value of every token this bundle reads but SiteBundle declares, so the stylesheet holds up alone
-// Declared once rather than as ~180 inline fallbacks, which would drift the day SiteBundle retunes one
-// The @layer is what makes that safe, a layered rule always losing to an unlayered one whatever the order
-// Light values only, dark mode being SiteBundle's; nothing else in this bundle is layered
-// "[data-theme]" alongside ":root" is what makes a second ambiance possible below the root: a var() written in a custom property's value is substituted on the element carrying the declaration, not where the token is read, so the derived tokens (--surface-alt, --border-color, --section-bg-*) would otherwise resolve once on the root palette and descend already computed. Any element carrying data-theme now redeclares the whole chain against the palette in scope
-// The contract that follows: a token is declared on ":root, [data-theme]", never on ":root" alone - a site's own themes/*.css included, scaffold/assets/styles/themes/ui.css being written that way
+// Defaults for SiteBundle tokens in a low-priority @layer, declared on ":root, [data-theme]" so scoped themes recompute derived ones
 @layer ui-defaults {
     :root, [data-theme] {
         --alert-color: #000;
@@ -26,7 +27,7 @@
         --alert-warning-label: #7a4f0f;
         // The ground a sticky player writes on, which cannot be transparent: it hides the column sliding under it
         --audio-sticky-background: var(--background);
-        // A media's title - a video's, a player's - at the h3 scale whatever its rank: a block's title is an <h2>, and the theme's h2 rule would blow the one in a "video_grid" cell up to a page heading. The standalone block states its own, a section title's (see sass/_images.scss)
+        // Media titles are h3-sized, so a "video_grid" cell title is not blown up by the theme's h2 rule
         --media-title-size: calc(1.3rem * var(--font-size-title-scale, 1));
         // A video player's frame and widest size, so its edge reads against a ground of the same colour as its picture (see sass/_images.scss)
         --video-border: 2px solid color-mix(in srgb, var(--text) 30%, var(--background));
@@ -38,13 +39,12 @@
         --back-pull-opacity: 0.7;
         --back-pull-size: 44px;
         --background: var(--c975l-color-background, #fff);
-        // The three steps the banner's "height" field offers, on top of the "automatic" default it keeps for itself - the 200px floor sass/_banner-title.scss sets. Each raises that floor and none of them caps anything: a banner grows past its step rather than cropping a title that needs the room. Steps and not a length, for the reason the corners and the shadow above are: a free value puts arbitrary CSS in the database
+        // Banner height steps raise the 200px floor without capping, as steps rather than free CSS stored in the database
         --banner-title-height-large: 520px;
         --banner-title-height-medium: 360px;
         --banner-title-height-small: 240px;
         --black: #000;
-        // The twelve card hues, in the c975L logo palette rather than a generic bright ramp: muted, of an even weight, so a row of accented cards reads as one set. Eight are a bundle logo's own color, the four left over are mixed to sit between their neighbors on the wheel. A hue names itself and nothing more - a site retunes any of them from its own themes/ui.css, and the value stored against a card never changes with it.
-        // All but --block-accent-yellow clear 3:1 against the white a .card-header writes on them
+        // Twelve muted card hues from the logo palette, retunable per site; all but --block-accent-yellow clear 3:1 against white
         --block-accent-blue: #2b5d8a;
         --block-accent-cyan: #2e7c9a;
         --block-accent-green: #3a7d44;
@@ -57,7 +57,7 @@
         --block-accent-teal: #2f8f83;
         --block-accent-violet: #7a4e8f;
         --block-accent-yellow: #dda43a;
-        // The three steps the "rounded corners" and "shadow" fields offer, on top of the "theme" default each kind keeps for itself (--radius-card for a card, --flip-card-radius for a flip card, --box-shadow for its faces). Shared by both kinds so one design decision reads the same on a row mixing them, the value stored against a block being a step and not a length. "none" writes 0 / none straight and needs no token
+        // Corner and shadow steps shared by cards and flip cards over each kind's "theme" default, stored as steps, not lengths
         --block-radius-large: 28px;
         --block-radius-medium: 14px;
         --block-radius-small: 6px;
@@ -71,7 +71,7 @@
         --button-background-danger: rgb(220, 53, 69);
         --button-background-danger-dark: rgb(220, 53, 69, 0.9);
         --button-background-primary: rgb(11, 55, 178);
-        // The hover moves the flat away from the label written on it - darker under a white label, lighter under a black one: a pale brand colour darkened towards its own black label turns muddy and loses contrast instead of answering the pointer. The label's inverse is what the flat is mixed with, so the one rule serves both
+        // Hover mixes the flat with the label's inverse, moving away from the label so pale colors keep contrast
         --button-background-primary-dark: color-mix(in srgb, var(--primary) 85%, rgb(from var(--button-color) calc(255 - r) calc(255 - g) calc(255 - b)));
         --button-background-primary-light: color-mix(in srgb, var(--primary) 50%, white);
         --button-background-secondary: rgb(218, 126, 57);
@@ -80,9 +80,9 @@
         --button-background-success: rgb(40, 167, 69);
         --button-background-success-dark: rgb(40, 167, 69, 0.9);
         --button-box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.5);
-        // The ink of everything painted on --primary. Read from the theme rather than stated here: ThemeVariablesCssListener computes it from the colour the site picked - white on a dark one, black on a light one - so a pale brand colour no longer carries a white label nobody can read. The value below is what a site with no compiled theme keeps
+        // Ink on --primary computed by ThemeVariablesCssListener (white or black), this being the uncompiled fallback
         --button-color: var(--c975l-button-color, #fff);
-        // An icon on a button is an <img>, which paints its file's own black fill instead of taking the color the label beside it is written in: 1 inverts that black to white, 0 leaves it black. Derived with the ink above and never apart from it, a dark label beside a white icon being the same button written twice - the same pair as --card-accent-color / --card-accent-invert (see sass/_cards.scss)
+        // Button icon inversion (1 or 0) derived with the ink above so label and icon always match
         --button-icon-invert: var(--c975l-button-icon-invert, 1);
         // The same ink, for a link dressed as a button: "a.btn" carries its own colour further down sass/_buttons.scss
         --button-link-color: var(--c975l-button-link-color, #fff);
@@ -93,16 +93,16 @@
         --button-grey-background: lightgrey;
         --button-grey-color: #000;
         --button-status-color: #fff;
-        // The calculator's own decisions (sass/_calculator.scss): the panel its results are read in, and the card carrying the one figure the visitor came for. The figure reads through --primary-ink, being an ink laid on the page and not a flat painted with --primary: SiteBundle's dark palette lightens that one alone, and a deep brand colour read on a dark ground otherwise vanishes into the tinted card. Their own tokens rather than --surface-accent and --primary read directly, which is what lets a site whose brand colour is its ink - a near-black --primary mixes a highlight indistinguishable from the panel around it - point the card at its secondary and move nothing else on the page
+        // Calculator result panel and highlight card tokens, inked with --primary-ink, retunable when --primary is near-black
         --calculator-highlight-background: var(--surface-accent);
         --calculator-highlight-color: var(--primary-ink);
         --calculator-highlight-size: 2.6em;
         --calculator-panel-background: var(--surface-alt);
         --calculator-panel-radius: var(--radius-panel);
-        // What paints a slider's filled track and its thumb, "accent-color" being the one property that dresses a native range in every browser - a track drawn by hand would have to be filled from a style attribute, which a nonced style-src drops
+        // Colors native range track and thumb via "accent-color", as hand-drawn tracks need style attributes CSP drops
         --calculator-slider-color: var(--primary);
         --card-background: #fff;
-        // The 19px this bundle's own hierarchy sets for a card title, from the hero's 66px down to here (see sass/_page-sections.scss) - never inherited from the theme's h1-h6, which would give a card the size of a page heading. The compact one steps down once more, to the measure of its 190px
+        // 19px card titles from the bundle hierarchy, not the theme's h1-h6, compact cards stepping down
         --card-title-size: calc(19px * var(--font-size-title-scale, 1));
         --card-title-size-compact: calc(15px * var(--font-size-title-scale, 1));
         // And the big one steps up once, to the measure of its 570px: two cards to the row are read from further off than three, and the 19px that titles a third of a row reads small across a half of one
@@ -110,34 +110,29 @@
         // The mention at the right end of a band ("titleAside"): a size below the title it qualifies, and a shade lighter than it - it is read second, on the same line
         --card-header-aside-size: 0.75em;
         --card-header-aside-opacity: 0.8;
-        // Three cards and their two gaps have to fit ".section-wrap", six compact ones and their five, two big ones and their one - the invariant these three widths exist to hold. It was held by hand until now, 380px being what fits the 1312px the *default* measure leaves, so a site framing its content tighter dropped a card off the row with nothing to say so. Read off the measure instead: at the default the two resolve to the very 380px and 190px written here before, and they follow a narrower page on their own.
-        // Taken off it: the two gutters ".section-wrap" pads with, then the gaps ".cards" puts between the cards themselves - 40px for two, 100px for five (see sass/_cards.scss). What is read is the measure a site *declares*, not the width of the box a row actually sits in: a ".cards" nested in a slot narrower than the page is held by the "max-width: 100%" of sass/_cards.scss, not here
-        // The 90vw ceilings keep a card off the edges of a phone. The 300px/150px floors the clamp carried are gone with the clamp: a floor is what made a card overflow its own wrap under a 420px viewport, where 90vw is already less than the floor
-        // The compact one holds a ceiling of its own instead: a compact card is a card meant to be counted two at a time on a phone, and 45vw was not that - two of them plus the row's gap came to more than the wrap leaves, so the row broke to one card a line, the very look the size exists to avoid. It is read off the viewport the same way the caps above are read off the measure: what the phone leaves once the two gutters and the one gap between the two cards are taken off, halved. On any screen wide enough the 190px cap wins back and nothing moves
-        // What a ".cards" row puts between two cards, read by the row itself and by whoever measures a card off it - the three widths below take two of those gaps off, or five, or one
+        // Card widths derived from the declared measure so 3, 6 compact or 2 big fit a row, with 90vw ceilings and compact two per phone row
         --cards-gap: 20px;
-        // The smallest track of a grid of pictures - BookBundle's covers, ShopBundle's products, a site's own collections - and the gap between its tracks, held here once so they all share one size and the app's grids can match it. A phone's size on a phone and on a tablet alike, half the row less half the gap keeping two to the row on the narrowest phone and 150px capping it; the wider track only from a computer's screen up (below)
+        // Shared smallest track and gap for picture grids: two per row on phones capped at 150px, wider only on computers
         --card-grid-gap: 12px;
         --card-grid-min: min(150px, calc(50% - var(--card-grid-gap) / 2));
         --card-width: min(90vw, 380px, calc((var(--section-wrap-max-width, var(--body-max-width, 1440px)) - 2 * var(--section-wrap-gutter, clamp(20px, 5vw, 64px)) - 40px) / 3));
-        // The viewport's own width, named rather than written: the W3C CSS validator refuses any subtraction mixing a "vw" length with a var() it cannot resolve ("The types are incompatible"), which is valid CSS but reports as an error rather than as the benign warning custom properties otherwise get. Read through a custom property, the same expression validates and resolves identically in every browser
+        // Viewport width read via a custom property, as the W3C validator errors on subtracting a var() from "vw"
         --viewport-width: 100vw;
         --card-width-compact: min(calc((var(--viewport-width) - 2 * var(--section-wrap-gutter, clamp(20px, 5vw, 64px)) - var(--cards-gap)) / 2), 190px, calc((var(--section-wrap-max-width, var(--body-max-width, 1440px)) - 2 * var(--section-wrap-gutter, clamp(20px, 5vw, 64px)) - 100px) / 6));
-        // Two to the row, one gap between them, and a 570px cap that is the same number as the other two: 380 * 3, 190 * 6 and 570 * 2 are one and the same 1140px of cards, which is what makes the three read as one series rather than three values
+        // Two per row with a 570px cap, so 380 * 3, 190 * 6 and 570 * 2 make the same 1140px series
         --card-width-big: min(90vw, 570px, calc((var(--section-wrap-max-width, var(--body-max-width, 1440px)) - 2 * var(--section-wrap-gutter, clamp(20px, 5vw, 64px)) - 20px) / 2));
-        // Four to the row, three gaps between them, and 285 * 4 is that same 1140px: the portrait card joins the series rather than opening a measure of its own. Four and not three, a portrait card saying a name and a line or two where a full card holds a subject - and a row of people is counted, not read one item at a time
+        // Four per row, 285 * 4 matching the 1140px series, as portrait cards hold little and are counted
         --card-width-portrait: min(90vw, 285px, calc((var(--section-wrap-max-width, var(--body-max-width, 1440px)) - 2 * var(--section-wrap-gutter, clamp(20px, 5vw, 64px)) - 60px) / 4));
-        // The measure the portrait itself keeps inside that card, the way a flip card's media keeps its own: filling the body edge to edge would leave the face against the outline, where the card is read as a mount around it
+        // Portrait keeps its own inset inside the card, as edge to edge would look like a mount
         --card-portrait-media-max-width: 200px;
         --disabled: #808080;
         // The wishlist heart's own size (sass/_favorite.scss), in em so it follows the type size of wherever it is dropped
         --favorite-size: 1.5em;
-        // The flip card's own shape and surfaces - deliberately apart from the card's: the two kinds are different objects (see sass/_flip-card.scss), and a design retuning one must not move the other.
-        // The back is mixed out of the palette rather than pointed at --card-background: it is what the turn reveals, so it has to read as another surface than the front, and than any card sitting beside it
+        // Flip card shape and surfaces stay apart from the card's, the back mixed from the palette to read as another surface
         --flip-card-back-background: color-mix(in srgb, var(--secondary) 30%, var(--background));
         --flip-card-border-width: 3px;
         --flip-card-front-background: var(--white);
-        // The corner mark saying the card turns. Sized in rem rather than em: it is drawn on the toggle, whose "font: inherit" makes an em there the face's own body size, and the mark has one size on both faces whatever an editor typed in either
+        // Turn mark sized in rem so it is the same on both faces whatever the text size
         --flip-card-hint-size: 1.5rem;
         // Its corner, as an "inset" (top right bottom left): bottom-right by default, moved by a site whose card already prints something there - a number, a price
         --flip-card-hint-inset: auto 0.6em 0.6em auto;
@@ -154,7 +149,7 @@
         --form-label-color: var(--black);
         --form-width: min(70vw, 1000px);
         --frame-background: var(--background);
-        // The same shape as --input-icon-filter one step wider: any icon laid on the page itself paints its file's own black, out of reach of the currentColor its neighbouring text follows. "none" leaves a colored file alone, an ambience writing the treatment its surface asks for
+        // Filter for icons laid on the page, which take no currentColor; "none" leaves colored files alone
         --icon-filter: none;
         --input-background: transparent;
         --input-border-bottom-color: #bfbfbf;
@@ -167,16 +162,16 @@
         --input-invalid-shadow-color: var(--button-background-danger);
         --input-invalid-text-color: var(--button-background-danger);
         --input-margin-block: 0.4em 1em;
-        // The hint written in an empty field, which no rule of this bundle ever painted: left alone it takes the browser's own grey (#757575 in Chromium), a constant that follows neither the palette nor "color-scheme: dark" - on a dark ground it lands under the 4.5:1 WCAG AA asks of a 14px line. Mixed out of the two tokens rather than stated, the same recipe --shop-text-muted reads by, so it follows any palette a site sets in either mode and needs no second value for the dark one
+        // Placeholder ink mixed from the palette, as the browser's fixed grey fails 4.5:1 WCAG AA on dark grounds
         --input-placeholder-color: color-mix(in srgb, var(--text) 62%, var(--background));
         --input-shadow-color: #4d4d4d;
         --input-valid-border-color: var(--button-background-success);
         --input-valid-shadow-color: var(--button-background-success);
-        // The ink of a line that qualifies rather than says - a form label, a "mandatory field" mention, the author and date under a message. Mixed out of the two tokens rather than stated, the same recipe --input-placeholder-color reads by: a fixed grey follows neither the palette a site sets nor its dark mode, and #808080 read at 2.97:1 on a warm off-white ground, well under the 4.5:1 WCAG AA asks of a line this size. At 70% and not the 62% above, which still lands at 4.46:1 on a pale ground
+        // Secondary ink mixed at 70% from the palette, as a fixed grey fails WCAG AA 4.5:1 on pale grounds
         --label-color: color-mix(in srgb, var(--text) 70%, var(--background));
         --link-color: var(--primary-ink);
         --primary: var(--c975l-color-primary, var(--button-background-primary));
-        // Where --primary has to be read *against* the page instead of painting it: a surtitle, a link, a "Voir" on a card, the dots of a slider. Its own token because the two roles part ways as soon as the page goes dark - there --primary stays the dark flat a button and a band need, and a deep brand colour used as an ink on that same dark ground reads at 1.4:1. SiteBundle lightens this one alone in its dark palette, which is why every rule painting with --primary and not on it reads it through here. The default is --primary itself, darkened by the back-office when too light to be read on the page (see ThemeVariablesCssListener::primaryInkLines())
+        // --primary read against the page (links, surtitles), lightened alone in dark mode and darkened if too pale
         --primary-ink: var(--c975l-color-primary-ink, var(--primary));
         --radius-btn: 5px;
         --radius-card: 10px;
@@ -202,7 +197,7 @@
         --toc-column-width: 220px;
         --toc-current-color: var(--primary-ink);
         --toc-gap: 0.5rem;
-        /* What the resting bar covers, which is what a section jumped to has to leave above itself - one 44px chip plus its own breathing room. Stated rather than measured: a nonced style-src drops any rule a script writes onto an element */
+        // Height the resting bar covers (44px chip plus space), stated not measured since a nonced style-src drops script-written rules
         --toc-height: 4rem;
         --toc-marker-width: 3px;
         /* Where the bar comes to rest - the same height a fixed header covers, which is what --scroll-offset already says. A site whose header scrolls away with the page sets this to 0 */

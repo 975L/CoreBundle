@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Model;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// What a page hands the search dialog the layout places (components/AiSearch/Dialog.html.twig) to answer its own questions rather than the site's: a route answering in the site search's shape ({answer, sources: [{url, title}], found, cards}), its placeholder and up to four suggestions, one per line. Set by the page's controller on its request, read by ai_search_scope()
+// What a page gives the search dialog for its own answers: route, placeholder, up to four suggestions; read by ai_search_scope()
 final readonly class AiSearchScope
 {
     // The request attribute the scope travels on

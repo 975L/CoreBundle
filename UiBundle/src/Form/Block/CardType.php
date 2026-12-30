@@ -47,7 +47,7 @@ class CardType extends AbstractBlockType
             ->add('content', TrixEditorType::class, [
                 'label' => 'label.content',
             ])
-            // Optional teaser fields: when a media (see media_types on this block's tag) and/or a url is set, blocks/Card.html.twig renders an image + button teaser instead of the plain content box - several such cards placed next to each other on a page (e.g. a "our sites" listing) are auto-wrapped in a ".cards" flex row by templates/components/Blocks/Blocks.html.twig
+            // Optional teaser fields giving an image and button card; adjacent cards are auto-wrapped in a ".cards" row
             ->add('url', LinkTargetType::class, [
                 'label' => 'label.url',
                 'required' => false,
@@ -72,7 +72,7 @@ class CardType extends AbstractBlockType
             ->add('class', BlockClassChoiceType::class)
             ->add('accent', BlockAccentChoiceType::class);
 
-        // The four fields above are the surface the bundle knows how to draw; this one is the palette it cannot know - a card standing for one of the consuming site's own scopes, which no closed list could ever hold
+        // The card's palette class for the consuming site's own scopes, which no closed list in the bundle could hold
         $this->addCssClassesField($builder);
     }
 }

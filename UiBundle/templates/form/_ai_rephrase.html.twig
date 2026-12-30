@@ -1,4 +1,4 @@
-{# Expects "field_id", the DOM id of the textarea it targets, and optionally "source", the text to translate when that field starts empty (the menu translation screen). Plain data-* attributes, not Stimulus targets/values: ai-rephrase.js reads them via querySelector #}
+{# Expects "field_id" of the textarea and optional "source" for empty fields; ai-rephrase.js reads data-* via querySelector #}
 {% set translatableLocales = ai_translatable_locales() %}
 {# A translation screen writes one language: the choice below collapses into a single button saying which #}
 {% set target = ai_translation_target() %}

@@ -4,7 +4,7 @@
 {% set options = options|default([]) %}
 {% set width = width|default('') %}
 {% set height = height|default('') %}
-{# Sized by nothing, a <video> reserves the spec's default 300x150 box and shifts the whole page once its metadata arrives. The video file's own pixel size can't be read server-side (no ffprobe on a managed host, and getimagesize() doesn't decode a video container), but the cover image's can, and it was recorded on upload (see VichImageResizeListener): resizing keeps that image proportional, so its width/height pair carries the right ratio for the player. .img-responsive (max-width:100% + height:auto) turns the pair back into a fluid box, exactly as it does for an image. Nothing to fall back on without a cover, and an admin-set size always wins #}
+{# Uses the cover's recorded dimensions to reserve the video box, as ffprobe is unavailable; an admin size wins #}
 {% if '' == width and '' == height and poster and poster.width and poster.height %}
     {% set width = poster.width %}
     {% set height = poster.height %}
@@ -12,7 +12,7 @@
 {# "h2": a block's title is a section's title, the same rank as Card's - and what the page's <h1> is directly followed by when the block opens it #}
 {% if video %}
     <twig:c975LUi:Video:Video src="{{ vich_uploader_asset(video) }}" type="{{ video.mimeType }}" poster="{{ poster ? vich_uploader_asset(poster) : '' }}" title="{{ title|default('') }}" description="{{ description|default('') }}" autoplay="{{ 'autoplay' in options }}" muted="{{ 'muted' in options }}" loop="{{ 'loop' in options }}" width="{{ width }}" height="{{ height }}" class="{{ class|default([]) }}" level="h2" priority="{{ priority|default(false) }}"/>
-    {# A VideoObject only for a titled video with a cover: name, thumbnail and upload date are what Google requires for a video result, and an untitled one is a decoration, not a video worth one. The title stands in for a missing description, which Search Console flags otherwise. The upload date is the file's own, never the page's #}
+    {# VideoObject only for titled videos with a cover (Google requirements), title as description, file upload date #}
     {% if title|default('') and poster and video.updatedAt %}
         {% set videoJsonLd = {
             '@context': 'https://schema.org',

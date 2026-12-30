@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Serves a media reserved to members from outside public/, where the web server cannot reach it (see Media::MEMBERS_ONLY_DIRECTORY). Guarded here rather than by a site's access_control: a site forgetting the rule would leave the file open, where this route asks nothing of the site at all
+// Serves members-only medias from outside public/, guarded here so that no site has to declare an access_control rule
 class MediaController extends AbstractController
 {
     public const string ROUTE = 'ui_media_file';
@@ -38,7 +38,7 @@ class MediaController extends AbstractController
     ) {
     }
 
-    // Opened in place, like any pdf behind a link: an anonymous visitor is sent to the login form by the firewall, and brought back here once signed in. A public media answers 404, its one address being the web server's own. Not named "file", which AbstractController already declares
+    // Opened in place; anonymous visitors are sent to login, public media is 404; "file" is taken by AbstractController
     #[Route(
         path: '/media/{id:media}',
         requirements: ['id' => '\d+'],
@@ -64,7 +64,7 @@ class MediaController extends AbstractController
         return $response;
     }
 
-    // The first page of a document reserved to members, for the card linking to it (see DocumentExtension::getThumbnailUrl()): the thumbnail itself to who may open the document, a lock to anybody else. One url answering both rather than a template choosing, a block being rendered once and cached for every visitor. Refused by nothing either: an <img> sent to the login form shows a broken picture, not a lock
+    // First page of a member document: thumbnail or lock at one url, as blocks are cached and a login redirect breaks <img>
     #[Route(
         path: '/media/{id:media}/thumbnail',
         requirements: ['id' => '\d+'],
@@ -92,7 +92,7 @@ class MediaController extends AbstractController
         return $response;
     }
 
-    // The same url answers a member with the thumbnail, so the lock is never kept: nor stored, nor dated - a Last-Modified would let the browser revalidate it after signing in and be told to keep it. The type is stated, a guess reading an svg as text and nosniff then refusing it as an image
+    // The lock is never stored nor dated, else the browser would keep it after sign-in; type stated for svg with nosniff
     private function lockedThumbnail(): BinaryFileResponse
     {
         // A lock left out of the package answers 404, not the 500 BinaryFileResponse throws on a missing file

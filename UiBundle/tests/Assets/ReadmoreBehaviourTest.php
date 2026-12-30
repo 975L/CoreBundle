@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// readmore.js answers one question no selector can ask: did the fold actually hide anything? The stylesheet clamps the text, and the controller compares the clamped box against its content to decide whether the "read more" link has anything to reveal
-// The whole test is a measure, which is why it needs a browser: an emulated DOM answers 0 to both scrollHeight and clientHeight, so the comparison reads 0 <= 1 and every text on earth comes back "complete" - green, and wrong for exactly the case the controller exists to catch
+// readmore.js checks whether the clamp hid text, which only a real browser can measure, since emulated DOMs report 0 and say every text fits
 #[Group('browser')]
 class ReadmoreBehaviourTest extends JsCase
 {

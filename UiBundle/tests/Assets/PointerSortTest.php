@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// Reordering rows in the back-office runs on Pointer Events, not on the native HTML5 drag and drop it used to: no touch browser can be counted on to emit "dragstart" at all, so a finger could never move a block. Nothing here is provable from a unit test - it is a browser gesture - so what is locked is that the pieces making it work at the finger stay in place, the same way SliderSwipeTest guards the freeflow swipe.
+// Reordering uses Pointer Events since touch browsers may never fire "dragstart"; this locks what makes it work by finger (see SliderSwipeTest)
 class PointerSortTest extends TestCase
 {
     private const array CSS = ['/public/css/management.css', '/public/css/management.min.css'];
@@ -31,21 +31,21 @@ class PointerSortTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/addEventListener\([\'"]drag/', $js, 'The native drag API is back, and touch browsers do not fire it.');
     }
 
-    // Without it the browser claims the gesture for panning and not one pointermove ever arrives. Carried by a class, not by an inline style: EasyAdmin's layout puts a nonce on style-src, which makes 'unsafe-inline' a no-op, and a nonce never authorizes a style written from JS
+    // Without it the browser pans and no pointermove arrives; a class, not an inline style, since a nonced style-src blocks JS styles
     public function testTouchZonesGiveUpBrowserPanning(): void
     {
         $this->assertStringContainsString("classList.add('ui-sort-zone-touch')", $this->js('pointer-sort.js'), 'A touch-enabled zone no longer opts out of panning, so a finger scrolls the page instead of dragging.');
         $this->assertStringContainsString('.ui-sort-zone-touch{touch-action:none;}', $this->css('/public/css/management.css'), 'The class is set but nothing declares touch-action, so the finger still pans the page.');
     }
 
-    // A native drag image was transparent to hit-testing; the dragged row itself is not, and would answer every "what sits under the pointer" with itself or with a collection nested inside it. Declared on .ui-dragging, the class the gesture already toggles, for the same nonce reason as above
+    // The dragged row is not transparent to hit-testing, so .ui-dragging must be, via a class for the same nonce reason
     public function testDraggedElementIsTakenOutOfHitTesting(): void
     {
         $this->assertStringContainsString("classList.add('ui-dragging')", $this->js('pointer-sort.js'), 'The dragged element no longer carries the class its styling hangs on.');
         $this->assertStringContainsString('.ui-dragging{pointer-events:none;}', $this->css('/public/css/management.css'), 'The dragged element still takes hits, so it is dropped onto itself.');
     }
 
-    // The browser scrolled the page near the viewport edges on its own during a native drag; a collection taller than the screen is otherwise only sortable as far as the screen shows, and one inside a dialog scrolling on its own as far as the dialog shows
+    // Scrolls near viewport edges as native drag did, else long collections, also in dialogs, are only sortable within what is visible
     public function testDragScrollsItsBoxAtItsEdges(): void
     {
         $js = $this->js('pointer-sort.js');
@@ -101,7 +101,7 @@ class PointerSortTest extends TestCase
             $this->assertMatchesRegularExpression('/@media ?\(pointer:coarse\)/', $css, $file . ' has no coarse-pointer rule at all.');
             $this->assertMatchesRegularExpression('/\.ui-sort-handle\{padding-block:0?\.5rem;padding-inline:0?\.75rem;?\}/', $css, $file . ' no longer widens the move handle for a finger.');
 
-            // Nothing but the declaration order makes it win: .ui-toolbar-btn sets the padding of every toolbar button at the very same specificity, so moving the coarse-pointer block back above it would silently drop the touch target without breaking the assertion above
+            // Declaration order makes it win: .ui-toolbar-btn has the same specificity, so moving the coarse-pointer block above drops the touch target
             $handle = (int) preg_match('/@media ?\(pointer:coarse\)/', $css, $matches, PREG_OFFSET_CAPTURE) ? $matches[0][1] : -1;
             $this->assertGreaterThan(strpos($css, '.ui-toolbar-btn{'), $handle, $file . ' declares the coarse-pointer rule before .ui-toolbar-btn, whose padding then wins on the cascade.');
         }

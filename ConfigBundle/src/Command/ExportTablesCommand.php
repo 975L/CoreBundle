@@ -21,7 +21,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Process\Process;
 
-// Exports the data (no CREATE TABLE) of the tables matching a prefix to one SQL file that truncates each of them before its inserts, site_config always excluded (ConfigCrudController::exportSql has its own non-destructive export) - a snapshot of a whole prefix, never a dev export to replay on prod, where it would empty what visitors wrote and import dev's app tokens. Uses the site-backup-db-* credentials of c975l:config:backup, so it works even when a GUI tool's DB user lacks export privileges
+// Exports data of prefixed tables with truncates, site_config excluded, never to replay dev data on prod
 #[AsCommand(
     name: 'c975l:config:export-tables',
     description: 'Exports the data of all tables matching a prefix to a single SQL file',
@@ -39,7 +39,7 @@ use Symfony\Component\Process\Process;
 )]
 class ExportTablesCommand extends Command
 {
-    // The table list goes through "mysql --execute", where neither the database name nor the prefix can be bound as a parameter - so both are refused outside the character set of a MySQL identifier rather than escaped. That rules out "%", and the "_" an identifier may hold is escaped in the LIKE (see tableListQuery()): either would quietly match tables it was never meant to, and every table this command lists is TRUNCATEd on replay
+    // Refuses non-identifier database names and prefixes and escapes "_", since listed tables are TRUNCATEd on replay
     private const string IDENTIFIER_PATTERN = '/^[A-Za-z0-9_]+$/';
 
     public function __construct(
@@ -99,7 +99,12 @@ class ExportTablesCommand extends Command
             return ['error' => 'The table prefix must only contain letters, digits and underscores.', 'tables' => [], 'path' => null, 'content' => null, 'message' => null];
         }
 
-        $credentialsFile = MySqlOptionsFile::write($this->configService, 'site_export_');
+        // A refused credential is told like any other error, the dashboard showing it
+        try {
+            $credentialsFile = MySqlOptionsFile::write($this->configService, 'site_export_');
+        } catch (\InvalidArgumentException $e) {
+            return ['error' => $e->getMessage(), 'tables' => [], 'path' => null, 'content' => null, 'message' => null];
+        }
 
         try {
             [$tables, $listError] = $this->getTableList($database, $prefix, $credentialsFile);
@@ -118,7 +123,11 @@ class ExportTablesCommand extends Command
             $path = null;
             if ($writeFile) {
                 $path = $this->resolveOutputPath($outputPath ?? '', $prefix);
-                @mkdir(\dirname($path), 0755, true);
+                @mkdir(\dirname($path), 0700, true);
+
+                // Closed to the server's other accounts before a row is written
+                touch($path);
+                chmod($path, 0600);
                 file_put_contents($path, $content);
             }
         } finally {
@@ -173,9 +182,7 @@ class ExportTablesCommand extends Command
             . "AND TABLE_NAME != 'site_config'";
     }
 
-    // Dumps data only, wrapped in FK-checks-off + a TRUNCATE per table so the file can be replayed as-is on a target that already has (possibly wrong) data in these tables
-    // No "--force" here, unlike BackupCommand which dumps one table per process and can afford to skip a broken one: a single table missing from a file that truncates every one of them destroys that table's data on replay, so the whole export fails rather than being written half-done - which is exactly what the exit code says without --force, while stderr also carries plain warnings (MariaDB 11 deprecating the "mysqldump" name on every single call, for one) that say nothing about the dump's completeness
-    // Returns [sql, error], error being null on success
+    // Data-only dump without --force, one missing table destroying data on replay, returning [sql, error]
     private function dumpTables(string $database, array $tables, string $credentialsFile): array
     {
         $process = new Process(array_merge(

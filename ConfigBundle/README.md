@@ -136,6 +136,8 @@ php bin/console c975l:config:user-create
 
 The first copies every installed c975L bundle's `scaffold/` into the app — `App\Entity\User` and its repository, `App\Security\UserChecker`, the security/registration/reset-password controllers and their templates, `App\Scheduler\MaintenanceSchedule`, the `validators` catalog. A target already identical to the source is left untouched, so re-running it is a no-op; `--path=src/Scheduler` restricts a run to one path when propagating a single upgraded file across sites.
 
+`c975l:config:user-create` asks for the password twice without showing it; `--password` leaves it in the shell history.
+
 Among the tests it installs, `tests/Deploy/DeployWorkflowTest.php` is the one looking outside PHP: it reads every `.github/workflows/*.yml` and resolves each `bin/console <command>` they call against the commands this site actually has — through the console's own resolution, so an abbreviation like `doctrine:migration:migrate` passes. A command a bundle renamed, or one written against a version `composer.lock` does not carry yet, then fails the suite instead of stopping a deployment halfway through. It also fails on any `vendor/` package installed as a symlink — a Composer `path` repository — which would have the whole suite answer for a working copy the deployment never sees.
 
 **A file you customized is never overwritten.** The command records the hash of everything it delivers in `.c975l-scaffold.json` — commit it, like `symfony.lock` — which is what lets a later run tell the two cases apart, indistinguishable by content alone:
@@ -368,6 +370,8 @@ Both share the same safeguards, because "undeclared" is only meaningful when the
 ```bash
 php bin/console c975l:config:set site-name "My Site"
 ```
+
+Leave the value out for a secret, the command asking for it without showing it, so it stays out of the shell history.
 
 Several entries at once, from a JSON file holding a `{"slug": "value"}` object:
 
@@ -759,6 +763,7 @@ Accounts are linked by email alone, so there is no per-provider column and no mi
 | An account with `isEnabled = true` | It is logged in as it stands, its password and roles untouched |
 | An account with `isEnabled = false` | Its password is replaced **before** it is enabled, and the visitor is told |
 | An address the provider doesn't mark as verified | Refused, nothing is read or written |
+| An address only looking like the one on record (an accent apart) | Refused, nothing is written |
 
 The third row is what makes the second safe. Anyone can register someone else's address at the public form without ever confirming it; `UserChecker` blocks that account today, and enabling it as it stands would hand it to its real owner with the password whoever registered it still working. The provider having just proved the address, it becomes the only authority on that account. The last row is what makes linking by email safe at all — a provider that doesn't guarantee the address is refused rather than trusted.
 
@@ -1120,7 +1125,8 @@ bundle like `c975l/site-bundle`) decides who holds it.
 `c975L\ConfigBundle\Service\Export\TableExporter` is generic: give it a table name and an array
 of associative rows (e.g. from `Connection::fetchAllAssociative()`), it returns a ready-to-serve
 `Response` encoded as SQL, CSV, or JSON (via Symfony's Serializer — `CsvEncoder`/`JsonEncoder`
-plus a custom `SqlEncoder`). Wire it into your own `AbstractCrudController` the same way
+plus a custom `SqlEncoder`). In CSV, a value a spreadsheet would run as a formula is prefixed with `'`
+and so read as text. Wire it into your own `AbstractCrudController` the same way
 `ConfigCrudController` does:
 
 ```php
@@ -2550,7 +2556,7 @@ done
 ssh "$SITE" "php $ROOT/bin/console c975l:config:backup:offsite --ack"
 ```
 
-Run it after the site's own backup rather than at the same hour, and give the account pulling read-only access: the whole point of this model is that neither machine can destroy what the other holds.
+Run it after the site's own backup rather than at the same hour, and give the machine pulling read-only access: `var/backup` is closed to every account but the site's own, so it signs in as that account, with an SSH key restricted to reading. The whole point of this model is that neither machine can destroy what the other holds.
 
 **Where rclone's own configuration is read from**: `rclone.conf` at the root of the project if the install has one, rclone's default `~/.config/rclone/rclone.conf` otherwise. Prefer the first. Left to itself rclone resolves `HOME`, which works in an interactive SSH session and often doesn't under a task scheduler — it then starts with no remote configured and reports the target as unknown, a failure that reads exactly like "rclone doesn't work on this host". The root rather than `var/`: `var/` is a runtime scratch folder nobody writes to by hand, and the backup scripts that skip it would skip this file too — the one file whose loss stops the backups from leaving. The path is fixed in code, so no back-office entry can aim rclone at a file of someone else's choosing, and `c975l:scaffold:install` adds it to `.gitignore`.
 

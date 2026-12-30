@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Security;
 
-// A provider whose own window opens inside a mobile app (Google's account picker, Apple's sheet): the app is handed an id_token and passes it on, so everything in it is checked here, its signature first (see NativeIdentityVerifier)
+// A provider with its own window inside a mobile app, whose id_token is fully checked here, signature first (see NativeIdentityVerifier)
 interface NativeLoginProviderInterface extends OAuthLoginProviderInterface
 {
     // Where the provider publishes the keys it signs its tokens with (JWKS)

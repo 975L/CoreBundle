@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Form\Block\FlipCardType;
 use PHPUnit\Framework\TestCase;
 
-// A card folded in 3D hides its back face from the eye only: everything that makes the fold usable by a keyboard, a screen reader, or a browser with no JS at all is spread over three files that no browser here runs, so each end is checked against the contract the other two assume
+// The 3D fold hides the back only visually; keyboard, screen reader and no-JS support span three files, each checked against the others' contract
 class FlipCardAccessibilityTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/flip-card.js';
@@ -40,13 +40,13 @@ class FlipCardAccessibilityTest extends TestCase
         $this->assertStringContainsString('data-flipCard-target="face"', $this->read(self::COMPONENT));
     }
 
-    // Turning the card takes the focused button out of the tab order: without moving focus onto the revealed face, a keyboard user is dropped back to the top of the document and a screen reader says nothing at all
+    // Turning removes the focused button from the tab order, so focus moves to the revealed face or keyboard users are dropped to the top
     public function testFocusFollowsTheRevealedFace(): void
     {
         $this->assertStringContainsString('.querySelector(".flip-card-toggle")?.focus();', $this->read(self::CONTROLLER_JS));
     }
 
-    // A real <button>, so it is reachable and operable by keyboard with no key handling of our own. It carries no visible label of its own: what a visitor sees and clicks is the face's own title, the button filling that zone - so its accessible name has to say both which side comes up and which card is turning
+    // A real <button> over the face title with no label of its own, so its accessible name must say which side comes up and which card
     public function testTheToggleIsARealButtonNamingBothTheSideItRevealsAndTheCard(): void
     {
         $component = $this->read(self::COMPONENT);
@@ -88,7 +88,7 @@ class FlipCardAccessibilityTest extends TestCase
         $this->assertStringContainsString('outline', $this->declarationsOf('.flip-card-toggle:focus-visible'));
     }
 
-    // The kind is not a card: it shares the ".cards" row and its measure, and nothing else. Reaching back into ".card" is what made a turn reveal a header band where the design asked for a titled face - and what made retuning a card silently move every flip card on the site
+    // The kind shares only the ".cards" row and measure, not ".card", which once added a header band and retuned every flip card with cards
     public function testTheFlipCardBorrowsNothingFromTheCard(): void
     {
         // "flip-" excluded first, or every ".flip-card-body" below would read as the card's own ".card-body"
@@ -110,7 +110,7 @@ class FlipCardAccessibilityTest extends TestCase
         }
     }
 
-    // The fold is the stylesheet's own, applied on the first paint: keyed on a class the controller adds, every card is painted with its two faces stacked one under the other and collapses into shape once the module loads - a flash of the whole verso on every page load. What still waits for the controller are the toggles, which would turn nothing before it
+    // The fold is pure CSS from first paint, else faces stack until the module loads and flash the verso; only the toggles wait for the controller
     public function testTheCardIsPaintedAlreadyFoldedAndOnlyItsButtonsWaitForTheController(): void
     {
         $stylesheet = $this->read(self::STYLESHEET);
@@ -126,7 +126,7 @@ class FlipCardAccessibilityTest extends TestCase
         $this->assertStringContainsString(' hidden>', $this->read(self::COMPONENT));
     }
 
-    // The one case the fold has to be undone for: with no JS the toggles stay hidden, and a back face left behind a rotation nothing can undo is content no visitor can reach. "@media (scripting: none)" is what tells the two apart with no class to wait for - a <noscript><style> said the same thing from the component itself, but a style element is metadata content and invalid anywhere but the head
+    // Without JS the fold is undone via "@media (scripting: none)" so the back stays reachable; a <noscript><style> is invalid outside head
     public function testABrowserRunningNoJsGetsTheFoldUndone(): void
     {
         $stylesheet = $this->read(self::STYLESHEET);
@@ -164,7 +164,7 @@ class FlipCardAccessibilityTest extends TestCase
             $this->assertStringContainsString(':hover', $selector, 'The sway must be bound to the pointer, not started on its own.');
             // These keyframes write the whole transform, so on a turned card they would drop the back face back to the front at every cycle - the rotateY(180deg) holding it up is the same property
             $this->assertStringContainsString(':not(.is-flipped)', $selector, 'The sway must stay off the turned card.');
-            // An animation overrides a transition on the same property of the same element, so a sway on ".flip-card-inner" swallows the very turn the click asks for - and the pointer is on the card by definition at the moment it is clicked, so it swallows every one of them. Two elements, two transforms, no contest
+            // Sway and turn use separate elements, since an animation on ".flip-card-inner" would override the click's transition while the pointer is on it
             $this->assertStringEndsWith('.flip-card-front', trim($selector), 'The sway must run on the front face, never on the element whose transform the turn transitions.');
 
             return;
@@ -173,14 +173,14 @@ class FlipCardAccessibilityTest extends TestCase
         self::fail(sprintf('"%s" no longer runs the shared "rotateY5deg" keyframes at all.', self::STYLESHEET));
     }
 
-    // Inside "preserve-3d" the inner's own box - and the ratio spacer drawn on it - sit flat at z: 0, while the swaying front face has half of itself turned behind that plane. The half behind loses every hit test to the box in front of it, so the toggle filling the face stops answering over it: that half is the whole left or right of the card, it swaps four times a second under the sway, and the card reads as ignoring a click until a second or third one lands on a phase where the half clicked happens to be the one turned forward
+    // In "preserve-3d" the swaying face's back half sits behind the inner box and loses hit tests, so clicks on that half are ignored
     public function testTheSwayNeverTakesHalfTheCardOutOfReachOfThePointer(): void
     {
         $this->assertStringContainsString('pointer-events: none;', $this->declarationsOf('.flip-card-inner'), 'The inner keeps its own hit area, which swallows the click over whichever half of the swaying face is turned behind it.');
         $this->assertStringContainsString('pointer-events: auto;', $this->declarationsOf('.flip-card-face'), 'Both faces must take the pointer back from the inner, or the toggle filling them answers nothing at all.');
     }
 
-    // The mark saying the card turns is gated on the control that turns it: a toggle is rendered only on a card that has a verso, and stays hidden until the controller has unhidden it - so the mark cannot appear on a card that would not turn, nor on a page whose module never arrived
+    // The turn mark is gated on the toggle, which only exists with a verso and stays hidden until the controller unhides it
     public function testTheHintIsGatedOnAToggleThatIsLive(): void
     {
         $hint = $this->declarationsOf('.flip-card-face:has(.flip-card-toggle:not([hidden]))::after');
@@ -193,7 +193,7 @@ class FlipCardAccessibilityTest extends TestCase
         $this->assertStringContainsString('--flip-card-hint-size:', $this->read('sass/_tokens.scss'));
     }
 
-    // Summoned by the pointer and by nothing else - a card at rest is left exactly as it was designed. A keyboard never gets a hover, so reaching the toggle brings it up too, that focus being the same moment for a keyboard as the pointer landing is for a mouse
+    // The mark shows only on pointer hover, and on keyboard focus of the toggle, a card at rest staying as designed
     public function testTheHintIsSummonedByThePointerAndByTheFocusRing(): void
     {
         $this->assertStringContainsString('opacity: 0;', $this->declarationsOf('.flip-card-face:has(.flip-card-toggle:not([hidden]))::after'));
@@ -210,12 +210,12 @@ class FlipCardAccessibilityTest extends TestCase
         }
     }
 
-    // A finger summons neither the sway nor the mark: both are bound to a pointer a phone or a tablet does not have, so the mark is drawn from the start there and is the only thing left saying the card has a verso
+    // Touch devices get neither sway nor hover, so the mark is drawn from the start as the only sign of a verso
     public function testTheHintIsDrawnFromTheStartWhereNoPointerCanHover(): void
     {
         $stylesheet = $this->read(self::STYLESHEET);
 
-        // The primary pointer's own ability, asked of the browser: a device sniff would answer a question about the user agent's name instead, and would be wrong on a touch laptop and on a tablet driven by a mouse
+        // Asks the browser for the primary pointer's ability rather than sniffing the device, which is wrong on touch laptops and mouse-driven tablets
         $this->assertMatchesRegularExpression(
             '/@media \(hover: none\) and \(pointer: coarse\) \{\s*\.flip-card-face:has\(\.flip-card-toggle:not\(\[hidden\]\)\)::after \{\s*opacity: 1;/',
             $stylesheet,
@@ -230,7 +230,7 @@ class FlipCardAccessibilityTest extends TestCase
         );
     }
 
-    // Drawn on the face rather than on the toggle's own ::after, which the body would paint over: the toggle sits under the content and carries a stacking context of its own, so a mark drawn on it could only be given room by holding a gutter open under the content on every card - which is a permanent cost for something the pointer summons
+    // The mark is drawn on the face, since the toggle's ::after would be painted over by the body unless a permanent gutter were kept on every card
     public function testTheHintIsLiftedOverTheContentRatherThanGivenAGutter(): void
     {
         $hint = $this->declarationsOf('.flip-card-face:has(.flip-card-toggle:not([hidden]))::after');
@@ -241,7 +241,7 @@ class FlipCardAccessibilityTest extends TestCase
         $this->assertStringNotContainsString('padding-bottom: calc(var(--flip-card-hint-size)', $this->read(self::STYLESHEET), 'The faces hold a gutter open for a mark that is only ever painted under the pointer.');
     }
 
-    // A ratio names its own value and nothing else: what reads it holds the row open from an empty cell-mate, so a face holding more than the shape grows past it instead of being clipped or hidden behind a scrollbar
+    // A ratio holds the row open via an empty cell-mate, so a face with more content grows past it instead of clipping or scrolling
     public function testARatioIsAFloorUnderTheCardRatherThanACrop(): void
     {
         $stylesheet = $this->read(self::STYLESHEET);
@@ -254,7 +254,7 @@ class FlipCardAccessibilityTest extends TestCase
         }
     }
 
-    // Written by the component against the closed list, never interpolated from what a block stored - and that list is read off the form's own choices rather than typed here, a ratio offered on the edit screen and unknown to the component rendering as no shape at all
+    // Written by the component from the form's closed list of choices, never from stored block data, so an unknown ratio renders no shape
     public function testTheRatioClassIsMatchedRatherThanBuiltFromStoredData(): void
     {
         $offered = array_values(array_filter(FlipCardType::RATIO_CHOICES, static fn (string $ratio): bool => 'free' !== $ratio));
@@ -289,12 +289,8 @@ class FlipCardAccessibilityTest extends TestCase
         $this->assertStringContainsString('{% set isCard = block.kind in cardKinds %}', $blocks);
     }
 
-    /**
-     * Rule bodies keyed by selector. Top-level rules only: anything nested in an at-rule is indented, and the
-     * two checks reading this are about what applies unconditionally.
-     *
-     * @return array<string, string>
-     */
+    // Rule bodies keyed by selector. Top-level rules only: anything nested in an at-rule is indented, and the two checks reading this are about what applies unconditionally.
+    /** @return array<string, string> */
     private function declarationsByRule(string $stylesheet): array
     {
         preg_match_all('/^([^@\s][^{]*)\{([^}]*)\}/m', $stylesheet, $matches, PREG_SET_ORDER);
@@ -309,7 +305,7 @@ class FlipCardAccessibilityTest extends TestCase
         return $rules;
     }
 
-    // Everything one selector declares, every rule carrying it concatenated: a selector is written more than once here on purpose - what paints a face and what folds it are two separate concerns. Looked up by suffix rather than by key, a "//" comment above a rule being swallowed into the selector by declarationsByRule()
+    // Concatenates all declarations of a selector, written in several rules on purpose; matched by suffix since a "//" comment is swallowed into the selector
     private function declarationsOf(string $selector): string
     {
         $found = [];

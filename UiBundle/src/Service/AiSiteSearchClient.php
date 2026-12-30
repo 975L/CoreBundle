@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use c975L\UiBundle\Entity\AiUsage;
 
-// Asks the site's own LLM ("ui-ai-assistant-site-*" config) to answer a visitor from the passages AiSiteSearch found, and from nothing else. Called directly with the site's key, never through a shared backend: no other site sees the question, nor the pages it is answered from
+// Answers only from the found passages with the site's "ui-ai-assistant-site-*" key, never a shared backend
 class AiSiteSearchClient extends AbstractAiProviderClient
 {
     // Three short sentences and a list of numbers fit well within it, and it caps what a single question costs

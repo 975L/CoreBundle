@@ -9,9 +9,7 @@ import { Controller } from '@hotwired/stimulus';
 import { addSortGesture } from './pointer-sort.js';
 import { MOVE_ICON } from './sort-icon.js';
 
-// Drag-and-drop reordering of the rows of an EasyAdmin index - the counterpart of ea-sortable.js for an entity living as index rows rather than as items of a collection field, where there is no form to renumber and the new order has to be persisted on its own.
-// Mounted automatically on <body> by controllers-admin.js, and a no-op on every index whose rows carry no "data-reorder-url": a CRUD opts in by declaring the three attributes below in its own "entity_row_attributes" block (see SiteBundle's collection_item_crud_index.html.twig and ShopBundle's product_crud_index.html.twig).
-// The contract with the CRUD controller: "data-reorder-url" is POSTed {group, ids, _token}, ids being the new display order, and answers {positions: {id: position}} - what it actually persisted, which a paginated index reordering one slice of a table cannot deduce on its own. "data-reorder-group" scopes a drag to the rows sharing it, and is left out by an index holding a single sortable set.
+// Drag reordering of EasyAdmin index rows declaring data-reorder-url (POSTs {group, ids, _token}, returns {positions}), with "data-reorder-group" scoping
 export default class extends Controller {
     connect() {
         // Where the row was picked up, read back at the drop or at a refusal: by then it already sits wherever it was dragged to
@@ -25,13 +23,13 @@ export default class extends Controller {
         return [...this.element.querySelectorAll('table.datagrid tbody tr[data-id][data-reorder-url]')];
     }
 
-    // A grip prepended to the "position" cell, the only column whose value the drag actually changes - the gesture is armed on it alone, so the rest of the row keeps working normally (EasyAdmin's own default row action still opens the edit page on a plain click, a drag never turning into one, see pointer-sort.js)
+    // The drag grip is prepended to the "position" cell and alone arms the gesture, so row clicks still open the edit page (see pointer-sort.js)
     addHandle(row) {
         const cell = row.querySelector('td[data-column="position"]');
         if (!cell) return;
 
         const handle = document.createElement('span');
-        // "pr-1" is EasyAdmin's own icon spacing, used rather than a rule of ours so the grip sits like every other icon of the table. The cursor and the touch target come from .ui-sort-handle (see sass/management/_block-collection.scss)
+        // "pr-1" is EasyAdmin's icon spacing, so the grip matches other icons; cursor and touch target come from .ui-sort-handle
         handle.className = 'ui-sort-handle pr-1';
         // Assigned raw on purpose: MOVE_ICON is a literal SVG constant, never a runtime value. The <span class="icon"> wrapper is what EasyAdmin's global CSS sizes and aligns every icon by
         handle.innerHTML = `<span class="icon">${MOVE_ICON}</span>`;
@@ -95,8 +93,7 @@ export default class extends Controller {
         }
     }
 
-    // The positions the server actually persisted, written into the cells - the numbers a reordered slice of a paginated table now maps to would otherwise only show up after a manual reload.
-    // Matched on the rows' own dataset rather than through an attribute selector: an id is arbitrary text, and building a selector out of it is one escaping mistake away from matching nothing
+    // Writes persisted positions into cells, matched by row dataset rather than a selector, since arbitrary ids could break it
     applyPositions(payload) {
         const positions = payload?.positions || {};
 

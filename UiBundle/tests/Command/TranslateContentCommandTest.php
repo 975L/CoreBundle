@@ -61,7 +61,7 @@ class TranslateContentCommandTest extends TestCase
         $this->assertSame('Our bundles', $this->translate($client, 'Nos bundles', 'en'));
     }
 
-    // Asked to put "Nom" into English, the provider answered "EN" - the language it was told to translate into rather than the word - and that answer was stored and shown as the label of the contact form's first field
+    // The provider once answered "EN", the target language, when asked to translate "Nom", and it became the contact field's label
     public function testAnAnswerThatIsJustTheLanguageCodeIsNoTranslationAtAll(): void
     {
         $client = $this->createStub(AiRephraseClient::class);

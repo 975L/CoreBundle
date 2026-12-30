@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Opens the high resolution over the page instead of on a page of its own: a listing stays on the stored (medium) files, and the heavy one is only ever fetched for the picture the visitor actually asks to see
+// Shows the high resolution over the page, fetching the heavy file only for the picture the visitor asks to see
 export default class extends Controller {
     static targets = ["dialog"];
 
@@ -23,7 +23,7 @@ export default class extends Controller {
             return;
         }
 
-        // <dialog> closes an open <p> implicitly, so a component placed in one has its dialog hoisted out of the controller's element: the link is left to do what it already promises rather than dying on a missing target
+        // <dialog> closes an open <p>, hoisting it out of the controller, so the link keeps its normal behaviour
         if (!this.hasDialogTarget) {
             return;
         }

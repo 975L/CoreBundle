@@ -37,7 +37,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 use function Symfony\Component\Translation\t;
 
-// Manages the site-wide graphics (favicon, apple-touch-icon, default og-image, logo and its dark-background twin, the two watermark signatures), stored as c975L\UiBundle\Entity\Media rows carrying a "role" instead of being attached to a Block. For singleton roles the file is always saved at a fixed name at the root of public/ (see UiMediaNamer), so it stays reachable at its well-known URL (e.g. /favicon.ico) whatever gets re-uploaded. The error-image role is repeatable: several rows can share it, forming the pool the error pages pick a random image from.
+// Manages site graphics as role-carrying Media; singleton ones keep fixed public/ names, error images form a random pool
 class SiteGraphicCrudController extends AbstractCrudController
 {
     private const array ROLE_LABELS = [
@@ -137,7 +137,7 @@ class SiteGraphicCrudController extends AbstractCrudController
             $roleChoices[$roleSlug] = t($labelKey, [], 'ui');
         }
 
-        // What the image shows, written as "og:image:alt" by both layouts (see SiteBundle's and this bundle's layout.html.twig). Offered on the og-image alone: it is the only site graphic a network ever reads out, the others being decoration a share never carries
+        // The "og:image:alt" text, offered for the og-image alone, the only site graphic a network reads out
         $isOgImage = Media::ROLE_OG_IMAGE === ($isNew ? $requestedRole : $this->editedRole());
 
         return array_values(array_filter([
@@ -207,7 +207,7 @@ class SiteGraphicCrudController extends AbstractCrudController
         return $media;
     }
 
-    // The singleton graphics not uploaded yet, as a list of "label + url to the pre-filled upload form" - empty once every one of them exists. Repeatable roles are left out: never missing, they are added through the plain "new" action
+    // Missing singleton graphics as label and pre-filled upload url; repeatable roles are never missing
     private function missingRoles(): array
     {
         $missing = [];
@@ -221,7 +221,7 @@ class SiteGraphicCrudController extends AbstractCrudController
         return $missing;
     }
 
-    // The roles a new row can still be created for, as "slug => label key" - singleton roles already uploaded are out, repeatable ones (e.g. error-image) always stay. Kept in memory, the same page asking for it several times (fields, requested role, buttons)
+    // Roles still creatable (uploaded singletons excluded, repeatables kept), memoized for the page
     private function creatableRoles(): array
     {
         if (null === $this->creatableRoles) {

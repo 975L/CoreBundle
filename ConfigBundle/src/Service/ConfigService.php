@@ -24,7 +24,7 @@ use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Service\ResetInterface;
 
-// ResetInterface: a long-running process (the Messenger and scheduler workers) resets it between messages, so a value changed from the back-office or by c975l:config:set is read there too instead of the one memoized at the worker's first message
+// ResetInterface lets Messenger and scheduler workers reset between messages, so back office or c975l:config:set changes are read
 class ConfigService implements ConfigServiceInterface, ResetInterface
 {
     private const string CACHE_KEY = 'site_configs_all';
@@ -40,7 +40,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         'choices' => null,
     ];
 
-    // What an emptied role setting stands for, top down: the level above's role, up to ROLE_SUPER_ADMIN - an empty permission being one EasyAdmin grants to anybody, and a lower level never resolving to more than the one above it (see RolePreview)
+    // An emptied role setting takes the level above's, up to ROLE_SUPER_ADMIN, as EasyAdmin grants an empty permission to anybody
     private const array ROLE_FALLBACKS = [
         'site-role-admin' => 'ROLE_SUPER_ADMIN',
         'site-role-editor' => 'site-role-admin',
@@ -112,7 +112,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
             return $this->configs;
         }
 
-        // A database whose schema predates the current entity (a site being migrated from an older base, whose site_config has yet to gain a column findAllValues() reads) answers nothing readable, and this runs on every console command through TimezoneListener - so the very commands that would migrate that schema could no longer boot. The configuration is left empty for this call instead, exactly as an empty table would leave it, and the failure goes to the log. Deliberately not memoized in $this->configs nor written to the cache: the next call retries, and the run that finally migrates the schema sees the real values. The mapping is just as unreadable on a site that has yet to be created: Config::$user resolves to App\Entity\User (see c975LConfigBundle::prependExtension), a class only written by "make:user" or the scaffold - two console commands that could no longer boot to write it
+        // An outdated or missing schema yields an empty, unmemoized and uncached config with a log, so console commands that migrate it still boot
         try {
             return $this->loadAllReconnecting();
         } catch (TableNotFoundException $exception) {
@@ -131,7 +131,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         }
     }
 
-    // Reads again once when the server closed a connection left idle: a worker reads the configuration before doctrine_ping_connection runs, and DBAL has already closed the lost connection, so the second read opens a new one
+    // Retries once when the server closed an idle connection, as a worker reads config before doctrine_ping_connection runs
     private function loadAllReconnecting(): array
     {
         try {
@@ -152,7 +152,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
             foreach ($this->configRepository->findAllValues() as $configEntry) {
                 $value = $configEntry['value'];
 
-                // Decrypted one row at a time: every sensitive value of the site is read inside this one callback, so a single unreadable secret used to take the whole configuration down with it - a 500 on every page for a setting nothing on that page needed. The row is left empty instead, exactly as an unfilled setting is, and the reason goes to the log
+                // Decrypts row by row, so one unreadable secret is left empty and logged instead of causing a 500 on every page
                 if ($configEntry['isSensitive'] && null !== $value && '' !== $value) {
                     if ($this->vaultEncryptor->isEncrypted($value)) {
                         try {
@@ -177,7 +177,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         return $this->configs = self::withRoleFallbacks($cached);
     }
 
-    // The role settings never empty: site-role-admin missing from the database (a fresh install) takes its configs.json default, or the whole back-office would be locked out, and a role left empty takes the one above it (ROLE_FALLBACKS)
+    // Role settings are never empty: a missing site-role-admin takes its configs.json default, an empty one the role above (ROLE_FALLBACKS)
     private static function withRoleFallbacks(array $configs): array
     {
         if (!\array_key_exists('site-role-admin', $configs)) {
@@ -232,7 +232,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         $this->invalidateCache();
     }
 
-    // The row an entry is stored under: its own, or the row of a former slug ("former_slugs", oldest last) renamed to it - and an own row still empty takes the value of a former one, which an import of an export older than the rename recreates after load-all
+    // The entry's row or a renamed former slug's ("former_slugs", oldest last), an empty own row taking a former value recreated by an old import
     private function currentConfig(array $configData): ?Config
     {
         $config = $this->configRepository->findOneBySlug($configData['slug']);
@@ -279,9 +279,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         $this->manager->remove($former);
     }
 
-    // Fills a row that holds nothing with the value its bundle declares, so an entry reads in the back office as the value the site is actually served - a color, a delay, a retention - instead of as an empty field whose real answer lives in a fallback the admin cannot see. What a fresh install is created with, given to sites installed before the entry gained a default too
-    // Only an empty row: anything an admin typed is production state and is never touched, here no more than in syncMetadata()
-    // Which is what an entry whose emptiness carries a meaning has to reckon with - "keep every archive", "review this list by hand". Emptying a field writes null, the very state this reads as "never filled in", so such an entry names its meaning with a value of its own: 0 for the retentions, "none" for seo-robots-ai-crawlers-source. An entry with nothing sensible to seed simply declares no value and is left alone
+    // Fills only empty rows with the declared default, never admin input, so an entry whose emptiness has a meaning needs its own value (0, "none")
     private function syncSeededValue(Config $config, array $configData): void
     {
         $current = $config->getValue();
@@ -297,7 +295,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         $this->manager->persist($config);
     }
 
-    // A declared value as it is stored: encrypted when the entry is sensitive and a vault key is defined, left as it stands otherwise - a sensitive value kept in clear for want of a key is what c975l:config:load-all warns about and c975l:config:encrypt-sensitive picks up later
+    // A declared value as stored: encrypted if sensitive and a vault key exists, else kept clear, warned by load-all and encrypted later
     private function storableValue(mixed $value, bool $isSensitive): mixed
     {
         if (!$isSensitive || null === $value || '' === $value || !$this->vaultEncryptor->isKeyDefined()) {
@@ -307,7 +305,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         return $this->vaultEncryptor->encrypt($value);
     }
 
-    // Label/kind/choices/group/description/severity/isRestricted/isSensitive are metadata fixed by the bundle author (not user data), so they're kept in sync even on existing configs; only the value carries production state and is never overwritten here - except when the sensitive flag itself changes, see syncSensitive()
+    // Bundle metadata (label, kind, group...) is synced on existing configs; the value is never overwritten except when the sensitive flag changes
     private function syncMetadata(Config $config, array $configData): void
     {
         $metadata = $this->declaredMetadata($configData);
@@ -353,7 +351,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
             || $config->getIsRestricted() !== $metadata['restricted'];
     }
 
-    // Aligns the stored sensitive flag on the declaration - the admin form disables that field, so the json is its only source. The value is converted in the same move (encrypted when it becomes sensitive, decrypted when it stops being), otherwise a flag flip would leave an unreadable "C975L:..." string in a plain-text setting. When the conversion can't be done (no vault key, value encrypted with another one), the flag is left untouched rather than storing something unusable. Returns true when something changed
+    // Aligns the sensitive flag with the json, converting the value too; left untouched when conversion is impossible; true when something changed
     private function syncSensitive(Config $config, array $configData): bool
     {
         $declared = (bool) ($configData['sensitive'] ?? false);
@@ -373,7 +371,7 @@ class ConfigService implements ConfigServiceInterface, ResetInterface
         return true;
     }
 
-    // Encrypts the stored value as the setting becomes sensitive, decrypts it as it stops being - false when that can't be done (no vault key, value encrypted with another one), which is what leaves the flag untouched rather than storing something unusable
+    // Encrypts or decrypts the value as sensitivity changes; false when impossible (no vault key, other key), leaving the flag untouched
     private function convertValue(Config $config, string $value, bool $declared): bool
     {
         if (!$declared) {

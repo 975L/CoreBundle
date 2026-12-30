@@ -35,7 +35,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         parent::__construct($registry, HealthCheckResult::class);
     }
 
-    // One row per (url, kind), the most recent one only, sorted by url/kind for a stable display order - backs the "Health check" dashboard table, which shows the current state, not the full history. Bounded in SQL through findLatestIdPerUrlAndKind() rather than deduped in PHP: the history holds some thirteen runs of every page, and hydrating it whole exhausted the memory limit of /management
+    // The latest row per (url, kind), sorted for the dashboard, bounded in SQL as hydrating the whole history exhausted the memory of /management
     public function findLatestPerUrlAndKind(): array
     {
         $ids = $this->findLatestIdPerUrlAndKind();
@@ -52,7 +52,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // How many of the latest rows of each (url, kind) stand in each status, and the latest date among them, acknowledged rows left out - what the dashboard alert reads, aggregated in SQL rather than hydrating every row and its details on each display, keyed by status
+    // Latest rows of each (url, kind) counted by status with their latest date, acknowledged ones excluded, aggregated in SQL for the dashboard alert
     /** @return array<string, array{count: int, lastCheckedAt: \DateTimeImmutable}> */
     public function countLatestUnacknowledgedPerStatus(): array
     {
@@ -79,8 +79,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         return $counts;
     }
 
-    // One row per kind for a single url, the most recent one only, sorted by kind - backs a per-page health check panel (e.g. c975l/site-bundle's Page edit screen), the same MAX(id) rule as findLatestPerUrlAndKind() but scoped to one page, bounded in SQL as the history of a page grows with every run
-    // @return HealthCheckResult[]
+    // The latest row per kind for one url, for per-page health panels, bounded in SQL as a page's history grows with every run @return HealthCheckResult[]
     public function findLatestByUrl(string $url): array
     {
         $latestIds = $this->getEntityManager()->createQueryBuilder()
@@ -98,8 +97,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // The most recent row of each (url, kind) among the given urls - what a check reading back what the run before it recorded needs for a whole batch at once (see ExternalLinkCheckSchedule), one query rather than one per url. Per (url, kind) and not per url alone: the same url is checked by several providers, and keeping one row per url would hand back whichever kind ran last rather than the one carrying what the caller is looking for. Deduped in PHP the same way as findLatestPerUrlAndKind(), the rows of one run's urls being exactly the small dataset retention keeps
-    // @return HealthCheckResult[]
+    // Latest row per (url, kind) among the urls, in one query; keyed by both since several providers check the same url @return HealthCheckResult[]
     public function findLatestPerUrlAndKindIn(array $urls): array
     {
         if (!$urls) {
@@ -122,7 +120,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         return array_values($latest);
     }
 
-    // The single most recent row of one (url, kind), or null if that pair was never checked - what a provider comparing a run against the one before it needs (see IntrusionHealthCheckProvider, which reads one integer out of it). Bounded in SQL rather than deduped in PHP like findLatestPerUrlAndKind(): reading one row must not hydrate a history that grows with every run
+    // The latest row of one (url, kind) or null, to compare a run with the previous one, bounded in SQL so the growing history is never hydrated
     public function findLatestByUrlAndKind(string $url, string $kind): ?HealthCheckResult
     {
         return $this->createQueryBuilder('h')
@@ -137,8 +135,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    // The most recent rows of a single kind, newest first - unlike findLatestPerUrlAndKind() this keeps the history rather than deduping it, so a caller can compare a run against the one before it (see BackupResultRecorder, which flags an archive that suddenly shrank, and BackupAlertProvider, which only needs the first row)
-    // @return HealthCheckResult[]
+    // The latest rows of one kind, newest first, history kept, so a caller can compare a run with the one before it @return HealthCheckResult[]
     public function findLatestByKind(string $kind, int $limit = 2): array
     {
         return $this->createQueryBuilder('h')
@@ -151,8 +148,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Every row of a single kind recorded since a given moment, newest first - what the weekly digest reads (see BackupDigestBuilder), findLatestByKind()'s limit being a number of rows and not a period: how many runs a week holds depends on the schedule, and a window asked for in days must not be cut short by a count guessed here
-    // @return HealthCheckResult[]
+    // Every row of a kind since a moment, newest first, for the weekly digest, as a row limit could cut short a window asked in days @return HealthCheckResult[]
     public function findByKindSince(string $kind, \DateTimeInterface $since): array
     {
         return $this->createQueryBuilder('h')
@@ -166,8 +162,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // The id of the most recent row of each (url, kind) - what the retention purge has to keep whatever its age, those being the very rows the dashboard reads (see findLatestPerUrlAndKind()). MAX(id) rather than the row carrying MAX(checkedAt): rows are only ever appended, so a group's highest id is its latest run, and this stays one grouped query on the table the purge exists to keep small
-    // @return int[]
+    // Id of the latest row per (url, kind), which the retention purge must keep whatever its age; MAX(id) works as rows are only appended @return int[]
     public function findLatestIdPerUrlAndKind(): array
     {
         return array_map(intval(...), $this->createQueryBuilder('h')
@@ -178,7 +173,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getSingleColumnResult());
     }
 
-    // Deletes the rows checked before $limit, except those whose id is listed in $keepIds - a bulk DQL delete rather than a hydrate-then-remove loop, the rows to delete being counted in thousands and none of them of any use to the identity map afterwards
+    // Bulk DQL deletes rows checked before $limit except $keepIds, as they number in thousands and are useless to the identity map
     public function deleteOlderThan(\DateTimeInterface $limit, array $keepIds = []): int
     {
         $qb = $this->createQueryBuilder('h')
@@ -195,7 +190,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         return $this->deleteInBulk($qb);
     }
 
-    // Deletes every row of one kind whose url is not in $urls - what an exhaustive provider's run leaves behind (see HealthCheckExhaustiveInterface): a url it no longer returns has nothing left to check, and its last row would otherwise stand as the dashboard's current state for good, the retention purge preserving the latest row of each (url, kind) whatever its age. An empty $urls clears the kind, that being what an exhaustive run returning nothing means. A bulk DQL delete for the same reason as deleteOlderThan(): none of these rows is of any use to the identity map afterwards
+    // Deletes rows of a kind whose url is not in $urls, left by an exhaustive run that would otherwise stand forever; empty $urls clears the kind
     public function deleteByKindNotInUrls(string $kind, array $urls): int
     {
         $qb = $this->createQueryBuilder('h')
@@ -223,8 +218,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         return $deleted;
     }
 
-    // The distinct kinds having recorded at least one row since a given moment - how the Health check page tells how many of a queued run's jobs have landed (see HealthCheckRunProgress), the jobs themselves running in a Messenger worker the web request knows nothing about. A DISTINCT aggregate rather than a hydration: the answer is a handful of strings whatever the number of rows behind them, and this is polled every few seconds
-    // @return string[]
+    // Distinct kinds recorded since a moment, to track a queued run's jobs run by Messenger; a DISTINCT aggregate as it is polled often @return string[]
     public function findKindsCheckedSince(\DateTimeInterface $since): array
     {
         return $this->createQueryBuilder('h')
@@ -235,7 +229,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getSingleColumnResult();
     }
 
-    // Status counts (ok/warning/error) grouped by calendar day, across every kind/url - the "is our site's health improving or degrading" trend chart on the Health check page (see HealthCheckController), not a per-page breakdown. Capped to the last $maxDates distinct days so the chart stays readable as history accumulates. Aggregated in SQL rather than in PHP: the retention window holds hundreds of thousands of rows, and reading them all exhausted the memory limit. Cached until a check is recorded or removed, the aggregate still taking seconds on such a table
+    // Status counts per day across all checks for the trend chart, capped to $maxDates, aggregated in SQL to spare memory and cached until a check changes
     public function findStatusCountsByDate(int $maxDates = 12): array
     {
         return $this->cache->get(self::TREND_CACHE_KEY . $maxDates, function (ItemInterface $item) use ($maxDates): array {
@@ -251,7 +245,7 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         $firstDay = $this->findFirstOfLastDays($maxDates);
         $rows = [];
 
-        // Only the latest run per (day, url, kind) is counted - a check re-run several times the same day (manual click + cron, or repeated testing) must not inflate that day's counts, same MAX(id) rule as findLatestIdPerUrlAndKind() applied per day. Native SQL because DQL has no DATE()
+        // Only the latest run per (day, url, kind) counts so re-runs don't inflate a day; native SQL because DQL has no DATE()
         if (null !== $firstDay) {
             $table = $this->getClassMetadata()->getTableName();
             $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(

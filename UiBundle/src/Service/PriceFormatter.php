@@ -22,7 +22,7 @@ class PriceFormatter
         $formatter->setAttribute(\NumberFormatter::MIN_FRACTION_DIGITS, $decimals ?? 0);
         $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, $decimals ?? 2);
 
-        // The currency the locale itself names when it names one - a plain "fr" (no region, which is what a c975L site runs on) answers "XXX", the code for "no currency", and would print an "¤" placeholder. Euro is the fallback rather than a site-wide setting nobody would change; a calculator quoting anything else states it as a plain number with its own unit
+        // Locale currency, euro when a region-less "fr" answers "XXX"; other currencies are plain numbers with units
         $currency = $formatter->getTextAttribute(\NumberFormatter::CURRENCY_CODE);
 
         return $formatter->formatCurrency($value, in_array($currency, ['', 'XXX', false], true) ? 'EUR' : $currency);
@@ -34,7 +34,7 @@ class PriceFormatter
         return null === $field->getPriceAmount() || FormField::TYPE_CHOICE === $field->getType() ? $label : $this->withAmount($label, $field->getPriceAmount(), $locale);
     }
 
-    // An option of a priced choice followed by what it adds, its value times the field's price - "Site vitrine (1 490 €)" for a price of 1. The label alone when the field has no price, the option no number, or when it adds nothing: "Thème adapté (0 €)" reads as a mistake
+    // Priced choice label with value times price, label alone without price or when nothing is added, as "(0 €)" looks wrong
     public function optionLabel(FormField $field, string $label, string $value, string $locale): string
     {
         $amount = null === $field->getPriceAmount() || !is_numeric($value) ? 0.0 : (float) $value * $field->getPriceAmount();

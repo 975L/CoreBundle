@@ -131,7 +131,7 @@ class BlockFixtureProvider implements BlockFixtureProviderInterface
                     'class' => [],
                 ],
             ],
-            // Unlike most fixtures, this renders a real sub-request looking up a Form named "contact" in DB (see FormController::fragment()) - throws if it doesn't exist, acceptable here since the block showcase only ever runs on a site that has seeded its default pages with "c975l:site:pages:import-defaults", which creates that form
+            // Sub-request loads a Form named "contact" and throws if absent, fine as showcase sites seed it
             'form' => [
                 '' => [
                     'name' => 'contact',
@@ -149,7 +149,7 @@ class BlockFixtureProvider implements BlockFixtureProviderInterface
                     'class' => [],
                 ],
             ],
-            // Hardcoded coordinates, and no address to resolve: the showcase is seeded offline, and a fixture geocoding two places against Nominatim would make "c975l:ui:blocks:showcase" depend on a network it has no reason to need
+            // Hardcoded coordinates so the offline showcase never calls Nominatim
             'map' => [
                 '' => [
                     'title' => 'Nos adresses',
@@ -269,10 +269,10 @@ class BlockFixtureProvider implements BlockFixtureProviderInterface
                     'class' => [],
                 ],
             ],
-            // Its "src" is any URL rendered directly in an <iframe> (see Video/Iframe.html.twig) - not limited to a YouTube/Vimeo-style embed, so the same self-hosted placeholder as "video" works fine here too (browsers show their native player for a media file in an iframe)
+            // Iframe src may be any URL, so the self-hosted video placeholder works too
             'video_iframe' => [
                 '' => [
-                    // Not the declared video file directly - a raw video navigated to in an <iframe> plays with sound via the browser's own native player; "video_embed" wraps it in a muted <video>. Leading "/" for the same reason as 'video' above - see its comment. Empty when the app declares none, the preview then showing the block's own consent placeholder with nothing behind it.
+                    // Muted <video> wrapper since a raw video in an iframe plays with sound; empty when none declared
                     'src' => $this->videoEmbedSrc(),
                     'title' => 'Product demo',
                     'description' => 'A short walkthrough of the main features.',
@@ -293,7 +293,7 @@ class BlockFixtureProvider implements BlockFixtureProviderInterface
                     'statValue' => '00',
                     'statLabel' => 'le chiffre que ce hero met en avant',
                 ],
-                // A whole other look rather than one more media: an attached video fills the section by itself and drops everything the default variant lays out beside the text, so both are shown side by side in the gallery. The video is attached by BlockFixtureMediaAttacher, which reads this variant's name; "hasBackgroundImage" is left out on purpose, the video not needing it
+                // The video variant replaces the whole layout, so both show side by side; "hasBackgroundImage" isn't needed
                 'video' => [
                     'badge' => 'Exemple de badge · texte court',
                     'title' => 'Un titre de hero sur <em>une vidéo de fond.</em>',
@@ -418,7 +418,7 @@ class BlockFixtureProvider implements BlockFixtureProviderInterface
                     'linkLabel' => 'Tout voir',
                     'linkUrl' => 'https://example.com/realisations',
                 ],
-                // The pictures put forward for themselves rather than as projects a card announces - a set of covers, of posters or of playing cards. A whole other look, so both are shown side by side in the gallery, the same as the slider's two layouts
+                // Variant of covers or cards shown for themselves, listed beside the project layout
                 'Sans cadre' => [
                     'eyebrow' => 'Surtitre de la grille',
                     'title' => 'Le titre de la grille, images sans cadre.',

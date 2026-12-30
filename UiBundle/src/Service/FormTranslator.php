@@ -15,21 +15,7 @@ use c975L\UiBundle\Entity\FormField;
 use c975L\UiBundle\Entity\FormOutput;
 use c975L\UiBundle\Entity\Translation;
 
-/**
- * What a form says in another language: the words an admin typed in the form builder.
- *
- * A form is one form in every language - one definition, one set of fields, one row apiece - and its translations
- * live beside it rather than in a second form, exactly as a page's do (see SiteBundle's PageTranslator). Form::$name
- * being unique site-wide, a second row was never an option anyway: there is one "contact" form, not one per language.
- *
- * Only what a visitor reads is covered. A field's "name" is its programmatic key (the HTML input name, the key in the
- * notification email), an expression reads outputs by that same name, and both would break the day a language changed
- * one - so neither is translated. Choice options are left out for now, being pairs inside a JSON column rather than a
- * column of their own. The links under the submit button live in Form::$actionConfig: their labels are translated
- * under the form itself, one "links.<index>.label" apiece, their urls being localised where they render.
- *
- * A site declaring a single language never reads any of this: ContentTranslator short-circuits on isActive().
- */
+// Form translations of visitor-facing words only, not names, formulas or options; unused on single-language sites
 class FormTranslator
 {
     // The vocabulary these rows are named with, the way Block and Page name theirs
@@ -56,22 +42,14 @@ class FormTranslator
         return $this->contentTranslator?->isActive() ?? false;
     }
 
-    /**
-     * The languages a form may be translated into, besides the one it was written in.
-     *
-     * @return list<string>
-     */
+    // The languages a form may be translated into, besides the one it was written in.
+    /** @return list<string> */
     public function getTranslatableLocales(): array
     {
         return $this->contentTranslator?->getTranslatableLocales() ?? [];
     }
 
-    /**
-     * Reads ahead a whole form's translations, so rendering it costs two queries rather than one per row.
-     *
-     * Called by whatever is about to build the form (see FormSubmissionType): every getLabel() below then answers
-     * from the cache ContentTranslator already holds.
-     */
+    // Preloads a form's translations so rendering takes two queries, not one per row
     public function preload(Form $form, ?string $locale = null): void
     {
         $this->preloadFields($form->getFields(), $locale);
@@ -136,7 +114,7 @@ class FormTranslator
         }
     }
 
-    // A link's translations follow its words when the composing screen moves, rewrites or removes it, the label it was typed with being the msgid: Form::setLinks() renumbers what is left, and a translation pinned to its place would land on the next link
+    // Link translations follow their words as links are moved, edited or removed, not their position
     /** @param array<string, string> $before "links.<index>.label" => label, as linkLabels() read it before the submission */
     public function followMovedLinks(Form $form, array $before): void
     {
@@ -215,22 +193,15 @@ class FormTranslator
         return $this->translated($output, 'unit', $locale);
     }
 
-    /**
-     * Every language this row has been given, for the screen that writes them.
-     *
-     * @return array<string, array<string, string|null>> locale => field => value
-     */
+    // Every language this row has been given, for the screen that writes them
+    /** @return array<string, array<string, string|null>> locale => field => value */
     public function all(FormField | FormOutput $row): array
     {
         return null === $row->getId() || null === $this->contentTranslator ? [] : $this->contentTranslator->all($this->owner($row), $row->getId());
     }
 
-    /**
-     * What a language screen offers for each translatable text: what that language already says, or the source text
-     * between brackets where it says nothing yet.
-     *
-     * @return array<string, string|null> field => value
-     */
+    // Each translatable text as translated, else the source in brackets
+    /** @return array<string, string|null> field => value */
     public function promptValues(FormField | FormOutput $row, string $locale): array
     {
         $written = $this->all($row)[$locale] ?? [];
@@ -247,12 +218,8 @@ class FormTranslator
         return $values;
     }
 
-    /**
-     * Hands what a language screen wrote over to be stored on the flush that saves the form, a field left holding the
-     * bracketed source counting as nothing written (see ContentTranslator::stage).
-     *
-     * @param array<string, string|null> $values field => value
-     */
+    // Stages language screen input for flush, ignoring fields left as bracketed source
+    /** @param array<string, string|null> $values field => value */
     public function stage(FormField | FormOutput $row, string $locale, array $values): void
     {
         $id = $row->getId();
@@ -276,11 +243,8 @@ class FormTranslator
         }
     }
 
-    /**
-     * Writes a translation straight away rather than staging it - what a seeder does, having no form to wait for.
-     *
-     * @param array<string, string|null> $values field => value
-     */
+    // Writes a translation immediately, for seeders with no form to wait for
+    /** @param array<string, string|null> $values field => value */
     public function store(FormField | FormOutput $row, string $locale, array $values): void
     {
         $id = $row->getId();
@@ -349,11 +313,8 @@ class FormTranslator
         return $row instanceof FormField ? self::FIELD_FIELDS : self::OUTPUT_FIELDS;
     }
 
-    /**
-     * The text this row was written in, which a translation lays over.
-     *
-     * @return array<string, string|null>
-     */
+    // The text this row was written in, which a translation lays over.
+    /** @return array<string, string|null> */
     private function source(FormField | FormOutput $row): array
     {
         return $row instanceof FormField

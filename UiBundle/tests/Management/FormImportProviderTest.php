@@ -18,13 +18,7 @@ use c975L\UiBundle\Repository\FormRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 
-/**
- * What an exported form becomes on the site that imports it.
- *
- * Everything is matched by name - the form, its fields, its outputs - so a relabelled or reordered row travels
- * without being rebuilt. The one thing an export can never take away is a restricted field: its own bundle seeded
- * it and the application reads it by name, so an archive that predates it must not pull it out from under the site.
- */
+// Imported forms are matched by name (form, fields, outputs), and restricted fields are never removed since the app reads them by name
 class FormImportProviderTest extends TestCase
 {
     /** @var list<object> */

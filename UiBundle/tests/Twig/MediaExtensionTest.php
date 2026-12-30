@@ -21,7 +21,7 @@ use Twig\Extension\AttributeExtension;
 
 class MediaExtensionTest extends TestCase
 {
-    // Real in-memory tag-aware pool (not a stub): these tests care about how many times the repository is actually hit across cache hits/misses, which is easier to get right against a real pool than to stub faithfully
+    // A real in-memory tag-aware pool, not a stub, as these tests count repository hits across cache hits and misses
     private function createCache(): TagAwareCacheInterface
     {
         return new TagAwareAdapter(new ArrayAdapter());

@@ -18,7 +18,7 @@ use c975L\UiBundle\Registry\ReportTargetRegistry;
 use c975L\UiBundle\Repository\ReportSettingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Everything reports decide between being written and being read: a report taken in, and the level a kind of thing or one thing is set at - kept out of the controllers so the public form, the back office and the agents reach the same rules
+// Shared report rules for the public form, back office and agents
 class ReportService
 {
     // Days a report is kept, its treatment living in the site's inbox or ticketing and the row only there for the back office and the console reading it

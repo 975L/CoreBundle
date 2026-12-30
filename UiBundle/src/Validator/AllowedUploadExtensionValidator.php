@@ -17,7 +17,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-// Refuses at the door what UiMediaNamer would otherwise store as a harmless ".bin", so the editor is told rather than left with a file nobody can open. A name with no extension at all goes through: a phone's picker sends some, and UiMediaNamer names those from their content
+// Refuses at upload what UiMediaNamer would store as unopenable ".bin"; names without extension pass, being named from their content
 class AllowedUploadExtensionValidator extends ConstraintValidator
 {
     public function validate(mixed $value, Constraint $constraint): void

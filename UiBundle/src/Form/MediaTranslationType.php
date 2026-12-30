@@ -22,7 +22,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File as FileConstraint;
 
-// One media, said in one other language: a card's title and its text, a picture's caption, the alternative a screen reader announces, and a file of its own when the image carries words or the video speaks (see MediaTranslator::stageFile). Its link, its credits and its dimensions are not here, a single value being read for every language (see BlockType, which puts this on a language screen).
+// One media's translation: texts and optionally its own file; link, credits and dimensions are shared by languages
 class MediaTranslationType extends AbstractType
 {
     // What each of the three fields is called on the screen, the same words the media's own form uses for them (see MediaUploadType)
@@ -69,7 +69,7 @@ class MediaTranslationType extends AbstractType
             return;
         }
 
-        // A share image goes out as it is dropped, never through the conversion its own form gives it (see VichImageResizeListener): only the formats every network reads, and nothing heavy enough to be refused by one
+        // A share image is served as dropped, without VichImageResizeListener, so only network-readable, light formats
         $mimeTypes = $options['og_image'] ? self::OG_IMAGE_MIME_TYPES : $mimeTypes;
         $constraint = new FileConstraint(maxSize: $options['og_image'] ? '2M' : null, mimeTypes: $mimeTypes);
 
@@ -94,7 +94,7 @@ class MediaTranslationType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver
-            // The file this language already shows, if any: what the box taking it back is offered for. og_image is said by the caller, a Media read back from the database no longer knowing it is one (see Media::markAsOgImage())
+            // File this language already shows, for the removal box; og_image comes from the caller as a reloaded Media forgets it
             ->setDefaults(['data_class' => null, 'translated_file' => null, 'og_image' => false])
             ->setAllowedTypes('translated_file', ['null', 'string'])
             ->setAllowedTypes('og_image', 'bool')

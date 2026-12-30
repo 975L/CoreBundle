@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use Symfony\Component\Filesystem\Filesystem;
 
-// Keeps var/backup down to the last site-backup-retention-days days, so production never holds more than a rolling window of archives - and, just as importantly, never holds *nothing*: the archives used to be deleted from the server as soon as they were copied off it, leaving a gap where the only copy was the offsite one. Whoever copies them off is expected to keep a longer window than this one, otherwise the next copy just downloads again what it purged
+// Keeps only recent archives but never none, offsite copies keeping a longer window
 class BackupRetentionPurger
 {
     // var/backup/YYYY/YYYY-MM/YYYY-MM-DD - only the leaf is dated to the day, and it's the only level this class ever deletes
@@ -23,14 +23,13 @@ class BackupRetentionPurger
     ) {
     }
 
-    // Deletes the dated run folders older than $days, then reports what's left on disk for the dashboard to show
-    // @return array{deleted: int, freedBytes: int, runs: int, bytes: int, oldest: ?string}
+    // Deletes the dated run folders older than $days, then reports what's left on disk for the dashboard to show @return array{deleted: int, freedBytes: int, runs: int, bytes: int, oldest: ?string}
     public function purge(string $backupFolder, int $days): array
     {
         $deleted = 0;
         $freedBytes = 0;
 
-        // A zero or negative retention would wipe every archive on the very first run, including the one that has just been written - treated as "keep everything" instead, the setting being a plain config entry anyone can mistype
+        // Zero or negative retention keeps everything rather than wiping the just-written archive
         if ($days > 0) {
             $limit = new \DateTimeImmutable()->modify(sprintf('-%d days', $days))->format('Y-m-d');
 
@@ -50,8 +49,7 @@ class BackupRetentionPurger
         return array_merge(['deleted' => $deleted, 'freedBytes' => $freedBytes], $this->stats($backupFolder));
     }
 
-    // What remains on disk once the purge is done, so the dashboard can answer "how far back can I restore from the server itself?" without an SSH session
-    // @return array{runs: int, bytes: int, oldest: ?string}
+    // Remaining runs, bytes and oldest after purge, for the dashboard
     public function stats(string $backupFolder): array
     {
         $folders = $this->datedFolders($backupFolder);
@@ -69,8 +67,7 @@ class BackupRetentionPurger
         ];
     }
 
-    // The YYYY-MM-DD folders, found by their own name rather than by mtime: a folder re-created or touched by a restore would otherwise look recent, and nothing here must ever delete a folder outside that dated layout
-    // @return string[]
+    // YYYY-MM-DD folders by name, not mtime, never deleting outside this layout
     private function datedFolders(string $backupFolder): array
     {
         $folders = glob($backupFolder . '/*/*/*', GLOB_ONLYDIR) ?: [];

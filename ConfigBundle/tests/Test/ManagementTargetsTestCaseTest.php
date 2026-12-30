@@ -17,7 +17,7 @@ use c975L\ConfigBundle\Management\LinkableRouteProviderInterface;
 use c975L\ConfigBundle\Management\MenuProviderInterface;
 use c975L\ConfigBundle\Test\ManagementTargetsTestCase;
 
-// The case itself, run over entries no bundle here declares: a menu pointing at a plain #[AdminRoute] screen rather than at a CRUD controller (see MenuProviderInterface::getMenus()), and a linkable route standing for one row of a bundle's own data (see LinkableRouteProviderInterface). ConfigBundle's own ManagementTargetsTest only ever hands it CRUD menus and a plain route name, so nothing else would notice either shape stopping to resolve
+// Runs the case on plain #[AdminRoute] menus and one-row linkable routes, which ConfigBundle's tests never hand it
 class ManagementTargetsTestCaseTest extends ManagementTargetsTestCase
 {
     protected function managementProviders(): iterable
@@ -31,7 +31,7 @@ class ManagementTargetsTestCaseTest extends ManagementTargetsTestCase
                 // A plain controller naming the action to open instead
                 'guided-project' => ['controller' => GuidedProjectController::class, 'action' => 'steps', 'label' => 'label.guided_project', 'translation_domain' => 'config', 'icon' => 'fa fa-map'],
             ]),
-            // A key standing for a row rather than for a route: the case has to check the 'route' this entry names, its key being no route name at all, and to accept that key because it carries a literal in front of its id
+            // A key standing for a row is accepted because it carries a literal before its id, its 'route' being what is checked
             $this->createLinkableRouteProvider(['dashboard.7' => [
                 'label' => 'Paysages',
                 'translation_domain' => false,

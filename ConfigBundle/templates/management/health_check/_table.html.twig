@@ -13,7 +13,7 @@
             <input type="search" class="form-control health-check-filter"
                 placeholder="{{ 'label.health_check_filter_placeholder'|trans({}, 'config') }}"
                 data-health-check-table-target="filter" data-action="input->health-check-table#filterRows">
-            {# "unresolved" is not a stored status but the view this page opens on: warning + error, minus what an admin already declared dealt with. A dashboard whose every conforming row is listed is one nobody reads - the rows are still all there, one option away #}
+            {# "unresolved" is the default view, not stored: warning and error minus dismissed, with all rows one option away #}
             <select class="form-select health-check-select" data-health-check-table-target="status" data-action="change->health-check-table#filterRows">
                 <option value="unresolved" selected>{{ 'label.health_check_status_unresolved'|trans({}, 'config') }}</option>
                 <option value="">{{ 'label.health_check_status_all'|trans({}, 'config') }}</option>
@@ -50,7 +50,7 @@
                     data-acknowledged="{{ result.acknowledged ? '1' : '0' }}"
                     data-search-text="{{ (result.url ~ ' ' ~ result.label ~ ' ' ~ result.summary)|lower }}"
                 >
-                    {# The inner span (not the <td> itself) is what JS toggles (health-check-table.js#updateGrouping) when this row's url repeats the previous visible row's - keeps the <td> itself always present so the table's column alignment survives, and re-evaluated after every sort/filter since rowspan can't survive the table's client-side row reordering #}
+                    {# JS toggles the inner span, not the <td>, to hide repeated urls, keeping column alignment across sort and filter #}
                     <td>
                         <span data-health-check-table-target="label">
                             {# A site-wide row's url is often a mere key (eg. "https://site/#shipping-grid"), so its label leads to the back-office screen where it gets fixed when there is one #}
@@ -72,14 +72,14 @@
                         {% else %}
                             {{ result.summary }}
                         {% endif %}
-                        {# Per-result actionable advice (eg. SiteBundle's PageHealthCheckAdviceBuilder), shown directly below this row's own summary rather than as a separate block above the table. "kind|url" is HealthCheckAdviceBuilder::key()'s own format - this page lists one row per url *and* per kind, so kind alone had every url's row showing the last checked url's advice #}
+                        {# Per-result advice under its summary, keyed "kind|url" as kind alone showed the last checked url's advice on every row #}
                         {% set adviceKey = result.kind ~ '|' ~ result.url %}
                         {% if advice[adviceKey] is defined %}
                             <ul class="health-check-advice small mb-0 ps-3">
                                 {% for item in advice[adviceKey] %}
                                     <li>
                                         {{ item.text }}
-                                        {# An absolute url is the external tool's own report for this page (PageSpeed, the W3C validators...), opened in its own tab; a relative one points back into the back office at the very field/screen to fix (see PageHealthCheckAdviceBuilder::fieldFocusUrl()), which belongs in the current tab and reads as an edit link, like the offender lists below #}
+                                        {# Absolute urls are external tool reports in a new tab; relative ones point to the back-office field to fix, same tab #}
                                         {% if item.url %}
                                             {% if item.url starts with 'http' %}
                                                 <a href="{{ item.url }}" target="_blank" rel="noopener">{{ 'label.health_check_advice_link'|trans({}, 'config') }}</a>
@@ -87,7 +87,7 @@
                                                 <a href="{{ item.url }}" class="health-check-edit-link"><i class="fa fa-pencil"></i> {{ 'label.health_check_advice_fix_link'|trans({}, 'config') }}</a>
                                             {% endif %}
                                         {% endif %}
-                                        {# The individual offenders behind a "%count% of them" line (each image without alt text, each broken link...), listed straight away rather than behind a disclosure to click: what is worth reporting is worth reading without a click, and an admin came to this table precisely to see which ones they are. Each carries its own optional link - for SiteBundle, straight to the block holding it #}
+                                        {# Offenders listed directly, not behind a disclosure, each with an optional link, such as to its block in SiteBundle #}
                                         {% if item.items|default([]) is not empty %}
                                             <ul class="health-check-advice-items">
                                                 {% for detail in item.items %}
@@ -107,7 +107,7 @@
                             </ul>
                         {% endif %}
                     </td>
-                    {# Only where there is something to declare dealt with: an ok or unverifiable row is already out of the default view, and marking it would mean nothing. A button and a fetch rather than a form, this table also being rendered inside EasyAdmin's own edit form (see c975l/site-bundle's Page health check tab), where a nested <form> is invalid HTML #}
+                    {# Dismiss only warnings and errors; a button with fetch since this table also sits inside EasyAdmin's form, where nested <form> is invalid #}
                     <td class="health-check-actions">
                         {% if result.id and (result.acknowledged or result.status in ['warning', 'error']) %}
                             <twig:ea:Button type="button" variant="link" size="sm" class="health-check-acknowledge"
@@ -124,7 +124,7 @@
                     <td colspan="5">{{ ('label.no_health_check'|trans({}, 'config')) }}</td>
                 </tr>
             {% endfor %}
-            {# The default view hides every conforming row, so a healthy site would otherwise land on an empty table reading as a check that never ran. Shown by the controller when the current filter leaves nothing at all - never rendered when there is nothing recorded either, the loop's own else branch saying that already #}
+            {# Shown when the filter leaves nothing, so a healthy site's empty table does not read as a check never run #}
             {% if results is not empty %}
                 <tr data-health-check-table-target="empty" hidden>
                     <td colspan="5">{{ ('label.health_check_nothing_to_handle'|trans({}, 'config')) }}</td>

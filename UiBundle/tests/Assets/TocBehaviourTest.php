@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/toc.js followed down a page that actually scrolls, with a real IntersectionObserver watching a band across the upper third of the screen
-// There is nothing here to read but the scroll position: which entry lights up is decided by where the sections sit against the viewport, so a test that lays nothing out can only check that the words "IntersectionObserver" and "toc-link--current" still appear in the file
+// toc.js on a really scrolling page with real IntersectionObserver, since which entry lights up depends on layout
 #[Group('browser')]
 class TocBehaviourTest extends JsCase
 {

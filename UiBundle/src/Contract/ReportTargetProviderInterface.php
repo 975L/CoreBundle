@@ -14,7 +14,7 @@ use c975L\UiBundle\Model\ReportTarget;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
-// Implement to let visitors report a problem on the things your bundle shows (a page, a book, a film...): the bundle owning them names their kinds and resolves one of them, this bundle never depending on it. Picked up by autoconfiguration, nothing to declare
+// Implement to let visitors report problems on your bundle's things, naming kinds and resolving them; autoconfigured
 #[AutoconfigureTag(self::TAG)]
 interface ReportTargetProviderInterface
 {
@@ -24,10 +24,10 @@ interface ReportTargetProviderInterface
     /** @return array<string, TranslatableInterface> */
     public function getReportTypes(): array;
 
-    // Whether a kind is open to reports while no administrator has set it: true for what a site rarely gets wrong alone (a film's steps), false for what a public bundle's every site may not want (a book, a product), turned on from the Report settings screen
+    // Whether a kind accepts reports before an admin sets it: true for rarely wrong things, false for ones a site may not want
     public function isReportedByDefault(string $type): bool;
 
-    // The thing a report is about, read from this bundle's own data and never from what the visitor sent, or null for anything a visitor may not see (unknown, draft, trashed, a step out of range). Its url is an absolute one or a path from the site's root, which the report route makes absolute
+    // The reported thing from your own data, never visitor input, or null if not visible; url absolute or root path
     /**
      * @param string $key  the thing's id or slug, as the template placing the link gave it
      * @param int    $step 0 for the whole thing, else the 1-based number of one of its steps

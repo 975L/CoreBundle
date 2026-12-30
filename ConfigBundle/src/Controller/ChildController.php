@@ -31,7 +31,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The profiles of a parent's children under 15, from their account: created with a pseudo and a password the parent chooses, which the child signs in with on their own, the password changed, the profile deleted with what the site keeps of it; the consent the law asks of a parent below that age is this very gesture
+// Parent manages under-15 child profiles, creating them with a password being the consent the law requires
 #[IsGranted('ROLE_USER')]
 class ChildController extends AbstractController
 {

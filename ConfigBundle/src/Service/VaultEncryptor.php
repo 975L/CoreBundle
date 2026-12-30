@@ -69,7 +69,7 @@ class VaultEncryptor
         $raw = $this->rawPayload($encryptedValue);
         $key = $this->deriveKey();
 
-        // The current format is tried first, and that order is the whole safety of holding both under one marker: a legacy payload cannot satisfy GCM's tag (2^-128), where a current one read as CBC would come back as garbage the padding lets through once in 256 - the very hole this format closes
+        // Current format tried first: a legacy payload cannot pass GCM's tag, but a current one read as CBC gives garbage once in 256
         $plain = $this->decryptCurrent($raw, $key);
 
         if (false === $plain) {
@@ -77,7 +77,7 @@ class VaultEncryptor
         }
 
         if (false === $plain) {
-            // One failure, two causes worth telling apart: nothing read at all points at the key, where a legacy payload this very key did read and the UTF-8 guard below then rejected points at the value itself - a secret written from something other than text, which no key will ever bring back as one. Blaming the key there sends whoever reads the log looking in the wrong place
+            // Distinguishes a wrong key (nothing read) from a non-text value rejected by the UTF-8 guard, so logs don't blame the key wrongly
             if (false !== $this->decryptLegacyRaw($raw, $key)) {
                 throw new \RuntimeException('Decryption failed: this legacy value did not come back as text. Either the key is wrong, or the value was not text to begin with - re-encrypt it from its source with "c975l:config:encrypt-sensitive".');
             }
@@ -94,7 +94,7 @@ class VaultEncryptor
         return str_starts_with($value, self::MARKER);
     }
 
-    // Whether a stored value still carries the format this class no longer writes - what c975l:config:encrypt-sensitive converts, and what tells it apart from a row already done, so a deployment stops writing once a site is converted. False for anything this key cannot read at all, which is not this method's business to report on
+    // Whether a stored value still uses the old format, for c975l:config:encrypt-sensitive to convert only once; false if the key cannot read it
     public function isLegacyEncrypted(string $value): bool
     {
         if ('' === $value || !$this->isEncrypted($value) || !$this->isKeyDefined()) {
@@ -135,7 +135,7 @@ class VaultEncryptor
         );
     }
 
-    // CBC authenticates nothing, so a wrong key is only ever caught by the padding openssl checks on its way out - and random bytes satisfy that padding once in 256, handing back garbage rather than false. A config value is text, always, so anything that is not is that garbage - measured over 200000 wrong-key decryptions, 805 passed the padding and not one was valid UTF-8. preg_match('//u') rather than mb_check_encoding(), PCRE being always there where ext-mbstring is declared nowhere in composer.json; the current format needs none of this, its tag having already answered
+    // CBC is unauthenticated and a wrong key passes padding once in 256, so non-UTF-8 is rejected, using preg_match as mbstring isn't required
     private function decryptLegacy(string $raw, string $key): string | false
     {
         $plain = $this->decryptLegacyRaw($raw, $key);
@@ -147,7 +147,7 @@ class VaultEncryptor
         return $plain;
     }
 
-    // The same read with the text guard left off, which is what tells a key that read nothing from a value that came back as something other than text - see decrypt(). Nothing else may use it: what it returns is exactly what the guard above exists to refuse
+    // Same read without the text guard, only for decrypt() to tell a wrong key from a non-text value
     private function decryptLegacyRaw(string $raw, string $key): string | false
     {
         if (strlen($raw) <= self::LEGACY_IV_LENGTH) {

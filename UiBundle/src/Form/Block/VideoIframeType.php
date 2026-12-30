@@ -30,13 +30,12 @@ class VideoIframeType extends AbstractBlockType
                 'constraints' => [new Url(protocols: ['http', 'https'], relativeProtocol: true)],
                 'default_protocol' => 'https',
             ])
-            // Only rewrites the URL for a recognized YouTube host - see BlockVideoNoCookieListener, which performs the actual rewrite once on save, so the stored src (and the render template) never need to know about this checkbox
+            // Only recognized YouTube hosts are rewritten, once on save by BlockVideoNoCookieListener
             ->add('noCookie', CheckboxType::class, [
                 'label' => 'label.video_no_cookie',
                 'required' => false,
             ])
-            // A one-shot action rather than a stored preference (see VideoPosterImporter, which clears it once done): the still is copied to this site's own files, so the editor keeps the last word on it and a still that changed on the platform is re-imported by ticking the box again
-            // Always offered rather than only for a src already known to be a YouTube one: the box has to be tickable while the url is being pasted for the first time, and it is a no-op for any platform serving no guessable still
+            // One-shot import of a local poster (VideoPosterImporter clears it); tick again if it changed, no-op without one
             ->add('importPoster', CheckboxType::class, [
                 'label' => 'label.video_import_poster',
                 'help' => 'label.video_import_poster_help',

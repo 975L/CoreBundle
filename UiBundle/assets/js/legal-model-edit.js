@@ -7,9 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Gives each section of a rendered legal model its own "Edit" hover button, the way every other block already has one - pointing at that very section's card on the customization screen rather than at the top of a document holding dozens of them.
-//
-// Client-side on purpose: the document is cached per (block, locale) and served to every visitor alike (see BlockExtension), so no editor-only URL can ever be rendered into it. The block's own wrapper carries the single URL an editor gets (whichever bundle owns the block points a legal_model at its customization screen, see LegalModelEditUrl) and only exists for them - nothing happens at all for anybody else.
+// Adds a per-section "Edit" button to legal models client-side, as cached documents cannot hold editor urls
 export default class extends Controller {
     connect() {
         const wrapper = this.element.closest("[data-block-edit-url]");

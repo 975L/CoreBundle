@@ -15,7 +15,7 @@ use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\TwigFunction;
 
-// Only the four tinted variants carry a background, so a flash labelled anything else would print black ink on the dark page's own background - the layout maps the labels other bundles emit onto the nearest tinted one
+// Only four tinted flash variants have backgrounds, so other bundles' labels are mapped to the nearest, else black on dark
 class FlashVariantTest extends TestCase
 {
     // "error" is what ConfigShortcutController emits beside its own "danger", so both have to reach the same tint
@@ -46,11 +46,8 @@ class FlashVariantTest extends TestCase
         $this->assertStringNotContainsString('alert-primary', $rendered);
     }
 
-    /**
-     * The layout's own flashes block, rendered on its own - the surrounding layout pulls in the whole application (assets, nonces, config), which this behaviour doesn't depend on.
-     *
-     * @param array<string, list<string>> $flashes
-     */
+    // The layout's own flashes block, rendered on its own - the surrounding layout pulls in the whole application (assets, nonces, config), which this behaviour doesn't depend on.
+    /** @param array<string, list<string>> $flashes */
     private function renderFlashesBlock(array $flashes): string
     {
         $layout = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/layout.html.twig');

@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Model;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 
-// What became of an invitation someone entered by: the account and where it arrives (the home page when null), or no account at all, the application having turned it down towards $redirect, or the link having been used meanwhile
+// Outcome of an invitation: the account and its landing page (home when null), or no account, turned down to $redirect or link already used
 final readonly class InvitationResolution
 {
     public function __construct(

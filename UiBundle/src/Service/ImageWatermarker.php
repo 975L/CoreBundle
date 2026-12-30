@@ -22,17 +22,17 @@ use Imagine\Image\Palette\Color\ColorInterface;
 use Imagine\Image\Point;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-// Stamps a site-wide signature into a corner of an uploaded photo, picking between a dark and a light version of it on the luminance of that very corner (see VichWatermarkableInterface). Called by VichImageResizeListener once per upload to resolve the logo, then once per derivative to lay it down.
+// Stamps a light or dark watermark by corner luminance, the logo resolved once and laid per derivative
 class ImageWatermarker
 {
-    // Defaults ported from the shell script this replaces: a 330x210 signature laid 10px inside the corner of a 2400px-wide export, expressed here as proportions of the width so a thumbnail and a high resolution version carry the same logo at the same relative size
+    // Default watermark size and margin as proportions of width, so every derivative matches
     private const float DEFAULT_WIDTH = 13.75;
     private const float DEFAULT_MARGIN = 0.42;
 
     // Mid-grey on a 0-255 scale, the threshold that script split its two signatures on
     private const float LUMINANCE_THRESHOLD = 128.0;
 
-    // Points read per side when averaging a corner: 16x16 is 256 readings whatever the upload's size, where the script it comes from averaged every pixel of the region - the two only ever disagree on a corner already sitting on the threshold, which either signature reads equally poorly on
+    // Samples 16x16 points per corner, differing from a full average only near the threshold
     private const int LUMINANCE_SAMPLES = 16;
 
     // Rec. 709 luma coefficients, what ImageMagick's "-colorspace Gray" applies - the script measured its corners through it, and a corner has to fall on the same side of the threshold here as it did there
@@ -68,11 +68,11 @@ class ImageWatermarker
         $onLight = $this->logo(Media::ROLE_WATERMARK_ON_LIGHT);
         $onDark = $this->logo(Media::ROLE_WATERMARK_ON_DARK);
 
-        // A site that uploaded only one of the two gets it on every photo, readable or not: guessing a second signature from the first is not this service's call, and refusing to stamp anything would silently drop a watermark the admin did ask for
+        // With only one signature uploaded it goes on every photo, rather than guessing or dropping the watermark
         $logo = match (true) {
             null === $onLight => $onDark,
             null === $onDark => $onLight,
-            // Measured on the source rather than on each derivative, so the whole set carries one signature (see Watermark). Downscaling averages pixels, so the corner of a derivative holds the same average as the corner of the source it came from
+            // Luminance measured on the source so all derivatives carry the same signature
             default => $this->isDarkCorner($source, $position, $width, $margin, $this->ratio($onLight)) ? $onDark : $onLight,
         };
 
@@ -128,8 +128,7 @@ class ImageWatermarker
         return $this->averageLuminance($image, $origin, $sampleWidth, $sampleHeight) < self::LUMINANCE_THRESHOLD;
     }
 
-    // The mean luminance of a region on a 0-255 scale, read off a fixed grid of points spread across it.
-    // Sampled rather than measured exactly, and above all without copying anything: every Imagine operation that would hand back the region as an image of its own (copy, crop, resize) allocates a full truecolor buffer and flood-fills it (see Imagine's Gd\Image::createImage), which on a 24-megapixel upload costs more than the resizing this whole pipeline exists to do - all for a single number. A few hundred points settle which side of mid-grey a corner falls on just as well
+    // Mean corner luminance from a point grid, since Imagine copies or crops allocate costly buffers
     private function averageLuminance(ImageInterface $image, Point $origin, int $width, int $height): float
     {
         $columns = min(self::LUMINANCE_SAMPLES, $width);
@@ -200,7 +199,7 @@ class ImageWatermarker
         return $percentage > 0 || ($zeroAllowed && 0.0 === $percentage) ? $percentage : $default;
     }
 
-    // Kept for the whole request: a batch upload calls prepare() once per photo, and the two signatures it looks up are the same two files every time - fifty photos used to mean a hundred queries and a hundred image opens stamp() pastes a copy() of what it finds here rather than the instance itself, so nothing a photo does to its logo reaches the next one
+    // Cached per request to avoid repeated queries in batches; stamp() pastes a copy() so logos stay clean
     private function logo(string $role): ?ImageInterface
     {
         if (!array_key_exists($role, $this->logos)) {

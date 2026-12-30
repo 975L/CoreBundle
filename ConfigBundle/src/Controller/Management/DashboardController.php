@@ -56,7 +56,7 @@ class DashboardController extends AbstractDashboardController
     // Where the whole back office lives - read by everything that has to tell a management request from a front one (see LocaleListener, MaintenanceListener) rather than spelt again in each
     public const string ROUTE_PATH = '/management';
 
-    // The frontier the constant alone does not draw: a front route named "/management-de-projet" starts with it and is no part of the back office, and read as one it would answer in the back office's language and stay served while the site is down
+    // A front route like "/management-de-projet" must not be taken for the back office
     public static function isManagementPath(string $path): bool
     {
         return self::ROUTE_PATH === $path || str_starts_with($path, self::ROUTE_PATH . '/');
@@ -98,7 +98,7 @@ class DashboardController extends AbstractDashboardController
     #[\Override]
     public function index(): Response
     {
-        // The floor rather than one named bar: every block below either filters itself by role (menus, links, alerts, shortcuts, guided projects) or is only built for an admin (the essential actions), so what each user gets is the part of the back office that is theirs, not a 403 on the way in. Read BackOfficeAccessVoter for why a plain site-role-editor here would lock out an account holding only the admin one
+        // Minimum back office role since each block filters itself, see BackOfficeAccessVoter for why not editor
         $this->denyAccessUnlessGranted(BackOfficeAccessVoter::ACCESS);
 
         $isAdmin = $this->isGranted($this->configService->get('site-role-admin'));
@@ -133,18 +133,18 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         $dashboard = Dashboard::new()
-            // Fixed path: c975L\SiteBundle's SiteGraphicCrudController always saves the favicon there (see UiMediaNamer), shown only once it exists so a site not given one yet shows no broken image. The name escaped, EasyAdmin printing the title raw on every page - quotes left as they are, the logo's tooltip escaping the title a second time
+            // Favicon shown only once it exists, name escaped since EasyAdmin prints titles raw, quotes left as is
             ->setTitle((is_file($this->projectDir . '/public/favicon.ico') ? '<img src="/favicon.ico">' : '') . htmlspecialchars((string) $this->configService->get('site-name'), \ENT_NOQUOTES))
             ->setFaviconPath('/favicon.ico')
             ->setTranslationDomain('config')
             ->setTheme($this->theme())
         ;
 
-        // EasyAdmin's own language selector, which names each language in its own, and nothing at all below two declared locales - it only appends "?_locale=xx" and reads it back nowhere, so LocaleListener is what keeps the choice
+        // EasyAdmin's language selector, hidden below two locales, LocaleListener keeping the "?_locale=xx" choice
         return $this->siteLocales->isMultilingual() ? $dashboard->setLocales($this->siteLocales->all()) : $dashboard;
     }
 
-    // One look for every site's back office, in the site's own primary colour (its dark-mode one in dark mode) so that each is told apart at a glance - a dark colour EasyAdmin does not take is dropped alone, a light one gives way to EasyAdmin's teal (empty, with an alpha channel, or not in hex, rgb(), hsl() or oklch())
+    // Back office in the site's primary color to tell sites apart, unusable colors falling back to EasyAdmin teal
     private function theme(): Theme
     {
         $theme = Theme::new()
@@ -172,7 +172,7 @@ class DashboardController extends AbstractDashboardController
         }
     }
 
-    // The account's own page, where a site with an administrator alone changes its address and password too (see AccountController), then "View as" one entry per level below the account's own, and the way back while one is previewed (see RolePreview) - read off the user's real roles, isGranted() already answering for the previewed level
+    // Account page plus "View as" lower roles and a way back, read off real roles, not the previewed ones
     #[\Override]
     public function configureUserMenu(UserInterface $user): UserMenu
     {
@@ -193,16 +193,16 @@ class DashboardController extends AbstractDashboardController
         return [] === $items ? $userMenu : $userMenu->addMenuItems([MenuItem::section($this->translator->trans('label.role_preview', [], 'config')), ...$items]);
     }
 
-    // EasyAdmin renders every CRUD form with "{% form_theme form with ea.crud.formThemes only %}" (see vendor/easycorp/.../crud/edit.html.twig) - the "only" keyword means the app-wide twig.form_themes config is never consulted there, so bundle-contributed form themes (Trix editor, icon picker, "used in"...) have to be injected into the Crud config itself instead, here, the single place every CRUD controller's own configureCrud() inherits its default from (see FormThemeProviderInterface for the extension point bundles implement to reach this).
+    // Injects bundle form themes into Crud config, since EasyAdmin's "only" ignores app twig.form_themes
     #[\Override]
     public function configureCrud(): Crud
     {
         $crud = Crud::new()
-            // How many rows a list shows, an admin's own choice when they made one (see PaginatorPageSize) - EasyAdmin only knows a fixed size, set here for every CRUD at once, and the overridden paginator is where the sizes are offered
+            // Admin's chosen page size via the overridden paginator, EasyAdmin only knowing a fixed size
             ->setPaginatorPageSize($this->paginatorPageSize->resolve())
             // Row actions inline, where IconOnlyRowActionsExtension turns them into icons - a CRUD still free to ask for its dropdown back
             ->showEntityActionsInlined()
-            // A list with no order of its own pages through rows the database returns in any order, the same row showing on two pages or on none: the order rows were created in, which is the one lists show today, a CRUD's own setDefaultSort() replacing it
+            // Default creation order so unordered pagination does not repeat or lose rows, overridable by setDefaultSort()
             ->setDefaultSort(['id' => 'ASC'])
             ->overrideTemplate('crud/paginator', '@c975LUi/management/paginator.html.twig');
 
@@ -213,7 +213,7 @@ class DashboardController extends AbstractDashboardController
         return $crud;
     }
 
-    // Each bundle providing EasyAdmin/Stimulus controllers contributes its controllers-admin.js via BundleScriptAdminProviderInterface (c975L/UiBundle) - each one starts its own independent Stimulus app. Each entry also needs a matching 'entrypoint' => true line in the app's importmap.php.
+    // Each bundle's controllers-admin.js, its own Stimulus app, needing an 'entrypoint' => true importmap line
     #[\Override]
     public function configureAssets(): Assets
     {
@@ -229,7 +229,7 @@ class DashboardController extends AbstractDashboardController
             $assets->addCssFile($stylesheet);
         }
 
-        // The guided-project panel has to survive the page loads a project walks the user through, so its mount element goes on every admin page, not just the dashboard - EasyAdmin renders this on all of them (see its layout.html.twig), which spares an override of that layout
+        // Guided-project mount on every admin page so it survives reloads, without overriding the layout
         $assets->addHtmlContentToBody($this->guidedProjectMountBuilder->getHtml());
 
         // Same reason for what other bundles draw over every page (e.g. UiBundle's Donovan panel): a menu click reloads the page, and the overlay must come back with it
@@ -245,8 +245,7 @@ class DashboardController extends AbstractDashboardController
         return $assets;
     }
 
-    // In dev, keeps each bundle's stylesheet separate for instant reload on every CSS edit; in prod, links to the single file compiled by StylesheetCacheWarmer (c975L/UiBundle) instead. That file is written outside any asset-manifest build step, so asset() has no way to know a later warmup changed it - and it sits under the build directory (/bundles/build/ by default), which the sites' .htaccess serves "immutable" for a year, so an admin's browser would otherwise keep the stylesheet it first loaded whatever ships afterwards. Its own mtime is appended as a cache-busting query param instead, exactly as UiBundle's StylesheetExtension does for the front-office site.css. Falls back to the per-bundle list when that compiled file doesn't exist yet (the first request after a deploy, before cache:warmup has run) rather than linking a 404 and losing every back-office style at once
-    // @return string[]
+    // One stylesheet per bundle in dev; in prod the compiled file, versioned by its mtime as it is served "immutable", or the list when not built yet
     private function managementStylesheets(): array
     {
         $compiledPath = $this->buildDir . '/admin.css';
@@ -258,7 +257,7 @@ class DashboardController extends AbstractDashboardController
         return array_map($this->addCacheBustingParam(...), $this->stylesheetManagementRegistry->all());
     }
 
-    // Same reasoning for the per-bundle files: assets:install copies them into public/ at a path that never changes either, and the sites serve text/css with a one-year expiry, so a back-office CSS fix stays invisible until a hard reload. An absolute URL (a CDN stylesheet) has no local file and is returned untouched
+    // Back-office CSS keeps a fixed path with a one-year expiry, hiding fixes until reload, absolute URLs left untouched
     private function addCacheBustingParam(string $stylesheet): string
     {
         $mtime = @filemtime($this->projectDir . '/public/' . $stylesheet);

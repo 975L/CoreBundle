@@ -198,6 +198,25 @@ class BackupCommandTest extends TestCase
         $this->assertStringNotContainsString($this->projectDir, $this->runAndCaptureReport());
     }
 
+    // A folder an earlier version left open to the server's other accounts is closed by the next run
+    public function testTheBackupFolderIsClosedToOtherAccounts(): void
+    {
+        mkdir($this->projectDir . '/var/backup', 0755, true);
+
+        $this->runAndCaptureReport();
+
+        $this->assertSame(0700, fileperms($this->projectDir . '/var/backup') & 0777);
+    }
+
+    // A credential the option file refuses ends in the error report, the files being saved all the same
+    public function testARefusedCredentialIsReportedAndTheFilesStillSaved(): void
+    {
+        $report = $this->runAndCaptureReport(['site-backup-db-password' => "wrong\nplugin-dir=/tmp"]);
+
+        $this->assertStringContainsString('control character', $report);
+        $this->assertStringContainsString('Files backup for', $report);
+    }
+
     // An install declaring nothing to archive must not be told its backup failed over it
     public function testNoDeclaredFileIsReportedAndNotAnError(): void
     {
@@ -268,7 +287,7 @@ class BackupCommandTest extends TestCase
         $this->assertSame('stale', $this->recorded['offsite']['status']);
     }
 
-    // The mirror fails in its own command, on its own night, and used to record that failure where nothing read it: the archives push refreshes the timestamp the status is computed from every six hours, so a mirror broken for a month sat under a row saying "offsite ok"
+    // The mirror fails on its own night and used to go unread, so a broken one showed "offsite ok" from the archives push
     public function testAFailedMirrorIsCarriedOntoTheRow(): void
     {
         new OffsiteState()->recordSuccess($this->projectDir, ['what' => 'archives']);
@@ -334,7 +353,7 @@ class BackupCommandTest extends TestCase
         $this->assertStringContainsString('Retention (15 days): 1 run(s) deleted', $report);
     }
 
-    // A "0" typed in the back-office means "keep every archive", and used to be read as an unset entry - ie. purged at 15 days, the very opposite, BackupRetentionPurger's own guard never getting a zero to act on
+    // A "0" means keep every archive; it used to read as unset and purge at 15 days
     public function testARetentionOfZeroKeepsEveryRun(): void
     {
         $old = sprintf('%s/var/backup/2020/2020-01/2020-01-01', $this->projectDir);

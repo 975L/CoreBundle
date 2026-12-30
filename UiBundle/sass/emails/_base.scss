@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* EMAIL BASE */
 *,
 *::before,
@@ -5,7 +11,7 @@
     box-sizing: border-box;
 }
 
-// Deliberately NOT var(--background)/var(--frame-background) like the page does: those hold the site's own page background, which the admin's theme resolves into the message right before it is inlined, and the whole email then arrived painted in the site's color. A message is read inside a client's own reading pane, against its own chrome - it keeps the plain white a mail is expected to have, and a bundle or site wanting otherwise restates the rule in the stylesheet it sources afterwards (see SiteBundle's emails/fullLayout.html.twig)
+// Emails keep plain white, not the site's page background, which the admin theme would otherwise paint in the message
 body {
     max-width: var(--body-max-width);
     margin: 0 auto;

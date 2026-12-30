@@ -23,12 +23,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // The reviews a demo site is browsed for, and the three states the moderation screen exists to tell apart
 class UiDemoFixtureProviderTest extends TestCase
 {
-    /**
-     * A site declaring no font by default, which is every site until it drops one in: the reviews are then the whole
-     * dataset, exactly as they were before a font could be part of it.
-     *
-     * @return list<Review>
-     */
+    // A site declaring no font by default, which is every site until it drops one in: the reviews are then the whole dataset, exactly as they were before a font could be part of it.
+    /** @return list<Review> */
     private function fixtures(?string $font = null, string $projectDir = ''): array
     {
         $translator = $this->createStub(TranslatorInterface::class);

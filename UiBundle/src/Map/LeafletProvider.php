@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Map;
 use c975L\UiBundle\Contract\MapProviderInterface;
 use Symfony\Component\Asset\Packages;
 
-// Leaflet over OpenStreetMap's tiles: no key, no cookie - the visitor's IP is all that reaches the tile server, which is why it needs no consent. The library is served by this bundle (public/js/leaflet.js, see config/vendor-assets.json), so a site opens its policy to the tile server alone
+// Leaflet with OpenStreetMap tiles: no key or cookie, so no consent; library served by this bundle
 class LeafletProvider implements MapProviderInterface
 {
     public function __construct(

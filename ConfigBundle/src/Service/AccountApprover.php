@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Registrations approved one by one, when "site-registration-approval" is on: the account is kept closed once its address is confirmed, the administrator is written to with a button letting it in, and the member is told once it is
+// With "site-registration-approval" on, a confirmed account stays closed until the administrator, emailed a button, lets it in
 class AccountApprover
 {
     // The admin-editable EmailTemplates these emails are composed of, seeded by UserFormSeeder
@@ -80,7 +80,7 @@ class AccountApprover
         return true === $this->approval($user)?->isPending();
     }
 
-    // The administrator written to, once, with the name and address of whoever asks and a button letting them in: sent when the address is confirmed, so that a stranger's address typed in the form never reaches them
+    // The administrator is mailed once, after address confirmation, so a stranger's address typed in the form never reaches them
     public function notifyAdministrator(UserInterface $user): bool
     {
         $approval = $this->approval($user);
@@ -106,7 +106,7 @@ class AccountApprover
         return $sent;
     }
 
-    // The account let in: opened once its address is confirmed, its member told, the apps told by UserApprovedEvent, and welcomed by UserCreatedEvent when it becomes usable here rather than at its confirmation. False when it was not waiting
+    // Lets in a waiting account, notifying its member, apps (UserApprovedEvent) and welcoming it (UserCreatedEvent); false if not waiting
     public function approve(UserInterface $user): bool
     {
         $approval = $this->approval($user);

@@ -14,8 +14,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// How many of a card fit one row, picked from three fixed steps rather than typed as a width: six compact, three by default, two big. Each step is a --card-width-* token (see sass/_tokens.scss), computed off the measure the page declares, so a site framing its content tighter keeps its row whole - which a stored length could never do. What is stored is a count, not a measurement
-// Separate from BlockClassChoiceType, which holds the fixed pixel widths: that one answers "how wide is this block", this one "how many of it to the row", and the row is what makes the answer right. The two were one field until the widths were told apart from the classes
+// Cards per row (6, 3 or 2) via --card-width-* tokens, a count not a width, unlike BlockClassChoiceType
 class BlockCardSizeChoiceType extends AbstractType
 {
     public const CHOICES = [
@@ -35,7 +34,7 @@ class BlockCardSizeChoiceType extends AbstractType
             'label' => 'label.card_size',
             'help' => 'label.card_size_help',
             'choices' => self::CHOICES,
-            // Empty is the placeholder and not a choice of its own, same as the radius and shadow fields: the default row of three is what every card stored before this field existed holds, and it must go on holding it
+            // Empty is the placeholder, meaning the default row of three that older cards must keep
             'placeholder' => 'label.card_size_default',
             'required' => false,
             'translation_domain' => 'ui',

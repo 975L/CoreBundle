@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Uploads a zip export produced by a bundle's own "export selection" action (see eg. SiteBundle's PageCrudController::exportSelection) and routes it to whichever ImportProvider declares support for its "kind" - restricted to ROLE_SUPER_ADMIN (not the configurable site-role-admin used by the export side, see PageCrudController::configureActions()) since it writes arbitrary content straight into this environment's database, in any environment including prod
+// Imports a zip export via the matching ImportProvider, ROLE_SUPER_ADMIN only since it writes even on prod
 class ContentImportController extends AbstractController
 {
     // Real files, no base64 bloat (see ContentExporter) - still generous since a selection can bundle several images/fonts
@@ -115,7 +115,7 @@ class ContentImportController extends AbstractController
         return $this->redirectToRoute(self::IMPORT_ROUTE);
     }
 
-    // A "sync all" export bundles several kinds in one payload (see ContentExporter::exportMultiple/SyncAllExporter) - a kind unsupported by this environment (eg. a bundle not installed yet) is flagged but doesn't abort the others
+    // A "sync all" kind unsupported here is flagged without aborting the others
     private function handleMultiImport(array $exports, string $extractDir): Response
     {
         $summaries = [];
@@ -156,7 +156,7 @@ class ContentImportController extends AbstractController
         }
     }
 
-    // Opens the uploaded file as a zip and extracts it into a fresh temp directory, rejecting any entry whose name would resolve outside of it ("zip slip") - returns null on anything invalid (not a zip, empty, unsafe entry name) rather than throwing, so the caller can show a normal flash message
+    // Extracts the uploaded zip into a fresh temp directory, returning null on anything invalid or any entry escaping it ("zip slip")
     private function extractZip(UploadedFile $file): ?string
     {
         $zip = new \ZipArchive();
@@ -165,7 +165,7 @@ class ContentImportController extends AbstractController
         }
 
         $extractDir = sys_get_temp_dir() . '/content_import_' . bin2hex(random_bytes(8));
-        mkdir($extractDir, 0777, true);
+        mkdir($extractDir, 0700, true);
 
         for ($i = 0; $i < $zip->numFiles; ++$i) {
             $name = $zip->getNameIndex($i);

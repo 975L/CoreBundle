@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Controller\OAuthLoginController;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
-// Clears the flag of a session opened through a provider on every login, so a form login in the same session gets its password change back. OAuthLoginController sets it again right after its own login, which dispatches this event first
+// Clears the provider-session flag on every login, OAuthLoginController setting it again after its own
 class OAuthLoginFlagSubscriber
 {
     #[AsEventListener(event: LoginSuccessEvent::class)]

@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A card's size is a count to the row: each "card--<step>" class does nothing but point the card at its own --card-width-* token (see CardMeasureTest for what those tokens compute), and the flip card reads the very same ones - a row mixing the two kinds holds together only if a flip card sized "big" is as wide as a card sized "big".
+// Each "card--<step>" only points at its --card-width-* token, shared with flip cards so both "big" sizes match (see CardMeasureTest)
 class CardSizeTest extends TestCase
 {
     // Each step, and the token both kinds measure it off
@@ -50,7 +50,7 @@ class CardSizeTest extends TestCase
         }
     }
 
-    // The title follows the width on the plain card: 19px reads large across 190px and small across 570px, and on a big card the two titles are what the visitor compares. The flip card's is left alone, drawn from --flip-card-title-size
+    // Plain card title size follows the width, 19px being large at 190px and small at 570px; flip card titles keep --flip-card-title-size
     #[DataProvider('stylesheetProvider')]
     public function testTheCardTitleStepsWithItsWidth(string $file): void
     {

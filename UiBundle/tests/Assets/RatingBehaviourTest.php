@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/rating.js clicked, with the vote route answered by the scenario itself and a real localStorage underneath
-// The widget holds three things at once - what this browser voted, what everyone else did, and whether a request is in flight - and the ways they come apart are all silent: a second click sent while the first is still out breaks on the unique index the voter is held by, and a rate-limited visitor is told "could not be recorded" and clicks the same icon forever
+// rating.js with scripted vote route and real localStorage, covering double clicks in flight hitting the unique index and rate-limit retries
 #[Group('browser')]
 class RatingBehaviourTest extends JsCase
 {

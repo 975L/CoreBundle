@@ -15,7 +15,7 @@ use c975L\UiBundle\Contract\AgeVerificationProviderInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\HttpFoundation\Request;
 
-// go.cam (double anonymity, Arcom framework), its iframe protocol recoded rather than its SDK vendored, the hosted one shipping with no licence: a request is encrypted with the partner's cipher key and signed with its hmac key, and so is the result coming back - never the "isPayloadValid" go.cam's own script answers in the browser, nor its postback, which carries no signature. Keys from the "Standard implementation" page of the go.cam partner area
+// go.cam age check (double anonymity), its iframe protocol recoded: requests and results are encrypted and signed, never trusting the browser's answer
 class GoCamProvider implements AgeVerificationProviderInterface
 {
     private const string FRAME_URL = 'https://go.cam/%s/token/iframeCheck?p=%s&d=%s';

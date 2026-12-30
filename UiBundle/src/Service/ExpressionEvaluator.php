@@ -16,10 +16,10 @@ use c975L\UiBundle\Entity\FormOutput;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Evaluates a calculator Form's FormOutput expressions, in their own order, each one seeing the Form's numeric fields plus the outputs already computed before it - the one place a formula an admin typed is ever turned into a number, PHP-side and PHP-side only, so a later JS evaluator would have this grammar to match and not the other way round
+// Evaluates calculator outputs in order, in PHP only, so a later JS evaluator must match this grammar
 class ExpressionEvaluator
 {
-    // Everything the grammar admits, and nothing else: digits, a decimal point, identifiers, the five arithmetic operators, parentheses and the argument comma. Checked before the parser, which would happily accept string literals, "a.b" property access or "matches" - all pointless in a calculator, and all things a JS parser would then have to implement too
+    // Whitelist grammar checked before parsing, excluding strings, property access and "matches"
     private const string ALLOWED_CHARACTERS = '/^[0-9A-Za-z_\s+\-*\/%(),.]*$/';
 
     public function __construct(
@@ -47,9 +47,8 @@ class ExpressionEvaluator
         return $names;
     }
 
+    // Checked at save time, never at render time - an admin gets the error on the screen where the formula was typed.
     /**
-     * Checked at save time, never at render time - an admin gets the error on the screen where the formula was typed.
-     *
      * @param list<string> $variableNames
      *
      * @return string|null the translated reason it can't be evaluated, or null when it can
@@ -61,7 +60,7 @@ class ExpressionEvaluator
             return $this->translator->trans('text.expression_empty', [], 'ui');
         }
 
-        // A French keyboard writes 1,15 - which the parser reads as two arguments, and which no error message would otherwise explain. Only flagged with no space after it, "min(1, 2)" being a legitimate two-argument call
+        // Flags a decimal comma like 1,15, read as two arguments, only when no space follows
         if (preg_match('/\d,\d/', $expression)) {
             return $this->translator->trans('text.expression_decimal_comma', [], 'ui');
         }
@@ -75,7 +74,7 @@ class ExpressionEvaluator
             return $parenthesis;
         }
 
-        // Checked before the parser, which finds the same mistake and reports it in a language this bundle does not choose: the admin gets the name they mistyped, and the closest one that exists, in the language they are working in
+        // Checks names before parsing, to name the typo and the closest match in the admin's language
         if (null !== $variable = $this->unknownVariable($expression, $variableNames)) {
             return $variable;
         }
@@ -83,7 +82,7 @@ class ExpressionEvaluator
         try {
             $this->expressionLanguage->lint($expression, $variableNames);
         } catch (SyntaxError $e) {
-            // Whatever the three checks above did not catch - an operator in the wrong place, a function called with too few arguments. Led in the admin's own language, the parser's own wording kept behind it rather than dropped: it names the position, which nothing here can
+            // Other parse errors, led in the admin's language with the parser's wording kept for its position
             return $this->translator->trans('text.expression_not_understood', ['%error%' => $e->getMessage()], 'ui');
         }
 
@@ -110,7 +109,7 @@ class ExpressionEvaluator
     /** @param list<string> $variableNames */
     private function unknownVariable(string $expression, array $variableNames): ?string
     {
-        // A name followed by "(" is a function call and not a variable - the possessive quantifier is what stops "round(" from matching as the variable "roun", the parser's own six names being its business anyway
+        // A name before "(" is a function call, the possessive quantifier preventing a partial match like "roun"
         preg_match_all('/[A-Za-z_][A-Za-z0-9_]*+(?!\s*\()/', $expression, $matches);
 
         foreach ($matches[0] as $name) {
@@ -128,11 +127,8 @@ class ExpressionEvaluator
         return null;
     }
 
-    /**
-     * The name the admin most likely meant, or null when none is close enough to be worth naming.
-     *
-     * @param list<string> $variableNames
-     */
+    // The name the admin most likely meant, or null when none is close enough to be worth naming.
+    /** @param list<string> $variableNames */
     private function closestName(string $name, array $variableNames): ?string
     {
         // A third of the name's own length, so a long variable tolerates the handful of characters a short one must not: "budget_e85" suggested for "budget_e58", nothing suggested for "toto"
@@ -150,9 +146,8 @@ class ExpressionEvaluator
         return $closest;
     }
 
+    // Runs the whole calculator once.
     /**
-     * Runs the whole calculator once.
-     *
      * @param array<string, mixed> $inputs raw submitted values keyed by FormField::getName()
      *
      * @return array<string, array{value: float|null, formatted: string|null}> keyed by FormOutput::getName()
@@ -173,7 +168,7 @@ class ExpressionEvaluator
         $results = [];
         foreach ($form->getOutputs() as $output) {
             $value = $this->evaluate($output, $variables);
-            // An output that failed is still declared, so the ones after it fail on an unknown variable rather than on a missing key - and 0.0 keeps a chained division from turning one broken formula into a cascade of them
+            // A failed output is declared as 0.0 so later ones don't cascade into errors
             $variables[$output->getVariableName()] = $value ?? 0.0;
 
             $results[(string) $output->getName()] = [
@@ -185,7 +180,7 @@ class ExpressionEvaluator
         return $results;
     }
 
-    // A single formula. Anything it throws is the visitor's problem, not a 500: a slider left at zero makes a division by zero, an admin's half-typed formula a SyntaxError, and both simply mean "no result yet"
+    // One formula; any error, such as division by zero or a half-typed formula, means no result, not a 500
     private function evaluate(FormOutput $output, array $variables): ?float
     {
         try {
@@ -197,7 +192,7 @@ class ExpressionEvaluator
         return is_numeric($value) && is_finite((float) $value) ? (float) $value : null;
     }
 
-    // The field's own value, its default when the visitor hasn't touched it, then the value the control itself shows when neither is set - a calculator always has a number to work with, and one that matches what is on screen: a range with no default sits at the middle of its span and a choice on its first option, so falling straight back to 0 printed a result contradicting the controls until the first keystroke, and forever without JavaScript
+    // Value, then default, then what the control shows, so results match the screen even without JavaScript
     private function numeric(FormField $field, mixed $submitted): float
     {
         // A ticked box arrives as true from a POST and as "1" from the calculator's GET, an unticked one as false or "0" - only an absent one falls back to its default
@@ -214,7 +209,7 @@ class ExpressionEvaluator
         return 0.0;
     }
 
-    // What the browser displays for a field left untouched: the middle of a range's span (its own default when min/max aren't set), and the first option of a choice, which carries no placeholder (see FormSubmissionType)
+    // Browser default for untouched fields: middle of a range, first option of a choice
     private function initial(FormField $field): mixed
     {
         return match ($field->getType()) {
@@ -239,8 +234,7 @@ class ExpressionEvaluator
             }
         }
 
-        // Set off by a non-breaking space, as the percent above is and as the currency formatter is before its own symbol: an admin types "t", never " t", the field carrying it being trimmed on the way in
-        // Translated like the label beside it: a unit is a word ("nights", "people"), not always a symbol
+        // Non-breaking space before the unit, translated like the label since units are often words
         $unit = trim((string) $this->formTranslator->getUnit($output));
 
         return ($formatted ?: (string) $value) . ('' === $unit ? '' : "\u{00A0}" . $unit);

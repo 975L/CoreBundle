@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Sends the visitor's question to AiSearchController and writes what comes back. The answer is written with textContent only: it is a model's text, and nothing it says is ever read as markup. The cards are the one html taken as such, rendered by the site's own templates from its own rows (see AiSearchCardProviderInterface)
+// Sends the question to AiSearchController; model text is written via textContent only, cards being site-rendered html
 export default class extends Controller {
     static targets = ["question", "submit", "busy", "result", "answer", "cards", "sourcesBlock", "sources"];
 

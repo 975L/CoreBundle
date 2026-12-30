@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The identifier is a cross-bundle contract: SiteBundle's PageCrudController and GalleryBundle's GalleryCategoryCrudController write it as a plain data-controller string, and neither end drifts loudly - the repository has no browser to run the controller in
+// The identifier is a cross-bundle contract used as a plain data-controller string by SiteBundle and GalleryBundle CRUD controllers
 class TitleConfirmControllerRegistrationTest extends TestCase
 {
     private const string CONTROLLER_JS = 'assets/js/title-confirm.js';

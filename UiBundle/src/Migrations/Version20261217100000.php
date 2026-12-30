@@ -14,7 +14,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
 
-// FormField::$price moves from euros held in a float to cents held in an int: a generated diff would only change the type and turn 400 € into 4 €. Registered by c975LUiBundle::prependExtension(), played by each site's doctrine:migrations:migrate before its diff. Writes nothing where there is nothing to convert (no table yet, or already in cents), and the swap is one statement, so a run cut short is replayed from the untouched euros
+// Migrates FormField::$price from float euros to int cents, as a generated diff would turn 400 € into 4 €; replayable
 final class Version20261217100000 extends AbstractMigration
 {
     public const string TABLE = 'site_form_field';

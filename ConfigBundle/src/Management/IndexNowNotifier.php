@@ -15,10 +15,10 @@ use c975L\ConfigBundle\Service\IndexNowClient;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 
-// Tells IndexNow which urls are new, changed or gone since the last accepted submission, so Bing and the other engines taking part recrawl them within minutes instead of at their next pass on the sitemap. Fed by the urls SitemapWriter just declared rather than by a listener in every bundle owning pages: whatever reaches a sitemap is announced, with nothing asked of the providers. A change is read off the "lastmod" a provider declares, the snapshot of the previous run being kept in var/
+// Sends IndexNow the urls new, changed or gone since last accepted submission, from SitemapWriter and lastmod
 class IndexNowNotifier
 {
-    // Served at the root, so its scope covers every url of the site. A fixed name rather than "<key>.txt", declared to IndexNow through keyLocation, so the .gitignore rule and the removal stay a plain path (see ScaffoldInstaller)
+    // Fixed name at the root declared via keyLocation, so .gitignore and removal stay a plain path
     public const string KEY_FILE = 'indexnow-key.txt';
 
     // 32 hex chars, within the 8-128 the protocol accepts
@@ -48,7 +48,7 @@ class IndexNowNotifier
         $this->filesystem = new Filesystem();
     }
 
-    // Submits what changed among $declaredUrls (loc => declared lastmod, see SitemapWriter::getDeclaredUrls()) and returns how many urls went, or null when IndexNow doesn't apply to this site. Throws when IndexNow refuses or can't be reached, the snapshot being left as it was so the same urls go again on the next run
+    // Submits changes and returns the count, null if not applicable, throwing to resend next run on failure
     public function notify(array $declaredUrls): ?int
     {
         // Only production speaks for the site: a dev copy shares its site-url, and would announce pages that don't exist online
@@ -93,7 +93,7 @@ class IndexNowNotifier
         return count($urls);
     }
 
-    // New urls, urls whose lastmod moved, and urls gone from the sitemaps - IndexNow wants those too, the engines then finding the 404 or 410 sooner. A url declaring no lastmod only counts when it is new: SitemapWriter dates it from the day it runs, and comparing that would resubmit it every night
+    // New, moved-lastmod and removed urls, urls without lastmod counting only when new to avoid nightly resubmits
     private function changedUrls(array $current, array $previous): array
     {
         $changed = array_keys(array_filter(

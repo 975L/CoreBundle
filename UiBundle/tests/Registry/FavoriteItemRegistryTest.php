@@ -58,6 +58,17 @@ class FavoriteItemRegistryTest extends TestCase
         $this->assertSame(3, $resolved[0]['ownerId']);
     }
 
+    // Only a kind somebody resolves can say an id is not to be shown
+    public function testAnIdWithNothingToShowIsRefusedUnlessNobodyResolvesItsKind(): void
+    {
+        $registry = new FavoriteItemRegistry();
+        $registry->addProvider($this->provider('book', [3 => 'Trois']));
+
+        $this->assertFalse($registry->refuses('book', 3));
+        $this->assertTrue($registry->refuses('book', 99));
+        $this->assertFalse($registry->refuses('strip', 99));
+    }
+
     // Fails loudly rather than letting one provider silently win and the other become unreachable
     public function testTwoProvidersOnTheSameKindAreRefused(): void
     {

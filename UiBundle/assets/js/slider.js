@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { createNoncedStyleElement } from "./nonced-style-element.js";
 
-// --slider-freeflow-vw is a page-wide value (drives every freeflow slider's full-bleed breakout width, not just this instance's own), so it's kept in one shared <style> element for the whole page's lifetime instead of a per-controller one - unlike the per-slider height rule below, which is created and torn down with its own instance's connect()/disconnect().
+// --slider-freeflow-vw is page-wide (full-bleed width of every freeflow slider), so it lives in one shared <style> for the page's lifetime
 let sharedFreeflowStyleEl = null;
 
 // What the controls say when they were drawn without the translated labels of Slider/_controls.html.twig
@@ -127,7 +127,7 @@ export default class extends Controller {
         }
     }
 
-    // Touch gestures: swipe left/right to navigate, press-and-hold to pause. A plain tap (released quickly, without moving) falls through to the existing "click on slide" listener set up in initializeSlider(), which advances to the next slide.
+    // Touch: swipe left or right to navigate, press-and-hold to pause; a plain tap falls through to the initializeSlider() click listener
     setupTouchGestures(sliderId) {
         // Freeflow scrolls its own list rather than swapping slides, so it drives that scroll itself
         if (this.isFreeflow) {
@@ -193,7 +193,7 @@ export default class extends Controller {
 
                 if (isSwipe) {
                     e.preventDefault();
-                    // A touchend is no longer cancelable once the browser has begun its own gesture, so preventDefault() alone doesn't always suppress the compatibility click that follows - it would advance a second slide on top of the swipe's own
+                    // touchend is not cancelable once a browser gesture began, so the following compatibility click could advance a second slide
                     this.swipedAt = Date.now();
                     const deltaX = e.changedTouches[0].clientX - startX;
                     if (deltaX < 0) {
@@ -216,7 +216,7 @@ export default class extends Controller {
         });
     }
 
-    // Freeflow gestures: the browser's own fling would carry several slides past the one asked for and its dots would never follow, so the horizontal drag is taken over here - the list is scrolled by hand while the finger moves, then snapped to exactly one slide either way. Vertical panning is left to the browser (touch-action: pan-y).
+    // Freeflow horizontal drags are handled by hand then snapped to one slide, the native fling overshooting; vertical pan stays native
     setupFreeflowGestures(sliderId) {
         const list = document.querySelector(`#${sliderId} .slider-list`);
         if (!list) {
@@ -294,7 +294,7 @@ export default class extends Controller {
         list.addEventListener("touchend", endGesture, { passive: true });
         list.addEventListener("touchcancel", endGesture, { passive: true });
 
-        // Any other way of scrolling the list - trackpad, mouse wheel, a dragged scrollbar, the finger above - still has to move the dots along. Throttled to one frame, and only acted on when the centered slide actually changed.
+        // Other scrolling (trackpad, wheel, scrollbar, finger) also moves the dots, throttled to one frame and only when the centered slide changes
         let scrollFrame = null;
         list.addEventListener("scroll", () => {
             if (scrollFrame) {
@@ -311,7 +311,7 @@ export default class extends Controller {
         }, { passive: true });
     }
 
-    // Index (1-based) of the slide whose center is nearest the list's own center - or whose left edge is nearest the list's, for slides aligned on their start - what "the current slide" means once the list is scrolled by hand
+    // 1-based index of the current slide: center nearest the list's center, or left edge nearest the list's for start-aligned slides
     centeredSlideIndex(list, slides) {
         const startAligned = slides.length > 0 && this.isStartAligned(slides[0]);
         const anchor = list.getBoundingClientRect().left + (startAligned ? 0 : list.clientWidth / 2);
@@ -409,7 +409,7 @@ export default class extends Controller {
             this.displaySlide(sliderId, ++this.slideIndex, "next");
         });
 
-        // Click on slide to go next, unless the click is on a link (title/text/image linking to slide.url, or the zoom), inside the zoom's dialog (the click that closes it bubbles up to the slide) or on a video's native controls (play/pause/volume/seek)
+        // Click a slide to go next, except on a link, inside the zoom's dialog (its closing click bubbles up) or on native video controls
         const slides = document.querySelectorAll(`#${sliderId} .slider-item`);
         slides.forEach((slide) => {
             slide.addEventListener("click", (e) => {
@@ -440,7 +440,7 @@ export default class extends Controller {
             return;
         }
 
-        // Freeflow slides stay in normal flow (natural height) - only the --slider-freeflow-vw custom property (drives the full-bleed breakout width; computed via clientWidth rather than raw vw units so a desktop scrollbar's own width can't create a horizontal scroll) needs refreshing when the viewport resizes; re-scrolling the current slide into place keeps it aligned after the row's item widths (clamp(), viewport-based) change.
+        // On resize only --slider-freeflow-vw (from clientWidth, avoiding scrollbar overflow) needs refresh, then the current slide is re-aligned
         if (this.isFreeflow) {
             const updateFreeflow = () => {
                 sharedFreeflowStyleEl ??= createNoncedStyleElement();
@@ -456,7 +456,7 @@ export default class extends Controller {
             return;
         }
 
-        // A fixed ratio (CSS aspect-ratio, via a "slider-ratio-*" class) already sizes the slider. This JS height fallback is only needed in free/natural ratio mode, where slides are absolutely positioned and stacked, so the container can't size itself from content alone.
+        // JS height fallback only for free ratio mode, where stacked absolute slides cannot size the container; "slider-ratio-*" already does
         const hasFixedRatio = Array.from(slider.classList).some((c) => c.startsWith("slider-ratio-"));
         if (hasFixedRatio) {
             return;
@@ -466,7 +466,7 @@ export default class extends Controller {
             .map((slide) => slide.querySelector("img, video"))
             .filter((el) => el !== null);
 
-        // Sets the slider height to the tallest media scaled to the slider's width, using the width/height HTML attributes (Media entity dimensions, images only) which are known synchronously - no waiting on load events, which used to grow the slider after the fact and shift bottom-anchored text/credits down. Videos never have stored dimensions (see MediaUploadType), so their natural size is only known once "loadedmetadata" fires below. "slider-sized" then lets every slide - including smaller media - fill that height and get cropped via object-fit: cover.
+        // Sizes to the tallest media from its width/height attributes, avoiding load-time shifts; videos count once "loadedmetadata" fires
         const applyMaxHeight = () => {
             const width = slider.clientWidth;
             const maxHeight = mediaEls.reduce((max, el) => {
@@ -510,7 +510,7 @@ export default class extends Controller {
     // Display slide with ARIA support
     displaySlide(sliderId, number, direction = "next", announceChange = true) {
         if (this.isFreeflow) {
-            // A row showing several slides at once stops scrolling before its last ones reach the edge: going on from there would spend a turn per slide still in view, the row standing still, so it starts over instead
+            // A multi-slide row stops scrolling before its last slides reach the edge, so it starts over rather than spend turns standing still
             if ("next" === direction && this.isScrolledToEnd(sliderId)) {
                 number = 1;
             }
@@ -528,7 +528,7 @@ export default class extends Controller {
         // Calculate correct index
         const index = this.calculateIndex(number, slides.length);
 
-        // Current slide read from the tracked index, not from the first one still classed active: the outgoing slide only loses that class 500ms later, so a second swipe landing mid-animation used to pick the slide before last and leave the one in between displayed for good, dots pointing elsewhere
+        // Current slide comes from the tracked index, as the outgoing one stays classed active 500ms and a fast second swipe picked wrongly
         const currentSlide = slides[this.slideIndex - 1];
         const newSlide = slides[index - 1];
 
@@ -605,7 +605,7 @@ export default class extends Controller {
         }, 500);
     }
 
-    // Freeflow layout: every slide stays visible side by side (no display none/block toggling), .slider-list scrolls natively (overflow-x: auto + scroll-snap, see _slider.scss) - this just drives that scroll and updates dots/video state, like the default slider's displaySlide
+    // Freeflow layout keeps all slides visible and scrolls .slider-list natively (see _slider.scss); this drives it and updates dots and video
     displaySlideFreeflow(sliderId, number, announceChange = true) {
         const list = document.querySelector(`#${sliderId} .slider-list`);
         const slides = document.querySelectorAll(`#${sliderId} .slider-item`);
@@ -617,7 +617,7 @@ export default class extends Controller {
         const index = this.calculateIndex(number, slides.length);
         const newSlide = slides[index - 1];
 
-        // Centers the slide in the list, matching scroll-snap-align: center on .slider-item - or brings it to the list's left edge when the slides are aligned on their start, a row showing several at once - and scrolls that list alone. Deliberately not newSlide.scrollIntoView(): its "block" axis climbs ancestor scrollers, including the page itself, and yanks the page back to the slider whenever autoplay changes the slide while the user has scrolled away from it.
+        // Centers the slide (or aligns left) by scrolling the list only, since scrollIntoView() would also yank the page back during autoplay
         if (list) {
             const listRect = list.getBoundingClientRect();
             const slideRect = newSlide.getBoundingClientRect();
@@ -630,7 +630,7 @@ export default class extends Controller {
         this.syncFreeflowState(sliderId, index, slides, announceChange);
     }
 
-    // Everything a freeflow slide change carries apart from the scroll itself - split out so a scroll driven by the user (swipe, wheel, trackpad) updates the same state without being scrolled back on top of it
+    // State carried by a freeflow slide change besides the scroll, so user scrolls update it without being scrolled back
     syncFreeflowState(sliderId, index, slides, announceChange = true) {
         const dots = document.querySelectorAll(`#${sliderId} .slider-dot`);
         const currentSlide = slides[this.slideIndex - 1];

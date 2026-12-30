@@ -64,7 +64,7 @@ class UserManagementVoterTest extends TestCase
         );
     }
 
-    // No role_hierarchy is shipped, so ROLE_SUPER_ADMIN doesn't imply the "site-role-admin" role on its own - an account holding only the highest role must still get through, or it's locked out of the very screen that could grant it the missing one
+    // Without role_hierarchy, a ROLE_SUPER_ADMIN-only account must still pass, or it is locked out of the granting screen
     public function testASuperAdminWithoutTheAdminRoleIsStillGranted(): void
     {
         $this->assertSame(

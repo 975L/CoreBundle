@@ -12,8 +12,7 @@ namespace c975L\ConfigBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/onboarding-tour.js walked from end to end, over a sidebar the scenario draws itself
-// Almost nothing this controller builds is in the page it is mounted on: the overlay and the panel are appended to <body>, the link it points at belongs to EasyAdmin, and the keys it answers are listened for on the document. A file read as text says none of that - what it leaves behind on the body, and what goes on answering the arrow keys once the tour is closed, are only visible to something that ran it
+// Walks onboarding-tour.js end to end, as its body overlay and document key listeners only show when run, including after closing
 #[Group('browser')]
 class OnboardingTourBehaviourTest extends JsCase
 {

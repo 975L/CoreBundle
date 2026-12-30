@@ -20,7 +20,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Backfills the medias uploaded before VichImageResizeListener started recording their size. Only ever fills a row that has none, so a value an admin typed by hand (see MediaUploadType) survives - re-run it as often as needed
+// Backfills sizes of medias uploaded before VichImageResizeListener, filling only empty rows so manual values survive
 #[AsCommand(name: 'c975l:ui:media-dimensions', description: 'Fills the width/height of Media rows that have none, read from the file itself')]
 class MediaDimensionsCommand extends Command
 {

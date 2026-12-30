@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// Where this browser keeps whose list it is holding, and what is in it. localStorage rather than a cookie, and its own store rather than the rating one: the token has no business travelling in a header on every request, a Set-Cookie would be answered on pages that are cached and shared between visitors, and a visitor clearing one of the two features must not lose the other
+// Favorite list owner and contents in its own localStorage, not a cookie, so no token in headers or Set-Cookie on cached pages
 const STORE = "c975l-favorite";
 
 // A browser refusing storage (private mode, site data blocked) reads as an empty list rather than taking the page down with it

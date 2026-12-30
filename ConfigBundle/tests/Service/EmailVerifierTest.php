@@ -68,7 +68,7 @@ class EmailVerifierTest extends TestCase
         return new SignUpTargetPath($requestStack, $this->createStub(Security::class));
     }
 
-    // The body comes from the admin-editable "account_validation" EmailTemplate, already wrapped in whichever email layout is registered - so it goes out as pre-rendered html, never as a Twig path this bundle would have to own
+    // The body comes pre-rendered from the "account_validation" EmailTemplate and layout, so no Twig path is owned here
     public function testSendEmailConfirmationSignsRendersTheTemplateAndSendsThroughEmailService(): void
     {
         $user = new UserStub('user@example.test')->withId(42);
@@ -132,7 +132,7 @@ class EmailVerifierTest extends TestCase
         $this->assertFalse($emailVerifier->sendEmailConfirmation('app_verify_email', $user, 'Confirm your email', 'user@example.test'));
     }
 
-    // The registration form never says whether an address is already taken, so anyone may post a stranger's and have this email sent to them. The form's rate limiter counts the caller, and a block of IPv6 addresses opens as many buckets as it holds: the mailbox itself is what has to be capped
+    // Anyone can post a stranger's address to registration and IPv6 evades the caller limit, so the mailbox is capped
     public function testTheSameAddressIsNotWrittenToTwiceWithinTheCooldown(): void
     {
         $emailService = $this->createMock(EmailService::class);
@@ -224,7 +224,7 @@ class EmailVerifierTest extends TestCase
         );
     }
 
-    // validateEmailConfirmationFromRequest() is only documented via @method on the interface (it lives on the final VerifyEmailHelper class), so PHPUnit's mock generator can't stub it from the interface alone. A hand-written stub can.
+    // validateEmailConfirmationFromRequest() is only @method on the interface, so it needs a hand-written stub
     private function createValidatingHelper(Request $request, UserStub $user): VerifyEmailHelperInterface
     {
         return new class ($request, $user) implements VerifyEmailHelperInterface {

@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Mounted automatically on <body> by controllers-admin.js — no layout override needed. EasyAdmin's "Add" button appends new block rows at the bottom of the collection, often far below the fold, leaving the user to scroll down and hunt for the row they just created. This brings it into view and opens its kind selector right away instead.
+// Mounted on <body>; scrolls a new EasyAdmin block row into view and opens its kind selector
 export default class extends Controller {
     connect() {
         this.boundOnItemAdded = this.onItemAdded.bind(this);

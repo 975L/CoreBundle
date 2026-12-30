@@ -19,7 +19,7 @@ use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\Range;
 
-// The defects the audit of 11/11/2026 found in bundle after bundle, each made a failing test: extend this in one class of the bundle's tests/ giving its src/ directory and namespace (see the README, "CodeRulesTestCase"). No kernel and no database, the code is read by reflection and by its tokens; shipped in src/ like ManagementTargetsTestCase, so a bundle can autoload it, and excluded from the service scan
+// Turns recurring audit findings into failing tests: extend it in a bundle's tests/ with its src/ directory and namespace (see the README)
 abstract class CodeRulesTestCase extends TestCase
 {
     public const string STRING_LENGTH = 'string_length';
@@ -153,7 +153,7 @@ abstract class CodeRulesTestCase extends TestCase
         $this->assertRule(self::PRE_FLUSH, $found, 'Each of these classes listens to preFlush');
     }
 
-    // "data" or attr "value" replaces the saved value on every edit: the default goes on the entity or in a PRE_SET_DATA listener. A type declaring "data_class" => null, or inheriting it as UiBundle's block forms do, builds fresh data, with no saved value to replace
+    // "data" or attr "value" override saved values, so defaults go on the entity or PRE_SET_DATA, except data_class null types which have none
     public function testNoMappedFormFieldOverridesItsValue(): void
     {
         $found = [];

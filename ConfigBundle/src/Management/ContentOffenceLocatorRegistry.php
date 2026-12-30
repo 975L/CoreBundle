@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// The ContentOffenceLocatorInterface implementations contributed across the installed bundles, asked in turn for whichever recognizes a given source. Empty on a site whose bundles trace nothing back (a shop, a catalogue): ContentQualityAnalyzer then reports every offence without a link, which is exactly what a declared url with no admin screen behind it already got
+// Bundle locators asked in turn, offences left unlinked when none recognizes the source
 class ContentOffenceLocatorRegistry
 {
     /**

@@ -15,10 +15,10 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Exception\ExceptionInterface as RoutingExceptionInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// The url of a route in the language the page around it is being read in, for the one thing an InternalLinkLocalizer cannot reach - a link a template generates rather than one an editor stored: a sort link, a filter and a "see the basket" button all say path('shop_index'), and on "/en/shop" every one of them used to send the visitor straight back into the writing language. The rule is the one a menu item already followed, held here so a template, a menu and a stored link all read a link the same way
+// Url of a route in the page's reading language, for links generated in templates that would otherwise send "/en/shop" back to the writing language
 class LocalizedUrlGenerator
 {
-    // What a bundle names the second of the pair, the bare route keeping the name it always had. Public: a controller answering both urls has to tell one from the other (see LocalizedRouteNegotiator::bareRoute)
+    // Name of the second route of the pair, public so a controller can tell them apart (see LocalizedRouteNegotiator::bareRoute)
     public const string LOCALIZED_SUFFIX = '_localized';
 
     public function __construct(
@@ -28,7 +28,7 @@ class LocalizedUrlGenerator
     ) {
     }
 
-    // The route's own url, or its localised twin's when there is one and the language being read answers for it: "$locales" names the languages the target really answers in, for a twin that exists but 404s where a row is not translated yet, and left null the twin is taken whenever it exists. "$locale" overrides the language being read, "$referenceType" gives an email its absolute url
+    // The route or its localised twin; $locales limits to languages the target answers, $locale overrides, $referenceType allows absolute urls
     /**
      * @param array<string, mixed> $parameters
      * @param list<string>|null    $locales
@@ -48,7 +48,7 @@ class LocalizedUrlGenerator
         }
     }
 
-    // The screen being read, offered in each language the site declares - what a language menu is made of, empty for a screen answering in one language alone, and not for a screen whose content is translated row by row, only the bundle owning that knowing what it really says. Each url is the bare one carrying "?_locale=xx" rather than the localised url itself: that query is what LocaleListener reads to keep the choice for the rest of the visit, the negotiator moving the visitor on to "/xx/..." from there
+    // Language menu urls for the current screen, as bare urls with "?_locale=xx" so LocaleListener keeps the choice; empty if one language or per row
     /** @return array<string, string> locale => url */
     public function screenLanguages(): array
     {
@@ -64,7 +64,7 @@ class LocalizedUrlGenerator
         $parameters = (array) $request->attributes->get('_route_params');
         unset($parameters['_locale']);
 
-        // Probed with a language the twin really accepts: its "_locale" requirement holds the languages the site declares beside the one it is written in, and the writing language is refused there (see c975LConfigBundle::declareLocalesPattern)
+        // Probed with a locale the twin accepts, as its requirement refuses the writing language (see c975LConfigBundle::declareLocalesPattern)
         $spoken = array_values(array_filter($this->siteLocales->all(), fn (string $locale): bool => $locale !== $this->siteLocales->getDefaultLocale()));
         if ([] === $spoken) {
             return [];
@@ -86,7 +86,7 @@ class LocalizedUrlGenerator
         return $languages;
     }
 
-    // The route being read in another language, when its path says that language - "/{_locale}/preview/{short}", or one of the paths of a route Symfony declares per language, generated from its canonical name. Null when the route cannot say it: a "_locale" left in the query is only a default, and following it would answer the same page in the same language again
+    // The route in another language when its path says so, else null, as a "_locale" in the query would answer the same language again
     /** @param array<string, mixed> $query */
     public function sameRouteIn(Request $request, string $locale, array $query = []): ?string
     {
@@ -109,7 +109,7 @@ class LocalizedUrlGenerator
         return isset($leftOver['_locale']) ? null : $url;
     }
 
-    // A route with no twin whose own path says its language, offered in each language it accepts, a language its requirement refuses being left out rather than failing the whole menu - and nothing at all when every language gives the same url. The menu's form sends "?_locale=xx" to the first of them, which LocaleListener moves on to the language asked
+    // Twinless route with a localised path, offered per accepted language, none if urls are identical; the menu sends "?_locale=xx" to the first
     /** @return array<string, string> locale => url */
     private function selfLocalizedLanguages(Request $request): array
     {
@@ -124,7 +124,7 @@ class LocalizedUrlGenerator
         return \count(array_unique($languages)) > 1 ? $languages : [];
     }
 
-    // The language being read, when it is one the site declares besides the one it was written in. The one asked, else the route attribute rather than getLocale(), which a controller switches back for the duration of the render, else the language a bare url negotiated (see negotiatedLocale())
+    // The non-writing language being read: the asked one, else the route attribute (not getLocale()), else the negotiated one
     private function readingLocale(?string $asked): ?string
     {
         $request = $this->requestStack->getCurrentRequest();
@@ -133,7 +133,7 @@ class LocalizedUrlGenerator
         return \is_string($locale) && '' !== $locale && $locale !== $this->siteLocales->getDefaultLocale() ? $locale : null;
     }
 
-    // getLocale() of a bare url whose localised twin answers in that language: one that redirects or stays has it put back to the writing language (see LocalizedRouteNegotiator::redirectToAskedLanguage), so only a bare url answering in the language it negotiated - a JSON feed - reaches the probe
+    // getLocale() of a bare url answering in a negotiated language, like a JSON feed; redirected or staying ones are reset to the writing language
     private function negotiatedLocale(Request $request): ?string
     {
         $locale = $request->getLocale();

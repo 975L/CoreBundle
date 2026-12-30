@@ -22,7 +22,7 @@ use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// The media library on the site's MCP endpoint, for an account that edits it on the back office (see MediaCrudController): listed, read with where each media is used, its alt text and caption written, uploading, replacing and deleting a file of the library left to a human (a block's own files going through BlockTools), the other screens' tools joined from their own classes
+// MCP media library: read and write alt text and caption; uploads and deletion stay human
 class UiMcpProvider implements McpToolProviderInterface
 {
     // Medias a list gives by default
@@ -113,7 +113,7 @@ class UiMcpProvider implements McpToolProviderInterface
         ];
     }
 
-    // A media's alt text or caption changed, only those given, an empty one clearing it, each refused by the entity's own constraints before any is written - a site graphic refused, as the library leaves it to its own screen
+    // Updates only the given alt or caption (empty clears), all validated before writing; site graphics are refused
     /**
      * @param int     $media   id of the media
      * @param ?string $alt     new alt text, empty to clear it

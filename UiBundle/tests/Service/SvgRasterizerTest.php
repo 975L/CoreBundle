@@ -82,7 +82,7 @@ class SvgRasterizerTest extends TestCase
         $this->assertSame(600, getimagesize($path)[0]);
     }
 
-    // Regression: the size is read off the root tag alone. Matching the first width= anywhere in the markup picked up a child shape's own width instead, which both sized the rendering on that shape and hid the "declares no size at all" case ImageMagick refuses to read
+    // Regression: size is read from the root tag only; a child's width once set the size and hid the "declares no size" case
     public function testRasterizeInPlaceIgnoresTheWidthOfAChildElement(): void
     {
         $this->skipWithoutImagick();
@@ -93,7 +93,7 @@ class SvgRasterizerTest extends TestCase
         $this->assertSame(IMAGETYPE_PNG, getimagesize($path)[2]);
     }
 
-    // Regression: `stroke-width` sits on the root tag of about every icon-set SVG and matched the width lookup, sizing the whole rendering on a line thickness. The density then computed lands far beyond ImageMagick's resource limits, which refuses the document outright and has a perfectly valid SVG turned down at validation
+    // Regression: root `stroke-width` matched as width, giving a huge density that exceeds ImageMagick limits and rejects valid SVGs
     public function testRasterizeInPlaceIgnoresAStrokeWidthOnTheRootTag(): void
     {
         $this->skipWithoutImagick();

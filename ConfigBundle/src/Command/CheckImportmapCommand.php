@@ -66,7 +66,7 @@ class CheckImportmapCommand extends Command
                 continue;
             }
 
-            // An entry already there but pointing where AssetMapper can't serve from, the provider having moved with its bundle - which is what merging ConfigBundle and UiBundle into c975l/core-bundle did to every path under vendor/. The registry resolves the declaring bundle's real directory, so it is the authority here; the guard on isServable keeps a deliberate override in place as long as it still resolves
+            // An entry pointing where AssetMapper cannot serve is repointed to its bundle's real directory; an override that still resolves is kept
             $current = $entries->get($importName);
             if ($current->path !== $data['path'] && !$this->isServable($current->path)) {
                 $entries->add($entry);
@@ -98,7 +98,7 @@ class CheckImportmapCommand extends Command
         return Command::SUCCESS;
     }
 
-    // Reports a local entry AssetMapper can't serve and that no provider claims, so nothing above could repair it. AssetMapper only raises it when a page actually renders that entrypoint - a 500 on the front end for what is a one-line fix in importmap.php. Remote packages are skipped: their path lives under assets/vendor/ and is restored by "importmap:install", not by this command
+    // Reports unservable local importmap entries no provider claims, which would 500, skipping remote packages
     private function warnOnDeadPaths(ImportMapEntries $entries, SymfonyStyle $io): void
     {
         $known = $this->importmapRegistry->all();
@@ -120,14 +120,14 @@ class CheckImportmapCommand extends Command
         }
     }
 
-    // Whether AssetMapper can actually serve that path, which "the file is there" doesn't answer: a file outside the mapped paths exists all the same and still brings the page down. That is a working copy's normal state, a c975L bundle symlinked into vendor/ for development resolving to its own repository - an entry written then keeps pointing there once Composer puts the real package back, and the file it names is still on disk. Includes the is_file check (see AssetMapperRepository), and resolves symlinks on both sides, so the same entry passes while the symlink is up and is repaired the moment it goes
+    // Checks AssetMapper can serve the path, files outside mapped paths breaking pages, resolving symlinks both sides
     private function isServable(string $path): bool
     {
-        // The reader is the authority on what an importmap "path" means: relative to importmap.php's own directory when it starts with a ".", already a filesystem path otherwise. Spelled out here by hand, an absolute path lost its leading slash and was looked for under the project root, so an override pointing at a file really there was reported missing and repointed
+        // The importmap reader resolves the paths, as doing it by hand reported existing absolute overrides as missing
         return null !== $this->assetMapperRepository->findLogicalPath($this->configReader->convertPathToFilesystemPath($path));
     }
 
-    // A c975L bundle's own JS may import a third-party package by bare specifier (e.g. ConfigBundle's controllers-admin.js importing "@symfony/ux-chartjs" for the health check chart). That entry is normally written by the package's own Flex recipe, which doesn't always run - and when it's missing the browser can't resolve the specifier, so the whole module fails and every Stimulus controller it registers is lost, back-office drag-and-drop included. Never an entrypoint: these are imported by another module, not loaded on their own
+    // Adds importmap entries for bare imports in c975L bundle JS that a missing Flex recipe would break
     private function addMissingBareSpecifiers(ImportMapEntries $entries, SymfonyStyle $io): array
     {
         $added = [];

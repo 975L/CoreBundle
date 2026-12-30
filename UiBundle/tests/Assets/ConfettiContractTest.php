@@ -13,9 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// The vendored canvas-confetti actually run, through the one call assets/js/confetti.js makes on it
-// What it does for a visitor asking for less animation is not checked here: the library reads that preference once, as it loads, and the page this suite shares loads it once for the whole run - so a stub set afterwards changes nothing. That guarantee is this bundle's own anyway, and ConfettiBehaviourTest holds it: the controller downloads nothing at all in that case
-// VendorAssetsTest reads the shipped file for the names this bundle calls, which passes on any file carrying the new version number, working or not. This runs it: a bump that renamed an option, or dropped the global a classic script is loaded for, gets caught here and nowhere else
+// Runs the vendored canvas-confetti through the controller's one call to catch a version bump renaming options; reduced motion is ConfettiBehaviourTest's
 #[Group('browser')]
 class ConfettiContractTest extends JsCase
 {

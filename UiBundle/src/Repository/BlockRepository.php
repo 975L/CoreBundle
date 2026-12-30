@@ -24,17 +24,14 @@ class BlockRepository extends ServiceEntityRepository
         parent::__construct($registry, Block::class);
     }
 
-    // First block of a given kind, wherever it lives (attached to a page or not) - used by consumers that render a single well-known block outside the page-content flow (e.g. SiteBundle's footer "social links"), without needing a dedicated singleton entity/table for it
+    // First block of a kind wherever it lives, for single blocks outside page content, such as footer social links
     public function findOneByKind(string $kind): ?Block
     {
         return $this->findOneBy(['kind' => $kind]);
     }
 
-    /**
-     * Every block of a given kind, whatever entity owns them - what a screen listing one kind site-wide works on (see LegalModelController), no owner needed and therefore no dependency on the bundle providing one.
-     *
-     * @return Block[]
-     */
+    // Every block of a kind across all owners, for site-wide screens like LegalModelController
+    /** @return Block[] */
     public function findByKind(string $kind): array
     {
         return $this->findBy(['kind' => $kind], ['id' => 'ASC']);
@@ -64,7 +61,7 @@ class BlockRepository extends ServiceEntityRepository
         $this->preloadSlots($blocks);
     }
 
-    // Initializes the nested blocks of a whole tree, and their medias, in one query per level of depth - what every owner of blocks (a Page, a Menu) calls right after reading them. A container's slots are a lazy collection, so a render walking the tree (the templates themselves, BlockCacheTagResolver, MenuExtension) reads one query per block otherwise, the leaves included: a collection nobody joined is queried to be found empty. Joining one level in the owner's own query only moves the problem one step down, a slot's slots being lazy in their turn
+    // Loads nested blocks and media one query per depth level, avoiding a query per lazy slot or leaf
     /** @param iterable<Block> $blocks */
     public function preloadSlots(iterable $blocks): void
     {
@@ -73,7 +70,7 @@ class BlockRepository extends ServiceEntityRepository
             $ids[] = $block->getId();
         }
 
-        // Ends on the level that has no slots at all, its own collections having just been initialized empty by the query that looked for them. Blocks already visited are dropped on the way, so a row somehow made its own ancestor loops nowhere
+        // Stops at a level with no slots and skips visited blocks, so a self-ancestor row can't loop
         $visited = [];
         while ([] !== $ids) {
             $ids = array_values(array_diff(array_unique($ids), $visited));

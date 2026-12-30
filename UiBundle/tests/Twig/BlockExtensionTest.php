@@ -86,7 +86,7 @@ class BlockExtensionTest extends TestCase
         $this->assertFalse($saved, 'A vetoed block would otherwise be stored under its own key and served to everyone afterwards.');
     }
 
-    // The html the block renders is offered to the localizers - a link of its own and one inside a rich text alike - so a kind naming its link "target" rather than "url" is covered without saying so anywhere
+    // Block html is offered to localizers, both its own links and rich text ones, whatever a kind names its link field
     public function testTheLinksOfTheRenderedBlockAreReadInTheLanguageBeingRead(): void
     {
         $extension = $this->extensionLocalizing($this->createStub(TagAwareCacheInterface::class), 'voir <a href="/pages/nos-ateliers">nos ateliers</a>');
@@ -141,7 +141,7 @@ class BlockExtensionTest extends TestCase
         return $this->createStub(MediaTranslator::class);
     }
 
-    // Reading the translations of a container walks the very slot subtree the tags were resolved from, so it belongs inside the miss callback - asked before the get(), a page whose blocks are all cached would pay a query per container for a language it already holds rendered
+    // Container translations are read inside the miss callback, else a cached page pays one query per container
     public function testTheTranslationsAreNotReadOnAHit(): void
     {
         $block = $this->createBlock('flex_columns', 42);
@@ -338,7 +338,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame('', $extension->renderBlock($block));
     }
 
-    // A never-persisted block (e.g. a block showcase's in-memory fixture previews) has no id - caching it would collapse onto the same key as every other unpersisted block of a cacheable kind, silently serving one block's rendered HTML for every other one
+    // Unpersisted blocks have no id and would share one cache key, serving one block's html for another
     public function testRenderBlockRendersDirectlyWithoutCachingWhenBlockHasNoId(): void
     {
         $block = $this->createBlock('article', null);
@@ -370,7 +370,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame('<div class="big-text accent"><p>copy</p></div>', $this->createExtensionRendering('<p>copy</p>')->renderBlock($block));
     }
 
-    // The field is free text, and block data also reaches the page through an import: anything that is not a plain class name is dropped rather than escaped into the attribute, and a name typed twice lands once
+    // Free text, also filled by import: anything not a plain class name is dropped, and duplicates land once
     public function testRenderBlockKeepsOnlyValidClassNames(): void
     {
         $block = $this->createUncachedBlock(['cssClasses' => '  accent  a" onclick="x  9lives accent  ']);
@@ -428,7 +428,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame('<style nonce="abc">', $html);
     }
 
-    // anchor_id is computed once here instead of every "Page sections" adapter template repeating its own "{{ anchor ~ '-' ~ block.id }}" - the trailing block id keeps two blocks of the same kind (or the same title/anchor reused elsewhere) on the same page from colliding on the same HTML id
+    // anchor_id is computed once for all "Page sections" templates, the block id preventing duplicate HTML ids on one page
     public function testRenderBlockComputesAnchorIdFromTheBlocksAnchorAndId(): void
     {
         $block = new Block();
@@ -599,7 +599,7 @@ class BlockExtensionTest extends TestCase
         $extension->renderBlock($block);
     }
 
-    // A never-persisted block whose caller names it itself (see CollectionRuntime, whose items are transient by design but identified by their source's own slug) - cached under that key, with the caller's own tags and no "block_{id}" it has none of
+    // Unpersisted blocks named by their caller (see CollectionRuntime) are cached under that key with the caller's tags, no "block_{id}"
     public function testATransientBlockIsCachedUnderTheKeyItsCallerHandsIn(): void
     {
         $block = $this->createBlock('collection_item', null);
@@ -659,7 +659,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame('<article>fresh</article>', $extension->renderBlock($block));
     }
 
-    // Without a current request (e.g. CLI/message consumer context), the render is never cached: the RequestContext then answers "http://localhost" to anything host-dependent, and that entry would afterwards be served to every visitor
+    // Without a request (CLI, consumer) nothing is cached, as RequestContext would answer "http://localhost" to later visitors
     public function testRenderBlockIsNotCachedWithoutACurrentRequest(): void
     {
         $block = $this->createBlock('article', 7);
@@ -718,7 +718,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame([5 => '/admin/edit'], $extension->getBlockEditUrls([$block]));
     }
 
-    // The rendered html is cached verbatim, so a block writing a real nonce would freeze it into the entry and match nothing on every later request. It writes a marker instead, swapped here for the nonce of the response actually being built
+    // Cached html cannot hold a real nonce, so blocks write a marker swapped for the current response's nonce
     public function testTheNonceMarkerIsReplacedByTheResponsesOwnNonce(): void
     {
         $extension = $this->extensionRendering('<style data-ui-nonce>#a{color:red}</style>', 'abc123', $this->once());
@@ -748,7 +748,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame('<style nonce="def456">#a{color:red}</style>', $extension->renderBlock($this->createBlock('banner', 7)));
     }
 
-    // A slot's html is stored verbatim in its container's cache entry, so a nonce substituted while rendering the slot would freeze into that entry and match nothing on every later request - the marker is left for the outermost render, the only one that happens on every request
+    // Slot html is cached in the container's entry, so the nonce marker is left for the outermost render, the only per-request one
     public function testTheMarkerOfASlotIsLeftForTheOutermostRender(): void
     {
         $slot = $this->createBlock('banner', 8);
@@ -798,7 +798,7 @@ class BlockExtensionTest extends TestCase
         $this->assertSame('<style>#a{color:red}</style>', $extension->renderBlock($this->createBlock('banner', null)));
     }
 
-    // The substitution is scoped to a <style> opening tag: the plain string replacement it used to be also reached the rich text a block renders raw, so the string pasted into a Trix field came back out as a real nonce attribute
+    // Substitution is scoped to a <style> tag, since a plain replacement turned strings pasted in Trix into real nonce attributes
     public function testTheMarkerIsOnlyReplacedOnAStyleTag(): void
     {
         $html = '<style data-ui-nonce>#a{color:red}</style><div class="flip-card-text"><span data-ui-nonce>pasted</span>data-ui-nonce</div>';

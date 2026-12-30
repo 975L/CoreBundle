@@ -21,7 +21,7 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Validator\Constraints\Range;
 
-// Each item comes from the chosen source, rendered as a never-persisted "collection_item" Block - see Collection.html.twig. No item is entered here: source/limit only pick which external collection to pull from and how many of its items to show
+// Items are never-persisted "collection_item" Blocks, so only the source and limit are chosen here
 class CollectionType extends AbstractBlockType
 {
     use HasAnchorFieldTrait;
@@ -44,11 +44,11 @@ class CollectionType extends AbstractBlockType
             ->add('source', ChoiceType::class, [
                 'label' => 'label.source',
                 'choices' => $choices,
-                // No bundle implementing CollectionSourceProviderInterface yet (fresh install) means an empty select with nothing to pick - a disabled placeholder explains why instead of leaving the editor facing a blank dropdown with no clue what's wrong
+                // With no CollectionSourceProviderInterface yet, a disabled placeholder explains why the select is empty
                 'placeholder' => [] === $choices ? 'label.no_collection_source_available' : null,
             ])
             ->add('limit', IntegerType::class, $this->limitOptions(null))
-            // What a limit alone cannot say: three items out of twenty is always the same three, and a home page putting a handful of a large collection forward wants a different handful on each visit. Drawn at render time over the whole source, the limit applied after the draw - see CollectionRuntime::renderItems()
+            // Draws random items from the whole source at render time, the limit applied after, so each visit differs
             ->add('order', ChoiceType::class, [
                 'label' => 'label.collection_order',
                 'help' => 'label.collection_order_help',
@@ -66,7 +66,7 @@ class CollectionType extends AbstractBlockType
                 'label' => 'label.title',
                 'required' => false,
             ])
-            // The level of each item's own title, the block's head staying the <h2> of the section it opens. Left empty, it is deduced from that head - <h3> under a titled block, <h2> under one that has none - which is right for a block placed straight under the page's <h1>; a collection nested deeper, under a section that already carries an <h2>, is the case the field is there for
+            // Item heading level, else <h3> under a titled block or <h2> without; set it for collections nested deeper
             ->add('level', ChoiceType::class, [
                 'label' => 'label.collection_item_level',
                 'help' => 'label.collection_item_level_help',
@@ -89,15 +89,13 @@ class CollectionType extends AbstractBlockType
                 'label' => 'label.url',
                 'required' => false,
             ])
-            // Slug of a real Page (site_page) that renders this source's per-item detail views - its own blocks are rendered as-is (a "collectionItem" Twig global carries the current item's data, picked up by whichever block on it needs it, e.g. a "twig_content" block's own templatePath) - see PageController::resolveCollectionDetail() and SiteBundle's README ("Item detail pages", under "Collection entries"). Never rendered by this block itself - only used to decide whether each item's own title links to its detail URL (see CollectionExtension::renderItems()), for items whose source also hands back a slug.
+            // Slug of a Page rendering per-item detail views, used here only to decide whether item titles link to their detail URL
             ->add('detailPage', TextType::class, [
                 'label' => 'label.detail_page',
                 'help' => 'label.detail_page_help',
                 'required' => false,
             ])
-            // Picked up by CollectionItem.html.twig to switch its markup - keeps every collection sharing the same "collection_item" kind/template (see class-level comment) while still allowing a visually different presentation per Collection block instance, no app-level template override needed
-            // "compact" is not a markup of its own but the card at a thumbnail's width (".card--compact", see sass/_cards.scss) - a rail of covers put forward under a page that has its own subject, where full-width cards would each read as one
-            // "portrait" is a markup of its own: the picture opens the card and the name comes under it, four to the row - a source whose items are people, where a band naming each one is read before the face it heads
+            // Item markup variant per block: "compact" is a thumbnail-width card, "portrait" puts the picture above the name
             ->add('variant', ChoiceType::class, [
                 'label' => 'label.variant',
                 'help' => 'label.variant_help',
@@ -110,10 +108,10 @@ class CollectionType extends AbstractBlockType
                 ],
             ]);
 
-        // A row of items is a full-width section like any other: a source put forward on its own flat is what parts it from the run of blocks around it, without wrapping it in a container it has nothing else to gain from
+        // A row of items is a full-width section, its flat background setting it apart without a wrapping container
         $this->addBackgroundField($builder);
 
-        // "Leave empty to show everything" says nothing about how many that is, and whoever types a limit is exactly the one who would like to know. Resolved here rather than above: the block's stored data - which names the source - only reaches this form when it is set, well after the fields are declared
+        // Says how many "leave empty" shows, set here because the stored source is only known once data is set
         $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
             $data = $event->getData();
             $total = \is_array($data) ? $this->sourceRegistry->count($data['source'] ?? '') : null;
@@ -138,7 +136,7 @@ class CollectionType extends AbstractBlockType
         ];
     }
 
-    // Without this, the default block prefix derived from the class name ("CollectionType" -> "collection") collides with Symfony's own CollectionType (used by PageCrudController's "blocks" field), making EasyAdmin's collection_row/collection_widget form theme blocks wrongly apply here and blow up on "allow_add"/"allow_delete" - vars only a real CollectionType field populates
+    // Avoids the derived "collection" block prefix, which collides with Symfony's CollectionType and breaks EasyAdmin's theme
     #[\Override]
     public function getBlockPrefix(): string
     {

@@ -11,7 +11,7 @@
         {# No row at all rather than an empty one: the head's own bottom margin would otherwise hang below it #}
         {% if cards|length %}
             {% if variant|default('') == 'tiles' %}
-                {# Tiles: the icon in a disc of the primary color over a bold title and its text, centered - the disc a wrapper of its own, as a filter turning the icon white would whiten a background set on the image too #}
+                {# Tile icon in a primary disc wrapper, as the white filter would also whiten a background on the image #}
                 <div class="section-features section-features--tiles">
                     {% for c in cards %}
                         <div class="feature-tile">

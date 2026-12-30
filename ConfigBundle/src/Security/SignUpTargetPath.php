@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
-// Where a visitor was heading when they signed up (the children's profiles, a protected page), kept in the session as the page signing in lands on, carried through the signed confirmation link (see EmailVerifier) and kept again when it is opened, so that signing in lands there even on another browser or device than the one the form was filled in on
+// Keeps the page a visitor was heading to through sign-up and the signed confirmation link, so login lands there even on another device
 class SignUpTargetPath
 {
     use TargetPathTrait;

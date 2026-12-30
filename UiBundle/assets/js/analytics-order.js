@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { loadDriver } from "./analytics.js";
 
-// Hands a paid order to the provider in use (see components/Analytics/Order.html.twig), whose driver decides how it is counted once - a reload or a Turbo restore recording nothing twice is its business too
+// Hands a paid order to the provider's driver, which counts it once even across reloads or Turbo restores
 export default class extends Controller {
     static values = { provider: String, order: Object };
 

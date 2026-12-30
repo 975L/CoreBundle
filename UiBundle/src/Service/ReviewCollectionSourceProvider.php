@@ -15,8 +15,7 @@ use c975L\UiBundle\Entity\Review;
 use c975L\UiBundle\Model\CollectionItem;
 use c975L\UiBundle\Repository\ReviewRepository;
 
-// Exposes the published reviews to the generic "collection" block, so no block kind of its own is needed for them - an editor picks "Avis" as the source of a collection already on the page
-// Every published review whatever its owner: this is the "what people say about us" wall, where the reviews of one book are shown on that book's page instead (see ReviewRuntime)
+// Exposes all published reviews as a "collection" source, so no block kind is needed
 class ReviewCollectionSourceProvider implements CollectionSourceProviderInterface
 {
     public const string CACHE_TAG = 'ui_reviews';
@@ -31,7 +30,7 @@ class ReviewCollectionSourceProvider implements CollectionSourceProviderInterfac
 
     public function getSources(): array
     {
-        // Same setting as the management screen (see MenuProvider): a site that has turned the reviews off must not keep showing them, and a collection already pointing here renders empty rather than breaking (CollectionSourceRegistry ignores an unknown source)
+        // Turned-off reviews render empty, CollectionSourceRegistry ignoring unknown sources
         if (!$this->reviewService->isEnabled()) {
             return [];
         }

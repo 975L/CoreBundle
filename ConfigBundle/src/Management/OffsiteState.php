@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// When something last *successfully* left this server, and how much of it. Written by whoever performs the transfer - c975l:config:backup:offsite when the site pushes, or --ack when an outside machine pulls - and read back by c975l:config:backup, so one HealthCheckResult row carries both "the backup ran" and "the backup left", which are not the same fact and used to be reported as if only the first existed.
+// Records the last successful offsite transfer, by push or --ack pull, read back into the backup row
 class OffsiteState
 {
     public const FILE = 'var/backup/.offsite.json';
@@ -27,8 +27,7 @@ class OffsiteState
         return is_array($state) ? $state : null;
     }
 
-    // Only a transfer that worked moves the clock forward. A failed run recorded as "at: now" would read as a fresh copy, and three nights of failures would look like three nights of success - the exact reassurance this file exists to withhold
-    // Merges over the previous state rather than replacing it: two streams write here - the nightly mirror, which counts files and bytes, and the archives push every 6 hours, which counts neither - and a plain overwrite dropped whatever the other one had recorded
+    // Only success moves the date forward, merging so the mirror and archives streams do not overwrite each other
     public function recordSuccess(string $projectDir, array $details = []): void
     {
         $previous = $this->read($projectDir) ?? [];
@@ -43,8 +42,7 @@ class OffsiteState
         ]));
     }
 
-    // A stream only clears the failure it raised itself: the archives push succeeding says nothing about the mirror that failed last night, and clearing it there is how a month of broken mirrors read as "ok"
-    // A failure no stream is named for - an older file, or one recorded without a stream - clears on any success
+    // A success clears only its own stream's failure, unnamed failures clearing on any success
     private function keepsFailure(array $previous, array $details): bool
     {
         $failedWhat = $previous['failedWhat'] ?? null;
@@ -67,7 +65,7 @@ class OffsiteState
         ]));
     }
 
-    // Hours since the last successful transfer, null when none was ever recorded - which the dashboard reads as "nothing has ever left this server", the worse of the two cases and not one to report as merely stale
+    // Hours since last successful transfer, null when nothing ever left the server
     public function hoursSince(string $projectDir): ?float
     {
         $state = $this->read($projectDir);

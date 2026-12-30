@@ -22,7 +22,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// The accounts, the agent tokens and the activity log as an agent may touch them: the accounts read and a registration approved by an administrator, roles, switching off and anonymizing staying on the back office; the token's own account's tokens listed and revoked, never made; the activity log read, and a note added to it for what no flush saw
+// What an agent may do with accounts (read, approve), its account's tokens (list, revoke) and the activity log (read, add a note)
 class AccountTools
 {
     // Rows a list gives at most

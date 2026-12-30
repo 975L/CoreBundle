@@ -13,15 +13,14 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/confetti.js, with the library it loads answered by a stub that records the call rather than by the real one
-// The promise worth checking here is the one about a visitor asking for less animation: they are spared the whole library, not merely its effect. Nothing about that is readable in the file - the guard sits in connect(), before the download, and moving it below would still look perfectly reasonable
+// Runs confetti.js against a recording stub: reduced-motion visitors must not even download the library, a guard in connect() unreadable from the file
 #[Group('browser')]
 class ConfettiBehaviourTest extends JsCase
 {
     // Stands in for canvas-confetti, so no animation is waited out and the call itself can be read back
     private const string STUB = 'data:text/javascript,window.__fired=window.__fired||[];window.confetti=(options)=>{window.__fired.push(options);return Promise.resolve()};';
 
-    // Also says the controller does not wait for a DOMContentLoaded this page passed long ago: it is imported lazily, so connect() mostly runs after it, and subscribing without reading readyState never fired again
+    // Also checks the controller does not wait for a DOMContentLoaded already past, since it is imported lazily
     public function testTheLibraryIsFetchedAndFiredWithTheCallThisBundleMakes(): void
     {
         $fired = $this->confetti('return { fired: window.__fired };');

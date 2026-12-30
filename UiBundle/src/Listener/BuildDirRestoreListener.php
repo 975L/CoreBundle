@@ -16,7 +16,7 @@ use Symfony\Component\Console\Event\ConsoleTerminateEvent;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// Writes the build directory again once assets:install is over: it removes every folder of public/bundles that is not a bundle's, so the one the cache:clear of a composer update had just filled (site theme, uploaded fonts, site.css) was gone, the site losing its colours
+// Rebuilds the build directory after assets:install, which deletes it along with the theme, fonts and site.css
 #[AsEventListener(event: ConsoleEvents::TERMINATE)]
 class BuildDirRestoreListener
 {

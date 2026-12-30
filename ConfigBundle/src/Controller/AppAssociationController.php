@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The two files a phone reads to know that an app is really this site's: without them, neither system lets the app use the passkeys and the passwords saved for the site, nor open its links. Written from the settings, 404 while the app is not declared
+// Files letting phones trust the app with passkeys, passwords and links, 404 while no app is declared
 class AppAssociationController extends AbstractController
 {
     // In seconds, both systems keeping the file a day on their side

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Service;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// Lets app code pre-fill (and lock) a generic Form's field(s) before the visitor reaches it - e.g. a listing page's "Contact us about this" link setting the "contact" Form's "subject" field. Session-based on purpose, not a query string: nothing to build/escape into a URL, and it only kicks in for a visitor who actually clicked through from the page that called prefill()
+// Pre-fills and locks Form fields for the next visit via session, only for visitors coming from the caller
 class FormPrefillHelper
 {
     private const string SESSION_PREFIX = 'ui_form_prefill_';

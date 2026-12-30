@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Registry;
 use c975L\UiBundle\Contract\ReviewVerifierInterface;
 use c975L\UiBundle\Entity\Review;
 
-// Whether a review can be marked as verified, asked once when it is submitted. Empty on every site bringing no verifier, and that is the ordinary case: a catalogue of books nobody buys here has no purchase to check a review against
+// Whether a review is verified, asked once at submission; usually no verifier exists
 class ReviewVerifierRegistry
 {
     /**

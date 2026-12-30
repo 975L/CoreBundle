@@ -20,10 +20,10 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// Rejects addresses whose domain has no valid MX/A record (e.g. throwaway domains used by bots to farm confirmation emails), on top of Assert\Email's format-only check - applied automatically by FormSubmissionType to every TYPE_EMAIL field (contact/register/reset-password-request alike), formerly a per-app scaffold copy (App\Validator\Constraints\DnsEmail)
+// Rejects domains without valid MX/A records, such as throwaway bot domains, applied by FormSubmissionType to every TYPE_EMAIL field
 class DnsEmailValidator extends ConstraintValidator
 {
-    // DNS records for a domain rarely change within a few hours - caching absorbs repeated hits on the same domain (bot floods, or an admin re-saving the same user) without a live lookup on every single request
+    // DNS records rarely change within hours, so caching absorbs repeated lookups of a domain from bot floods or admin re-saves
     private const int CACHE_TTL = 21600;
 
     public function __construct(

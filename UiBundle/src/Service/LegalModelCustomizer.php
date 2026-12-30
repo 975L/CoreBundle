@@ -10,9 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// Translates between what the customization screen shows and the sparse delta stored in the block's data, and answers the one question the drift check asks: has the bundle rewritten a passage this client had already replaced?
-//
-// The screen shows the bundle's own wording, editable in place, rather than empty "override me" fields. What comes back is therefore compared against that wording (see LegalModelRenderer::comparable()) and only a real difference is stored - a client who opens the screen and saves it untouched stores nothing at all and keeps receiving the bundle's updates.
+// Converts between the customization screen and the sparse delta, storing only real differences from the bundle
 class LegalModelCustomizer
 {
     // Units of a model per locale, resolved once - the screen needs them, and so does every override it stamps
@@ -70,7 +68,7 @@ class LegalModelCustomizer
         ];
     }
 
-    // The submitted screen boiled back down to a delta: only what actually differs from the bundle is kept. The screen shows one locale's wording, so the other locales' are carried over from the current delta untouched
+    // Keeps only differences from the bundle, carrying other locales' wording over untouched
     public function toCustomization(array $formData, array $units, string $locale, array $current = []): array
     {
         $byId = array_combine(array_column($units, 'id'), $units);
@@ -89,14 +87,13 @@ class LegalModelCustomizer
         ]);
     }
 
-    // The positions an added section was given (see LegalModelTools::customize()), kept while it stands: the screen ranks the bundle's units only, and saving it must not send a section placed first back to the end
+    // Keeps added sections' positions while they exist, so saving doesn't send them to the end
     private function extraPositions(array $current, array $extra): array
     {
         return array_intersect_key((array) ($current['positions'] ?? []), array_flip(array_column($extra, 'id')));
     }
 
-    // The model's own units as the screen sends them back: what was hidden, what was rewritten, and where each was ranked
-    // @return array{0: list<string>, 1: array<string, array>, 2: array<string, int>}
+    // The model's own units as the screen sends them back: what was hidden, what was rewritten, and where each was ranked @return array{0: list<string>, 1: array<string, array>, 2: array<string, int>}
     private function submittedUnits(array $formData, array $byId, string $locale): array
     {
         $hidden = [];
@@ -169,7 +166,7 @@ class LegalModelCustomizer
         return $extra;
     }
 
-    // One added section's titles and contents per locale once this locale's row is taken in. A locale with no text of its own is shown another's: saved as it was shown, that is no translation, and nothing is stored for it
+    // Added section texts per locale, not storing another locale's fallback saved unchanged
     /** @return array{0: array<string, string>, 1: array<string, string>} */
     private function localizedTexts(array $previous, array $row, string $locale): array
     {
@@ -199,7 +196,7 @@ class LegalModelCustomizer
         return '' !== $id ? $id : uniqid('extra-');
     }
 
-    // The block's data with a freshly computed delta merged in. An empty delta drops the key entirely rather than storing "customization": [] - saving the screen without changing anything has to leave the block byte-for-byte as it was, or "untouched" would not be a no-op
+    // Merges the delta, dropping the key when empty so saving unchanged leaves the block identical
     public function apply(array $data, array $customization): array
     {
         if ([] === $customization) {
@@ -211,7 +208,7 @@ class LegalModelCustomizer
         return [...$data, 'customization' => $customization];
     }
 
-    // Overrides whose bundle text has changed since they were written, as [id => the model's current unit], in one locale or, without one, in all of them. Nothing is applied automatically: only the client can decide whether a reworded clause of ours belongs in a text they took responsibility for
+    // Overrides whose bundle text changed since written, per locale or all; never applied automatically
     public function drifted(string $model, array $customization, ?string $locale = null): array
     {
         $drifted = [];
@@ -251,7 +248,7 @@ class LegalModelCustomizer
             && LegalModelRenderer::comparable($content) === LegalModelRenderer::comparable((string) $unit['html']);
     }
 
-    // The units as the screen lists them, and as toFormData() indexes its rows: document order, unless the client already dragged some around. The screen nests them back into a tree from this same list, so both must walk it identically
+    // Units in screen order, document order unless dragged, shared with toFormData() indexing
     public function ordered(array $units, array $positions): array
     {
         if ([] === $positions) {
@@ -263,7 +260,7 @@ class LegalModelCustomizer
         foreach ($units as $rank => $unit) {
             $scope = $this->scopeOf($unit['id']);
 
-            // Its natural index within its own scope, not in the flat list: stored positions are dense 0-based per-scope indices (see reorderedScopes()), so a unit nobody ever dragged only slots back in where the bundle put it when it is measured on that same scale. LegalModelRenderer::reorder() sorts on the identical one, which is what keeps the screen and the published page showing the same order
+            // Index within its scope, the scale of stored positions, as LegalModelRenderer::reorder() sorts on it
             $scopeRank = $scopeRanks[$scope] = ($scopeRanks[$scope] ?? -1) + 1;
 
             $ranked[] = [
@@ -300,7 +297,7 @@ class LegalModelCustomizer
         return $ordered;
     }
 
-    // Positions are stored per scope, and only for a scope the client actually reordered - dragging nothing must leave the delta empty. When one did move, every unit of that scope is pinned, so the stored order is total rather than half-natural
+    // Positions stored only for reordered scopes, pinning every unit there so order is total
     private function reorderedScopes(array $units, array $submitted): array
     {
         $scopes = [];

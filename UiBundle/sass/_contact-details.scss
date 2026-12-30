@@ -1,6 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* CONTACT DETAILS */
 
-// A panel, laid out on the width it is given: the fields flow as an auto-fit grid rather than as one narrow label/value column, so the block fills a full-width slot and folds down to one column in a flex_columns cell. Every color reads a --section-* token first, so the panel inverts by itself when it is dropped inside a colored flat (see sass/_page-sections.scss), and its own neutral otherwise.
+// Panel with auto-fit field grid, folding to one column in narrow cells, colors reading --section-* tokens first to invert in flats
 .contact-details {
     // Restated for UiBundle alone, as .section-wrap does: without it the padding adds to the width and the panel overflows its slot
     box-sizing: border-box;
@@ -11,9 +17,7 @@
     background-color: var(--section-overlay, var(--card-background));
 }
 
-// A bare "contact_details" block hangs straight under ".blocks", with no ".section-wrap" to measure it, so it ran the full page width while every section around it stopped at the shared measure
-// Mobile first: the panel takes the room it is given and only stops growing once it reaches that measure
-// Gutters as margins, not padding: the panel paints a border and a background, which stay inside them, and the calc() takes them off the measure so the fields line up with a neighbouring ".section-wrap"
+// A bare "contact_details" block gets the shared measure, mobile first, with margins not padding to line up with sections
 .blocks > .contact-details,
 .block-animation > .contact-details,
 .block-editable > .contact-details {
@@ -61,21 +65,19 @@
     color: var(--section-text-soft, var(--label-color));
 }
 
-// The theme writes color on every element instead of letting it inherit, so the rich text is repainted.
-// Links are left out of it: the theme tells them apart by color alone, which this rule would flatten
+// The theme writes color on every element instead of letting it inherit, so the rich text is repainted. Links are left out of it: the theme tells them apart by color alone, which this rule would flatten
 .contact-details__description *:not(a) {
     color: var(--section-text-soft, var(--label-color));
 }
 
-// Underlined rather than recolored: the panel inverts inside a colored flat, where the theme's own link color may not read at all, and an underline holds whatever the surrounding text is painted
-// The theme's own "a:hover" has the very same specificity, so the hover state is restated here too
+// Underlined, not recolored, as theme link color may vanish inside flats; hover restated to match "a:hover" specificity
 .contact-details__description a,
 .contact-details__description a:hover {
     color: var(--section-text, var(--text));
     text-decoration: underline;
 }
 
-// auto-fit, so the same markup is a row of fields on a full-width slot and a single column in a narrow one min() so the track never asks for more than the panel has, which would push the grid past its own box --contact-details-col-min, the smallest a field column may get before the grid drops one, is read rather than declared, so a site setting it in :root from its own theme is what applies
+// auto-fit with min() avoids overflow; --contact-details-col-min is read, not declared, so a site can set it in :root
 .contact-details__list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--contact-details-col-min, 210px)), 1fr));
@@ -118,7 +120,7 @@
     color: var(--section-text-soft, var(--label-color));
 }
 
-// One column, the week read top to bottom like a posted timetable: laid out as tiles it zig-zagged across rows. Capped width so "space-between" keeps the times next to their day rather than at the far edge of the panel, and centered so the capped list does not leave the right half of the panel empty
+// Week in one capped, centered column, as tiles zig-zagged and uncapped width put times far from their day
 .contact-details__list--hours {
     grid-template-columns: 1fr;
     max-width: 28em;

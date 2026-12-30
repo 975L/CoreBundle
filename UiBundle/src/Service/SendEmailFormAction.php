@@ -19,7 +19,7 @@ use c975L\UiBundle\Repository\EmailTemplateRepository;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Built-in FormActionInterface provider (key "send_email"), so a Form built entirely through the admin - no custom bundle/code - can still notify someone by email on submit. Configured via Form::$actionConfig: "to"/"toName"/"from"/"fromName"/"replyTo"/"replyToName"/"subject" (all optional, EmailService/ConfigService fill in the rest), "senderEmailField" (name of the submitted field holding the visitor's own email, used as replyTo) and "offerReceiveCopy" (shows a "receive an acknowledgement of receipt" checkbox, see FormSubmissionType - the visitor's own answer, not a fixed admin choice, decides whether anything is sent back: the whole copy to the address of the account signed in, and to any other, a typed address proving nothing, a fixed acknowledgement carrying nothing the visitor typed, a few a day at most per address). The email body is either "emailTemplate" (the name of an EmailTemplate, rendered by EmailTemplateRenderer with the submitted fields available to a TYPE_FIELDS_TABLE block - see UiBundle Readme) or, failing that/its lookup, the legacy "template" Twig path (defaults to DEFAULT_TEMPLATE)
+// "send_email" action configured by Form::$actionConfig; receive-copy sends the full copy only to the signed-in account
 class SendEmailFormAction implements FormActionInterface
 {
     private const string DEFAULT_TEMPLATE = '@c975LUi/emails/form_submission.html.twig';
@@ -96,7 +96,7 @@ class SendEmailFormAction implements FormActionInterface
         return $this->rateLimiterGuard->isAccepted($this->acknowledgementLimiterFactory, hash('sha256', mb_strtolower(trim($address))));
     }
 
-    // A typed address proves nothing, so it only gets a fixed acknowledgement carrying none of what the visitor typed: the site never relays a visitor's text to an address nobody proved to own. The address as its own name, EmailService otherwise naming any recipient after the site's "email-to-name"; no reply-to of the visitor's, who would be answering themselves
+    // Unproven typed address gets only a fixed acknowledgement without visitor text or reply-to, named by the address
     private function sendAcknowledgement(string $address, ?string $from, ?string $fromName): void
     {
         $this->emailService->send(new EmailSendRequest(
@@ -124,8 +124,7 @@ class SendEmailFormAction implements FormActionInterface
         return $this->emailTemplateRenderer->render($emailTemplate, ['form_name' => (string) $form->getName(), 'fields' => $labelledFields]);
     }
 
-    // Who the message is written to and from, each left to the mailer's own defaults when the form says nothing - the visitor's address answering for the reply-to
-    // @return array{from: ?string, fromName: ?string, to: ?string, toName: ?string, replyTo: ?string, replyToName: ?string}
+    // Addresses with mailer defaults; @return array{from: ?string, fromName: ?string, to: ?string, toName: ?string, replyTo: ?string, replyToName: ?string}
     private function addressing(array $config, ?string $senderEmail): array
     {
         return [

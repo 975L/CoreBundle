@@ -14,7 +14,7 @@ use c975L\UiBundle\Repository\PlayRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One time a visitor listened to, or watched, something to its end - a story, a film. Named rather than related and held under the same key as a Favorite ("u42" or the token a device keeps, see FavoriteService::resolveHolder()), so what was played anonymously follows its holder to the account they sign in to. One row per play and no unique constraint: how many times is the whole point, and when is what a reward for listening will be counted from
+// One listen or view to the end, keyed like Favorite so anonymous plays follow to the account; one row per play, for rewards
 #[ORM\Entity(repositoryClass: PlayRepository::class)]
 #[ORM\Table(name: 'site_play')]
 #[ORM\Index(name: 'idx_play_holder', columns: ['holder'])]

@@ -26,21 +26,20 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 
-// Regenerates the compiled theme CSS whenever a "theme-" Config is flushed, site_config being the single source of truth
-// Also a CacheWarmer: rows restored from a backup fire no Doctrine event of their own
+// Regenerates theme CSS when a "theme-" Config is flushed, also a CacheWarmer as restored rows fire no event
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::postRemove)]
 #[AsDoctrineListener(event: Events::postFlush)]
 class ThemeVariablesCssListener implements CacheWarmerInterface
 {
-    // What marks a config as a CSS value, wherever it is displayed: the slug, not the group - a satellite bundle declaring colors of its own (c975l/gallery-bundle's "theme-color-gallery-*") keeps them in its own back-office group rather than in SiteBundle's
+    // CSS values are recognized by slug, not group, as satellite bundles keep their colors in their own group
     private const string CSS_SLUG_PREFIX = 'theme-';
 
     // Theme configs that are never a CSS value, so must stay out of the compiled :root block
     private const array EXCLUDED_SLUGS = ['theme-mode'];
 
-    // The ink of a button is not a choice the admin makes, it is a reading of the colour behind it: what each theme colour hands to the tokens the label, the link and the icon are painted with (see sass/_tokens.scss)
+    // Button ink is derived from each theme colour behind it, not chosen by the admin
     private const array DERIVED_INKS = [
         'theme-color-primary' => [
             'colors' => ['--c975l-button-color', '--c975l-button-link-color'],
@@ -50,7 +49,7 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
             'colors' => ['--c975l-button-secondary-color'],
             'invert' => '--c975l-button-secondary-icon-invert',
         ],
-        // The dark ambience carries a palette of its own, and a site filling it with a pale blue - the usual choice, a deep brand blue reading badly on a dark page - lands exactly on the reading this exists for. Published beside the others rather than instead of them: SiteBundle's dark block is what picks these up, the same way it picks --c975l-color-primary-dark-mode up for --primary (see its sass/_theme-dark.scss)
+        // Dark ambience palette, published beside the others for SiteBundle's dark block to pick up
         'theme-color-primary-dark-mode' => [
             'colors' => ['--c975l-button-color-dark-mode', '--c975l-button-link-color-dark-mode'],
             'invert' => '--c975l-button-icon-invert-dark-mode',
@@ -74,7 +73,7 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
         'theme-font-family-accent' => 'monospace',
     ];
 
-    // The per-entity events only raise this flag, the three stylesheets being recompiled once per flush - the back-office saves the whole theme group at once, which otherwise rebuilt site-theme.css + site.css + admin.css ten times over, inside the transaction. Same batching as FontCssListener
+    // Flag only per event, so the three stylesheets compile once per flush, not ten times per theme save
     private bool $stale = false;
 
     public function __construct(
@@ -158,11 +157,11 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
 
         BuildFileWriter::write($this->projectDir, $this->buildDir, 'site-theme.css', [] === $lines ? '' : ":root {\n" . implode("\n", $lines) . "\n}\n");
 
-        // In prod, the real site never reads this file directly - it links UiBundle's concatenated bundles/build/site.css instead (see StylesheetExtension), which is otherwise only rebuilt on cache:warmup. Without this, an admin editing a "theme" config would regenerate site-theme.css but still see the previous theme until the next deploy/warmup
+        // Rebuilds the concatenated site.css prod actually links, else theme edits wait for the next warmup
         $this->stylesheetCacheWarmer->compileAll();
     }
 
-    // One config row as its ":root" custom property declaration, or null when the row isn't one - mechanical mapping, e.g. "theme-color-primary" -> "--c975l-color-primary": no lookup table to maintain when a new theme variable is added to a bundle's configs.json. Restates the prefix the query already filtered on, an excluded slug and an empty value being skipped here too
+    // Maps a config row to a ":root" property ("theme-color-primary" to "--c975l-color-primary"), or null
     private function variableLine(Config $config): ?string
     {
         $slug = $config->getSlug();
@@ -174,15 +173,8 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
         return sprintf('    --c975l-%s: %s;', substr($slug, strlen(self::CSS_SLUG_PREFIX)), $this->withFontFallback($slug, $value));
     }
 
+    // Ink and icon colors per theme colour, as white on a light brand colour was unreadable (1.97:1)
     /**
-     * The ink each theme colour calls for, as the declarations the stylesheet's own defaults give way to.
-     *
-     * A site picking a light brand colour used to reach its visitors as white on light blue - 1.97:1, which is
-     * unreadable and the first thing an accessibility audit reports - because the label kept the white the
-     * library writes by default. The icon goes with it: an icon on a button is an <img> painted by an inversion
-     * rather than by the colour of the label beside it, so a dark label with a white icon would be the same
-     * button written twice.
-     *
      * @param array<string, string|null> $values every theme config by its slug
      *
      * @return string[]
@@ -208,7 +200,7 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
         return $lines;
     }
 
-    // The primary darkened just enough to be read on the page background, for --primary-ink (see sass/_tokens.scss): buttons and bands keep the brand colour, links and headings take the darker shade. Nothing for a primary already readable there or one this does not read, an unreadable background counting as white
+    // Primary darkened to stay readable on the background (--primary-ink), nothing if already readable or unparsed
     /** @return string[] */
     private function primaryInkLines(?string $primary, ?string $background): array
     {
@@ -231,7 +223,7 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
         return [];
     }
 
-    // The relative luminance of a colour as WCAG defines it, or null for one this does not read. Hex and rgb() only: those are what the back-office colour picker writes, and a form nobody can produce there is not worth a parser
+    // WCAG relative luminance for hex and rgb() only, the forms the colour picker writes, else null
     private function luminance(?string $color): ?float
     {
         $channels = $this->rgb($color);
@@ -269,8 +261,7 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
         return null;
     }
 
-    // A bare font name is quoted and gets its generic fallback appended; a value already holding a comma is a full stack the admin wrote, left alone
-    // The quoting is what makes an uploaded family usable at all: unquoted, a name carrying a digit ("Cormorant Garamond latin 400") is not a valid <custom-ident> sequence, so every "font-family: var(--c975l-font-family-body)" it reaches is invalid at computed-value time and the text silently falls back to the browser's default
+    // Quotes a bare font name and adds a generic fallback, as unquoted names with digits are invalid CSS
     private function withFontFallback(string $slug, string $value): string
     {
         $fallback = self::FONT_FALLBACKS[$slug] ?? null;
@@ -278,7 +269,7 @@ class ThemeVariablesCssListener implements CacheWarmerInterface
             return $value;
         }
 
-        // An admin who quoted the name himself is normalised back to a bare one before it is quoted here, or "Roboto" typed with its quotes would be declared as "\"Roboto\"" - a family matching nothing, so the very fallback this quoting exists to avoid
+        // Strips quotes the admin typed before quoting, else "\"Roboto\"" would match nothing
         $value = trim($value);
         if (strlen($value) >= 2 && $value[0] === $value[strlen($value) - 1] && in_array($value[0], ['"', "'"], true)) {
             $value = substr($value, 1, -1);

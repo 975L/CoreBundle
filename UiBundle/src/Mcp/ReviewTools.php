@@ -19,7 +19,7 @@ use c975L\UiBundle\Repository\ReviewRepository;
 use c975L\UiBundle\Service\ReviewService;
 use Mcp\Server\Exception\ToolCallException;
 
-// The reviews on the site's MCP endpoint, for an account that moderates them on the back office (see ReviewCrudController): read without their author's address, those written here published or turned down and answered on the site - an imported review, its showing and its answer on the platform, and deleting stay a human's
+// MCP reviews without author address: publish, turn down, answer; imported ones and deletion stay human
 class ReviewTools
 {
     // Reviews a list gives by default

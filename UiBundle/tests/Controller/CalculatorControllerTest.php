@@ -54,7 +54,7 @@ class CalculatorControllerTest extends TestCase
         return new CalculatorController($repository, new ExpressionEvaluator(new CalculatorExpressionLanguage(), $translator, new FormTranslator()));
     }
 
-    // A main request of its own: without the page's language in its url, LocaleListener answered it in the session's or the browser's, and a French page read with an English browser printed "1,620 €" at the first keystroke
+    // A separate main request without page language in its url, so LocaleListener used session or browser language, printing "1,620 €" on French pages
     public function testTheRouteCarriesThePageLanguageAsAnOptionalAttribute(): void
     {
         $route = new \ReflectionMethod(CalculatorController::class, 'compute')->getAttributes(Route::class)[0]->newInstance();

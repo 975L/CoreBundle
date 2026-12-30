@@ -14,7 +14,7 @@ use c975L\UiBundle\Repository\AiSearchAnswerRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A question a visitor asked the site search and what it answered, kept so the same question is not paid for twice and the admin sees what is searched for - and what found nothing. No ip, no session, no account: the question alone, purged after "ui-ai-assistant-site-retention-days" since a visitor may well have typed something personal into it
+// A search question and answer, kept to avoid repaying and show demand, with no identity and purged after retention
 #[ORM\Entity(repositoryClass: AiSearchAnswerRepository::class)]
 #[ORM\Table(name: 'site_ai_search_answer')]
 #[ORM\Index(name: 'idx_ai_search_answer_updated_at', columns: ['updated_at'])]
@@ -121,8 +121,7 @@ class AiSearchAnswer
         return $this->updatedAt;
     }
 
-    // An answer built against the current index, replacing whatever an earlier one said
-    // @param list<array{url: string, title: string}> $sources
+    // An answer built against the current index, replacing whatever an earlier one said @param list<array{url: string, title: string}> $sources
     public function recordAnswer(string $answer, array $sources, bool $found, string $indexVersion): static
     {
         $this->answer = $answer;

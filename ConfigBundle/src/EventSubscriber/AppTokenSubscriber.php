@@ -16,7 +16,7 @@ use c975L\ConfigBundle\Repository\AppTokenRepository;
 use c975L\ConfigBundle\Repository\PasskeyRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// An account anonymized keeps its row, so the "CASCADE" of AppToken, AgentToken and Passkey never fires: its apps and agents are signed out and its passkeys forgotten here instead, an erased account answering to no device
+// Anonymized accounts keep their row so no "CASCADE" fires, app and agent tokens and passkeys removed here
 class AppTokenSubscriber
 {
     public function __construct(

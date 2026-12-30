@@ -23,7 +23,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 use Twig\TwigFunction;
 
-// This template replaces EasyAdmin's own paginator for every CRUD at once (see ConfigBundle's DashboardController::configureCrud), so the links it writes are the only way an admin ever reaches another page size
+// This replaces EasyAdmin's paginator for every CRUD (see DashboardController::configureCrud), so its links are the only way to other page sizes
 class PaginatorPageSizeMarkupTest extends TestCase
 {
     // The size in use is stated rather than linked, a link back to the page already shown being no choice at all

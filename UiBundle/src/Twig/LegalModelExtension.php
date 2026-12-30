@@ -20,7 +20,7 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFunction;
 
-// A legal document on a page, which is where these functions stop: its PDF is drawn by LegalDocument::pdf(), which reads LegalModelRenderer directly and goes through legal/pdf.html.twig and the stricter "c975l.legal". A template handed to a PDF engine does not call them
+// Legal documents on a page stop here: the PDF is drawn by LegalDocument::pdf() with "c975l.legal", and PDF templates do not call these functions
 class LegalModelExtension
 {
     public function __construct(
@@ -53,7 +53,7 @@ class LegalModelExtension
         );
     }
 
-    // The site's own copy of a document, which is the only one a customer ever accepted: the "legal_model" block's version where the site rewrote it, the model as shipped otherwise. What every page, file and attachment carrying a legal document reads, so none of them can come to say something else (see LegalDocument)
+    // The site's copy of a legal document, rewritten by a "legal_model" block or shipped as is, read by every page, file and attachment (see LegalDocument)
     #[AsTwigFunction('legal_document_html', isSafe: ['html'])]
     public function legalDocumentHtml(string $model, ?string $locale = null): string
     {
@@ -63,7 +63,7 @@ class LegalModelExtension
         ));
     }
 
-    // The same document straight from a model identifier, for an app rendering a legal page from its own template rather than from a block - what a site installing ShopBundle without any page management needs for its terms of sales. No customization screen goes with it, so whatever delta is passed here is the caller's own
+    // The same document from a model identifier, for apps rendering legal pages from their own template without page management; any delta is the caller's own
     #[AsTwigFunction('legal_model_html', isSafe: ['html'])]
     public function legalModelHtml(string $model, ?string $latestUpdate = null, array $customization = [], ?string $locale = null): string
     {

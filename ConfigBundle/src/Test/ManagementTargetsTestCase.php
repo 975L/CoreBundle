@@ -24,34 +24,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-/**
- * Extend this in a bundle contributing to the management interface, and its menus, shortcuts, essential actions, guided
- * projects and linkable routes are all checked against what actually exists - each one names a target (a CRUD controller
- * class, a route name) that nothing else verifies, so a renamed route or a moved controller compiles fine and only fails
- * once an admin clicks the entry. No kernel and no database: route names are read off the #[AdminRoute]/#[Route]
- * attributes the controllers carry, which is also why this class ships in src/ rather than tests/ - a bundle can't
- * autoload another bundle's test files. It is excluded from the service resource scan (see config/services.yaml), PHPUnit
- * being a require-dev dependency that isn't there in production.
- *
- * The only thing to write bundle-side:
- *
- *     class ManagementTargetsTest extends ManagementTargetsTestCase
- *     {
- *         protected function managementProviders(): iterable
- *         {
- *             // Providers generating urls take the two recorders below, so their targets can be read back
- *             return [
- *                 new MenuProvider($this->createStub(ConfigServiceInterface::class)),
- *                 new ShopGuidedProjectProvider($this->adminUrlGenerator(), $this->urlGenerator()),
- *             ];
- *         }
- *
- *         protected function controllerDirectories(): array
- *         {
- *             return [...parent::controllerDirectories(), __DIR__ . '/../../src/Controller'];
- *         }
- *     }
- */
+// Extend it to check that every management target of a bundle (controller, route) exists, without kernel nor database (see the README)
 abstract class ManagementTargetsTestCase extends TestCase
 {
     /** @var list<string> Route names the providers asked the router to generate, filled by urlGenerator() */
@@ -110,7 +83,7 @@ abstract class ManagementTargetsTestCase extends TestCase
         $this->assertTargetsExist($this->collect()['linkRoutes'], $this->declaredRouteNames(), 'menu link');
     }
 
-    // A menu entry names a CRUD controller class, which EasyAdmin resolves to its index route on its own, or a plain controller whose action carries an #[AdminRoute] - the entry renders as a link to nowhere otherwise, the sidebar falling back to the dashboard's own url (see MenuProviderInterface::getMenus())
+    // Menu entries must name a CRUD controller or a plain controller action with #[AdminRoute], else they render as a link to nowhere
     public function testEveryMenuEntryPointsToAResolvableController(): void
     {
         $unresolvable = [];
@@ -139,7 +112,7 @@ abstract class ManagementTargetsTestCase extends TestCase
         $this->assertTargetsExist($this->collect()['linkableRoutes'], $this->declaredRouteNames(), 'linkable route');
     }
 
-    // A key is what a menu item stores ("route:KEY"), so a bare row id is ambiguous the moment another bundle has a row of the same number - the item picked for one would render the other's target (see LinkableRouteProviderInterface)
+    // Menu items store "route:KEY", since a bare row id would collide with another bundle's and render the wrong target
     public function testEveryLinkableRouteKeyCarriesALiteralOfItsOwn(): void
     {
         $numeric = [];
@@ -266,7 +239,7 @@ abstract class ManagementTargetsTestCase extends TestCase
         return array_values(array_unique($names));
     }
 
-    // Whether a plain (non-CRUD) controller declares the action a menu entry names: an #[AdminRoute] on the method itself, or the class-level one EasyAdmin turns into a route of its own when the controller is invokable
+    // Whether a plain controller declares the menu's action, by a method #[AdminRoute] or a class one on an invokable controller
     private function declaresAdminRoute(string $controller, string $action): bool
     {
         if (!class_exists($controller) || !method_exists($controller, $action)) {

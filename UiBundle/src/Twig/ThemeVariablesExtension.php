@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Twig;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Attribute\AsTwigFunction;
 
-// Exposes the CSS file compiled by ThemeVariablesCssListener from the admin-editable "theme" group configs, so it can be inlined in emails (no <link> possible there) instead of duplicated by hand in the previous _user-variables.css/_user-typography.css override stubs
+// Exposes the CSS compiled by ThemeVariablesCssListener from "theme" configs, to inline in emails where no <link> is possible
 class ThemeVariablesExtension
 {
     public function __construct(

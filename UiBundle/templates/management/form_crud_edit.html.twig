@@ -1,7 +1,7 @@
 {% extends '@EasyAdmin/crud/edit.html.twig' %}
 
 {% block main %}
-    {# The language the form is being written in, drawn by the partial ConfigBundle ships for every c975L edit screen. The defaults stand for the screen that declares none of it, an include under strict_variables raising rather than drawing nothing #}
+    {# Writing language of the form, drawn by ConfigBundle's partial, with defaults for screens that declare none #}
     {{ include('@c975LConfig/management/_content_locale_tabs.html.twig', {
         content_locales: form_content_locales|default([]),
         content_locale: form_content_locale|default(null),

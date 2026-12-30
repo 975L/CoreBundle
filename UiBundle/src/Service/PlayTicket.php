@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// The proof a thing was really played, kept by the page or the app between its start and the moment it counts: signed by the server and holding when it started, so the time that went by is the server's own measure - jumping to the end gives nothing. Bound to its holder when there is one, so a ticket cannot be handed around
+// Signed server-side start ticket proving a real play by elapsed time, bound to its holder so it can't be shared
 class PlayTicket
 {
     // Past this, a ticket is too old to be the same playthrough: it cannot be kept for the next day

@@ -32,7 +32,7 @@ use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-// The blocks of every owner a bundle declares (a page, a menu, a book, a gallery, a shared run...), composed as on its screen, their files included: the role and the block picker's context the owner's resolver tells, each kind's data submitted through its own form type so its fields, defaults and constraints apply, its words read and written in the other languages of the site as on its language screen; showing, hiding and deleting a block an administrator's
+// MCP block tools for every owner, submitted through each kind's form type; show, hide and delete are admin only
 class BlockTools
 {
     // How a block's dates are read and written, in the site's time
@@ -266,12 +266,13 @@ class BlockTools
         $this->entityManager->flush();
     }
 
-    // A word whose source is a link only takes another web link, never a "javascript:" one the page would run, the form of the source holding it to the same rule
+    // Video addresses and link sources accept only web links, never "javascript:", as the form does
     /** @param array<string, string> $fields */
     private function refuseNonWebLinks(Block $block, array $fields): void
     {
         foreach ($fields as $field => $text) {
-            if ('' !== trim((string) $text) && ContentTranslator::isLink(ContentTranslator::read($block->getData(), $field)) && !ContentTranslator::isLink((string) $text)) {
+            $takesLink = 'src' === $field || ContentTranslator::isLink(ContentTranslator::read($block->getData(), $field));
+            if ($takesLink && '' !== trim((string) $text) && !ContentTranslator::isLink((string) $text)) {
                 throw new ToolCallException(sprintf('The "%s" of the block %d takes a link starting with "https://".', $field, (int) $block->getId()));
             }
         }

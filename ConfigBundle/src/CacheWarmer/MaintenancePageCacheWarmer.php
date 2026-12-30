@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 use Twig\Environment;
 
-// Writes public/maintenance.html, the page Apache serves while a deployment rewrites vendor/ and the container, from the very template MaintenanceListener renders once the application answers again: one panel for the whole deployment, and nothing for a site to keep in step
+// Writes public/maintenance.html from the MaintenanceListener template, served by Apache during deployments
 class MaintenancePageCacheWarmer implements CacheWarmerInterface
 {
     public const string FILENAME = 'maintenance.html';

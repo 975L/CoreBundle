@@ -49,7 +49,7 @@ class BlockCacheInvalidationListenerTest extends TestCase
         return $cache;
     }
 
-    // A brand new Media attached to an already-cached Block (e.g. adding a slide to an existing Slider) is an INSERT - postPersist is the only Doctrine event that fires for it, postUpdate never does, which used to leave the block's cached render silently missing it
+    // Adding a Media to a cached Block is an INSERT firing only postPersist, which used to leave the block's cached render without it
     public function testPostPersistInvalidatesTheOwningBlockTagForANewMedia(): void
     {
         $block = $this->createConfiguredStub(Block::class, ['getId' => 9]);
@@ -86,7 +86,7 @@ class BlockCacheInvalidationListenerTest extends TestCase
         $listener->postFlush();
     }
 
-    // A media's translation names the media, not the block - and the cache entry is the block's. A language screen changes no mapped property of the block, so no postUpdate fires for it, and the entry never expires: the cards would go on being served in the writing language until a cache clear
+    // A media translation changes no mapped block property, so no postUpdate fires and the block's cache entry would never expire
     public function testPostUpdateInvalidatesTheBlockATranslatedMediaHangsFrom(): void
     {
         $block = $this->createConfiguredStub(Block::class, ['getId' => 7]);
@@ -179,7 +179,7 @@ class BlockCacheInvalidationListenerTest extends TestCase
         $this->assertSame([['media_singletons', 'media_roles', 'block_7']], $calls);
     }
 
-    // What actually happens on an orphan removal: computeChangeSets() has already overwritten the snapshot with the null the collection removal wrote, and only the change set still holds the block the media was taken out of
+    // On orphan removal the snapshot already holds null; only the change set still holds the block the media left
     public function testPreRemoveResolvesBlockIdFromTheChangeSetWhenTheSnapshotWasAlreadyOverwritten(): void
     {
         $block = $this->createConfiguredStub(Block::class, ['getId' => 24]);
@@ -260,7 +260,7 @@ class BlockCacheInvalidationListenerTest extends TestCase
         $listener->postFlush();
     }
 
-    // Singleton-role Media (logo, favicon...) is never attached to a Block (see Media::$block's own comment) - it needs the role tags instead of "block_{id}", since MediaExtension caches these across requests separately (see MediaExtension::preloadSingletonRoles())
+    // Singleton-role Media have no Block, so role tags are used instead of "block_{id}", as MediaExtension caches them separately
     public function testPostUpdateInvalidatesTheRoleTagsForASingletonRoleMedia(): void
     {
         $media = new Media()->setRole('logo');
@@ -276,7 +276,7 @@ class BlockCacheInvalidationListenerTest extends TestCase
         $this->assertSame([['media_singletons', 'media_roles']], $calls);
     }
 
-    // A repeatable role (e.g. "error-image") isn't a singleton role (see Media::SINGLETON_ROLES) and isn't attached to a Block either - only the role tags go, the ids site_random_media() draws from among them (see MediaExtension::getRandomSiteMedia())
+    // Repeatable roles like "error-image" are neither singleton nor attached to a Block, so only role tags, including random draw ids, go
     public function testPostUpdateInvalidatesTheRoleTagsForARepeatableRole(): void
     {
         $media = new Media()->setRole('error-image');

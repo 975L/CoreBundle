@@ -61,7 +61,7 @@ class DeploymentHealthCheckProviderTest extends TestCase
         return $translator;
     }
 
-    // Nothing resolving is the default, so every test about a variant that answers states only what it answers - a host that does resolve while refusing the connection is a case of its own, declared by the tests below
+    // Nothing resolving is the default, so tests only state the variants that answer; refused connections are declared below
     private function createHostResolver(bool $resolves = false): HostResolver
     {
         $hostResolver = $this->createStub(HostResolver::class);
@@ -295,7 +295,7 @@ class DeploymentHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $results[2]['status']);
     }
 
-    // The case that used to be reported as a pass: the variant resolves, so something is served there, and the connection is refused anyway. A crawler gets no robots.txt out of it and treats that as a refusal to crawl the whole host
+    // A variant that resolves but refuses the connection used to pass, though crawlers then refuse to crawl the host
     public function testRunChecksStatusIsErrorWhenAResolvingVariantRefusesTheConnection(): void
     {
         $results = $this->createProviderWithUnreachableVariant(['example.com'])->runChecks();
@@ -305,7 +305,7 @@ class DeploymentHealthCheckProviderTest extends TestCase
         $this->assertSame(['example.com'], $results[2]['details']['certificateNames']);
     }
 
-    // The shape a shared host answers with when the alias was never added to the certificate: the hosting provider's own, naming the site nowhere. Every name is kept, since naming what the certificate does cover is what turns a failed connection into "reissue it for both spellings of the host"
+    // A shared host's own certificate when the alias was never added; all names are kept to tell what to reissue
     public function testRunChecksReportsEveryCertificateNameWhenTheyAllExcludeTheVariant(): void
     {
         $results = $this->createProviderWithUnreachableVariant(['preview.infomaniak.website', '*.infomaniak.site'])->runChecks();

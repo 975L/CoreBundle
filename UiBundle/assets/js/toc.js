@@ -22,7 +22,7 @@ export default class extends Controller {
             }
         }
 
-        // A band across the upper third of the screen, stated in percentages rather than in measured pixels: a nonced style-src drops any rule a script writes onto an element (see NoncedStyleSrcTest), so nothing here reads a layout to write one back. The room left above a section is the stylesheet's alone, through .toc-target
+        // Active band is the upper third of the screen, in percentages, since a nonced style-src drops inline rules (see NoncedStyleSrcTest)
         this.observer = new IntersectionObserver(this.update.bind(this), {
             rootMargin: "-20% 0px -70% 0px",
         });
@@ -56,7 +56,7 @@ export default class extends Controller {
             }
         }
 
-        // Between two sections - and at the top of a page whose first one starts below the band - nothing is crossing it. The entry last lit stays lit: an empty summary reads as broken where the reader has simply not reached the next section yet
+        // When no section crosses the band the last lit entry stays lit, as an empty summary would read as broken
         if (!current) {
             return;
         }

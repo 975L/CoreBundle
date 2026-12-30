@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Service;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Registry\SameAsRegistry;
 
-// Builds the schema.org graph a "contact_details" block publishes as JSON-LD, out of the very fields it displays.
-// Display and structured data are rendered apart on purpose: microdata would pin every itemprop to a displayed element, so a field left empty - and they are all optional here - would leave an empty node behind. A graph assembled here instead simply drops what wasn't filled in, and can carry what isn't displayed (geo, image URL).
+// Builds the contact block's JSON-LD apart from display, so empty fields are dropped rather than left as empty microdata
 class ContactSnippetBuilder
 {
     // Offered by ContactDetailsType; all of them are LocalBusiness/Organization subtypes accepting the properties below
@@ -63,7 +62,7 @@ class ContactSnippetBuilder
             'hasMap' => $this->value($data, 'mapUrl'),
             'address' => $this->address($data),
             'geo' => $this->geo($data),
-            // The profiles naming this same business elsewhere, contributed by whichever bundle owns them (see SameAsProviderInterface) - "hasMap" above only says a map of the place exists, where this is what ties the site and those profiles into one entity
+            // Profiles naming the same business elsewhere, from SameAsProviderInterface, tying site and profiles into one entity
             'sameAs' => $this->sameAsRegistry->all(),
             'openingHoursSpecification' => $this->openingHours($data),
         ]);
@@ -143,7 +142,7 @@ class ContactSnippetBuilder
         return $specifications;
     }
 
-    // The form hands over "HH:MM" already (a native time picker, see ContactHoursType); anything else - hand-edited data, an import - is dropped rather than guessed at, a misread "6pm" publishing a closing hour before the opening one
+    // Keeps only "HH:MM" values, dropping others rather than guessing a time such as "6pm"
     private function time(mixed $value): string
     {
         if (!preg_match('/^(\d{1,2}):(\d{2})(?::\d{2})?$/', trim((string) $value), $matches)) {
@@ -156,7 +155,7 @@ class ContactSnippetBuilder
         return $hours > 23 || $minutes > 59 ? '' : sprintf('%02d:%02d', $hours, $minutes);
     }
 
-    // The business a contact block describes is the one publishing the site: under the same "@id" as SiteBundle's publisher node, a search engine merges the two into one entity instead of reading two businesses on the home page. None on a personal site, whose publisher is a person and not this business
+    // Same "@id" as SiteBundle's publisher so search engines merge them; none on a personal site
     private function publisherId(string $name): string
     {
         $siteUrl = trim((string) $this->configService?->get('site-url'));

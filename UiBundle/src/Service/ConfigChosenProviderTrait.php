@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Service;
 
-// The connector pattern's one shared step, for a service handed tagged providers and reading through $this->configService the key that names the one in use (AgeVerifier, CaptchaVerifier, AnalyticsTracker, MapProviderResolver): what each then asks of the provider stays its own
+// Shared connector step: the config key naming which tagged provider is in use
 trait ConfigChosenProviderTrait
 {
     /** @var array<string, object> */

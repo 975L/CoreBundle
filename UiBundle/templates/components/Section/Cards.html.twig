@@ -1,7 +1,7 @@
 {# Dynamic usage only: "slots" holds real Block entities, wrapped in ".cards" so a slot renders the same here as bare in the page #}
 {# A headingless <section> is invalid HTML, hence the <div> fallback #}
 {% set tag = (eyebrow|default('') or title|default('')) ? 'section' : 'div' %}
-{# A slot its editor set aside or out of its dates renders nothing at all (see Block::isShownAt()), so it is dropped here rather than left to open a cell with nothing in it - and the row below then counts what is actually shown, a container whose every slot is hidden rendering no row at all. Merged back into a plain array, "filter" yielding a generator that the length test below would consume before the loop ever ran #}
+{# Hidden or out-of-date slots are dropped first, merged into an array so the length test does not consume the generator #}
 {% set slots = []|merge(slots|filter(s => s is block_shown)) %}
 {# Matched, not interpolated: the value comes from stored block data and must not write any class name #}
 {% set background = background|default('') in ['muted', 'primary', 'dark'] ? ' section--bg-' ~ background : '' %}

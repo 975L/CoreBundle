@@ -1,8 +1,8 @@
 <?php
 
 /*
- * (c) 2026: 975L
- * (c) 2026: Laurent Marquet
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
  *
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Service;
 
-// The site's own mobile app as the two systems know it, read from the "app-*" settings: what its native sign-in is checked against, and what the site publishes for the phones to trust it (see AppAssociationController)
+// The site's mobile app from the "app-*" settings, used to check native sign-in and publish what phones trust (see AppAssociationController)
 class MobileApp
 {
     // A SHA-256 fingerprint as the Play Console and keytool write it, its colons gone

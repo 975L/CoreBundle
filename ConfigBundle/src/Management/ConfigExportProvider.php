@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Management;
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// Exports every site_config row - single source of truth for ConfigCrudController's exportCsv/exportJson/exportContent (the standalone "Sync" export) and for the "export sync all" dashboard shortcut (see SyncAllExporter, ExportProviderInterface)
+// All site_config rows, single source for Sync exports and the sync all shortcut
 class ConfigExportProvider implements ExportProviderInterface
 {
     public function __construct(
@@ -46,7 +46,7 @@ class ConfigExportProvider implements ExportProviderInterface
         return ['items' => $items, 'files' => []];
     }
 
-    // Same rows used by exportCsv/exportJson (raw table dump) - restricted configs (backup DB credentials, payment API keys...) are excluded below ROLE_SUPER_ADMIN, same restriction as the CRUD itself; is_restricted is nullable, legacy rows must NOT be treated as restricted
+    // Raw rows without restricted ones below ROLE_SUPER_ADMIN, null is_restricted not counted as restricted
     public function fetchRows(): array
     {
         $sql = 'SELECT `label`, `slug`, `is_sensitive`, `is_restricted`, `value`, `kind`, `choices`, `group`, `description`, `severity`, `creation`, `modification` FROM `site_config`';

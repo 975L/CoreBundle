@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/favorite-store.js against a real localStorage, including a browser that refuses it
-// Everything here is a promise about storage: that a refused one reads as an empty list instead of taking the page down, that no identifier is minted for someone who merely reads, and that the server's answer overwrites what this browser assumed. Storage is the one thing an emulated environment provides in name only
+// favorite-store.js against real localStorage: refused storage reads as empty, readers get no identifier, and the server answer overwrites local state
 #[Group('browser')]
 class FavoriteStoreBehaviourTest extends JsCase
 {

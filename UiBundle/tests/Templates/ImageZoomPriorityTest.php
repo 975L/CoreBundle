@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The picture a page is built around is above the fold, so this component defaults to eager - but a zoom placed further down has to be able to say so, and Twig's "default" filter fires on false as well as on undefined, which silently takes that choice away
+// Zoom defaults to eager, but Twig's "default" fires on false too, which would remove the lazy choice
 class ImageZoomPriorityTest extends TestCase
 {
     private const string TEMPLATE = 'templates/components/Image/Zoom.html.twig';

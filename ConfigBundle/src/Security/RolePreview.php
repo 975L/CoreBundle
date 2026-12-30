@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 
-// Lets an account look at the site through a lower level of the role ladder without a second account. Only the session remembers the level: the token and the user keep their real roles - a reduced token would be written back to the session by the firewall and become the real one - and RolePreviewRoleVoter is what hands the reduced set to every isGranted()
+// Previews the site as a lower role level, kept only in the session so real roles are never overwritten, applied by RolePreviewRoleVoter
 class RolePreview
 {
     public const string SESSION_KEY = 'c975l_role_preview';
@@ -85,7 +85,7 @@ class RolePreview
         $this->requestStack->getSession()->remove(self::SESSION_KEY);
     }
 
-    // The level the session holds, not yet checked against any role - what spares the back office rendering a banner nobody will see. Read without ever starting a session, and before any config is read: this runs on every isGranted() of every request, anonymous visitors included, and opening a session for them would make every page uncacheable
+    // The session's level, unchecked, read without starting a session as this runs on every isGranted() and would make pages uncacheable
     public function storedLevel(): ?string
     {
         $request = $this->requestStack->getCurrentRequest();
@@ -98,7 +98,7 @@ class RolePreview
         return \is_string($level) ? $level : null;
     }
 
-    // Each level and the role it stands for, top to bottom - also what c975l:config:tutorial-account opens its account at. A role config left empty (c975l:config:load-all not run yet, or a site emptying it) drops its level rather than matching an empty role
+    // Each level and its role, top down, also used by c975l:config:tutorial-account; an empty role config drops the level instead of matching
     /** @return array<string, string> */
     public function ladder(): array
     {

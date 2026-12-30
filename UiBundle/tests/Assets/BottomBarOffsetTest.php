@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The scroll buttons sit in the bottom corner, exactly where another bundle fixes a bar of its own (ShopBundle's basket bar): the room that bar takes is published as --bottom-bar-height on the body, and read here, so neither bundle knows the other's classes. A hardcoded offset puts the buttons back behind the bar, which no test in that other bundle would catch
+// Scroll buttons clear bottom bars such as ShopBundle's basket via --bottom-bar-height, so neither bundle knows the other's classes
 class BottomBarOffsetTest extends TestCase
 {
     /**

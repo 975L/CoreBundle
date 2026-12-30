@@ -66,7 +66,7 @@ class UiMediaNamer implements NamerInterface
 
         // Singleton site-wide graphics (favicon, apple-touch-icon, og-image, logo) need a fixed, predictable filename at the root of public/ - no uniqid (would break the well-known URL)
         if ($object instanceof Media && $object->isSingletonRole()) {
-            // Roles with a fixed icon spec (favicon, apple-touch-icon) always end up in that exact format, whatever the uploaded file was - see VichImageResizeListener, which converts it after upload. Other singleton roles (og-image, logo) are resized and forced to webp just like in-content block images (see VichImageResizeListener::processImage), so the extension must match that. The og-image is webp even for an SVG upload, rasterized before that same conversion - a logo SVG stays SVG
+            // Extension per role: favicon and apple-touch-icon fixed formats, og-image webp even from SVG, SVG logo stays SVG
             $spec = $object->getFixedIconSpec();
             $extension = match (true) {
                 null !== $spec => $spec['format'],
@@ -77,14 +77,14 @@ class UiMediaNamer implements NamerInterface
             return $object->getVichMediaPath() . '.' . $extension;
         }
 
-        // A Page's or a UrlMetadata's own og-image is rasterized like the site-wide one, so an SVG upload is named webp here too. ".webp" is only promised to an entity VichImageResizeListener converts: anything else would keep its jpeg or png bytes under a name that lies about them
+        // Page and UrlMetadata og-images are rasterized too, webp only promised to entities VichImageResizeListener converts
         $extension = $object instanceof Media && $object->isOgImage() ? 'webp' : $this->determineExtension($file, $object instanceof VichImageResizableInterface, $object instanceof VichPrivateFileInterface);
         $basePath = $object instanceof Media ? $this->resolveBasePath($object) : $object->getVichMediaPath();
 
         return $basePath . '-' . uniqid() . '.' . $extension;
     }
 
-    // An admin-typed Media::$name (e.g. "Rapport annuel") always wins over the auto "block-{kind}-{id}" path, slugified so the stored/physical filename stays readable and URL-safe - falls back to getVichMediaPath() when no name was given
+    // Admin name slugified into the filename, else falls back to getVichMediaPath()
     private function resolveBasePath(Media $entity): string
     {
         $name = trim((string) $entity->getName());
@@ -98,7 +98,7 @@ class UiMediaNamer implements NamerInterface
         return ('.' !== $dir ? $dir . '/' : '') . $slug;
     }
 
-    // Whatever goes under public/ comes out of AllowedUploadExtension's list, read off the bytes for the common images and otherwise off a name nobody here wrote: the form's constraint is one door, an import or another bundle's form reach this namer without it. A class of files that never leaves private/ (a paid .cbz, a .7z) keeps its own extension, which neither a web server nor a browser reads there: not so a members-only Media, which unticking moves to public/
+    // Public extensions follow AllowedUploadExtension, byte-read for images; private/ files keep theirs, unlike unticked media
     private function determineExtension(File $file, bool $convertToWebp = true, bool $private = false): string
     {
         $extension = self::IMAGE_EXTENSIONS[(string) $file->getMimeType()] ?? strtolower($file->getExtension());

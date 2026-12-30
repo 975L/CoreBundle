@@ -12,12 +12,10 @@ namespace c975L\ConfigBundle\Tests\Service;
 
 use PHPUnit\Framework\TestCase;
 
-// Holds HealthCheck::USER_AGENT's own docblock to its word - "sent by every client that probes a site on the console's behalf" was written once and then contradicted by five clients that set no agent at all, which RateLimitListener then counted against the very site being measured.
-//
-// Swept from the source rather than exercised through each client, so a probe added tomorrow is covered the day it is written instead of the day someone remembers to test it. The polarity is deliberate: every caller is held to the contract unless it is named below, an unknown new client failing the test rather than slipping past it
+// Scans source to ensure every probing client sends HealthCheck::USER_AGENT, unless listed, so new clients are covered
 class HealthCheckUserAgentTest extends TestCase
 {
-    // The callers that talk to a third party rather than probing a site: announcing ourselves as a health checker to an OAuth provider, a crawler-list host or IndexNow would be a lie, and none answers to our own rate limiter
+    // Callers talking to third parties, for which announcing a health checker would be a lie and our limiter irrelevant
     private const array NOT_PROBES = [
         'AiCrawlerListClient.php',
         'IndexNowClient.php',

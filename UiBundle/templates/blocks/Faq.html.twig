@@ -1,4 +1,4 @@
-{# The questions a page is asked, each unfolding under its own summary - "details"/"summary" rather than a script, so the accordion works before any JavaScript loads and a printed page shows every answer #}
+{# FAQ accordion in native details/summary, working without JavaScript #}
 {% set items = items|default([])|filter(item => item.question|default('')) %}
 {% if items is not empty %}
     {% set columns = columns|default(1) %}
@@ -6,7 +6,7 @@
     <section class="block-section faq faq--cols{{ columns }}"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: title|default(''), eyebrow: ''}) }}
-            {# One name shared by the questions of this block, as the product items do: the browser folds the open answer when another unfolds, without a script - and scoped by the anchor, so two blocks on a page leave each other alone #}
+            {# One name per block, scoped by anchor, so opening an answer folds the others without script #}
             {% set group = 'faq-' ~ (anchor_id|default('') ?: 'items') %}
             <div class="faq__items">
                 {% for item in items %}
@@ -32,7 +32,7 @@
             }]) %}
         {% endfor %}
         {% if questions is not empty %}
-            {# One "@id" per page, shared by every faq block on it: a page gathering several blocks publishes one FAQPage holding all their questions, the nodes being merged on it, rather than several FAQPage where one is expected #}
+            {# One "@id" per page so several faq blocks merge into a single FAQPage #}
             {% set faqJsonLd = {'@context': 'https://schema.org', '@type': 'FAQPage', '@id': app.request|default(null) ? absolute_url(app.request.pathinfo) ~ '#faq' : '', 'mainEntity': questions}|filter(value => value is not empty) %}
             <script type="application/ld+json">{{ json_ld(faqJsonLd) }}</script>
         {% endif %}

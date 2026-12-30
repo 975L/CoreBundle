@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Analytics;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\AnalyticsProviderInterface;
 
-// Matomo, self-hosted, meant for the CNIL-exempt setup its configuration entry describes (anonymised IP, no cross-site matching, 13 months at most, Do Not Track honoured), which is why it runs outside the cookie banner
+// Self-hosted Matomo in CNIL-exempt setup (anonymised IP, 13 months max, Do Not Track), so it runs outside the cookie banner
 class MatomoProvider implements AnalyticsProviderInterface
 {
     public function __construct(

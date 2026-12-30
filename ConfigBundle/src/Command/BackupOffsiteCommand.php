@@ -25,27 +25,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
+// Mirrors exactly the folders in "mirror" mode to the offsite copy, which must keep its own snapshots; --ack only records an outside pull
 /**
- * Mirrors the folders declared in "mirror" mode to wherever the install keeps its offsite copy.
- *
- * Usage:
- *   php bin/console c975l:config:backup:offsite            # mirror the declared folders
- *   php bin/console c975l:config:backup:offsite --ack      # transfer nothing, record that one happened
- *
- * Separate from c975l:config:backup because the two have neither the same cadence nor the same duration: the
- * database is small and wanted every few hours, the uploads are large and written once, so they are worth a
- * nightly pass and nothing more. The first run of a media-heavy site transfers everything and takes as long as
- * that takes - seed it by hand once, from an SSH session, rather than letting it block the scheduler's single
- * worker for an hour. Every run after that carries only the files added since, which is the whole point of
- * mirroring content that never changes.
- *
- * The mirror is exact, deletions included: the destination must take its own snapshots (a Hetzner Storage Box
- * does, read-only and out of this server's reach), which are what bring back a file deleted or overwritten here.
- *
- * --ack is for installs that don't push at all: an outside machine pulls the backups (the safer model, the
- * server then holding no credentials to its own backup) and calls this afterwards, so the dashboard knows the
- * files did leave. Without it, a site that pulls would be permanently reported as never backed up offsite.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -84,7 +65,7 @@ class BackupOffsiteCommand extends Command
             return Command::SUCCESS;
         }
 
-        // A failure, as for c975l:config:backup: a site meant to send its backups offsite that cannot is to be told. One whose backups are pulled by an outside machine drops the task from its schedule and records the pull with --ack
+        // Failure if offsite backup cannot run, sites pulled from outside dropping the task and recording with --ack
         $reason = $this->offsiteSynchronizer->getUnavailabilityReason();
         if (null !== $reason) {
             $io->error($reason);
@@ -134,7 +115,7 @@ class BackupOffsiteCommand extends Command
         return Command::SUCCESS;
     }
 
-    // Read back from the destination rather than counted here: an rclone run exiting 0 says the transfer was accepted, not that the files are there - the same reason this bundle reads its archives back with bzip2 --test instead of trusting tar's exit code
+    // Reads back from the destination, since rclone exit 0 means accepted, not that files are there
     private function verify(SymfonyStyle $io): array
     {
         $size = $this->offsiteSynchronizer->size('files');

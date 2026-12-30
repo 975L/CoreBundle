@@ -114,7 +114,7 @@ class OAuthUserResolverTest extends TestCase
         $this->assertFalse($resolution->passwordReset);
     }
 
-    // Nobody knows it, the owner included - "forgot password" is how they give themselves one. Filled rather than left null, which would mean a migration on every site plus a null to guard in the login form and in the password reset
+    // Nobody knows the password, "forgot password" gives one; filled rather than null to avoid migrations and guards
     public function testACreatedAccountCarriesARandomPassword(): void
     {
         $hashed = [];
@@ -218,7 +218,7 @@ class OAuthUserResolverTest extends TestCase
         $this->assertSame(0, $flushes);
     }
 
-    // Pre-account hijacking: anyone can register someone else's address at the public form without ever confirming it. Enabling that account as it stands would hand it to its real owner with the password whoever created it chose still working
+    // Pre-account hijacking: enabling an unconfirmed account would hand it over with a password its creator chose
     public function testAnAccountThatNeverConfirmedItsEmailLosesItsPasswordBeforeBeingEnabled(): void
     {
         $squatted = new User()
@@ -284,6 +284,19 @@ class OAuthUserResolverTest extends TestCase
         $resolver = new OAuthUserResolver($this->createEntityManager($existing), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(registrationOpen: false), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
 
         $this->assertSame($existing, $resolver->resolve(new OAuthIdentity('visitor@example.test', true))->user);
+    }
+
+    // An accent-insensitive collation finds the account from a look-alike address, which proves nothing about the one it holds; the case alone changes nothing
+    public function testALookAlikeAddressDoesNotOpenTheAccount(): void
+    {
+        $existing = new User()->setEmail('visitor@example.test')->setPassword('untouched')->setIsVerified(true)->setIsEnabled(true);
+        $resolver = new OAuthUserResolver($this->createEntityManager($existing), $this->createPasswordHasher(), $this->createNotifier(), $this->createFormRepository(), $this->createEventDispatcher(), new FormActionRegistry(), $this->createStub(AccountApprover::class));
+
+        $refused = $resolver->resolve(new OAuthIdentity('vísitor@example.test', true));
+
+        $this->assertNull($refused->user);
+        $this->assertSame(OAuthResolution::REASON_EMAIL_NOT_VERIFIED, $refused->reason);
+        $this->assertSame($existing, $resolver->resolve(new OAuthIdentity('Visitor@example.test', true))->user);
     }
 
     // The whole safety of linking accounts by email alone: without this, anyone could declare someone else's address at a provider that doesn't check it and be handed their account

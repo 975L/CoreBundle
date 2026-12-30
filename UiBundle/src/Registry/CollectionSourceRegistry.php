@@ -19,7 +19,7 @@ class CollectionSourceRegistry
     private array $providers = [];
     private ?array $sources = null;
 
-    // Called once per tagged provider by ProviderPass - just stores the provider, same as every other registry in this bundle (e.g. MediaUsageRegistry): calling getSources() here would run it (and any DB query behind it, e.g. CollectionEntrySourceProvider's) on every request that merely constructs this registry (PageController and CollectionType both inject it directly), not only requests that actually need a source's choices/items/detail
+    // Only stores the provider, as calling getSources() here would run DB queries on every request building the registry
     public function addProvider(CollectionSourceProviderInterface $provider): void
     {
         $this->providers[] = $provider;
@@ -49,7 +49,7 @@ class CollectionSourceRegistry
         $choices = [];
         foreach ($this->sources() as $key => $source) {
             $label = $source['label'];
-            // Two providers sharing the same label would otherwise collide on this array's own key, silently hiding whichever source got merged in first (see addProvider()) - disambiguate instead of losing one of them
+            // Disambiguates duplicate provider labels, else one source would silently hide the other
             if (isset($choices[$label])) {
                 $label .= ' (' . $key . ')';
             }
@@ -59,7 +59,7 @@ class CollectionSourceRegistry
         return $choices;
     }
 
-    // How many items this source holds, asked for without building a single one - null when it declares no "count", which is every source until its own bundle adds one (see CollectionSourceProviderInterface)
+    // Item count without building items, null when the source declares no "count"
     public function count(string $source): ?int
     {
         $count = $this->sources()[$source]['count'] ?? null;
@@ -67,7 +67,7 @@ class CollectionSourceRegistry
         return null === $count ? null : $count();
     }
 
-    // The cache tags this source's items are stored under, empty when the provider declared none - which is how a source says its items must be rendered live, see CollectionSourceProviderInterface; @return string[]
+    // Cache tags of the source's items, empty meaning rendered live; @return string[]
     public function cacheTags(string $source): array
     {
         return $this->sources()[$source]['cacheTags'] ?? [];
@@ -90,7 +90,7 @@ class CollectionSourceRegistry
         return ($sources[$source]['items'])($limit);
     }
 
-    // Tolerant on purpose, like items(): a source with no "detail" capability, or an unknown item slug, simply yields no detail view - the caller (PageController) falls through to a 404; @return array<string, mixed>|null template variables, not rendered HTML - see CollectionSourceProviderInterface's own docblock for the "title" convention
+    // No "detail" or unknown slug gives no view and a 404; @return array<string, mixed>|null template variables, not HTML
     public function detail(string $source, string $slug): ?array
     {
         $sources = $this->sources();

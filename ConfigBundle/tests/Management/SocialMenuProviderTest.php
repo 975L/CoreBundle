@@ -17,7 +17,7 @@ use PHPUnit\Framework\TestCase;
 
 class SocialMenuProviderTest extends TestCase
 {
-    // MenuBuilder groups sections on "domain.label", so this pair has to be spelled exactly as SocialBundle spells its own or the back office draws two "Social" headers. Written as a literal rather than read from SocialBundle, which this bundle does not depend on and must not: it is the socle
+    // MenuBuilder groups on "domain.label", spelled literally as SocialBundle does without depending on it, avoiding two "Social" headers
     public function testTheSectionIsSpelledTheWaySocialBundleSpellsIt(): void
     {
         $this->assertSame(

@@ -17,7 +17,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 
-// The block writes its own section head around whatever the runtime hands back (see CollectionRuntimeTest for the entry itself), and what it does with nothing at all is the whole point of that head being conditional
+// The block writes its section head around the runtime output, and only when there is something (see CollectionRuntimeTest)
 class CollectionEntryMarkupTest extends TestCase
 {
     public function testTheEntryIsWrappedInASectionCarryingItsHead(): void

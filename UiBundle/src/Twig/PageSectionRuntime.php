@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
 use Twig\Extension\RuntimeExtensionInterface;
 
-// Draws the sections providers add to a page holding no keyed list of its own (a product, a campaign): the page names its slots, each call prints the sections coming after that slot, and the closing call without a slot prints the rest
+// Draws providers' sections for pages without a keyed list: each call prints those after the named slot, the final call without a slot the rest
 class PageSectionRuntime implements RuntimeExtensionInterface
 {
     /** @var array<string, list<PageSection>> */

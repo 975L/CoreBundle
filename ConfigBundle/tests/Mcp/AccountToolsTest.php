@@ -32,7 +32,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// What an agent touches of the accounts, its own tokens and the configuration: approval only for the accounts its administrator may manage, its own tokens alone, no secret nor any entry deciding who may do what
+// Agent limits: approve only manageable accounts, only own tokens, no secrets or access-deciding entries
 class AccountToolsTest extends TestCase
 {
     use McpGuardTestTrait;

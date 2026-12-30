@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A band carrying a mention beside its title lays the two on one line. Written on ":has()" and not on every band on purpose: "flex" changes how a long title wraps, and a card with nothing beside its title has to stay the block it has always been.
+// A band with a mention beside its title puts both on one line, via ":has()" only, since "flex" would change how long titles wrap
 class CardHeaderAsideTest extends TestCase
 {
     /**

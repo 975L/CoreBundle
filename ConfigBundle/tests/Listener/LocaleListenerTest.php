@@ -57,17 +57,14 @@ class LocaleListenerTest extends TestCase
         return new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
     }
 
-    /**
-     * The site says nothing of its own, so SiteLocales falls back on what the kernel was given.
-     *
-     * @param list<string> $locales
-     */
+    // The site says nothing of its own, so SiteLocales falls back on what the kernel was given.
+    /** @param list<string> $locales */
     private function siteLocales(array $locales): SiteLocales
     {
         return new SiteLocales($locales, $locales[0] ?? 'en');
     }
 
-    // Reading the site in English is a choice about the content, not about the screens an editor works on: one key for both had the whole back office change language behind them the moment they clicked a flag on the front
+    // Reading the site in English must not change the back office language when a front flag is clicked
     public function testTheFrontChoiceIsNotAnsweredWithInTheBackOffice(): void
     {
         $event = $this->createEvent(['accept-language' => 'fr'], 'en', path: '/management/collection');
@@ -87,7 +84,7 @@ class LocaleListenerTest extends TestCase
         $this->assertSame('en', $event->getRequest()->getLocale());
     }
 
-    // A front page whose path merely starts with the back office's is a front page: read as management it would answer in the back office's language, and a flag clicked on it would change the language of the whole back office
+    // A front path merely starting with the back office's must not be read as management and switch its language
     public function testAFrontPathMerelyStartingWithTheBackOfficesIsAnsweredFromTheFront(): void
     {
         $event = $this->createEvent(['accept-language' => 'fr'], 'en', path: '/management-de-projet');

@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The pencil over an entity's public page, and over the cards and fields a cached fragment marks: what the templates must hold for edit-pencils.js and blockEditOverlay to meet, read out of the files that actually ship
+// What templates must hold for edit-pencils.js and blockEditOverlay to meet over entity pages and cached fragments
 class EntityEditPencilTest extends TestCase
 {
     // Registered lazily, under the kebab-case identifier the "data-edit-pencils-pattern-value" binding is derived from

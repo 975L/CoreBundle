@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Templates;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The "france/terms-of-sales" model in each locale: the sections the satellite bundles add by name, the consumer mediator the site names, and digital items delivered on an account as well as for download (a card back, a credit), which the withdrawal waiver has to cover too
+// "france/terms-of-sales" per locale: satellite sections, named mediator, and account-delivered digital items covered by the withdrawal waiver
 class TermsOfSalesModelTest extends TestCase
 {
     /** @return iterable<array{string, string}> */

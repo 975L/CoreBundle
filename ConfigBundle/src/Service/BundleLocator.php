@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use Composer\InstalledVersions;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Where the c975L bundles this application runs actually sit on disk - what every "read something from each installed c975L bundle" service (configs.json, scaffold, assets, sources) asks instead of guessing at "vendor/c975l/<package>". A package is free to ship several bundles: c975l/core-bundle ships two, one directory deeper than that guess ever looked
+// Locates the installed c975L bundles on disk, a package being free to ship several, as c975l/core-bundle does
 class BundleLocator
 {
     private const string NAMESPACE_PREFIX = 'c975L\\';
@@ -29,12 +29,8 @@ class BundleLocator
     ) {
     }
 
-    /**
-     * Each registered c975L bundle's own directory, keyed by bundle name ("c975LConfigBundle" => "…/core-bundle/ConfigBundle").
-     * Registered, not merely installed: a bundle absent from bundles.php contributes nothing to the application anyway.
-     *
-     * @return array<string, string>
-     */
+    // Directory of each c975L bundle registered in bundles.php, keyed by bundle name; merely installed ones contribute nothing
+    /** @return array<string, string> */
     public function directories(): array
     {
         $directories = [];
@@ -48,7 +44,7 @@ class BundleLocator
         return $directories;
     }
 
-    // The directory of the c975L bundle a class belongs to, matched on its namespace - what lets a registry resolve a contribution back to the bundle that shipped it. Null for a class living anywhere else, the consuming application's own services included.
+    // Directory of the c975L bundle a class belongs to by its namespace, null for any other class
     public function directoryForClass(string $class): ?string
     {
         $path = null;
@@ -69,14 +65,8 @@ class BundleLocator
         return $path;
     }
 
-    /**
-     * The directories of the c975L packages Composer installed but the application did not register in bundles.php -
-     * what a destructive caller has to know about before taking their contribution for gone (see ConfigPruneCommand).
-     * Read off Composer's own registry rather than off a path pattern, and widened to each package's immediate
-     * subdirectories, a package being free to ship several bundles the way this one does.
-     *
-     * @return list<string>
-     */
+    // Directories of the c975L packages installed but not registered, read from Composer, to check before deleting their contribution (see ConfigPruneCommand)
+    /** @return list<string> */
     public function unregisteredDirectories(): array
     {
         $registered = array_filter(array_map(realpath(...), array_values($this->directories())));
@@ -103,11 +93,8 @@ class BundleLocator
         return array_values(array_unique($directories));
     }
 
-    /**
-     * The subdirectory of that name in each of them, skipping the bundles not shipping one.
-     *
-     * @return array<string, string>
-     */
+    // That subdirectory in each bundle shipping one
+    /** @return array<string, string> */
     public function subdirectories(string $name): array
     {
         $directories = [];

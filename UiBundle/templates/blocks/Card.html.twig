@@ -1,15 +1,15 @@
 {# Adapter mapping Block data to the Card component; "imageUrl" is a no-op fallback for CollectionItem #}
 {% set cardMedia = block.media|length > 0 ? block.media|first : null %}
 {% set resolvedImageUrl = cardMedia ? vich_uploader_asset(cardMedia) : imageUrl|default(null) %}
-{# Matched against the twelve hues, not interpolated: the value comes from stored block data and must not write any class name (same rule as "background" in the section components). See BlockAccentChoiceType #}
+{# Matched against the twelve hues, as stored data must not write any class name (see BlockAccentChoiceType) #}
 {% set accentClass = accent|default('') in ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'grey'] ? 'card--accent-' ~ accent : '' %}
-{# Matched against the closed steps for the same reason, and shared with the flip card rather than prefixed "card-": both kinds read the very same token off these classes (see sass/_block-surface.scss). Unset writes none at all, and the card keeps whatever this site's theme gives it. See BlockRadiusChoiceType / BlockShadowChoiceType #}
+{# Matched against closed steps and shared with the flip card (_block-surface.scss); unset writes no class #}
 {# Matched against the two named steps for the same reason, the unset value being the row of three every card held before the field existed. See BlockCardSizeChoiceType #}
 {% set sizeClass = size|default('') in ['compact', 'big'] ? 'card--' ~ size : '' %}
 {% set radiusClass = radius|default('') in ['none', 'small', 'medium', 'large'] ? 'block-radius-' ~ radius : '' %}
 {% set shadowClass = shadow|default('') in ['none', 'small', 'medium', 'large'] ? 'block-shadow-' ~ shadow : '' %}
 {% set classes = [class|default([])|join(' '), accentClass, sizeClass, radiusClass, shadowClass]|filter(name => name)|join(' ') %}
-{# Read under its own name because the nesting below happens inside the component's context, where the card's own "content" prop - empty, nothing being passed to it - takes the place of this block's data #}
+{# Renamed because the card's own empty "content" prop would shadow this block's data in the nesting below #}
 {% set blockContent = content|default('') %}
 {% if resolvedImageUrl or url %}
     <twig:c975LUi:Card:Card id="{{ id|default('') }}" title="{{ title }}" level="{{ level|default('') }}" class="{{ classes }}">

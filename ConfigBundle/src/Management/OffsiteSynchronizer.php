@@ -15,14 +15,10 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 
-// Sends what the backup produced to wherever the install keeps its offsite copy, through rclone.
-//
-// What this class deliberately does not hold: credentials. site-backup-offsite-target names a remote ("storagebox:example.com"), nothing more - the secrets stay in rclone's own configuration, outside the application and outside the database. Nor is the binary's location configurable: a free-form path read from a back-office entry is an arbitrary code execution offered to any admin account that gets compromised, which is not something a public bundle does.
-//
-// An install that would rather have an outside machine pull its backups leaves the entry empty: nothing is sent, and c975l:config:backup:offsite --ack is what that machine calls to say the files did leave.
+// Sends backups through rclone to a remote, holding no credentials nor binary path, to block code execution via admin
 class OffsiteSynchronizer
 {
-    // A remote name as rclone spells it, then an optional path under it - letters, digits and the handful of separators a path needs, so nothing reaching Process can be read as an option or as another command
+    // rclone remote and optional path, restricted characters so Process reads no option or command
     private const string TARGET_PATTERN = '#^[A-Za-z0-9_-]+:[A-Za-z0-9._/-]*$#';
 
     public function __construct(
@@ -55,19 +51,19 @@ class OffsiteSynchronizer
         return null === $this->findRclone() ? 'rclone was not found in the PATH nor in the project\'s bin/ folder.' : null;
     }
 
-    // The dated archives: copied, never synced. They are added to and purged locally on their own retention window, and a sync would mirror that purge onto the offsite copy - which is precisely the history the offsite copy exists to keep longer
+    // Archives are copied, never synced, so local purging keeps offsite history
     public function copy(string $localPath, string $remoteSubPath, int $timeout = 1800): array
     {
         return $this->run(['copy', $localPath, $this->remote($remoteSubPath)], $timeout);
     }
 
-    // The mirrored folders: synced, so the destination is an exact copy of the local side, deletions included. Versioning is the destination's job: its own snapshots keep the history, out of reach of this server even if its credentials leak
+    // Mirrored folders are synced, deletions included, versioning left to destination snapshots out of server reach
     public function sync(string $localPath, string $remoteSubPath, int $timeout = 3600): array
     {
         return $this->run(['sync', $localPath, $this->remote($remoteSubPath)], $timeout);
     }
 
-    // What is actually at the destination, read back from it rather than counted here: an rclone run that exits 0 says the transfer was accepted, not that the files are there, and this bundle already reads its archives back rather than trusting tar's exit code
+    // Reads back the destination, since rclone exit 0 means accepted, not stored
     public function size(string $remoteSubPath, int $timeout = 600): ?array
     {
         $result = $this->run(['size', '--json', $this->remote($remoteSubPath)], $timeout);
@@ -89,8 +85,7 @@ class OffsiteSynchronizer
         return '' === $subPath ? $this->getTarget() : $this->getTarget() . '/' . $subPath;
     }
 
-    // Modest concurrency and no buffering on purpose: rclone is written in Go and will happily take hundreds of megabytes, which a managed host capping memory per process kills without a word.
-    // Protected rather than private so the tests can check how rclone's own output is read back without a binary to run - the whole point being what this class makes of an exit code and a message
+    // Low concurrency and no buffering so managed host memory caps do not kill rclone, protected for tests
     protected function run(array $arguments, int $timeout): array
     {
         $reason = $this->getUnavailabilityReason();
@@ -114,13 +109,7 @@ class OffsiteSynchronizer
         ];
     }
 
-    // rclone.conf at the root of the project when the install has one, rclone's own default otherwise.
-    //
-    // Left to itself, rclone reads ~/.config/rclone/rclone.conf - which resolves in an interactive SSH session and may not under a task scheduler, where HOME is often absent or different. rclone then starts with no remote configured at all and reports the target as unknown, a failure that reads exactly like "rclone doesn't work on this host". A path under the project depends on nothing but the project.
-    //
-    // The root rather than var/: var/ is a runtime scratch folder nobody writes to by hand, and the local backup scripts that skip it would skip this file too - the one file whose loss stops the backups from leaving. At the root it sits with the other tool configuration an operator maintains, still outside the document root.
-    //
-    // It is a location, not a setting: nothing in the database points here, so no back-office entry can aim rclone at a file of someone else's choosing. The scaffold adds it to .gitignore, credentials never being committed
+    // Project root rclone.conf if present, since HOME may be absent under schedulers, a location not a back office setting
     public function getConfigFile(): ?string
     {
         $file = $this->parameterBag->get('kernel.project_dir') . '/rclone.conf';
@@ -135,8 +124,7 @@ class OffsiteSynchronizer
         return null === $file ? [] : ['--config', $file];
     }
 
-    // The PATH first, then the project's own bin/ - where a host that ships no rclone takes the single static binary its own admin put there. Never a path read from configuration.
-    // Protected rather than private for the same reason as run(): a test that checks which arguments a command builds must not depend on the machine running it having rclone installed
+    // rclone from PATH or project bin/, never a configured path, protected for tests
     protected function findRclone(): ?string
     {
         $local = $this->parameterBag->get('kernel.project_dir') . '/bin/rclone';

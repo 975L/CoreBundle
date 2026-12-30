@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Service;
 use c975L\UiBundle\Service\WhatsNewProvider;
 use PHPUnit\Framework\TestCase;
 
-// The provider reads a fixed path (dirname(__DIR__, 2) . '/config/whatsnew.json' relative to tests/Service), i.e. this bundle's own real config/whatsnew.json - there is no way to inject a fixture file. Assertions below therefore parse that same real file rather than hardcoding its content, so the tests stay valid as entries are appended over time.
+// Reads the real config/whatsnew.json since no fixture can be injected, so assertions parse that file rather than hardcoding entries
 class WhatsNewProviderTest extends TestCase
 {
     private ?string $originalLocale = null;

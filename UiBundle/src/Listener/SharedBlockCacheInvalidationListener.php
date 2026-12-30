@@ -16,7 +16,7 @@ use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// A shared block created after a pointer naming its slug was cached - an import, a slug typed before the content - reaches that pointer through the slug's own tag (see BlockCacheTagResolver). Its later edits need nothing here: OwnedBlocksCacheListener and BlockCacheInvalidationListener already empty its owner tag and its blocks' tags
+// A shared block created after its pointer was cached reaches it through the slug tag
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postFlush)]
 class SharedBlockCacheInvalidationListener

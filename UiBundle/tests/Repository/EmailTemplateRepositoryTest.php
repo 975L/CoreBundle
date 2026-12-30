@@ -39,7 +39,7 @@ class FakeEmailTemplateRepository extends EmailTemplateRepository
     }
 }
 
-// The version of an e-mail to send somebody being written to in a given language: three tries rather than one, so a customer who ordered in a language the shop has stopped writing that e-mail in still gets the e-mail
+// Email version for a language tries three options, so customers in a language no longer written still get it
 class EmailTemplateRepositoryTest extends TestCase
 {
     public function testTheRecipientsOwnLanguageIsTakenFirst(): void

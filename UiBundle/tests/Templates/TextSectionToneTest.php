@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Tests\Templates;
 use c975L\UiBundle\Form\Block\TextSectionType;
 use PHPUnit\Framework\TestCase;
 
-// The "secondary" presentation of a "text_section" - a section standing beside a louder one rather than carrying the page on its own. It spans a form, a block adapter, a component and the stylesheet, and only holds together if the four agree on the one value that writes a class
+// The "secondary" text_section holds only if form, block adapter, component and stylesheet agree on the value writing the class
 class TextSectionToneTest extends TestCase
 {
     private function read(string $path): string

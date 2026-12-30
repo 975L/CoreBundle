@@ -56,8 +56,7 @@ class AiControllerDataAttributesTest extends TestCase
         $this->assertStringContainsString('persist: key', $twig);
     }
 
-    // "this.element.dataset.aiAssistantAskUrlValue" -> "data-ai-assistant-ask-url-value"
-    // An assignment is skipped: a controller also writes data-* on elements it builds itself, and those are read by another controller (see ConfigBundle's guided-project.js) rather than written by this template
+    // Maps dataset keys to data-* attributes; assignments are skipped since those attributes are read by another controller (see guided-project.js)
     private function datasetAttributes(string $script): array
     {
         preg_match_all('/dataset\.([A-Za-z0-9]+)\b(?!\s*=[^=])/', $script, $matches);

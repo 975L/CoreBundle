@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Twig;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// Twig resolves a function call at compile time and an include at render time: a template calling a bundle's function answers 500 on every page of a site not installing it, whatever runtime guard wraps it
-// The layout moved here in 08/2026, the share band with it, so the rule that protected it in SiteBundle applies to this bundle's templates now
+// Twig resolves functions at compile time, so calling another bundle's function 500s every page of sites without it, whatever guard
 class OptionalBundleTemplateTest extends TestCase
 {
     // Twig functions registered by SocialBundle alone, which this bundle does not depend on

@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* ALIGNMENTS */
 .flex-center {
     display: flex;
@@ -7,7 +13,7 @@
     gap: 1em;
 }
 
-// A button carries "margin: 1em auto", which centers it when it sits alone on its line. In a flex row those auto margins absorb the free space instead, pushing the buttons apart - the opposite of what this class asks for. Only the horizontal ones go, the row being spaced by its gap
+// Drops the button's horizontal auto margins, which in a flex row would push the buttons apart
 .flex-center > .btn {
     margin-inline: 0;
 }

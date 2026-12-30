@@ -12,8 +12,7 @@ namespace c975L\ConfigBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/health-check-table.js filtered, sorted and acknowledged, over the rows templates/management/health_check/_table.html.twig renders
-// A table that hides rows rather than removing them is a table whose whole state is invisible to a test reading the file: what is left out, what the count says is left out, and whether an emptied view says so instead of reading as a check that never ran
+// Tests health-check-table.js filtering, sorting and acknowledging, including hidden counts and an emptied view's message
 #[Group('browser')]
 class HealthCheckTableBehaviourTest extends JsCase
 {

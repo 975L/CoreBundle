@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { addToolbarButton } from "./block-toolbar.js";
 
-// No width/height here, deliberately - see the same note in ea-sortable.js and block-duplicate.js: EasyAdmin's own icons rely entirely on its global ".icon svg" CSS for sizing, so these need to too, to stay consistent.
+// No width/height on purpose, EasyAdmin sizing icons via ".icon svg" CSS (see ea-sortable.js)
 const ICON_EYE = '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">'
     + '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'
     + '</svg>';
@@ -18,8 +18,7 @@ const ICON_EYE_OFF = '<svg fill="none" stroke="currentColor" stroke-width="2" vi
     + '<line x1="1" y1="1" x2="23" y2="23"/>'
     + '</svg>';
 
-// Mounted automatically on <body> by controllers-admin.js — no layout override needed. Adds a "hide" toggle to each block row: a hidden block keeps its fields, its medias and its place in the page, and simply renders nowhere on the front (see BlockExtension::renderBlock) - which is what lets a layout be tried without a block instead of deleting it and building it back afterwards.
-// Nothing is written on click: the state rides the row's own "hidden" checkbox (see BlockType), so it is stored by the page's save like every other field, and a form that is never saved changes nothing.
+// Mounted on <body>; "hide" toggle per block, hidden blocks keep everything but render nowhere, stored only when the page is saved
 export default class extends Controller {
     connect() {
         this.element.querySelectorAll('[data-ea-collection-field]').forEach(field => { this.initField(field); });
@@ -46,7 +45,7 @@ export default class extends Controller {
             .filter(item => item.closest('[data-ea-collection-field]') === field);
     }
 
-    // Only a block row gets the toggle - a media row or a nested collection item (a card, a step...) has no "hidden" of its own to carry. This controller is mounted on <body>, so it sees every collection in the whole admin and leaves everything else alone.
+    // Only block rows get the toggle; media rows and nested items have no "hidden" field
     addButtonFor(item) {
         if (item.dataset.uiHideBtn || !item.querySelector('[data-kind-row]')) return;
 

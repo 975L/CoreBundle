@@ -18,7 +18,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// The configuration entries as an administrator reads and writes them on their screen, with what an agent never touches: a secret is never given nor written, an entry restricted to the super admin stays out of sight below them, and an entry deciding who may do what (the roles, the MCP endpoint itself) is never written by an agent
+// Config entries as an administrator edits them, except that an agent never sees secrets, super admin entries below that role, or writes access-deciding ones
 class ConfigEntryTools
 {
     // The entries deciding who may do what or who gets in: written by an agent, they would let it grant itself more than its token gives or open or close the site

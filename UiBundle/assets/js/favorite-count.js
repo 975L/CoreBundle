@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { read } from "./favorite-store.js";
 
-// How many things are put aside, beside a menu's link to the list (SiteBundle's "favorite_link" block). Read from this browser's own store and never fetched: a navbar is part of a page served cached and shared, so a count printed in its html would be the previous visitor's
+// Favorites count beside the list link, read from browser storage, since cached navbar html would show the previous visitor's count
 export default class extends Controller {
     static targets = ["count"];
 

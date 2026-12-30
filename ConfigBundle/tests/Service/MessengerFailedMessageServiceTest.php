@@ -89,7 +89,7 @@ class MessengerFailedMessageServiceTest extends TestCase
         $this->assertTrue($message['important']);
     }
 
-    // The transport stores created_at in UTC, so the decoded date has to point at the same instant whatever the app's timezone - a date read as local time would make a fresh failure look older than it is to MessengerCleanupCommand's last-alert marker
+    // created_at is UTC, so decoding must keep the instant, else fresh failures look older to MessengerCleanupCommand
     public function testFindAllReadsTheStoredDateAsUtc(): void
     {
         $row = ['id' => '3', 'body' => addslashes('unreadable'), 'created_at' => '2026-07-15 10:00:00'];

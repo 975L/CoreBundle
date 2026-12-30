@@ -15,7 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One computed result of a Form, turning it into a calculator: an arithmetic expression over the Form's own numeric fields and over the outputs declared before it, evaluated at each keystroke without anything being submitted or stored - see ExpressionEvaluator for the grammar, CalculatorController for the evaluation. A Form owning at least one of these is a calculator, submitted only when it is also given an action (see Form::isCalculator())
+// A computed calculator output over numeric fields and earlier outputs, live in the browser without storing anything
 #[ORM\Entity(repositoryClass: FormOutputRepository::class)]
 #[ORM\Table(name: 'site_form_output')]
 #[ORM\UniqueConstraint(name: 'form_output_unique', columns: ['form_id', 'name'])]
@@ -71,7 +71,7 @@ class FormOutput implements \Stringable
     #[ORM\Column(options: ['default' => true])]
     private bool $visible = true;
 
-    // A line of a detailed quote, e.g. "Création du logo" reading the priced field of the same name: shown only once it is worth something, so an option left unticked adds no "0 €" line - see Calculator.html.twig, calculator.js and SendEmailFormAction
+    // A quote line shown only once worth something, so unticked options add no "0 €" line
     #[ORM\Column(options: ['default' => false])]
     private bool $hiddenWhenZero = false;
 

@@ -13,7 +13,7 @@ namespace c975L\ConfigBundle\Twig;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// What the "Made by"/"Hosted by" credits of a footer show - "display-made-by" and "display-hosted-by" are a choice between the four modes below, and how the "Made by" one is worded, read through here rather than directly so the legacy value a site upgraded from the bool era still holds is understood in one place
+// Footer "Made by"/"Hosted by" modes, read here so the legacy bool value of upgraded sites is handled in one place
 class CreditsExtension
 {
     public const MODE_NONE = 'none';
@@ -53,7 +53,7 @@ class CreditsExtension
             return $value;
         }
 
-        // Both entries were a "bool" until 10/08/2026, and the value of an existing row is never rewritten by c975l:config:load-all (see ConfigService::syncMetadata) - a site upgraded but not re-configured yet still holds true/false, read as a real bool before that command turns the kind into a choice and as the raw string afterwards. Either way it means the logo, the only thing these credits could show back then
+        // Both entries were "bool" until 10/08/2026 and load-all never rewrites values, so true/false, bool or string, still means the logo
         return $this->configService->getBool($value) ? self::MODE_LOGO : self::MODE_NONE;
     }
 

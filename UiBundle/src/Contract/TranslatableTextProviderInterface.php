@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// Implement to hand "c975l:translate:content" the texts a bundle has the site say again in another language - a page, its blocks, a menu, a form - each named by the owner and field ContentTranslator stores it under. Only what the site itself says belongs here: a book or a product is written in its own language and keeps it
+// Implement to give "c975l:translate:content" the site's own texts, keyed by owner and field; books and products keep their language
 #[AutoconfigureTag('c975l.translatable_text_provider')]
 interface TranslatableTextProviderInterface
 {

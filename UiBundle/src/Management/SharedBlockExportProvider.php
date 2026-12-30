@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Management\ExportProviderInterface;
 use c975L\UiBundle\Entity\SharedBlock;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 
-// Serializes the shared blocks into the shape SharedBlockImportProvider expects, for the "export sync all" shortcut: a page export only carries its pointers' slugs, so without this one a site rebuilt from an export showed none of them
+// Exports shared blocks for "export sync all", as page exports carry only their slugs
 class SharedBlockExportProvider implements ExportProviderInterface
 {
     public function __construct(

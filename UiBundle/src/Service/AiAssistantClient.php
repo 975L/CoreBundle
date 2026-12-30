@@ -17,7 +17,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Default AiAssistantClientInterface implementation: forwards the question to whatever plain HTTP endpoint "ui-ai-assistant-dashboard-endpoint" points to, authenticated with a shared Bearer token ("ui-ai-assistant-dashboard-token"). Both are empty by default and this bundle assumes nothing about what's behind that URL - it's on the consuming app to operate (or not operate) such an endpoint
+// Default client posting to "ui-ai-assistant-dashboard-endpoint" with a Bearer token; empty by default
 class AiAssistantClient implements AiAssistantClientInterface
 {
     public function __construct(
@@ -49,7 +49,7 @@ class AiAssistantClient implements AiAssistantClientInterface
                 'auth_bearer' => $token,
                 // The language the reader reads in, the backend's own documentation being written in French
                 'json' => ['question' => $question] + (null !== $locale && '' !== $locale ? ['locale' => $locale] : []),
-                // Idle timeout, so the whole budget given to the backend since nothing comes back before it has finished - above what a Donovan backend spends on a cache miss, reading its context then embedding the question then calling the model, each with its own timeout
+                // Idle timeout covering the whole backend budget, above its cache-miss work, since nothing comes back early
                 'timeout' => 45,
             ]);
 
@@ -74,7 +74,7 @@ class AiAssistantClient implements AiAssistantClientInterface
         }
     }
 
-    // A source citing a guided project is resolved against this very site rather than trusted as sent (a film link standing in for a parcours its reader cannot start, see filmSource()): the backend answers every site it serves at once, so the parcours it names may belong to a bundle this one doesn't install, or to a role this user doesn't hold - GuidedProjectBuilder::getProject() answers null in both cases and the source is simply dropped. Its label comes back from here too, translated in the reader's own locale rather than the backend's
+    // Guided project sources are resolved on this site, as the shared backend may name absent or forbidden ones
     private function resolveSources(array $sources): array
     {
         $resolved = [];
@@ -107,7 +107,7 @@ class AiAssistantClient implements AiAssistantClientInterface
         return $resolved;
     }
 
-    // A parcours its reader cannot start - a visitor holding no role, asking from a public page, or a user lacking this one - is still worth showing: as a plain link to its film, when the site links its parcours to one. One no bundle of this site declares stays dropped
+    // A parcours the reader can't start is shown as a film link if available, else dropped
     private function filmSource(string $slug): ?array
     {
         foreach ($this->guidedProjectBuilder->getAllProjects() as $project) {

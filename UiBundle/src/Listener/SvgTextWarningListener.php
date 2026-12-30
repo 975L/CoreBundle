@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Vich\UploaderBundle\Event\Event;
 
-// Warns, on the upload itself, about an SVG still drawing its text with a font - the defect an author is the last person able to see, their own machine being the one that has the font. Hooked on the upload rather than on a CRUD controller so every path is covered at once: a site graphic, a block's media, a gallery photo. A flash and not a validation error: the file is perfectly storable, it just will not look the same to everyone
+// Flashes a warning on uploading an SVG with font-drawn text, which looks different without the author's font
 #[AsEventListener(event: 'vich_uploader.post_upload', method: 'onPostUpload', priority: 10)]
 class SvgTextWarningListener
 {

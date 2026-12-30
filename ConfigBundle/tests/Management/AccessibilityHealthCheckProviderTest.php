@@ -173,7 +173,7 @@ class AccessibilityHealthCheckProviderTest extends TestCase
         $this->assertArrayNotHasKey('criteria', $rows[0]['details']);
     }
 
-    // The regression this guards: every url of a fifty-page gallery opened at once, on the very site being asked to answer them, which returns the surplus 503 and reports perfectly good pages as unverifiable. Ten are opened, ten are read, then the next ten - so the log reads in blocks and never as fifteen requests followed by fifteen reads
+    // Guards against opening every gallery url at once and getting 503s: ten are opened and read at a time
     public function testRequestsAreFiredInBatchesEachReadBeforeTheNextIsOpened(): void
     {
         $urls = array_map(static fn (int $i): string => 'https://example.com/photo/' . $i, range(1, 15));

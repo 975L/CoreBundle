@@ -12,7 +12,7 @@ namespace c975L\ConfigBundle\Management;
 
 use c975L\UiBundle\Registry\WhatsNewRegistry;
 
-// Merges the whatsnew entries contributed by every WhatsNewProvider (bundles depending on ConfigBundle) plus UiBundle's own providers (UiBundle cannot depend on ConfigBundle, see WhatsNewRegistry), sorted by date desc
+// Merges whatsnew entries from every WhatsNewProvider and UiBundle's own providers (it cannot depend on ConfigBundle), sorted by date desc
 class WhatsNewBuilder
 {
     public function __construct(

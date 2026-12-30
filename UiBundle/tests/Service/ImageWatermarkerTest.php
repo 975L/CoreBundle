@@ -93,7 +93,7 @@ class ImageWatermarkerTest extends TestCase
         $this->assertSame($this->logoWidth('on-light.png'), $watermark->logo->getSize()->getWidth());
     }
 
-    // The whole point of measuring rather than settling on one signature site-wide: a photo can be bright everywhere except the very corner the logo lands in, and it is that corner the signature has to be read against
+    // The signature is measured against its corner, since a bright photo may be dark exactly where the logo lands
     public function testPrepareOnlyLooksAtTheCornerTheLogoWillOccupy(): void
     {
         $this->writeLogo('on-light.png');

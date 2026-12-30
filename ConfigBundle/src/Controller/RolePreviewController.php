@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-// Starts and stops a role preview (see RolePreview). Outside /management on purpose: previewing as a member closes the back office, and the way back has to stay open. GET links carrying a CSRF token, the back office's user menu offering links only
+// Role preview start and stop, outside /management so the way back stays open, GET links with CSRF token
 class RolePreviewController extends AbstractController
 {
     public const string CSRF_ID = 'role_preview';
@@ -63,7 +63,7 @@ class RolePreviewController extends AbstractController
         return $user;
     }
 
-    // The page the link was clicked on, when it belongs to this site. A back-office page goes to the dashboard instead, the screen itself possibly refused to the previewed level - and to the home page for a member, refused the whole back office
+    // Returns to the clicked page if on this site, else the dashboard for back office and home for members
     private function redirectBack(Request $request, bool $leavesBackOffice): RedirectResponse
     {
         $referer = (string) $request->headers->get('referer');

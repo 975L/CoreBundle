@@ -109,7 +109,7 @@ class CheckDeprecationsCommandTest extends TestCase
         $this->assertStringContainsString('app -> src/Foo.php', $display);
     }
 
-    // A sibling class of the same namespace proves nothing about the deprecated one: the namespace alone used to list the file, which is how every maker of a bundle ended up under a deprecation about a maker none of them uses
+    // A sibling class proves nothing about the deprecated one, as the namespace alone used to list the file under a deprecation
     public function testExecuteIgnoresNamespaceMatchWhenTheClassNameIsNowhereInTheFile(): void
     {
         $this->filesystem->mkdir($this->projectDir . '/src');
@@ -145,7 +145,7 @@ class CheckDeprecationsCommandTest extends TestCase
         $this->assertStringContainsString('No actionable deprecation found', $display);
     }
 
-    // A message naming the offending template says everything already: cutting two segments out of its path used to hand out "templates/components", or "-header/menu" where a hyphen opens a segment, as package names, and every file writing that directory came back as a possible hit
+    // A template path in a message must not yield package names such as "templates/components" or "-header/menu"
     public function testExecuteIgnoresPathSegmentsOfAQuotedFileLocation(): void
     {
         $this->filesystem->mkdir($this->projectDir . '/src');

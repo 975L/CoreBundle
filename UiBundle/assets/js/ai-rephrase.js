@@ -7,8 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Works on plain text, rich formatting not being preserved across a rephrase or a translation
-// Plain dataset/querySelector rather than Stimulus targets/values, whose camelCase identifier would want the non-dasherized "data-airephrase-*"
+// Works on plain text, losing rich formatting; dataset/querySelector avoids the camelCase identifier's "data-airephrase-*"
 export default class extends Controller {
     get textareaId() {
         return this.element.dataset.aiRephraseTextareaIdValue || '';
@@ -114,7 +113,7 @@ export default class extends Controller {
             .then(r => r.json())
             .then(data => {
                 if (data.text) {
-                    // Replaced on a translation screen, where the field holds the prompt this screen offered and anything kept beside the suggestion would be stored as part of the translation; appended everywhere else, the editor keeping the original to pick from
+                    // Replaces the field on translation screens, where kept text would be stored; appends elsewhere to keep the original
                     field.write(pinned ? data.text : `${text}\n--- ${this.suggestionLabel}\n${data.text}`);
                 } else {
                     this.showError();
@@ -126,7 +125,7 @@ export default class extends Controller {
             });
     }
 
-    // What is actually sent. A translation screen fills the field with the source text between brackets (see ContentTranslator::prompt): the brackets mark a field nobody has written yet, and sent along they would come back translated with it
+    // Strips the brackets marking untranslated text on translation screens, else they come back translated (see ContentTranslator::prompt)
     sourceText(text, pinned) {
         return pinned && /^\[[\s\S]*\]$/.test(text) ? text.slice(1, -1).trim() : text;
     }

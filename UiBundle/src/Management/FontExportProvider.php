@@ -16,7 +16,7 @@ use c975L\UiBundle\Entity\Font;
 use c975L\UiBundle\Repository\FontRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Serializes Fonts (name/weight/style + the real file bundled in the archive) into the shape ContentExporter/FontImportProvider expect - shared by FontCrudController::exportSelection() (a checked subset) and exportAll() below (every Font, for the "export sync all" dashboard shortcut, see ConfigBundle's SyncAllExporter)
+// Serializes Fonts with their files for ContentExporter, shared by exportSelection() and exportAll()
 class FontExportProvider implements ExportProviderInterface
 {
     public function __construct(
@@ -51,7 +51,7 @@ class FontExportProvider implements ExportProviderInterface
         return ['items' => $items, 'files' => $files];
     }
 
-    // Registers the font's physical file for the zip archive (&$files: archive-relative path => disk path), returning the metadata entry with a 'file' reference instead of embedding its bytes - same convention as PageExportProvider::exportMediaData(). Returns null (skipped by the caller) when the file can't be read, rather than exporting a broken reference
+    // Registers the font file for the zip and returns a 'file' reference, or null if unreadable
     private function exportFontData(Font $font, array &$files): ?array
     {
         $filename = $font->getFilename();

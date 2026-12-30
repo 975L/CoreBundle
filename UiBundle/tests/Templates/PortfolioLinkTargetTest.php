@@ -19,7 +19,7 @@ use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// A project card either leaves the site or stays in it, and only the first opens a tab of its own - locked for both templates drawing that same card, the "collection" block's portfolio variant and the PortfolioGrid component it borrows its classes from
+// Only project cards leaving the site open a new tab, locked for both the collection portfolio variant and PortfolioGrid
 class PortfolioLinkTargetTest extends TestCase
 {
     // The case this exists for: an item pointing at a page of this very site (its own detail Page, say) must stay in the visitor's tab
@@ -57,7 +57,7 @@ class PortfolioLinkTargetTest extends TestCase
         $this->assertStringNotContainsString('<a ', $html);
     }
 
-    // The card is a container and never a link itself: a link written in the description would otherwise be an anchor nested in another, which the browser resolves by closing the outer one early - everything after it stops being clickable
+    // The card is a container, never a link, since a link in the description would nest anchors and make the rest unclickable
     public function testALinkWrittenInTheDescriptionIsNotNestedInTheCardsOwn(): void
     {
         $html = $this->renderItem([
@@ -106,7 +106,7 @@ class PortfolioLinkTargetTest extends TestCase
         $this->assertStringContainsString('highres="project.webp"', $html);
     }
 
-    // The two cannot both be drawn: the zoom writes an anchor of its own, and nesting it in the card's would have the browser close the outer one early - so a linked project keeps its plain <img>, zoom asked for or not
+    // Zoom writes its own anchor, which cannot nest in the card's, so linked projects keep a plain <img>
     public function testALinkedProjectKeepsItsPictureRatherThanTheZoom(): void
     {
         $html = $this->renderGrid([$this->media('https://editions-exemple.example', 'Couverture')], ['zoom' => true]);

@@ -18,11 +18,7 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use c975L\UiBundle\Service\MapProviderResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Checks only the origins the provider in use declares, which is the point: the provider is picked in the back-office, and a policy widened for a provider nobody asked for is a policy widened for nothing.
-//
-// Whatever the provider fetches from elsewhere - Leaflet's tiles, Google's script, tiles and api calls - comes from a host the site's own Content-Security-Policy has to name, and a policy that does not name it refuses the fetch in silence: the list of places on screen, or a grey grid where the tiles should be, with nothing anywhere to say why. That silence is what this row breaks: it names the missing origins, per directive, so the change to make is the one the browser is actually waiting for.
-//
-// The styles Google injects are not checked, and deliberately: the API copies the nonce it finds on the page onto them (see assets/js/map-google.js, carryNonce()), so a nonced "style-src" needs no widening at all.
+// Checks the CSP allows the map provider's origins, a silent failure otherwise; Google's styles are nonced already
 class MapCspHealthCheckProvider implements HealthCheckProviderInterface
 {
     public const string KIND = 'map-csp';

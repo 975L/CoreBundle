@@ -18,7 +18,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Alerts on the site's own broken links. Only the internal ones: a stale link another site publishes is worth a redirect when convenient, a page of ours sending its readers to a 404 is worth seeing on the dashboard the same day - which is the whole point of recording them, a screen nobody thinks to open being no better than the silence Monolog already keeps on 404s
+// Alerts only on internal broken links, stale links from other sites not being urgent
 class NotFoundAlertProvider implements AlertProviderInterface
 {
     public function __construct(

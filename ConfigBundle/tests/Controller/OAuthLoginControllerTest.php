@@ -35,7 +35,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The two rules of this controller worth testing on their own: where it agrees to send a visitor back to once the provider answered, and how Apple's posted answer is passed on. Reached without a kernel, the alternative being a firewall for a string check.
+// Tests where a visitor is sent back after the provider and how Apple's POST is passed on, without a kernel
 class OAuthLoginControllerTest extends TestCase
 {
     private function relativePath(mixed $path): ?string
@@ -78,7 +78,7 @@ class OAuthLoginControllerTest extends TestCase
         $this->assertNull($this->relativePath(['/orders']));
     }
 
-    // Apple posts its answer from its own site, which brings no session cookie: passed on as a GET to the same address, without a session being opened - a Request holding none would throw on the first getSession()
+    // Apple posts from its own site with no session cookie, so it is passed on as a GET without opening a session
     public function testAnAnswerPostedBackIsSentOnAsAGetWithoutTouchingTheSession(): void
     {
         $router = $this->createStub(UrlGeneratorInterface::class);

@@ -22,9 +22,7 @@ use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 
-// Takes a row's translations away with the row: they name their owner rather than pointing at it (see Translation), so no foreign key takes them along
-// Left behind, a removed block's translated title would stay in the table for good, and a new block landing on the same id would inherit it
-// Form fields and outputs are removed the same way, without ever being deleted by hand: taken out of their form's collection, Doctrine's orphanRemoval deletes them, which is a removal like any other and fires this
+// Deletes a removed row's translations, having no foreign key, else a new block with the same id would inherit them
 #[AsDoctrineListener(event: Events::preRemove)]
 #[AsDoctrineListener(event: Events::postRemove)]
 class TranslationPurgeListener

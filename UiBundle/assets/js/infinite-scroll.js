@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Grows a paginated listing as the visitor scrolls, by fetching the page its "next" link already points to and appending the items found there. Nothing is hidden and no route is added: the link stays an ordinary link to the next page, which is what a crawler follows and what happens without javascript or after a failed fetch
+// Appends the next page's items on scroll, keeping the ordinary "next" link for crawlers, no JavaScript and failed fetches
 export default class extends Controller {
     static targets = ["list", "next", "count"];
 
@@ -36,7 +36,7 @@ export default class extends Controller {
         this.constructor.RESUME_EVENTS.forEach((type) => { document.removeEventListener(type, this.resume); });
     }
 
-    // A scroll heading for an anchor - the button pulling to the bottom of the page - reaches a place that appending items would push away from it, and the visitor asking for the footer is not asking for more of the listing
+    // Links scrolling to the page bottom reach a place appending would push away, so they do not load more items
     pause() {
         if (!this.hasNextTarget) {
             return;

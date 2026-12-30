@@ -16,8 +16,7 @@ use c975L\UiBundle\Entity\FormOutput;
 use c975L\UiBundle\Service\FormTranslator;
 use Twig\Attribute\AsTwigFunction;
 
-// What a form's own words say in the language being read - the fields go through FormSubmissionType, which builds them, but a calculator's results and the links under the submit button are printed by the template itself (see components/Form/Calculator.html.twig and _submit.html.twig)
-// Named "ui_form_label" rather than "form_label": that one is Symfony's own, which every form theme calls with a FormView
+// Translates a form's words for templates outside FormSubmissionType; named "ui_form_label" since "form_label" is Symfony's own, called with a FormView
 class FormTranslationExtension
 {
     public function __construct(

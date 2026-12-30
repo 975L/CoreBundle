@@ -10,7 +10,7 @@
 
 namespace c975L\UiBundle\Model;
 
-// A product another bundle's catalog hands the shop to write (see ProductCatalogWriterInterface) - BookBundle's book with the files its editions are sold as. key is the catalog's own stable name for it, never shown: the shop finds the product it wrote under it, and creates it when there is none
+// Product another bundle's catalog hands the shop (ProductCatalogWriterInterface), found again by its hidden stable key
 final class CatalogProduct
 {
     /** @param list<CatalogProductItem> $items */

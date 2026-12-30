@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// A row of cards holds images of unequal heights and texts of unequal lengths, and its buttons still have to sit on one line. That takes a four-rule chain, each link useless without the others: ".cards" stretches the cards to a common height, ".card" is the column that hands that height down, ".card-body" takes what the header leaves, and ".card-data" - the tail the "card"/"collection" adapters wrap the text and the button in - is pinned to its bottom. Locked here because breaking any one of them costs nothing visible on a row of identical cards, and misaligns every real one.
+// Buttons line up across unequal cards via a four-rule chain (".cards", ".card", ".card-body", ".card-data"); breaking one only shows on real rows
 class CardTailAlignmentTest extends TestCase
 {
     /**

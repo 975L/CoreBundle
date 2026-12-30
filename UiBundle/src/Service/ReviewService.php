@@ -20,10 +20,10 @@ use c975L\UiBundle\Repository\FormRepository;
 use c975L\UiBundle\Repository\ReviewRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Everything a review decides between being written and being read: what a submission is born as, what publishing it does to the owner's average, and where an answer goes. Kept out of the controllers so that the public form and the moderation screen reach the same rules
+// Shared review rules for the public form and moderation: initial status, average effect and replies
 class ReviewService
 {
-    // Longest text a visitor may submit, the column being a TEXT and the limit therefore ours to set. Wide enough for anything anyone actually writes about a book, narrow enough that a paste of a whole novel is refused before it reaches the database
+    // Maximum visitor review length, ours to set since the column is TEXT, refusing pasted novels
     public const int MAX_COMMENT_LENGTH = 4000;
 
     public function __construct(
@@ -82,7 +82,7 @@ class ReviewService
         return '' === $value ? null : $value;
     }
 
-    // Stores what a visitor just wrote, born pending and vouched for by nobody but a verifier whatever the form sent. Verified is a snapshot settled here once, an order archived later must not un-verify a review, and only for the address of the account signing it, anyone being able to type a customer's
+    // Stores a review as pending, "verified" snapshotted once and only for the signing account's address
     /** @param array<string, string> $extra the fields an administrator added to the form, label => value, told to the site and never stored */
     public function submit(Review $review, array $extra = []): void
     {
@@ -109,13 +109,7 @@ class ReviewService
         $this->syncRating($review);
     }
 
-    /**
-     * Brings the owner's average in line with what the review currently is.
-     *
-     * Called after every change of status rather than on the transition, so it needs no memory of what the review was before: a published review carrying a score puts it in, anything else takes it back out. Publishing twice, or rejecting something that was never published, is then a no-op rather than a wrong average.
-     *
-     * A review about the site itself changes no average at all - there is no owner to average it onto.
-     */
+    // Recomputes the owner's average from the current status after any change, so repeats are no-ops
     public function syncRating(Review $review): void
     {
         if (!$review->hasOwner()) {
@@ -142,7 +136,7 @@ class ReviewService
         $this->ratingService->withdraw($ownerType, $ownerId, $voter);
     }
 
-    // Moves the scores an address held together, before an unverified review weighed under its own key, onto the reviews they came from: by address and owner, one row standing for all of them, and it stays only for a verified review of that address, which gets its own score back. A second pass finds nothing to do
+    // Moves old address-keyed scores onto their reviews, idempotent, keeping one for a verified review
     /** @return int how many reviews got a score of their own, or would have on a dry run */
     public function rekeyLegacyRating(Review $review, bool $dryRun = false): int
     {
@@ -187,11 +181,7 @@ class ReviewService
         return \count($pending);
     }
 
-    /**
-     * Stores an answer and carries it to the platform the review came from, when there is one.
-     *
-     * The platform goes first: a reply saved here but refused there would show the visitor an answer its author never received. A review written on this site has no platform, and the same call simply stores it.
-     */
+    // Sends the reply to the source platform first, so nothing shows that the author never received
     public function reply(Review $review, ?string $comment): void
     {
         $comment = self::normalizeComment($comment);
@@ -205,13 +195,7 @@ class ReviewService
         $this->entityManager->flush();
     }
 
-    /**
-     * The score as the ratings hold it, a review writing it on a scale of its own.
-     *
-     * A review is always out of five (Review::SCALE), so a local one and one imported from a platform are read on the same scale; the ratings are held on whatever the site set in "ui-rating-scale". Left as it is, a 5/5 would go into the average as a 5/10 on a site that set ten.
-     *
-     * Rounded rather than truncated, and never below one: a 1/5 is a 2/10, not a nought.
-     */
+    // Converts a five-point review score to "ui-rating-scale", rounded and at least one
     private function onSiteScale(int $rating): int
     {
         $scale = $this->ratingService->getScale();
@@ -219,7 +203,7 @@ class ReviewService
         return Review::SCALE === $scale ? $rating : max(1, (int) round($rating * $scale / Review::SCALE));
     }
 
-    // An emptied textarea arrives as "" and means "remove the reply", which only null says on a platform's side. Public and static so the moderation screen compares what it is about to store against what is stored, rather than "" against null on every save
+    // Empty textarea means removing the reply, hence null; static so moderation compares without "" vs null
     public static function normalizeComment(?string $comment): ?string
     {
         $comment = null === $comment ? null : trim($comment);
@@ -239,7 +223,7 @@ class ReviewService
         return $this->reviewRepository->countPending();
     }
 
-    // The key a review's score is stored under in Rating, a hash holding nobody's address and null for an imported review, the platform having counted it: the address for a verified review, so two of them weigh once, a key of its own for any other, or typing someone's address would overwrite that person's score
+    // Rating key hashed, address-based only for verified reviews so typed addresses can't overwrite scores
     public function voterFor(Review $review): ?string
     {
         $address = $this->addressKey($review);

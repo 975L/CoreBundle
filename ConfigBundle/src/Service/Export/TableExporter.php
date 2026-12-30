@@ -29,7 +29,7 @@ class TableExporter
 
     public function __construct(SqlEncoder $sqlEncoder)
     {
-        $this->serializer = new Serializer([], [$sqlEncoder, new CsvEncoder(), new JsonEncoder()]);
+        $this->serializer = new Serializer([], [$sqlEncoder, new CsvEncoder([CsvEncoder::ESCAPE_FORMULAS_KEY => true]), new JsonEncoder()]);
     }
 
     public function export(ExportFormat $format, string $tableName, array $rows, array $context = []): Response

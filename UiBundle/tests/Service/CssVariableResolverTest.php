@@ -52,7 +52,7 @@ class CssVariableResolverTest extends TestCase
         $this->assertStringContainsString('border-radius: 5px', $this->resolver->resolve($css));
     }
 
-    // A fallback holding its own parentheses is what breaks a regex-based substitution: cut at the first comma, the fallback would come out as "color-mix(in srgb" and the rest would be lost. Taking it whole is what lets the mix below be computed at all
+    // Fallbacks with parentheses must be taken whole, else cutting at the first comma yields "color-mix(in srgb" and loses the rest
     public function testItHandlesAFallbackHoldingParentheses(): void
     {
         $css = '.btn { background: var(--missing, color-mix(in srgb, rgb(1, 2, 3) 50%, white)); }';

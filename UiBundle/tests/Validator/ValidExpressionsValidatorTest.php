@@ -93,7 +93,7 @@ class ValidExpressionsValidatorTest extends ConstraintValidatorTestCase
         $this->assertViolationOnBudget();
     }
 
-    // The parser's own wording is left out of the assertions: it is Symfony's to change, where the message key, the path and the named output are this bundle's contract. The path is the collection, not a row: a deleted output leaves holes in the keys, and the message names the faulty output anyway
+    // Parser wording is Symfony's, so only key, path and output are asserted; the path is the collection since deletions leave key holes
     private function assertViolationOnBudget(): void
     {
         $violations = $this->context->getViolations();

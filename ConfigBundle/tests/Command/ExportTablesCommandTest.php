@@ -28,13 +28,13 @@ class ExportTablesCommandTest extends TestCase
     }
 
     // Bogus credentials make mysql fail instantly, driving getTableList() into its error branch
-    private function createConfigService(): ConfigServiceInterface
+    private function createConfigService(string $password = 'wrong'): ConfigServiceInterface
     {
         $values = [
             'site-backup-database' => 'test_db',
             'site-backup-db-host' => '127.0.0.1',
             'site-backup-db-user' => 'c975l_test_invalid_user',
-            'site-backup-db-password' => 'wrong',
+            'site-backup-db-password' => $password,
         ];
         $service = $this->createStub(ConfigServiceInterface::class);
         $service->method('get')->willReturnCallback(fn (string $key) => $values[$key] ?? '');
@@ -98,6 +98,17 @@ class ExportTablesCommandTest extends TestCase
         $result = $command->exportTables('si%');
 
         $this->assertSame('The table prefix must only contain letters, digits and underscores.', $result['error']);
+    }
+
+    // The dashboard calls this method too, and shows the error where an exception would be a 500
+    public function testExportTablesReturnsErrorWhenACredentialIsRefused(): void
+    {
+        $command = new ExportTablesCommand($this->createParameterBag(), $this->createConfigService("wrong\nplugin-dir=/tmp"));
+
+        $result = $command->exportTables();
+
+        $this->assertStringContainsString('control character', (string) $result['error']);
+        $this->assertSame([], $result['tables']);
     }
 
     public function testExportTablesReturnsErrorWhenMysqlFailsToListTables(): void

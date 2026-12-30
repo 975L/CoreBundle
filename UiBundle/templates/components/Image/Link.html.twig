@@ -1,4 +1,4 @@
-{# <twig:c975LUimage:Link [label=""] src="your-path/file.ext" url="yourdomain.ext" [class="your-css-classes"] [classLabel="your-css-classes-label"] [alt=""] [width="width"] [height="height"] [target=""] [above="true"] [priority=false]/> #}
+{# <twig:c975LUimage:Link [label] src url [class] [classLabel] [alt] [width] [height] [target] [above] [priority]/> #}
 {% set label = label | default("") %}
 {% set above = above | default(false) | to_bool %}
 {# "priority": set it on an above-the-fold image, so it is not lazy-loaded (see Image.html.twig) #}

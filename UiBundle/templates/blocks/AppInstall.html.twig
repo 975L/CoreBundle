@@ -1,4 +1,4 @@
-{# The site's app as a block: the browser's install button (see assets/js/pwa.js), the Play Store listing once it is public, and the screens uploaded for the manifest (see PwaController). Drawn only while the app is on, and hidden by _pwa.scss inside the installed app, which has nothing left to install #}
+{# Site app block (install button, Play Store, screenshots), drawn only while on and hidden inside the installed app #}
 {% if pwa_enabled() %}
     {% set playStoreUrl = playStore|default(false) ? pwa_play_store_url() : null %}
     {% set screenshots = pwa_screenshots() %}

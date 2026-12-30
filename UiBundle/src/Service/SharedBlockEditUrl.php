@@ -16,7 +16,7 @@ use c975L\UiBundle\Entity\SharedBlock;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 
-// A pointer's row in its page's form only holds a slug: what an editor reaching it from the page means to change is the shared block itself, on its own screen. Laid over every owner's urls by BlockEditUrlRegistry, so the "Edit this block" button lands there whatever entity carries the pointer
+// "Edit this block" on a shared pointer opens the shared block, whatever entity carries it
 class SharedBlockEditUrl
 {
     public function __construct(

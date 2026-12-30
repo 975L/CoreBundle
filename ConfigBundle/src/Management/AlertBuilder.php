@@ -30,7 +30,7 @@ class AlertBuilder
         return self::groupBySeverity($this->keepReadable($alerts));
     }
 
-    // The same, for a screen wanting only its own provider's alerts: the role filter belongs here too, an alert naming an entry its reader may not open being a link to a 403 (see ConfigCrudController, and the restricted entries it hides below ROLE_SUPER_ADMIN)
+    // One provider's alerts with the same role filter, so no alert links to a 403
     public function groupOwnBySeverity(array $alerts): array
     {
         return self::groupBySeverity($this->keepReadable($alerts));

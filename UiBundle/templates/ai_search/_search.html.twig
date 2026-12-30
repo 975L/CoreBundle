@@ -1,4 +1,4 @@
-{# The site search itself, shared by the "ai_search" block and the dialog the layout opens from the navbar's magnifier (see components/AiSearch/Dialog.html.twig). Takes fieldId, and optionally title, placeholder, suggestions, anchor_id and url - another route answering in the same shape, {answer, sources: [{url, title}], found, cards}, a page asking someone else than the site's own pages #}
+{# Site search shared by the "ai_search" block and navbar dialog; url may point to another route answering the same JSON shape #}
 {% set suggestionList = (suggestions|default(''))|split("\n")|map(line => line|trim)|filter(line => line is not empty)|slice(0, 4) %}
 {# A section only when it carries a title: untitled, as in the navbar's dialog, the W3C flags a section lacking a heading on every page of the site #}
 {% set wrapperTag = title|default('') ? 'section' : 'div' %}

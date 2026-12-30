@@ -16,7 +16,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Event\Event;
 
-// Strips every uploaded SVG of its scripts, event handlers and remote references before anything serves it: the file lands under public/ and a browser opening it directly runs what it carries on the site's own origin. Hooked on the upload so every path is covered at once (a form, an import, another bundle's entity), and ahead of the other post_upload listeners so they all read the cleaned file. An SVG that cannot be read as such is removed and refused
+// Sanitizes every uploaded SVG of scripts and remote references before other listeners, removing unreadable ones
 #[AsEventListener(event: 'vich_uploader.post_upload', method: 'onPostUpload', priority: 20)]
 class SvgSanitizeListener
 {

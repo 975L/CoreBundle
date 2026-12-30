@@ -10,6 +10,7 @@
 
 namespace c975L\UiBundle\Controller;
 
+use c975L\UiBundle\Registry\FavoriteItemRegistry;
 use c975L\UiBundle\Service\RateLimiterGuard;
 use c975L\UiBundle\Service\RatingService;
 use c975L\UiBundle\Service\SameOriginRequest;
@@ -20,12 +21,13 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The only uncached thing on an otherwise cached page: the rated page itself is served public (a book's is good for an hour), so the visitor's own vote never travels in its html and is asked for here instead
+// The only uncached part of the public cached rated page: the visitor's own vote is fetched here
 class RatingController extends AbstractController
 {
     public function __construct(
         private readonly RatingService $ratingService,
         private readonly RateLimiterGuard $rateLimiterGuard,
+        private readonly FavoriteItemRegistry $favoriteItemRegistry,
         private readonly ?RateLimiterFactoryInterface $ratingLimiterFactory = null,
     ) {
     }
@@ -41,7 +43,7 @@ class RatingController extends AbstractController
     )]
     public function vote(string $ownerType, int $ownerId, Request $request): Response
     {
-        // Same-origin only, and no session token: this route must never make the server open a session, a Set-Cookie being exactly what would poison the shared cache the rated page sits in. A json body already sends any cross-origin caller through a CORS preflight this route does not answer, and the origin check below closes the plain form-post a browser would otherwise deliver without one - which is the whole of what a csrf token would have bought here
+        // Same-origin check, no session token, so no Set-Cookie poisons the shared cache; JSON bodies force CORS preflight
         if (!SameOriginRequest::isSameOriginJson($request)) {
             return new JsonResponse(['error' => 'forbidden'], Response::HTTP_FORBIDDEN);
         }
@@ -63,6 +65,11 @@ class RatingController extends AbstractController
         $voter = $this->ratingService->resolveVoter($token);
         if (null === $voter) {
             return new JsonResponse(['error' => 'bad_request'], Response::HTTP_BAD_REQUEST);
+        }
+
+        // Nothing public under this id: recorded, the vote would wait on a draft, or fill the table with ids that never existed
+        if ($this->favoriteItemRegistry->refuses($ownerType, $ownerId)) {
+            return new JsonResponse(['error' => 'not_found'], Response::HTTP_NOT_FOUND);
         }
 
         // The scale is the site's own setting and is never read from the body: a forged one would store a score above what the site is rated out of, and the public average would then read "7.3/5"

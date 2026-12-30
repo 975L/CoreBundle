@@ -14,7 +14,7 @@ const ICON_COPY = '<svg fill="none" stroke="currentColor" stroke-width="2" viewB
     + '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
     + '</svg>';
 
-// Mounted automatically on <body> by controllers-admin.js — no layout override needed. Adds a "Duplicate" button to each block row AND to each individual media row inside a block. Both insert a full copy right below the source (same fields, same media/files) - everything client-side, no DB write on click, so this also works on a page that hasn't been saved yet.
+// Mounted on <body>; adds "Duplicate" to block and media rows, copying client-side with no DB write, even on unsaved pages
 export default class extends Controller {
     connect() {
         this.element.querySelectorAll('[data-ea-collection-field]').forEach(field => { this.initField(field); });
@@ -36,7 +36,7 @@ export default class extends Controller {
         this.collectionItems(field).forEach(item => { this.addButtonFor(item); });
     }
 
-    // A row is either a block (has its own kind selector), a media entry (has a raw file input), or - anywhere inside a block's own kind-specific data form - a plain nested collection item (a skill bar, a process step, a card...). Anything else is some unrelated EasyAdmin collection elsewhere in the admin (this controller is mounted on <body>, so it sees every collection in the whole admin) and is left alone. Not keying off Vich's wrapper class: EasyAdmin renders its own Vich widget theme with classes like "ea-vich-image"/"ea-vich-file", not VichUploaderBundle's own default "vich-image"/"vich-file".
+    // Rows are blocks, media or nested items in block data; others are left alone, detected without Vich's classes as EasyAdmin uses its own
     addButtonFor(item) {
         if (item.querySelector('[data-kind-row]')) {
             this.addButton(item, () => this.duplicateBlock(item));
@@ -51,7 +51,7 @@ export default class extends Controller {
         if (item.dataset.uiDuplicateBtn) return;
         item.dataset.uiDuplicateBtn = '1';
 
-        // Shared with ea-sortable.js's move handle, so both plus EasyAdmin's own delete button always end up grouped in one toolbar (move, duplicate, delete - see block-toolbar.js), regardless of which of these scripts happens to run first for a given row.
+        // Shared with ea-sortable.js so move, duplicate and delete group in one toolbar whichever script runs first
         addToolbarButton(item, {
             title: 'Dupliquer',
             icon: ICON_COPY,
@@ -60,7 +60,7 @@ export default class extends Controller {
         });
     }
 
-    // Finds the "add" button belonging directly to `field`, never one from a collection nested inside one of its own items (e.g. a block's own media collection also has an "add" button, and it sits earlier in the DOM than the outer "add block" button - a plain field.querySelector() would grab that one instead).
+    // Finds `field`'s own "add" button, not a nested collection's earlier one that querySelector() would grab
     ownAddButton(field) {
         return [...field.querySelectorAll('.field-collection-add-button')]
             .find(button => button.closest('[data-ea-collection-field]') === field);
@@ -119,7 +119,7 @@ export default class extends Controller {
         this.copyMediaFile(sourceItem, newItem);
     }
 
-    // A plain nested collection item (e.g. one of SectionSkillsType's "skills", ProcessStepsType's "steps"...) - already fully rendered like a media row, so this is the same straight DOM-to-DOM copy, no server round-trip needed.
+    // A nested collection item is already fully rendered, so it is copied DOM to DOM without a server round-trip
     duplicateItem(sourceItem) {
         const field = sourceItem.closest('[data-ea-collection-field]');
         if (!field) return;
@@ -138,13 +138,13 @@ export default class extends Controller {
         newItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
         this.copyItemValues(sourceItem, newItem);
-        // The "add" click above fires ea.collection.item-added synchronously, and trix-editor.js already built an editor for the brand new row right there - on a still empty textarea. Trix reads its content from that textarea once and only once, when the editor is built (see its connectedCallback: `defaultValue = inputElement.value`), so the value copied just above would stay invisible and be overwritten by the empty editor on the first edit. Hence: drop that editor, then re-run the setup so it is rebuilt from the copied value.
+        // "add" builds Trix on the empty textarea, read only once, so the editor is dropped and rebuilt from the copied value
         this.resetTrixEditors(newItem);
-        // Re-runs Trix setup for any not-yet-initialized textarea in the new row (e.g. a card's or step's rich-text field) now that its value has already been copied, so that copied value becomes the editor's initial content instead of an empty one.
+        // Re-runs Trix setup on uninitialized textareas of the new row, now that values are copied
         document.dispatchEvent(new CustomEvent('c975l:block-data-loaded'));
     }
 
-    // Undoes trix-editor.js's setup for a row: it inserts a ".ea-text-editor-wrapper" right after the textarea and Trix puts its own toolbar in there too, so removing that wrapper takes the whole editor away, and clearing the marker makes the textarea eligible for setup again.
+    // Removes ".ea-text-editor-wrapper" and clears the marker so the textarea is eligible for Trix setup again
     resetTrixEditors(item) {
         item.querySelectorAll('textarea[data-trix][data-trix-init]').forEach(textarea => {
             const editor = item.querySelector(`trix-editor[input="${CSS.escape(textarea.id)}"]`);
@@ -155,9 +155,9 @@ export default class extends Controller {
         });
     }
 
-    // Matched by position rather than by field name: both rows come from the exact same entry form type, so they always carry the same fields in the same order - no name-parsing needed here (unlike copyMediaValues, which has to line up two rows that can legitimately differ, e.g. an existing media's Vich "delete" checkbox that a fresh row doesn't have yet).
+    // Matched by position since both rows use the same entry form type, unlike copyMediaValues with differing fields
     copyItemValues(sourceItem, targetItem) {
-        // Trix's own toolbar carries a named input of its own (the link dialog's "href"), which belongs to the editor, not to the form: counting it would shift every field after it as soon as one row has an editor and the other doesn't yet.
+        // Excludes Trix toolbar inputs such as the link "href", which would shift fields when only one row has an editor
         const copyable = el => el.name && !el.disabled && el.type !== 'file' && !this.isPosition(el) && !el.closest('trix-toolbar');
 
         const sourceFields = [...sourceItem.querySelectorAll('input, select, textarea')].filter(copyable);
@@ -184,7 +184,7 @@ export default class extends Controller {
         target.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
-    // Copies the source row's "data" field values (renamed to the plain "data[...]" shape BlockFormController::dataForm expects), so the freshly-injected sub-form comes back pre-filled - including arbitrarily nested fields (e.g. a repeatable field inside "data") since Symfony's own form rendering does that from bound data. Medias are deliberately NOT included here (see copyMediaFiles): MediaUploadType has `data_class: Media`, and Symfony's form component refuses to use a plain array as a data_class-bound form's data ("the form's view data is expected to be an instance of Media, but is an array") - that only works for "data" because those kind-specific form types have `data_class: null`.
+    // Copies "data" values as "data[...]" for BlockFormController::dataForm; medias excluded since a data_class Media form refuses arrays
     buildDataPayload(sourceItem) {
         const params = new URLSearchParams();
 
@@ -202,7 +202,7 @@ export default class extends Controller {
         return params;
     }
 
-    // The part of a media field's name after its own item's index bracket, e.g. "blocks][3][medias][7][alt]" -> "[alt]" - used to match "the same field" between two media rows regardless of their respective index in the collection.
+    // The media field name after its item index, e.g. "[alt]", to match the same field across rows
     mediaLocalName(name) {
         const marker = '[medias][';
         const idx = name.indexOf(marker);
@@ -211,9 +211,9 @@ export default class extends Controller {
         return name.slice(closeBracket + 1);
     }
 
-    // Copies one media row's non-file field values into another (both already fully rendered, no sub-form to load) - matched by local field name rather than by position, since a source media with an existing file has an extra Vich "delete" checkbox a fresh target row doesn't have yet.
+    // Copies non-file media values by local field name, as a source with a file has an extra Vich "delete" checkbox
     copyMediaValues(sourceItem, targetItem) {
-        // A field's local name alone isn't a unique key: a multi-checkbox field like "cssClasses[]" (rounded corners, thumbnail, etc.) renders several checkboxes sharing that exact same name, one per possible value - so the value has to be part of the key too, or every checkbox collapses onto whichever one happens to be seen last and only it gets matched/copied.
+        // The value is part of the key too, since checkboxes like "cssClasses[]" share one name and would collapse onto the last
         const keyOf = el => {
             const name = el.name && this.mediaLocalName(el.name);
             if (!name) return null;
@@ -246,7 +246,7 @@ export default class extends Controller {
         });
     }
 
-    // The freshly-loaded block starts with an empty medias collection (see buildDataPayload - it's never pre-filled from the server). So for each source media, first click the target's own "add" button to get a normal empty prototype row (the exact same thing a manual click on that button does, no data_class conflict since nothing but the prototype markup is involved), then reuse the same value/file copy already proven correct for duplicating a single media entry directly.
+    // The new block has no medias, so for each source media click "add", then reuse the single-media copy
     copyMediaFiles(sourceItem, newItem) {
         const sourceMediasField = this.mediasFieldIn(sourceItem);
         const targetMediasField = this.mediasFieldIn(newItem);
@@ -266,7 +266,7 @@ export default class extends Controller {
         });
     }
 
-    // Locates a block's nested "medias" CollectionType field without assuming anything about its generated id (that assumption was wrong before: id patterns for dynamically-injected fields aren't guaranteed the way a literal "_medias" suffix implied, which silently broke every media duplication path even though "add" of a brand new one worked). A collection field's own prototype HTML is a reliable fingerprint instead - only the medias field renders a file input.
+    // Finds the nested "medias" collection by the file input in its prototype, as generated ids are not reliable
     mediasFieldIn(item) {
         return [...item.querySelectorAll('[data-ea-collection-field]')]
             .find(field => /type=(["'])file\1/.test(field.dataset.prototype || ''));
@@ -294,7 +294,7 @@ export default class extends Controller {
             .catch(() => {}); // best-effort: leave that one media without a file rather than break the page
     }
 
-    // EasyAdmin shows an existing image as an <img src="..."> thumbnail wrapped in a lightbox link whose own href is just "#" (a JS hook, not the real URL) - so the actual URL has to come from the <img>, not the <a>. For a non-image file there's no thumbnail, so fall back to any real link.
+    // Image URL comes from the <img>, since its lightbox link href is "#"; non-images use any real link
     existingFileUrl(mediaItem) {
         const img = mediaItem.querySelector('img[src]');
         if (img) return img.src;
@@ -311,7 +311,7 @@ export default class extends Controller {
         input.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    // A row's position is its place in the collection, not one of its values: renumberPositions has just written the right one, and copying the source's over it leaves two rows claiming the same place - which is an order nothing can resolve on save.
+    // Positions are not copied: renumberPositions wrote the right one, and copying would leave two rows at the same place
     isPosition(el) {
         return el.name.endsWith('[position]');
     }

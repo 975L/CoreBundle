@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
-// The fingerprint or the face offered right after a password, once per device, the page the member was going to waiting in the session meanwhile (see PasskeyOfferSubscriber and PasskeyController::offer())
+// Offers passkey (fingerprint or face) once per device right after a password login, the target page waiting in the session
 class PasskeyOffer
 {
     public const string ROUTE = 'config_passkey_offer';

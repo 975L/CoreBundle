@@ -15,8 +15,7 @@ use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Events;
 
-// Writes what a form left waiting (see ContentTranslator::stage()), once the thing it belongs to has been saved
-// A form cannot write these itself, its POST_SUBMIT firing before the root form is validated - so a write there would store a submission about to be refused
+// Writes staged translations after save, as a form's POST_SUBMIT runs before the root form is validated
 #[AsDoctrineListener(event: Events::postFlush)]
 class TranslationWriteListener
 {

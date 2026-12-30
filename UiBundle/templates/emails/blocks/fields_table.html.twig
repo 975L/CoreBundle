@@ -1,4 +1,4 @@
-{# Renders the "fields" variable (label => submitted value pairs) passed to EmailTemplateRenderer::render() - e.g. a Form submission's answers, see SendEmailFormAction. Renders nothing if the caller didn't supply any; a label also found in "fieldUrls" links to its address #}
+{# Renders "fields" (label => value) from EmailTemplateRenderer::render(), linking labels found in "fieldUrls" #}
 {# "border-spacing:0;margin:0" blocks the theme's generic "table" rule, "text-left" its "td" one #}
 {% if fields is not empty %}
     <tr>

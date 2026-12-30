@@ -19,20 +19,8 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+// Reports layout defects of a rendered page through a local Chrome, exiting non-zero only with --strict and cleanly when Chrome is missing
 /**
- * Reads a rendered page's geometry and reports what no sass test can see - a component pushed off-centre,
- * a block breaking out of the frame, an image blown up past the window.
- *
- * Reports by default: a headless browser is never deterministic enough to gate a push on, and a check that
- * fails at random is a check that ends up disabled. Pass --strict to make it exit non-zero.
- *
- * Needs chrome-php/chrome (a require-dev of this bundle) and a local Chrome - it exits cleanly saying so
- * when either is missing, so a site that never installed them is never broken by this command existing.
- *
- * Usage:
- *   php bin/console c975l:ui:layout-audit https://bundles.975l.com/galerie
- *   php bin/console c975l:ui:layout-audit http://127.0.0.1:8000/ --width=390 --width=1280 --strict
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */

@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Vich\UploaderBundle\Mapping\PropertyMappingInterface;
 use Vich\UploaderBundle\Storage\AbstractStorage;
 
-// Vich's own FileSystemStorage is final and can't be extended, so doRemove()/doResolvePath() are duplicated here unchanged - only doUpload() differs. Namers (see UiMediaNamer) return a name that already contains the full path relative to the mapping's upload_destination (e.g. "medias/site/block-article-42-xxx.webp"), so that "filename" in DB is self-sufficient and doesn't need to be paired with a separate directory_namer to know where a file lives. But Symfony\Component\HttpFoundation\File\File::move() silently strips everything before the last "/" in the target name, so left to Vich's default storage, uploads would flatten into one folder while removal (which doesn't go through File::move()) would still expect the nested path - looking for a file that was never actually placed there, and silently failing (Vich swallows remove() exceptions).
+// Vich's final FileSystemStorage duplicated but for doUpload(), as File::move() drops the subdirectories a namer returns and removal would miss the file
 class NestedFileSystemStorage extends AbstractStorage
 {
     protected function doUpload(PropertyMappingInterface $mapping, File $file, ?string $dir, string $name): ?File
@@ -68,7 +68,7 @@ class NestedFileSystemStorage extends AbstractStorage
         return $mapping->getUploadDestination() . \DIRECTORY_SEPARATOR . $path;
     }
 
-    // Vich 3 requires the method, and nothing is listed here on purpose: "vich:cleanup" diffs, one mapping at a time, what this returns against the filenames that mapping's own entities hold, and deletes the rest. Two things make any listing lethal - block_media and site_font share a single upload destination (public/), so each would call the other's files orphans; and every image carries -thumb/-highres/original siblings (see VichImageResizeListener) and every PDF a poster (see VichPdfThumbnailListener) that no filename column ever holds. A file named here is a file deleted while still in use.
+    // Lists nothing for Vich 3, since vich:cleanup would delete shared-folder files and derivative siblings in use
     public function listFiles(PropertyMappingInterface $mapping): iterable
     {
         return [];

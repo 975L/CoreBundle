@@ -12,8 +12,7 @@ namespace c975L\UiBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The component's title does two jobs, and only one of them is optional: it names the player to a screen reader, and it heads the figure on screen
-// A page laying out its own heading around this component (c975l/gallery-bundle's media page) turns the second off - and must not be able to turn the first off with it, an iframe with no accessible name being what a screen reader announces as nothing at all
+// The component title names the player for screen readers and heads the figure; only the heading may be turned off, never the accessible name
 class VideoIframeCaptionTest extends TestCase
 {
     private const string TEMPLATE = 'templates/components/Video/Iframe.html.twig';

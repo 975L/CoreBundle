@@ -36,7 +36,7 @@ class MessengerFailedController extends AbstractController
     ) {
     }
 
-    // Shows the failed Messenger messages in a readable form to ROLE_SUPER_ADMIN, grouped by error so recurring issues can be spotted and bulk-deleted; ROLE_ADMIN only sees a reassuring "already signaled" message, no technical detail
+    // Failed Messenger messages grouped by error for ROLE_SUPER_ADMIN, ROLE_ADMIN only seeing a reassurance
     #[AdminRoute(
         path: '/messenger-failed',
         name: 'config_messenger_failed',

@@ -15,7 +15,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-// Hashes+persists a freshly built user, sends its verification email and notifies the site of the new account (see UserCreationNotifier) - the "what happens once a registration form is valid" step, extracted out of the app-copied scaffold's RegistrationController (see UPGRADE.md) so it's shared, tested bundle code. The caller (still in scaffold, App\Entity\User being app-space) builds $user itself from the submitted "register" c975L\UiBundle\Entity\Form data; every other concern (route, honeypot, rate-limiting, email uniqueness, CGU/GDPR checkboxes) deliberately stays there, unrelated to what happens on success.
+// Hashes and persists a registered user, sends verification and notifies the site; the scaffold's RegistrationController keeps the rest
 class UserRegistrar
 {
     public function __construct(
@@ -46,7 +46,7 @@ class UserRegistrar
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 
-        // Results dropped on purpose, both of them: once flushed the account exists, and neither an undelivered confirmation email nor a notification the visitor knows nothing about has any business turning their registration into a failure - the visitor can always ask for a new verification email
+        // Both results ignored on purpose: the account exists, and an undelivered email must not fail the registration
         $this->emailVerifier->sendEmailConfirmation($verifyEmailRouteName, $user, $subject, $to);
         $this->userCreationNotifier->notify($user);
     }

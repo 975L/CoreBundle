@@ -15,7 +15,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-// The banner writes no CSS of its own at all: the picture is an element carrying its own src, and the height is one of three steps naming a class. What it used to write was a <style> element - the only inline form a nonce ever authorizes, an attribute never being one - and the HTML spec allows that element nowhere but the <head>, which a block rendered mid-page cannot reach. What each assertion locks is that both values still reach the page, and that they reach it in that form
+// Banner uses an <img> and class-based height steps, since <style> is only valid in <head> and attributes cannot carry a nonce
 class BannerTitleStyleTest extends TestCase
 {
     // A <style> anywhere in this markup is invalid HTML wherever the block is dropped, the element being metadata content

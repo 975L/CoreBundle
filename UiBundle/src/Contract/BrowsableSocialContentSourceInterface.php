@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Contract;
 
 use c975L\UiBundle\Model\SocialContent;
 
-// Implement beside SocialContentSourceInterface so a post's content can be changed on its screen - another one chosen among those still free, or drawn again from the same group. Optional: a source without it keeps the content its draft was prepared with
+// Optional, beside SocialContentSourceInterface, to change a post's content on its screen; without it the draft keeps its content
 interface BrowsableSocialContentSourceInterface extends SocialContentSourceInterface
 {
     // The contents still free, the latest first, within the given groups - an empty list, or a source without groups, meaning all of them

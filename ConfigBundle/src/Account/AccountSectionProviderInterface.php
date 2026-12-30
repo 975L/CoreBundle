@@ -12,10 +12,10 @@ namespace c975L\ConfigBundle\Account;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 
-// Implement this interface to add a section to the member's own page (/account), below the profile ConfigBundle draws itself - the orders of PaymentBundle, the credits of PurchaseCreditsBundle, whatever the site keeps for its members. Picked up by autoconfiguration, check readme for usage
+// Implement to add a section to the member's /account page, autoconfigured
 interface AccountSectionProviderInterface
 {
-    // The sections shown to this member, [] when there is nothing for them: 'title' a translation key read in 'translation_domain', 'template' rendered inside a card with 'context', and 'position' ordering them, the lowest first (0 when left out)
+    // Member sections with title key, translation domain, template, context and position (lowest first, default 0)
     /** @return list<array{title: string, translation_domain: string, template: string, context?: array<string, mixed>, position?: int}> */
     public function getAccountSections(UserInterface $user): array;
 }

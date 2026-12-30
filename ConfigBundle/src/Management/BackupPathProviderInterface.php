@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// Implemented by any bundle holding files no git clone and no database dump can bring back: ShopBundle its invoices, a gallery its originals. The backup used to archive public/ and private/ whole, which made it this bundle's business to know where every other one stores things, and forced a site with an unusual layout to be backed up wrongly rather than differently
+// Implement in bundles holding files neither git nor dumps restore, instead of archiving public/ and private/ whole
 interface BackupPathProviderInterface
 {
     /** @return BackupPath[] paths relative to the project directory, the ones that don't exist being skipped */

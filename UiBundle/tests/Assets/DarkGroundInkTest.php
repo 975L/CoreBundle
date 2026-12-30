@@ -12,7 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// Ink written on a ground that is dark in both color modes - a hero's background media under its fixed black voile, and the "primary"/"dark" section flats - is a stated white and never var(--white): dark mode swaps that token with --black (SiteBundle's sass/_theme-dark.scss), which turns every one of those grounds into near-black text on a dark band. A design wanting another ink restates --section-text from its own theme file.
+// Ink on grounds dark in both modes (hero media, "primary"/"dark" flats) is fixed white, never var(--white), which dark mode swaps with --black
 class DarkGroundInkTest extends TestCase
 {
     /**
@@ -57,7 +57,7 @@ class DarkGroundInkTest extends TestCase
         );
     }
 
-    // A card's header band and the paginator's current chip are --primary fills, which may be pale: they take a primary button's ink, derived from that color and swapped with it in dark mode, never var(--white) - the band's own ink is refined per hue through --card-accent-color, which CardAccentTest locks
+    // --primary fills (card header band, current page chip) use the primary button ink, never var(--white); per-hue ink via --card-accent-color (CardAccentTest)
     #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
     public function testThePrimaryChipsWriteTheInkOfTheirPrimary(string $file): void
     {

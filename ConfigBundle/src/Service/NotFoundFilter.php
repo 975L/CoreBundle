@@ -12,13 +12,13 @@ namespace c975L\ConfigBundle\Service;
 
 use c975L\ConfigBundle\Entity\Redirect;
 
-// What separates a link that broke from the traffic a 404 otherwise attracts, shared by NotFoundSubscriber, which records only what passes, and NotFoundCleanupCommand, which deletes the rows recorded before a rule existed. Shape and nothing more - a referer is written by whoever sent the request and no server can check it came from where it says, so a plausible one is all this proves
+// Tells a broken link from other 404 traffic by shape only, as referers are unverifiable; shared by NotFoundSubscriber and the cleanup command
 class NotFoundFilter
 {
-    // What scanners walk for and this site never serves: dotfiles, WordPress, CGI, GraphQL endpoints and server-side scripts or config files. Scanners forge a referer too ("https://www.binance.com/", "https://google.com/", the url itself), so the shape of the path is what is left to tell them apart
+    // Scanner paths this site never serves (dotfiles, WordPress, CGI, GraphQL, scripts, config), told by path shape since referers are forged
     public const string PROBE_PATH_PATTERN = '#(?:^|/)(?:\.|wp-|cgi-bin|graphql)|\.(?:php\d?|aspx?|axd|jsp|cgi|cc|env|ini|ya?ml|sql|bak|old|log|properties|py|sh|alfa)$#i';
 
-    // Files nobody publishes a link to: scripts, styles, fonts, data, sitemaps and archives - a missing one is a deployment matter or a crawler guessing "/sitemap.xml.gz". Images are left out on purpose, a missing one being linked from a page or another site as any page is
+    // Files nobody links to (scripts, styles, fonts, data, sitemaps, archives); images are kept, as a missing one is linked like a page
     public const string FILE_PATH_PATTERN = '#\.(?:m?js|css|map|woff2?|ttf|eot|json|xml|txt|gz|zip)$#i';
 
     // A referer that reads as a web page, a path this site could have served, and both of them short enough to be a url someone published rather than an attack
@@ -57,7 +57,7 @@ class NotFoundFilter
             && 1 !== preg_match(self::FILE_PATH_PATTERN, $path);
     }
 
-    // The scheme is checked as well as the host: a header is whatever its sender wrote, and "javascript://example.com/..." carries this very host - it would be filed as one of our own broken links and listed as a link to click on
+    // Scheme checked with the host, as a forged "javascript://" referer would be listed as one of our broken links to click
     private function isWebUrl(string $referer): bool
     {
         $scheme = parse_url($referer, \PHP_URL_SCHEME);

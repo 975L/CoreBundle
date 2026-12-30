@@ -12,9 +12,7 @@ namespace c975L\ConfigBundle\Security;
 
 use c975L\ConfigBundle\Service\OAuthLoginClient;
 
-// Every provider installed, and among them the ones this site actually configured - the second being what the login page displays and what /connect/{provider} accepts.
-//
-// A site that filled no credentials enables nothing, which is the state all of them start in: the login page then looks exactly as it did before this existed.
+// Every installed provider and those this site configured, which the login page shows and /connect/{provider} accepts; none by default
 class OAuthLoginProviderRegistry
 {
     /**
@@ -26,11 +24,8 @@ class OAuthLoginProviderRegistry
     ) {
     }
 
-    /**
-     * The providers this site holds credentials for, in the order they were registered.
-     *
-     * @return array<OAuthLoginProviderInterface>
-     */
+    // The providers this site holds credentials for, in the order they were registered.
+    /** @return array<OAuthLoginProviderInterface> */
     public function enabled(): array
     {
         $enabled = [];
@@ -43,7 +38,7 @@ class OAuthLoginProviderRegistry
         return $enabled;
     }
 
-    // Resolves what /connect/{provider} was asked for. An unknown key and a key whose credentials are missing answer the same nothing: an url guessed from a provider this site never enabled says no more than a typo does
+    // Resolves /connect/{provider}; unknown keys and missing credentials answer alike, so a guessed url reveals nothing
     public function get(string $key): ?OAuthLoginProviderInterface
     {
         foreach ($this->enabled() as $provider) {

@@ -20,14 +20,10 @@ use c975L\UiBundle\Service\LegalModelCustomizer;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Tells the site's owner when the bundle has reworded a passage they had already rewritten themselves, for ConfigBundle's "Health check" dashboard page.
-//
-// Deliberately informational: the row is reported as STATUS_OK, which never feeds the dashboard alerts nor the digest email. A legal text the client took over is theirs, and our having improved our own canvas is news, not a fault - they read the new wording and decide. Nothing is ever merged for them.
-//
-// Only documents that actually drifted produce a row: a site whose legal pages are untouched (the common case, and the one where updates flow in on their own) reports nothing at all. A row needs the public url the document answers at, which only the bundle owning the block can tell (see BlockLocationProviderInterface), so a legal block no bundle claims is left out rather than reported against an address that doesn't exist.
+// Informs, as STATUS_OK without alerts, when rewritten legal passages were reworded; needs a public url
 class LegalModelDriftHealthCheckProvider implements HealthCheckProviderInterface
 {
-    // Named here rather than restated as a literal wherever a row of this kind is picked out - LegalModelDriftHealthCheckAdviceProvider does exactly that. Same string as the block kind it reads, which is not a coincidence to break
+    // Constant shared with the advice provider, deliberately the same string as the block kind it reads
     public const string KIND = 'legal_model';
 
     public function __construct(

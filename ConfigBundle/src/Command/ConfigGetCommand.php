@@ -21,11 +21,8 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+// Reads a config value from the database, bypassing the ConfigService cache a diagnostic needs to see past
 /**
- * Console counterpart of c975l:config:set, reading what c975l:config:set writes. Values are read
- * from the database rather than from ConfigService, whose cache is exactly what a diagnostic is
- * meant to see past.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -88,7 +85,7 @@ class ConfigGetCommand extends Command
 
         // Raw output goes straight to the output, SymfonyStyle's own formatting being what a script piping this would have to strip back out
         if ($input->getOption('raw')) {
-            // A mask printed alone is captured by a "$(...)" as if it were the value, with nothing in the exit code to tell it apart - so nothing is printed at all and the script stops on the failure, the same as an unknown slug does
+            // A mask printed alone would be captured by "$(...)" as the value, so nothing is printed and the script fails
             $masked = $showSensitive ? [] : array_filter($configs, static fn (Config $config): bool => $config->getIsSensitive() && null !== $config->getValue() && '' !== $config->getValue());
             if ([] !== $masked) {
                 // On stderr, so a "$(...)" capturing this command gets an empty string rather than the error text itself

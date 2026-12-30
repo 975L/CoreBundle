@@ -24,7 +24,7 @@ class MediaUrlExtension
     ) {
     }
 
-    // Where a media's file is reached from: the web server's own address for a public one, MediaController's route for one reserved to members - vich_uploader_asset() would name a file public/ no longer holds
+    // Media file url: the web server's for public files, MediaController's route for members-only ones, which public/ no longer holds
     #[AsTwigFunction('media_url')]
     public function getUrl(Media $media): ?string
     {

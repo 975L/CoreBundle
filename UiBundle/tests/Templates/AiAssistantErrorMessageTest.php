@@ -17,7 +17,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-// What a backend that does not answer shows the reader. It used to be the response's own error key - the word "unavailable", printed as if it were the answer - where the message and its link are written here, in the reader's language, and only revealed by ai-assistant.js
+// A backend failure once printed "unavailable" as an answer; now a localized message and link revealed by ai-assistant.js
 class AiAssistantErrorMessageTest extends TestCase
 {
     // Hidden until something fails, and never built from the response: the link the reader follows is the one the caller passed

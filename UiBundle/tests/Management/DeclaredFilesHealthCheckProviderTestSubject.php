@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Management\AbstractDeclaredFilesHealthCheckProvider;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The smallest subclass the abstract accepts, so its own behaviour is checked without a bundle's repositories in the way. Its own file (not inlined in the test class) - src/Tests classes are autoloadable by consuming apps, whose attribute route loader recursively reflects every class under the bundle root, and PSR-4 requires one file per class for that to work.
+// Smallest subclass of the abstract, in its own file since consuming apps autoload src/Tests and PSR-4 needs one class per file
 class DeclaredFilesHealthCheckProviderTestSubject extends AbstractDeclaredFilesHealthCheckProvider
 {
     /**

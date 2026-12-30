@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Mounted automatically on <body> by controllers-admin.js — no layout override needed. The Media library's "used in" links point here with a "focusBlock=<id>" query param (see SiteMediaUsageProvider) - opens that block's accordion row and scrolls to it, instead of leaving the user to hunt through every block on the page for the right one.
+// Mounted on <body>; opens and scrolls to the block named by "focusBlock=<id>" from the media library (see SiteMediaUsageProvider)
 export default class extends Controller {
     connect() {
         const blockId = new URLSearchParams(window.location.search).get('focusBlock');

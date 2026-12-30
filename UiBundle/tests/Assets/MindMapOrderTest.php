@@ -14,7 +14,7 @@ use c975L\UiBundle\Service\MindMapLayout;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// The place of each node of a mind map in reading order reaches the stylesheet as --order through data-order, a style attribute being dropped by a nonced style-src: every node the star can hold needs its rule, or a site drawing them one by one shows the last ones all at once
+// Every mind map node position needs its data-order rule, since nonced style-src drops style attributes and missing ones appear all at once
 class MindMapOrderTest extends TestCase
 {
     /** @return array<string, array{string}> */

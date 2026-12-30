@@ -104,8 +104,7 @@ class HealthCheckRunProgressTest extends TestCase
         $this->assertSame([], $session->all());
     }
 
-    // The queued run is followed by the admin who started it and by no one else: a console command asking a provider for its rows has no session at all
-    // What the run button reads before queueing anything: a run still going is what refuses a second one over it
+    // Only the admin who started a run follows it (console has no session), and a running run refuses a second one
     public function testIsRunningWhileQueuedKindsHaveYetToLand(): void
     {
         [$requestStack] = $this->createRequestStackWithSession();

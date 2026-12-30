@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\ConfigRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Imports a "site_config" content export (see ConfigCrudController::exportContent/ContentExporter) - matches by slug, same rule as ConfigSqlExporter: a non-sensitive row is fully upserted (label/value/kind/choices/group/description/severity synced), a sensitive row already holding a value is left untouched (its production value is never overwritten by a dev export), an empty or missing one taking the export's
+// Imports by slug, upserting non-sensitive rows and never overwriting a filled sensitive one
 class ConfigImportProvider implements ImportProviderInterface
 {
     public const KIND = 'site_config';
@@ -55,7 +55,7 @@ class ConfigImportProvider implements ImportProviderInterface
         return ['created' => $created, 'updated' => $updated];
     }
 
-    // One exported entry written over the row living under its slug - returns whether it had to be created, or null when it's left alone: a sensitive entry already holding a value keeps its own (encrypted, environment-specific) one
+    // Writes one entry by slug, returning whether created, null when a filled sensitive one is kept
     private function importConfig(array $item, \DateTime $now): ?bool
     {
         $config = $this->configRepository->findOneBy(['slug' => $item['slug']]);

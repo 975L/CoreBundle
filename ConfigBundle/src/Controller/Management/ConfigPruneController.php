@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Dashboard counterpart of the c975l:config:prune command: same orphan detection and same safeguards, without an ssh session. The command's two steps (list, then delete with --force) become the page itself (list) and its submit button (delete)
+// Dashboard version of c975l:config:prune with the same safeguards, list page then delete on submit
 class ConfigPruneController extends AbstractController
 {
     // EasyAdmin prefixes these with the Dashboard's own route name, giving management_config_prune_index
@@ -38,8 +38,7 @@ class ConfigPruneController extends AbstractController
     ) {
     }
 
-    // Lists what the command would delete, deleting nothing, exactly like it without --force
-    // Not under '/config/', where the detail route would match it first and look for id "prune"
+    // Lists what the command would delete, deleting nothing, exactly like it without --force Not under '/config/', where the detail route would match it first and look for id "prune"
     #[AdminRoute(path: '/obsolete-configs', name: 'config_prune_index')]
     public function index(): Response
     {
@@ -101,7 +100,7 @@ class ConfigPruneController extends AbstractController
         return $this->redirectToRoute(self::INDEX_ROUTE);
     }
 
-    // Returns the Config entities no configs*.json declares anymore. An empty vendor/ (install not finished, wrong directory...) or a file that can't be parsed would make entries look undeclared, so nothing is reported at all in those cases rather than the whole table - same refusal as the command, see ConfigPruneCommand
+    // Config entities no configs*.json declares anymore; none is reported when vendor/ is empty or a file is unreadable (see ConfigPruneCommand)
     private function findOrphans(): array
     {
         if ([] === $this->declarationLocator->findFiles() || [] !== $this->declarationLocator->findUnreadableFiles()) {

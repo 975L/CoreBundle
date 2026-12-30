@@ -29,7 +29,7 @@ class DemoFixtureMediaCopier
     ) {
     }
 
-    // VichUploader moves the file it is handed, so it gets a copy - the placeholder is read by every other showcase and would be gone after the first load - and a ReplacingFile rather than a plain File, which UploadHandler::hasUploadedFile() ignores silently, writing the row with no file name. Null when the site no longer holds the file
+    // Gives VichUploader a ReplacingFile copy, as it moves files and ignores a plain File; null if the file is gone
     public function copy(string $publicPath): ?ReplacingFile
     {
         $source = $this->projectDir . '/public/' . $publicPath;

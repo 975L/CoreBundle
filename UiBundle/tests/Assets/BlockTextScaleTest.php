@@ -12,9 +12,7 @@ namespace c975L\UiBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// Three typographic scales live in the block layer, and the font a rule is set in is what decides between them.
-// Everything set in the body font is sized in em, so it follows SiteBundle's --font-size-body and one value retunes the reading of the whole page. A title and an eyebrow are the design's own marks and must not be dragged along by it, so they keep their own lengths, each multiplied by the factor of its own family.
-// A rule on the wrong side of the split is what this test is for: nothing renders wrong, the text simply stops answering the one setting meant to size it - or moves with a setting that was never meant to reach it
+// Body-font sizes are in em to follow --font-size-body, while titles and eyebrows keep own lengths times a family factor; a mismatch fails silently
 class BlockTextScaleTest extends TestCase
 {
     private const string STYLESHEET = 'sass/_page-sections.scss';
@@ -70,7 +68,7 @@ class BlockTextScaleTest extends TestCase
         }
     }
 
-    // The design's marks are the other half of the split, and they must not drift into em either: sized against the body copy, a title would grow with it, which is exactly what keeping them in their own lengths prevents
+    // Design marks must not drift into em, or titles would grow with the body copy
     public function testEveryTitleAndEyebrowInTheBlockLayerStaysPinned(): void
     {
         foreach ($this->leafRules() as [$selector, $body]) {
@@ -86,7 +84,7 @@ class BlockTextScaleTest extends TestCase
         }
     }
 
-    // Those lengths are a hierarchy, so the family moves by a factor rather than by one shared size. A rule left out of it is the one that stops when every other title does not, which is worse than none of them moving
+    // Those lengths form a hierarchy, so the family scales by a factor; a rule left out would stay put while other titles move
     public function testEveryTitleAndEyebrowCarriesTheScaleOfItsFamily(): void
     {
         $checked = 0;
@@ -108,12 +106,8 @@ class BlockTextScaleTest extends TestCase
         $this->assertGreaterThan(5, $checked, 'No title or eyebrow rule was checked at all - the stylesheet parser is not finding them any more.');
     }
 
-    /**
-     * Every innermost rule as [selector, declarations] - a block holding another one (an @media wrapper) is
-     * walked into rather than read, so a rule inside a breakpoint is checked like any other.
-     *
-     * @return list<array{string, string}>
-     */
+    // Every innermost rule as [selector, declarations] - a block holding another one (an @media wrapper) is walked into rather than read, so a rule inside a breakpoint is checked like any other.
+    /** @return list<array{string, string}> */
     private function leafRules(): array
     {
         $path = \dirname(__DIR__, 2) . '/' . self::STYLESHEET;

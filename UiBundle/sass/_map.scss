@@ -1,8 +1,14 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 // Same measure as the body copy, a map being read as part of the page rather than as a full-bleed banner
 .ui-map {
     max-width: var(--reading-max-width, min(75ch, 90vw));
     margin: var(--ui-map-margin-block, 3em) auto;
-    // A stacking context of the block's own: Leaflet paints its controls at z-index 1000, the very height a sticky bar takes, and wins the tie by standing later in the page - its zoom buttons were drawn over the site's own header
+    // Own stacking context, since Leaflet controls at z-index 1000 painted over the sticky header
     position: relative;
     z-index: 0;
     // An anchored map comes to rest below that bar rather than under it, the offset every other anchor of the ecosystem reads (see _legal.scss and _toc.scss)
@@ -42,7 +48,7 @@
     text-align: center;
 }
 
-// Why a map is missing, said in place to whoever may act on it and rendered for nobody else (see components/Map/Map.html.twig). Drawn as a notice rather than as content: it is not part of the page, and it is gone the moment the map draws
+// Notice explaining a missing map, rendered only to those who can fix it (Map.html.twig), gone once the map draws
 .ui-map__diagnostic {
     margin: 0 0 1em;
     padding: .75em 1em;
@@ -52,7 +58,7 @@
     font-size: .9em;
 }
 
-// The places in one line, the browser's own picker revealed by the controller (see assets/js/map.js). The class is written twice on purpose: a coloured flat pushes its text colour onto everything it holds
+// Places picker shown by assets/js/map.js, class doubled to beat the text color of colored flats
 .ui-map .ui-map__select {
     display: block;
     width: 100%;
@@ -72,7 +78,7 @@
     color: var(--ui-map-select-color, var(--text, #000));
 }
 
-// The places, rendered server-side and left on screen under the map: it is what a visitor with no map reads, and the only version of it a keyboard and a screen reader can work through - a block offering the picker above hides this list once the controller has revealed it
+// Server-rendered places stay under the map for no-map, keyboard and screen reader users, hidden when the picker replaces them
 .ui-map__list {
     margin: 1em 0 0;
     padding: 0;

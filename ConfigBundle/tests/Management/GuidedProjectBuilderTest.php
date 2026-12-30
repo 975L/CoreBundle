@@ -107,7 +107,7 @@ class GuidedProjectBuilderTest extends TestCase
         $this->assertSame('translated:label.step_two', $project['steps'][1]['label']);
     }
 
-    // What a step sounds like spoken, read by the films of the back office and by nothing on screen - and looked up in a domain of its own, the narrations being written in fewer locales than the rest of the bundle
+    // A step's spoken narration for back office films, in its own domain since it covers fewer locales
     public function testGetProjectsTranslatesTheNarrationOfAStepInItsOwnDomain(): void
     {
         $translator = $this->createStub(TranslatorInterface::class);

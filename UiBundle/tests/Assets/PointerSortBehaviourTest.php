@@ -13,8 +13,7 @@ namespace c975L\UiBundle\Tests\Assets;
 use c975L\UiBundle\Testing\JsCase;
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/pointer-sort.js driven with real pointer events, which is the only way to drive it at all: it is a gesture and nothing else, and a gesture has no state to read off a file
-// Every sortable in the back-office is built on this one module, so what breaks here breaks reordering everywhere at once - and reordering is where a mistake costs somebody the arrangement they had just finished making
+// Drives pointer-sort.js with real pointer events; every back-office sortable is built on it, so a bug breaks reordering everywhere
 #[Group('browser')]
 class PointerSortBehaviourTest extends JsCase
 {
@@ -195,9 +194,7 @@ class PointerSortBehaviourTest extends JsCase
         $this->assertSame([], $this->gesture('down(2, 2, "mouse", null, 2); move(40, 40); up(40, 40);')['hooks'], 'A right click armed the drag gesture.');
     }
 
-    /**
-     * Arms the gesture on the fixture and plays the given pointer script over it.
-     */
+    // Arms the gesture on the fixture and plays the given pointer script over it.
     private function gesture(string $script, array $options = []): array
     {
         $declared = '';

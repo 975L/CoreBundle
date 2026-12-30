@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Repository\NotFoundRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The broken links on the site's MCP endpoint, with the roles of their back office screen (see NotFoundCrudController): read by an editor with the page that links to each, dismissed by an administrator - a redirect added on the path taking its line off by itself (see RedirectTools)
+// Broken links over MCP with their back office roles (see NotFoundCrudController): read by an editor, dismissed by an administrator
 class NotFoundTools
 {
     // Broken links a list gives by default

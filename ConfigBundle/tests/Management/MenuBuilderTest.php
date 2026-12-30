@@ -50,7 +50,7 @@ class MenuBuilderTest extends TestCase
         return $service;
     }
 
-    // Real route names aren't registered in a unit test - stands in for the plain Symfony router (see MenuBuilder, uses generate() instead of EasyAdmin's own AdminUrlGenerator so a link to a route outside the dashboard resolves to its real path, not "/management?routeName=..."). The fake "https://example.test/" prefix for an ABSOLUTE_URL request (vs a bare "/" for the default ABSOLUTE_PATH) lets tests tell the two apart without needing a real router/request context.
+    // Stub router standing in for Symfony's, its fake "https://example.test/" prefix telling absolute URLs from paths
     private function createUrlGenerator(): UrlGeneratorInterface
     {
         $generator = $this->createStub(UrlGeneratorInterface::class);
@@ -95,7 +95,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame(['zebra', 'apple', 'mango'], array_keys($builder->getMenus()));
     }
 
-    // getOrderedMenus() must match the sidebar's own visual order (see getMenuItems()): every essential item first (section order, alphabetical within a section), then every advanced item grouped together at the end - not getMenus()'s plain alphabetical merge across everything
+    // getOrderedMenus() must match the sidebar order: essential items by section, then all advanced ones at the end
     public function testGetOrderedMenusPutsEveryAdvancedItemAfterEveryEssentialItem(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];
@@ -164,7 +164,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame('ROLE_SUPER_ADMIN', $itemDto->getPermission());
     }
 
-    // Sections come out of a tagged iterator, i.e. in bundle registration order, which would otherwise put a bundle installed later at the bottom of the sidebar: the shared "management" section stays first and the rest sorts alphabetically by translated label
+    // Sections follow bundle registration order, so "management" stays first and the rest sort by translated label
     public function testGetMenuItemsSortsSectionsWithManagementFirst(): void
     {
         $zebra = $this->createProvider(['label' => 'label.zebra', 'translation_domain' => 'config'], [
@@ -183,7 +183,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame(['label.management', 'label.apple', 'label.zebra'], $labels);
     }
 
-    // Every section collapses so the sidebar stays short, EasyAdmin opening the one holding the current page on its own - except the shared "management" one, used daily enough to stay permanently open and not collapsible
+    // Every section collapses except "management", used too often to hide, EasyAdmin opening the current one
     public function testGetMenuItemsKeepsOnlyTheManagementSubmenuPermanentlyOpen(): void
     {
         $management = $this->createProvider(['label' => 'label.management', 'translation_domain' => 'site'], [
@@ -200,7 +200,7 @@ class MenuBuilderTest extends TestCase
         $this->assertFalse($items[1]->getAsDto()->keepsOpen());
     }
 
-    // getOrderedMenus() feeds the onboarding tour, which highlights a step by matching the sidebar's own href: a link staying inside the admin is drawn among its section's entries, so it has to be walked there too rather than after every menu
+    // The onboarding tour matches sidebar hrefs, so admin links are walked among their section's entries
     public function testGetOrderedMenusWalksAnInternalLinkAmongItsSectionsEntries(): void
     {
         $provider = $this->createProvider(
@@ -217,7 +217,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame(['health', 'zebra'], array_keys($builder->getOrderedMenus()));
     }
 
-    // A section's own 'advanced' default applies to its menus alone (see getMenuSection()): two links a provider contributes without a tier of their own must be grouped the same way, whether or not they name a target
+    // A section's 'advanced' default covers only its menus, so untiered links are grouped alike with or without a target
     public function testASectionsAdvancedDefaultDoesNotDragItsLinksAlong(): void
     {
         $provider = $this->createProvider(
@@ -245,7 +245,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame(['config', 'zebra'], array_keys($builder->getOrderedMenus()));
     }
 
-    // An entry naming the bar its own screen states, rather than taking the admin default: a media library or a redirects list an editor is meant to reach would be missing from their sidebar otherwise (see MenuProviderInterface::getMenus())
+    // An entry states its screen's role instead of the admin default, else editors would miss it in their sidebar
     public function testGetMenuItemsAppliesTheRoleAnEntryNamesOverTheAdminDefault(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];
@@ -259,7 +259,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame('ROLE_EDITOR', $items[0]->getAsDto()->getSubItems()[0]->getPermission());
     }
 
-    // EasyAdmin only falls back to "index" on its own for a CRUD controller, so an entry pointing at a plain #[AdminRoute] screen would resolve to no route at all if the action were left unset (see MenuProviderInterface::getMenus())
+    // EasyAdmin only defaults to "index" for CRUD controllers, so a plain #[AdminRoute] entry needs its action set
     public function testGetMenuItemsNamesTheActionEachEntryOpens(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];
@@ -304,7 +304,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame('label.site_link', $items[1]->getAsDto()->getLabel()->getMessage());
     }
 
-    // A link naming no target opens a back-office screen that simply has no CRUD of its own (a health check, an import): it belongs with the entries of the bundle contributing it, sorted among them by label, rather than in a "Liens" section away from them
+    // A targetless link to a CRUD-less admin screen is sorted with its bundle's entries, not in a "Liens" section
     public function testGetMenuItemsDrawsALinkStayingInTheAdminInsideItsOwnSection(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];
@@ -401,7 +401,7 @@ class MenuBuilderTest extends TestCase
         $this->assertNull($subItems[1]->getPermission());
     }
 
-    // A link's URL must come from the plain router (generate()), not EasyAdmin's own AdminUrlGenerator - the latter assumes the route is one of the dashboard's own registered actions and wraps it as "/management?routeName=...", which is wrong for a route outside the dashboard entirely (e.g. a consuming app's own public page) - regression test for exactly that bug
+    // Link URLs must use the plain router, as AdminUrlGenerator would wrap an outside route as "/management?routeName="
     public function testGetMenuItemsResolvesLinkUrlThroughThePlainRouter(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];
@@ -420,7 +420,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame('/app_block_showcase_index', $items[0]->getAsDto()->getSubItems()[0]->getLinkUrl());
     }
 
-    // Optional per-link "target" (e.g. '_blank' for a link leaving the admin) - unset by default, same opt-in shape as "role". A "target" link also gets a full absolute URL (scheme+host), not just a path, generated fresh from the current request each time (never a hardcoded domain, so it stays correct across dev/staging/prod or any future domain change) - it's meant to stand on its own once opened in a new tab, unlike a same-tab link staying relative to the current page.
+    // An optional link "target" also gets an absolute URL from the current request, to stand alone in a new tab
     public function testGetMenuItemsAppliesLinkTargetAndAbsoluteUrlWhenProvidedAndLeavesBothUnsetOtherwise(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];
@@ -443,7 +443,7 @@ class MenuBuilderTest extends TestCase
 
         $items = iterator_to_array($builder->getMenuItems(), false);
 
-        // The showcase link names a target, so it leaves the admin for the "Liens" section; the shop one names none and stays in the provider's own section. MenuItemDto's own default target (not set by MenuBuilder) is '_self', not null
+        // The showcase link names a target and goes to "Liens", the shop one stays in its section; default target is '_self'
         $shopDto = $items[0]->getAsDto()->getSubItems()[0];
         $this->assertSame('_self', $shopDto->getLinkTarget());
         $this->assertSame('/shop_index', $shopDto->getLinkUrl());
@@ -453,7 +453,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame('https://example.test/app_block_showcase_index', $items[2]->getAsDto()->getLinkUrl());
     }
 
-    // A section opting into 'advanced' (see MenuProviderInterface::getMenuSection()) doesn't get its own top-level section header - its items are collected into one collapsed "Avancé" submenu instead, appended after every essential section
+    // An 'advanced' section has no header; its items go into one collapsed "Avancé" submenu after essential sections
     public function testGetMenuItemsGroupsAdvancedTierSectionsIntoOneCollapsedSubmenu(): void
     {
         $essential = $this->createProvider(
@@ -558,7 +558,7 @@ class MenuBuilderTest extends TestCase
         $this->assertSame(['whatsnew', 'site'], array_keys($builder->getLinks()));
     }
 
-    // An explicit "url" (a literal, already-absolute URL) is used as-is, bypassing route resolution entirely - for a provider that wants a link fixed/directly editable rather than derived from a route (an app's own MenuProvider pinning a showcase link to the production domain on purpose, rather than to the routes of the site rendering it)
+    // An explicit "url" is used as-is, letting an app pin a link to production rather than the rendering site's routes
     public function testGetMenuItemsUsesAnExplicitUrlAsIsWithoutRouteResolution(): void
     {
         $section = ['label' => 'label.management', 'translation_domain' => 'site'];

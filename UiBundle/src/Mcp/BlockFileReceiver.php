@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Validator\Constraints\File as FileConstraint;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// A file an agent sends to a block, decoded from base64 into an upload held to the rules of the block's upload form (see MediaUploadType::fileConstraints()) and to a size of its own, that form leaning on php.ini alone
+// Base64 file from an agent turned into an upload, held to the form's rules and its own size limit, not just php.ini
 class BlockFileReceiver
 {
     // Largest file an agent sends, base64 growing it by a third on the way

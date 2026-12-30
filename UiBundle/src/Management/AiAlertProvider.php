@@ -20,7 +20,7 @@ use c975L\UiBundle\Service\AiRephraseClient;
 use c975L\UiBundle\Service\AiUsageTracker;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Two setup nudges keyed on the same isEnabled() the page itself reads, plus a warning while the last rephrase - or the last site search - failed. The site search has no setup nudge: few sites use it, and one on every other dashboard would only be noise
+// Setup nudges from isEnabled() plus failure warnings, no nudge for the little-used site search
 class AiAlertProvider implements AlertProviderInterface
 {
     public function __construct(

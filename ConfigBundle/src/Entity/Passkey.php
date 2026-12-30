@@ -16,7 +16,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A device a member signs in from with their fingerprint, their face or its code: the public half of a key whose private half never leaves it (see PasskeyManager). A copy of the table opens no account, and nothing of the fingerprint or the face ever reaches the site
+// Passkey public key only, private half never leaving the device, a table copy opening no account
 #[ORM\Entity(repositoryClass: PasskeyRepository::class)]
 #[ORM\Table(name: 'site_passkey')]
 class Passkey
@@ -45,7 +45,7 @@ class Passkey
     #[Assert\Length(max: 100)]
     private ?string $label = null;
 
-    // The provider ("Google") that had opened the session the key was added in, null for a password: the account may hold a password nobody knows, which a session opened by this key has to say too (see AccountController)
+    // Provider that opened the session, null for password, so passkey sessions know the password may be unknown
     #[ORM\Column(length: 50, nullable: true)]
     #[Assert\Length(max: 50)]
     private ?string $provider = null;

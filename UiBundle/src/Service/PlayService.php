@@ -15,7 +15,7 @@ use c975L\UiBundle\Repository\PlayRepository;
 use c975L\UiBundle\Repository\PlayTotalRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// What a visitor listened to or watched to its end, counted under the key their favorites are held under: the device's own token, then the account once they sign in (see FavoriteService::resolveHolder())
+// Plays to the end counted under the favorites holder key: device token, then account once signed in
 class PlayService
 {
     // No thing is raised past this in one go: a child does not hear one story more often than that before a parent connects the app
@@ -43,7 +43,7 @@ class PlayService
         return $this->hold($ownerType, $ownerId, $holder);
     }
 
-    // The same play on the word of an app, which holds no ticket: it counts its listens offline and answers to nobody on the time they took, so anyone can post one. Written down for its holder and in its own count, never in the total the pages show
+    // Play reported by an app without a ticket, unverifiable so counted apart and never in the totals pages show
     /** @return array<string, int> "book:12" => 3 */
     public function recordFromApp(string $ownerType, int $ownerId, ?string $holder): array
     {

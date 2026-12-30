@@ -10,10 +10,10 @@
 
 namespace c975L\UiBundle\Service;
 
-// Reads a model's answer to numbered excerpts, shaped {"answer": "...", "sources": [numbers]}: the links come from the excerpts alone, a number naming none dropped, so no url the model wrote ever reaches the page
+// Parses {"answer", "sources": [numbers]}, links coming only from excerpts so model urls never reach the page
 final class AiExcerptReply
 {
-    // The answer and the excerpts it names; a reply that isn't the JSON asked for is kept as the answer, its "[2]" marks and its closing "Sources: [1, 2]" line read as the excerpts it names, every excerpt standing for them when it names none
+    // Non-JSON replies are kept as answers, reading "[2]" marks and "Sources:" lines, else all excerpts
     /**
      * @param list<array{url: string, title: string, content: string}> $excerpts
      *

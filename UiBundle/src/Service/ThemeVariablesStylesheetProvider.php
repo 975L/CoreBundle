@@ -13,7 +13,7 @@ namespace c975L\UiBundle\Service;
 use c975L\UiBundle\Contract\BundleStylesheetProviderInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// A provider of its own rather than one more entry in StylesheetProvider, because its position in the cascade is the whole point: the file holds the admin's own theme values as ":root" custom properties, so it has to load after every bundle's compiled defaults (all tagged at priority 100) and before the app's theme files (auto-tagged at -100, where "uncommenting a token takes it back from the bundle" only works if the app still wins)
+// Own provider so theme values load after bundle defaults (priority 100) and before app theme files (-100)
 class ThemeVariablesStylesheetProvider implements BundleStylesheetProviderInterface
 {
     public function __construct(

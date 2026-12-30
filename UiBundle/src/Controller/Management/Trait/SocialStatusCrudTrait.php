@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 use function Symfony\Component\Translation\t;
 
-// Whether a social post holds the row - reserved by a draft, or published - on a site with SocialBundle only. The class using it carries $socialStatuses (see SocialContentStatusProviderInterface) and $translator, names the type SocialBundle files its rows under and the domain of its keys: "label.<type>_social", plus its "_date_format", "_reserved" and "_published" variants, are each bundle's own, a French "Publiée" agreeing with a page where a product is "Publié"
+// Whether a social post holds the row (SocialBundle only), labels "label.<type>_social" being per bundle for agreement
 trait SocialStatusCrudTrait
 {
     // What marks the column among the fields of a row, its property being the id another column may show too
