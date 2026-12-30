@@ -177,6 +177,21 @@ class LegalDocumentTest extends TestCase
         rmdir($cacheDir);
     }
 
+    // A Messenger worker lives across messages, a document changed in between being read again
+    public function testAResetReadsTheDocumentAgain(): void
+    {
+        $block = $this->block(1, '2026-03-01');
+        $document = $this->documentDating([$block]);
+        $document->html('france/terms-of-sales', 'fr');
+
+        $block->setData(['model' => 'france/terms-of-sales', 'latestUpdate' => '2026-04-01']);
+        $this->assertSame('2026-03-01', $document->html('france/terms-of-sales', 'fr'));
+
+        $document->reset();
+
+        $this->assertSame('2026-04-01', $document->html('france/terms-of-sales', 'fr'));
+    }
+
     // A terms-of-sales block with an id, dated so the test reads which one was rendered
     private function block(int $id, string $latestUpdate): Block
     {

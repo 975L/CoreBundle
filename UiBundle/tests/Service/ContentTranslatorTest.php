@@ -237,6 +237,22 @@ class ContentTranslatorTest extends TestCase
         $this->assertSame(['ui_block'], $asked);
     }
 
+    // A Messenger worker lives across messages, the texts changed elsewhere in between being read again
+    public function testAResetReadsTheTextsAgain(): void
+    {
+        $repository = $this->createStub(TranslationRepository::class);
+        $repository->method('findValues')->willReturnOnConsecutiveCalls([1 => ['title' => 'item-1']], [1 => ['title' => 'item-2']]);
+        $translator = $this->createTranslator($repository, ['fr', 'en']);
+        $translator->stage('ui_block', 1, 'en', ['title' => 'item-3']);
+
+        $this->assertSame(['title' => 'item-1'], $translator->translate('ui_block', 1, ['title' => 'catalog'], ['title']));
+
+        $translator->reset();
+
+        $this->assertSame(['title' => 'item-2'], $translator->translate('ui_block', 1, ['title' => 'catalog'], ['title']));
+        $this->assertSame([], $translator->takePending());
+    }
+
     private function createBlockWithId(int $id): Block
     {
         $block = new Block();

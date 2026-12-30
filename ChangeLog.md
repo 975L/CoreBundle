@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.129.15
+
+Translations read again by a running worker
+
+- `ContentTranslator`: reset between two messages, a worker no longer serving the texts it read before they were changed (31/12/2026)
+- `LegalDocument`: reset the same way, the legal documents attached to an e-mail following their latest version (31/12/2026)
+
 ## v1.129.14
 
 Seeded e-mails follow the languages of the site

@@ -15,12 +15,13 @@ use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Registry\BlockLocationRegistry;
 use c975L\UiBundle\Repository\BlockRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Environment;
 
 use function Symfony\Component\Clock\now;
 
 // The site's own copy of a legal model (the "legal_model" block, else the model as shipped), its PDF cached under the kernel's cache directory and keyed by a hash of the rendered HTML
-class LegalDocument
+class LegalDocument implements ResetInterface
 {
     private const string BLOCK_KIND = 'legal_model';
 
@@ -37,6 +38,12 @@ class LegalDocument
         #[Autowire(param: 'kernel.cache_dir')]
         private readonly string $cacheDir,
     ) {
+    }
+
+    // Forgets the documents read, a Messenger worker otherwise attaching the terms as they stood before they were changed
+    public function reset(): void
+    {
+        $this->html = [];
     }
 
     // The document as the site publishes it, customization applied when a block carries one

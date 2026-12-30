@@ -16,9 +16,10 @@ use c975L\UiBundle\Entity\Translation;
 use c975L\UiBundle\Repository\TranslationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Contracts\Service\ResetInterface;
 
 // Non-default language texts as a service, not a shared trait; a single-language site gets input back unchanged
-class ContentTranslator
+class ContentTranslator implements ResetInterface
 {
     // What has already been read this request, per owner type and language: a page walks its blocks one by one, and each would otherwise cost a query of its own
     private array $loaded = [];
@@ -35,6 +36,14 @@ class ContentTranslator
         private readonly RequestStack $requestStack,
         private readonly SiteLocales $siteLocales,
     ) {
+    }
+
+    // Forgets what one request read or staged, a Messenger worker otherwise serving the texts it read before they were changed
+    public function reset(): void
+    {
+        $this->loaded = [];
+        $this->pending = [];
+        $this->deferred = [];
     }
 
     // Nothing to translate on a site offering a single language, which is the short-circuit the whole design rests on
