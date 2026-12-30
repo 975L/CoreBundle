@@ -323,6 +323,10 @@ One declaration, four readers - the seeder, `c975l:ui:email-templates:ensure`, `
 `Management\EmailTemplateHealthCheckProvider`. A bundle that seeds its templates from inside its own installer
 is invisible to the other three, which is how a site ends up quietly unable to send a password reset.
 
+- **The languages come from ConfigBundle's `CatalogueLocalesInterface::shipping('<domain>')`**, never from a list
+  written in the provider nor from `kernel.enabled_locales`: it keeps the site's languages having a catalogue of
+  their own, where the translator would fill a missing one with its fallback. A regional language counts by its parent
+  (`fr_CA` by `fr`), and English is added when the default language is not shipped, its row being seeded from it.
 - **`EmailTemplate::$name` is unique *with* its `locale`**, not on its own: one e-mail is one name, written once
   per language the site answers in. `renderNamed(name, variables, locale)` takes the **recipient's** language -
   neither the request's nor the site's, a reminder going out from a nightly command - and

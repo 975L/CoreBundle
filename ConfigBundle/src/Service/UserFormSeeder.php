@@ -89,15 +89,12 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
     ];
 
-    // EmailBlock tuples per locale, placeholders resolved at send time; bundled languages are listed, as fallback would seed French into Spanish rows
-    private const array LOCALES = ['fr', 'en', 'es'];
-
     // The account flow emails as blocks, sentences from the catalogue, admin rewrites never overwritten; urls resolved at send time
     /** @return array<string, array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>> */
     private function accountEmailBlocks(): array
     {
         $blocks = [];
-        foreach (self::LOCALES as $locale) {
+        foreach ($this->catalogueLocales->shipping('config') as $locale) {
             $blocks[EmailVerifier::EMAIL_TEMPLATE][$locale] = [
                 [EmailBlock::TYPE_HEADING, $this->trans('label.account_validation_heading', $locale), EmailBlock::LEVEL_H1, null, null, null],
                 [EmailBlock::TYPE_TEXT, null, null, $this->trans('label.account_validation_text', $locale), null, null],
@@ -191,6 +188,7 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         private readonly FormSeeder $formSeeder,
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
+        private readonly CatalogueLocalesInterface $catalogueLocales,
     ) {
     }
 

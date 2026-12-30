@@ -10,9 +10,11 @@
 
 namespace c975L\ConfigBundle\Tests\Service;
 
+use c975L\ConfigBundle\Service\CatalogueLocales;
 use c975L\ConfigBundle\Service\ChildRecoveryMailer;
 use c975L\ConfigBundle\Service\EmailVerifier;
 use c975L\ConfigBundle\Service\InvitationSender;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\UiBundle\Entity\EmailBlock;
 use c975L\UiBundle\Entity\EmailTemplate;
@@ -31,7 +33,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserFormSeederTest extends TestCase
 {
-    private function createSeeder(array &$persisted, array $existingForms = [], array $existingTemplates = [], string $defaultLocale = 'fr', bool $existingFormsHaveLinks = true): UserFormSeeder
+    private function createSeeder(array &$persisted, array $existingForms = [], array $existingTemplates = [], string $defaultLocale = 'fr', bool $existingFormsHaveLinks = true, array $siteLocales = ['fr', 'en', 'es']): UserFormSeeder
     {
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('persist')->willReturnCallback(static function (object $entity) use (&$persisted): void {
@@ -57,10 +59,13 @@ class UserFormSeederTest extends TestCase
             static fn (array $criteria): ?EmailTemplate => \in_array($criteria['name'], $existingTemplates, true) ? new EmailTemplate() : null
         );
 
+        $translator = self::translator($defaultLocale);
+
         return new UserFormSeeder(
             new FormSeeder($entityManager, $formRepository, $emailTemplateRepository, new EmailTemplateFactory(), new FormTranslator(), $defaultLocale),
             $entityManager,
-            self::translator()
+            $translator,
+            new CatalogueLocales($translator, new SiteLocales($siteLocales, $defaultLocale)),
         );
     }
 
@@ -109,9 +114,9 @@ class UserFormSeederTest extends TestCase
     }
 
     // The bundle's real catalogues, the seeded wording being read from them: a mistyped key is not an error anywhere, trans() hands back the key and it is that string which would be seeded and mailed
-    private static function translator(): TranslatorInterface
+    private static function translator(string $defaultLocale): TranslatorInterface
     {
-        $translator = new Translator('fr');
+        $translator = new Translator($defaultLocale);
         $translator->addLoader('xlf', new XliffFileLoader());
         foreach (['fr', 'en', 'es'] as $locale) {
             $translator->addResource('xlf', __DIR__ . '/../../translations/config.' . $locale . '.xlf', $locale, 'config');
@@ -233,6 +238,22 @@ class UserFormSeederTest extends TestCase
         $seeder->ensureRegisterForm();
 
         $this->assertSame(['/login', '/pages/mot-de-passe-oublie'], array_column($this->forms($persisted)[0]->getLinks(), 'url'));
+    }
+
+    // The default language's e-mail is never empty nor made of raw keys: English for one not shipped, the parent's sentences for a regional one
+    public function testTheDefaultLanguageEmailIsAlwaysWorded(): void
+    {
+        foreach ([['de'], ['de', 'es'], ['fr_CA'], ['fr_CA', 'es']] as $siteLocales) {
+            $persisted = [];
+            $this->createSeeder($persisted, defaultLocale: $siteLocales[0], siteLocales: $siteLocales)->ensureResetPasswordRequestForm();
+
+            $emailTemplate = $this->emailTemplates($persisted)[0];
+            $this->assertSame($siteLocales[0], $emailTemplate->getLocale());
+            $this->assertSame(
+                'de' === $siteLocales[0] ? 'Reset my password' : 'Réinitialiser mon mot de passe',
+                $emailTemplate->getBlocks()->toArray()[2]->getLabel()
+            );
+        }
     }
 
     // Form::$name is unique site-wide, so one locale's labels are picked once - kernel.default_locale's, falling back on "en" for a locale the seeder ships no wording for

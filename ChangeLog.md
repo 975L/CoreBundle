@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.129.14
+
+Seeded e-mails follow the languages of the site
+
+- `CatalogueLocalesInterface`: languages of the site a translation domain is shipped in (30/12/2026)
+- Account e-mails: seeded in those languages, no longer always in French, English and Spanish (30/12/2026)
+- `CatalogueLocalesInterface`: regional language read from its parent, English added when the default one is not shipped (31/12/2026)
+
 ## v1.129.13
 
 Stricter checks on links, ratings, child sign-in and app tokens

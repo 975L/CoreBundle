@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.129.14
+
+**Languages of the seeded e-mails**: a template is now declared in the languages the site offers (`framework.enabled_locales`) and its bundle ships, no longer always in French, English and Spanish. A default language a bundle does not ship gets the English wording. Rows already there stay. A site serving several languages names them all in `enabled_locales`. **Constructor**: `UserFormSeeder` also takes `CatalogueLocalesInterface`: nothing to do with autowiring.
+
 ## v1.129.4
 
 **Constructor**: `AgentTokenCrudController` no longer takes a `ConfigServiceInterface`. Nothing to do with autowiring; a class extending it and calling `parent::__construct()` drops it.
