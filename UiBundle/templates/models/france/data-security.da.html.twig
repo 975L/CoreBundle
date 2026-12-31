@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Det, vi kan love</h2>
+		<div>
+			Intet websted er ufejlbarligt, og <strong>{{ legal_var('site-name') }}</strong> påstår ikke at være det. Denne side beskriver de foranstaltninger, der er truffet for at beskytte dine data og begrænse følgerne af en hændelse.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Forbindelse til webstedet</h2>
+		<div>
+			Udvekslingen mellem din browser og webstedet er krypteret (https): det, du indtaster, sendes ikke i klartekst over netværket.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Tilladt indhold</h3>
+		<div>
+			Webstedet fortæller din browser, hvilke kilder den må indlæse indhold fra (Content Security Policy), hvilket begrænser virkningen af ondsindet kode, der måtte blive indsat på webstedet.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Adgangskoder</h2>
+		<div>
+			Din adgangskode gemmes aldrig i klartekst: kun dens hashværdi opbevares, og vi kan ikke læse den. En ny adgangskode skal blande små bogstaver, store bogstaver, tal og tegn, og den afvises, hvis den indgår i et kendt datalæk.
+		</div>
+		<div>
+			Vælg en, som du ikke bruger andre steder. Vi beder dig aldrig om den, hverken på e-mail eller i telefonen.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Sikkerhedskopier</h2>
+		<div>
+			Webstedet sikkerhedskopieres regelmæssigt, så det kan genoprettes efter en hændelse. Disse sikkerhedskopier er ikke offentligt tilgængelige.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Separat kopi</h3>
+		<div>
+			En kopi af dem opbevares uden for den server, der hoster webstedet.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Opdateringer</h2>
+		<div>
+			Før hver idriftsættelse sammenlignes webstedets softwarekomponenter med den offentlige liste over kendte sårbarheder. En rapporteret sårbarhed håndteres før idriftsættelsen.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Uafhængig kontrol</h2>
+		<div>
+			Webstedets sikkerhedskonfiguration vurderes af Mozillas Observatory, en gratis og uafhængig tjeneste. Ved den seneste kontrol, den {{ legal_var('observatory-date') }}, fik det karakteren <strong>{{ legal_var('observatory-grade') }}</strong> på en skala fra F til A+.
+		</div>
+		<div>
+			Rapporten er offentlig: {{ legal_var('observatory-report') }}. Karakteren gælder de indstillinger, der er synlige udefra, og ikke webstedets sikkerhed som helhed.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Meld en sårbarhed</h2>
+		<div>
+			Hvis du mener at have fundet en sikkerhedsbrist, så skriv til os på <strong>{{ legal_var('site-security-email') }}</strong>, og beskriv, hvad du har konstateret, og adressen på den pågældende side. Vi beder dig om ikke at offentliggøre den, før vi har kunnet rette den, og om ikke at se på andre personers data.
+		</div>
+	</section>
+</div>

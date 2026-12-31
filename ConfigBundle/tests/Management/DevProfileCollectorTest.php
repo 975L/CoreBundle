@@ -230,6 +230,7 @@ class DevProfileCollectorTest extends TestCase
                 ['sql' => 'SELECT c.TABLE_NAME FROM information_schema.COLUMNS c WHERE c.TABLE_SCHEMA = ?', 'count' => 5],
                 ['sql' => "SHOW VARIABLES LIKE 'sql_mode'", 'count' => 3],
                 ['sql' => 'SELECT @@collation_connection AS collation_connection', 'count' => 2],
+                ['sql' => 'EXPLAIN SELECT t0.id FROM site_block t0', 'count' => 2],
                 ['sql' => 'SELECT t0.id FROM site_block t0', 'count' => 2],
             ]]]),
         ])))->collect('/');
@@ -243,9 +244,9 @@ class DevProfileCollectorTest extends TestCase
     {
         $metrics = $this->createCollector($this->createProfiler($this->createProfile([
             new DevProfileCollectorTestCollectorFixture('db', [
-                'queryCount' => 6,
+                'queryCount' => 7,
                 'queries' => [
-                    'default' => [['sql' => 'SELECT DATABASE()'], ['sql' => 'SELECT t0.id FROM site_block t0'], ['sql' => 'PRAGMA foreign_keys']],
+                    'default' => [['sql' => 'SELECT DATABASE()'], ['sql' => 'EXPLAIN SELECT t0.id FROM site_block t0'], ['sql' => 'SELECT t0.id FROM site_block t0'], ['sql' => 'PRAGMA foreign_keys']],
                     'other' => [['sql' => 'SELECT TABLE_NAME FROM information_schema.STATISTICS'], ['sql' => 'SELECT t0.id FROM site_page t0'], ['sql' => 'SELECT 1']],
                 ],
             ]),

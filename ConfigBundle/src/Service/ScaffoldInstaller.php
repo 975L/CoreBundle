@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Service;
 use c975L\UiBundle\Entity\Media;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Finder\Finder;
+use Symfony\Component\Intl\Locales;
 
 class ScaffoldInstaller
 {
@@ -37,6 +38,7 @@ class ScaffoldInstaller
         private readonly BundleLocator $bundleLocator,
         #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
+        private readonly SiteLocales $siteLocales,
     ) {
     }
 
@@ -61,14 +63,15 @@ class ScaffoldInstaller
             'diverged' => $delivery['diverged'],
             'deleted' => $withdrawal['deleted'],
             'obsolete' => $withdrawal['obsolete'],
+            'unoffered' => $delivery['unoffered'],
             'unmatched' => array_values(array_diff($paths, [...$delivery['matchedPaths'], ...$withdrawal['matchedPaths']])),
         ];
     }
 
-    // Installs or leaves alone each scaffold file @return array{copied: int, backedUp: int, skipped: int, files: list, diverged, delivered, matchedPaths}
+    // Installs or leaves alone each scaffold file @return array{copied: int, backedUp: int, skipped: int, files: list, diverged, delivered, unoffered: list, matchedPaths}
     private function deliverScaffold(array $paths, bool $dryRun, bool $force, array &$manifest): array
     {
-        $result = ['copied' => 0, 'backedUp' => 0, 'skipped' => 0, 'files' => [], 'diverged' => [], 'delivered' => [], 'matchedPaths' => []];
+        $result = ['copied' => 0, 'backedUp' => 0, 'skipped' => 0, 'files' => [], 'diverged' => [], 'delivered' => [], 'unoffered' => [], 'matchedPaths' => []];
 
         foreach ($this->bundleLocator->directories() as $bundleDir) {
             foreach (self::SCAFFOLD_DIRS as $dir) {
@@ -90,12 +93,77 @@ class ScaffoldInstaller
                     }
                     $result['matchedPaths'] = array_merge($result['matchedPaths'], $matched);
 
+                    if ('translations' === $dir && !$this->isOffered($file)) {
+                        $this->removeUnoffered($relativePath, $dryRun, $manifest, $result);
+
+                        continue;
+                    }
+
                     $this->deliverFile($file, $relativePath, $dir, $dryRun, $force, $manifest, $result);
                 }
             }
         }
 
         return $result;
+    }
+
+    // Whether the site offers the language of a catalogue, English standing in for a default language the bundle does not ship
+    private function isOffered(\SplFileInfo $file): bool
+    {
+        // "validators.fr.xlf": a name carrying no known language belongs to every site
+        if (1 !== preg_match('/^(.+)\.([^.]+)\.([^.]+)$/', $file->getFilename(), $parts) || !Locales::exists($parts[2])) {
+            return true;
+        }
+
+        [, $domain, $locale, $extension] = $parts;
+        if (\in_array($locale, $this->readLocales($this->siteLocales->all()), true)) {
+            return true;
+        }
+
+        return 'en' === $locale && !array_any(
+            $this->readLocales([$this->siteLocales->getDefaultLocale()]),
+            static fn (string $default): bool => is_file($file->getPath() . '/' . $domain . '.' . $default . '.' . $extension)
+        );
+    }
+
+    // The languages with the parent the translator reads for each: "pt" for "pt_BR", "no" for "nb" and "nn"
+    /**
+     * @param list<string> $locales
+     *
+     * @return list<string>
+     */
+    private function readLocales(array $locales): array
+    {
+        $parents = array_map(static function (string $locale): string {
+            $language = explode('_', $locale)[0];
+
+            return \in_array($language, ['nb', 'nn'], true) ? 'no' : $language;
+        }, $locales);
+
+        return array_values(array_unique([...$locales, ...$parents]));
+    }
+
+    // Takes back a delivered catalogue, the manifest alone being trusted: one the site wrote or completed stays, even under --force
+    private function removeUnoffered(string $relativePath, bool $dryRun, array &$manifest, array &$result): void
+    {
+        $target = $this->projectDir . '/' . $relativePath;
+        $exists = is_file($target);
+        if ($exists && hash_file('sha256', $target) !== ($manifest[$relativePath] ?? null)) {
+            return;
+        }
+
+        if ($exists) {
+            $result['unoffered'][] = $relativePath;
+        }
+
+        if ($dryRun) {
+            return;
+        }
+
+        if ($exists) {
+            unlink($target);
+        }
+        unset($manifest[$relativePath]);
     }
 
     // One scaffolded file weighed against what the app already holds there

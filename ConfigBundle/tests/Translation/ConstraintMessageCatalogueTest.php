@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 // Constraint messages are translated in the "validators" domain, not "config": a key left in the wrong catalogue shows the editor its raw name
 class ConstraintMessageCatalogueTest extends TestCase
 {
-    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
+    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'];
 
     // The scaffold is copied into the consuming app and carries its own catalogue, so it is checked against its own "translations/" - not the bundle's
     private const array TREES = ['' => '', 'scaffold' => 'scaffold/'];

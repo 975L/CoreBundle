@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pl" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Szablon e-maila o tej nazwie już istnieje w tym języku</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Ten typ bloku wymaga obrazu.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formuła „%output%”: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Format nieobsługiwany dla tej roli - użyj obrazu %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Plików z rozszerzeniem „.%extension%” nie można tutaj przesyłać.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Ten plik SVG jest nieczytelny: wyeksportuj go ponownie z programu graficznego.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Ten adres nie jest akceptowany: użyj linku http lub https, mailto, tel albo ścieżki witryny.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Data końca wyświetlania musi być późniejsza niż data początku.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Nie udało się potwierdzić, że formularz wysłał człowiek, spróbuj ponownie</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Zaznaczenie tego pola jest obowiązkowe.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Domena tego adresu e-mail najwyraźniej nie przyjmuje poczty</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Pasek atutów może zawierać najwyżej {{ limit }} atutów.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Dwie opcje nie mogą mieć tej samej wartości (%values%): formuły nie wiedziałyby, którą odczytać. Wpisz na przykład „1.0” zamiast „1”.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Sekcja hero może zawierać najwyżej {{ limit }} obrazów.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Nie znaleziono tego adresu. Sprawdź go albo umieść ten punkt według współrzędnych GPS.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Wpisz adres albo umieść ten punkt według współrzędnych GPS.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Podaj zarówno szerokość, jak i długość geograficzną.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Hasło musi mieć co najmniej 8 znaków i zawierać małą literę, wielką literę, cyfrę i znak specjalny</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Hasło nie może przekraczać {{ limit }} znaków</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Hasła nie są zgodne</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

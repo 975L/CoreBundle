@@ -73,6 +73,20 @@ class ScaffoldInstallCommand extends Command
         $io->listing($deleted);
     }
 
+    // Names the catalogues taken back, the scaffold still shipping them to the sites offering their language
+    private function reportUnoffered(SymfonyStyle $io, array $unoffered, bool $dryRun): void
+    {
+        if (!$unoffered) {
+            return;
+        }
+
+        $io->text(sprintf(
+            'This site does not offer the language of these ("framework.enabled_locales"), and never touched them - %s:',
+            $dryRun ? 'they would be deleted' : 'deleted'
+        ));
+        $io->listing($unoffered);
+    }
+
     // Same stance as 'diverged' for a file that merely changed: what the site wrote is left in place, the bundle that withdrew it being named so its UPGRADE.md says what replaced it
     private function reportObsolete(SymfonyStyle $io, array $obsolete): void
     {
@@ -105,6 +119,7 @@ class ScaffoldInstallCommand extends Command
 
         $this->reportDiverged($io, $result['diverged']);
         $this->reportDeleted($io, $result['deleted'], $dryRun, $force);
+        $this->reportUnoffered($io, $result['unoffered'], $dryRun);
         $this->reportObsolete($io, $result['obsolete']);
 
         // Backups only happen with --force or deletions, so they are mentioned only when there are some
@@ -116,8 +131,9 @@ class ScaffoldInstallCommand extends Command
             : '';
 
         // Withdrawn files are the exception rather than the rule too, and a site that has none must not read "0 deleted" for good
-        $deleted = $result['deleted']
-            ? sprintf($dryRun ? ', %d to delete' : ', %d deleted', count($result['deleted']))
+        $deletedCount = count($result['deleted']) + count($result['unoffered']);
+        $deleted = $deletedCount
+            ? sprintf($dryRun ? ', %d to delete' : ', %d deleted', $deletedCount)
             : '';
 
         $message = sprintf(

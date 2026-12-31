@@ -77,6 +77,16 @@ class UserFormSeeder implements EmailTemplateProviderInterface
             'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Salasana', null],
             'cgu' => [FormField::TYPE_CHECKBOX, 'Hyväksyn [käyttöehdot]', '/pages/kayttoehdot'],
         ],
+        'da' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Adgangskode', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Jeg accepterer [brugsvilkårene]', '/pages/brugsvilkar'],
+        ],
+        'pl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Hasło', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Akceptuję [regulamin]', '/pages/regulamin'],
+        ],
     ];
 
     // Links under the register button for existing or forgetful users; "/login" and a default page, a missing page leaving a dead link
@@ -120,6 +130,14 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         'fi' => [
             ['label' => 'Minulla on jo tili, kirjaudu sisään', 'url' => '/login'],
             ['label' => 'Unohtuiko salasana?', 'url' => '/pages/unohtuiko-salasana'],
+        ],
+        'da' => [
+            ['label' => 'Jeg har allerede en konto, log ind', 'url' => '/login'],
+            ['label' => 'Glemt adgangskoden?', 'url' => '/pages/glemt-adgangskode'],
+        ],
+        'pl' => [
+            ['label' => 'Mam już konto, zaloguj się', 'url' => '/login'],
+            ['label' => 'Nie pamiętasz hasła?', 'url' => '/pages/nie-pamietam-hasla'],
         ],
     ];
 
@@ -165,6 +183,14 @@ class UserFormSeeder implements EmailTemplateProviderInterface
             ['label' => 'Takaisin kirjautumiseen', 'url' => '/login'],
             ['label' => 'Luo tili', 'url' => '/pages/luo-tili'],
         ],
+        'da' => [
+            ['label' => 'Tilbage til login', 'url' => '/login'],
+            ['label' => 'Opret en konto', 'url' => '/pages/opret-en-konto'],
+        ],
+        'pl' => [
+            ['label' => 'Wróć do logowania', 'url' => '/login'],
+            ['label' => 'Utwórz konto', 'url' => '/pages/utworz-konto'],
+        ],
     ];
 
     // Same shape, for the "reset_password_request" Form - see ResetPasswordRequestFormAction for the FormActionInterface key processing it
@@ -198,6 +224,12 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
         'fi' => [
             'email' => [FormField::TYPE_EMAIL, 'Sähköposti', null],
+        ],
+        'da' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'pl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
         ],
     ];
 

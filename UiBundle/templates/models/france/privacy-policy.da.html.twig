@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Privatlivspolitikken er en integreret del af brugsvilkårene for
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Personoplysninger</h2>
+		<div>
+			Du kan i det store og hele besøge
+			<strong>{{ legal_var('site-name') }}</strong>
+			uden at fortælle os, hvem du er. Når du besøger
+			<strong>{{ legal_var('site-name') }}</strong>, sender din browser automatisk forskellige data, som gør det muligt at følge navigationen teknisk. Visse oplysninger analyseres udelukkende til statistiske formål og slettes derefter.
+		</div>
+		<div>
+			For at respektere beskyttelsen af dit privatliv og af de personoplysninger, du frivilligt og på eget initiativ betror os (for eksempel ved oprettelse af en brugerkonto), forpligter vi os til IKKE at videregive disse oplysninger til andre virksomheder og/eller organisationer til deres egen brug uden dit samtykke.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-mailadresser</h2>
+		<div>
+			Vi videregiver ikke de e-mailadresser, du giver os. De bruges kun til at kommunikere med dig{% if config('site-has-accounts') %} og udgør dit id ved login på webstedet{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Søgning på webstedet</h2>
+		<div>
+			De spørgsmål, der stilles i webstedets søgning, sendes sammen med uddrag af webstedets offentlige sider til den udbyder af kunstig intelligens, der formulerer svaret. De opbevares uden noget, der identificerer dig (hverken IP-adresse, konto eller cookie), for at undgå at betale to gange for det samme svar og for at få at vide, hvad webstedet endnu ikke dækker. Et spørgsmål, som ingen længere stiller, slettes efter {{ legal_var('ui-ai-assistant-site-retention-days') }} dage. Indtast ikke personoplysninger der.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Konto</h2>
+		<div>
+			Din konto på
+			<strong>{{ legal_var('site-name') }}</strong>
+			indeholder som minimum en gyldig e-mailadresse og en personlig adgangskode. Oplysningerne på din konto er beskyttet af de databeskyttelseslove, der gælder i det land, hvor vi hostes.<br>
+			De registrerede oplysninger er forbeholdt brug hos
+			<strong>{{ legal_var('site-name') }}</strong>
+			og videregives IKKE til tredjeparter.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Politik for adgangskoder</h2>
+		<div>
+			Din adgangskode er krypteret
+			<strong>(envejskryptering, som gør, at den ikke kan dekrypteres)</strong>,
+			så den er sikret. Det anbefales dog ikke at bruge den samme adgangskode på flere forskellige websteder. Din adgangskode giver adgang til din konto på
+			<strong>{{ legal_var('site-name') }}</strong>, så pas godt på den. Under ingen omstændigheder kan en person med tilknytning til vores tjenester eller til en tredjepart med rette bede dig om din adgangskode.<br>
+			Glemmer du adgangskoden til din konto, kan du bruge funktionen ”Glemt adgangskode”; her bliver du bedt om at angive din e-mailadresse og kan derefter indtaste en ny adgangskode, så du igen får adgang til din konto på
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Login med fingeraftryk eller ansigt</h2>
+		<div>
+			Hvis du aktiverer fingeraftryk eller ansigtsgenkendelse på en enhed, opbevarer vi den offentlige nøgle, enheden har oprettet, enhedens navn, datoen for aktiveringen og datoen for den seneste brug. Dit fingeraftryk og dit ansigt forlader aldrig enheden og når ikke frem til os. En enhed kan fjernes fra din konto, og skift af adgangskode fjerner dem alle.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' eller ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.da.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.da.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.da.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.da.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Tredjepartstjenester</h2>
+		<div>
+			Visse funktioner på <strong>{{ legal_var('site-name') }}</strong> bygger på udbydere, som så kun modtager de data, der er nødvendige for deres tjeneste. Nogle af dem kan behandle dataene uden for Den Europæiske Union inden for rammerne af de garantier, der er fastsat i databeskyttelsesforordningen (afgørelse om tilstrækkeligheden af beskyttelsesniveauet eller standardkontraktbestemmelser).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.da.html.twig', '@c975LUi/models/france/providers/captcha.da.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Login med {{ oauthNames }}</h3>
+		<div>
+			Hvis du vælger at logge ind med {{ oauthNames }}, sender den valgte tjeneste os din e-mailadresse, som den har bekræftet; vi opbevarer ikke andet. Tjenesten ved så, at du bruger <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Dine rettigheder</h2>
+		<div>
+			I overensstemmelse med gældende regler har brugerne af
+			<strong>{{ legal_var('site-name') }}</strong>
+			følgende rettigheder:
+		</div>
+		<ul class="text text-justify">
+			<li>ret til indsigt i samt berigtigelse, opdatering, supplering, blokering eller sletning af dine data;</li>
+			<li>ret til når som helst at trække et samtykke tilbage;</li>
+			<li>ret til begrænsning af behandlingen af dine data;</li>
+			<li>ret til indsigelse mod behandlingen af dine personoplysninger;</li>
+			<li>ret til at klage til en tilsynsmyndighed;</li>
+			<li>ret til dataportabilitet for de data, du har givet.</li>
+		</ul>
+		<div>
+			Hvis du ønsker at vide, hvordan
+			<strong>{{ legal_var('site-name') }}</strong>
+			bruger dine personoplysninger, bede om at få dem berigtiget eller gøre indsigelse mod en behandling, kan du kontakte os via kontaktformularen eller på de måder, der er angivet i de juridiske oplysninger.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Regler</h2>
+		<div>
+			Disse regler om privatlivspolitikken beskriver, hvordan vi behandler dine personoplysninger. Vi indsamler, bruger og deler personoplysninger, så
+			<strong>{{ legal_var('site-name') }}</strong>
+			kan fungere korrekt, og for at beskytte webstedet. Med andre ord er vi ”dataansvarlig” for dine personoplysninger. Disse regler gælder fra den dag, de offentliggøres.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Ændring af reglerne</h3>
+		<div>
+			Vi forbeholder os muligheden for til enhver tid at ændre disse regler helt eller delvist. Du opfordres til at læse dem regelmæssigt for at holde dig orienteret om ændringerne. De gælder fra det tidspunkt, de offentliggøres.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Indsamling af data</h3>
+		<div>
+			Oplysninger, der lægges på
+			<strong>{{ legal_var('site-name') }}</strong>,
+			er offentligt tilgængelige. Vores servere befinder sig i det europæiske område, hvor dine personoplysninger opbevares og behandles; kun de udbydere, der eventuelt er nævnt i ”Tredjepartstjenester”, kan modtage en del af dem på de betingelser, der er beskrevet der.
+		</div>
+		<div>
+			Vi indsamler og opbevarer følgende personoplysninger:
+		</div>
+		<ul class="text text-justify">
+			<li>e-mailadresse</li>
+			<li>forbindelsesdata, statistik over sidevisninger og over trafik til og fra
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>andre oplysninger, herunder brugerens IP-adresse og standardoplysningerne i serverloggen</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Brug af data</h3>
+		<div>
+			Vi bruger brugernes personoplysninger til at:
+		</div>
+		<ul class="text text-justify">
+			<li>levere vores tjenester</li>
+			<li>løse tvister og finde frem til problemer</li>
+			<li>fremme sikre transaktioner og håndhæve vores regler</li>
+			<li>drage nytte af vores brugeres erfaringer, måle interessen for vores tjenester og informere brugerne om vores tjenester og opdateringer af dem</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Videregivelse af data</h3>
+		<div>
+			<strong>Vi hverken sælger eller udlejer dine personoplysninger til tredjeparter</strong>, men vi kan være nødt til at videregive personoplysninger for at opfylde retlige forpligtelser, håndhæve vores regler, besvare klager eller beskytte en persons rettigheder, ejendom eller sikkerhed.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Opbevaring af data</h3>
+		<div>
+			Vi opbevarer kun dine personoplysninger, så længe det er nødvendigt til de forfulgte formål, i overensstemmelse med lovens krav.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Logfiler</h3>
+		<div>
+			Ved hvert besøg på
+			<strong>{{ legal_var('site-name') }}</strong> registrerer vores system automatisk data og oplysninger om den besøgende computers system i vores logfiler. Følgende data indsamles:
+		</div>
+		<ul class="text text-justify">
+			<li>oplysninger om browserens type, sprog og den anvendte version;</li>
+			<li>brugerens operativsystem;</li>
+			<li>brugerens internetudbyder;</li>
+			<li>brugerens IP-adresse;</li>
+			<li>dato og klokkeslæt/tidszone for adgangen;</li>
+			<li>forespørgslens indhold;</li>
+			<li>adgangsstatus/http-statuskode;</li>
+			<li>websider, hvorfra brugerens system er kommet til vores websted;</li>
+			<li>websider, som brugerens system har besøgt via vores websted;</li>
+			<li>mængden af overførte data;</li>
+		</ul>
+		<div>
+			Opstår der en fejl under visningen af en side, registrerer vi id’et, IP-adressen, den pågældende http-forespørgsel og de data, der er nødvendige for at analysere og afhjælpe fejlen.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Datasikkerhed</h3>
+		<div>
+			Vi bruger en lang række almindeligt anerkendte tekniske og organisatoriske værktøjer til at beskytte dine personoplysninger mod uautoriseret adgang eller videregivelse. Som du sikkert ved, findes der dog ingen perfekt beskyttelse. Vi giver derfor ingen garanti i den henseende.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			De trufne foranstaltninger er beskrevet på siden <a href="{{ path('page_display', {page: legalPage.slug}) }}">Datasikkerhed</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Sikkerheden for personoplysninger er også brugernes ansvar: de forpligter sig til at holde deres id og adgangskode fortrolige. Brugerne forpligter sig også til ikke at dele deres konto.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Sikkerhedskopier</h3>
+		<div>
+			Slettede data forsvinder straks fra webstedet. De kan findes i cirka 60 dage endnu i webstedets sikkerhedskopier, som ikke er offentligt tilgængelige og kun bruges til at genoprette det efter en hændelse. Derefter slettes de permanent.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Databeskyttelsesrådgiver (DPO)</h3>
+		<div>
+			Ansvarlig for behandlingen og beskyttelsen af data er
+			<strong>{{ legal_var('site-dpo') }}</strong>. Du kan kontakte vedkommende via kontaktformularen eller på de måder, der er angivet i de juridiske oplysninger.
+		</div>
+	</section>
+</div>

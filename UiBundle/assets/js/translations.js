@@ -87,5 +87,21 @@ export default {
         "block.picker.search": "Etsi lohkoa…",
         "block.picker.close": "Sulje",
         "block.picker.empty": "Mikään lohko ei vastaa tätä hakua."
+    },
+    "da": {
+        "form.password.error": "Adgangskoden skal være på mindst 8 tegn og indeholde et stort bogstav, et lille bogstav, et tal og et specialtegn.",
+        "form.password.confirmation.error": "Adgangskoderne er ikke ens.",
+        "form.password.show": "Vis adgangskoden",
+        "block.picker.search": "Søg efter en blok…",
+        "block.picker.close": "Luk",
+        "block.picker.empty": "Ingen blok svarer til denne søgning."
+    },
+    "pl": {
+        "form.password.error": "Hasło musi mieć co najmniej 8 znaków, w tym wielką literę, małą literę, cyfrę i znak specjalny.",
+        "form.password.confirmation.error": "Hasła nie są takie same.",
+        "form.password.show": "Pokaż hasło",
+        "block.picker.search": "Szukaj bloku…",
+        "block.picker.close": "Zamknij",
+        "block.picker.empty": "Żaden blok nie odpowiada temu wyszukiwaniu."
     }
 };

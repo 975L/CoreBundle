@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Formål</h2>
+		<div>
+			Disse handelsbetingelser har til formål at fastlægge de kontraktvilkår, der gælder for ethvert køb foretaget af en bruger på webstedet
+			<strong>{{ legal_var('site-name') }}</strong>.
+			De gælder, så snart de er offentliggjort.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Accept</h2>
+		<div>
+			Ethvert køb på
+			<strong>{{ legal_var('site-name') }}</strong>
+			indebærer fuld og hel accept af de gældende handelsbetingelser.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Ændring</h2>
+		<div>
+			Vi forbeholder os muligheden for til enhver tid at ændre disse handelsbetingelser helt eller delvist. Du opfordres til at læse dem regelmæssigt for at holde dig orienteret om ændringerne. De gælder fra det tidspunkt, de offentliggøres.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Priser</h2>
+		<div>
+			De anvendte priser er dem, der gælder på købsdagen på
+			<strong>{{ legal_var('site-name') }}</strong>. De kan ændres til enhver tid. Alle vores priser er angivet ”inklusive alle afgifter” (inkl. moms).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Betaling</h2>
+		<div>
+			Købet sker med de betalingsmidler, der tilbydes på
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.da.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.da.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Levering</h2>
+		<div>
+			Fysiske varer sendes til de destinationer, der tilbydes ved bestillingen. Digitale varer stilles til rådighed, så snart betalingen er godkendt, til download eller på brugerens konto, og tjenester leveres på de vilkår, der fremgår af beskrivelsen af dem.
+			<br>
+			Fragten, det eventuelle købsbeløb, hvorfra den er gratis, og forsendelsestiden er angivet i butikken og gentages før den endelige godkendelse af ordren. For digitale varer og tjenester betales ingen fragt.
+			<br>
+			I henhold til artikel L 216-1 i den franske forbrugerlov (Code de la consommation), og medmindre der er angivet en anden dato, leveres ordren uden unødig forsinkelse og senest tredive (30) dage efter kontraktens indgåelse. Efter denne frist kan brugeren ophæve kontrakten efter at have pålagt os at levere inden for en rimelig yderligere frist, som er forløbet uden resultat, og får da alle betalte beløb refunderet senest fjorten (14) dage efter ophævelsen.
+			<br>
+			Risikoen for varens bortkomst eller beskadigelse overgår til brugeren på det tidspunkt, hvor brugeren eller en tredjepart, som brugeren har udpeget, får den i fysisk besiddelse.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Refusion</h2>
+		<div>
+			Ikke forbrugte tjenester kan refunderes inden for den lovbestemte fortrydelsesfrist.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Fortrydelsesret</h2>
+		<div>
+			I henhold til artikel L 221-18 i den franske forbrugerlov (Code de la consommation) har brugeren en frist på fjorten (14) hele dage til at fortryde uden at skulle begrunde sin beslutning. Fristen løber fra dagen efter modtagelsen af varen ved salg af varer og fra dagen efter accepten af tilbuddet ved tjenesteydelser. Udløber den på en lørdag, en søndag eller en helligdag, forlænges den til den næste hverdag.
+			<br>
+			Ved at godkende en tjenesteydelse, som brugeren anmoder om øjeblikkelig opfyldelse af, accepterer brugeren som privatperson, at vi begynder på den før fristens udløb, og skal fortsat betale det beløb, der svarer til det, der er leveret, indtil brugeren fortryder.
+			<br>
+			I henhold til artikel L 221-28 i den franske forbrugerlov (Code de la consommation) kan fortrydelsesretten ikke udøves for digitalt indhold, der leveres uden et fysisk medium, og hvis opfyldelse er begyndt efter brugerens udtrykkelige forudgående samtykke og udtrykkelige afkald på sin fortrydelsesret, hvilket er tilfældet for digitale varer, der stilles til rådighed, så snart betalingen er godkendt, til download eller på brugerens konto. Den kan heller ikke udøves for varer, der er fremstillet efter brugerens specifikationer eller har fået et tydeligt personligt præg, eller for tjenester, der er fuldt udført før fristens udløb med brugerens udtrykkelige forudgående samtykke.
+			<br>
+			Fremgangsmåden ved fortrydelse er følgende:
+		</div>
+		<ol>
+			<li>Underret os om beslutningen om at fortryde i en utvetydig erklæring, ved at kontakte os eller ved hjælp af formularen nedenfor</li>
+			<li>Vi kontrollerer, om anmodningen er gyldig</li>
+			<li>Varen sendes tilbage, hvis det er relevant</li>
+			<li>Accept og tilbageførsel af det fastsatte beløb til det anvendte betalingsmiddel
+				<strong>ELLER</strong>
+				afvisning af anmodningen med en forklaring</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Standardfortrydelsesformular</h3>
+		<div class="legal-boxed">
+			(Denne formular udfyldes og returneres kun, hvis du ønsker at fortryde kontrakten.)
+			<br>
+			Til
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Jeg/vi (*) meddeler herved, at jeg/vi (*) ønsker at gøre fortrydelsesretten gældende i forbindelse med min/vores (*) kontrakt om køb af følgende vare (*)/levering af følgende tjenesteydelser (*):
+			<br>
+			Bestilt den (*)/modtaget den (*):
+			<br>
+			Forbrugerens navn (forbrugernes navne):
+			<br>
+			Forbrugerens adresse (forbrugernes adresser):
+			<br>
+			Forbrugerens underskrift (forbrugernes underskrifter) (kun hvis formularens indhold meddeles på papir):
+			<br>
+			Dato:
+			<br>
+			(*) Det ikke relevante udstreges.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Returnering</h2>
+		<div>
+			Ved fortrydelse skal varen sendes tilbage til os uden unødig forsinkelse og senest fjorten (14) dage efter meddelelsen om beslutningen om at fortryde. Medmindre andet er angivet i butikken, betaler brugeren omkostningerne ved returneringen.
+			<br>
+			Varen returneres komplet og i en stand, der gør det muligt at sælge den igen. Brugeren hæfter kun for den værdiforringelse af varen, der skyldes anden håndtering end den, der er nødvendig for at fastslå varens art, egenskaber og den måde, den fungerer på.
+			<br>
+			Refusionen, inklusive de oprindelige omkostninger ved standardlevering, sker senest fjorten (14) dage efter, at vi har fået varen tilbage eller bevis for, at den er afsendt, med samme betalingsmiddel som det, der blev brugt til ordren. Merudgifterne ved en dyrere leveringsform end standardtilbuddet refunderes ikke.
+			<br>
+			En vare, der modtages beskadiget, ufuldstændig eller ikke svarer til ordren, skal meldes til os ved at kontakte os: vi sørger da for returnering og ombytning, uden at det er nødvendigt at påberåbe sig fortrydelsesretten.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Lovbestemte garantier</h2>
+		<div>
+			Uafhængigt af enhver kommerciel garanti er en bruger, der handler som forbruger, omfattet af de lovbestemte garantier, der er gengivet nedenfor med den ordlyd, der er fastsat i bilaget til artikel D 211-2 i den franske forbrugerlov (Code de la consommation).
+		</div>
+		<h3 data-legal-id="warranties.goods">Varer</h3>
+		<div class="legal-boxed">
+			<p>Forbrugeren har en frist på to år fra varens levering til at gøre den lovbestemte overensstemmelsesgaranti gældende, hvis der viser sig en manglende overensstemmelse. I denne periode skal forbrugeren kun bevise, at der er manglende overensstemmelse, og ikke hvornår den viste sig.</p>
+			<p>Når kontrakten om salg af varen omfatter løbende levering af digitalt indhold eller en digital tjeneste i mere end to år, gælder den lovbestemte garanti for dette digitale indhold eller denne digitale tjeneste i hele den aftalte leveringsperiode. I denne periode skal forbrugeren kun bevise, at der er manglende overensstemmelse ved det digitale indhold eller den digitale tjeneste, og ikke hvornår den viste sig.</p>
+			<p>Den lovbestemte overensstemmelsesgaranti forpligter den erhvervsdrivende til i givet fald at levere alle de opdateringer, der er nødvendige for at bevare varens overensstemmelse.</p>
+			<p>Den lovbestemte overensstemmelsesgaranti giver forbrugeren ret til at få varen repareret eller ombyttet inden for tredive dage efter sin anmodning, uden omkostninger og uden væsentlig ulempe for forbrugeren.</p>
+			<p>Hvis varen repareres som led i den lovbestemte overensstemmelsesgaranti, får forbrugeren den oprindelige garanti forlænget med seks måneder.</p>
+			<p>Hvis forbrugeren anmoder om reparation af varen, men sælgeren gennemtvinger ombytning, fornyes den lovbestemte overensstemmelsesgaranti for en periode på to år fra den dato, hvor varen blev ombyttet.</p>
+			<p>Forbrugeren kan få et afslag i købsprisen og beholde varen eller ophæve kontrakten og få fuld refusion mod at levere varen tilbage, hvis:</p>
+			<ol>
+				<li>Den erhvervsdrivende nægter at reparere eller ombytte varen;</li>
+				<li>Reparationen eller ombytningen af varen sker efter en frist på tredive dage;</li>
+				<li>Reparationen eller ombytningen af varen medfører en væsentlig ulempe for forbrugeren, navnlig når forbrugeren endeligt må bære omkostningerne ved tilbagetagning eller afhentning af den ikke overensstemmende vare, eller hvis forbrugeren bærer omkostningerne ved installation af den reparerede vare eller erstatningsvaren;</li>
+				<li>Varens manglende overensstemmelse består trods sælgerens forgæves forsøg på at bringe den i overensstemmelse.</li>
+			</ol>
+			<p>Forbrugeren har også ret til et afslag i varens pris eller til at ophæve kontrakten, når den manglende overensstemmelse er så alvorlig, at den berettiger, at prisafslaget eller ophævelsen sker med det samme. Forbrugeren er da ikke forpligtet til først at anmode om reparation eller ombytning af varen.</p>
+			<p>Forbrugeren har ikke ret til at ophæve købet, hvis den manglende overensstemmelse er ubetydelig.</p>
+			<p>Enhver periode, hvor varen er ude af brug med henblik på reparation eller ombytning, suspenderer den resterende garanti, indtil varen leveres i istandsat stand.</p>
+			<p>De ovennævnte rettigheder følger af artikel L. 217-1 til L. 217-32 i den franske forbrugerlov (Code de la consommation).</p>
+			<p>En sælger, der i ond tro hindrer gennemførelsen af den lovbestemte overensstemmelsesgaranti, kan idømmes en civil bøde på højst 300.000 euro, som kan forhøjes til op til 10 % af den gennemsnitlige årsomsætning (artikel L. 241-5 i den franske forbrugerlov (Code de la consommation)).</p>
+			<p>Forbrugeren er også omfattet af den lovbestemte garanti mod skjulte mangler efter artikel 1641 til 1649 i den franske civillovbog (Code civil) i en periode på to år fra opdagelsen af manglen. Denne garanti giver ret til et prisafslag, hvis varen beholdes, eller til fuld refusion mod at levere varen tilbage.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitalt indhold og digitale tjenester</h3>
+		<div class="legal-boxed">
+			<p>Forbrugeren har en frist på to år fra leveringen af det digitale indhold eller den digitale tjeneste til at gøre den lovbestemte overensstemmelsesgaranti gældende, hvis der viser sig en manglende overensstemmelse. I en periode på et år fra leveringsdatoen skal forbrugeren kun bevise, at der er manglende overensstemmelse, og ikke hvornår den viste sig.</p>
+			<p>Når kontrakten fastsætter, at det digitale indhold eller den digitale tjeneste leveres løbende, gælder den lovbestemte garanti for dette digitale indhold eller denne digitale tjeneste i hele den aftalte leveringsperiode. I denne periode skal forbrugeren kun bevise, at der er manglende overensstemmelse, og ikke hvornår den viste sig.</p>
+			<p>Den lovbestemte overensstemmelsesgaranti indebærer en forpligtelse til at levere alle de opdateringer, der er nødvendige for at bevare overensstemmelsen af det digitale indhold eller den digitale tjeneste.</p>
+			<p>Den lovbestemte overensstemmelsesgaranti giver forbrugeren ret til at få det digitale indhold eller den digitale tjeneste bragt i overensstemmelse uden unødig forsinkelse efter sin anmodning, uden omkostninger og uden væsentlig ulempe for forbrugeren.</p>
+			<p>Forbrugeren kan få et prisafslag og beholde det digitale indhold eller den digitale tjeneste eller ophæve kontrakten og få fuld refusion mod at give afkald på det digitale indhold eller den digitale tjeneste, hvis:</p>
+			<ol>
+				<li>Den erhvervsdrivende nægter at bringe det digitale indhold eller den digitale tjeneste i overensstemmelse;</li>
+				<li>Det forsinkes uden begrundelse at bringe det digitale indhold eller den digitale tjeneste i overensstemmelse;</li>
+				<li>Det digitale indhold eller den digitale tjeneste ikke kan bringes i overensstemmelse, uden at forbrugeren pålægges omkostninger;</li>
+				<li>Det medfører en væsentlig ulempe for forbrugeren at bringe det digitale indhold eller den digitale tjeneste i overensstemmelse;</li>
+				<li>Den manglende overensstemmelse ved det digitale indhold eller den digitale tjeneste består trods den erhvervsdrivendes forgæves forsøg på at bringe det i overensstemmelse.</li>
+			</ol>
+			<p>Forbrugeren har også ret til et prisafslag eller til at ophæve kontrakten, når den manglende overensstemmelse er så alvorlig, at den berettiger, at prisafslaget eller ophævelsen sker med det samme. Forbrugeren er da ikke forpligtet til først at anmode om, at det digitale indhold eller den digitale tjeneste bringes i overensstemmelse.</p>
+			<p>I tilfælde, hvor den manglende overensstemmelse er ubetydelig, har forbrugeren kun ret til at annullere kontrakten, hvis kontrakten ikke fastsætter betaling af en pris.</p>
+			<p>Enhver periode, hvor det digitale indhold eller den digitale tjeneste ikke er tilgængelig med henblik på igen at blive bragt i overensstemmelse, suspenderer den resterende garanti, indtil det digitale indhold eller den digitale tjeneste igen leveres i overensstemmelse.</p>
+			<p>De ovennævnte rettigheder følger af artikel L. 224-25-1 til L. 224-25-31 i den franske forbrugerlov (Code de la consommation).</p>
+			<p>En erhvervsdrivende, der i ond tro hindrer gennemførelsen af den lovbestemte overensstemmelsesgaranti, kan idømmes en civil bøde på højst 300.000 euro, som kan forhøjes til op til 10 % af den gennemsnitlige årsomsætning (artikel L. 242-18-1 i den franske forbrugerlov (Code de la consommation)).</p>
+			<p>Forbrugeren er desuden omfattet af den lovbestemte garanti mod skjulte mangler efter artikel 1641 til 1649 i den franske civillovbog (Code civil) i en periode på to år fra opdagelsen af manglen. Denne garanti giver ret til et prisafslag, hvis det digitale indhold eller den digitale tjeneste beholdes, eller til fuld refusion mod at give afkald på det digitale indhold eller den digitale tjeneste.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Ansvar</h2>
+		<div>
+			Vi kan ikke holdes ansvarlige, hvis ordren ikke opfyldes eller opfyldes mangelfuldt, enten på grund af brugeren eller på grund af force majeure af forbigående varighed; i modsat fald kan en refusionsprocedure indledes.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Tvister</h2>
+		<div>
+			I tilfælde af en tvist er fremgangsmåden følgende:
+		</div>
+		<ol>
+			<li>Kontakt os med henblik på en mindelig løsning</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Får du ikke et tilfredsstillende svar, kan du gratis benytte forbrugermægling hos:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Lykkes det ikke, så kontakt en
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">mægler</a>
+				</li>
+			{% endif %}
+			<li>Som sidste udvej indbringes sagen for den kompetente domstol</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Lovvalg - Værneting</h2>
+		<div>
+			Disse handelsbetingelser er underlagt fransk lov. Enhver tvist om fortolkningen og opfyldelsen af disse betingelser hører udelukkende under de franske domstole, og navnlig dem, der ligger i det franske departement, hvor hjemstedet er for den virksomhed, der udgiver
+			<strong>{{ legal_var('site-name') }}</strong>, med forbehold af forbrugerens mulighed for at indbringe sagen for domstolen på sin bopæl (artikel R.631-3 i den franske forbrugerlov (Code de la consommation)).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Diverse</h2>
+		<div>
+			Skulle en del af handelsbetingelserne vise sig at være ulovlig, ugyldig eller uanvendelig af en hvilken som helst grund, anses de pågældende bestemmelser for ikke at være skrevet, uden at det berører gyldigheden af de øvrige bestemmelser, som fortsat gælder, medmindre der er tale om et væsentligt og afgørende vilkår, der har ført til købet på
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Enhver klage skal rettes til os på de kontaktmåder, der er angivet på webstedet.<br>
+			Handelsbetingelserne er underlagt fransk ret.
+		</div>
+	</section>
+</div>

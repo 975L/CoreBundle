@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Przedmiot</h2>
+		<div>
+			Niniejsze Ogólne warunki sprzedaży (OWS) określają warunki umowne mające zastosowanie do każdego zakupu dokonywanego przez Użytkownika w witrynie
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Obowiązują od chwili ich publikacji.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Akceptacja</h2>
+		<div>
+			Każdy zakup w witrynie
+			<strong>{{ legal_var('site-name') }}</strong>
+			oznacza pełną i całkowitą akceptację obowiązujących OWS.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Zmiany</h2>
+		<div>
+			Zastrzegamy sobie możliwość zmiany niniejszych OWS, w całości lub w części, w dowolnym momencie. Zachęcamy do regularnego zaglądania do nich, aby zapoznać się z wprowadzonymi zmianami. Obowiązują one od chwili ich publikacji.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Ceny</h2>
+		<div>
+			Stosowane są ceny obowiązujące w dniu zakupu w witrynie
+			<strong>{{ legal_var('site-name') }}</strong>. Mogą one ulec zmianie w dowolnym momencie. Wszystkie nasze ceny są cenami brutto, „zawierającymi wszystkie podatki” (TTC).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Płatność</h2>
+		<div>
+			Za zakup płaci się metodami płatności dostępnymi w witrynie
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.pl.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.pl.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Dostawa</h2>
+		<div>
+			Artykuły fizyczne są wysyłane do miejsc zaproponowanych podczas składania zamówienia. Artykuły cyfrowe są udostępniane natychmiast po zatwierdzeniu płatności, do pobrania lub na koncie Użytkownika, a usługi są świadczone w sposób wskazany w ich opisie.
+			<br>
+			Koszty wysyłki, ewentualna kwota zakupu, od której wysyłka jest bezpłatna, oraz termin wysyłki są podane w sklepie i przypominane przed ostatecznym zatwierdzeniem zamówienia. Artykuły cyfrowe i usługi nie powodują żadnych kosztów wysyłki.
+			<br>
+			Na podstawie art. L 216-1 francuskiego Kodeksu konsumenckiego (Code de la consommation), jeśli nie wskazano innej daty, zamówienie jest dostarczane bez nieuzasadnionej zwłoki, najpóźniej trzydzieści (30) dni po zawarciu umowy. Po upływie tego terminu Użytkownik może rozwiązać umowę, jeśli wezwał nas do dostawy w rozsądnym dodatkowym terminie, a wezwanie pozostało bezskuteczne; otrzymuje wtedy zwrot wszystkich wpłaconych kwot najpóźniej czternaście (14) dni po rozwiązaniu umowy.
+			<br>
+			Ryzyko utraty lub uszkodzenia towaru przechodzi na Użytkownika w chwili, gdy Użytkownik lub wskazana przez niego osoba trzecia fizycznie wejdzie w jego posiadanie.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Zwrot pieniędzy</h2>
+		<div>
+			Za niewykorzystane usługi można uzyskać zwrot pieniędzy w ustawowym terminie na odstąpienie od umowy.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Odstąpienie od umowy</h2>
+		<div>
+			Na podstawie art. L 221-18 francuskiego Kodeksu konsumenckiego Użytkownik ma termin czternastu (14) pełnych dni na odstąpienie od umowy, bez podawania przyczyny swojej decyzji. Termin ten biegnie od dnia następującego po otrzymaniu towaru w przypadku sprzedaży towarów oraz od dnia następującego po przyjęciu oferty w przypadku świadczenia usług. Jeśli upływa w sobotę, niedzielę lub święto, przedłuża się do najbliższego dnia roboczego.
+			<br>
+			Zatwierdzając usługę, której natychmiastowego wykonania żąda, Użytkownik będący osobą prywatną zgadza się na jej rozpoczęcie przed upływem terminu i pozostaje zobowiązany do zapłaty kwoty odpowiadającej temu, co mu dostarczono do chwili odstąpienia.
+			<br>
+			Na podstawie art. L 221-28 francuskiego Kodeksu konsumenckiego z prawa odstąpienia od umowy nie można skorzystać w odniesieniu do treści cyfrowej dostarczanej bez nośnika materialnego, której wykonanie rozpoczęło się za uprzednią wyraźną zgodą Użytkownika i po wyraźnym zrzeczeniu się przez niego prawa odstąpienia; dotyczy to artykułów cyfrowych udostępnianych natychmiast po zatwierdzeniu płatności, do pobrania lub na koncie Użytkownika. Nie można z niego skorzystać również w odniesieniu do towarów wykonanych według specyfikacji Użytkownika lub wyraźnie zindywidualizowanych ani do usług w pełni wykonanych przed upływem terminu za jego uprzednią wyraźną zgodą.
+			<br>
+			Procedura odstąpienia od umowy jest następująca:
+		</div>
+		<ol>
+			<li>Powiadomienie nas o decyzji o odstąpieniu jednoznacznym oświadczeniem, przez skontaktowanie się z nami lub za pomocą poniższego formularza</li>
+			<li>Sprawdzenie przez nas zasadności wniosku</li>
+			<li>Odesłanie towaru, w stosownych przypadkach</li>
+			<li>Przyjęcie wniosku i zwrot ustalonej kwoty przy użyciu wykorzystanej metody płatności
+				<strong>LUB</strong>
+				odrzucenie wniosku z wyjaśnieniem</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Wzór formularza odstąpienia od umowy</h3>
+		<div class="legal-boxed">
+			(Formularz ten należy wypełnić i odesłać tylko w przypadku chęci odstąpienia od umowy.)
+			<br>
+			Adresat:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Ja/My (*) niniejszym informuję/informujemy (*) o moim/naszym (*) odstąpieniu od umowy sprzedaży następującego towaru (*)/umowy o świadczenie następującej usługi (*):
+			<br>
+			Data zamówienia (*)/data odbioru (*):
+			<br>
+			Imię i nazwisko konsumenta (konsumentów):
+			<br>
+			Adres konsumenta (konsumentów):
+			<br>
+			Podpis konsumenta (konsumentów) (tylko jeśli formularz jest przesyłany w wersji papierowej):
+			<br>
+			Data:
+			<br>
+			(*) Niepotrzebne skreślić.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Zwroty towaru</h2>
+		<div>
+			W razie odstąpienia od umowy towar należy nam odesłać bez zbędnej zwłoki, najpóźniej czternaście (14) dni po powiadomieniu o decyzji o odstąpieniu. O ile w sklepie nie podano inaczej, koszty odesłania ponosi Użytkownik.
+			<br>
+			Towar należy zwrócić kompletny i w stanie umożliwiającym jego ponowną sprzedaż. Użytkownik odpowiada tylko za zmniejszenie wartości towaru wynikające z korzystania z niego w sposób wykraczający poza konieczny do stwierdzenia jego charakteru, cech i prawidłowego działania.
+			<br>
+			Zwrot pieniędzy, obejmujący początkowe koszty standardowej dostawy, następuje najpóźniej czternaście (14) dni po odzyskaniu towaru lub otrzymaniu dowodu jego odesłania, przy użyciu tej samej metody płatności co w zamówieniu. Dodatkowe koszty sposobu dostawy droższego niż oferta standardowa nie są zwracane.
+			<br>
+			Towar otrzymany w stanie uszkodzonym, niekompletny lub niezgodny z zamówieniem należy nam zgłosić, kontaktując się z nami: jego zwrot i wymiana odbywają się wtedy na nasz koszt, bez konieczności powoływania się na prawo odstąpienia od umowy.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Gwarancje ustawowe</h2>
+		<div>
+			Niezależnie od jakiejkolwiek gwarancji handlowej Użytkownikowi będącemu konsumentem przysługują gwarancje ustawowe przytoczone poniżej, w brzmieniu ustalonym w załączniku do art. D 211-2 francuskiego Kodeksu konsumenckiego.
+		</div>
+		<h3 data-legal-id="warranties.goods">Towary</h3>
+		<div class="legal-boxed">
+			<p>Konsument ma dwa lata od wydania towaru na skorzystanie z ustawowej gwarancji zgodności w razie ujawnienia się braku zgodności. W tym okresie konsument jest zobowiązany wykazać jedynie istnienie braku zgodności, a nie datę jego ujawnienia się.</p>
+			<p>Jeśli umowa sprzedaży towaru przewiduje dostarczanie treści cyfrowej lub usługi cyfrowej w sposób ciągły przez okres dłuższy niż dwa lata, gwarancja ustawowa ma zastosowanie do tej treści cyfrowej lub usługi cyfrowej przez cały przewidziany okres dostarczania. W tym okresie konsument jest zobowiązany wykazać jedynie istnienie braku zgodności dotyczącego treści cyfrowej lub usługi cyfrowej, a nie datę jego ujawnienia się.</p>
+			<p>Ustawowa gwarancja zgodności zobowiązuje przedsiębiorcę, w stosownych przypadkach, do dostarczania wszystkich aktualizacji niezbędnych do utrzymania zgodności towaru.</p>
+			<p>Ustawowa gwarancja zgodności daje konsumentowi prawo do naprawy lub wymiany towaru w terminie trzydziestu dni od jego żądania, bez kosztów i bez istotnych niedogodności dla niego.</p>
+			<p>Jeśli towar zostanie naprawiony w ramach ustawowej gwarancji zgodności, konsument korzysta z przedłużenia pierwotnej gwarancji o sześć miesięcy.</p>
+			<p>Jeśli konsument żąda naprawy towaru, ale sprzedawca narzuca wymianę, ustawowa gwarancja zgodności zostaje odnowiona na okres dwóch lat od dnia wymiany towaru.</p>
+			<p>Konsument może uzyskać obniżenie ceny zakupu, zachowując towar, lub rozwiązać umowę i otrzymać pełny zwrot pieniędzy w zamian za zwrot towaru, jeżeli:</p>
+			<ol>
+				<li>przedsiębiorca odmawia naprawy lub wymiany towaru;</li>
+				<li>naprawa lub wymiana towaru następuje po upływie trzydziestu dni;</li>
+				<li>naprawa lub wymiana towaru powoduje istotną niedogodność dla konsumenta, w szczególności gdy konsument ostatecznie ponosi koszty zwrotu lub odbioru niezgodnego towaru albo gdy ponosi koszty instalacji towaru naprawionego lub zamiennego;</li>
+				<li>brak zgodności towaru utrzymuje się pomimo bezskutecznej próby doprowadzenia go do zgodności przez sprzedawcę.</li>
+			</ol>
+			<p>Konsument ma również prawo do obniżenia ceny towaru lub do rozwiązania umowy, gdy brak zgodności jest na tyle poważny, że uzasadnia natychmiastowe obniżenie ceny lub rozwiązanie umowy. Konsument nie ma wtedy obowiązku uprzedniego żądania naprawy lub wymiany towaru.</p>
+			<p>Konsument nie ma prawa do rozwiązania umowy sprzedaży, jeśli brak zgodności jest nieznaczny.</p>
+			<p>Każdy okres unieruchomienia towaru w celu jego naprawy lub wymiany zawiesza bieg pozostałego okresu gwarancji do chwili wydania towaru przywróconego do właściwego stanu.</p>
+			<p>Wymienione powyżej prawa wynikają z zastosowania art. L. 217-1 do L. 217-32 francuskiego Kodeksu konsumenckiego.</p>
+			<p>Sprzedawcy, który w złej wierze utrudnia skorzystanie z ustawowej gwarancji zgodności, grozi grzywna cywilna w maksymalnej wysokości 300 000 euro, która może zostać podwyższona do 10% średniego rocznego obrotu (art. L. 241-5 francuskiego Kodeksu konsumenckiego).</p>
+			<p>Konsumentowi przysługuje również ustawowa gwarancja za wady ukryte na podstawie art. 1641 do 1649 francuskiego kodeksu cywilnego, przez okres dwóch lat od wykrycia wady. Gwarancja ta daje prawo do obniżenia ceny, jeśli towar zostaje zachowany, lub do pełnego zwrotu pieniędzy w zamian za zwrot towaru.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Treści i usługi cyfrowe</h3>
+		<div class="legal-boxed">
+			<p>Konsument ma dwa lata od dostarczenia treści cyfrowej lub usługi cyfrowej na skorzystanie z ustawowej gwarancji zgodności w razie ujawnienia się braku zgodności. Przez rok od dnia dostarczenia konsument jest zobowiązany wykazać jedynie istnienie braku zgodności, a nie datę jego ujawnienia się.</p>
+			<p>Jeśli umowa przewiduje, że treść cyfrowa lub usługa cyfrowa jest dostarczana w sposób ciągły, gwarancja ustawowa ma zastosowanie do tej treści cyfrowej lub usługi cyfrowej przez cały przewidziany okres dostarczania. W tym okresie konsument jest zobowiązany wykazać jedynie istnienie braku zgodności, a nie datę jego ujawnienia się.</p>
+			<p>Ustawowa gwarancja zgodności obejmuje obowiązek dostarczania wszystkich aktualizacji niezbędnych do utrzymania zgodności treści cyfrowej lub usługi cyfrowej.</p>
+			<p>Ustawowa gwarancja zgodności daje konsumentowi prawo do doprowadzenia treści cyfrowej lub usługi cyfrowej do zgodności bez nieuzasadnionej zwłoki od jego żądania, bez kosztów i bez istotnych niedogodności dla niego.</p>
+			<p>Konsument może uzyskać obniżenie ceny, zachowując treść cyfrową lub usługę cyfrową, albo rozwiązać umowę i otrzymać pełny zwrot pieniędzy w zamian za rezygnację z treści cyfrowej lub usługi cyfrowej, jeżeli:</p>
+			<ol>
+				<li>przedsiębiorca odmawia doprowadzenia treści cyfrowej lub usługi cyfrowej do zgodności;</li>
+				<li>doprowadzenie treści cyfrowej lub usługi cyfrowej do zgodności opóźnia się w sposób nieuzasadniony;</li>
+				<li>doprowadzenie treści cyfrowej lub usługi cyfrowej do zgodności nie jest możliwe bez obciążenia konsumenta kosztami;</li>
+				<li>doprowadzenie treści cyfrowej lub usługi cyfrowej do zgodności powoduje istotną niedogodność dla konsumenta;</li>
+				<li>brak zgodności treści cyfrowej lub usługi cyfrowej utrzymuje się pomimo bezskutecznej próby doprowadzenia do zgodności przez przedsiębiorcę.</li>
+			</ol>
+			<p>Konsument ma również prawo do obniżenia ceny lub do rozwiązania umowy, gdy brak zgodności jest na tyle poważny, że uzasadnia natychmiastowe obniżenie ceny lub rozwiązanie umowy. Konsument nie ma wtedy obowiązku uprzedniego żądania doprowadzenia treści cyfrowej lub usługi cyfrowej do zgodności.</p>
+			<p>W przypadkach, gdy brak zgodności jest nieznaczny, konsument ma prawo do unieważnienia umowy tylko wtedy, gdy umowa nie przewiduje zapłaty ceny.</p>
+			<p>Każdy okres niedostępności treści cyfrowej lub usługi cyfrowej w celu przywrócenia jej zgodności zawiesza bieg pozostałego okresu gwarancji do chwili dostarczenia ponownie zgodnej treści cyfrowej lub usługi cyfrowej.</p>
+			<p>Wymienione powyżej prawa wynikają z zastosowania art. L. 224-25-1 do L. 224-25-31 francuskiego Kodeksu konsumenckiego.</p>
+			<p>Przedsiębiorcy, który w złej wierze utrudnia skorzystanie z ustawowej gwarancji zgodności, grozi grzywna cywilna w maksymalnej wysokości 300 000 euro, która może zostać podwyższona do 10% średniego rocznego obrotu (art. L. 242-18-1 francuskiego Kodeksu konsumenckiego).</p>
+			<p>Konsumentowi przysługuje ponadto ustawowa gwarancja za wady ukryte na podstawie art. 1641 do 1649 francuskiego kodeksu cywilnego, przez okres dwóch lat od wykrycia wady. Gwarancja ta daje prawo do obniżenia ceny, jeśli treść cyfrowa lub usługa cyfrowa zostaje zachowana, lub do pełnego zwrotu pieniędzy w zamian za rezygnację z treści cyfrowej lub usługi cyfrowej.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Odpowiedzialność</h2>
+		<div>
+			Nie ponosimy odpowiedzialności w przypadku niewykonania lub nienależytego wykonania zamówienia z przyczyn leżących po stronie Użytkownika lub z powodu siły wyższej o charakterze przejściowym; w przeciwnym razie może zostać wszczęta procedura zwrotu pieniędzy.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Spory</h2>
+		<div>
+			W razie sporu należy postępować w następujący sposób:
+		</div>
+		<ol>
+			<li>Skontaktować się z nami w celu polubownego rozwiązania</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>W razie braku zadowalającej odpowiedzi skorzystać bezpłatnie z mediacji konsumenckiej, którą prowadzi:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>W razie niepowodzenia skontaktować się z
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">mediatorem</a>
+				</li>
+			{% endif %}
+			<li>W ostateczności wnieść sprawę do właściwego sądu</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Prawo właściwe - Właściwość sądu</h2>
+		<div>
+			Niniejsze OWS podlegają prawu francuskiemu. Wszelkie spory dotyczące wykładni i wykonania niniejszych warunków należą do wyłącznej właściwości sądów francuskich, w szczególności sądów we francuskim departamencie, w którym znajduje się siedziba przedsiębiorstwa wydającego witrynę
+			<strong>{{ legal_var('site-name') }}</strong>, z zastrzeżeniem prawa konsumenta do wniesienia sprawy do sądu właściwego dla jego miejsca zamieszkania (art. R.631-3 francuskiego Kodeksu konsumenckiego).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Postanowienia różne</h2>
+		<div>
+			Gdyby część OWS okazała się z jakiegokolwiek powodu niezgodna z prawem, nieważna lub niemożliwa do zastosowania, dane postanowienia uznaje się za niezapisane, bez podważania ważności pozostałych postanowień, które nadal obowiązują, chyba że chodzi o klauzulę istotną i rozstrzygającą, która skłoniła do zakupu w witrynie
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Wszelkie reklamacje należy kierować do nas w sposób kontaktu określony w witrynie.<br>
+			OWS podlegają prawu francuskiemu.
+		</div>
+	</section>
+</div>

@@ -1,5 +1,18 @@
 # ChangeLog
 
+## v1.131.0
+
+Danish and Polish
+
+- Interface in Danish and Polish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Legal models: shipped in Danish and Polish (31/12/2026)
+- User, report and review forms: seeded in Danish and Polish (31/12/2026)
+- Offsite backup: exit code given when `rclone` stops without a message (31/12/2026)
+- `c975l:scaffold:install`: catalogues delivered only in the languages the site offers, the others taken back when untouched (31/12/2026)
+- `c975l:dev-profile:run`: `EXPLAIN` queries run by the profiler tools no longer counted as the page's (31/12/2026)
+- Emails: a visitor's address no longer given the site's name when replying to them (31/12/2026)
+- Sign-in procedures: `YOUR-SITE` in the example addresses of the languages that showed the French `VOTRE-SITE` (31/12/2026)
+
 ## v1.130.0
 
 Seven more languages, Norwegian browsers recognised

@@ -25,6 +25,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\RawMessage;
 use Twig\Environment;
 
@@ -123,6 +124,44 @@ class EmailServiceTest extends TestCase
         $sentEmail = $mailer->sent[0];
         $this->assertSame('config-from@example.com', $sentEmail->getFrom()[0]->getAddress());
         $this->assertSame('config-to@example.com', $sentEmail->getTo()[0]->getAddress());
+    }
+
+    // The site's name on a visitor's address made a reply read "Site contact <visitor@example.com>"
+    public function testConfiguredNamesAreNotGivenToSomebodyElsesAddress(): void
+    {
+        $sentEmail = $this->sendWithConfiguredNames(from: 'shop@example.com', to: 'visitor@example.com', replyTo: 'visitor@example.com');
+
+        $this->assertSame('Site', $sentEmail->getFrom()[0]->getName());
+        $this->assertSame('visitor@example.com', $sentEmail->getTo()[0]->getName());
+        $this->assertSame('visitor@example.com', $sentEmail->getReplyTo()[0]->getName());
+    }
+
+    // Left out or given as they are configured, the site's own addresses keep their names
+    public function testConfiguredNamesAreKeptOnTheConfiguredAddresses(): void
+    {
+        foreach ([[], ['to' => 'to@example.com', 'replyTo' => 'reply@example.com']] as $addresses) {
+            $sentEmail = $this->sendWithConfiguredNames(...$addresses);
+
+            $this->assertSame('Site', $sentEmail->getFrom()[0]->getName());
+            $this->assertSame('Site owner', $sentEmail->getTo()[0]->getName());
+            $this->assertSame('Site contact', $sentEmail->getReplyTo()[0]->getName());
+        }
+    }
+
+    // Sends one email from a site whose three addresses are named
+    private function sendWithConfiguredNames(?string $from = null, ?string $to = null, ?string $replyTo = null): Email
+    {
+        $mailer = $this->createRecordingMailer();
+        $this->createService($mailer, [
+            'email-from' => 'from@example.com',
+            'email-from-name' => 'Site',
+            'email-to' => 'to@example.com',
+            'email-to-name' => 'Site owner',
+            'email-reply-to' => 'reply@example.com',
+            'email-reply-to-name' => 'Site contact',
+        ])->send(new EmailSendRequest(subject: 'Hello', context: [], template: 'emails/test.html.twig', from: $from, to: $to, replyTo: $replyTo));
+
+        return $mailer->sent[0];
     }
 
     public function testSendSendsCopyToCopyToEmailAddress(): void

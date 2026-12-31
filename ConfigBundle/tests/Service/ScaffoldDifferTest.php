@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Tests\Service;
 use c975L\ConfigBundle\Service\BundleLocator;
 use c975L\ConfigBundle\Service\ScaffoldDiffer;
 use c975L\ConfigBundle\Service\ScaffoldInstaller;
+use c975L\ConfigBundle\Service\SiteLocales;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
@@ -72,7 +73,7 @@ class ScaffoldDifferTest extends TestCase
 
     private function differ(): ScaffoldDiffer
     {
-        return new ScaffoldDiffer(new ScaffoldInstaller($this->bundleLocator(), $this->projectDir), $this->projectDir);
+        return new ScaffoldDiffer(new ScaffoldInstaller($this->bundleLocator(), $this->projectDir, new SiteLocales([], 'fr')), $this->projectDir);
     }
 
     private function write(string $path, string $content): void

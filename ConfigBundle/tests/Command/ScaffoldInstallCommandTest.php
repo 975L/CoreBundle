@@ -38,7 +38,7 @@ class ScaffoldInstallCommandTest extends TestCase
     public function testExecuteReportsCopiedBackedUpAndSkippedCounts(): void
     {
         $scaffoldInstaller = $this->createStub(ScaffoldInstaller::class);
-        $scaffoldInstaller->method('install')->willReturn(['copied' => 3, 'backedUp' => 1, 'skipped' => 5, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unmatched' => []]);
+        $scaffoldInstaller->method('install')->willReturn(['copied' => 3, 'backedUp' => 1, 'skipped' => 5, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unoffered' => [], 'unmatched' => []]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
 
         $statusCode = $tester->execute([]);
@@ -52,7 +52,7 @@ class ScaffoldInstallCommandTest extends TestCase
     public function testExecuteLeavesTheBackupDirectoryOutOfTheMessageWhenNothingWasBackedUp(): void
     {
         $scaffoldInstaller = $this->createStub(ScaffoldInstaller::class);
-        $scaffoldInstaller->method('install')->willReturn(['copied' => 3, 'backedUp' => 0, 'skipped' => 5, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unmatched' => []]);
+        $scaffoldInstaller->method('install')->willReturn(['copied' => 3, 'backedUp' => 0, 'skipped' => 5, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unoffered' => [], 'unmatched' => []]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
 
         $tester->execute([]);
@@ -66,7 +66,7 @@ class ScaffoldInstallCommandTest extends TestCase
     public function testExecuteDisplaysTheThemeImportReminderWhenPresent(): void
     {
         $scaffoldInstaller = $this->createConfiguredStub(ScaffoldInstaller::class, [
-            'install' => ['copied' => 1, 'backedUp' => 0, 'skipped' => 0, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unmatched' => []],
+            'install' => ['copied' => 1, 'backedUp' => 0, 'skipped' => 0, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unoffered' => [], 'unmatched' => []],
             'themeImportReminder' => 'Add @import url("./themes/site.css"); to assets/styles/app.css.',
         ]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
@@ -84,7 +84,7 @@ class ScaffoldInstallCommandTest extends TestCase
             ->expects($this->once())
             ->method('install')
             ->with(['src/Scheduler', 'tests/Scheduler'], true, false)
-            ->willReturn(['copied' => 0, 'backedUp' => 0, 'skipped' => 0, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unmatched' => []])
+            ->willReturn(['copied' => 0, 'backedUp' => 0, 'skipped' => 0, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unoffered' => [], 'unmatched' => []])
         ;
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
 
@@ -99,7 +99,7 @@ class ScaffoldInstallCommandTest extends TestCase
             ->expects($this->once())
             ->method('install')
             ->with([], false, true)
-            ->willReturn(['copied' => 1, 'backedUp' => 1, 'skipped' => 0, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unmatched' => []])
+            ->willReturn(['copied' => 1, 'backedUp' => 1, 'skipped' => 0, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unoffered' => [], 'unmatched' => []])
         ;
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
 
@@ -119,6 +119,7 @@ class ScaffoldInstallCommandTest extends TestCase
             'diverged' => ['templates/security/login.html.twig' => 'vendor/c975l/config-bundle/scaffold/templates/security/login.html.twig'],
             'deleted' => [],
             'obsolete' => [],
+            'unoffered' => [],
             'unmatched' => [],
         ]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
@@ -145,6 +146,7 @@ class ScaffoldInstallCommandTest extends TestCase
             'diverged' => [],
             'deleted' => [],
             'obsolete' => [],
+            'unoffered' => [],
             'unmatched' => [],
         ]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
@@ -170,6 +172,7 @@ class ScaffoldInstallCommandTest extends TestCase
             'diverged' => [],
             'deleted' => ['src/Security/EmailVerifier.php', 'tests/Security/EmailVerifierTest.php'],
             'obsolete' => [],
+            'unoffered' => [],
             'unmatched' => [],
         ]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
@@ -195,6 +198,7 @@ class ScaffoldInstallCommandTest extends TestCase
             'diverged' => [],
             'deleted' => [],
             'obsolete' => ['src/Form/RegistrationFormType.php' => 'c975LSiteBundle'],
+            'unoffered' => [],
             'unmatched' => [],
         ]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
@@ -223,6 +227,7 @@ class ScaffoldInstallCommandTest extends TestCase
             'diverged' => [],
             'deleted' => [],
             'obsolete' => [],
+            'unoffered' => [],
             'unmatched' => ['src/Sheduler'],
         ]);
         $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
@@ -231,5 +236,22 @@ class ScaffoldInstallCommandTest extends TestCase
 
         $this->assertSame(Command::FAILURE, $statusCode);
         $this->assertStringContainsString('src/Sheduler', $tester->getDisplay());
+    }
+
+    // Catalogues of a language the site does not offer are named apart from withdrawn files, the scaffold still shipping them
+    #[AllowMockObjectsWithoutExpectations]
+    public function testExecuteNamesTheCataloguesOfALanguageTheSiteDoesNotOffer(): void
+    {
+        $scaffoldInstaller = $this->createStub(ScaffoldInstaller::class);
+        $scaffoldInstaller->method('install')->willReturn(['copied' => 0, 'backedUp' => 0, 'skipped' => 5, 'files' => [], 'diverged' => [], 'deleted' => [], 'obsolete' => [], 'unoffered' => ['translations/validators.de.xlf'], 'unmatched' => []]);
+        $tester = new CommandTester(new ScaffoldInstallCommand($scaffoldInstaller));
+
+        $tester->execute([]);
+
+        $display = $tester->getDisplay();
+        $this->assertStringContainsString('translations/validators.de.xlf', $display);
+        $this->assertStringContainsString('enabled_locales', $display);
+        $this->assertStringNotContainsString('no longer ships', $display);
+        $this->assertStringContainsString('1 deleted', $display);
     }
 }

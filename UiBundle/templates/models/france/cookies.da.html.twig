@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Dette websted bruger forskellige cookies og lignende teknologier, fordelt på flere kategorier, som hver behandles forskelligt efter databeskyttelsesforordningen (GDPR):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Sessionscookie</h2>
+		<div class="text text-justify">
+			En teknisk cookie, som er strengt nødvendig for, at webstedet fungerer (navigation, fastholdelse af login), sættes automatisk. I overensstemmelse med reglerne kræver denne cookie ikke dit samtykke.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.da.html.twig', '@c975LUi/models/france/providers/analytics.da.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Indlejret tredjepartsindhold</h2>
+		<div class="text text-justify">
+			Nogle sider kan indlejre indhold, der hostes af et tredjepartswebsted (for eksempel en YouTube-video). Dette indhold sætter sine egne cookies og kræver dit udtrykkelige samtykke, som indhentes via banneret nederst på siden. Indholdet indlæses ikke, så længe du ikke har accepteret.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Du kan til enhver tid ændre dit valg om tredjepartsindhold eller slå alle cookies fra i din browsers indstillinger. Kontakt os endelig for flere oplysninger, eller hvis du er i tvivl eller har brug for en præcisering.
+	</div>
+	<div data-legal-id="learn-more">
+		Læs mere om, hvad loven siger i Frankrig: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

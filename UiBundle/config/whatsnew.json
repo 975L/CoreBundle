@@ -6,6 +6,11 @@
                 "en": "Comparison table: yes and no written in the language of the page are drawn as a tick and a cross, whatever that language is.",
                 "fr": "Tableau comparatif : oui et non écrits dans la langue de la page s'affichent en coche et en croix, quelle que soit cette langue.",
                 "es": "Tabla comparativa: sí y no escritos en el idioma de la página se muestran como una marca y una cruz, sea cual sea ese idioma."
+            },
+            {
+                "en": "Replying to a message received through a form now shows the visitor's address as the recipient, no longer the name of the site.",
+                "fr": "Répondre à un message reçu par un formulaire affiche désormais l'adresse du visiteur comme destinataire, et non plus le nom du site.",
+                "es": "Al responder a un mensaje recibido por un formulario, el destinatario muestra ahora la dirección del visitante y ya no el nombre del sitio."
             }
         ]
     },

@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Ta witryna korzysta z różnych plików cookie i podobnych technologii, podzielonych na kilka kategorii, z których każda jest traktowana inaczej w świetle ogólnego rozporządzenia o ochronie danych (RODO):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Sesyjny plik cookie</h2>
+		<div class="text text-justify">
+			Techniczny plik cookie, bezwzględnie niezbędny do działania witryny (nawigacja, utrzymanie zalogowania), jest zapisywany automatycznie. Zgodnie z przepisami ten plik cookie nie wymaga Twojej zgody.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.pl.html.twig', '@c975LUi/models/france/providers/analytics.pl.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Osadzone treści podmiotów trzecich</h2>
+		<div class="text text-justify">
+			Niektóre strony mogą zawierać treści hostowane w witrynie podmiotu trzeciego (na przykład film z YouTube). Treści te zapisują własne pliki cookie i wymagają Twojej wyraźnej zgody, zbieranej za pomocą banera wyświetlanego na dole strony. Dopóki nie wyrazisz zgody, treści te nie są wczytywane.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		W każdej chwili możesz zmienić swój wybór dotyczący treści podmiotów trzecich lub wyłączyć wszystkie pliki cookie w ustawieniach przeglądarki. Jeśli chcesz dowiedzieć się więcej, masz wątpliwości lub potrzebujesz wyjaśnień, skontaktuj się z nami.
+	</div>
+	<div data-legal-id="learn-more">
+		Więcej informacji, co mówi prawo we Francji: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

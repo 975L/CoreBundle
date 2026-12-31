@@ -38,7 +38,7 @@ class DevProfileCollector
     private const array WRITE_STATEMENTS = ['INSERT', 'UPDATE', 'DELETE', 'REPLACE'];
 
     // Ignores introspection by profiler tools, which would otherwise look like the page's n+1
-    private const array INTROSPECTION_PATTERNS = ['/^SELECT\s+DATABASE\(\)/i', '/^SELECT\s+@@/i', '/^SHOW\s/i', '/^PRAGMA\s/i', '/\binformation_schema\./i'];
+    private const array INTROSPECTION_PATTERNS = ['/^SELECT\s+DATABASE\(\)/i', '/^SELECT\s+@@/i', '/^SHOW\s/i', '/^PRAGMA\s/i', '/^EXPLAIN\s/i', '/\binformation_schema\./i'];
 
     public function __construct(
         private readonly KernelInterface $kernel,

@@ -12,7 +12,9 @@ namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\BundleLocator;
 use c975L\ConfigBundle\Service\ScaffoldInstaller;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Entity\Media;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ScaffoldInstallerTest extends TestCase
@@ -52,7 +54,7 @@ class ScaffoldInstallerTest extends TestCase
     // The counts alone, the lists install() also returns being asserted on their own where they matter (Finder gives no guaranteed order)
     private function counts(array $result): array
     {
-        unset($result['files'], $result['unmatched'], $result['diverged'], $result['deleted'], $result['obsolete']);
+        unset($result['files'], $result['unmatched'], $result['diverged'], $result['deleted'], $result['obsolete'], $result['unoffered']);
 
         return $result;
     }
@@ -63,6 +65,21 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents(
             $this->projectDir . '/.c975l-scaffold.json',
             json_encode([$relativePath => hash('sha256', $content)])
+        );
+    }
+
+    // An installer for a site offering these languages, its default one alone when none is declared
+    private function installer(array $enabledLocales = [], string $defaultLocale = 'fr'): ScaffoldInstaller
+    {
+        return new ScaffoldInstaller($this->bundleLocator(), $this->projectDir, new SiteLocales($enabledLocales, $defaultLocale));
+    }
+
+    // The languages of the "validators" catalogue the project holds, sorted
+    private function validatorsLocales(): array
+    {
+        return array_map(
+            static fn (string $file): string => explode('.', basename($file))[1],
+            glob($this->projectDir . '/translations/validators.*.xlf') ?: []
         );
     }
 
@@ -128,7 +145,7 @@ class ScaffoldInstallerTest extends TestCase
             'src/Controller/FooController.php' => 'foo',
             'templates/foo.html.twig' => 'bar',
         ]);
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -144,7 +161,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addScaffoldBundle('site-bundle', ['src/Kernel.php' => 'new-content']);
         mkdir($this->projectDir . '/src', 0775, true);
         file_put_contents($this->projectDir . '/src/Kernel.php', 'original-content');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install([], false, true);
 
@@ -161,7 +178,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/templates/security', 0775, true);
         file_put_contents($this->projectDir . '/templates/security/login.html.twig', 'my-own-console');
         $this->recordAsDelivered('templates/security/login.html.twig', 'what-was-delivered');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -180,7 +197,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addScaffoldBundle('site-bundle', ['templates/security/login.html.twig' => 'recorded-base']);
         $this->addProjectFile('templates/security/login.html.twig', 'my-own-console');
         $this->recordAsDelivered('templates/security/login.html.twig', 'recorded-base');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -196,7 +213,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addScaffoldBundle('site-bundle', ['src/Foo.php' => 'upstream']);
         $this->addProjectFile('src/Foo.php', 'mine');
         $this->recordAsDelivered('src/Foo.php', 'what-was-delivered');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->acknowledge();
 
@@ -213,7 +230,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/src', 0775, true);
         file_put_contents($this->projectDir . '/src/Kernel.php', 'as-delivered');
         $this->recordAsDelivered('src/Kernel.php', 'as-delivered');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -230,7 +247,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/src', 0775, true);
         file_put_contents($this->projectDir . '/src/Kernel.php', 'same-content');
 
-        new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $this->installer()->install();
 
         $manifest = json_decode((string) file_get_contents($this->projectDir . '/.c975l-scaffold.json'), true);
         $this->assertSame(hash('sha256', 'same-content'), $manifest['src/Kernel.php']);
@@ -241,7 +258,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addScaffoldBundle('site-bundle', ['src/Kernel.php' => 'delivered-now']);
 
-        new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $this->installer()->install();
 
         $manifest = json_decode((string) file_get_contents($this->projectDir . '/.c975l-scaffold.json'), true);
         $this->assertSame(hash('sha256', 'delivered-now'), $manifest['src/Kernel.php']);
@@ -256,7 +273,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/src/Foo.php', 'mine');
         $this->recordAsDelivered('src/Kernel.php', 'as-delivered');
 
-        new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->acknowledge();
+        $this->installer()->acknowledge();
 
         $manifest = json_decode((string) file_get_contents($this->projectDir . '/.c975l-scaffold.json'), true);
         $this->assertSame(hash('sha256', 'as-delivered'), $manifest['src/Kernel.php']);
@@ -268,7 +285,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addScaffoldBundle('site-bundle', ['src/Kernel.php' => 'scaffold']);
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->acknowledge(['scaffold/src']);
+        $result = $this->installer()->acknowledge(['scaffold/src']);
 
         $this->assertSame([], $result['files']);
         $this->assertSame(['scaffold/src'], $result['unmatched']);
@@ -279,7 +296,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addScaffoldBundle('config-bundle', ['templates/a.html.twig' => 'a']);
         $this->addScaffoldBundle('site-bundle', ['templates/b.html.twig' => 'b']);
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -292,7 +309,7 @@ class ScaffoldInstallerTest extends TestCase
     public function testInstallAppendsExistingFilesToGitignoreOnlyOnce(): void
     {
         file_put_contents($this->projectDir . '/.gitignore', "vendor/\n");
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->install();
         $installer->install();
@@ -305,7 +322,7 @@ class ScaffoldInstallerTest extends TestCase
     // Back-office written content (uploaded medias, site-wide graphics under their role name) gets ignored too, so a deploy resetting the working tree never wipes what production uploaded
     public function testInstallGitignoresBackOfficeWrittenContent(): void
     {
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->install();
 
@@ -320,7 +337,7 @@ class ScaffoldInstallerTest extends TestCase
     // Rewritten from this environment's own configs on every deployment (see SeoFilesWriter), so a committed copy is a merge conflict waiting to happen
     public function testInstallGitignoresTheGeneratedSeoFiles(): void
     {
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->install();
 
@@ -333,7 +350,7 @@ class ScaffoldInstallerTest extends TestCase
     // Regenerated from this environment's own content (see SitemapWriter), and left untracked they are what makes the working-tree intrusion check warn about a site that merely built its sitemaps
     public function testInstallGitignoresTheGeneratedSitemaps(): void
     {
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->install();
 
@@ -343,7 +360,7 @@ class ScaffoldInstallerTest extends TestCase
     // It holds the credential to the offsite copy, so it is never committed - and it is anchored to the root, the one place OffsiteSynchronizer reads it from
     public function testInstallGitignoresTheRcloneConfiguration(): void
     {
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->install();
 
@@ -354,7 +371,7 @@ class ScaffoldInstallerTest extends TestCase
     public function testInstallDoesNotDuplicateAlreadyPresentRules(): void
     {
         file_put_contents($this->projectDir . '/.gitignore', "public/medias\npublic/favicon.*\n");
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $installer->install();
 
@@ -366,7 +383,7 @@ class ScaffoldInstallerTest extends TestCase
     // No c975L bundle registered at all: install() must not error out
     public function testInstallHandlesMissingVendorDirectoryGracefully(): void
     {
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertSame(['copied' => 0, 'backedUp' => 0, 'skipped' => 0], $this->counts($installer->install()));
     }
@@ -377,7 +394,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addScaffoldBundle('site-bundle', ['src/Kernel.php' => 'same-content']);
         mkdir($this->projectDir . '/src', 0775, true);
         file_put_contents($this->projectDir . '/src/Kernel.php', 'same-content');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -392,7 +409,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addScaffoldBundle('site-bundle', ['assets/styles/themes/site.css' => ':root { --radius-btn: 0; }']);
         mkdir($this->projectDir . '/assets/styles/themes', 0775, true);
         file_put_contents($this->projectDir . '/assets/styles/themes/site.css', ':root { --radius-btn: 999px; }');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->install();
 
@@ -408,7 +425,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/themes/ui.css', ':root {}');
         file_put_contents($this->projectDir . '/assets/app.js', "import './styles/themes/ui.css';\n");
         $this->addThemeProvider();
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $reminder = $installer->themeImportReminder();
 
@@ -426,7 +443,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/themes/site.css', ':root {}');
         file_put_contents($this->projectDir . '/assets/styles/app.css', "@import url(\"./themes/site.css\");\n");
         $this->addThemeProvider();
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $reminder = (string) $installer->themeImportReminder();
 
@@ -442,7 +459,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/app.css', "body { color: red; }\n");
         file_put_contents($this->projectDir . '/assets/app.js', "import './styles/app.css';\n");
         $this->addThemeProvider();
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $reminder = (string) $installer->themeImportReminder();
 
@@ -456,7 +473,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/assets/styles/themes', 0775, true);
         file_put_contents($this->projectDir . '/assets/styles/themes/site.css', ':root {}');
         file_put_contents($this->projectDir . '/assets/app.js', "import './styles/themes/site.css';\n");
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $reminder = (string) $installer->themeImportReminder();
 
@@ -472,7 +489,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/themes/site.css', ':root {}');
         file_put_contents($this->projectDir . '/assets/app.js', "import './stimulus_bootstrap.js';\n");
         file_put_contents($this->projectDir . '/assets/styles/app.css', "body { color: red; }\n");
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertNull($installer->themeImportReminder());
     }
@@ -484,7 +501,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/themes/ui.css', ':root {}');
         file_put_contents($this->projectDir . '/assets/styles/app.css', "/* app.css - this site's own overrides */\n");
         $this->addThemeProvider();
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertNull($installer->themeImportReminder());
     }
@@ -492,7 +509,7 @@ class ScaffoldInstallerTest extends TestCase
     // No scaffolded theme yet: nothing to warn about
     public function testThemeImportReminderIsNullWithoutAnyScaffoldedTheme(): void
     {
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertNull($installer->themeImportReminder());
     }
@@ -502,7 +519,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         mkdir($this->projectDir . '/assets/styles/themes', 0775, true);
         file_put_contents($this->projectDir . '/assets/styles/themes/ui.css', ':root {}');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertNull($installer->themeImportReminder());
     }
@@ -515,7 +532,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/print.css', '@media print {}');
         file_put_contents($this->projectDir . '/assets/styles/app.css', "/* screen only, see print.css for the rest */\n");
         $this->addThemeProvider();
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertNull($installer->themeImportReminder());
     }
@@ -528,7 +545,7 @@ class ScaffoldInstallerTest extends TestCase
         file_put_contents($this->projectDir . '/assets/styles/print.css', '@media print {}');
         file_put_contents($this->projectDir . '/assets/styles/app.css', "@import \"print.css\";\n");
         $this->addThemeProvider();
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $reminder = (string) $installer->themeImportReminder();
 
@@ -545,7 +562,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/src', 0775, true);
         file_put_contents($this->projectDir . '/src/Kernel.php', 'my-own-kernel');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install(['src/Scheduler']);
+        $result = $this->installer()->install(['src/Scheduler']);
 
         $this->assertSame(['copied' => 1, 'backedUp' => 0, 'skipped' => 0], $this->counts($result));
         $this->assertSame('new-schedule', file_get_contents($this->projectDir . '/src/Scheduler/MaintenanceSchedule.php'));
@@ -557,7 +574,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addScaffoldBundle('site-bundle', ['src/SchedulerOther/Foo.php' => 'foo']);
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install(['src/Scheduler']);
+        $result = $this->installer()->install(['src/Scheduler']);
 
         $this->assertSame(['copied' => 0, 'backedUp' => 0, 'skipped' => 0], $this->counts($result));
         $this->assertFileDoesNotExist($this->projectDir . '/src/SchedulerOther/Foo.php');
@@ -568,7 +585,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addScaffoldBundle('site-bundle', ['src/Scheduler/MaintenanceSchedule.php' => 'new-schedule']);
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install(['src/Scheduler', 'src/Sheduler', 'scaffold/src/Scheduler']);
+        $result = $this->installer()->install(['src/Scheduler', 'src/Sheduler', 'scaffold/src/Scheduler']);
 
         $this->assertSame(['src/Sheduler', 'scaffold/src/Scheduler'], $result['unmatched']);
     }
@@ -580,7 +597,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/src/Scheduler', 0775, true);
         file_put_contents($this->projectDir . '/src/Scheduler/MaintenanceSchedule.php', 'same-content');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install(['src/Scheduler']);
+        $result = $this->installer()->install(['src/Scheduler']);
 
         $this->assertSame(['copied' => 0, 'backedUp' => 0, 'skipped' => 1], $this->counts($result));
         $this->assertSame([], $result['unmatched']);
@@ -593,7 +610,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['as-delivered']]);
         $this->addProjectFile('src/Security/EmailVerifier.php', 'as-delivered');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $result = $this->installer()->install();
 
         $this->assertSame(['src/Security/EmailVerifier.php'], $result['deleted']);
         $this->assertSame([], $result['obsolete']);
@@ -606,7 +623,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Form/RegistrationFormType.php' => ['first-version', 'second-version']]);
         $this->addProjectFile('src/Form/RegistrationFormType.php', 'first-version');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $result = $this->installer()->install();
 
         $this->assertSame(['src/Form/RegistrationFormType.php'], $result['deleted']);
         $this->assertFileDoesNotExist($this->projectDir . '/src/Form/RegistrationFormType.php');
@@ -619,7 +636,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addProjectFile('src/Security/EmailVerifier.php', 'what-this-site-got');
         $this->recordAsDelivered('src/Security/EmailVerifier.php', 'what-this-site-got');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $result = $this->installer()->install();
 
         $this->assertSame(['src/Security/EmailVerifier.php'], $result['deleted']);
         $manifest = json_decode((string) file_get_contents($this->projectDir . '/.c975l-scaffold.json'), true);
@@ -632,7 +649,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['as-delivered']]);
         $this->addProjectFile('src/Security/EmailVerifier.php', 'my-own-verifier');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $result = $this->installer()->install();
 
         $this->assertSame([], $result['deleted']);
         $this->assertSame(['src/Security/EmailVerifier.php' => 'site-bundle'], $result['obsolete']);
@@ -645,7 +662,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['as-delivered']]);
         $this->addProjectFile('src/Security/EmailVerifier.php', 'my-own-verifier');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install([], false, true);
+        $result = $this->installer()->install([], false, true);
 
         $this->assertSame(['src/Security/EmailVerifier.php'], $result['deleted']);
         $this->assertSame([], $result['obsolete']);
@@ -659,7 +676,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addRemovedDeclaration('site-bundle', ['translations/messages.fr.xlf' => ['as-delivered']]);
         $this->addProjectFile('translations/messages.fr.xlf', 'my-own-messages');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $result = $installer->acknowledge();
 
@@ -676,7 +693,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addRemovedDeclaration('site-bundle', ['translations/messages.fr.xlf' => ['as-delivered']]);
         $this->addProjectFile('translations/messages.fr.xlf', 'my-own-messages');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
         $installer->acknowledge();
 
         $result = $installer->install([], false, true);
@@ -691,7 +708,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['some-other-version']]);
         $this->addProjectFile('src/Security/EmailVerifier.php', 'what-this-site-got');
         $this->recordAsDelivered('src/Security/EmailVerifier.php', 'what-this-site-got');
-        $installer = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir);
+        $installer = $this->installer();
 
         $this->assertSame([], $installer->acknowledge()['files']);
 
@@ -704,7 +721,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addScaffoldBundle('config-bundle', ['src/Security/UserChecker.php' => 'now-shipped-here']);
         $this->addRemovedDeclaration('site-bundle', ['src/Security/UserChecker.php' => ['now-shipped-here']]);
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $result = $this->installer()->install();
 
         $this->assertSame([], $result['deleted']);
         $this->assertSame('now-shipped-here', file_get_contents($this->projectDir . '/src/Security/UserChecker.php'));
@@ -715,7 +732,7 @@ class ScaffoldInstallerTest extends TestCase
     {
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['as-delivered']]);
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install();
+        $result = $this->installer()->install();
 
         $this->assertSame([], $result['deleted']);
         $this->assertSame([], $result['obsolete']);
@@ -728,7 +745,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['as-delivered']]);
         $this->addProjectFile('src/Security/EmailVerifier.php', 'as-delivered');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install(['src/Scheduler']);
+        $result = $this->installer()->install(['src/Scheduler']);
 
         $this->assertSame([], $result['deleted']);
         $this->assertFileExists($this->projectDir . '/src/Security/EmailVerifier.php');
@@ -740,7 +757,7 @@ class ScaffoldInstallerTest extends TestCase
         $this->addRemovedDeclaration('site-bundle', ['src/Security/EmailVerifier.php' => ['as-delivered']]);
         $this->addProjectFile('src/Security/EmailVerifier.php', 'as-delivered');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install([], true);
+        $result = $this->installer()->install([], true);
 
         $this->assertSame(['src/Security/EmailVerifier.php'], $result['deleted']);
         $this->assertSame('as-delivered', file_get_contents($this->projectDir . '/src/Security/EmailVerifier.php'));
@@ -753,7 +770,7 @@ class ScaffoldInstallerTest extends TestCase
         mkdir($this->projectDir . '/src', 0775, true);
         file_put_contents($this->projectDir . '/src/Kernel.php', 'original-content');
 
-        $result = new ScaffoldInstaller($this->bundleLocator(), $this->projectDir)->install([], true, true);
+        $result = $this->installer()->install([], true, true);
 
         $this->assertSame(['copied' => 1, 'backedUp' => 1, 'skipped' => 0], $this->counts($result));
         $this->assertSame(['src/Kernel.php'], $result['files']);
@@ -761,5 +778,102 @@ class ScaffoldInstallerTest extends TestCase
         $this->assertFileDoesNotExist($this->projectDir . '/existingFiles/src/Kernel.php.old');
         $this->assertFileDoesNotExist($this->projectDir . '/.gitignore');
         $this->assertFileDoesNotExist($this->projectDir . '/.c975l-scaffold.json');
+    }
+
+    // A catalogue in a language the site does not offer would only have to be kept complete for nobody
+    #[DataProvider('offeredLocales')]
+    public function testInstallDeliversOnlyTheCataloguesOfTheLanguagesOffered(array $enabledLocales, string $defaultLocale, array $expected): void
+    {
+        $this->addScaffoldBundle('config-bundle', array_fill_keys(
+            array_map(static fn (string $locale): string => 'translations/validators.' . $locale . '.xlf', ['de', 'en', 'fr', 'no', 'pt']),
+            'catalogue'
+        ));
+
+        $result = $this->installer($enabledLocales, $defaultLocale)->install();
+
+        $this->assertSame($expected, $this->validatorsLocales());
+        $this->assertSame([], $result['unoffered']);
+    }
+
+    /** @return iterable<string, array{list<string>, string, list<string>}> */
+    public static function offeredLocales(): iterable
+    {
+        yield 'none declared' => [[], 'fr', ['fr']];
+        yield 'two declared' => [['fr', 'en'], 'fr', ['en', 'fr']];
+        yield 'regional ones read their parent' => [['pt_BR', 'nb'], 'pt_BR', ['no', 'pt']];
+        yield 'regional default, English not needed' => [[], 'fr_CA', ['fr']];
+        yield 'default not shipped, English standing in' => [[], 'ja', ['en']];
+    }
+
+    // The domain carries its own suffix, and a name without a language belongs to every site
+    public function testInstallReadsTheLanguageFromTheEndOfTheName(): void
+    {
+        $this->addScaffoldBundle('config-bundle', [
+            'translations/story+intl-icu.de.xlf' => 'german',
+            'translations/story+intl-icu.fr.xlf' => 'french',
+            'translations/README.md' => 'readme',
+            'translations/notes.draft.txt' => 'notes',
+        ]);
+
+        $result = $this->installer()->install();
+
+        $this->assertEqualsCanonicalizing(['translations/story+intl-icu.fr.xlf', 'translations/README.md', 'translations/notes.draft.txt'], $result['files']);
+    }
+
+    // What an earlier version delivered in every language is taken back, its manifest entry with it
+    public function testInstallTakesBackAnUntouchedCatalogueOfALanguageNotOffered(): void
+    {
+        $this->addScaffoldBundle('config-bundle', ['translations/validators.de.xlf' => 'newer']);
+        $this->addProjectFile('translations/validators.de.xlf', 'as-delivered');
+        $this->recordAsDelivered('translations/validators.de.xlf', 'as-delivered');
+
+        $dryRun = $this->installer()->install([], true);
+        $this->assertSame(['translations/validators.de.xlf'], $dryRun['unoffered']);
+        $this->assertFileExists($this->projectDir . '/translations/validators.de.xlf');
+
+        $result = $this->installer()->install();
+
+        $this->assertSame(['translations/validators.de.xlf'], $result['unoffered']);
+        $this->assertFileDoesNotExist($this->projectDir . '/translations/validators.de.xlf');
+        $this->assertSame([], $this->installer()->manifest());
+    }
+
+    // A translation under way before its language is declared: never delivered here, so not ours to delete, even identical to the scaffold
+    public function testInstallKeepsACatalogueTheManifestDoesNotKnow(): void
+    {
+        $this->addScaffoldBundle('config-bundle', ['translations/validators.de.xlf' => 'same']);
+        $this->addProjectFile('translations/validators.de.xlf', 'same');
+
+        $result = $this->installer()->install([], false, true);
+
+        $this->assertSame([], $result['unoffered']);
+        $this->assertSame([], $this->installer()->manifest());
+        $this->assertFileExists($this->projectDir . '/translations/validators.de.xlf');
+    }
+
+    // Completed by the site: left in place, neither reported nor overwritten, whatever the scaffold ships since
+    public function testInstallKeepsACustomizedCatalogueOfALanguageNotOffered(): void
+    {
+        $this->addScaffoldBundle('config-bundle', ['translations/validators.de.xlf' => 'newer']);
+        $this->addProjectFile('translations/validators.de.xlf', 'completed');
+        $this->recordAsDelivered('translations/validators.de.xlf', 'as-delivered');
+
+        $result = $this->installer()->install([], false, true);
+
+        $this->assertSame([[], [], []], [$result['unoffered'], $result['diverged'], $result['files']]);
+        $this->assertSame('completed', file_get_contents($this->projectDir . '/translations/validators.de.xlf'));
+    }
+
+    // Acknowledging goes through a dry delivery, which must forget nothing of what is still there
+    public function testAcknowledgeKeepsTheEntryOfACatalogueNotYetTakenBack(): void
+    {
+        $this->addScaffoldBundle('config-bundle', ['translations/validators.de.xlf' => 'same']);
+        $this->addProjectFile('translations/validators.de.xlf', 'same');
+        $this->recordAsDelivered('translations/validators.de.xlf', 'same');
+
+        $this->installer()->acknowledge();
+
+        $this->assertArrayHasKey('translations/validators.de.xlf', $this->installer()->manifest());
+        $this->assertFileExists($this->projectDir . '/translations/validators.de.xlf');
     }
 }

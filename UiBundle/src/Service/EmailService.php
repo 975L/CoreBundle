@@ -41,15 +41,18 @@ class EmailService
     ) {
     }
 
-    // Email and name from the request, else the "$configKey" and "$configKey-name" configs, name falling back to the email
+    // Email and name from the request, else the configs, whose name only fits the site's own address: a visitor's is named by itself
     private function resolveAddress(?string $email, ?string $name, string $configKey): ?Address
     {
-        $email ??= $this->configFallback($configKey);
+        $configured = $this->configFallback($configKey);
+        $email ??= $configured;
         if (null === $email) {
             return null;
         }
 
-        $name ??= $this->configFallback($configKey . '-name') ?? $email;
+        // The sender is always the site, whichever of its addresses it writes from
+        $isOwnAddress = 'email-from' === $configKey || $email === $configured;
+        $name ??= ($isOwnAddress ? $this->configFallback($configKey . '-name') : null) ?? $email;
 
         return new Address($email, $name);
     }

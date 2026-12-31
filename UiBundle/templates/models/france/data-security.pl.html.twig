@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Co możemy obiecać</h2>
+		<div>
+			Żadna witryna internetowa nie jest niezawodna i <strong>{{ legal_var('site-name') }}</strong> nie twierdzi, że jest inaczej. Ta strona opisuje środki stosowane w celu ochrony Twoich danych i ograniczenia skutków ewentualnego incydentu.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Połączenie z witryną</h2>
+		<div>
+			Wymiana danych między Twoją przeglądarką a witryną jest szyfrowana (https): to, co wpisujesz, nie krąży w sieci otwartym tekstem.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Dozwolone treści</h3>
+		<div>
+			Witryna wskazuje Twojej przeglądarce źródła, z których może ona wczytywać treści (Content Security Policy), co ogranicza skutki ewentualnego wprowadzenia do niej złośliwego kodu.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Hasła</h2>
+		<div>
+			Twoje hasło nigdy nie jest zapisywane otwartym tekstem: przechowywany jest tylko jego skrót i nie możemy go odczytać. Nowe hasło musi łączyć małe i wielkie litery, cyfry i znaki specjalne, a jeśli figuruje w znanym wycieku danych, jest odrzucane.
+		</div>
+		<div>
+			Wybierz hasło, którego nie używasz nigdzie indziej. Nigdy nie poprosimy Cię o nie, ani przez e-mail, ani przez telefon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Kopie zapasowe</h2>
+		<div>
+			Kopie zapasowe witryny są tworzone regularnie, aby można ją było przywrócić po incydencie. Nie są one publicznie dostępne.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Oddzielna kopia</h3>
+		<div>
+			Jedna z kopii jest przechowywana poza serwerem, na którym działa witryna.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Aktualizacje</h2>
+		<div>
+			Przed każdym wdrożeniem składniki oprogramowania witryny są porównywane z publiczną listą znanych luk. Zgłoszona luka jest usuwana przed wdrożeniem.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Niezależna kontrola</h2>
+		<div>
+			Konfigurację zabezpieczeń witryny ocenia Observatory firmy Mozilla, bezpłatna i niezależna usługa. Data ostatniej kontroli: {{ legal_var('observatory-date') }}. Uzyskana ocena: <strong>{{ legal_var('observatory-grade') }}</strong>, w skali od F do A+.
+		</div>
+		<div>
+			Raport jest publiczny: {{ legal_var('observatory-report') }}. Ocena ta dotyczy ustawień widocznych z zewnątrz, a nie całości zabezpieczeń witryny.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Zgłoszenie luki</h2>
+		<div>
+			Jeśli uważasz, że w witrynie jest luka w zabezpieczeniach, napisz do nas na adres <strong>{{ legal_var('site-security-email') }}</strong>, opisując swoje spostrzeżenia i podając adres danej strony. Prosimy nie ujawniać jej publicznie, zanim zdążymy ją usunąć, i nie przeglądać danych innych osób.
+		</div>
+	</section>
+</div>

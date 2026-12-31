@@ -33,7 +33,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserFormSeederTest extends TestCase
 {
-    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
+    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'];
 
     private function createSeeder(array &$persisted, array $existingForms = [], array $existingTemplates = [], string $defaultLocale = 'fr', bool $existingFormsHaveLinks = true, array $siteLocales = ['fr', 'en', 'es']): UserFormSeeder
     {

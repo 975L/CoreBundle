@@ -189,6 +189,9 @@ not just the new ones. It is unrelated to the interface translations (`messages.
 working through Symfony's translator whether or not the list exists. Translating *content* is
 UiBundle's — see `c975l-blocks`.
 
+`c975l:scaffold:install` delivers the catalogues of `scaffold/translations/` in these languages only, and takes
+back the untouched ones of any other: after declaring a language, re-run it to receive its files.
+
 **The back office keeps a language of its own.** `LocaleListener` reads the front's choice under
 `SESSION_KEY` (Symfony's `_locale`) and the back office's under `SESSION_KEY_MANAGEMENT`: one key for
 both had the whole back office change language behind an editor the moment they clicked a flag on the

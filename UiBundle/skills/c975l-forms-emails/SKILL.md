@@ -291,7 +291,8 @@ relative in the back office, and the layout is the one place they all pass throu
 
 The six address settings (`email-from`, `email-from-name`, `email-to`, `email-to-name`,
 `email-reply-to`, `email-reply-to-name`) live in ConfigBundle and resolve on their own; an explicit
-`to:` wins. `bcc` is a real blind copy, not to be confused with `copyToEmail`, which sends a **second**
+`to:` wins. A `to:` or `replyTo:` other than the configured address never takes the configured name: without
+a name of its own, it is named by the address. `bcc` is a real blind copy, not to be confused with `copyToEmail`, which sends a **second**
 message. `preface` is one plain sentence `EmailService` escapes and writes ahead of an `html` or `template`
 body, inside the layout when `wrapLayout` is on; a `text` body ignores it.
 

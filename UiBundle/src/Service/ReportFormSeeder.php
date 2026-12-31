@@ -63,6 +63,14 @@ class ReportFormSeeder
             self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Mikä on vialla?', null],
             self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Sähköpostiosoitteesi, vain jos haluat vastauksen', null, false],
         ],
+        'da' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Hvad er der galt?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Din e-mail, kun hvis du ønsker et svar', null, false],
+        ],
+        'pl' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Co jest nie tak?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Twój e-mail, tylko jeśli chcesz otrzymać odpowiedź', null, false],
+        ],
     ];
 
     public function __construct(

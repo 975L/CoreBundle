@@ -111,4 +111,41 @@ class OffsiteSynchronizerTest extends TestCase
 
         $this->assertNull($this->createSynchronizer('storagebox:example.com')->getConfigFile());
     }
+
+    // A killed rclone writes nothing, and an empty reason in the error mail explains nothing
+    #[DataProvider('provideRcloneFailures')]
+    public function testAFailureAlwaysCarriesAReason(string $script, string $expected): void
+    {
+        $rclone = $this->projectDir . '/rclone';
+        file_put_contents($rclone, "#!/bin/sh\n" . $script . "\n");
+        chmod($rclone, 0755);
+
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn('storagebox:example.com');
+        $bag = $this->createStub(ParameterBagInterface::class);
+        $bag->method('get')->willReturn($this->projectDir);
+
+        $synchronizer = new class ($configService, $bag, $rclone) extends OffsiteSynchronizer {
+            public function __construct(ConfigServiceInterface $configService, ParameterBagInterface $bag, private readonly string $rclone)
+            {
+                parent::__construct($configService, $bag);
+            }
+
+            protected function findRclone(): ?string
+            {
+                return $this->rclone;
+            }
+        };
+
+        $result = $synchronizer->sync($this->projectDir . '/var', 'files/var');
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame($expected, $result['error']);
+    }
+
+    public static function provideRcloneFailures(): iterable
+    {
+        yield 'silent' => ['exit 143', 'unknown error (exit code 143)'];
+        yield 'explained' => ['echo "disk full" >&2; exit 1', 'disk full'];
+    }
 }

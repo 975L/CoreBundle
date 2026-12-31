@@ -104,7 +104,8 @@ class OffsiteSynchronizer
 
         return [
             'ok' => $process->isSuccessful(),
-            'error' => $process->isSuccessful() ? null : trim($process->getErrorOutput()),
+            // A killed rclone writes nothing, its exit code (143 on a stopped worker) being all there is to report
+            'error' => $process->isSuccessful() ? null : (trim($process->getErrorOutput()) ?: 'unknown error (exit code ' . $process->getExitCode() . ')'),
             'output' => $process->getOutput(),
         ];
     }

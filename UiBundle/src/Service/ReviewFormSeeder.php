@@ -73,6 +73,16 @@ class ReviewFormSeeder
             self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Sähköpostiosoitteesi, jota ei koskaan näytetä: sitä käytetään vain sinulle vastaamiseen', null],
             self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Arvostelusi', null],
         ],
+        'da' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Dit navn', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Din e-mail, vises aldrig: den bruges kun til at svare dig', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Din anmeldelse', null],
+        ],
+        'pl' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Twoje imię i nazwisko', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Twój e-mail, nigdy niewyświetlany: służy wyłącznie do odpowiedzi', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Twoja opinia', null],
+        ],
     ];
 
     public function __construct(
