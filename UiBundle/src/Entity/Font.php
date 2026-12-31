@@ -14,7 +14,9 @@ use c975L\UiBundle\Contract\VichMediaNamableInterface;
 use c975L\UiBundle\Repository\FontRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\FileAbstraction\ReplacingFile;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 // An admin-uploaded font file turned into a @font-face rule by FontCssListener; its own Vich field, not a Media, being no image to resize
@@ -123,12 +125,12 @@ class Font implements VichMediaNamableInterface, \Stringable
         return $this->file;
     }
 
-    // A new file alone changes no mapped column, so Doctrine would skip the update and Vich never store it: clearing size, which Vich fills again on upload, makes the row dirty
+    // A new file alone changes no mapped column: size set to 0 makes the row dirty, the stored file Vich gives back after the upload keeps the size
     public function setFile(?File $file): self
     {
         $this->file = $file;
-        if (null !== $file) {
-            $this->size = null;
+        if ($file instanceof UploadedFile || $file instanceof ReplacingFile) {
+            $this->size = 0;
         }
 
         return $this;

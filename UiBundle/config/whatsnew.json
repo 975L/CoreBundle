@@ -28,9 +28,9 @@
                 "es": "Un agente de IA conectado a su sitio puede ahora subir, corregir, sustituir y eliminar sus fuentes, como usted en la pantalla Fuentes."
             },
             {
-                "en": "Fonts: a variable font can be saved again from its own screen, its weight was refused.",
-                "fr": "Polices : une police variable s'enregistre de nouveau depuis son écran, sa graisse était refusée.",
-                "es": "Fuentes: una fuente variable se vuelve a guardar desde su pantalla, su grosor se rechazaba."
+                "en": "Fonts: a variable font can be saved again from its own screen, its weight was refused, and a font file can be replaced as many times as needed.",
+                "fr": "Polices : une police variable s'enregistre de nouveau depuis son écran, sa graisse était refusée, et le fichier d'une police se remplace autant de fois que nécessaire.",
+                "es": "Fuentes: una fuente variable se vuelve a guardar desde su pantalla, su grosor se rechazaba, y el archivo de una fuente se puede sustituir tantas veces como haga falta."
             },
             {
                 "en": "Fonts: ordinary TTF files are now accepted when you add or replace a font, they were refused.",

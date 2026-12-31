@@ -13,17 +13,26 @@ namespace c975L\UiBundle\Tests\Entity;
 use c975L\UiBundle\Entity\Font;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Validator\Validation;
+use Vich\UploaderBundle\FileAbstraction\ReplacingFile;
 
 class FontTest extends TestCase
 {
-    public function testSetFileClearsTheSizeSoAReplacedFileMakesTheRowDirty(): void
+    // The size changes whatever it was, an empty one included, so that Doctrine updates the row and Vich stores the file
+    public function testSetFileWithAnUploadMakesTheRowDirty(): void
     {
-        $font = new Font()->setSize(1234);
+        $upload = new UploadedFile(__FILE__, 'item-1.woff2', null, null, true);
 
-        $font->setFile(new File(__FILE__));
+        $this->assertSame(0, new Font()->setSize(1234)->setFile($upload)->getSize());
+        $this->assertSame(0, new Font()->setFile($upload)->getSize());
+        $this->assertSame(0, new Font()->setFile(new ReplacingFile(__FILE__))->getSize());
+    }
 
-        $this->assertNull($font->getSize());
+    // The stored file Vich gives back after the upload leaves the size it has just written
+    public function testSetFileWithTheStoredFileKeepsTheSize(): void
+    {
+        $this->assertSame(1234, new Font()->setSize(1234)->setFile(new File(__FILE__))->getSize());
     }
 
     public function testSetFileWithNullKeepsTheSize(): void

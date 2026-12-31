@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.131.4
+
+Fonts: file replaced every time
+
+- Fonts: second replacement of a file no longer ignored, its size kept after the upload (31/12/2026)
+
 ## v1.131.3
 
 Fonts: ordinary TTF files accepted
