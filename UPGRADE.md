@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v1.131.1
+
+**Sign-in page and remembered sessions**: the scaffolded `templates/security/login.html.twig` shows its form to a session kept open by "Keep me signed in", the account page linking there to change the passkeys. An untouched copy is refreshed by `c975l:scaffold:install`. In a customized one, replace `{% if app.user %}` with `{% if is_granted('IS_AUTHENTICATED_FULLY') %}`, or that link leads to a page without a form.
+
 ## v1.129.14
 
 **Languages of the seeded e-mails**: a template is now declared in the languages the site offers (`framework.enabled_locales`) and its bundle ships, no longer always in French, English and Spanish. A default language a bundle does not ship gets the English wording. Rows already there stay. A site serving several languages names them all in `enabled_locales`. **Constructor**: `UserFormSeeder` also takes `CatalogueLocalesInterface`: nothing to do with autowiring.

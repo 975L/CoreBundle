@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Fingeravtrykk eller ansikt</target>
+                <target>Fingeravtrykk, ansikt eller tilgangsnøkkel</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Logge inn med fingeravtrykk eller ansikt?</target>
+                <target>Logge inn med fingeravtrykk, ansikt eller tilgangsnøkkel?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Logg inn på nytt for å gjøre endringer</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Fingeravtrykk eller ansikt</target>
+                <target>Fingeravtrykk, ansikt eller tilgangsnøkkel</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Ikke slått på for denne enheten ennå? Logg inn på en annen måte, og slå så på fingeravtrykk eller ansikt fra kontoen din.</target>
+                <target>Ikke slått på for denne enheten ennå? Logg inn på en annen måte, og slå så på fingeravtrykk, ansikt eller tilgangsnøkkel fra kontoen din.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Neste gang logger du inn på denne enheten med én bevegelse, uten å skrive noe. Fingeravtrykket og ansiktet ditt forlater aldri enheten.</target>
+                <target>Neste gang logger du inn på denne enheten med én bevegelse, uten å skrive noe. Fingeravtrykket og ansiktet ditt forlater aldri enheten. Passordbehandleren din kan også oppbevare tilgangsnøkkelen.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Logg inn med én bevegelse, uten passord, på enhetene som er slått på her.</target>
+                <target>Logg inn med én bevegelse, uten passord, på enhetene som er slått på her. Passordbehandleren din kan også oppbevare tilgangsnøkkelen.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

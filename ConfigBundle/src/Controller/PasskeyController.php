@@ -120,7 +120,7 @@ class PasskeyController extends AbstractController
         return $this->redirect($localizedUrl->path('config_account'), Response::HTTP_SEE_OTHER);
     }
 
-    // Offered once on a device after signing in with a password: "yes" goes through add(), "later" is posted here and not asked again on it
+    // Offered after signing in with a password: "yes" goes through add(), "later" is posted here and remembered until a passkey sign-in fails
     #[IsGranted('ROLE_USER')]
     #[Route('/passkey/offer', name: PasskeyOffer::ROUTE, methods: ['GET', 'POST'])]
     public function offer(Request $request, PasskeyOffer $offer): Response

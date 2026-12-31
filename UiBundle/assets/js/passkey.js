@@ -47,8 +47,13 @@ export default class extends Controller {
         }
 
         this.element.hidden = false;
+        this.tellForm("1");
+    }
+
+    // What the password form sends along, "missed" having the passkey offered again (PasskeyOffer)
+    tellForm(value) {
         document.querySelectorAll("[data-passkey-capable]").forEach((field) => {
-            field.value = "1";
+            field.value = value;
         });
     }
 
@@ -64,6 +69,9 @@ export default class extends Controller {
         } catch (error) {
             this.statusTarget.textContent = this.reason(error);
             this.buttonTarget.disabled = false;
+            if (!this.addingValue) {
+                this.tellForm("missed");
+            }
         }
     }
 

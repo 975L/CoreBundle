@@ -17,13 +17,16 @@ use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
-// Offers passkey (fingerprint or face) once per device right after a password login, the target page waiting in the session
+// Offers a passkey right after a password login, once per device unless a try just failed, the target page waiting in the session
 class PasskeyOffer
 {
     public const string ROUTE = 'config_passkey_offer';
 
     // Filled by the login form's script on a device able to do it: nothing is offered to the others
     public const string FIELD = '_passkey_capable';
+
+    // The field's value once a passkey sign-in failed on the page
+    public const string MISSED = 'missed';
 
     public const string COOKIE = 'c975l_passkey_offered';
 
@@ -37,13 +40,16 @@ class PasskeyOffer
     ) {
     }
 
-    // Whether it is worth asking: the device can, was not asked yet, and the account has no device at all
+    // Worth asking when a passkey sign-in just failed here, or on a device never asked for an account without any
     public function isDue(Request $request, UserInterface $user): bool
     {
-        return '1' === $request->request->get(self::FIELD)
-            && !$request->cookies->has(self::COOKIE)
-            && $this->passkeyManager->isEnabled()
-            && [] === $this->passkeyRepository->findByUser($user);
+        $answer = $request->request->get(self::FIELD);
+        if (!\in_array($answer, ['1', self::MISSED], true) || !$this->passkeyManager->isEnabled()) {
+            return false;
+        }
+
+        return self::MISSED === $answer
+            || (!$request->cookies->has(self::COOKIE) && [] === $this->passkeyRepository->findByUser($user));
     }
 
     // The page to go to once answered

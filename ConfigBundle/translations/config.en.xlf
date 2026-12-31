@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Fingerprint or face</target>
+                <target>Fingerprint, face or passkey</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Sign in with your fingerprint or face?</target>
+                <target>Sign in with your fingerprint, face or passkey?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Sign in again to make changes</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Fingerprint or face</target>
+                <target>Fingerprint, face or passkey</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Not turned on for this device yet? Sign in another way, then turn on the fingerprint or face from your account.</target>
+                <target>Not turned on for this device yet? Sign in another way, then turn on the fingerprint, face or passkey from your account.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Next time, you sign in with one touch on this device, typing nothing. Your fingerprint and your face never leave the device.</target>
+                <target>Next time, you sign in with one touch on this device, typing nothing. Your fingerprint and your face never leave the device. Your password manager can also keep the passkey.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Sign in with one touch, without a password, on the devices turned on here.</target>
+                <target>Sign in with one touch, without a password, on the devices turned on here. Your password manager can also keep the passkey.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

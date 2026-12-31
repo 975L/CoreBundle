@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Fingeravtryck eller ansikte</target>
+                <target>Fingeravtryck, ansikte eller lösennyckel</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Vill du logga in med fingeravtryck eller ansikte?</target>
+                <target>Vill du logga in med fingeravtryck, ansikte eller lösennyckel?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Logga in igen för att göra ändringar</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Fingeravtryck eller ansikte</target>
+                <target>Fingeravtryck, ansikte eller lösennyckel</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Är den här enheten inte aktiverad än? Logga in på ett annat sätt och aktivera sedan fingeravtryck eller ansikte från ditt konto.</target>
+                <target>Är den här enheten inte aktiverad än? Logga in på ett annat sätt och aktivera sedan fingeravtryck, ansikte eller lösennyckel från ditt konto.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Nästa gång loggar du in med en beröring på den här enheten, utan att skriva något. Ditt fingeravtryck och ditt ansikte lämnar aldrig enheten.</target>
+                <target>Nästa gång loggar du in med en beröring på den här enheten, utan att skriva något. Ditt fingeravtryck och ditt ansikte lämnar aldrig enheten. Din lösenordshanterare kan också spara lösennyckeln.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Logga in med en beröring, utan lösenord, på de enheter som är aktiverade här.</target>
+                <target>Logga in med en beröring, utan lösenord, på de enheter som är aktiverade här. Din lösenordshanterare kan också spara lösennyckeln.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

@@ -1,5 +1,14 @@
 # ChangeLog
 
+## v1.131.1
+
+Passkey offered again after a failed try
+
+- Passkey offered again after the password when signing in with it just failed, even if refused before or added on another device (31/12/2026)
+- Passkey button, offer page and account section named "Fingerprint, face or passkey", their help mentioning password managers (31/12/2026)
+- Passkeys of the account page: link to sign in again on a remembered session, instead of buttons that failed (31/12/2026)
+- Scaffolded sign-in page: form shown to a remembered session, a customized copy to update by hand (see UPGRADE) (31/12/2026)
+
 ## v1.131.0
 
 Danish and Polish

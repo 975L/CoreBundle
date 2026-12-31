@@ -58,10 +58,11 @@ class LoginBehaviourTest extends JsCase
     // The bytes come and go in base64url, the token with each call, and a refusal is said in the server's words, the button back
     public function testSigningInSendsTheDevicesAnswer(): void
     {
-        $state = $this->passkey('await tick(); root.querySelector("button").click(); await tick(); await tick(); ' . self::STATE . ' return { ...state, challenge: Array.from(window.__asked.challenge) };');
+        $state = $this->passkey('await tick(); const before = root.querySelector("[data-passkey-capable]").value; root.querySelector("button").click(); await tick(); await tick(); ' . self::STATE . ' return { ...state, before, challenge: Array.from(window.__asked.challenge) };');
 
         $this->assertFalse($state['hidden']);
-        $this->assertSame('1', $state['capable']);
+        $this->assertSame('1', $state['before']);
+        $this->assertSame('missed', $state['capable']);
         $this->assertSame([251, 255], $state['challenge']);
         $this->assertSame(['/options', '/send'], array_column($state['posts'], 'url'));
         $this->assertSame(['token', 'token'], array_column($state['posts'], 'token'));
@@ -79,6 +80,7 @@ class LoginBehaviourTest extends JsCase
             const fail = async (name) => { window.__device = async () => { throw new DOMException("", name); }; button.click(); await tick(); await tick(); return box.querySelector("p").textContent; };
             return { ...state, excluded, known: await fail("InvalidStateError"), closed: await fail("NotAllowedError"), broken: await fail("UnknownError") };', adding: true);
 
+        $this->assertSame('1', $state['capable']);
         $this->assertSame([1, 2], $state['excluded']);
         $this->assertSame(['clientDataJSON' => 'AQ', 'attestationObject' => 'Ag', 'transports' => ['internal']], $state['posts'][1]['body']['response']);
         $this->assertSame('known', $state['known']);
@@ -92,6 +94,7 @@ class LoginBehaviourTest extends JsCase
         $state = $this->passkey('await tick(); window.__device = async () => { throw new DOMException("", "NotAllowedError"); }; root.querySelector("button").click(); await tick(); await tick(); ' . self::STATE . ' return state;');
 
         $this->assertSame('unknown', $state['said']);
+        $this->assertSame('missed', $state['capable']);
         $this->assertFalse($state['disabled']);
     }
 

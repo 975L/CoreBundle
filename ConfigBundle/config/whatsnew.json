@@ -3,6 +3,11 @@
         "date": "2026-12-31",
         "description": [
             {
+                "en": "Members whose fingerprint or face sign-in fails are offered to turn it on right after typing their password. The button now also mentions the passkey, which a password manager can keep.",
+                "fr": "Un membre dont la connexion par empreinte ou visage échoue se voit proposer de l'activer juste après avoir saisi son mot de passe. Le bouton mentionne aussi la clé d'accès, qu'un gestionnaire de mots de passe peut garder.",
+                "es": "A un miembro cuya conexión con huella o rostro falla se le propone activarla justo después de escribir su contraseña. El botón menciona también la clave de acceso, que un gestor de contraseñas puede guardar."
+            },
+            {
                 "en": "The site and its back office can now be offered in Danish and Polish too, legal documents, forms and e-mails included. The spoken tutorials stay in English, French and Spanish.",
                 "fr": "Le site et son back-office peuvent désormais être proposés aussi en danois et en polonais, documents légaux, formulaires et e-mails compris. Les tutoriels parlés restent en français, anglais et espagnol.",
                 "es": "El sitio y su back office pueden ofrecerse ahora también en danés y en polaco, incluidos los documentos legales, los formularios y los correos. Los tutoriales hablados siguen en español, francés e inglés."

@@ -230,8 +230,10 @@ challenge is kept in the session for one answer and 5 minutes, and checks it thr
 verification required, `site-url`'s domain as RP id, the request's own origin only). `Security::login($user, 'form_login')`
 signs in, so no authenticator and nothing in `security.yaml`. The calls adding a device carry
 the `config_passkey` token in `X-CSRF-Token`; those signing in carry none, a token starting a session for every visitor of
-the sign-in page, and must be JSON. `PasskeyOfferSubscriber` (priority -80, `app_login` only, never towards `/app/connect` nor with a login code
-pending) sends a capable device without any key through `config_passkey_offer` once. `Passkey::$provider` remembers the
+the sign-in page, and must be JSON. `PasskeyOfferSubscriber` (priority -80, `app_login` and the invitation only, never towards `/app/connect` nor with a login code
+pending) sends a capable device without any key through `config_passkey_offer` once, and again when `_passkey_capable` says `missed`
+(a passkey sign-in just failed on the page), whatever the cookie and the account's other keys. On `/account`, a remembered
+session lists the devices only, a link to `app_login` replacing the buttons that need `IS_AUTHENTICATED_FULLY`; the site's `login.html.twig` tests that same attribute, not `app.user`, to show its form. `Passkey::$provider` remembers the
 OAuth provider of the session that added it, put back in `SESSION_OAUTH_LOGIN` at sign-in. `PasswordResetter` (unless
 `notify: false`) and `AppTokenSubscriber` delete an account's keys. `Security:Passkey` (`mode` `login` or `add`) is the
 button, driven by UiBundle's `ui-passkey` controller.

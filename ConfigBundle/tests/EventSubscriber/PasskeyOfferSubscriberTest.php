@@ -54,6 +54,15 @@ class PasskeyOfferSubscriberTest extends TestCase
         }
     }
 
+    // A passkey tried in vain is offered again, even refused before on this device or added on another one
+    public function testAFailedPasskeyIsOfferedAgain(): void
+    {
+        $event = $this->login(capable: PasskeyOffer::MISSED, cookies: [PasskeyOffer::COOKIE => '1']);
+        $this->subscriber(passkeys: [new Passkey()])->onLoginSuccess($event);
+
+        $this->assertSame('/passkey/offer', $event->getResponse()?->headers->get('Location'));
+    }
+
     /** @return iterable<string, array{0: array<string, mixed>, 1?: array<string, mixed>}> */
     public static function straightOn(): iterable
     {
@@ -64,6 +73,7 @@ class PasskeyOfferSubscriberTest extends TestCase
         yield 'an emailed code awaited' => [[], ['pending' => true]];
         yield 'a device already added' => [[], ['passkeys' => [new Passkey()]]];
         yield 'a site not offering it' => [[], ['enabled' => false]];
+        yield 'a site not offering it any more, a try failed' => [['capable' => PasskeyOffer::MISSED], ['enabled' => false]];
     }
 
     // Everybody else goes where they were going

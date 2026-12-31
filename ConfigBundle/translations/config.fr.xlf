@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Empreinte ou visage</target>
+                <target>Empreinte, visage ou clé d'accès</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Se connecter avec l'empreinte ou le visage ?</target>
+                <target>Se connecter avec l'empreinte, le visage ou la clé d'accès ?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Reconnectez-vous pour modifier</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Empreinte ou visage</target>
+                <target>Empreinte, visage ou clé d'accès</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Pas encore activé sur cet appareil ? Connectez-vous autrement, puis activez l'empreinte ou le visage depuis votre compte.</target>
+                <target>Pas encore activé sur cet appareil ? Connectez-vous autrement, puis activez l'empreinte, le visage ou la clé d'accès depuis votre compte.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>La prochaine fois, vous vous connectez d'un geste sur cet appareil, sans rien retaper. Votre empreinte et votre visage ne quittent jamais l'appareil.</target>
+                <target>La prochaine fois, vous vous connectez d'un geste sur cet appareil, sans rien retaper. Votre empreinte et votre visage ne quittent jamais l'appareil. Votre gestionnaire de mots de passe peut aussi garder la clé d'accès.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Connectez-vous d'un geste, sans mot de passe, sur les appareils activés ici.</target>
+                <target>Connectez-vous d'un geste, sans mot de passe, sur les appareils activés ici. Votre gestionnaire de mots de passe peut aussi garder la clé d'accès.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Impressão digital ou rosto</target>
+                <target>Impressão digital, rosto ou chave de acesso</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Iniciar sessão com a impressão digital ou o rosto?</target>
+                <target>Iniciar sessão com a impressão digital, o rosto ou a chave de acesso?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Inicie sessão novamente para alterar</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Impressão digital ou rosto</target>
+                <target>Impressão digital, rosto ou chave de acesso</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Ainda não está ativado neste dispositivo? Inicie sessão de outra forma e ative depois a impressão digital ou o rosto na sua conta.</target>
+                <target>Ainda não está ativado neste dispositivo? Inicie sessão de outra forma e ative depois a impressão digital, o rosto ou a chave de acesso na sua conta.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Da próxima vez, inicia sessão com um gesto neste dispositivo, sem voltar a escrever nada. A sua impressão digital e o seu rosto nunca saem do dispositivo.</target>
+                <target>Da próxima vez, inicia sessão com um gesto neste dispositivo, sem voltar a escrever nada. A sua impressão digital e o seu rosto nunca saem do dispositivo. O seu gestor de palavras-passe também pode guardar a chave de acesso.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Inicie sessão com um gesto, sem palavra-passe, nos dispositivos ativados aqui.</target>
+                <target>Inicie sessão com um gesto, sem palavra-passe, nos dispositivos ativados aqui. O seu gestor de palavras-passe também pode guardar a chave de acesso.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

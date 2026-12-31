@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Odcisk palca lub twarz</target>
+                <target>Odcisk palca, twarz lub klucz dostępu</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Logować się odciskiem palca lub twarzą?</target>
+                <target>Logować się odciskiem palca, twarzą lub kluczem dostępu?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Zaloguj się ponownie, aby wprowadzić zmiany</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Odcisk palca lub twarz</target>
+                <target>Odcisk palca, twarz lub klucz dostępu</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>To urządzenie nie jest jeszcze włączone? Zaloguj się w inny sposób, a potem włącz odcisk palca lub twarz na swoim koncie.</target>
+                <target>To urządzenie nie jest jeszcze włączone? Zaloguj się w inny sposób, a potem włącz odcisk palca, twarz lub klucz dostępu na swoim koncie.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Następnym razem zalogujesz się na tym urządzeniu jednym gestem, bez wpisywania czegokolwiek. Odcisk palca i obraz twarzy nigdy nie opuszczają urządzenia.</target>
+                <target>Następnym razem zalogujesz się na tym urządzeniu jednym gestem, bez wpisywania czegokolwiek. Odcisk palca i obraz twarzy nigdy nie opuszczają urządzenia. Klucz dostępu może też przechowywać Twój menedżer haseł.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Loguj się jednym gestem, bez hasła, na włączonych tutaj urządzeniach.</target>
+                <target>Loguj się jednym gestem, bez hasła, na włączonych tutaj urządzeniach. Klucz dostępu może też przechowywać Twój menedżer haseł.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

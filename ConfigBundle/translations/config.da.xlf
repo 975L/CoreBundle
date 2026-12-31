@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Fingeraftryk eller ansigt</target>
+                <target>Fingeraftryk, ansigt eller adgangsnøgle</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Vil du logge ind med fingeraftryk eller ansigt?</target>
+                <target>Vil du logge ind med fingeraftryk, ansigt eller adgangsnøgle?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Log ind igen for at foretage ændringer</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Fingeraftryk eller ansigt</target>
+                <target>Fingeraftryk, ansigt eller adgangsnøgle</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Ikke slået til på denne enhed endnu? Log ind på en anden måde, og slå så fingeraftryk eller ansigt til på din konto.</target>
+                <target>Ikke slået til på denne enhed endnu? Log ind på en anden måde, og slå så fingeraftryk, ansigt eller adgangsnøgle til på din konto.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Næste gang logger du ind med én bevægelse på denne enhed uden at skrive noget. Dit fingeraftryk og dit ansigt forlader aldrig enheden.</target>
+                <target>Næste gang logger du ind med én bevægelse på denne enhed uden at skrive noget. Dit fingeraftryk og dit ansigt forlader aldrig enheden. Din adgangskodeadministrator kan også gemme adgangsnøglen.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Log ind med én bevægelse, uden adgangskode, på de enheder, der er slået til her.</target>
+                <target>Log ind med én bevægelse, uden adgangskode, på de enheder, der er slået til her. Din adgangskodeadministrator kan også gemme adgangsnøglen.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

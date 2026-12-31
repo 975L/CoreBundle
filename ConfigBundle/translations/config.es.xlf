@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Huella o rostro</target>
+                <target>Huella, rostro o clave de acceso</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>¿Conectarse con la huella o el rostro?</target>
+                <target>¿Conectarse con la huella, el rostro o la clave de acceso?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Vuelva a iniciar sesión para modificar</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Huella o rostro</target>
+                <target>Huella, rostro o clave de acceso</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>¿Aún no está activado en este dispositivo? Inicie sesión de otra forma y active la huella o el rostro desde su cuenta.</target>
+                <target>¿Aún no está activado en este dispositivo? Inicie sesión de otra forma y active la huella, el rostro o la clave de acceso desde su cuenta.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>La próxima vez se conecta con un gesto en este dispositivo, sin escribir nada. Su huella y su rostro nunca salen del dispositivo.</target>
+                <target>La próxima vez se conecta con un gesto en este dispositivo, sin escribir nada. Su huella y su rostro nunca salen del dispositivo. Su gestor de contraseñas también puede guardar la clave de acceso.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Conéctese con un gesto, sin contraseña, en los dispositivos activados aquí.</target>
+                <target>Conéctese con un gesto, sin contraseña, en los dispositivos activados aquí. Su gestor de contraseñas también puede guardar la clave de acceso.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

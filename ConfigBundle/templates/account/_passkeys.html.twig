@@ -1,5 +1,7 @@
 {# The devices opening the account with a fingerprint or a face, a section given its "title" and "anchor_id" by AccountController (see PasskeyAccountProvider) #}
 {% trans_default_domain 'config' %}
+{# A remembered session reads the devices, PasskeyController refusing it any change #}
+{% set can_change = is_granted('IS_AUTHENTICATED_FULLY') %}
 <section class="block-section account-passkeys" id="{{ anchor_id }}">
     <div class="section-wrap">
         {{ include('@c975LUi/components/Section/_head.html.twig') }}
@@ -13,14 +15,20 @@
                             {{ 'text.passkey_dates'|trans({'%creation%': passkey.creation|format_datetime('medium', 'none')}) }}
                             {% if passkey.lastUse %}{{ 'text.passkey_last_use'|trans({'%date%': passkey.lastUse|format_datetime('medium', 'none')}) }}{% endif %}
                         </span>
-                        <form method="post" action="{{ path('config_passkey_delete', {id: passkey.id}) }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('config_passkey') }}">
-                            <button class="btn btn-small btn-danger" type="submit">{{ 'label.passkey_delete'|trans }}</button>
-                        </form>
+                        {% if can_change %}
+                            <form method="post" action="{{ path('config_passkey_delete', {id: passkey.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('config_passkey') }}">
+                                <button class="btn btn-small btn-danger" type="submit">{{ 'label.passkey_delete'|trans }}</button>
+                            </form>
+                        {% endif %}
                     </li>
                 {% endfor %}
             </ul>
         {% endif %}
-        <twig:c975LConfig:Security:Passkey mode="add"/>
+        {% if can_change %}
+            <twig:c975LConfig:Security:Passkey mode="add"/>
+        {% else %}
+            <p class="text-center"><a class="btn btn-secondary" href="{{ path('app_login', {_target_path: app.request.requestUri}) }}">{{ 'label.passkey_sign_in_again'|trans }}</a></p>
+        {% endif %}
     </div>
 </section>

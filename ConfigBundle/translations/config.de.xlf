@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Fingerabdruck oder Gesicht</target>
+                <target>Fingerabdruck, Gesicht oder Passkey</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Mit Fingerabdruck oder Gesicht anmelden?</target>
+                <target>Mit Fingerabdruck, Gesicht oder Passkey anmelden?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Zum Ändern erneut anmelden</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Fingerabdruck oder Gesicht</target>
+                <target>Fingerabdruck, Gesicht oder Passkey</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Auf diesem Gerät noch nicht aktiviert? Melden Sie sich auf andere Weise an und aktivieren Sie dann Fingerabdruck oder Gesicht in Ihrem Konto.</target>
+                <target>Auf diesem Gerät noch nicht aktiviert? Melden Sie sich auf andere Weise an und aktivieren Sie dann Fingerabdruck, Gesicht oder Passkey in Ihrem Konto.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>Beim nächsten Mal melden Sie sich auf diesem Gerät mit einer Geste an, ohne etwas einzutippen. Ihr Fingerabdruck und Ihr Gesicht verlassen das Gerät nie.</target>
+                <target>Beim nächsten Mal melden Sie sich auf diesem Gerät mit einer Geste an, ohne etwas einzutippen. Ihr Fingerabdruck und Ihr Gesicht verlassen das Gerät nie. Ihr Passwortmanager kann den Passkey ebenfalls speichern.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Melden Sie sich auf den hier aktivierten Geräten mit einer Geste an, ohne Passwort.</target>
+                <target>Melden Sie sich auf den hier aktivierten Geräten mit einer Geste an, ohne Passwort. Ihr Passwortmanager kann den Passkey ebenfalls speichern.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

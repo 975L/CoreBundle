@@ -3228,15 +3228,19 @@
             </trans-unit>
             <trans-unit id="bxP_YXQ">
                 <source>label.passkey_login</source>
-                <target>Vingerafdruk of gezicht</target>
+                <target>Vingerafdruk, gezicht of toegangssleutel</target>
             </trans-unit>
             <trans-unit id="jlf4AD5">
                 <source>label.passkey_offer</source>
-                <target>Inloggen met vingerafdruk of gezicht?</target>
+                <target>Inloggen met vingerafdruk, gezicht of toegangssleutel?</target>
+            </trans-unit>
+            <trans-unit id="PZwJUee">
+                <source>label.passkey_sign_in_again</source>
+                <target>Log opnieuw in om te wijzigen</target>
             </trans-unit>
             <trans-unit id="z6K2hUH">
                 <source>label.passkeys</source>
-                <target>Vingerafdruk of gezicht</target>
+                <target>Vingerafdruk, gezicht of toegangssleutel</target>
             </trans-unit>
             <trans-unit id="yaiKGee">
                 <source>label.password</source>
@@ -3804,11 +3808,11 @@
             </trans-unit>
             <trans-unit id="4Qsj5j8">
                 <source>text.passkey_not_added</source>
-                <target>Nog niet ingeschakeld op dit apparaat? Log op een andere manier in en schakel de vingerafdruk of het gezicht daarna in vanuit uw account.</target>
+                <target>Nog niet ingeschakeld op dit apparaat? Log op een andere manier in en schakel de vingerafdruk, het gezicht of de toegangssleutel daarna in vanuit uw account.</target>
             </trans-unit>
             <trans-unit id="TtP_Cyp">
                 <source>text.passkey_offer</source>
-                <target>De volgende keer logt u op dit apparaat met één beweging in, zonder iets te typen. Uw vingerafdruk en uw gezicht verlaten het apparaat nooit.</target>
+                <target>De volgende keer logt u op dit apparaat met één beweging in, zonder iets te typen. Uw vingerafdruk en uw gezicht verlaten het apparaat nooit. Uw wachtwoordbeheerder kan de toegangssleutel ook bewaren.</target>
             </trans-unit>
             <trans-unit id="m7.ZWnm">
                 <source>text.passkey_removed</source>
@@ -3820,7 +3824,7 @@
             </trans-unit>
             <trans-unit id="dNB_GyG">
                 <source>text.passkeys</source>
-                <target>Log met één beweging in, zonder wachtwoord, op de apparaten die hier zijn ingeschakeld.</target>
+                <target>Log met één beweging in, zonder wachtwoord, op de apparaten die hier zijn ingeschakeld. Uw wachtwoordbeheerder kan de toegangssleutel ook bewaren.</target>
             </trans-unit>
             <trans-unit id="hAwsDaz">
                 <source>text.password_oauth</source>

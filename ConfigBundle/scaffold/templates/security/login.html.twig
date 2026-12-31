@@ -6,7 +6,8 @@
 {% set robots = 'noindex, follow' %}
 
 {% block content %}
-    {% if app.user %}
+    {# A remembered session gets the form, the pages asking for a full sign-in sending it here #}
+    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
         <div class="alert alert-info text text-center">
             {{ 'text.logged_in_as'|trans({'%user%': app.user.userIdentifier}, 'config') }} <a href="{{ logout_path() }}" rel="nofollow">{{ 'label.signout'|trans({}, 'config') }}</a>
         </div>
