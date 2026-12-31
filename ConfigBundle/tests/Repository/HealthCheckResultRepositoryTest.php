@@ -56,6 +56,31 @@ class HealthCheckResultRepositoryTest extends TestCase
         $this->assertCount(3, $entityManager->getUnitOfWork()->getIdentityMap()[HealthCheckResult::class]);
     }
 
+    // The whole site, run on a real SQLite database: the latest row of each (url, kind), sorted, read in one query whatever their number
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindLatestPerUrlAndKindReadsTheLatestRowsInOneQuery(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $older = $this->row('/a', 'urls-site', '2026-08-01');
+        $otherPage = $this->row('/b', 'urls-site', '2026-08-26');
+        $latest = $this->row('/a', 'urls-site', '2026-08-25');
+        $headers = $this->row('/a', 'security-headers', '2026-08-24');
+        foreach ([$older, $otherPage, $latest, $headers] as $row) {
+            $entityManager->persist($row);
+        }
+        $entityManager->flush();
+
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = $this->getMockBuilder(HealthCheckResultRepository::class)
+            ->setConstructorArgs([$registry, $this->cache()])
+            ->onlyMethods(['findLatestIdPerUrlAndKind'])
+            ->getMock();
+        $repository->expects($this->never())->method('findLatestIdPerUrlAndKind');
+
+        $this->assertSame([$headers, $latest, $otherPage], $repository->findLatestPerUrlAndKind());
+    }
+
     // The dashboard alert's aggregate, run on a real SQLite database: the latest row of each (url, kind) counted per status, acknowledged rows and older runs left out
     #[RequiresPhpExtension('pdo_sqlite')]
     public function testCountLatestUnacknowledgedPerStatusCountsTheLatestRowsOnly(): void

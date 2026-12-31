@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.131.6
+
+Health check: latest results read in one query
+
+- Health check: latest result of each url and kind read by a subquery, not by a list of ids growing with the site (31/12/2026)
+
 ## v1.131.5
 
 Health check: memory no longer exhausted on a large site
