@@ -45,6 +45,12 @@ class FontToolsTest extends TestCase
         $this->assertNotNull($this->persisted[0]->getFile());
         $this->assertFileDoesNotExist($this->persisted[0]->getFile()->getPathname());
 
+        // A plain ttf, recognized as font/sfnt, then one whose bytes pass for a SIMH tape, its first four found again at offset 260
+        $ttf = "\x00\x01\x00\x00\x00\x0b\x00\x80\x00\x03\x00\x30GDEF" . str_repeat("\0", 244);
+        foreach ([$ttf . str_repeat("\0", 20), $ttf . "\x00\x01\x00\x00" . str_repeat("\0", 16)] as $bytes) {
+            $this->assertSame(700, $this->tools()->add(base64_encode($bytes), 'Catalog-Bold.ttf')['weight']);
+        }
+
         $given = $this->tools()->add($this->woff2(), 'item-1.woff2', ' Catalog ', Font::WEIGHT_VARIABLE, 'normal');
         $this->assertSame(['Catalog', true], [$given['name'], $given['variable']]);
     }
@@ -99,7 +105,7 @@ class FontToolsTest extends TestCase
     {
         $tools = $this->tools($this->font(), false);
 
-        foreach ([static fn (): array => $tools->list(), fn (): array => $tools->add($this->woff2(), 'item-1.woff2'), static fn (): array => $tools->edit(1, 'item-2'), static fn (): array => $tools->delete(1)] as $call) {
+        foreach ([$tools->list(...), fn (): array => $tools->add($this->woff2(), 'item-1.woff2'), static fn (): array => $tools->edit(1, 'item-2'), static fn (): array => $tools->delete(1)] as $call) {
             $this->assertStringContainsString('may not', $this->refusal($call));
         }
         $this->assertSame(0, $this->flushes);

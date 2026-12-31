@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.131.3
+
+Fonts: ordinary TTF files accepted
+
+- Fonts: `.ttf` read as `font/sfnt` or as a SIMH tape accepted on the font screen and by `ui_font_add` and `ui_font_edit` (31/12/2026)
+
 ## v1.131.2
 
 Legal pages: French version named as the reference

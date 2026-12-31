@@ -38,6 +38,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Component\Validator\Constraints\File;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class FontCrudControllerTest extends TestCase
@@ -207,6 +208,23 @@ class FontCrudControllerTest extends TestCase
         rmdir($projectDir . '/public/uploads');
         rmdir($projectDir . '/public');
         rmdir($projectDir);
+    }
+
+    // --- configureFields ---------------------------------------------------------------------------------
+
+    // The upload field takes the types Font declares, a plain ttf being refused by the bare list of extensions
+    public function testFileFieldTakesTheTypesOfAFont(): void
+    {
+        $constraints = [];
+        foreach ($this->createController()->configureFields(Crud::PAGE_NEW) as $field) {
+            if ('file' === $field->getAsDto()->getProperty()) {
+                $constraints = $field->getAsDto()->getFormTypeOption('constraints');
+            }
+        }
+
+        $this->assertCount(1, $constraints);
+        $this->assertInstanceOf(File::class, $constraints[0]);
+        $this->assertSame(Font::FILE_TYPES, $constraints[0]->extensions);
     }
 
     // --- configureActions --------------------------------------------------------------------------------

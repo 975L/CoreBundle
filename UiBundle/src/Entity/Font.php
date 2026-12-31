@@ -29,6 +29,9 @@ class Font implements VichMediaNamableInterface, \Stringable
     // The font files a row may hold, whether uploaded one by one, in bulk or by an import
     public const array FILE_EXTENSIONS = ['ttf', 'woff', 'woff2'];
 
+    // The same for a File constraint: libmagic reads a ttf as "font/sfnt", some as a SIMH tape, neither tied by Symfony to that extension
+    public const array FILE_TYPES = ['ttf' => ['font/sfnt', 'font/ttf', 'application/x-font-ttf', 'application/x-font-truetype', 'application/SIMH-tape-data'], 'woff', 'woff2'];
+
     // Largest file one upload takes, on the screen as from an agent
     public const string MAX_FILE_SIZE = '5M';
 

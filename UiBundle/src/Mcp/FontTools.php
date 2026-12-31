@@ -151,7 +151,7 @@ class FontTools
     // The file held to the type and the size of the screen's own field
     private function received(string $file, string $filename): UploadedFile
     {
-        return $this->fileReceiver->decode($file, $filename, [new FileConstraint(maxSize: Font::MAX_FILE_SIZE, extensions: Font::FILE_EXTENSIONS)]);
+        return $this->fileReceiver->decode($file, $filename, [new FileConstraint(maxSize: Font::MAX_FILE_SIZE, extensions: Font::FILE_TYPES)]);
     }
 
     // A font as the tools give it

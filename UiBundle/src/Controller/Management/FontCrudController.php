@@ -39,8 +39,6 @@ use function Symfony\Component\Translation\t;
 // Lets an admin upload their own font files, no deploy needed; FontCssListener compiles every row into one stylesheet
 class FontCrudController extends AbstractCrudController
 {
-    private const array ALLOWED_EXTENSIONS = Font::FILE_EXTENSIONS;
-
     private const array STYLE_CHOICES = [
         'label.font_style_normal' => 'normal',
         'label.font_style_italic' => 'italic',
@@ -188,7 +186,7 @@ class FontCrudController extends AbstractCrudController
                     'constraints' => [
                         new File(
                             maxSize: Font::MAX_FILE_SIZE,
-                            extensions: self::ALLOWED_EXTENSIONS,
+                            extensions: Font::FILE_TYPES,
                             extensionsMessage: $this->translator->trans('label.font_file_invalid_extension', [], 'ui'),
                         ),
                     ],
