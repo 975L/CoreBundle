@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="UhNkXBh">
+                <source>text.agree_terms</source>
+                <target>Sinun on hyväksyttävä ehtomme.</target>
+            </trans-unit>
+            <trans-unit id="8bvxYic">
+                <source>text.email_not_valid</source>
+                <target>Anna kelvollinen sähköpostiosoite</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Anna sähköpostiosoitteesi</target>
+            </trans-unit>
+            <trans-unit id="yP67Xj6">
+                <source>text.email_taken</source>
+                <target>Tällä sähköpostiosoitteella on jo tili</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Salasanojen on oltava samat.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Anna salasana</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

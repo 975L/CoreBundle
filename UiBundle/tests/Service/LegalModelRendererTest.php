@@ -60,7 +60,7 @@ class LegalModelRendererTest extends TestCase
     // A locale the bundle has no template for falls back on the authoring one rather than throwing
     public function testUnknownLocaleFallsBackOnTheAuthoringLocale(): void
     {
-        $this->assertStringContainsString('<h2>One</h2>', $this->renderer()->render(self::MODEL, null, [], 'de'));
+        $this->assertStringContainsString('<h2>One</h2>', $this->renderer()->render(self::MODEL, null, [], 'ja'));
     }
 
     public function testHiddenSectionDisappearsAndTheRestSurvives(): void

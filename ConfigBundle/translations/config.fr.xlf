@@ -1540,7 +1540,7 @@
             </trans-unit>
             <trans-unit id="AcObL2B">
                 <source>label.gone_help</source>
-                <target>Coché = l'url est déclarée définitivement supprimée (410 Gone), sans redirection : « Url d'origine » peut se terminer par * pour couvrir tout un dossier (ex. /apidoc/*), et « Url de destination » reste vide</target>
+                <target>Coché = l'url est déclarée définitivement supprimée (410 Gone), sans redirection : « Chemin source » peut se terminer par * pour couvrir tout un dossier (ex. /apidoc/*), et « URL de destination » reste vide</target>
             </trans-unit>
             <trans-unit id="gEHa5iE">
                 <source>label.group</source>

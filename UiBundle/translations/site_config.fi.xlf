@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="fi" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>go.cam-kumppanitilin salausavain (”Cipher key”)</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>go.cam-kumppanitilin allekirjoitusavain (”Hmac key”), joka takaa, että tulos tulee varmasti palvelusta go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>go.cam-kumppanitilin tunniste (kumppanialueen sivu ”Standard implementation”). Yhdessä kahden avaimen kanssa se sulkee iän tarkistuksen taakse kaiken sisällön, jonka ikärajaksi on ilmoitettu vähintään 18 vuotta</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Työkalu, joka tarkistaa kävijöiden iän (go.cam tulee mukana). Jos kenttä on tyhjä, mitään sisältöä ei suljeta. Työkalun tunnukset annetaan kohdissa, joissa on sen nimi</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>Koontinäytön kysymyksiin vastaavan tekoälypalvelun URL. Tyhjä = pois käytöstä (palvelua ei tule oletuksena mukana).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Ota se käyttöön valitsemalla se ja antamalla päätepiste ja pääsytunniste</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer-tunniste, joka lähetetään koontinäytön tekoälyavustajan päätepisteeseen</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>Tämän sivuston sisällöstä vastaavan avustajan LLM-API-avain, jonka käyttö laskutetaan avaimen haltijalta</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>API-rajapinnan perusosoite, pakollinen: Anthropicille messages-päätepisteen koko URL, OpenAI-yhteensopivalle rajapinnalle (OpenAI, Euria) tuotteen perusosoite</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Haun merkissä näkyvä nimi, jota seuraa maininta (IA). Jos kenttä on tyhjä, avustajan nimi on Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Sivustohaun malli, pakollinen: jos kenttä on tyhjä, toiminto pysyy pois päältä</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Sivustohaun tekoälypalvelun tarjoaja: anthropic, openai tai euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Montako päivää kysymys säilyy viimeisen esityskerran jälkeen ennen poistoa (oletus 90): kävijä on voinut kirjoittaa siihen henkilötiedon</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>Valitun palveluntarjoajan API-avain, jonka käyttö laskutetaan avaimen haltijalta</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>API-rajapinnan perusosoite, pakollinen palveluntarjoajasta riippumatta: Anthropicille messages-päätepisteen koko URL, OpenAI-yhteensopivalle rajapinnalle (OpenAI, Euria) tuotteen perusosoite</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Avustajan Donovan (Writer) LLM-malli, pakollinen palveluntarjoajasta riippumatta: varamallia ei ole, joten tyhjä kenttä pitää toiminnon pois päältä</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Avustajan Donovan (Writer) tekoälypalvelun tarjoaja: anthropic, openai tai euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Tarkista avustajalle Donovan (Writer) määritetty palveluntarjoaja ja API-avain</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Ota uudelleenmuotoilu käyttöön antamalla avustajan Donovan (Writer) palveluntarjoaja ja API-avain</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Viimeisin kutsu palveluntarjoajalle epäonnistui (avain peruttu, saldo lopussa, häiriö): kävijät näkevät tekstin ”haku ei ole käytettävissä”</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Sivuston tunniste Matomossa (kokonaisluku)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>Matomo-asennuksen URL, esim. https://matomo.example.com. Yhdessä tunnisteen kanssa se ottaa Matomon käyttöön evästepalkin ulkopuolella – vain CNIL:n suostumusvapautuksen ehdot täyttävään käyttöön (IP anonymisoitu, ei tietojen yhdistelyä, eväste ≤13 kuukautta, DNT huomioitu)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Työkalu, joka mittaa sivuston kävijämääriä (Matomo tulee mukana). Jos kenttä on tyhjä, mitään ei mitata. Työkalun asetukset annetaan kohdissa, joissa on sen nimi</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Julkisten lomakkeiden robottisuojaus (Google reCAPTCHA tulee mukana). Jos kenttä on tyhjä, lomakkeissa on edelleen houkutuskenttä ja viive. Työkalun avaimet annetaan kohdissa, joissa on sen nimi</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Pisteraja (0–1), jonka alittavaa lähetystä ReCaptcha v3 pitää epäilyttävänä</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>ReCaptcha v3:n salainen avain</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>ReCaptcha v3:n sivustoavain</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Kun tämä on käytössä, ROLE_SUPER_ADMIN näkee esikatselun eikä sähköpostia lähetetä oikeasti</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Sähköpostin verkkotunnukset, jotka julkiset lomakkeet hylkäävät yhteisön luettelon lisäksi, JSON-taulukkona. Verkkotunnus hylkää myös aliverkkotunnuksensa: ”my.id” hylkää osoitteen ”example.my.id”.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Yhteisön luettelo kertakäyttöisistä sähköpostin verkkotunnuksista: se ladataan joka yö, ja julkiset lomakkeet hylkäävät ne. Kirjoita ”none”, jos haluat käyttää vain omaa luetteloasi: silloin mitään ei ladata. Jos kenttä on tyhjä, siihen kirjoitetaan oletuslähde, kun määritykset seuraavan kerran ladataan.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Ota käyttöön cookie consent -evästesuostumus</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Lyhin aika sekunteina julkisen lomakkeen näyttämisestä sen lähettämiseen: tätä nopeampi lähettäjä tulkitaan botiksi</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Taustaväri. Tyhjä = oletusväri</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Pääväri (painikkeet, otsikot, linkit, ylläpito). Tyhjä = oletusväri</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Pääväri tummassa tilassa. Tyhjä = käytetään pääväriä</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Sivuston toissijainen väri. Tyhjä = oletusväri</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Toissijainen väri tummassa tilassa. Tyhjä = käytetään toissijaista väriä</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Tekstin väri. Tyhjä = oletusväri</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Valinnainen fontti merkeille, tunnisteille ja iskulauseille. Tyhjä = oletusfontti</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Leipätekstin fontti. Tyhjä = oletusfontti</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Otsikoiden fontti (h1-h6). Tyhjä = oletusfontti</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Näyttötila, jota käytetään koko sivustolla kaikille kävijöille</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Ulkoisten palvelujen (Pinterest, Meta, Bing…) pyytämät omistajuustunnisteet muodossa nimi=arvo, useat pilkulla erotettuina, esimerkiksi p:domain_verify=abc123. Jokainen julkaistaan meta-tunnisteena kaikilla sivuilla. Google kannattaa vahvistaa DNS-tietueella, joka kattaa koko verkkotunnuksen</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Näyttää linkin ”Ilmoita ongelmasta” niiden sivujen, kirjojen ja videoiden vaiheiden alla, jotka ongelmailmoitusten asetukset jättävät avoimiksi. Jokainen ilmoitus lähetetään sähköpostitse ja säilytetään vuoden. Jätä arvoksi false, jos et halua ilmoituksia.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Antaa kävijöiden kirjoittaa arvosteluja ja näyttää julkaistut arvostelut. Moderointivalikko on käytettävissä joka tapauksessa. Jätä arvoksi false, kunnes arvosteluja odotetaan.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Luetaan vain, jos yllä oleva palveluntarjoaja on Google. Selainavain julkaistaan väistämättä sivulla, jonka kävijä lataa: sitä suojaa Google Cloud -konsolissa asetettu HTTP referrer -rajoitus, ei tämä kenttä, joka piilottaa sen täällä.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Palvelu, joka näyttää ”Kartta”-lohkolla lisätyt kartat. ”leaflet” (OpenStreetMap) ja ”openfreemap” (OpenFreeMap, terävämpi kaikilla zoomaustasoilla) eivät vaadi avainta eivätkä tiliä eivätkä tallenna evästeitä. Google vaatii API-avaimen, laskutustilin, kävijän suostumuksen ennen kartan näyttämistä ja Content-Security-Policyn, jossa sen palvelimet nimetään: muuten kartan tilalla on vain paikkaluettelo ilman mitään selitystä.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Mikä piirtää asiakirjat, jotka sivusto antaa PDF-muodossa. ”Automaattinen” käyttää WeasyPrintiä siellä, missä se on asennettu palvelimelle – jälki on silloin selvästi parempi – ja muuten bundlen mukana tulevaa moottoria, joka toimii kaikkialla. Valitse tietty moottori, jos kaikkien ympäristöjesi on tuotettava täsmälleen sama asiakirja.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Jätä tyhjäksi, jos komento ”weasyprint” löytyy sellaisenaan. Jaetussa tai hallinnoidussa palvelintilassa se on usein asennettu erilliseen Python-ympäristöön: anna silloin sen koko polku, esimerkiksi /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Montako prosenttia tarinasta tai videosta on toistettava oikeasti, palvelimen mittaamana, jotta se lasketaan kuuntelukerraksi (ja siitä saa sen, mitä sivusto siitä antaa). Suoraan loppuun siirtymistä ei lasketa</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Yksi tai kaksi virkettä siitä, mitä sovellus tekee. Android näyttää ne asennusikkunassa sovelluksen kuvakaappausten kanssa (sivuston grafiikka). Enintään 300 merkkiä; jos kenttä on tyhjä, kuvausta ei näytetä</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Sivuston voi asentaa sovelluksena puhelimeen tai tietokoneelle, ja ilman verkkoyhteyttä näytetään oma sivu</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Lukitsee asennetun sovelluksen pysty- tai vaakasuuntaan. Jos kenttä on tyhjä, näyttö seuraa puhelinta</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Sen sivun polku, joka vastaanottaa puhelimen ”Jaa”-valikosta jaetun linkin (parametrit title, text ja url). Jos kenttä on tyhjä, sivua ei ole</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Sovelluksen kuvakkeen alla näkyvä nimi, enintään 12 merkkiä. Jos kenttä on tyhjä, käytetään sivuston nimeä</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Symboli, jolla kävijät antavat arvosanan: tähti, sydän, peukalo tai hymiö</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Tarjottavien kuvakkeiden määrä. 1 muuttaa arvosanan pelkäksi tykkäykseksi ja näyttää keskiarvon sijasta äänten määrän</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Sen esittelysivuston osoite, johon lohkojen esittelyn esimerkit vievät – niiden kategoriat ja tuotesivut ovat olemassa vain siellä. Jos kenttä on tyhjä, esimerkkejä ei voi napsauttaa, etteivät ne vie olemattomalle sivulle</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>Evästekäytännön URL, esim. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Vesileiman etäisyys kuvan reunoista prosentteina kuvan leveydestä.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Kulma, johon vesileima lisätään valokuvissa: top-left, top-right, bottom-right tai bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Vesileiman leveys prosentteina kuvan leveydestä (13.75 vastaa 330 px:n signeerausta 2400 px:n kuvassa).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>go.cam-iän tarkistus: salausavain</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>go.cam-iän tarkistus: allekirjoitusavain</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>go.cam-iän tarkistus: kumppanitunniste</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Iän tarkistus: työkalu</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Koontinäytön tekoälyavustaja ei ole käytössä</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Donovan (Writer) epäonnistui viimeisimmällä yrityksellä</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) ei ole käytössä</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>Sivuston tekoälyhaku epäonnistui</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Matomo-kävijäseuranta: sivuston tunniste</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Matomo-kävijäseuranta: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Kävijäseuranta: työkalu</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: työkalu</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>reCAPTCHA: pisteraja</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>reCAPTCHA: salainen avain</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>reCAPTCHA: sivustoavain</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Sähköposti – virheenkorjaustila</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Julkiset lomakkeet: hylättävät sähköpostin verkkotunnukset</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Julkiset lomakkeet: kertakäyttöisten verkkotunnusten lähde</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Ota evästesuostumus käyttöön</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Julkisten lomakkeiden bottiviive</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Taustaväri</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Pääväri</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Pääväri (tumma tila)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Toissijainen väri</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Toissijainen väri (tumma tila)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Tekstin väri</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Korostusfontti</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Tekstin fontti</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Otsikoiden fontti</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Vaalea/tumma tila</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – päätepiste</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – pääsytunniste</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – LLM-API-avain</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – perusosoite (URI)</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – näkyvä nimi</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM-malli</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – LLM-palveluntarjoaja</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – kysymysten säilytys (päivää)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – LLM-API-avain</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – perusosoite (URI)</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM-malli</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – LLM-palveluntarjoaja</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Verkkotunnuksen vahvistukset</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Kävijöiden ongelmailmoitukset</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Ota arvostelut käyttöön</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>Google Mapsin API-avain</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Karttapalvelu</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>PDF-moottori</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>WeasyPrint-komennon polku</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Kuunteluksi laskettava osuus</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Sovelluksen kuvaus</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Asennettava verkkosovellus</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Sovelluksen suunta</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Jakamisen kohde</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Sovelluksen lyhyt nimi</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Arvosanan kuvake</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Arvosana-asteikko</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Lohkojen esittely – esittelysivuston URL</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vesileima – marginaali (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vesileima – kulma</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vesileima – leveys (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>Evästekäytännön URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

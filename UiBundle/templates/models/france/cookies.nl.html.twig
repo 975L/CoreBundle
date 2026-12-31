@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Deze site gebruikt verschillende cookies en vergelijkbare technologieën, verdeeld in meerdere categorieën die elk anders worden behandeld in het kader van de Algemene verordening gegevensbescherming (AVG):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Sessiecookie</h2>
+		<div class="text text-justify">
+			Er wordt automatisch een technische cookie geplaatst die strikt noodzakelijk is voor de werking van de site (navigatie, ingelogd blijven). Volgens de regelgeving is voor deze cookie uw toestemming niet nodig.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.nl.html.twig', '@c975LUi/models/france/providers/analytics.nl.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Ingesloten inhoud van derden</h2>
+		<div class="text text-justify">
+			Sommige pagina’s kunnen inhoud bevatten die door een site van derden wordt gehost (bijvoorbeeld een YouTube-video). Deze inhoud plaatst eigen cookies en vereist uw uitdrukkelijke toestemming, die wordt gevraagd via de balk onder aan de pagina. Zolang u niet hebt ingestemd, wordt deze inhoud niet geladen.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		U kunt uw keuze over inhoud van derden op elk moment wijzigen, of alle cookies uitschakelen in de instellingen van uw browser. Wilt u meer informatie, twijfelt u of hebt u een toelichting nodig, neem dan gerust contact met ons op.
+	</div>
+	<div data-legal-id="learn-more">
+		Meer weten? Dit zegt de wet in Frankrijk: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

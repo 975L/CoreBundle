@@ -1,0 +1,230 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Gegenstand</h2>
+		<div>
+			Die vorliegenden Allgemeinen Verkaufsbedingungen (AVB) legen die Vertragsbedingungen fest, die für jeden Kauf eines Nutzers auf der Website
+			<strong>{{ legal_var('site-name') }}</strong>
+			gelten.
+			Sie gelten ab ihrer Veröffentlichung.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Annahme</h2>
+		<div>
+			Jeder Kauf auf
+			<strong>{{ legal_var('site-name') }}</strong>
+			gilt als vollständige und uneingeschränkte Annahme der geltenden AVB.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Änderung</h2>
+		<div>
+			Wir behalten uns vor, die vorliegenden AVB jederzeit ganz oder teilweise zu ändern. Wir empfehlen Ihnen, sie regelmäßig einzusehen, um von den vorgenommenen Änderungen Kenntnis zu nehmen. Sie gelten ab dem Zeitpunkt ihrer Veröffentlichung.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Preise</h2>
+		<div>
+			Es gelten die am Tag des Kaufs auf
+			<strong>{{ legal_var('site-name') }}</strong> gültigen Preise. Sie können jederzeit geändert werden. Alle unsere Preise verstehen sich „einschließlich aller Steuern“ (TTC).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Zahlung</h2>
+		<div>
+			Der Kauf erfolgt mit den auf
+			<strong>{{ legal_var('site-name') }}</strong> angebotenen Zahlungsmitteln.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.de.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.de.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Lieferung</h2>
+		<div>
+			Physische Artikel werden an die bei der Bestellung angebotenen Zielorte versandt. Digitale Artikel werden unmittelbar nach Bestätigung der Zahlung zum Herunterladen oder im Konto des Nutzers bereitgestellt, und Dienstleistungen werden gemäß den in ihrer Beschreibung angegebenen Modalitäten erbracht.
+			<br>
+			Die Versandkosten, der etwaige Einkaufswert, ab dem sie entfallen, und die Versandfrist sind im Shop angegeben und werden vor der endgültigen Bestätigung der Bestellung nochmals angezeigt. Für digitale Artikel und Dienstleistungen fallen keine Versandkosten an.
+			<br>
+			In Anwendung des Artikels L 216-1 des französischen Verbrauchergesetzbuchs (Code de la consommation) wird die Bestellung, sofern kein anderes Datum angegeben ist, ohne ungerechtfertigte Verzögerung und spätestens dreißig (30) Tage nach Vertragsschluss geliefert. Nach Ablauf dieser Frist kann der Nutzer vom Vertrag zurücktreten, nachdem er uns erfolglos aufgefordert hat, innerhalb einer angemessenen Nachfrist zu liefern; in diesem Fall werden ihm alle gezahlten Beträge spätestens vierzehn (14) Tage nach dem Rücktritt erstattet.
+			<br>
+			Die Gefahr des Verlusts oder der Beschädigung der Ware geht auf den Nutzer über, sobald er oder ein von ihm benannter Dritter sie physisch in Besitz nimmt.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Erstattung</h2>
+		<div>
+			Nicht in Anspruch genommene Dienstleistungen werden im Rahmen der gesetzlichen Widerrufsfrist erstattet.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Widerruf</h2>
+		<div>
+			In Anwendung des Artikels L 221-18 des französischen Verbrauchergesetzbuchs (Code de la consommation) verfügt der Nutzer über eine Frist von vierzehn (14) vollen Tagen, um den Vertrag ohne Angabe von Gründen zu widerrufen. Diese Frist beginnt beim Verkauf von Waren am Tag nach dem Erhalt der Ware und bei Dienstleistungen am Tag nach der Annahme des Angebots. Endet sie an einem Samstag, Sonntag oder Feiertag, verlängert sie sich bis zum nächsten Werktag.
+			<br>
+			Mit der Bestätigung einer Dienstleistung, deren sofortige Ausführung er verlangt, stimmt der Nutzer als Privatperson zu, dass wir vor Ablauf der Frist damit beginnen, und schuldet weiterhin den Betrag, der dem bis zu seinem Widerruf Geleisteten entspricht.
+			<br>
+			In Anwendung des Artikels L 221-28 des französischen Verbrauchergesetzbuchs (Code de la consommation) kann das Widerrufsrecht nicht ausgeübt werden für digitale Inhalte, die nicht auf einem körperlichen Datenträger geliefert werden und deren Ausführung nach vorheriger ausdrücklicher Zustimmung des Nutzers und ausdrücklichem Verzicht auf sein Widerrufsrecht begonnen hat; das ist der Fall bei digitalen Artikeln, die unmittelbar nach Bestätigung der Zahlung zum Herunterladen oder im Konto des Nutzers bereitgestellt werden. Es kann auch nicht ausgeübt werden für Waren, die nach den Vorgaben des Nutzers angefertigt oder eindeutig personalisiert wurden, noch für Dienstleistungen, die mit seiner vorherigen ausdrücklichen Zustimmung vor Ablauf der Frist vollständig erbracht wurden.
+			<br>
+			Das Widerrufsverfahren läuft wie folgt ab:
+		</div>
+		<ol>
+			<li>Mitteilung der Widerrufsentscheidung an uns durch eine eindeutige Erklärung, indem Sie uns kontaktieren oder das nachstehende Formular verwenden</li>
+			<li>Prüfung der Gültigkeit des Antrags durch uns</li>
+			<li>Gegebenenfalls Rücksendung der Ware</li>
+			<li>Annahme und Gutschrift des festgelegten Betrags auf das verwendete Zahlungsmittel
+				<strong>ODER</strong>
+				Ablehnung des Antrags mit Begründung</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Muster-Widerrufsformular</h3>
+		<div class="legal-boxed">
+			(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)
+			<br>
+			An
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*):
+			<br>
+			Bestellt am (*)/erhalten am (*):
+			<br>
+			Name des/der Verbraucher(s):
+			<br>
+			Anschrift des/der Verbraucher(s):
+			<br>
+			Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):
+			<br>
+			Datum:
+			<br>
+			(*) Unzutreffendes streichen.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Rücksendungen</h2>
+		<div>
+			Im Fall eines Widerrufs ist die Ware ohne übermäßige Verzögerung und spätestens vierzehn (14) Tage nach Mitteilung der Widerrufsentscheidung an uns zurückzusenden. Sofern im Shop nichts anderes angegeben ist, trägt der Nutzer die Kosten der Rücksendung.
+			<br>
+			Die Ware ist vollständig und in einem Zustand zurückzusenden, der ihren Wiederverkauf ermöglicht. Der Nutzer haftet nur für einen Wertverlust der Ware, der auf einen Umgang zurückzuführen ist, der zur Prüfung ihrer Beschaffenheit, ihrer Eigenschaften und ihrer Funktionsweise nicht notwendig war.
+			<br>
+			Die Erstattung, einschließlich der ursprünglichen Kosten der Standardlieferung, erfolgt spätestens vierzehn (14) Tage nach Rückerhalt der Ware oder dem Nachweis ihrer Absendung mit demselben Zahlungsmittel, das für die Bestellung verwendet wurde. Zusätzliche Kosten einer teureren Lieferart als der Standardlieferung werden nicht erstattet.
+			<br>
+			Eine beschädigt, unvollständig oder nicht bestellungsgemäß erhaltene Ware ist uns durch Kontaktaufnahme zu melden: Rücksendung und Ersatz werden dann von uns übernommen, ohne dass das Widerrufsrecht geltend gemacht werden muss.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Gesetzliche Gewährleistung</h2>
+		<div>
+			Unabhängig von jeder gewerblichen Garantie stehen dem Nutzer als Verbraucher die nachstehend wiedergegebenen gesetzlichen Gewährleistungsrechte zu, in dem Wortlaut, den der Anhang zu Artikel D 211-2 des französischen Verbrauchergesetzbuchs (Code de la consommation) festlegt.
+		</div>
+		<h3 data-legal-id="warranties.goods">Waren</h3>
+		<div class="legal-boxed">
+			<p>Der Verbraucher verfügt über eine Frist von zwei Jahren ab der Übergabe der Ware, um bei Auftreten einer Vertragswidrigkeit die gesetzliche Gewährleistung für die Vertragsmäßigkeit geltend zu machen. Während dieser Frist muss der Verbraucher nur das Vorliegen der Vertragswidrigkeit nachweisen und nicht den Zeitpunkt ihres Auftretens.</p>
+			<p>Sieht der Kaufvertrag über die Ware die fortlaufende Bereitstellung digitaler Inhalte oder einer digitalen Dienstleistung über einen Zeitraum von mehr als zwei Jahren vor, gilt die gesetzliche Gewährleistung für diese digitalen Inhalte oder diese digitale Dienstleistung während des gesamten vorgesehenen Bereitstellungszeitraums. Während dieser Frist muss der Verbraucher nur das Vorliegen der Vertragswidrigkeit der digitalen Inhalte oder der digitalen Dienstleistung nachweisen und nicht den Zeitpunkt ihres Auftretens.</p>
+			<p>Die gesetzliche Gewährleistung für die Vertragsmäßigkeit verpflichtet den Unternehmer gegebenenfalls, alle Aktualisierungen bereitzustellen, die zur Erhaltung der Vertragsmäßigkeit der Ware erforderlich sind.</p>
+			<p>Die gesetzliche Gewährleistung für die Vertragsmäßigkeit gibt dem Verbraucher Anspruch auf Reparatur oder Ersatz der Ware innerhalb von dreißig Tagen nach seinem Verlangen, unentgeltlich und ohne erhebliche Unannehmlichkeiten für ihn.</p>
+			<p>Wird die Ware im Rahmen der gesetzlichen Gewährleistung für die Vertragsmäßigkeit repariert, verlängert sich die ursprüngliche Gewährleistung für den Verbraucher um sechs Monate.</p>
+			<p>Verlangt der Verbraucher die Reparatur der Ware, setzt der Verkäufer jedoch den Ersatz durch, beginnt die gesetzliche Gewährleistung für die Vertragsmäßigkeit ab dem Tag des Ersatzes der Ware für einen Zeitraum von zwei Jahren neu.</p>
+			<p>Der Verbraucher kann eine Minderung des Kaufpreises erhalten und die Ware behalten oder den Vertrag beenden und gegen Rückgabe der Ware die vollständige Erstattung erhalten, wenn:</p>
+			<ol>
+				<li>der Unternehmer sich weigert, die Ware zu reparieren oder zu ersetzen;</li>
+				<li>die Reparatur oder der Ersatz der Ware nach einer Frist von dreißig Tagen erfolgt;</li>
+				<li>die Reparatur oder der Ersatz der Ware dem Verbraucher erhebliche Unannehmlichkeiten bereitet, insbesondere wenn der Verbraucher die Kosten für die Rücknahme oder Abholung der vertragswidrigen Ware endgültig trägt oder wenn er die Kosten für den Einbau der reparierten oder ersetzten Ware trägt;</li>
+				<li>die Vertragswidrigkeit der Ware trotz des erfolglosen Versuchs des Verkäufers, den vertragsgemäßen Zustand herzustellen, fortbesteht.</li>
+			</ol>
+			<p>Der Verbraucher hat auch Anspruch auf eine Minderung des Preises der Ware oder auf Auflösung des Vertrags, wenn die Vertragswidrigkeit so schwerwiegend ist, dass sie die sofortige Preisminderung oder Vertragsauflösung rechtfertigt. Der Verbraucher ist dann nicht verpflichtet, zuvor die Reparatur oder den Ersatz der Ware zu verlangen.</p>
+			<p>Der Verbraucher hat keinen Anspruch auf Auflösung des Kaufvertrags, wenn die Vertragswidrigkeit geringfügig ist.</p>
+			<p>Jeder Zeitraum, in dem die Ware zwecks Reparatur oder Ersatz nicht verfügbar ist, hemmt die noch laufende Gewährleistung bis zur Übergabe der instand gesetzten Ware.</p>
+			<p>Die vorstehend genannten Rechte ergeben sich aus der Anwendung der Artikel L. 217-1 bis L. 217-32 des französischen Verbrauchergesetzbuchs (Code de la consommation).</p>
+			<p>Dem Verkäufer, der die Durchsetzung der gesetzlichen Gewährleistung für die Vertragsmäßigkeit bösgläubig behindert, droht eine zivilrechtliche Geldbuße von höchstens 300.000 Euro, die auf bis zu 10 % des durchschnittlichen Jahresumsatzes erhöht werden kann (Artikel L. 241-5 des französischen Verbrauchergesetzbuchs, Code de la consommation).</p>
+			<p>Dem Verbraucher steht außerdem die gesetzliche Gewährleistung für verborgene Mängel in Anwendung der Artikel 1641 bis 1649 des französischen Zivilgesetzbuchs (Code civil) zu, und zwar für die Dauer von zwei Jahren ab Entdeckung des Mangels. Diese Gewährleistung gibt Anspruch auf eine Preisminderung, wenn die Ware behalten wird, oder auf vollständige Erstattung gegen Rückgabe der Ware.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitale Inhalte und Dienstleistungen</h3>
+		<div class="legal-boxed">
+			<p>Der Verbraucher verfügt über eine Frist von zwei Jahren ab der Bereitstellung der digitalen Inhalte oder der digitalen Dienstleistung, um bei Auftreten einer Vertragswidrigkeit die gesetzliche Gewährleistung für die Vertragsmäßigkeit geltend zu machen. Während einer Frist von einem Jahr ab dem Tag der Bereitstellung muss der Verbraucher nur das Vorliegen der Vertragswidrigkeit nachweisen und nicht den Zeitpunkt ihres Auftretens.</p>
+			<p>Sieht der Vertrag vor, dass die digitalen Inhalte oder die digitale Dienstleistung fortlaufend bereitgestellt werden, gilt die gesetzliche Gewährleistung für diese digitalen Inhalte oder diese digitale Dienstleistung während des gesamten vorgesehenen Bereitstellungszeitraums. Während dieser Frist muss der Verbraucher nur das Vorliegen der Vertragswidrigkeit nachweisen und nicht den Zeitpunkt ihres Auftretens.</p>
+			<p>Die gesetzliche Gewährleistung für die Vertragsmäßigkeit umfasst die Verpflichtung, alle Aktualisierungen bereitzustellen, die zur Erhaltung der Vertragsmäßigkeit der digitalen Inhalte oder der digitalen Dienstleistung erforderlich sind.</p>
+			<p>Die gesetzliche Gewährleistung für die Vertragsmäßigkeit gibt dem Verbraucher Anspruch auf Herstellung des vertragsgemäßen Zustands der digitalen Inhalte oder der digitalen Dienstleistung ohne ungerechtfertigte Verzögerung nach seinem Verlangen, unentgeltlich und ohne erhebliche Unannehmlichkeiten für ihn.</p>
+			<p>Der Verbraucher kann eine Preisminderung erhalten und die digitalen Inhalte oder die digitale Dienstleistung behalten, oder er kann den Vertrag beenden und gegen Verzicht auf die digitalen Inhalte oder die digitale Dienstleistung die vollständige Erstattung erhalten, wenn:</p>
+			<ol>
+				<li>der Unternehmer sich weigert, den vertragsgemäßen Zustand der digitalen Inhalte oder der digitalen Dienstleistung herzustellen;</li>
+				<li>die Herstellung des vertragsgemäßen Zustands der digitalen Inhalte oder der digitalen Dienstleistung ungerechtfertigt verzögert wird;</li>
+				<li>die Herstellung des vertragsgemäßen Zustands der digitalen Inhalte oder der digitalen Dienstleistung nicht ohne Kosten für den Verbraucher erfolgen kann;</li>
+				<li>die Herstellung des vertragsgemäßen Zustands der digitalen Inhalte oder der digitalen Dienstleistung dem Verbraucher erhebliche Unannehmlichkeiten bereitet;</li>
+				<li>die Vertragswidrigkeit der digitalen Inhalte oder der digitalen Dienstleistung trotz des erfolglosen Versuchs des Unternehmers, den vertragsgemäßen Zustand herzustellen, fortbesteht.</li>
+			</ol>
+			<p>Der Verbraucher hat auch Anspruch auf eine Preisminderung oder auf Auflösung des Vertrags, wenn die Vertragswidrigkeit so schwerwiegend ist, dass sie die sofortige Preisminderung oder Vertragsauflösung rechtfertigt. Der Verbraucher ist dann nicht verpflichtet, zuvor die Herstellung des vertragsgemäßen Zustands der digitalen Inhalte oder der digitalen Dienstleistung zu verlangen.</p>
+			<p>Ist die Vertragswidrigkeit geringfügig, hat der Verbraucher nur dann Anspruch auf Aufhebung des Vertrags, wenn der Vertrag nicht die Zahlung eines Preises vorsieht.</p>
+			<p>Jeder Zeitraum, in dem die digitalen Inhalte oder die digitale Dienstleistung zwecks Wiederherstellung des vertragsgemäßen Zustands nicht verfügbar sind, hemmt die noch laufende Gewährleistung bis zur Bereitstellung der wieder vertragsgemäßen digitalen Inhalte oder digitalen Dienstleistung.</p>
+			<p>Die vorstehend genannten Rechte ergeben sich aus der Anwendung der Artikel L. 224-25-1 bis L. 224-25-31 des französischen Verbrauchergesetzbuchs (Code de la consommation).</p>
+			<p>Dem Unternehmer, der die Durchsetzung der gesetzlichen Gewährleistung für die Vertragsmäßigkeit bösgläubig behindert, droht eine zivilrechtliche Geldbuße von höchstens 300.000 Euro, die auf bis zu 10 % des durchschnittlichen Jahresumsatzes erhöht werden kann (Artikel L. 242-18-1 des französischen Verbrauchergesetzbuchs, Code de la consommation).</p>
+			<p>Dem Verbraucher steht darüber hinaus die gesetzliche Gewährleistung für verborgene Mängel in Anwendung der Artikel 1641 bis 1649 des französischen Zivilgesetzbuchs (Code civil) zu, und zwar für die Dauer von zwei Jahren ab Entdeckung des Mangels. Diese Gewährleistung gibt Anspruch auf eine Preisminderung, wenn die digitalen Inhalte oder die digitale Dienstleistung behalten werden, oder auf vollständige Erstattung gegen Verzicht auf die digitalen Inhalte oder die digitale Dienstleistung.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Haftung</h2>
+		<div>
+			Wir haften nicht, wenn die Nichterfüllung oder mangelhafte Erfüllung der Bestellung entweder auf den Nutzer oder auf einen zeitlich nicht andauernden Fall höherer Gewalt zurückzuführen ist; andernfalls kann ein Erstattungsverfahren eingeleitet werden.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Streitigkeiten</h2>
+		<div>
+			Bei Streitigkeiten ist wie folgt vorzugehen:
+		</div>
+		<ol>
+			<li>Kontaktaufnahme mit uns zur gütlichen Einigung</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Bei nicht zufriedenstellender Antwort kostenlose Inanspruchnahme der Verbraucherschlichtung bei:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Bei Scheitern Kontaktaufnahme mit einer
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">Schlichtungsstelle</a>
+				</li>
+			{% endif %}
+			<li>Als letztes Mittel Anrufung des zuständigen Gerichts</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Anwendbares Recht – Gerichtsstand</h2>
+		<div>
+			Die vorliegenden AVB unterliegen französischem Recht. Für alle Streitigkeiten über die Auslegung und Durchführung dieser Bedingungen sind ausschließlich die französischen Gerichte zuständig, insbesondere diejenigen in dem französischen Departement, in dem das Unternehmen seinen Sitz hat, das Herausgeber von
+			<strong>{{ legal_var('site-name') }}</strong> ist, vorbehaltlich der Möglichkeit des Verbrauchers, das Gericht seines Wohnsitzes anzurufen (Art. R.631-3 des französischen Verbrauchergesetzbuchs, Code de la consommation).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Verschiedenes</h2>
+		<div>
+			Sollte ein Teil der AVB aus irgendeinem Grund rechtswidrig, ungültig oder nicht anwendbar sein, gelten die betreffenden Bestimmungen als nicht geschrieben, ohne dass die Gültigkeit der übrigen Bestimmungen, die weiterhin gelten, davon berührt wird, es sei denn, es handelt sich um eine ausschlaggebende und bestimmende Klausel, die zum Kauf auf
+			<strong>{{ legal_var('site-name') }}</strong> geführt hat.<br>
+			Jede Beschwerde ist uns über die auf der Website angegebenen Kontaktwege zu übermitteln.<br>
+			Die AVB unterliegen französischem Recht.
+		</div>
+	</section>
+</div>

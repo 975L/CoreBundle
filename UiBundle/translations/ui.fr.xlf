@@ -1284,7 +1284,7 @@
             </trans-unit>
             <trans-unit id="aXXRVuG">
                 <source>label.audio_not_supported</source>
-                <target>Votre navigateur ne supporte la balise audio.</target>
+                <target>Votre navigateur ne prend pas en charge la balise audio.</target>
             </trans-unit>
             <trans-unit id="SXeZ5Tg">
                 <source>label.autoplay</source>
@@ -1556,7 +1556,7 @@
             </trans-unit>
             <trans-unit id="aX3gtT.">
                 <source>label.block_kind_legacy_context_help</source>
-                <target>&lt;span class="alert alert-warning d-block p-2"&gt;⚠ Ce type de block n'est plus proposé à cet emplacement : choisis-en un autre, ou déplace ce block là où il est encore offert.&lt;/span&gt;</target>
+                <target>&lt;span class="alert alert-warning d-block p-2"&gt;⚠ Ce type de block n'est plus proposé à cet emplacement : choisissez-en un autre, ou déplacez ce block là où il est encore offert.&lt;/span&gt;</target>
             </trans-unit>
             <trans-unit id="CZn_467">
                 <source>label.block_kind_legacy_slot_help</source>
@@ -4920,7 +4920,7 @@
             </trans-unit>
             <trans-unit id="Fa7C19W">
                 <source>label.slots_legacy_context_help</source>
-                <target>&lt;span class="alert alert-warning d-block p-2"&gt;⚠ Ces blocks ne sont plus proposés à cet emplacement : %blocks%. Pour chacun, choisis un autre type, ou déplace-le là où il est encore offert.&lt;/span&gt;</target>
+                <target>&lt;span class="alert alert-warning d-block p-2"&gt;⚠ Ces blocks ne sont plus proposés à cet emplacement : %blocks%. Pour chacun, choisissez un autre type, ou déplacez-le là où il est encore offert.&lt;/span&gt;</target>
             </trans-unit>
             <trans-unit id="EcQhzh6">
                 <source>label.slots_legacy_kinds_help</source>
@@ -5212,7 +5212,7 @@
             </trans-unit>
             <trans-unit id="LOa9pVD">
                 <source>label.video_not_supported</source>
-                <target>Votre navigateur ne supporte la balise vidéo</target>
+                <target>Votre navigateur ne prend pas en charge la balise vidéo</target>
             </trans-unit>
             <trans-unit id="M9btWjW">
                 <source>label.video_options</source>

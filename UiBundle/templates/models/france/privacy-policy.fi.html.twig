@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Tietosuojaseloste on erottamaton osa käyttöehtoja, jotka koskevat sivustoa
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Henkilötiedot</h2>
+		<div>
+			Voit yleisesti ottaen selata sivustoa
+			<strong>{{ legal_var('site-name') }}</strong>
+			kertomatta, kuka olet. Kun selaat sivustoa
+			<strong>{{ legal_var('site-name') }}</strong>, selaimesi lähettää automaattisesti erilaisia tietoja, joiden avulla selaamista voidaan seurata teknisesti. Osa tiedoista analysoidaan pelkästään tilastollisia tarkoituksia varten ja poistetaan sen jälkeen.
+		</div>
+		<div>
+			Kunnioittaaksemme yksityisyytesi suojaa ja niiden henkilötietojen suojaa, jotka annat meille vapaaehtoisesti ja omasta aloitteestasi (esimerkiksi luodessasi käyttäjätilin), sitoudumme siihen, että EMME luovuta näitä tietoja muille yrityksille ja/tai organisaatioille niiden omaan käyttöön ilman suostumustasi.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>Sähköpostiosoitteet</h2>
+		<div>
+			Emme levitä sähköpostiosoitteita, jotka annat meille. Niitä käytetään ainoastaan yhteydenpitoon kanssasi{% if config('site-has-accounts') %}, ja ne toimivat verkkosivuston kirjautumistunnuksena{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Haku sivustolla</h2>
+		<div>
+			Sivuston haussa esitetyt kysymykset lähetetään yhdessä sivuston julkisten sivujen katkelmien kanssa tekoälypalvelun tarjoajalle, joka laatii vastauksen. Ne säilytetään ilman mitään sinut yksilöivää tietoa (ei IP-osoitetta, tiliä eikä evästettä), jotta samasta vastauksesta ei maksettaisi kahdesti ja jotta tiedettäisiin, mitä sivusto ei vielä kata. Kysymys, jota kukaan ei enää esitä, poistetaan {{ legal_var('ui-ai-assistant-site-retention-days') }} päivän kuluttua. Älä kirjoita hakuun henkilötietoja.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Tili</h2>
+		<div>
+			Tilisi sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>
+			sisältää vähintään voimassa olevan sähköpostiosoitteen ja henkilökohtaisen salasanan. Tilisi tietoja suojaavat tietosuojalait, joita sovelletaan palvelimemme sijaintimaassa.<br>
+			Tallennetut tiedot on varattu ainoastaan sivuston
+			<strong>{{ legal_var('site-name') }}</strong>
+			käyttöön, EIKÄ niitä luovuteta kolmansille osapuolille.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Salasanakäytäntö</h2>
+		<div>
+			Salasanasi on salattu
+			<strong>(yksisuuntaisella salauksella, minkä vuoksi sitä ei voi purkaa)</strong>,
+			jotta se on turvassa. On kuitenkin suositeltavaa olla käyttämättä samaa salasanaa usealla eri verkkosivustolla. Salasanallasi pääset tilillesi sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>, joten säilytä se huolellisesti. Kenelläkään palveluihimme tai kolmanteen osapuoleen kuuluvalla ei ole missään tapauksessa oikeutta kysyä salasanaasi.<br>
+			Jos unohdat tilisi salasanan, voit käyttää toimintoa ”Unohtuiko salasana?”. Siinä sinua pyydetään ilmoittamaan sähköpostiosoitteesi ja voit antaa uuden salasanan, jolla saat tilisi takaisin käyttöösi sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Kirjautuminen sormenjäljellä tai kasvoilla</h2>
+		<div>
+			Jos otat sormenjäljen tai kasvot käyttöön laitteella, säilytämme laitteen luoman julkisen avaimen, laitteen nimen, käyttöönottopäivän ja viimeisimmän käyttöpäivän. Sormenjälkesi ja kasvosi eivät koskaan poistu laitteesta eivätkä päädy meille. Voit poistaa laitteen tilisi kautta, ja salasanan vaihtaminen poistaa kaikki laitteet.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' tai ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.fi.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.fi.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.fi.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.fi.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Kolmansien osapuolten palvelut</h2>
+		<div>
+			Osa sivuston <strong>{{ legal_var('site-name') }}</strong> toiminnoista perustuu palveluntarjoajiin, jotka saavat tällöin vain palvelunsa kannalta välttämättömät tiedot. Jotkin niistä voivat käsitellä tietoja Euroopan unionin ulkopuolella yleisen tietosuoja-asetuksen (GDPR) mukaisin suojatoimin (tietosuojan riittävyyttä koskeva päätös tai vakiosopimuslausekkeet).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.fi.html.twig', '@c975LUi/models/france/providers/captcha.fi.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Kirjautuminen ulkoisella palvelulla: {{ oauthNames }}</h3>
+		<div>
+			Jos kirjaudut ulkoisella palvelulla ({{ oauthNames }}), valitsemasi palvelu välittää meille tarkistamansa sähköpostiosoitteesi. Emme säilytä mitään muuta. Palvelu saa tällöin tietää, että käytät sivustoa <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Oikeutesi</h2>
+		<div>
+			Voimassa olevan sääntelyn mukaisesti sivuston
+			<strong>{{ legal_var('site-name') }}</strong>
+			käyttäjillä on seuraavat oikeudet:
+		</div>
+		<ul class="text text-justify">
+			<li>oikeus saada pääsy tietoihisi sekä oikaista, päivittää, täydentää, lukita tai poistaa ne;</li>
+			<li>oikeus peruuttaa suostumus milloin tahansa;</li>
+			<li>oikeus tietojesi käsittelyn rajoittamiseen;</li>
+			<li>oikeus vastustaa henkilötietojesi käsittelyä;</li>
+			<li>oikeus tehdä valitus valvontaviranomaiselle;</li>
+			<li>oikeus siirtää antamasi tiedot järjestelmästä toiseen.</li>
+		</ul>
+		<div>
+			Jos haluat tietää, miten sivusto
+			<strong>{{ legal_var('site-name') }}</strong>
+			käyttää henkilötietojasi, pyytää niiden oikaisemista tai vastustaa käsittelyä, voit ottaa meihin yhteyttä yhteydenottolomakkeella tai oikeudellisissa tiedoissa mainituilla tavoilla.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Säännöt</h2>
+		<div>
+			Näissä tietosuojaa koskevissa säännöissä kuvataan, miten käsittelemme henkilötietojasi. Keräämme, käytämme ja jaamme henkilötietoja, jotta sivusto
+			<strong>{{ legal_var('site-name') }}</strong>
+			toimii asianmukaisesti ja pysyy suojattuna. Toisin sanoen olemme henkilötietojesi ”rekisterinpitäjä”. Näitä sääntöjä sovelletaan niiden julkaisupäivästä alkaen.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Sääntöjen muuttaminen</h3>
+		<div>
+			Pidätämme oikeuden muuttaa näitä sääntöjä kokonaan tai osittain milloin tahansa. Suosittelemme lukemaan ne säännöllisesti, jotta saat tiedon tehdyistä muutoksista. Sääntöjä sovelletaan niiden julkaisuhetkestä alkaen.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Tietojen kerääminen</h3>
+		<div>
+			Verkossa julkaistut tiedot sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>
+			ovat julkisesti saatavilla. Palvelimemme sijaitsevat Euroopan alueella, jossa henkilötietosi tallennetaan ja käsitellään. Vain kohdassa ”Kolmansien osapuolten palvelut” mahdollisesti mainitut palveluntarjoajat voivat saada osan niistä siinä kuvatuin edellytyksin.
+		</div>
+		<div>
+			Keräämme ja tallennamme seuraavat henkilötiedot:
+		</div>
+		<ul class="text text-justify">
+			<li>sähköpostiosoite</li>
+			<li>verkkoyhteyttä koskevat tiedot, tilastot sivujen katselusta sekä saapuvasta ja lähtevästä liikenteestä sivustolla
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>muut tiedot, erityisesti käyttäjän IP-osoite ja palvelinlokin vakiotiedot</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Tietojen käyttö</h3>
+		<div>
+			Käytämme käyttäjien henkilötietoja seuraaviin tarkoituksiin:
+		</div>
+		<ul class="text text-justify">
+			<li>palvelujemme tarjoaminen</li>
+			<li>erimielisyyksien ratkaiseminen ja ongelmien tunnistaminen</li>
+			<li>turvallisten liiketoimien edistäminen ja sääntöjemme soveltaminen</li>
+			<li>käyttäjiemme kokemusten hyödyntäminen, palveluihimme kohdistuvan kiinnostuksen mittaaminen sekä käyttäjille tiedottaminen palveluistamme ja niiden päivityksistä</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Tietojen luovuttaminen</h3>
+		<div>
+			<strong>Emme myy emmekä vuokraa henkilötietojasi kolmansille osapuolille</strong>, mutta voimme joutua luovuttamaan henkilötietoja täyttääksemme lakisääteisiä velvoitteita, soveltaaksemme sääntöjämme, vastataksemme vaatimuksiin tai suojataksemme kenen tahansa henkilön oikeuksia, omaisuutta tai turvallisuutta.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Tietojen säilyttäminen</h3>
+		<div>
+			Säilytämme henkilötietojasi vain niin kauan kuin se on käsittelyn tarkoitusten kannalta tarpeen, lain vaatimusten mukaisesti.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Lokitiedostot</h3>
+		<div>
+			Aina kun avataan sivusto
+			<strong>{{ legal_var('site-name') }}</strong>, järjestelmämme tallentaa lokitiedostoihimme automaattisesti tietoja sivustoa käyttävän tietokoneen järjestelmästä. Seuraavat tiedot kerätään:
+		</div>
+		<ul class="text text-justify">
+			<li>tiedot selaimen tyypistä, kielestä ja käytetystä versiosta;</li>
+			<li>käyttäjän käyttöjärjestelmä;</li>
+			<li>käyttäjän internetpalveluntarjoaja;</li>
+			<li>käyttäjän IP-osoite;</li>
+			<li>käynnin päivämäärä ja kellonaika/aikavyöhyke;</li>
+			<li>pyynnön sisältö;</li>
+			<li>pääsyn tila/http-tilakoodi;</li>
+			<li>verkkosivut, joilta käyttäjän järjestelmä on tullut verkkosivustollemme;</li>
+			<li>verkkosivut, joita käyttäjän järjestelmä on avannut verkkosivustomme kautta;</li>
+			<li>siirretyn tiedon määrä;</li>
+		</ul>
+		<div>
+			Jos sivua avattaessa ilmenee häiriö, kirjaamme tunnisteen, IP-osoitteen, kyseisen http-pyynnön sekä häiriön analysoimiseen ja poistamiseen tarvittavat tiedot.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Tietoturva</h3>
+		<div>
+			Käytämme useita yleisesti hyväksyttyjä teknisiä ja organisatorisia keinoja suojataksemme henkilötietojasi luvattomalta pääsyltä tai luovuttamiselta. Kuten varmasti tiedät, täydellistä suojaa ei kuitenkaan ole olemassa. Emme siis anna tältä osin mitään takuuta.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Käytössä olevat toimet kuvataan sivulla <a href="{{ path('page_display', {page: legalPage.slug}) }}">Tietoturva</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Henkilötietojen turvallisuus on myös käyttäjien asia: he sitoutuvat pitämään käyttäjätunnuksensa ja salasanansa luottamuksellisina. Käyttäjät sitoutuvat myös olemaan jakamatta tiliään.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Varmuuskopiot</h3>
+		<div>
+			Poistetut tiedot katoavat sivustolta välittömästi. Ne voivat säilyä noin 60 päivää sivuston varmuuskopioissa, jotka eivät ole julkisesti saatavilla ja joita käytetään ainoastaan sivuston palauttamiseen häiriötilanteessa. Sen jälkeen ne poistetaan lopullisesti.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Tietosuojavastaava (Data Protection Officer, DPO)</h3>
+		<div>
+			Tietojen käsittelystä ja suojaamisesta vastaa
+			<strong>{{ legal_var('site-dpo') }}</strong>. Voit ottaa yhteyttä yhteydenottolomakkeella tai oikeudellisissa tiedoissa mainituilla tavoilla.
+		</div>
+	</section>
+</div>

@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Pääsy verkkosivustolle</h2>
+		<div>
+			Muistutamme internetverkon ominaisuuksista ja rajoituksista emmekä vastaa seurauksista, joita aiheutuu yhteydestäsi tähän verkkoon sivuston
+			<strong>{{ legal_var('site-name') }}</strong> kautta.<br>
+			Emme etenkään vastaa mistään aineellisesta tai aineettomasta vahingosta, joka aiheutuu tietoteknisille laitteillesi tai niille tallennetuille tiedoille, emmekä siitä mahdollisesti koituvista seurauksista henkilökohtaiselle, ammatilliselle tai kaupalliselle toiminnallesi.<br>
+			Emme myöskään vastaa siitä, jos et saa yhteyttä sivustoon
+			<strong>{{ legal_var('site-name') }}</strong>
+			teknisen vian tai erityisesti verkon ruuhkautumiseen liittyvän ongelman vuoksi.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Omistaja</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Julkaiseminen</h2>
+		<div>
+			Vastaava julkaisija on
+			<strong>{{ legal_var('site-director') }}</strong>,
+			kotipaikka
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Yhteystiedot</h2>
+		<div>
+			Voit ottaa meihin yhteyttä jollakin seuraavista tavoista:
+		</div>
+		<ul class="text text-justify">
+			<li>yhteydenottolomake</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>puhelimitse
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Toteutus</h2>
+		<div>
+			Tämän sivuston on toteuttanut
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Verkkosivuston palvelintila</h2>
+		<div>
+			Tämän verkkosivuston palvelintilan tarjoaa
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Liitteet</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ legalPage.title }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

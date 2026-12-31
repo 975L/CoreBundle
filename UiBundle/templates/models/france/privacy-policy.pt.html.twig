@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		A Política de privacidade faz parte integrante das Condições gerais de utilização (CGU) de
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Dados pessoais</h2>
+		<div>
+			Pode, de um modo geral, navegar em
+			<strong>{{ legal_var('site-name') }}</strong>
+			sem nos dizer quem é. Ao navegar em
+			<strong>{{ legal_var('site-name') }}</strong>, o seu navegador transmite automaticamente diversos dados que permitem assegurar o acompanhamento técnico da navegação. Algumas informações são analisadas para fins puramente estatísticos e depois apagadas.
+		</div>
+		<div>
+			A fim de respeitar a proteção da sua vida privada e dos dados pessoais que nos confia voluntariamente e por sua própria iniciativa (por exemplo, ao criar uma conta de utilizador), comprometemo-nos a NÃO divulgar estas informações a outras sociedades e/ou organizações para utilização por parte destas, sem o seu acordo.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>Endereços de email</h2>
+		<div>
+			Não divulgamos os endereços de email que nos faculta. São utilizados apenas para comunicar consigo{% if config('site-has-accounts') %} e constituem o identificador de início de sessão no site{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Pesquisa no site</h2>
+		<div>
+			As perguntas feitas na pesquisa do site são enviadas, com excertos das páginas públicas do site, ao fornecedor de inteligência artificial que redige a resposta. São conservadas sem nada que o identifique (nem endereço IP, nem conta, nem cookie), para evitar pagar duas vezes a mesma resposta e para saber o que o site ainda não abrange. Uma pergunta que já ninguém faz é eliminada após {{ legal_var('ui-ai-assistant-site-retention-days') }} dias. Não introduza aí dados pessoais.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Conta</h2>
+		<div>
+			A sua conta em
+			<strong>{{ legal_var('site-name') }}</strong>
+			conterá, no mínimo, um endereço de email válido e uma palavra-passe pessoal. As informações da sua conta estão protegidas pelas leis de proteção de dados aplicáveis no país que nos aloja.<br>
+			As informações registadas são reservadas ao uso de
+			<strong>{{ legal_var('site-name') }}</strong>
+			e NÃO são comunicadas a terceiros.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Política sobre as palavras-passe</h2>
+		<div>
+			A sua palavra-passe é encriptada
+			<strong>(encriptação unidirecional, o que faz com que não possa ser desencriptada)</strong>
+			para que esteja segura. No entanto, recomenda-se que não utilize a mesma palavra-passe em vários sites diferentes. A sua palavra-passe é o meio de acesso à sua conta em
+			<strong>{{ legal_var('site-name') }}</strong>: conserve-a com todo o cuidado. Em caso algum uma pessoa ligada aos nossos serviços ou a terceiros lhe pode pedir legitimamente a sua palavra-passe.<br>
+			Se se esquecer da palavra-passe da sua conta, pode utilizar a função «Esqueceu-se da palavra-passe»: este procedimento pedir-lhe-á que indique o seu endereço de email e permitir-lhe-á introduzir uma nova palavra-passe, para que possa recuperar a sua conta em
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Início de sessão por impressão digital ou rosto</h2>
+		<div>
+			Se ativar a impressão digital ou o rosto num dispositivo, conservamos a chave pública que este criou, o nome do dispositivo, a data de ativação e a da última utilização. A sua impressão digital e o seu rosto nunca saem do dispositivo e não chegam até nós. Um dispositivo remove-se a partir da sua conta, e uma alteração da palavra-passe remove-os todos.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' ou ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.pt.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.pt.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.pt.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.pt.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Serviços de terceiros</h2>
+		<div>
+			Algumas funções de <strong>{{ legal_var('site-name') }}</strong> apoiam-se em prestadores, que recebem então apenas os dados necessários ao seu serviço. Alguns podem tratá-los fora da União Europeia, no âmbito das garantias previstas pelo RGPD (decisão de adequação ou cláusulas contratuais-tipo).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.pt.html.twig', '@c975LUi/models/france/providers/captcha.pt.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Início de sessão com {{ oauthNames }}</h3>
+		<div>
+			Se optar por iniciar sessão com {{ oauthNames }}, o serviço escolhido transmite-nos o seu endereço de email, que verificou; não conservamos mais nada. Esse serviço fica então a saber que utiliza <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Os seus direitos</h2>
+		<div>
+			Em conformidade com a regulamentação em vigor, os utilizadores de
+			<strong>{{ legal_var('site-name') }}</strong>
+			dispõem dos seguintes direitos:
+		</div>
+		<ul class="text text-justify">
+			<li>direito de acesso, de retificação, de atualização, de completamento, de bloqueio ou de apagamento dos seus dados;</li>
+			<li>direito de retirar um consentimento a qualquer momento;</li>
+			<li>direito à limitação do tratamento dos seus dados;</li>
+			<li>direito de oposição ao tratamento dos seus dados pessoais;</li>
+			<li>direito de apresentar reclamação a uma autoridade de controlo;</li>
+			<li>direito à portabilidade dos dados fornecidos.</li>
+		</ul>
+		<div>
+			Se desejar saber como
+			<strong>{{ legal_var('site-name') }}</strong>
+			utiliza os seus dados pessoais, pedir a sua retificação ou opor-se a um tratamento, pode contactar-nos através do formulário de contacto ou dos meios indicados no Aviso legal.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Regulamento</h2>
+		<div>
+			O presente regulamento sobre a política de privacidade descreve a forma como tratamos as suas informações de caráter pessoal. Recolhemos, utilizamos e partilhamos dados de caráter pessoal para permitir que
+			<strong>{{ legal_var('site-name') }}</strong>
+			funcione corretamente e para o proteger. Por outras palavras, somos o «responsável pelo tratamento» dos seus dados pessoais. O presente regulamento é aplicável a partir do dia da sua publicação.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Alteração do regulamento</h3>
+		<div>
+			Reservamo-nos a possibilidade de alterar, no todo ou em parte e a qualquer momento, o presente regulamento. Convidamo-lo a consultá-lo regularmente para tomar conhecimento das alterações introduzidas. É aplicável a partir do momento da sua publicação.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Recolha dos dados</h3>
+		<div>
+			As informações colocadas online em
+			<strong>{{ legal_var('site-name') }}</strong>
+			são acessíveis ao público. Os nossos servidores encontram-se no espaço europeu, onde as suas informações pessoais são armazenadas e tratadas; só os prestadores eventualmente citados em «Serviços de terceiros» podem receber uma parte delas, nas condições aí descritas.
+		</div>
+		<div>
+			Recolhemos e armazenamos os seguintes dados pessoais:
+		</div>
+		<ul class="text text-justify">
+			<li>endereço de email</li>
+			<li>dados de ligação, estatísticas relativas à consulta das páginas, ao tráfego com destino a e proveniente de
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>outras informações, nomeadamente o endereço IP do utilizador e as informações habituais do registo do servidor</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Utilização dos dados</h3>
+		<div>
+			Utilizamos as informações pessoais dos utilizadores para:
+		</div>
+		<ul class="text text-justify">
+			<li>prestar os nossos serviços</li>
+			<li>resolver os diferendos e identificar os problemas</li>
+			<li>incentivar transações seguras e aplicar os nossos regulamentos</li>
+			<li>tirar partido da experiência dos nossos utilizadores, medir o interesse pelos nossos serviços e informar os utilizadores sobre os nossos serviços e a sua atualização</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Comunicação dos dados</h3>
+		<div>
+			<strong>Não vendemos nem alugamos as suas informações pessoais a terceiros</strong>, mas podemos ter de comunicar informações pessoais para cumprir obrigações legais, aplicar os nossos regulamentos, responder a reclamações ou proteger os direitos ou os bens de qualquer pessoa ou garantir a sua segurança.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Conservação dos dados</h3>
+		<div>
+			Conservamos os seus dados pessoais apenas durante o tempo necessário às finalidades prosseguidas, em conformidade com as prescrições legais.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Ficheiros de registo</h3>
+		<div>
+			A cada consulta de
+			<strong>{{ legal_var('site-name') }}</strong>, o nosso sistema regista, nos nossos ficheiros de registo e de forma automatizada, dados e informações sobre o sistema informático do computador que faz a consulta. São recolhidos os seguintes dados:
+		</div>
+		<ul class="text text-justify">
+			<li>informações sobre o tipo de navegador, o respetivo idioma e a versão utilizada;</li>
+			<li>sistema operativo do utilizador;</li>
+			<li>fornecedor de serviços de Internet do utilizador;</li>
+			<li>endereço IP do utilizador;</li>
+			<li>data e hora/fuso horário do acesso;</li>
+			<li>conteúdo do pedido;</li>
+			<li>estado do acesso/código de estado http;</li>
+			<li>páginas web a partir das quais o sistema do utilizador acedeu ao nosso site;</li>
+			<li>páginas web consultadas pelo sistema do utilizador por intermédio do nosso site;</li>
+			<li>quantidade de dados transmitida;</li>
+		</ul>
+		<div>
+			Em caso de anomalia durante a consulta de uma página, registamos o identificador, o endereço IP, o pedido http em causa e os dados necessários à análise e à eliminação da anomalia.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Segurança dos dados</h3>
+		<div>
+			Utilizamos um grande número de meios técnicos e organizativos geralmente reconhecidos para assegurar a proteção dos seus dados pessoais contra o acesso ou a comunicação não autorizados. No entanto, como certamente sabe, não existe proteção perfeita. Não oferecemos, portanto, qualquer garantia a este respeito.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			As medidas em vigor estão descritas na página <a href="{{ path('page_display', {page: legalPage.slug}) }}">Segurança dos dados</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			A segurança dos dados pessoais é também da responsabilidade dos utilizadores, que se comprometem a manter a confidencialidade do seu identificador e da sua palavra-passe. Os utilizadores comprometem-se igualmente a não partilhar a sua conta.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Cópias de segurança</h3>
+		<div>
+			Os dados eliminados desaparecem de imediato do site. Podem subsistir cerca de 60 dias nas suas cópias de segurança, que não são acessíveis ao público e são utilizadas unicamente para o restabelecer em caso de incidente. São depois definitivamente eliminados.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Encarregado da proteção de dados (DPO)</h3>
+		<div>
+			O responsável pelo tratamento e pela proteção dos dados é
+			<strong>{{ legal_var('site-dpo') }}</strong>. Pode contactá-lo através do formulário de contacto ou dos meios indicados no Aviso legal.
+		</div>
+	</section>
+</div>

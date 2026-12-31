@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="no" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256-fingeravtrykkene til sertifikatene som signerer Android-appen, ett per linje: det fra Play Console (Konfigurasjon, Appsignering) og det fra dine egne testversjoner. Et fingeravtrykk som er skrevet feil, ignoreres.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Pakkenavnet til nettstedets app på Google Play (for eksempel «com.example.app»). Sammen med sertifikatfingeravtrykkene lar det appen åpne Google-vinduet selv og bruke fingeravtrykkene som er registrert for nettstedet.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>URL-skjemaet til nettstedets mobilapp (for eksempel «papacalin»), dit innloggingskoden til et medlem sendes tilbake. Flere skilles med komma. La stå tomt hvis nettstedet ikke har noen app: tilkobling fra en app blir da avvist.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identifikatoren til nettstedets app i App Store («Bundle ID», for eksempel «com.example.app»). Sammen med Apple-teamets identifikator lar den appen åpne Apple-vinduet selv og bruke fingeravtrykkene og ansiktene som er registrert for nettstedet.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adresser på nettstedet som iPhone åpner i appen når den er installert, én per linje, der «*» erstatter det som varierer (for eksempel «/catalogue/*»). Er feltet tomt, åpnes ingen lenker i appen. Android-appen oppgir selv sine egne.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Et medlem oppretter fra kontoen sin profilen til barna sine under 15 år (samtykke fra foreldrene, artikkel 45 i den franske personvernloven, loi Informatique et libertés): et brukernavn og et passord som barnet bruker til å logge inn på egen hånd, på innloggingssiden for barn.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Hva krediteringen «Driftet av» viser i bunnteksten: none, logo, name eller logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Hva krediteringen «Laget av» viser i bunnteksten: none, logo, name eller logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>E-postadressen e-poster sendes fra, f.eks. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Navnet som brukes når nettstedet sender varsler.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-postadressen for svar (valgfritt, ellers brukes avsenderadressen)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Navnet som hører til e-postadressen for svar</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-postadressen som mottar varslene (kontakt, bestillinger ...), f.eks. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Navnet som brukes for mottak av varsler fra nettstedet.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>En administrator som logger inn med passord fra en ukjent nettleser, får en sekssifret kode på e-post som må skrives inn før nettstedet åpnes. Nettleseren huskes så i 30 dager, eller til passordet endres neste gang. Hvis e-posten ikke kan sendes, går innloggingen gjennom uten kode.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Identifikatoren («Key ID») til «Sign in with Apple»-nøkkelen som er opprettet for dette nettstedet, 10 tegn.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Hele innholdet i .p8-filen til denne nøkkelen, som Apple bare lar deg laste ned én gang. Må aldri deles: den er alene nok til å utgi seg for dette nettstedet overfor Apple.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Tjenesteidentifikatoren («Services ID») som er opprettet for dette nettstedet i Apple Developer-kontoen: sammen med de tre neste innstillingene slår den på knappen «Fortsett med Apple» på innloggingssiden, som Apple krever av en iPhone-app som tilbyr Google. Se prosedyren «Koble til Apple-innlogging». La stå tomt for ikke å tilby Apple-innlogging.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Teamidentifikatoren («Team ID») til Apple Developer-kontoen, 10 tegn, som står på siden «Membership details».</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identifikatoren til en OAuth-klient av typen «iOS» opprettet i Google Cloud-konsollen, i samme prosjekt som nettstedets. La stå tomt hvis appen ikke finnes for iPhone: Google-innloggingen går da via nettleseren.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Klientidentifikatoren («OAuth-klient-ID») til Google-prosjektet for dette nettstedet, som slår på knappen «Fortsett med Google» på innloggingssiden. Se prosedyren «Koble til Google-innlogging». La stå tomt for ikke å tilby Google-innlogging.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Klienthemmeligheten som hører til identifikatoren over. Må aldri deles: den er alene nok til å utgi seg for dette nettstedet overfor Google.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Lar medlemmene logge inn med fingeravtrykk, ansikt eller koden på enheten sin, i tillegg til de andre måtene. Alt blir på enheten: nettstedet mottar verken fingeravtrykk eller ansikt.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Ordlyden i krediteringen i bunnteksten: made («Laget av») eller powered («Drevet av»), for et nettsted som bruker systemet uten å være laget av utvikleren</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Åpner /api/mcp: en KI-agent (Claude Code, Claude Desktop …) arbeider der med rettighetene til kontoen agenttokenet hører til, begrenset til det tokenet tillater. Uten avkrysning svarer adressen 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Landet nettstedet administreres fra, slik det vises i humans.txt, f.eks. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Blokken «THANKS» i humans.txt, én takk per linje (rammeverk, forfattere, bidragsytere).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Melder nye, endrede eller slettede sider til IndexNow (Bing, Yandex, Seznam, Naver) hver gang nettstedskartene lages, slik at de gjennomsøkes på nytt i løpet av minutter og ikke først neste gang nettstedskartet leses. Slått på som standard, bare i produksjon, aldri på et nettsted som holdes utenfor søkemotorene. Google bruker ikke IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Sammendrag av nettstedet i én setning, brukt som sitert innledning i llms.txt. Er feltet tomt, skrives ingen llms.txt, med mindre en bundle oppgir URL-er med tittel.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Robotene som blokkeres når innstillingen over er slått på, som en JSON-array. Svarmotorene som siterer sidene de leser (Claude-User, OAI-SearchBot, PerplexityBot …), er utelatt med vilje: å blokkere dem gjør bare at du blir mindre synlig.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Fellesskapets liste som din egen suppleres fra hver natt, uten at svarmotorene noen gang legges til. Skriv «none» for å holde listen ved like for hånd: da lastes ingenting ned. Er feltet tomt, skrives oppføringen på nytt med standardkilden neste gang konfigurasjonene lastes.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blokkerer robotene som høster sider for å trene modeller. Slått på som standard. Svarmotorene (Claude-User, OAI-SearchBot, PerplexityBot …) blokkeres aldri: de leser en side for å svare på et spørsmål og siterer den, og det er de som leser llms.txt. Dette er uansett bare en erklæring, og ingenting håndhever den.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Forbudte baner i robots.txt, som en JSON-array (f.eks. ["/*.pdf$"]). Er feltet tomt, kan hele nettstedet gjennomsøkes.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Skrives nøyaktig som det står i gruppen «User-agent: *» i robots.txt, for det innstillingene over ikke dekker. Et privat nettsted oppgir bare sin egen regel, så disse linjene skrives ikke der.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Tar dette nettstedet ut av søkemotorene: robots.txt forbyr da all gjennomsøking, og ingen llms.txt skrives. Dette er bare en erklæring - det som ikke skal kunne nås, må ligge bak en innlogging, aldri bak denne innstillingen.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Antall dager en linje blir stående i endringsloggen. 0 beholder alt.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Selgerens postadresse, som brukes i angreskjemaet i salgsvilkårene. Valgfritt, la stå tomt for et nettsted som drives hjemmefra.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Setning som vises på oppføringer med en aldersgrense (bok, produkt). Er feltet tomt, vises ingenting (HTML er tillatt)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Forfatteren som oppgis i metadataene</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Navnet på MySQL-databasen som skal sikkerhetskopieres</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-vert for sikkerhetskopiene</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-passord for sikkerhetskopiene</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-bruker for sikkerhetskopiene</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Andre MySQL-databaser nettstedet er avhengig av (for eksempel et statistikkverktøy installert ved siden av), skilt med komma. De sikkerhetskopieres med samme påloggingsinformasjon som hoveddatabasen, med ett arkiv per database: kontoen må derfor ha tilgang til hver av dem. Er feltet tomt, sikkerhetskopieres bare hoveddatabasen</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-postadresse for rapporter og feil fra sikkerhetskopieringen</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Når det er gått lengre tid enn dette uten en registrert sikkerhetskopi, varsler dashbordet. Det er det eneste signalet en sikkerhetskopiering som ikke kjører i det hele tatt, kan gi</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Når det er gått lengre tid enn dette uten en kopi utenfor serveren, varsler dashbordet. En sikkerhetskopi som aldri har forlatt maskinen, beskytter ikke mot noe</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Rclone-målet for kopien utenfor serveren, på formen «remote:bane» (f.eks. storagebox:example.com). Påloggingsinformasjonen blir i konfigurasjonen til rclone, aldri her. Er feltet tomt, sendes ingenting: da er det en ekstern maskin som henter sikkerhetskopiene</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Antall dager sikkerhetskopiene beholdes på serveren. Kopien utenfor serveren må beholde flere, ellers laster den hver gang ned på nytt det den nettopp har slettet. 0 beholder alle arkivene</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Navn, adresse og kontaktinformasjon til forbrukermekleren nettstedet er tilsluttet, som oppgis i salgsvilkårene (påkrevd for salg til privatpersoner)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Offentlig e-postadresse for kontakt, som vises på de juridiske sidene</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Offentlig telefonnummer for kontakt, som vises på de juridiske sidene</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Navnet på den ansvarlige utgiveren (påkrevd i den juridiske informasjonen)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Byen eller det franske departementet der den ansvarlige utgiveren bor</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Fullt navn på personvernombudet (DPO), påkrevd i personvernerklæringen</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Datoen nettstedet ble lagt ut på nett (ÅÅÅÅ-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Uten avkrysning slutter personvernerklæringen å beskrive en konto, et passord og en påloggingsidentifikator: på et nettsted som ikke har noe av dette, ville teksten beskrive behandlinger som ikke finnes. La det være krysset av så snart det finnes kontoer, selv om registreringen er stengt. Siden User-entiteten ligger i nettstedets scaffold og ikke i en bundle, kan dette ikke stilles inn automatisk.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Antall dager historikken fra helsesjekkene beholdes i databasen. Det siste resultatet av hver sjekk beholdes alltid, uansett alder. 0 beholder hele historikken</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Bane eller URL til logoen til driftsleverandøren</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Navnet på driftsleverandøren, som vises når krediteringen viser et navn</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL-en til driftsleverandøren, f.eks. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Driftsleverandøren til nettstedet, som vises i den juridiske informasjonen (HTML er tillatt)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Bane eller URL til logoen til utvikleren/byrået</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Navnet på utvikleren/byrået, som vises når krediteringen viser et navn</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL-en til utvikleren/byrået, f.eks. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Slår vedlikeholdsmodus på (true) eller av (false)</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hashverdi for å komme inn på nettstedet i vedlikeholdsmodus (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-postadressen som varsles om viktige sendinger som feiler i Messenger (valgfritt)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Antall dager Messenger-meldinger som feilet, beholdes før de ryddes bort. 0 beholder alle</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Navnet på nettstedet: f.eks. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Antall dager en ødelagt lenke blir stående i listen etter den siste forespørselen. 0 beholder alt.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Eieren av nettstedet, som vises i den juridiske informasjonen (HTML er tillatt)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Produsenten/utvikleren av nettstedet, som vises i den juridiske informasjonen (HTML er tillatt)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Avviser med 429 mange raske forespørsler fra samme adresse (IPv6 telles per /64): 60 forespørsler per 10 sekunder. Beskytter antallet databasetilkoblinger, som en kraftig innhøsting av sider ellers bruker opp. Forespørslene fra overvåkingskonsollen telles ikke.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>En ny konto forblir stengt etter at adressen er bekreftet: du får en e-post med navnet og en knapp for å godkjenne den, og deretter får innehaveren beskjed. Legg til feltene «firstname» og «lastname» i registreringsskjemaet for å få med navnet.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Rollen som kreves for konfigurasjonen, f.eks. ROLE_ADMIN (standard)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Rollen som åpner administrasjonen, men ikke noe mer, f.eks. ROLE_CONTRIBUTOR (standard): hvert skjermbilde avgjør om det slipper inn bidragsytere</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Rollen som kreves for redaktørhandlinger, f.eks. ROLE_EDITOR (standard)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-postadressen for å melde fra om et sikkerhetshull, oppgitt i security.txt og på siden Datasikkerhet (kontaktadressen hvis feltet er tomt)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Delt nøkkel som en konsoll må oppgi for å lese statusrapporten til dette nettstedet - minst 32 tegn, f.eks. «openssl rand -hex 32» (er den tom eller kortere, får ingen svar)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Tidssonen datoene vises i, både på nettstedet og i administrasjonen. Datoene lagres fortsatt i serverens tid</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL-en til nettstedet, f.eks. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL-en til personvernerklæringen, f.eks. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL-en til bruksvilkårene, f.eks. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Send en e-post til nettstedet (adressen «E-post (mottaker)») hver gang en brukerkonto opprettes</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>En konto som ikke har vært logget inn på så mange dager, anonymiseres, fordi personvernforordningen (GDPR) krever at personopplysninger ikke lagres uten tidsgrense. CNIL anbefaler omtrent 3 år (1095). 0 beholder alle kontoene</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Hvor mange dager før anonymiseringen innehaveren får en første e-post, før den siste påminnelsen. 0, eller et lavere tall enn for den siste påminnelsen, gjør at bare den siste sendes</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Hvor mange dager før anonymiseringen innehaveren får en e-post med oppfordring om å logge inn, noe som er nok til å beholde kontoen</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Ekstra roller som kan velges (i tillegg til ROLE_USER), JSON-array, f.eks. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Sertifikatfingeravtrykk for Android-appen</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Pakkenavn for Android-appen</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>URL-skjemaer for mobilappene</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Identifikator for iPhone-appen</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Adresser som åpnes av iPhone-appen</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Barneprofiler</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Vis krediteringen «Driftet av»</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Vis krediteringen «Laget av»</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-post (avsender)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Navn for e-post (avsender)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-post (svar til)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Navn for e-post (svar til)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-post (mottaker)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Navn for e-post (mottaker)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Kode på e-post for administratorer på en ny enhet</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (innlogging)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Privat Apple-nøkkel, .p8-fil (innlogging)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (innlogging)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (innlogging)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Google-klientidentifikator for iPhone-appen</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google OAuth-klientidentifikator (innlogging)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google OAuth-klienthemmelighet (innlogging)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Innlogging med fingeravtrykk eller ansikt</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Ordlyd i krediteringen «Laget av»</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Åpne nettstedet for KI-agenter (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt - land</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt - takk til</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow - meld endrede sider</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt - sammendrag</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt - liste over KI-roboter</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt - kilde for KI-roboter</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt - blokker KI-roboter</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt - forbudte baner</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt - ekstra linjer</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt - nettsted utenfor søkemotorene</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Oppbevaring av endringsloggen (dager)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postadresse</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Aldersadvarsel</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Nettstedets forfatter</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Database som skal sikkerhetskopieres</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Vert for databasen som skal sikkerhetskopieres</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Passord for databasen som skal sikkerhetskopieres</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Bruker for databasen som skal sikkerhetskopieres</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Andre databaser som skal sikkerhetskopieres</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-post for sikkerhetskopiering</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Høyeste alder på en sikkerhetskopi (timer)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Høyeste alder på kopien utenfor serveren (timer)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Mål utenfor serveren (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Oppbevaring av sikkerhetskopier (dager)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Forbrukermekler</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Kontaktadresse (e-post)</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Kontakttelefon</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Ansvarlig utgiver</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Den ansvarlige utgiverens bosted</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Personvernombud (DPO)</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Dato nettstedet ble lagt ut på nett</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Nettstedet har brukerkontoer</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Oppbevaring av helsesjekken (dager)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Driftsleverandørens logo</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Driftsleverandørens navn</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Driftsleverandørens URL</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Nettstedets driftsleverandør</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Utviklerens logo</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Utviklerens navn</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Utviklerens URL</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Vedlikehold av nettstedet</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Hashverdi for vedlikehold av nettstedet</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-post for Messenger-varsler</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Oppbevaring av Messenger-feil (dager)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Nettstedets navn</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Oppbevaring av ødelagte lenker (dager)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Nettstedets eier</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Nettstedets produsent</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Hastighetsbegrensning</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registreringer til godkjenning</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Nettstedets administratorrolle</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Nettstedets bidragsyterrolle</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Nettstedets redaktørrolle</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-post for å melde fra om et sikkerhetshull</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Nøkkel for statusrapporten</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Tidssone</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Nettstedets URL</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL til personvernerklæringen</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL til bruksvilkårene</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Varsel når en konto opprettes</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Dager uten aktivitet før anonymisering</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Første påminnelse før anonymisering (dager)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Siste påminnelse før anonymisering (dager)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Tilgjengelige brukerroller</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

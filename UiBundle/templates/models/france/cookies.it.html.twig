@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Questo sito utilizza diversi cookie e tecnologie simili, suddivisi in più categorie, ciascuna trattata in modo diverso ai sensi del regolamento generale sulla protezione dei dati (GDPR):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Cookie di sessione</h2>
+		<div class="text text-justify">
+			Un cookie tecnico, strettamente necessario al funzionamento del sito (navigazione, mantenimento dell'accesso), viene installato automaticamente. In conformità alla normativa, questo cookie non richiede il consenso dell'utente.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.it.html.twig', '@c975LUi/models/france/providers/analytics.it.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Contenuti di terzi incorporati</h2>
+		<div class="text text-justify">
+			Alcune pagine possono incorporare contenuti ospitati da un sito terzo (un video YouTube, per esempio). Questi contenuti installano i propri cookie e richiedono il consenso esplicito dell'utente, raccolto tramite il banner mostrato in fondo alla pagina. Finché l'utente non ha accettato, questi contenuti non vengono caricati.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		L'utente può in qualsiasi momento modificare la propria scelta sui contenuti di terzi, o disattivare tutti i cookie dalle impostazioni del proprio browser. Per maggiori informazioni, in caso di dubbi o se occorre una precisazione, è possibile contattarci liberamente.
+	</div>
+	<div data-legal-id="learn-more">
+		Per approfondire, ecco che cosa dice la legge in Francia: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

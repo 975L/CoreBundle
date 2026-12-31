@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Wat wij kunnen beloven</h2>
+		<div>
+			Geen enkele website is onfeilbaar, en <strong>{{ legal_var('site-name') }}</strong> beweert dat ook niet te zijn. Deze pagina beschrijft de maatregelen die uw gegevens beschermen en de gevolgen van een incident beperken.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Verbinding met de site</h2>
+		<div>
+			De uitwisseling tussen uw browser en de site is versleuteld (https): wat u er invoert, gaat niet leesbaar over het netwerk.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Toegestane inhoud</h3>
+		<div>
+			De site geeft uw browser aan uit welke bronnen hij inhoud mag laden (Content Security Policy). Dat beperkt de gevolgen van kwaadaardige code die er zou worden binnengebracht.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Wachtwoorden</h2>
+		<div>
+			Uw wachtwoord wordt nooit leesbaar opgeslagen: alleen de hash ervan wordt bewaard, en wij kunnen het niet lezen. Een nieuw wachtwoord moet kleine letters, hoofdletters, cijfers en tekens combineren, en wordt geweigerd als het in een bekend datalek voorkomt.
+		</div>
+		<div>
+			Kies een wachtwoord dat u nergens anders gebruikt. Wij vragen u er nooit om, niet per e-mail en niet per telefoon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Back-ups</h2>
+		<div>
+			Van de site wordt regelmatig een back-up gemaakt, zodat hij na een incident kan worden hersteld. Deze back-ups zijn niet toegankelijk voor het publiek.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Afzonderlijke kopie</h3>
+		<div>
+			Een kopie ervan wordt bewaard buiten de server die de site host.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Updates</h2>
+		<div>
+			Vóór elke livegang worden de softwarecomponenten van de site vergeleken met de openbare lijst van bekende beveiligingslekken. Een gemeld lek wordt vóór de livegang verholpen.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Onafhankelijke controle</h2>
+		<div>
+			De beveiligingsconfiguratie van de site wordt beoordeeld door Observatory van Mozilla, een gratis en onafhankelijke dienst. Bij de laatste controle, op {{ legal_var('observatory-date') }}, kreeg ze de beoordeling <strong>{{ legal_var('observatory-grade') }}</strong>, op een schaal van F tot A+.
+		</div>
+		<div>
+			Het rapport is openbaar: {{ legal_var('observatory-report') }}. Deze beoordeling betreft de instellingen die van buitenaf zichtbaar zijn, en niet de hele beveiliging van de site.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Een beveiligingslek melden</h2>
+		<div>
+			Denkt u een beveiligingslek te hebben gevonden, schrijf ons dan op <strong>{{ legal_var('site-security-email') }}</strong> en beschrijf wat u hebt vastgesteld en het adres van de betreffende pagina. Maak het lek niet openbaar voordat wij het hebben kunnen verhelpen, en bekijk geen gegevens van andere personen.
+		</div>
+	</section>
+</div>

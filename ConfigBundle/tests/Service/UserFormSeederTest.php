@@ -33,6 +33,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserFormSeederTest extends TestCase
 {
+    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
+
     private function createSeeder(array &$persisted, array $existingForms = [], array $existingTemplates = [], string $defaultLocale = 'fr', bool $existingFormsHaveLinks = true, array $siteLocales = ['fr', 'en', 'es']): UserFormSeeder
     {
         $entityManager = $this->createStub(EntityManagerInterface::class);
@@ -69,13 +71,13 @@ class UserFormSeederTest extends TestCase
         );
     }
 
-    // Nothing seeded is a translation key left unresolved, in any of the three languages: it would be that string, not the sentence, that a visitor receives
+    // Nothing seeded is a translation key left unresolved, in any of the languages shipped: it would be that string, not the sentence, that a visitor receives
     public function testEverySentenceOfTheAccountEmailsIsTranslated(): void
     {
         $persisted = [];
 
-        foreach ($this->createSeeder($persisted)->getEmailTemplates() as $name => $blocksByLocale) {
-            $this->assertSame(['fr', 'en', 'es'], array_keys($blocksByLocale), $name);
+        foreach ($this->createSeeder($persisted, siteLocales: self::LOCALES)->getEmailTemplates() as $name => $blocksByLocale) {
+            $this->assertSame(self::LOCALES, array_keys($blocksByLocale), $name);
 
             foreach ($blocksByLocale as $locale => $blocks) {
                 foreach ($blocks as [, $heading, , , $label]) {
@@ -96,7 +98,7 @@ class UserFormSeederTest extends TestCase
     {
         $persisted = [];
 
-        foreach ($this->createSeeder($persisted)->getEmailTemplates()[ChildRecoveryMailer::EMAIL_TEMPLATE] as $locale => $blocks) {
+        foreach ($this->createSeeder($persisted, siteLocales: self::LOCALES)->getEmailTemplates()[ChildRecoveryMailer::EMAIL_TEMPLATE] as $locale => $blocks) {
             $this->assertStringContainsString('{{ pseudos }}', (string) $blocks[1][3], $locale);
             $this->assertSame('{{ children_url }}', $blocks[3][5], $locale);
         }
@@ -107,7 +109,7 @@ class UserFormSeederTest extends TestCase
     {
         $persisted = [];
 
-        foreach ($this->createSeeder($persisted)->getEmailTemplates()[InvitationSender::EMAIL_TEMPLATE] as $locale => $blocks) {
+        foreach ($this->createSeeder($persisted, siteLocales: self::LOCALES)->getEmailTemplates()[InvitationSender::EMAIL_TEMPLATE] as $locale => $blocks) {
             $this->assertStringContainsString('{{ site }}', (string) $blocks[1][3], $locale);
             $this->assertSame('{{ invitation_url }}', $blocks[3][5], $locale);
         }
@@ -118,7 +120,7 @@ class UserFormSeederTest extends TestCase
     {
         $translator = new Translator($defaultLocale);
         $translator->addLoader('xlf', new XliffFileLoader());
-        foreach (['fr', 'en', 'es'] as $locale) {
+        foreach (self::LOCALES as $locale) {
             $translator->addResource('xlf', __DIR__ . '/../../translations/config.' . $locale . '.xlf', $locale, 'config');
         }
 
@@ -243,14 +245,14 @@ class UserFormSeederTest extends TestCase
     // The default language's e-mail is never empty nor made of raw keys: English for one not shipped, the parent's sentences for a regional one
     public function testTheDefaultLanguageEmailIsAlwaysWorded(): void
     {
-        foreach ([['de'], ['de', 'es'], ['fr_CA'], ['fr_CA', 'es']] as $siteLocales) {
+        foreach ([['ja'], ['ja', 'es'], ['fr_CA'], ['fr_CA', 'es']] as $siteLocales) {
             $persisted = [];
             $this->createSeeder($persisted, defaultLocale: $siteLocales[0], siteLocales: $siteLocales)->ensureResetPasswordRequestForm();
 
             $emailTemplate = $this->emailTemplates($persisted)[0];
             $this->assertSame($siteLocales[0], $emailTemplate->getLocale());
             $this->assertSame(
-                'de' === $siteLocales[0] ? 'Reset my password' : 'Réinitialiser mon mot de passe',
+                'ja' === $siteLocales[0] ? 'Reset my password' : 'Réinitialiser mon mot de passe',
                 $emailTemplate->getBlocks()->toArray()[2]->getLabel()
             );
         }
@@ -264,7 +266,7 @@ class UserFormSeederTest extends TestCase
         $this->assertSame('Contraseña', $this->forms($persisted)[0]->getFields()->toArray()[1]->getLabel());
 
         $persisted = [];
-        $this->createSeeder($persisted, defaultLocale: 'de')->ensureRegisterForm();
+        $this->createSeeder($persisted, defaultLocale: 'ja')->ensureRegisterForm();
         $this->assertSame('Password', $this->forms($persisted)[0]->getFields()->toArray()[1]->getLabel());
     }
 }

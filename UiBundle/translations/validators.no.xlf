@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="no" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>En e-postmal har allerede dette navnet på dette språket</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Denne typen blokk må ha et bilde.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formelen «%output%»: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Formatet støttes ikke for denne rollen - bruk et bilde i %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Filer med filendelsen «.%extension%» kan ikke lastes opp her.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Denne SVG-filen kan ikke leses: eksporter den på nytt fra tegneprogrammet ditt.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Denne adressen godtas ikke: bruk en http- eller https-lenke, mailto, tel eller en bane på nettstedet.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Sluttdatoen for visning må komme etter startdatoen.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Vi kunne ikke bekrefte at innsendingen kommer fra et menneske, prøv igjen</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Du må krysse av i denne boksen.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Domenet til denne e-postadressen ser ikke ut til å ta imot e-post</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>En fordelslinje kan inneholde høyst {{ limit }} argumenter.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>To alternativer kan ikke ha samme verdi (%values%): formlene ville ikke vite hvilken de skal lese. Skriv for eksempel «1.0» i stedet for «1».</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>En hero-seksjon kan inneholde høyst {{ limit }} bilder.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Vi finner ikke denne adressen. Kontroller den, eller plasser punktet med GPS-koordinater.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Skriv inn en adresse, eller plasser punktet med GPS-koordinater.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Skriv inn både breddegrad og lengdegrad.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Passordet må ha minst 8 tegn og inneholde en liten bokstav, en stor bokstav, et tall og et spesialtegn</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Passordet kan ikke være lengre enn {{ limit }} tegn</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Passordene er ikke like</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

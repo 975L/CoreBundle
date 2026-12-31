@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256-Fingerabdrücke der Zertifikate, mit denen die Android-App signiert wird, einer pro Zeile: der aus der Play Console (Konfiguration, App-Signatur) und der Ihrer eigenen Testversionen. Ein falsch geschriebener Fingerabdruck wird ignoriert.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Paketname der App der Website bei Google Play (zum Beispiel „com.example.app“). Zusammen mit den Zertifikatfingerabdrücken kann die App damit selbst das Google-Fenster öffnen und die für die Website gespeicherten Fingerabdrücke verwenden.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>URL-Schema der mobilen App der Website (zum Beispiel „papacalin“), an das der Anmeldecode eines Mitglieds übergeben wird. Mehrere durch Kommas getrennt. Leer lassen, wenn die Website keine App hat: Die Anmeldung einer App wird dann abgelehnt.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Kennung der App der Website im App Store („Bundle ID“, zum Beispiel „com.example.app“). Zusammen mit der Apple-Teamkennung kann die App damit selbst das Apple-Fenster öffnen und die für die Website gespeicherten Fingerabdrücke und Gesichter verwenden.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adressen der Website, die das iPhone in der App öffnet, wenn sie installiert ist, eine pro Zeile, wobei „*“ für den variablen Teil steht (zum Beispiel „/catalogue/*“). Leer wird kein Link in der App geöffnet. Die Android-App deklariert ihre Adressen selbst.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Ein Mitglied erstellt in seinem Konto das Profil seiner Kinder unter 15 Jahren (Einwilligung der Eltern, Artikel 45 des französischen Datenschutzgesetzes „Informatique et libertés“): einen Benutzernamen und ein Passwort, mit denen sich das Kind selbst auf der Anmeldeseite für Kinder anmeldet.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Was der Hinweis „Gehostet von“ in der Fußzeile anzeigt: none, logo, name oder logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Was der Hinweis „Erstellt von“ in der Fußzeile anzeigt: none, logo, name oder logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Absenderadresse der E-Mails, z. B. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Name, unter dem die Website Benachrichtigungen versendet.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-Mail-Adresse für Antworten (optional, sonst wird die Absenderadresse verwendet)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Name zur E-Mail-Adresse für Antworten</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-Mail-Adresse, an die Benachrichtigungen gehen (Kontakt, Bestellungen ...), z. B. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Name, unter dem Benachrichtigungen der Website empfangen werden.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Ein Administrator, der sich in einem unbekannten Browser mit Passwort anmeldet, erhält per E-Mail einen 6-stelligen Code, der vor dem Zugriff auf die Website einzugeben ist. Der Browser wird danach 30 Tage lang erkannt oder bis zur nächsten Passwortänderung. Geht die E-Mail nicht hinaus, erfolgt die Anmeldung ohne Code.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Kennung („Key ID“) des für diese Website erstellten Schlüssels „Sign in with Apple“, 10 Zeichen.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Vollständiger Inhalt der .p8-Datei dieses Schlüssels, die Apple nur einmal herunterladen lässt. Niemals weitergeben: Damit allein kann sich jemand gegenüber Apple als diese Website ausgeben.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Für diese Website im Apple-Developer-Konto erstellte Dienstkennung („Services ID“): Zusammen mit den drei folgenden Einstellungen aktiviert sie auf der Anmeldeseite die Schaltfläche „Weiter mit Apple“, die Apple für eine iPhone-App mit Google-Anmeldung vorschreibt. Siehe die Anleitung „Apple-Anmeldung einrichten“. Leer lassen, um die Apple-Anmeldung nicht anzubieten.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Teamkennung („Team ID“) des Apple-Developer-Kontos, 10 Zeichen, zu finden auf der Seite „Membership details“.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Kennung eines OAuth-Clients vom Typ „iOS“, der in der Google Cloud Console im selben Projekt wie der Client der Website erstellt wurde. Leer lassen, wenn es die App nicht für das iPhone gibt: Die Google-Anmeldung läuft dort dann über den Browser.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Client-Kennung („OAuth-Client-ID“) des Google-Projekts dieser Website, die auf der Anmeldeseite die Schaltfläche „Weiter mit Google“ aktiviert. Siehe die Anleitung „Google-Anmeldung einrichten“. Leer lassen, um die Google-Anmeldung nicht anzubieten.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Client-Geheimnis zur obigen Kennung. Niemals weitergeben: Damit allein kann sich jemand gegenüber Google als diese Website ausgeben.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Bietet Mitgliedern an, sich zusätzlich zu den anderen Möglichkeiten mit dem Fingerabdruck, dem Gesicht oder dem Code ihres Geräts anzumelden. Alles bleibt auf dem Gerät: Die Website erhält weder Fingerabdruck noch Gesicht.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Formulierung des Hinweises in der Fußzeile: made („Erstellt von“) oder powered („Betrieben mit“), für eine Website, die das System nutzt, ohne damit erstellt worden zu sein</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Öffnet /api/mcp: Ein KI-Agent (Claude Code, Claude Desktop …) handelt dort mit den Rechten des Kontos seines Agent-Tokens, beschränkt auf das, was dieses Token erlaubt. Deaktiviert antwortet die Adresse mit 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Land, aus dem die Website verwaltet wird, so wie es in humans.txt steht, z. B. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Der Block „THANKS“ in humans.txt, ein Dank pro Zeile (Frameworks, Autoren, Mitwirkende).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Meldet neue, geänderte oder gelöschte Seiten bei jeder Erstellung der Sitemaps an IndexNow (Bing, Yandex, Seznam, Naver), damit sie innerhalb weniger Minuten neu gecrawlt werden statt erst beim nächsten Abruf der Sitemap. Standardmäßig aktiviert, nur in der Produktion, nie auf einer von Suchmaschinen ausgeschlossenen Website. Google verwendet IndexNow nicht.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Zusammenfassung der Website in einem Satz, als zitierte Einleitung von llms.txt verwendet. Bleibt das Feld leer, wird keine llms.txt geschrieben, es sei denn, ein Bundle deklariert URLs mit Titel.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Die Crawler, die blockiert werden, wenn die obige Einstellung aktiviert ist, als JSON-Array. Antwortmaschinen, die gelesene Seiten zitieren (Claude-User, OAI-SearchBot, PerplexityBot …), fehlen hier absichtlich: Sie zu blockieren kostet nur Sichtbarkeit.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Die Community-Liste, aus der Ihre Liste jede Nacht ergänzt wird, ohne je die Antwortmaschinen hinzuzufügen. Tragen Sie „none“ ein, um Ihre Liste von Hand zu pflegen: Dann wird nichts heruntergeladen. Bleibt der Eintrag leer, wird er beim nächsten Laden der Konfigurationen mit der Standardquelle neu geschrieben.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blockiert die Crawler, die Seiten abgreifen, um Modelle zu trainieren. Standardmäßig aktiviert. Antwortmaschinen (Claude-User, OAI-SearchBot, PerplexityBot …) werden nie blockiert: Sie lesen eine Seite, um eine Frage zu beantworten und sie dabei zu zitieren, und sie sind es, die llms.txt lesen. Ohnehin nur eine Bitte, nichts erzwingt sie.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>In robots.txt verbotene Pfade, als JSON-Array (z. B. ["/*.pdf$"]). Leer darf die gesamte Website gecrawlt werden.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Wird unverändert in die Gruppe „User-agent: *“ von robots.txt geschrieben, für alles, was die obigen Einstellungen nicht abdecken. Eine private Website deklariert nur ihre eigene Regel, diese Zeilen werden dort also nicht geschrieben.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Nimmt diese Website aus den Suchmaschinen: robots.txt verbietet dann jedes Crawling, und es wird keine llms.txt geschrieben. Nur eine Bitte – was nicht erreichbar sein darf, gehört hinter eine Anmeldung, nie hinter diese Einstellung.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Anzahl der Tage, die eine Zeile im Änderungsprotokoll bleibt. 0 bewahrt alles auf.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Postanschrift des Verkäufers, übernommen im Widerrufsformular der Allgemeinen Verkaufsbedingungen. Optional, leer lassen bei einer Website, die von einer Privatwohnung aus betrieben wird.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Satz, der auf Datenblättern mit Altersangabe (Buch, Produkt) angezeigt wird. Leer wird nichts angezeigt (HTML erlaubt)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Der Autor, der in den Metadaten angegeben wird</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Name der zu sichernden MySQL-Datenbank</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-Host für die Datensicherungen</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-Passwort für die Datensicherungen</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-Benutzer für die Datensicherungen</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Weitere MySQL-Datenbanken, von denen die Website abhängt (zum Beispiel ein daneben installiertes Statistikwerkzeug), durch Kommas getrennt. Sie werden mit denselben Zugangsdaten wie die Hauptdatenbank gesichert, ein Archiv pro Datenbank: Das Konto muss also auf jede Zugriff haben. Leer wird nur die Hauptdatenbank gesichert</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-Mail-Adresse für Sicherungsberichte und Fehler</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Nach dieser Frist ohne aufgezeichnete Datensicherung schlägt das Dashboard Alarm. Es ist das einzige Zeichen, das eine Sicherung geben kann, die überhaupt nicht mehr läuft</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Nach dieser Frist ohne eine vom Server ausgelagerte Kopie schlägt das Dashboard Alarm. Eine Sicherung, die den Rechner nie verlassen hat, schützt vor nichts</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>rclone-Ziel der externen Kopie in der Form „remote:pfad“ (z. B. storagebox:example.com). Die Zugangsdaten bleiben in der rclone-Konfiguration, nie hier. Leer wird nichts gesendet: In dieser Betriebsart holt ein externer Rechner die Sicherungen ab</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Anzahl der Tage, für die Sicherungen auf dem Server aufbewahrt werden. Die externe Kopie muss mehr davon behalten, sonst lädt sie bei jedem Durchlauf erneut herunter, was sie gerade gelöscht hat. 0 bewahrt alle Archive auf</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Name, Adresse und Kontaktdaten der Verbraucherschlichtungsstelle, der die Website angeschlossen ist, genannt in den Allgemeinen Verkaufsbedingungen (Pflicht für den Verkauf an Privatpersonen)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Öffentliche Kontakt-E-Mail-Adresse, die auf den rechtlichen Seiten angezeigt wird</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Öffentliche Telefonnummer, die auf den rechtlichen Seiten angezeigt wird</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Name des Verantwortlichen für die Veröffentlichung (für das Impressum erforderlich)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Wohnort oder Departement des Verantwortlichen für die Veröffentlichung</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Vollständiger Name des Datenschutzbeauftragten, für die Datenschutzerklärung erforderlich</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Datum, an dem die Website online ging (JJJJ-MM-TT)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Deaktiviert beschreibt die Datenschutzerklärung kein Konto, kein Passwort und keine Anmeldekennung mehr: Auf einer Website ohne Konten beschreibt dieser Text Verarbeitungen, die es nicht gibt. Aktiviert lassen, sobald Konten bestehen, auch wenn die Registrierung geschlossen ist. Da die Entität User im Scaffold der Website liegt und nicht in einem Bundle, ist keine automatische Einstellung möglich.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Anzahl der Tage, für die der Verlauf der Zustandsprüfungen in der Datenbank aufbewahrt wird. Das letzte Ergebnis jeder Prüfung bleibt immer erhalten, wie alt es auch ist. 0 bewahrt den gesamten Verlauf auf</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Pfad oder URL des Logos des Hosting-Anbieters</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Name des Hosting-Anbieters, angezeigt, wenn der Hinweis einen Namen zeigt</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL des Hosting-Anbieters, z. B. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Hosting-Anbieter der Website, im Impressum angezeigt (HTML erlaubt)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Pfad oder URL des Logos des Entwicklers/der Agentur</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Name des Entwicklers/der Agentur, angezeigt, wenn der Hinweis einen Namen zeigt</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL des Entwicklers/der Agentur, z. B. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Aktiviert (true) oder deaktiviert (false) den Wartungsmodus</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash für den Zugriff auf die Website im Wartungsmodus (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-Mail-Adresse, die bei wichtigen Versandfehlern von Messenger benachrichtigt wird (optional)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Tage, für die fehlgeschlagene Messenger-Nachrichten vor der Bereinigung aufbewahrt werden. 0 bewahrt alle auf</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Name der Website: z. B. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Anzahl der Tage, die ein defekter Link nach dem letzten Aufruf aufgelistet bleibt. 0 bewahrt alles auf.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Eigentümer der Website, im Impressum angezeigt (HTML erlaubt)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Produzent/Entwickler der Website, im Impressum angezeigt (HTML erlaubt)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Weist schnelle Anfrageserien von derselben Adresse mit 429 ab (IPv6 nach ihrem /64 gezählt): 60 Anfragen je 10 Sekunden. Schützt die Zahl der Datenbankverbindungen, die eine massenhafte Abfrage erschöpfen würde. Die Abfragen der Überwachungskonsole werden nicht gezählt.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Ein neues Konto bleibt nach der Bestätigung seiner Adresse geschlossen: Sie erhalten eine E-Mail mit dem Namen und einer Schaltfläche zur Freigabe, danach wird der Inhaber benachrichtigt. Fügen Sie dem Registrierungsformular die Felder „firstname“ und „lastname“ hinzu, um den Namen zu sehen.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Für die Konfiguration erforderliche Rolle, z. B. ROLE_ADMIN (Standard)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Rolle, die das Backoffice öffnet, ohne etwas anderes zu erlauben, z. B. ROLE_CONTRIBUTOR (Standard): Jeder Bildschirm entscheidet, ob er Mitarbeiter zulässt</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Für Redakteursaktionen erforderliche Rolle, z. B. ROLE_EDITOR (Standard)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-Mail-Adresse zum Melden einer Sicherheitslücke, angegeben in security.txt und auf der Seite zur Datensicherheit (die Kontakt-E-Mail, wenn leer)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Gemeinsamer Schlüssel, den eine Konsole vorlegen muss, um den Statusbericht dieser Website zu lesen – mindestens 32 Zeichen, z. B. „openssl rand -hex 32“ (leer oder kürzer wird niemandem geantwortet)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Zeitzone, in der Daten angezeigt werden, auf der Website wie im Backoffice. Gespeichert werden sie weiterhin in der Serverzeit</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL der Website, z. B. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL der Datenschutzerklärung, z. B. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL der Nutzungsbedingungen, z. B. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Bei jeder Erstellung eines Benutzerkontos eine E-Mail an die Website senden (Adresse „E-Mail (Empfänger)“)</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Ein Konto ohne jede Anmeldung seit dieser Anzahl von Tagen wird anonymisiert, da personenbezogene Daten laut DSGVO nicht unbegrenzt aufbewahrt werden dürfen. Die französische Datenschutzbehörde CNIL empfiehlt etwa 3 Jahre (1095). 0 bewahrt alle Konten auf</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Wie viele Tage vor der Anonymisierung der Inhaber eine erste E-Mail erhält, vor der letzten Erinnerung. 0 oder eine kleinere Zahl als bei der letzten Erinnerung sendet nur diese letzte</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Wie viele Tage vor der Anonymisierung der Inhaber eine E-Mail mit der Aufforderung zur Anmeldung erhält; eine Anmeldung genügt, um das Konto zu behalten</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Zusätzlich auswählbare Rollen (neben ROLE_USER), JSON-Array, z. B. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Zertifikatfingerabdrücke der Android-App</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Paketname der Android-App</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>URL-Schemas der mobilen Apps</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Kennung der iPhone-App</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Von der iPhone-App geöffnete Adressen</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Kinderprofile</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Hinweis „Gehostet von“ anzeigen</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Hinweis „Erstellt von“ anzeigen</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-Mail (Absender)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Name zur E-Mail (Absender)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-Mail (Antwort an)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Name zur E-Mail (Antwort an)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-Mail (Empfänger)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Name zur E-Mail (Empfänger)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Code per E-Mail für Administratoren auf einem neuen Gerät</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Privater Apple-Schlüssel, .p8-Datei (Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Google-Client-ID der iPhone-App</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google-OAuth-Client-ID (Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google-OAuth-Client-Geheimnis (Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Anmeldung mit Fingerabdruck oder Gesicht</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Formulierung des Hinweises „Erstellt von“</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Website für KI-Agenten öffnen (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – Land</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – Danksagungen</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – geänderte Seiten melden</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – Zusammenfassung</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – Liste der KI-Crawler</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – Quelle der KI-Crawler</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – KI-Crawler blockieren</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – verbotene Pfade</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – zusätzliche Zeilen</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – Website von Suchmaschinen ausschließen</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Aufbewahrung des Änderungsprotokolls (Tage)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postanschrift</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Alterswarnhinweis</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Autor der Website</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Datenbank für die Datensicherung</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Datenbankhost für die Datensicherung</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Datenbankpasswort für die Datensicherung</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Datenbankbenutzer für die Datensicherung</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Zusätzlich zu sichernde Datenbanken</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-Mail-Adresse für die Datensicherung</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Maximales Alter einer Datensicherung (Stunden)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Maximales Alter der externen Kopie (Stunden)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Externes Ziel (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Aufbewahrung der Datensicherungen (Tage)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Verbraucherschlichtungsstelle</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Kontakt-E-Mail</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Kontakttelefon</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Verantwortlicher für die Veröffentlichung</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Wohnort des Verantwortlichen</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Datenschutzbeauftragter (DSB)</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Datum des Onlinegangs der Website</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Die Website führt Benutzerkonten</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Aufbewahrung der Zustandsprüfung (Tage)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Logo des Hosting-Anbieters</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Name des Hosting-Anbieters</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL des Hosting-Anbieters</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Hosting-Anbieter der Website</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Logo des Erstellers</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Name des Erstellers</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL des Erstellers</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Wartung der Website</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Wartungs-Hash der Website</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-Mail-Adresse für Messenger-Warnungen</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Aufbewahrung der Messenger-Fehler (Tage)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Name der Website</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Aufbewahrung der defekten Links (Tage)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Eigentümer der Website</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Produzent der Website</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Begrenzung der Anfragen</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Freizugebende Registrierungen</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Administratorrolle der Website</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Mitarbeiterrolle der Website</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Redakteursrolle der Website</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-Mail-Adresse zum Melden einer Sicherheitslücke</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Schlüssel für den Statusbericht</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Zeitzone</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL der Website</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL der Datenschutzerklärung</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL der Nutzungsbedingungen</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Benachrichtigung bei Kontoerstellung</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Tage ohne Aktivität bis zur Anonymisierung</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Erste Erinnerung vor der Anonymisierung (Tage)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Letzte Erinnerung vor der Anonymisierung (Tage)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Verfügbare Benutzerrollen</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

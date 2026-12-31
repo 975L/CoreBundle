@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Formål</h2>
+		<div>
+			Formålet med disse salgsvilkårene er å fastsette avtalevilkårene som gjelder for ethvert kjøp en bruker foretar på nettstedet
+			<strong>{{ legal_var('site-name') }}</strong>.
+			De gjelder fra de publiseres.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Godkjenning</h2>
+		<div>
+			Ethvert kjøp på
+			<strong>{{ legal_var('site-name') }}</strong>
+			innebærer full godkjenning av de gjeldende salgsvilkårene.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Endring</h2>
+		<div>
+			Vi forbeholder oss retten til når som helst å endre disse salgsvilkårene, helt eller delvis. Du oppfordres til å lese dem regelmessig for å gjøre deg kjent med endringene. De gjelder fra det tidspunktet de publiseres.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Priser</h2>
+		<div>
+			Prisene som brukes, er de som gjelder den dagen kjøpet foretas på
+			<strong>{{ legal_var('site-name') }}</strong>. De kan endres når som helst. Alle prisene våre er oppgitt "inkludert alle avgifter" (inkl. mva.).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Betaling</h2>
+		<div>
+			Kjøpet betales med betalingsmåtene som tilbys på
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.no.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.no.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Levering</h2>
+		<div>
+			Fysiske varer sendes til de destinasjonene som tilbys ved bestilling. Digitale varer gjøres tilgjengelige så snart betalingen er bekreftet, som nedlasting eller på brukerens konto, og tjenester leveres på den måten som er angitt i beskrivelsen av dem.
+			<br>
+			Fraktkostnadene, det eventuelle kjøpsbeløpet for gratis frakt og forsendelsestiden er oppgitt i butikken og gjentas før bestillingen bekreftes endelig. Digitale varer og tjenester medfører ingen fraktkostnader.
+			<br>
+			I henhold til artikkel L 216-1 i Code de la consommation (den franske forbrukerloven), og dersom ingen annen dato er oppgitt, leveres bestillingen uten unødig opphold og senest tretti (30) dager etter at avtalen ble inngått. Etter denne fristen kan brukeren heve avtalen etter å ha pålagt oss å levere innen en rimelig tilleggsfrist uten at dette har ført frem, og får da tilbakebetalt alle innbetalte beløp senest fjorten (14) dager etter hevingen.
+			<br>
+			Risikoen for at varen går tapt eller skades, går over på brukeren når brukeren, eller en tredjepart som brukeren har utpekt, fysisk overtar varen.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Refusjon</h2>
+		<div>
+			Tjenester som ikke er brukt, refunderes innenfor den lovbestemte angrefristen.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Angrerett</h2>
+		<div>
+			I henhold til artikkel L 221-18 i Code de la consommation har brukeren en frist på fjorten (14) hele dager til å gå fra avtalen, uten å måtte begrunne beslutningen. Fristen løper fra dagen etter at varen er mottatt ved salg av varer, og fra dagen etter at tilbudet er akseptert ved tjenesteytelser. Når den utløper på en lørdag, søndag eller helligdag, forlenges den til neste virkedag.
+			<br>
+			Ved å bekrefte en tjenesteytelse som brukeren ber om å få utført umiddelbart, godtar en bruker som er privatperson, at vi begynner på den før fristen er ute, og skylder fortsatt beløpet som svarer til det som er levert frem til angreretten brukes.
+			<br>
+			I henhold til artikkel L 221-28 i Code de la consommation kan angreretten ikke brukes for digitalt innhold som leveres uten et fysisk medium, når leveringen har begynt etter uttrykkelig forhåndssamtykke fra brukeren og brukeren uttrykkelig har frafalt angreretten, noe som er tilfellet for digitale varer som gjøres tilgjengelige så snart betalingen er bekreftet, som nedlasting eller på brukerens konto. Den kan heller ikke brukes for varer som er laget etter brukerens spesifikasjoner eller har et tydelig personlig preg, eller for tjenester som er fullt utført før fristen er ute med brukerens uttrykkelige forhåndssamtykke.
+			<br>
+			Fremgangsmåten for å bruke angreretten er følgende:
+		</div>
+		<ol>
+			<li>Gi oss melding om beslutningen om å gå fra avtalen ved en utvetydig erklæring, ved å kontakte oss eller ved hjelp av skjemaet nedenfor</li>
+			<li>Vi kontrollerer at forespørselen er gyldig</li>
+			<li>Varen returneres, når det er aktuelt</li>
+			<li>Godkjenning og tilbakeføring av det fastsatte beløpet til betalingsmåten som ble brukt,
+				<strong>ELLER</strong>
+				avslag på forespørselen med begrunnelse</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Standard angreskjema</h3>
+		<div class="legal-boxed">
+			(Fyll ut og returner dette skjemaet bare dersom du ønsker å gå fra avtalen.)
+			<br>
+			Til
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Jeg/vi (*) underretter herved om at jeg/vi (*) ønsker å gå fra min/vår (*) avtale om kjøp av følgende vare (*)/levering av følgende tjeneste (*):
+			<br>
+			Bestilt den (*)/mottatt den (*):
+			<br>
+			Forbrukerens/forbrukernes navn:
+			<br>
+			Forbrukerens/forbrukernes adresse:
+			<br>
+			Forbrukerens/forbrukernes underskrift (bare dersom skjemaet sendes på papir):
+			<br>
+			Dato:
+			<br>
+			(*) Stryk det som ikke passer.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Returer</h2>
+		<div>
+			Brukes angreretten, skal varen returneres til oss uten unødig opphold og senest fjorten (14) dager etter at det er gitt melding om beslutningen. Med mindre noe annet er angitt i butikken, bærer brukeren kostnadene ved returen.
+			<br>
+			Varen returneres komplett og i en stand som gjør at den kan selges på nytt. Brukeren er bare ansvarlig for verdiforringelse som skyldes annen håndtering av varen enn den som er nødvendig for å fastslå varens art, egenskaper og funksjon.
+			<br>
+			Refusjonen, inkludert de opprinnelige kostnadene for standardlevering, skjer senest fjorten (14) dager etter at varen er mottatt eller det er dokumentert at den er sendt, med samme betalingsmåte som ble brukt for bestillingen. Tilleggskostnader for en leveringsmåte som er dyrere enn standardtilbudet, refunderes ikke.
+			<br>
+			En vare som er skadet eller ufullstendig ved mottak eller ikke er i samsvar med bestillingen, skal meldes til oss ved å kontakte oss: vi dekker da returen og en ny vare, uten at det er nødvendig å påberope seg angreretten.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Lovbestemte garantier</h2>
+		<div>
+			Uavhengig av enhver kommersiell garanti har en bruker som er forbruker, de lovbestemte garantiene som er gjengitt nedenfor, med den ordlyden som er fastsatt i vedlegget til artikkel D 211-2 i Code de la consommation.
+		</div>
+		<h3 data-legal-id="warranties.goods">Varer</h3>
+		<div class="legal-boxed">
+			<p>Forbrukeren har en frist på to år fra varen er levert, til å gjøre den lovbestemte samsvarsgarantien gjeldende dersom det viser seg en samsvarsmangel. I løpet av denne fristen trenger forbrukeren bare å godtgjøre at samsvarsmangelen finnes, og ikke når den oppsto.</p>
+			<p>Når avtalen om kjøp av varen omfatter løpende levering av digitalt innhold eller en digital tjeneste i mer enn to år, gjelder den lovbestemte garantien for dette digitale innholdet eller denne digitale tjenesten i hele den avtalte leveringsperioden. I løpet av denne fristen trenger forbrukeren bare å godtgjøre at samsvarsmangelen ved det digitale innholdet eller den digitale tjenesten finnes, og ikke når den oppsto.</p>
+			<p>Den lovbestemte samsvarsgarantien innebærer at den næringsdrivende, når det er aktuelt, har plikt til å levere alle oppdateringer som er nødvendige for at varen fortsatt skal være i samsvar med avtalen.</p>
+			<p>Den lovbestemte samsvarsgarantien gir forbrukeren rett til reparasjon eller omlevering av varen innen tretti dager etter at forbrukeren har bedt om det, uten kostnader og uten vesentlig ulempe for forbrukeren.</p>
+			<p>Dersom varen repareres innenfor rammen av den lovbestemte samsvarsgarantien, forlenges den opprinnelige garantien med seks måneder.</p>
+			<p>Dersom forbrukeren ber om at varen repareres, men selgeren krever omlevering, fornyes den lovbestemte samsvarsgarantien for en periode på to år fra datoen da varen ble byttet.</p>
+			<p>Forbrukeren kan få prisavslag og beholde varen, eller bringe avtalen til opphør og få full refusjon mot å levere varen tilbake, dersom:</p>
+			<ol>
+				<li>den næringsdrivende nekter å reparere eller omlevere varen;</li>
+				<li>reparasjonen eller omleveringen av varen skjer etter en frist på tretti dager;</li>
+				<li>reparasjonen eller omleveringen av varen medfører en vesentlig ulempe for forbrukeren, særlig når forbrukeren endelig må bære kostnadene ved retur eller henting av varen med samsvarsmangel, eller kostnadene ved installering av den reparerte varen eller erstatningsvaren;</li>
+				<li>samsvarsmangelen ved varen vedvarer til tross for at selgeren har forsøkt å rette den uten å lykkes.</li>
+			</ol>
+			<p>Forbrukeren har også rett til prisavslag eller til å heve avtalen når samsvarsmangelen er så alvorlig at den berettiger umiddelbart prisavslag eller umiddelbar heving. Forbrukeren er da ikke forpliktet til først å be om reparasjon eller omlevering av varen.</p>
+			<p>Forbrukeren har ikke rett til å heve kjøpet dersom samsvarsmangelen er uvesentlig.</p>
+			<p>Enhver periode der varen ikke kan brukes fordi den skal repareres eller omleveres, avbryter løpet av den gjenstående garantitiden frem til den istandsatte varen er levert.</p>
+			<p>Rettighetene nevnt ovenfor følger av artikkel L. 217-1 til L. 217-32 i Code de la consommation.</p>
+			<p>En selger som i ond tro hindrer at den lovbestemte samsvarsgarantien gjøres gjeldende, risikerer en sivilrettslig bot på inntil 300 000 euro, som kan økes til 10 % av gjennomsnittlig årsomsetning (artikkel L. 241-5 i Code de la consommation).</p>
+			<p>Forbrukeren har også den lovbestemte garantien mot skjulte mangler etter artikkel 1641 til 1649 i Code civil (den franske sivilloven), i to år fra mangelen ble oppdaget. Denne garantien gir rett til prisavslag dersom varen beholdes, eller full refusjon mot at varen leveres tilbake.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitalt innhold og digitale tjenester</h3>
+		<div class="legal-boxed">
+			<p>Forbrukeren har en frist på to år fra det digitale innholdet eller den digitale tjenesten er levert, til å gjøre den lovbestemte samsvarsgarantien gjeldende dersom det viser seg en samsvarsmangel. I ett år fra leveringsdatoen trenger forbrukeren bare å godtgjøre at samsvarsmangelen finnes, og ikke når den oppsto.</p>
+			<p>Når avtalen fastsetter at det digitale innholdet eller den digitale tjenesten leveres løpende, gjelder den lovbestemte garantien for dette digitale innholdet eller denne digitale tjenesten i hele den avtalte leveringsperioden. I løpet av denne fristen trenger forbrukeren bare å godtgjøre at samsvarsmangelen finnes, og ikke når den oppsto.</p>
+			<p>Den lovbestemte samsvarsgarantien innebærer en plikt til å levere alle oppdateringer som er nødvendige for at det digitale innholdet eller den digitale tjenesten fortsatt skal være i samsvar med avtalen.</p>
+			<p>Den lovbestemte samsvarsgarantien gir forbrukeren rett til å få det digitale innholdet eller den digitale tjenesten brakt i samsvar med avtalen uten unødig opphold etter at forbrukeren har bedt om det, uten kostnader og uten vesentlig ulempe for forbrukeren.</p>
+			<p>Forbrukeren kan få prisavslag og beholde det digitale innholdet eller den digitale tjenesten, eller bringe avtalen til opphør og få full refusjon mot å gi avkall på det digitale innholdet eller den digitale tjenesten, dersom:</p>
+			<ol>
+				<li>den næringsdrivende nekter å bringe det digitale innholdet eller den digitale tjenesten i samsvar med avtalen;</li>
+				<li>det digitale innholdet eller den digitale tjenesten bringes i samsvar med avtalen med ubegrunnet forsinkelse;</li>
+				<li>det digitale innholdet eller den digitale tjenesten ikke kan bringes i samsvar med avtalen uten at forbrukeren pålegges kostnader;</li>
+				<li>det å bringe det digitale innholdet eller den digitale tjenesten i samsvar med avtalen medfører en vesentlig ulempe for forbrukeren;</li>
+				<li>samsvarsmangelen ved det digitale innholdet eller den digitale tjenesten vedvarer til tross for at den næringsdrivende har forsøkt å rette den uten å lykkes.</li>
+			</ol>
+			<p>Forbrukeren har også rett til prisavslag eller til å heve avtalen når samsvarsmangelen er så alvorlig at den berettiger umiddelbart prisavslag eller umiddelbar heving. Forbrukeren er da ikke forpliktet til først å be om at det digitale innholdet eller den digitale tjenesten bringes i samsvar med avtalen.</p>
+			<p>Når samsvarsmangelen er uvesentlig, har forbrukeren bare rett til å få avtalen opphevet dersom avtalen ikke fastsetter betaling av en pris.</p>
+			<p>Enhver periode der det digitale innholdet eller den digitale tjenesten er utilgjengelig for å bli brakt i samsvar med avtalen igjen, avbryter løpet av den gjenstående garantitiden frem til det digitale innholdet eller den digitale tjenesten igjen leveres i samsvar med avtalen.</p>
+			<p>Rettighetene nevnt ovenfor følger av artikkel L. 224-25-1 til L. 224-25-31 i Code de la consommation.</p>
+			<p>En næringsdrivende som i ond tro hindrer at den lovbestemte samsvarsgarantien gjøres gjeldende, risikerer en sivilrettslig bot på inntil 300 000 euro, som kan økes til 10 % av gjennomsnittlig årsomsetning (artikkel L. 242-18-1 i Code de la consommation).</p>
+			<p>Forbrukeren har dessuten den lovbestemte garantien mot skjulte mangler etter artikkel 1641 til 1649 i Code civil, i to år fra mangelen ble oppdaget. Denne garantien gir rett til prisavslag dersom det digitale innholdet eller den digitale tjenesten beholdes, eller full refusjon mot at forbrukeren gir avkall på det digitale innholdet eller den digitale tjenesten.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Ansvar</h2>
+		<div>
+			Vi kan ikke holdes ansvarlige dersom bestillingen ikke oppfylles eller oppfylles mangelfullt på grunn av brukeren eller på grunn av force majeure som ikke er varig; i motsatt fall kan en refusjonsprosedyre settes i gang.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Tvister</h2>
+		<div>
+			Ved en tvist skal følgende fremgangsmåte følges:
+		</div>
+		<ol>
+			<li>Kontakt oss for å finne en minnelig løsning</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Hvis svaret ikke er tilfredsstillende, bruk gratis forbrukermekling hos:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Hvis det ikke fører frem, ta kontakt med en
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">mekler</a>
+				</li>
+			{% endif %}
+			<li>Som siste utvei, bring saken inn for den kompetente domstolen</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Lovvalg - Verneting</h2>
+		<div>
+			Disse salgsvilkårene er underlagt fransk lov. Enhver tvist om tolkningen og oppfyllelsen av disse vilkårene hører utelukkende under franske domstoler, og nærmere bestemt domstolene i det franske departementet der foretaket som utgir
+			<strong>{{ legal_var('site-name') }}</strong>, har sitt hovedkontor, med forbehold om at forbrukeren kan bringe saken inn for domstolen på sitt bosted (artikkel R.631-3 i Code de la consommation).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Diverse</h2>
+		<div>
+			Skulle en del av salgsvilkårene vise seg å være ulovlig, ugyldig eller umulig å håndheve, av hvilken som helst grunn, skal de aktuelle bestemmelsene anses som ikke skrevet, uten at det påvirker gyldigheten av de øvrige bestemmelsene, som fortsetter å gjelde, med mindre det dreier seg om en vesentlig og avgjørende bestemmelse som førte til kjøpet på
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Enhver klage skal rettes til oss på de kontaktmåtene som er angitt på nettstedet.<br>
+			Salgsvilkårene er underlagt fransk rett.
+		</div>
+	</section>
+</div>

@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="sv" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Krypteringsnyckel (”Cipher key”) för go.cam-partnerkontot</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Signeringsnyckel (”Hmac key”) för go.cam-partnerkontot, som garanterar att ett resultat verkligen kommer från go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Identifierare för go.cam-partnerkontot (sidan ”Standard implementation” i partnerportalen). Tillsammans med de två nycklarna stänger den allt innehåll som är märkt 18 år och uppåt bakom en ålderskontroll</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Verktyget som kontrollerar besökarnas ålder (go.cam ingår). Om fältet är tomt stängs inget innehåll. Uppgifterna fylls i under posterna som bär verktygets namn</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>Url till AI-tjänsten för kontrollpanelens frågor. Tomt = avstängt (ingen tjänst ingår som standard).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Slå på den och ange en endpoint och en token för att aktivera den</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer-token som skickas till endpointen för kontrollpanelens AI-assistent</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>LLM-API-nyckel för assistenten som svarar på frågor om webbplatsens innehåll, faktureras nyckelns innehavare</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>API:ets bas-url, obligatorisk: den fullständiga url:en till messages-endpointen för Anthropic, produktens bas för ett OpenAI-kompatibelt API (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Namn som visas på sökningens märke, följt av (AI). Om fältet är tomt heter assistenten Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Modell för sökningen på webbplatsen, obligatorisk: om fältet är tomt förblir funktionen avstängd</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>AI-leverantör för sökningen på webbplatsen: anthropic, openai eller euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Antal dagar innan en fråga som ingen längre ställer raderas (90 som standard): en besökare kan ha skrivit en personuppgift i den</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>API-nyckel för den valda leverantören, faktureras nyckelns innehavare</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>API:ets bas-url, obligatorisk oavsett leverantör: den fullständiga url:en till messages-endpointen för Anthropic, produktens bas för ett OpenAI-kompatibelt API (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>LLM-modell för Donovan (Writer), obligatorisk oavsett leverantör: det finns ingen reservmodell i koden, om fältet är tomt förblir funktionen avstängd</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>AI-leverantör för Donovan (Writer): anthropic, openai eller euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Kontrollera leverantören och API-nyckeln som är inställda för Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Ange leverantör och API-nyckel för Donovan (Writer) för att aktivera omformuleringen</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Det senaste anropet till leverantören misslyckades (återkallad nyckel, slut på kredit, driftstopp): besökarna ser ”sökningen är inte tillgänglig”</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Webbplatsens id i Matomo (heltal)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>Url till Matomo-instansen, t.ex. https://matomo.example.com. När den anges tillsammans med id:t aktiveras Matomo, utanför cookiebannern – använd det bara i det läge som CNIL undantar (anonymiserad IP-adress, ingen samkörning, cookie ≤13 månader, DNT respekteras)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Verktyget som mäter webbplatsens besök (Matomo ingår). Om fältet är tomt mäts ingenting. Inställningarna fylls i under posterna som bär verktygets namn</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Verktyget som skyddar de publika formulären mot robotar (Google reCAPTCHA ingår). Om fältet är tomt behåller formulären honungsfällan och fördröjningen. Nycklarna fylls i under posterna som bär verktygets namn</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Poänggräns (mellan 0 och 1) under vilken ReCaptcha v3 betraktar insändningen som misstänkt</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Hemlig nyckel för ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Webbplatsnyckel för ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Om inställningen är på ser en ROLE_SUPER_ADMIN en förhandsvisning i stället för att meddelandet skickas på riktigt</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>E-postdomäner som de publika formulären avvisar, utöver gemenskapens lista, i form av en JSON-array. En domän avvisar även sina underdomäner: ”my.id” avvisar ”example.my.id”.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Gemenskapens lista över engångsdomäner för e-post, som laddas ner varje natt och avvisas av de publika formulären. Ange ”none” för att bara behålla din egen lista: då laddas ingenting ner. Om fältet lämnas tomt skrivs standardkällan in igen nästa gång konfigurationerna läses in.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Slå på cookiesamtycke</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Minsta tid, i sekunder, mellan att ett publikt formulär visas och skickas innan avsändaren betraktas som en bot</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Bakgrundsfärg. Tomt = standardfärg</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Huvudfärg (knappar, rubriker, länkar, administrationen). Tomt = standardfärg</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Primärfärg i mörkt läge. Tomt = samma som primärfärgen</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Webbplatsens sekundärfärg. Tomt = standardfärg</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Sekundärfärg i mörkt läge. Tomt = samma som sekundärfärgen</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Textfärg. Tomt = standardfärg</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Valfritt typsnitt för märken/etiketter/ingresser. Tomt = standardtypsnitt</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Typsnitt för brödtexten. Tomt = standardtypsnitt</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Typsnitt för rubriker (h1-h6). Tomt = standardtypsnitt</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Visningsläge som används på hela webbplatsen för alla besökare</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Ägarskapstaggar som externa tjänster ber om (Pinterest, Meta, Bing …), i formatet namn=värde, flera separeras med kommatecken, till exempel p:domain_verify=abc123. Var och en publiceras som metatagg på alla sidor. Google verifieras hellre med en DNS-post, som täcker hela domänen</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Visar länken ”Rapportera ett problem” under de sidor, böcker och filmsteg som anmälningsinställningarna håller öppna. Varje anmälan skickas med e-post och sparas i ett år. Låt värdet vara false för att inte få några alls.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Låter besökarna lämna omdömen och visar de publicerade omdömena. Modereringsmenyn är alltid tillgänglig. Låt värdet vara false så länge inga omdömen väntas.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Läses bara om leverantören ovan är Google. En webbläsarnyckel publiceras med nödvändighet på sidan som besökaren laddar: det som skyddar den är begränsningen per HTTP-referent i Google Cloud-konsolen, inte det här fältet som döljer den här.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Tjänsten som visar kartorna från ett block av typen ”Karta”. ”leaflet” (OpenStreetMap) och ”openfreemap” (OpenFreeMap, skarpare i alla zoomnivåer) kräver varken nyckel eller konto och sätter inga cookies. Google kräver en API-nyckel, ett faktureringskonto, besökarens samtycke innan kartan visas och en Content-Security-Policy som namnger Googles värdar: utan detta förblir kartan en lista över platser, utan ett ord om varför.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Det som skapar de dokument som webbplatsen lämnar ut som PDF. ”Automatiskt” använder WeasyPrint där det är installerat på servern – resultatet blir då klart bättre – och faller annars tillbaka på motorn som följer med bundlet och som fungerar överallt. Välj en bestämd motor om alla dina miljöer ska ge exakt samma dokument.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Lämna tomt om kommandot ”weasyprint” hittas som det är. På ett delat eller hanterat webbhotell är det ofta installerat i en separat Python-miljö: ange då den fullständiga sökvägen, till exempel /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Hur många procent av en berättelse eller film som faktiskt måste ha spelats upp, mätt av servern, för att räknas som en lyssning (och ge det som webbplatsen delar ut för den). Att hoppa direkt till slutet räknas inte</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>En eller två meningar som säger vad appen gör. Android visar dem i installationsfönstret tillsammans med skärmbilderna av appen (webbplatsens grafik). Högst 300 tecken, ingen text om fältet är tomt</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Gör att webbplatsen kan installeras som en app på en telefon eller dator, med en sida som visas utan anslutning</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Låser den installerade appen i stående eller liggande läge. Skärmen följer telefonen om fältet är tomt</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Sökväg till sidan som tar emot en länk som delas från telefonens meny ”Dela” (parametrarna title, text och url). Ingen om fältet är tomt</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Namn som visas under appens ikon, högst 12 tecken. Webbplatsens namn om fältet är tomt</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Symbolen som besökarna sätter betyg med: stjärna, hjärta, tumme eller leende</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Antal ikoner som visas. 1 gör betyget till en enkel gilla-markering och visar antalet röster i stället för genomsnittet</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Adress till demowebbplatsen som exemplen i blockens skyltfönster leder till – kategorierna och produktsidorna finns bara där. Om fältet är tomt går exemplen inte att klicka på, i stället för att leda till en sida som inte finns</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>Cookiepolicyns url, t.ex. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Avstånd mellan vattenstämpeln och bildens kanter, i procent av bildens bredd.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Hörn där vattenstämpeln placeras på fotona: top-left, top-right, bottom-right eller bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Vattenstämpelns bredd, i procent av bildens bredd (13.75 motsvarar en signatur på 330 px på en bild som är 2400 px bred).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Ålderskontroll go.cam: krypteringsnyckel</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Ålderskontroll go.cam: signeringsnyckel</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Ålderskontroll go.cam: partner-id</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Ålderskontroll: verktyg</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Kontrollpanelens AI-assistent är inte aktiverad</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Donovan (Writer) misslyckades vid det senaste försöket</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) är inte aktiverad</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>AI-sökningen på webbplatsen misslyckades</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Besöksmätning Matomo: webbplatsens id</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Besöksmätning Matomo: url</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Besöksmätning: verktyg</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: verktyg</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: poänggräns</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: hemlig nyckel</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: webbplatsnyckel</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-post – felsökningsläge</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Publika formulär: avvisade e-postdomäner</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Publika formulär: källa för engångsdomäner</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Slå på cookiesamtycke</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Fördröjning mot botar i publika formulär</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Bakgrundsfärg</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Primärfärg</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Primärfärg (mörkt läge)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Sekundärfärg</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Sekundärfärg (mörkt läge)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Textfärg</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Accenttypsnitt</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Typsnitt för text</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Typsnitt för rubriker</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Ljust/mörkt läge</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – Endpoint</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – Token</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – LLM-API-nyckel</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – Bas-URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – Visat namn</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM-modell</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – LLM-leverantör</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – Lagring av frågor (dagar)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – LLM-API-nyckel</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – Bas-URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM-modell</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – LLM-leverantör</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Domänverifieringar</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Besökarnas anmälningar</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Slå på omdömen</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>API-nyckel för Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Kartleverantör</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>PDF-motor</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Sökväg till kommandot WeasyPrint</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Andel som måste spelas för att räknas som en lyssning</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Appens beskrivning</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Installerbar webbapp</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Appens orientering</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Delningsmål</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Appens kortnamn</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Betygsikon</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Betygsskala</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Blockens skyltfönster – demowebbplatsens url</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vattenstämpel – Marginal (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vattenstämpel – Hörn</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vattenstämpel – Bredd (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>Cookiepolicyns url</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

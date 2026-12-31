@@ -1540,7 +1540,7 @@
             </trans-unit>
             <trans-unit id="AcObL2B">
                 <source>label.gone_help</source>
-                <target>Checked = the url is declared permanently removed (410 Gone), with no redirect: "From path" may end with * to cover a whole folder (e.g. /apidoc/*), and "To url" stays empty</target>
+                <target>Checked = the url is declared permanently removed (410 Gone), with no redirect: "Source path" may end with * to cover a whole folder (e.g. /apidoc/*), and "Target URL" stays empty</target>
             </trans-unit>
             <trans-unit id="gEHa5iE">
                 <source>label.group</source>

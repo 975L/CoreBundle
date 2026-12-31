@@ -13,6 +13,7 @@ namespace c975L\ConfigBundle\Tests\Listener;
 use c975L\ConfigBundle\Listener\LocaleListener;
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
 use c975L\ConfigBundle\Service\SiteLocales;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -135,6 +136,33 @@ class LocaleListenerTest extends TestCase
         new LocaleListener($this->siteLocales(['fr', 'en']), $this->urls())($event);
 
         $this->assertSame('en', $event->getRequest()->getLocale());
+    }
+
+    // A Norwegian browser names Bokmål or Nynorsk, never the "no" a site declares
+    #[TestWith(['nb-NO,nb;q=0.9,en;q=0.8', 'no'])]
+    #[TestWith(['nn-NO,nn;q=0.9,en;q=0.8', 'no'])]
+    #[TestWith(['nb', 'no'])]
+    #[TestWith(['no', 'no'])]
+    #[TestWith(['en,nb;q=0.5', 'en'])]
+    public function testANorwegianBrowserIsAnsweredInNorwegian(string $asked, string $expected): void
+    {
+        $event = $this->createEvent(['accept-language' => $asked]);
+
+        new LocaleListener($this->siteLocales(['fr', 'en', 'no']), $this->urls())($event);
+
+        $this->assertSame($expected, $event->getRequest()->getLocale());
+    }
+
+    // "nb" is no language of a site without Norwegian, nor "no" of one declaring "nb" itself
+    #[TestWith([['fr', 'en'], 'en'])]
+    #[TestWith([['fr', 'en', 'nb'], 'nb'])]
+    public function testNorwegianIsNeverAnsweredWithoutBeingDeclared(array $locales, string $expected): void
+    {
+        $event = $this->createEvent(['accept-language' => 'nb-NO,nb;q=0.9,en;q=0.8']);
+
+        new LocaleListener($this->siteLocales($locales), $this->urls())($event);
+
+        $this->assertSame($expected, $event->getRequest()->getLocale());
     }
 
     // A language no catalogue serves falls back on the first declared, rather than on a locale nothing knows

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="nl" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Er is al een e-mailsjabloon met deze naam in deze taal</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Voor dit type blok is een afbeelding nodig.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formule “%output%”: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Formaat niet ondersteund voor deze rol - gebruik een afbeelding in %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Bestanden met de extensie “.%extension%” kunnen hier niet worden geüpload.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Dit SVG-bestand is onleesbaar: exporteer het opnieuw vanuit uw tekenprogramma.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Dit adres wordt niet geaccepteerd: gebruik een link met http of https, mailto, tel, of een pad van de site.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>De einddatum van de weergave moet na de begindatum liggen.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Er kon niet worden vastgesteld dat uw inzending van een mens komt, probeer het opnieuw</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>U moet dit vakje aanvinken.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Het domein van dit e-mailadres lijkt geen e-mail te accepteren</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Een balk met pluspunten kan maximaal {{ limit }} argumenten bevatten.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Twee opties kunnen niet dezelfde waarde hebben (%values%): de formules zouden niet weten welke ze moeten lezen. Schrijf bijvoorbeeld “1.0” in plaats van “1”.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Een hero-sectie kan maximaal {{ limit }} afbeeldingen bevatten.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Dit adres is niet gevonden. Controleer het, of plaats dit punt met gps-coördinaten.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Voer een adres in, of plaats dit punt met gps-coördinaten.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Voer zowel een breedtegraad als een lengtegraad in.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Uw wachtwoord moet minstens 8 tekens tellen en een kleine letter, een hoofdletter, een cijfer en een speciaal teken bevatten</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Uw wachtwoord mag maximaal {{ limit }} tekens tellen</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>De wachtwoorden komen niet overeen</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

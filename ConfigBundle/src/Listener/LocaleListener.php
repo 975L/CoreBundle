@@ -74,7 +74,17 @@ class LocaleListener
         // Falls back on what the browser asks for and, failing any match, on the first locale declared
         $request->setLocale(\is_string($chosen) && \in_array($chosen, $locales, true)
             ? $chosen
-            : $request->getPreferredLanguage($locales));
+            : $this->browserLanguage($request, $locales));
+    }
+
+    // The browser's language among the site's, "no" answering for the "nb" and "nn" Norwegian browsers send
+    /** @param list<string> $locales */
+    private function browserLanguage(Request $request, array $locales): ?string
+    {
+        $norwegian = \in_array('no', $locales, true) ? array_diff(['nb', 'nn'], $locales) : [];
+        $language = $request->getPreferredLanguage([...$locales, ...$norwegian]);
+
+        return \in_array($language, $norwegian, true) ? 'no' : $language;
     }
 
     // Drops "?_locale=xx" after a menu pick, except back office, already redirected and sessionless visitors

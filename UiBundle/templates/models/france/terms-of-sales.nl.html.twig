@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Onderwerp</h2>
+		<div>
+			Deze algemene verkoopvoorwaarden (AVV) leggen de contractuele voorwaarden vast die gelden voor elke aankoop door een gebruiker op de site
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Ze zijn van toepassing zodra ze zijn gepubliceerd.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Aanvaarding</h2>
+		<div>
+			Elke aankoop op
+			<strong>{{ legal_var('site-name') }}</strong>
+			geldt als volledige en onvoorwaardelijke aanvaarding van de geldende AVV.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Wijziging</h2>
+		<div>
+			Wij behouden ons het recht voor deze AVV op elk moment geheel of gedeeltelijk te wijzigen. Wij nodigen u uit ze regelmatig te raadplegen om kennis te nemen van de wijzigingen. Ze zijn van toepassing vanaf het moment van publicatie.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Prijzen</h2>
+		<div>
+			De toegepaste prijzen zijn de prijzen die op de dag van aankoop gelden op
+			<strong>{{ legal_var('site-name') }}</strong>. Ze kunnen op elk moment worden gewijzigd. Al onze prijzen zijn vermeld “inclusief alle belastingen” (incl. btw).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Betaling</h2>
+		<div>
+			De aankoop wordt betaald met de betaalmiddelen die worden aangeboden op
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.nl.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.nl.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Levering</h2>
+		<div>
+			Fysieke artikelen worden verzonden naar de bestemmingen die bij de bestelling worden aangeboden. Digitale artikelen worden beschikbaar gesteld zodra de betaling is bevestigd, als download of op het account van de gebruiker, en diensten worden geleverd volgens de voorwaarden in hun beschrijving.
+			<br>
+			De verzendkosten, het eventuele aankoopbedrag vanaf waar ze gratis zijn en de verzendtermijn staan vermeld in de winkel en worden herhaald vóór de definitieve bevestiging van de bestelling. Voor digitale artikelen en diensten worden geen verzendkosten in rekening gebracht.
+			<br>
+			Op grond van artikel L 216-1 van het Franse consumentenwetboek (Code de la consommation), en als er geen andere datum is vermeld, wordt de bestelling zonder onnodige vertraging geleverd en uiterlijk dertig (30) dagen na het sluiten van de overeenkomst. Na deze termijn kan de gebruiker de overeenkomst ontbinden nadat hij ons heeft gemaand binnen een redelijke aanvullende termijn te leveren en dat zonder gevolg is gebleven; hij krijgt dan uiterlijk veertien (14) dagen na de ontbinding het volledige betaalde bedrag terug.
+			<br>
+			Het risico van verlies of beschadiging van het goed gaat over op de gebruiker op het moment waarop hij, of een door hem aangewezen derde, het fysiek in bezit neemt.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Terugbetaling</h2>
+		<div>
+			Niet-verbruikte diensten kunnen binnen de wettelijke herroepingstermijn worden terugbetaald.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Herroeping</h2>
+		<div>
+			Op grond van artikel L 221-18 van het Franse consumentenwetboek (Code de la consommation) beschikt de gebruiker over een termijn van veertien (14) volle dagen om de overeenkomst te herroepen, zonder zijn beslissing te hoeven motiveren. Deze termijn gaat in op de dag na de ontvangst van het goed bij de verkoop van goederen, en op de dag na de aanvaarding van het aanbod bij diensten. Loopt de termijn af op een zaterdag, een zondag of een feestdag, dan wordt hij verlengd tot de eerstvolgende werkdag.
+			<br>
+			Bij het bevestigen van een dienst waarvan hij de onmiddellijke uitvoering vraagt, stemt de particuliere gebruiker ermee in dat wij vóór het einde van de termijn met de uitvoering beginnen, en blijft hij het bedrag verschuldigd dat overeenkomt met wat hem tot aan zijn herroeping is geleverd.
+			<br>
+			Op grond van artikel L 221-28 van het Franse consumentenwetboek (Code de la consommation) kan het herroepingsrecht niet worden uitgeoefend voor digitale inhoud die zonder materiële drager wordt geleverd en waarvan de uitvoering is begonnen na uitdrukkelijke voorafgaande toestemming van de gebruiker en nadat hij uitdrukkelijk afstand heeft gedaan van zijn herroepingsrecht; dat is het geval voor digitale artikelen die beschikbaar worden gesteld zodra de betaling is bevestigd, als download of op het account van de gebruiker. Het kan evenmin worden uitgeoefend voor goederen die volgens specificaties van de gebruiker zijn vervaardigd of die duidelijk gepersonaliseerd zijn, noch voor diensten die met zijn uitdrukkelijke voorafgaande toestemming vóór het einde van de termijn volledig zijn uitgevoerd.
+			<br>
+			De herroepingsprocedure is als volgt:
+		</div>
+		<ol>
+			<li>Ons de beslissing tot herroeping meedelen met een ondubbelzinnige verklaring, door contact met ons op te nemen of met het onderstaande formulier</li>
+			<li>Controle door onze diensten van de geldigheid van het verzoek</li>
+			<li>Terugzending van het goed, indien van toepassing</li>
+			<li>Aanvaarding en terugstorting van het vastgestelde bedrag via het gebruikte betaalmiddel
+				<strong>OF</strong>
+				afwijzing van het verzoek met toelichting</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Modelformulier voor herroeping</h3>
+		<div class="legal-boxed">
+			(Dit formulier alleen invullen en terugzenden als u de overeenkomst wilt herroepen.)
+			<br>
+			Aan
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Ik/Wij (*) deel/delen (*) u hierbij mede dat ik/wij (*) mijn/onze (*) overeenkomst betreffende de verkoop van het volgende goed (*)/de levering van de volgende dienst (*) herroep/herroepen (*):
+			<br>
+			Besteld op (*)/ontvangen op (*):
+			<br>
+			Naam/namen consument(en):
+			<br>
+			Adres consument(en):
+			<br>
+			Handtekening van consument(en) (alleen wanneer dit formulier op papier wordt ingediend):
+			<br>
+			Datum:
+			<br>
+			(*) Doorhalen wat niet van toepassing is.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Retourzendingen</h2>
+		<div>
+			Bij herroeping moet het goed zonder onnodige vertraging en uiterlijk veertien (14) dagen na de mededeling van de beslissing tot herroeping aan ons worden teruggezonden. Tenzij in de winkel anders is vermeld, zijn de kosten van de terugzending voor rekening van de gebruiker.
+			<br>
+			Het goed wordt volledig teruggezonden, in een staat waarin het opnieuw kan worden verkocht. De gebruiker is alleen aansprakelijk voor de waardevermindering van het goed die het gevolg is van een behandeling die verder gaat dan nodig is om de aard, de kenmerken en de goede werking ervan vast te stellen.
+			<br>
+			De terugbetaling, inclusief de oorspronkelijke standaardleveringskosten, vindt plaats uiterlijk veertien (14) dagen nadat wij het goed hebben teruggekregen of het bewijs van verzending hebben ontvangen, met hetzelfde betaalmiddel als dat van de bestelling. De extra kosten van een duurdere leveringswijze dan de standaardlevering worden niet terugbetaald.
+			<br>
+			Een goed dat beschadigd of onvolledig aankomt of niet overeenstemt met de bestelling, moet aan ons worden gemeld door contact met ons op te nemen: de terugzending en de vervanging komen dan voor onze rekening, zonder dat een beroep op het herroepingsrecht nodig is.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Wettelijke garanties</h2>
+		<div>
+			Los van elke commerciële garantie geniet de gebruiker die consument is de hieronder weergegeven wettelijke garanties, in de bewoordingen van de bijlage bij artikel D 211-2 van het Franse consumentenwetboek (Code de la consommation).
+		</div>
+		<h3 data-legal-id="warranties.goods">Goederen</h3>
+		<div class="legal-boxed">
+			<p>De consument beschikt over een termijn van twee jaar vanaf de levering van het goed om de wettelijke conformiteitsgarantie te laten uitvoeren wanneer zich een conformiteitsgebrek voordoet. Tijdens deze termijn hoeft de consument alleen het bestaan van het conformiteitsgebrek aan te tonen en niet de datum waarop het zich heeft voorgedaan.</p>
+			<p>Wanneer de verkoopovereenkomst voor het goed voorziet in de continue levering van digitale inhoud of een digitale dienst gedurende een periode van meer dan twee jaar, geldt de wettelijke garantie voor deze digitale inhoud of deze digitale dienst gedurende de hele voorziene leveringsperiode. Tijdens deze termijn hoeft de consument alleen het bestaan aan te tonen van het conformiteitsgebrek van de digitale inhoud of de digitale dienst en niet de datum waarop het zich heeft voorgedaan.</p>
+			<p>De wettelijke conformiteitsgarantie verplicht de professionele verkoper, in voorkomend geval, alle updates te leveren die nodig zijn om de conformiteit van het goed te behouden.</p>
+			<p>De wettelijke conformiteitsgarantie geeft de consument recht op herstel of vervanging van het goed binnen dertig dagen na zijn verzoek, kosteloos en zonder ernstige overlast voor hem.</p>
+			<p>Wordt het goed hersteld in het kader van de wettelijke conformiteitsgarantie, dan geniet de consument een verlenging van de oorspronkelijke garantie met zes maanden.</p>
+			<p>Vraagt de consument om herstel van het goed, maar legt de verkoper vervanging op, dan wordt de wettelijke conformiteitsgarantie vernieuwd voor een periode van twee jaar vanaf de datum van vervanging van het goed.</p>
+			<p>De consument kan een vermindering van de aankoopprijs verkrijgen en het goed behouden, of de overeenkomst beëindigen en tegen teruggave van het goed volledig worden terugbetaald, als:</p>
+			<ol>
+				<li>de professionele verkoper weigert het goed te herstellen of te vervangen;</li>
+				<li>het herstel of de vervanging van het goed plaatsvindt na een termijn van dertig dagen;</li>
+				<li>het herstel of de vervanging van het goed ernstige overlast voor de consument veroorzaakt, met name wanneer de consument de kosten voor het terugnemen of ophalen van het niet-conforme goed definitief draagt, of wanneer hij de kosten voor de installatie van het herstelde of vervangende goed draagt;</li>
+				<li>de niet-conformiteit van het goed blijft bestaan ondanks een vergeefse poging van de verkoper om het conform te maken.</li>
+			</ol>
+			<p>De consument heeft ook recht op een vermindering van de prijs van het goed of op ontbinding van de overeenkomst wanneer het conformiteitsgebrek zo ernstig is dat het een onmiddellijke prijsvermindering of ontbinding van de overeenkomst rechtvaardigt. De consument hoeft dan niet vooraf om herstel of vervanging van het goed te vragen.</p>
+			<p>De consument heeft geen recht op ontbinding van de verkoop als het conformiteitsgebrek gering is.</p>
+			<p>Elke periode waarin het goed buiten gebruik is met het oog op herstel of vervanging ervan, schorst de resterende garantie tot de levering van het herstelde goed.</p>
+			<p>De bovengenoemde rechten vloeien voort uit de toepassing van de artikelen L. 217-1 tot en met L. 217-32 van het Franse consumentenwetboek (Code de la consommation).</p>
+			<p>De verkoper die te kwader trouw de uitvoering van de wettelijke conformiteitsgarantie belemmert, riskeert een civiele boete van maximaal 300.000 euro, die kan worden verhoogd tot 10% van de gemiddelde jaaromzet (artikel L. 241-5 van het Franse consumentenwetboek).</p>
+			<p>De consument geniet ook de wettelijke garantie voor verborgen gebreken op grond van de artikelen 1641 tot en met 1649 van het Franse burgerlijk wetboek (Code civil), gedurende twee jaar vanaf de ontdekking van het gebrek. Deze garantie geeft recht op een prijsvermindering als het goed wordt behouden, of op volledige terugbetaling tegen teruggave van het goed.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitale inhoud en digitale diensten</h3>
+		<div class="legal-boxed">
+			<p>De consument beschikt over een termijn van twee jaar vanaf de levering van de digitale inhoud of de digitale dienst om de wettelijke conformiteitsgarantie te laten uitvoeren wanneer zich een conformiteitsgebrek voordoet. Gedurende een termijn van één jaar vanaf de datum van levering hoeft de consument alleen het bestaan van het conformiteitsgebrek aan te tonen en niet de datum waarop het zich heeft voorgedaan.</p>
+			<p>Wanneer de overeenkomst bepaalt dat de digitale inhoud of de digitale dienst continu wordt geleverd, geldt de wettelijke garantie voor deze digitale inhoud of deze digitale dienst gedurende de hele voorziene leveringsperiode. Tijdens deze termijn hoeft de consument alleen het bestaan van het conformiteitsgebrek aan te tonen en niet de datum waarop het zich heeft voorgedaan.</p>
+			<p>De wettelijke conformiteitsgarantie verplicht ertoe alle updates te leveren die nodig zijn om de conformiteit van de digitale inhoud of de digitale dienst te behouden.</p>
+			<p>De wettelijke conformiteitsgarantie geeft de consument er recht op dat de digitale inhoud of de digitale dienst zonder onnodige vertraging na zijn verzoek conform wordt gemaakt, kosteloos en zonder ernstige overlast voor hem.</p>
+			<p>De consument kan een prijsvermindering verkrijgen en de digitale inhoud of de digitale dienst behouden, of hij kan de overeenkomst beëindigen en volledig worden terugbetaald tegen afstand van de digitale inhoud of de digitale dienst, als:</p>
+			<ol>
+				<li>de professionele aanbieder weigert de digitale inhoud of de digitale dienst conform te maken;</li>
+				<li>het conform maken van de digitale inhoud of de digitale dienst op ongerechtvaardigde wijze wordt vertraagd;</li>
+				<li>het conform maken van de digitale inhoud of de digitale dienst niet kan plaatsvinden zonder kosten voor de consument;</li>
+				<li>het conform maken van de digitale inhoud of de digitale dienst ernstige overlast voor de consument veroorzaakt;</li>
+				<li>de niet-conformiteit van de digitale inhoud of de digitale dienst blijft bestaan ondanks een vergeefse poging van de professionele aanbieder om die conform te maken.</li>
+			</ol>
+			<p>De consument heeft ook recht op een prijsvermindering of op ontbinding van de overeenkomst wanneer het conformiteitsgebrek zo ernstig is dat het een onmiddellijke prijsvermindering of ontbinding van de overeenkomst rechtvaardigt. De consument hoeft dan niet vooraf te vragen dat de digitale inhoud of de digitale dienst conform wordt gemaakt.</p>
+			<p>Is het conformiteitsgebrek gering, dan heeft de consument alleen recht op ontbinding van de overeenkomst als de overeenkomst niet in de betaling van een prijs voorziet.</p>
+			<p>Elke periode waarin de digitale inhoud of de digitale dienst niet beschikbaar is om die weer conform te maken, schorst de resterende garantie tot de levering van de opnieuw conforme digitale inhoud of digitale dienst.</p>
+			<p>De bovengenoemde rechten vloeien voort uit de toepassing van de artikelen L. 224-25-1 tot en met L. 224-25-31 van het Franse consumentenwetboek (Code de la consommation).</p>
+			<p>De professionele aanbieder die te kwader trouw de uitvoering van de wettelijke conformiteitsgarantie belemmert, riskeert een civiele boete van maximaal 300.000 euro, die kan worden verhoogd tot 10% van de gemiddelde jaaromzet (artikel L. 242-18-1 van het Franse consumentenwetboek).</p>
+			<p>De consument geniet bovendien de wettelijke garantie voor verborgen gebreken op grond van de artikelen 1641 tot en met 1649 van het Franse burgerlijk wetboek (Code civil), gedurende twee jaar vanaf de ontdekking van het gebrek. Deze garantie geeft recht op een prijsvermindering als de digitale inhoud of de digitale dienst wordt behouden, of op volledige terugbetaling tegen afstand van de digitale inhoud of de digitale dienst.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Aansprakelijkheid</h2>
+		<div>
+			Wij kunnen niet aansprakelijk worden gesteld als de bestelling niet of slecht wordt uitgevoerd door toedoen van de gebruiker of door een geval van overmacht dat niet lang aanhoudt; in het tegenovergestelde geval kan een terugbetalingsprocedure worden gestart.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Geschillen</h2>
+		<div>
+			Bij een geschil geldt de volgende procedure:
+		</div>
+		<ol>
+			<li>Contact met ons opnemen voor een minnelijke regeling</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Bij gebrek aan een bevredigend antwoord gratis een beroep doen op consumentenbemiddeling bij:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Lukt dat niet, contact opnemen met een
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">bemiddelaar</a>
+				</li>
+			{% endif %}
+			<li>In laatste instantie de zaak voorleggen aan de bevoegde rechtbank</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Toepasselijk recht - Bevoegde rechter</h2>
+		<div>
+			Op deze AVV is het Franse recht van toepassing. Elk geschil over de uitleg en de uitvoering van deze voorwaarden valt onder de exclusieve bevoegdheid van de Franse rechtbanken, meer in het bijzonder die in het Franse departement waar de zetel is gevestigd van de onderneming die
+			<strong>{{ legal_var('site-name') }}</strong> uitgeeft, onverminderd de mogelijkheid van de consument om zich tot de rechter van zijn woonplaats te wenden (art. R.631-3 van het Franse consumentenwetboek, Code de la consommation).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Diversen</h2>
+		<div>
+			Mocht een deel van de AVV om welke reden dan ook onwettig, ongeldig of niet toepasbaar blijken, dan worden de betreffende bepalingen als niet geschreven beschouwd, zonder afbreuk te doen aan de geldigheid van de overige bepalingen, die van toepassing blijven, tenzij het gaat om een doorslaggevend en bepalend beding dat heeft geleid tot de aankoop op
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Elke klacht moet aan ons worden gericht op de contactwijzen die op de site zijn vermeld.<br>
+			Op de AVV is het Franse recht van toepassing.
+		</div>
+	</section>
+</div>

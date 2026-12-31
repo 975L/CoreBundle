@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sv" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256-fingeravtryck för certifikaten som signerar Android-appen, ett per rad: det från Play Console (Konfiguration, Appsignering) och det från dina egna testversioner. Ett felskrivet fingeravtryck ignoreras.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Paketnamnet för webbplatsens app på Google Play (till exempel ”com.example.app”). Tillsammans med certifikatfingeravtrycken gör det att appen själv kan öppna Googles fönster och använda de fingeravtryck som har registrerats för webbplatsen.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Url-schema för webbplatsens mobilapp (till exempel ”papacalin”), dit en medlems inloggningskod skickas. Flera separeras med kommatecken. Lämna tomt om webbplatsen inte har någon app: inloggning från en app nekas då.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identifieraren för webbplatsens app i App Store (”Bundle ID”, till exempel ”com.example.app”). Tillsammans med Apples team-id gör den att appen själv kan öppna Apples fönster och använda de fingeravtryck och ansikten som har registrerats för webbplatsen.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adresser på webbplatsen som iPhone öppnar i appen när den är installerad, en per rad, där ”*” ersätter det som varierar (till exempel ”/catalogue/*”). Tomt: inga länkar öppnas i appen. Android-appen anger själv sina egna.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>En medlem skapar från sitt konto en profil för sina barn under 15 år (föräldrars samtycke, artikel 45 i den franska lagen Informatique et libertés): ett användarnamn och ett lösenord som barnet loggar in med på egen hand, på barnens inloggningssida.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Det som texten ”Hostas av” visar i sidfoten: none, logo, name eller logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Det som texten ”Skapad av” visar i sidfoten: none, logo, name eller logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>E-postadress som e-postmeddelandena skickas från, t.ex. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Namn som används när webbplatsen skickar meddelanden.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-postadress för svar (valfri, annars används avsändaradressen)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Namn som hör till svarsadressen</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-postadress som tar emot meddelanden (kontakt, beställningar …), t.ex. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Namn som används för att ta emot meddelanden från webbplatsen.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>En administratör som loggar in med lösenord från en okänd webbläsare får en sexsiffrig kod via e-post, som måste anges innan webbplatsen öppnas. Webbläsaren känns sedan igen i 30 dagar, eller till nästa lösenordsbyte. Om e-postmeddelandet inte går iväg sker inloggningen utan kod.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Identifierare (”Key ID”) för nyckeln ”Sign in with Apple” som har skapats för webbplatsen, 10 tecken.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Hela innehållet i nyckelns .p8-fil, som Apple bara låter dig ladda ner en gång. Får aldrig spridas: med den kan vem som helst utge sig för att vara den här webbplatsen hos Apple.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Tjänste-id (”Services ID”) som har skapats för webbplatsen i Apple Developer-kontot: tillsammans med de tre följande inställningarna aktiverar det knappen ”Fortsätt med Apple” på inloggningssidan, som Apple kräver av en iPhone-app som erbjuder Google. Se anvisningen ”Ansluta Apple-inloggningen”. Lämna tomt för att inte erbjuda Apple-inloggning.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Team-id (”Team ID”) för Apple Developer-kontot, 10 tecken, visas på kontots sida ”Membership details”.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identifierare för en OAuth-klient av typen ”iOS” som har skapats i Google Cloud-konsolen, i samma projekt som webbplatsens. Lämna tomt om appen inte finns på iPhone: Google-inloggningen går då via webbläsaren.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Klient-id (”OAuth-klient-id”) för webbplatsens Google-projekt, som aktiverar knappen ”Fortsätt med Google” på inloggningssidan. Se anvisningen ”Ansluta Google-inloggningen”. Lämna tomt för att inte erbjuda Google-inloggning.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Klienthemlighet som hör till identifieraren ovan. Får aldrig spridas: med den kan vem som helst utge sig för att vara den här webbplatsen hos Google.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Låter medlemmarna logga in med enhetens fingeravtryck, ansiktsigenkänning eller kod, utöver de andra sätten. Enheten behåller allt: webbplatsen får varken fingeravtryck eller ansikte.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Formulering i sidfoten: made (”Skapad av”) eller powered (”Drivs med”), för en webbplats som använder systemet utan att ha skapats av dess upphovsperson</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Öppnar /api/mcp: där arbetar en AI-agent (Claude Code, Claude Desktop …) med rättigheterna för kontot som agenttoken tillhör, begränsade till det som denna token tillåter. Om rutan inte är förbockad svarar adressen 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Land som webbplatsen administreras från, så som det visas i humans.txt, t.ex. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Blocket ”THANKS” i humans.txt, ett tack per rad (ramverk, upphovspersoner, bidragsgivare).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Anmäler nya, ändrade eller borttagna sidor till IndexNow (Bing, Yandex, Seznam, Naver) varje gång webbplatskartorna skapas, så att de genomsöks igen inom några minuter i stället för vid nästa genomgång av webbplatskartan. På som standard, bara i produktion, aldrig på en webbplats som hålls utanför sökmotorerna. Google använder inte IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Sammanfattning av webbplatsen i en mening, används som citerad inledning i llms.txt. Om fältet är tomt skrivs ingen llms.txt, om inte ett bundle anger url:er med titel.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Robotarna som blockeras när inställningen ovan är på, i form av en JSON-array. Svarsmotorer som citerar sidorna de läser (Claude-User, OAI-SearchBot, PerplexityBot …) saknas medvetet: att blockera dem kostar bara synlighet.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Gemenskapens lista som din egen lista kompletteras från varje natt, utan att någonsin lägga till svarsmotorerna. Ange ”none” för att sköta listan för hand: då laddas ingenting ner. Om fältet lämnas tomt skrivs standardkällan in igen nästa gång konfigurationerna läses in.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blockerar robotarna som samlar in sidor för att träna modeller. På som standard. Svarsmotorerna (Claude-User, OAI-SearchBot, PerplexityBot …) blockeras aldrig: de läser en sida för att svara på en fråga och citera den, och det är de som läser llms.txt. Det är i vilket fall bara en uppmaning, ingenting tvingar fram den.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Otillåtna sökvägar i robots.txt, i form av en JSON-array (t.ex. ["/*.pdf$"]). Tomt: hela webbplatsen får genomsökas.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Skrivs som det är i gruppen ”User-agent: *” i robots.txt, för det som inställningarna ovan inte täcker. En privat webbplats anger bara sin egen regel, så där skrivs de här raderna inte.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Tar bort webbplatsen från sökmotorerna: robots.txt förbjuder då all genomsökning, och ingen llms.txt skrivs. Det är bara en uppmaning – det som inte får nås måste ligga bakom en inloggning, aldrig bakom den här inställningen.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Antal dagar som en rad finns kvar i ändringsloggen. 0 behåller allt.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Säljarens postadress, som används i ångerformuläret i de allmänna försäljningsvillkoren. Valfri, lämna tomt för en webbplats som drivs från en bostad.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Mening som visas på produktsidor med en ålder (bok, produkt). Tomt: ingenting visas (HTML tillåtet)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Upphovspersonen som anges i metadata</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Namnet på MySQL-databasen som ska säkerhetskopieras</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-värd för säkerhetskopiorna</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-lösenord för säkerhetskopiorna</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-användare för säkerhetskopiorna</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Andra MySQL-databaser som webbplatsen är beroende av (till exempel ett statistikverktyg som är installerat bredvid), separerade med kommatecken. De säkerhetskopieras med samma inloggningsuppgifter som huvuddatabasen, ett arkiv per databas: kontot måste alltså ha åtkomst till var och en. Tomt: bara huvuddatabasen säkerhetskopieras</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-postadress för rapporter och fel från säkerhetskopieringen</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>När så här lång tid har gått utan någon registrerad säkerhetskopia varnar kontrollpanelen. Det är den enda signalen från en säkerhetskopiering som inte längre körs alls</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>När så här lång tid har gått utan att någon kopia har lämnat servern varnar kontrollpanelen. En säkerhetskopia som aldrig har lämnat maskinen skyddar inte mot någonting</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>rclone-destination för den externa kopian, i formen ”remote:sökväg” (t.ex. storagebox:example.com). Inloggningsuppgifterna ligger kvar i rclones konfiguration, aldrig här. Tomt: ingenting skickas, det är läget där en extern maskin hämtar säkerhetskopiorna</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Antal dagar som säkerhetskopiorna sparas på servern. Den externa kopian måste behålla fler, annars laddar den vid varje körning ner det som den just har rensat. 0 behåller alla arkiv</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Namn, adress och kontaktuppgifter till konsumentmedlaren som webbplatsen är ansluten till, anges i de allmänna försäljningsvillkoren (obligatoriskt för att sälja till privatpersoner)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Offentlig e-postadress för kontakt som visas på de juridiska sidorna</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Offentligt telefonnummer för kontakt som visas på de juridiska sidorna</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Den ansvariga utgivarens namn (krävs för den juridiska informationen)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Stad eller departement där den ansvariga utgivaren är bosatt</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Dataskyddsombudets fullständiga namn, krävs för integritetspolicyn</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Datum då webbplatsen lanserades (ÅÅÅÅ-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Om rutan inte är förbockad slutar integritetspolicyn att beskriva ett konto, ett lösenord och ett inloggningsnamn: på en webbplats utan konton beskriver den texten behandlingar som inte finns. Låt rutan vara förbockad så snart det finns konton, även om registreringen är stängd. Eftersom entiteten User ligger i webbplatsens scaffold och inte i ett bundle går det inte att ställa in detta automatiskt.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Antal dagar som hälsokontrollernas historik sparas i databasen. Det senaste resultatet för varje kontroll behålls alltid, hur gammalt det än är. 0 behåller hela historiken</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Sökväg eller url till webbhotellets logotyp</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Webbhotellets namn, visas när texten i sidfoten innehåller ett namn</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Webbhotellets url, t.ex. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Webbplatsens webbhotell, visas i den juridiska informationen (HTML tillåtet)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Sökväg eller url till utvecklarens/byråns logotyp</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Utvecklarens/byråns namn, visas när texten i sidfoten innehåller ett namn</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Utvecklarens/byråns url, t.ex. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Slår på (true) eller stänger av (false) underhållsläget</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash som ger åtkomst till webbplatsen i underhållsläge (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-postadress som varnas när viktiga utskick via Messenger misslyckas (valfri)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Antal dagar som misslyckade Messenger-meddelanden sparas innan de rensas. 0 behåller alla</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Webbplatsens namn, t.ex. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Antal dagar som en bruten länk finns kvar i listan efter den senaste förfrågan. 0 behåller allt.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Webbplatsens ägare, visas i den juridiska informationen (HTML tillåtet)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Webbplatsens producent/utvecklare, visas i den juridiska informationen (HTML tillåtet)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Avvisar med 429 plötsliga skurar från en och samma adress (IPv6 räknas på sitt /64): 60 förfrågningar per 10 sekunder. Skyddar antalet anslutningar till databasen, som en insamlingsskur annars förbrukar. Övervakningskonsolens kontroller räknas inte.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Ett nytt konto förblir stängt när adressen har bekräftats: du får ett e-postmeddelande med namnet och en knapp för att godkänna kontot, och därefter meddelas innehavaren. Lägg till fälten ”firstname” och ”lastname” i registreringsformuläret för att kunna läsa namnet.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Roll som krävs för konfigurationen, t.ex. ROLE_ADMIN (standard)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Roll som öppnar administrationen och inget annat, t.ex. ROLE_CONTRIBUTOR (standard): varje skärm avgör om den släpper in medarbetare</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Roll som krävs för redaktörens åtgärder, t.ex. ROLE_EDITOR (standard)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-postadress dit en säkerhetsbrist kan rapporteras, den anges i security.txt och på sidan Datasäkerhet (kontaktadressen om fältet är tomt)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Delad nyckel som en konsol måste visa upp för att läsa webbplatsens statusrapport – minst 32 tecken, t.ex. ”openssl rand -hex 32” (tom eller kortare nyckel svarar ingen)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Tidszon som datumen visas i, både på webbplatsen och i administrationen. Datumen sparas fortfarande i serverns tid</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Webbplatsens url, t.ex. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Integritetspolicyns url, t.ex. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Användarvillkorens url, t.ex. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Skicka ett e-postmeddelande till webbplatsen (adressen ”E-post (mottagare)”) varje gång ett användarkonto skapas</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Ett konto som inte har loggat in på så här många dagar anonymiseras, eftersom GDPR kräver att personuppgifter inte sparas utan gräns. CNIL rekommenderar omkring 3 år (1095). 0 behåller alla konton</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Hur många dagar före anonymiseringen som innehavaren får ett första e-postmeddelande, innan den sista påminnelsen. 0, eller ett tal som är lägre än för den sista påminnelsen, skickar bara den sista</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Hur många dagar före anonymiseringen som innehavaren får ett e-postmeddelande med en uppmaning att logga in, vilket räcker för att behålla kontot</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Ytterligare valbara roller (utöver ROLE_USER), JSON-array, t.ex. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Certifikatfingeravtryck för Android-appen</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Android-appens paketnamn</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Mobilapparnas url-scheman</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>iPhone-appens identifierare</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Adresser som öppnas av iPhone-appen</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Barnprofiler</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Visa texten ”Hostas av”</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Visa texten ”Skapad av”</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-post (avsändare)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>E-postnamn (avsändare)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-post (svar till)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>E-postnamn (svar till)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-post (mottagare)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>E-postnamn (mottagare)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Kod via e-post för administratörer på en ny enhet</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (inloggning)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Apples privata nyckel, .p8-fil (inloggning)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (inloggning)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (inloggning)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Google-klient-id för iPhone-appen</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google OAuth-klient-id (inloggning)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google OAuth-klienthemlighet (inloggning)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Inloggning med fingeravtryck eller ansikte</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Formulering av texten ”Skapad av”</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Öppna webbplatsen för AI-agenter (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – land</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – tack</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – anmäla ändrade sidor</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – sammanfattning</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – lista över AI-robotar</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – källa för AI-robotar</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – blockera AI-robotar</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – otillåtna sökvägar</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – extra rader</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – håll webbplatsen utanför sökmotorerna</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Lagring av ändringsloggen (dagar)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postadress</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Åldersvarning</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Webbplatsens upphovsperson</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Databas att säkerhetskopiera</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Värd för databasen att säkerhetskopiera</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Lösenord för databasen att säkerhetskopiera</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Användare för databasen att säkerhetskopiera</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Ytterligare databaser att säkerhetskopiera</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-post för säkerhetskopiering</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Högsta ålder för en säkerhetskopia (timmar)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Högsta ålder för den externa kopian (timmar)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Extern destination (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Lagring av säkerhetskopior (dagar)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Konsumentmedlare</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>E-post för kontakt</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Telefon för kontakt</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Ansvarig utgivare</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Den ansvariga utgivarens bostadsort</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Dataskyddsombud (DPO)</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Datum då webbplatsen lanserades</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Webbplatsen har användarkonton</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Lagring av hälsokontrollen (dagar)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Webbhotellets logotyp</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Webbhotellets namn</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Webbhotellets url</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Webbplatsens webbhotell</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Skaparens logotyp</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Skaparens namn</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Skaparens url</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Underhåll av webbplatsen</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Webbplatsens underhållshash</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-post för Messenger-varningar</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Lagring av misslyckade Messenger-meddelanden (dagar)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Webbplatsens namn</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Lagring av brutna länkar (dagar)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Webbplatsens ägare</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Webbplatsens producent</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Hastighetsbegränsning</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registreringar att godkänna</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Webbplatsens administratörsroll</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Webbplatsens medarbetarroll</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Webbplatsens redaktörsroll</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-post för att rapportera en säkerhetsbrist</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Nyckel till statusrapporten</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Tidszon</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Webbplatsens url</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Integritetspolicyns url</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Användarvillkorens url</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Meddelande när ett konto skapas</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Dagar av inaktivitet före anonymisering</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Första påminnelsen före anonymisering (dagar)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Sista påminnelsen före anonymisering (dagar)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Tillgängliga användarroller</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

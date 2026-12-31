@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Che cosa possiamo promettere</h2>
+		<div>
+			Nessun sito Internet è infallibile, e <strong>{{ legal_var('site-name') }}</strong> non pretende di esserlo. Questa pagina descrive le misure adottate per proteggere i dati dell'utente e ridurre le conseguenze di un incidente.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Connessione al sito</h2>
+		<div>
+			Gli scambi tra il browser dell'utente e il sito sono cifrati (https): ciò che vi viene inserito non circola in chiaro sulla rete.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Contenuti autorizzati</h3>
+		<div>
+			Il sito indica al browser dell'utente le fonti da cui può caricare contenuti (Content Security Policy), il che limita gli effetti di un eventuale codice dannoso che vi fosse introdotto.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Password</h2>
+		<div>
+			La password dell'utente non viene mai registrata in chiaro: ne viene conservata solo l'impronta, e non possiamo leggerla. Una nuova password deve combinare minuscole, maiuscole, numeri e segni, e viene rifiutata quando compare in una fuga di dati nota.
+		</div>
+		<div>
+			È bene sceglierne una che non sia usata in nessun altro posto. Non la chiederemo mai, né per email né per telefono.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Backup</h2>
+		<div>
+			Del sito viene eseguito regolarmente un backup, per poterlo ripristinare dopo un incidente. Questi backup non sono accessibili al pubblico.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Copia separata</h3>
+		<div>
+			Una copia ne viene conservata al di fuori del server che ospita il sito.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Aggiornamenti</h2>
+		<div>
+			Prima di ogni messa online, i componenti software del sito vengono confrontati con l'elenco pubblico delle vulnerabilità note. Una vulnerabilità segnalata viene trattata prima della messa online.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Controllo indipendente</h2>
+		<div>
+			La configurazione di sicurezza del sito è valutata dall'Observatory di Mozilla, un servizio gratuito e indipendente. All'ultimo controllo, in data {{ legal_var('observatory-date') }}, ha ottenuto il voto <strong>{{ legal_var('observatory-grade') }}</strong>, su una scala che va da F ad A+.
+		</div>
+		<div>
+			Il rapporto è pubblico: {{ legal_var('observatory-report') }}. Questo voto riguarda le impostazioni visibili dall'esterno, e non l'insieme della sicurezza del sito.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Segnalare una vulnerabilità</h2>
+		<div>
+			Chi ritiene di aver trovato una vulnerabilità di sicurezza può scriverci all'indirizzo <strong>{{ legal_var('site-security-email') }}</strong>, descrivendo ciò che ha constatato e indicando l'indirizzo della pagina interessata. Si prega di non renderla pubblica prima che abbiamo potuto correggerla e di non consultare i dati di altre persone.
+		</div>
+	</section>
+</div>

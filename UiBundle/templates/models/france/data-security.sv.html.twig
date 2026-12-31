@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Vad vi kan lova</h2>
+		<div>
+			Ingen webbplats är ofelbar, och <strong>{{ legal_var('site-name') }}</strong> gör inte anspråk på att vara det. Den här sidan beskriver de åtgärder som finns för att skydda dina uppgifter och minska följderna av en incident.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Anslutning till webbplatsen</h2>
+		<div>
+			Trafiken mellan din webbläsare och webbplatsen är krypterad (https): det du skriver in skickas inte i klartext över nätet.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Tillåtet innehåll</h3>
+		<div>
+			Webbplatsen talar om för din webbläsare från vilka källor den får läsa in innehåll (Content Security Policy), vilket begränsar effekterna av skadlig kod som skulle föras in där.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Lösenord</h2>
+		<div>
+			Ditt lösenord sparas aldrig i klartext: bara dess fingeravtryck lagras, och vi kan inte läsa det. Ett nytt lösenord måste blanda små bokstäver, stora bokstäver, siffror och tecken, och det nekas om det förekommer i en känd dataläcka.
+		</div>
+		<div>
+			Välj ett som du inte använder någon annanstans. Vi kommer aldrig att be dig om det, varken via e-post eller telefon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Säkerhetskopior</h2>
+		<div>
+			Webbplatsen säkerhetskopieras regelbundet för att kunna återställas efter en incident. Säkerhetskopiorna är inte tillgängliga för allmänheten.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Separat kopia</h3>
+		<div>
+			En kopia av dem förvaras utanför den server där webbplatsen finns.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Uppdateringar</h2>
+		<div>
+			Före varje driftsättning jämförs webbplatsens programvarukomponenter med den offentliga listan över kända säkerhetsbrister. En rapporterad brist hanteras före driftsättningen.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Oberoende kontroll</h2>
+		<div>
+			Webbplatsens säkerhetskonfiguration bedöms av Mozillas Observatory, en gratis och oberoende tjänst. Vid den senaste kontrollen, den {{ legal_var('observatory-date') }}, fick den betyget <strong>{{ legal_var('observatory-grade') }}</strong>, på en skala från F till A+.
+		</div>
+		<div>
+			Rapporten är offentlig: {{ legal_var('observatory-report') }}. Betyget gäller de inställningar som syns utifrån, inte webbplatsens säkerhet som helhet.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Rapportera en säkerhetsbrist</h2>
+		<div>
+			Om du tror att du har hittat en säkerhetsbrist, skriv till oss på <strong>{{ legal_var('site-security-email') }}</strong> och beskriv vad du har sett och adressen till den berörda sidan. Offentliggör den inte innan vi har hunnit åtgärda den, och ta inte del av andra personers uppgifter.
+		</div>
+	</section>
+</div>

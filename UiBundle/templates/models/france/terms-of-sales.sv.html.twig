@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Syfte</h2>
+		<div>
+			Syftet med dessa allmänna försäljningsvillkor är att fastställa de avtalsvillkor som gäller för varje köp som en användare gör på webbplatsen
+			<strong>{{ legal_var('site-name') }}</strong>.
+			De gäller så snart de har publicerats.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Godkännande</h2>
+		<div>
+			Varje köp på
+			<strong>{{ legal_var('site-name') }}</strong>
+			innebär ett fullständigt godkännande av de gällande allmänna försäljningsvillkoren.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Ändring</h2>
+		<div>
+			Vi förbehåller oss möjligheten att när som helst ändra dessa allmänna försäljningsvillkor, helt eller delvis. Du uppmanas att läsa dem regelbundet för att ta del av ändringarna. De gäller från det att de publiceras.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Priser</h2>
+		<div>
+			De priser som tillämpas är de som gäller den dag då köpet görs på
+			<strong>{{ legal_var('site-name') }}</strong>. De kan ändras när som helst. Alla våra priser anges inklusive alla skatter (TTC).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Betalning</h2>
+		<div>
+			Köpet görs med de betalningssätt som erbjuds på
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.sv.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.sv.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Leverans</h2>
+		<div>
+			Fysiska varor skickas till de destinationer som erbjuds vid beställningen. Digitala varor görs tillgängliga så snart betalningen har bekräftats, för nedladdning eller på användarens konto, och tjänster tillhandahålls på det sätt som anges i deras beskrivning.
+			<br>
+			Fraktkostnaderna, det eventuella köpbelopp från vilket frakten är gratis och leveranstiden anges i butiken och upprepas innan beställningen slutgiltigt bekräftas. Digitala varor och tjänster medför inga fraktkostnader.
+			<br>
+			Enligt artikel L 216-1 i Code de la consommation (den franska konsumentlagen) levereras beställningen, om inget annat datum anges, utan onödigt dröjsmål och senast trettio (30) dagar efter att avtalet ingicks. Efter denna tid kan användaren häva avtalet efter att utan resultat ha uppmanat oss att leverera inom en rimlig tilläggstid, och återbetalas då samtliga erlagda belopp senast fjorton (14) dagar efter hävningen.
+			<br>
+			Risken för att varan förloras eller skadas övergår på användaren när användaren, eller en tredje part som användaren har utsett, fysiskt tar emot den.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Återbetalning</h2>
+		<div>
+			Tjänster som inte har använts kan återbetalas inom den lagstadgade ångerfristen.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Ångerrätt</h2>
+		<div>
+			Enligt artikel L 221-18 i Code de la consommation har användaren fjorton (14) hela dagar på sig att ångra sig, utan att behöva motivera sitt beslut. Fristen löper från dagen efter att varan har tagits emot vid försäljning av varor, och från dagen efter att erbjudandet har godkänts vid tillhandahållande av tjänster. Om den löper ut på en lördag, söndag eller helgdag förlängs den till nästa arbetsdag.
+			<br>
+			När en användare som är privatperson bekräftar en tjänst som användaren begär ska utföras omedelbart, godkänner användaren att vi påbörjar den innan fristen har löpt ut och är fortsatt skyldig att betala det belopp som motsvarar det som har tillhandahållits fram till dess att ångerrätten utövas.
+			<br>
+			Enligt artikel L 221-28 i Code de la consommation kan ångerrätten inte utövas för digitalt innehåll som tillhandahålls utan fysiskt medium och vars fullgörande har påbörjats efter att användaren uttryckligen har samtyckt i förväg och uttryckligen har avstått från sin ångerrätt, vilket är fallet för digitala varor som görs tillgängliga så snart betalningen har bekräftats, för nedladdning eller på användarens konto. Den kan inte heller utövas för varor som har tillverkats enligt användarens anvisningar eller som har fått en tydlig personlig prägel, och inte heller för tjänster som har fullgjorts helt innan fristen har löpt ut med användarens uttryckliga förhandssamtycke.
+			<br>
+			Så här utövas ångerrätten:
+		</div>
+		<ol>
+			<li>Meddela oss beslutet att utöva ångerrätten genom ett otvetydigt uttalande, genom att kontakta oss eller med formuläret nedan</li>
+			<li>Våra tjänster kontrollerar att begäran är giltig</li>
+			<li>Varan returneras, i förekommande fall</li>
+			<li>Begäran godkänns och det fastställda beloppet återförs till det betalningssätt som användes
+				<strong>ELLER</strong>
+				begäran avslås med en förklaring</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Standardblankett för utövande av ångerrätten</h3>
+		<div class="legal-boxed">
+			(Fyll i och skicka tillbaka denna blankett endast om du vill frånträda avtalet.)
+			<br>
+			Till
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Jag/vi (*) meddelar härmed att jag/vi (*) frånträder mitt/vårt (*) avtal om köp av följande vara (*)/tillhandahållande av följande tjänst (*):
+			<br>
+			Beställdes den (*)/mottogs den (*):
+			<br>
+			Konsumentens/konsumenternas namn:
+			<br>
+			Konsumentens/konsumenternas adress:
+			<br>
+			Konsumentens/konsumenternas underskrift (endast om denna blankett lämnas in på papper):
+			<br>
+			Datum:
+			<br>
+			(*) Stryk det som inte är tillämpligt.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Returer</h2>
+		<div>
+			När ångerrätten utövas ska varan skickas tillbaka till oss utan onödigt dröjsmål och senast fjorton (14) dagar efter att beslutet har meddelats. Om inget annat anges i butiken står användaren för returkostnaderna.
+			<br>
+			Varan returneras komplett och i ett skick som gör att den kan säljas på nytt. Användaren ansvarar bara för varans värdeminskning till följd av annan hantering än den som krävs för att fastställa dess art, egenskaper och funktion.
+			<br>
+			Återbetalningen, inklusive de ursprungliga kostnaderna för standardleverans, görs senast fjorton (14) dagar efter att varan har återfåtts eller det har styrkts att den har skickats, med samma betalningssätt som användes för beställningen. Merkostnaderna för ett dyrare leveranssätt än standardleveransen återbetalas inte.
+			<br>
+			En vara som är skadad vid mottagandet, är ofullständig eller inte stämmer med beställningen ska anmälas till oss genom att du kontaktar oss: vi står då för returen och ersättningsvaran, utan att ångerrätten behöver åberopas.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Lagstadgade garantier</h2>
+		<div>
+			Oberoende av eventuella kommersiella garantier omfattas användare som är konsumenter av de lagstadgade garantier som återges nedan, med den lydelse som fastställs i bilagan till artikel D 211-2 i Code de la consommation.
+		</div>
+		<h3 data-legal-id="warranties.goods">Varor</h3>
+		<div class="legal-boxed">
+			<p>Konsumenten har två år på sig från varans leverans för att göra gällande den lagstadgade garantin för avtalsenlighet om en bristande avtalsenlighet visar sig. Under denna tid behöver konsumenten bara styrka att den bristande avtalsenligheten finns, inte när den uppstod.</p>
+			<p>När köpeavtalet för varan föreskriver att digitalt innehåll eller en digital tjänst ska tillhandahållas kontinuerligt under mer än två år gäller den lagstadgade garantin för detta digitala innehåll eller denna digitala tjänst under hela den avtalade tillhandahållandeperioden. Under denna tid behöver konsumenten bara styrka att den bristande avtalsenlighet som påverkar det digitala innehållet eller den digitala tjänsten finns, inte när den uppstod.</p>
+			<p>Den lagstadgade garantin för avtalsenlighet innebär en skyldighet för näringsidkaren att, i förekommande fall, tillhandahålla alla uppdateringar som krävs för att varan ska förbli avtalsenlig.</p>
+			<p>Den lagstadgade garantin för avtalsenlighet ger konsumenten rätt till reparation eller utbyte av varan inom trettio dagar från sin begäran, utan kostnad och utan betydande olägenhet för konsumenten.</p>
+			<p>Om varan repareras inom ramen för den lagstadgade garantin för avtalsenlighet får konsumenten sex månaders förlängning av den ursprungliga garantin.</p>
+			<p>Om konsumenten begär att varan ska repareras men säljaren i stället kräver ett utbyte, förnyas den lagstadgade garantin för avtalsenlighet med två år från den dag då varan byttes ut.</p>
+			<p>Konsumenten kan få en nedsättning av köpesumman och behålla varan, eller häva avtalet och få full återbetalning mot att varan lämnas tillbaka, om:</p>
+			<ol>
+				<li>Näringsidkaren vägrar att reparera eller byta ut varan;</li>
+				<li>Reparationen eller utbytet av varan sker efter mer än trettio dagar;</li>
+				<li>Reparationen eller utbytet av varan medför en betydande olägenhet för konsumenten, särskilt när konsumenten slutgiltigt står för kostnaderna för att återta eller hämta den vara som inte är avtalsenlig, eller står för kostnaderna för att installera den reparerade varan eller ersättningsvaran;</li>
+				<li>Varans bristande avtalsenlighet kvarstår trots att säljaren utan framgång har försökt avhjälpa den.</li>
+			</ol>
+			<p>Konsumenten har också rätt till en nedsättning av varans pris eller till hävning av avtalet när den bristande avtalsenligheten är så allvarlig att den motiverar att prisnedsättningen eller hävningen sker omedelbart. Konsumenten är då inte skyldig att först begära reparation eller utbyte av varan.</p>
+			<p>Konsumenten har inte rätt att häva köpet om den bristande avtalsenligheten är ringa.</p>
+			<p>Varje period då varan inte kan användas på grund av reparation eller utbyte innebär ett uppehåll i den garantitid som återstod fram till dess att den återställda varan levereras.</p>
+			<p>Rättigheterna ovan följer av artiklarna L. 217-1 till L. 217-32 i Code de la consommation.</p>
+			<p>En säljare som i ond tro hindrar att den lagstadgade garantin för avtalsenlighet görs gällande riskerar en civilrättslig sanktionsavgift på högst 300 000 euro, som kan höjas till 10 % av den genomsnittliga årsomsättningen (artikel L. 241-5 i Code de la consommation).</p>
+			<p>Konsumenten omfattas också av den lagstadgade garantin mot dolda fel enligt artiklarna 1641 till 1649 i Code civil (den franska civillagen), under två år från det att felet upptäcktes. Denna garanti ger rätt till prisnedsättning om varan behålls eller till full återbetalning mot att varan lämnas tillbaka.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitalt innehåll och digitala tjänster</h3>
+		<div class="legal-boxed">
+			<p>Konsumenten har två år på sig från det att det digitala innehållet eller den digitala tjänsten tillhandahölls för att göra gällande den lagstadgade garantin för avtalsenlighet om en bristande avtalsenlighet visar sig. Under ett år från dagen för tillhandahållandet behöver konsumenten bara styrka att den bristande avtalsenligheten finns, inte när den uppstod.</p>
+			<p>När avtalet föreskriver att det digitala innehållet eller den digitala tjänsten ska tillhandahållas kontinuerligt gäller den lagstadgade garantin för detta digitala innehåll eller denna digitala tjänst under hela den avtalade tillhandahållandeperioden. Under denna tid behöver konsumenten bara styrka att den bristande avtalsenligheten finns, inte när den uppstod.</p>
+			<p>Den lagstadgade garantin för avtalsenlighet innebär en skyldighet att tillhandahålla alla uppdateringar som krävs för att det digitala innehållet eller den digitala tjänsten ska förbli avtalsenlig.</p>
+			<p>Den lagstadgade garantin för avtalsenlighet ger konsumenten rätt att få det digitala innehållet eller den digitala tjänsten avtalsenlig utan onödigt dröjsmål efter sin begäran, utan kostnad och utan betydande olägenhet för konsumenten.</p>
+			<p>Konsumenten kan få en prisnedsättning och behålla det digitala innehållet eller den digitala tjänsten, eller häva avtalet och få full återbetalning mot att avstå från det digitala innehållet eller den digitala tjänsten, om:</p>
+			<ol>
+				<li>Näringsidkaren vägrar att göra det digitala innehållet eller den digitala tjänsten avtalsenlig;</li>
+				<li>Avhjälpandet av bristen i det digitala innehållet eller den digitala tjänsten försenas utan skäl;</li>
+				<li>Avhjälpandet av bristen i det digitala innehållet eller den digitala tjänsten inte kan ske utan kostnader för konsumenten;</li>
+				<li>Avhjälpandet av bristen i det digitala innehållet eller den digitala tjänsten medför en betydande olägenhet för konsumenten;</li>
+				<li>Det digitala innehållets eller den digitala tjänstens bristande avtalsenlighet kvarstår trots att näringsidkaren utan framgång har försökt avhjälpa den.</li>
+			</ol>
+			<p>Konsumenten har också rätt till prisnedsättning eller till hävning av avtalet när den bristande avtalsenligheten är så allvarlig att den motiverar att prisnedsättningen eller hävningen sker omedelbart. Konsumenten är då inte skyldig att först begära att det digitala innehållet eller den digitala tjänsten görs avtalsenlig.</p>
+			<p>Om den bristande avtalsenligheten är ringa har konsumenten rätt att få avtalet upphävt endast om avtalet inte föreskriver betalning av ett pris.</p>
+			<p>Varje period då det digitala innehållet eller den digitala tjänsten inte är tillgänglig på grund av att den görs avtalsenlig innebär ett uppehåll i den garantitid som återstod fram till dess att det digitala innehållet eller den digitala tjänsten åter tillhandahålls i avtalsenligt skick.</p>
+			<p>Rättigheterna ovan följer av artiklarna L. 224-25-1 till L. 224-25-31 i Code de la consommation.</p>
+			<p>En näringsidkare som i ond tro hindrar att den lagstadgade garantin för avtalsenlighet görs gällande riskerar en civilrättslig sanktionsavgift på högst 300 000 euro, som kan höjas till 10 % av den genomsnittliga årsomsättningen (artikel L. 242-18-1 i Code de la consommation).</p>
+			<p>Konsumenten omfattas dessutom av den lagstadgade garantin mot dolda fel enligt artiklarna 1641 till 1649 i Code civil, under två år från det att felet upptäcktes. Denna garanti ger rätt till prisnedsättning om det digitala innehållet eller den digitala tjänsten behålls eller till full återbetalning mot att avstå från det digitala innehållet eller den digitala tjänsten.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Ansvar</h2>
+		<div>
+			Vi kan inte hållas ansvariga om beställningen inte fullgörs eller fullgörs felaktigt på grund av antingen användaren eller ett fall av force majeure som inte är varaktigt; i annat fall kan ett återbetalningsförfarande inledas.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Tvister</h2>
+		<div>
+			Vid en tvist gäller följande förfarande:
+		</div>
+		<ol>
+			<li>Kontakta oss för en uppgörelse i godo</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Om svaret inte är tillfredsställande, vänd dig kostnadsfritt till konsumentmedling hos:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Om det misslyckas, kontakta en
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">medlare</a>
+				</li>
+			{% endif %}
+			<li>Som sista utväg, väck talan vid behörig domstol</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Tillämplig lag – Domstols behörighet</h2>
+		<div>
+			Dessa allmänna försäljningsvillkor lyder under fransk lag. Tvister om tolkningen och fullgörandet av villkoren omfattas av franska domstolars exklusiva behörighet, närmare bestämt domstolarna i det franska departement där det företag som ger ut
+			<strong>{{ legal_var('site-name') }}</strong> har sitt säte, med förbehåll för konsumentens möjlighet att väcka talan vid domstolen på sin hemort (art. R.631-3 i Code de la consommation).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Övrigt</h2>
+		<div>
+			Om en del av de allmänna försäljningsvillkoren av något skäl skulle visa sig vara olaglig, ogiltig eller omöjlig att tillämpa ska bestämmelserna i fråga anses som oskrivna, utan att det påverkar giltigheten av övriga bestämmelser, som fortsätter att gälla, utom om det rör sig om ett villkor som var en avgörande förutsättning för att köpet gjordes på
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Alla klagomål ska riktas till oss på de kontaktsätt som anges på webbplatsen.<br>
+			De allmänna försäljningsvillkoren lyder under fransk rätt.
+		</div>
+	</section>
+</div>

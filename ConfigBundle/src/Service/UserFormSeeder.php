@@ -42,6 +42,41 @@ class UserFormSeeder implements EmailTemplateProviderInterface
             'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Contraseña', null],
             'cgu' => [FormField::TYPE_CHECKBOX, 'Acepto las [condiciones de uso]', '/pages/condiciones-de-uso'],
         ],
+        'pt' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Palavra-passe', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Aceito as [condições gerais de utilização]', '/pages/condicoes-gerais-de-utilizacao'],
+        ],
+        'it' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Password', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Accetto le [condizioni generali d\'uso]', '/pages/condizioni-generali-d-uso'],
+        ],
+        'no' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Passord', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Jeg godtar [bruksvilkårene]', '/pages/bruksvilkar'],
+        ],
+        'sv' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Lösenord', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Jag godkänner de [allmänna användarvillkoren]', '/pages/allmanna-anvandarvillkor'],
+        ],
+        'nl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Wachtwoord', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Ik ga akkoord met de [algemene gebruiksvoorwaarden]', '/pages/algemene-gebruiksvoorwaarden'],
+        ],
+        'de' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-Mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Passwort', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Ich akzeptiere die [Allgemeinen Nutzungsbedingungen]', '/pages/allgemeine-nutzungsbedingungen'],
+        ],
+        'fi' => [
+            'email' => [FormField::TYPE_EMAIL, 'Sähköposti', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Salasana', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Hyväksyn [käyttöehdot]', '/pages/kayttoehdot'],
+        ],
     ];
 
     // Links under the register button for existing or forgetful users; "/login" and a default page, a missing page leaving a dead link
@@ -57,6 +92,34 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         'es' => [
             ['label' => 'Ya tengo una cuenta, iniciar sesión', 'url' => '/login'],
             ['label' => '¿Ha olvidado su contraseña?', 'url' => '/pages/contrasena-olvidada'],
+        ],
+        'pt' => [
+            ['label' => 'Já tenho uma conta, iniciar sessão', 'url' => '/login'],
+            ['label' => 'Esqueceu-se da palavra-passe?', 'url' => '/pages/esqueceu-se-da-palavra-passe'],
+        ],
+        'it' => [
+            ['label' => 'Ho già un account, accedi', 'url' => '/login'],
+            ['label' => 'Password dimenticata?', 'url' => '/pages/password-dimenticata'],
+        ],
+        'no' => [
+            ['label' => 'Jeg har allerede en konto, logg inn', 'url' => '/login'],
+            ['label' => 'Glemt passord?', 'url' => '/pages/glemt-passord'],
+        ],
+        'sv' => [
+            ['label' => 'Jag har redan ett konto, logga in', 'url' => '/login'],
+            ['label' => 'Glömt lösenordet?', 'url' => '/pages/glomt-losenordet'],
+        ],
+        'nl' => [
+            ['label' => 'Ik heb al een account, inloggen', 'url' => '/login'],
+            ['label' => 'Wachtwoord vergeten?', 'url' => '/pages/wachtwoord-vergeten'],
+        ],
+        'de' => [
+            ['label' => 'Ich habe bereits ein Konto, anmelden', 'url' => '/login'],
+            ['label' => 'Passwort vergessen?', 'url' => '/pages/passwort-vergessen'],
+        ],
+        'fi' => [
+            ['label' => 'Minulla on jo tili, kirjaudu sisään', 'url' => '/login'],
+            ['label' => 'Unohtuiko salasana?', 'url' => '/pages/unohtuiko-salasana'],
         ],
     ];
 
@@ -74,6 +137,34 @@ class UserFormSeeder implements EmailTemplateProviderInterface
             ['label' => 'Volver al inicio de sesión', 'url' => '/login'],
             ['label' => 'Crear una cuenta', 'url' => '/pages/crear-una-cuenta'],
         ],
+        'pt' => [
+            ['label' => 'Voltar ao início de sessão', 'url' => '/login'],
+            ['label' => 'Criar uma conta', 'url' => '/pages/criar-uma-conta'],
+        ],
+        'it' => [
+            ['label' => 'Torna all\'accesso', 'url' => '/login'],
+            ['label' => 'Crea un account', 'url' => '/pages/crea-un-account'],
+        ],
+        'no' => [
+            ['label' => 'Tilbake til innloggingen', 'url' => '/login'],
+            ['label' => 'Opprett en konto', 'url' => '/pages/opprett-en-konto'],
+        ],
+        'sv' => [
+            ['label' => 'Tillbaka till inloggningen', 'url' => '/login'],
+            ['label' => 'Skapa ett konto', 'url' => '/pages/skapa-ett-konto'],
+        ],
+        'nl' => [
+            ['label' => 'Terug naar inloggen', 'url' => '/login'],
+            ['label' => 'Account aanmaken', 'url' => '/pages/account-aanmaken'],
+        ],
+        'de' => [
+            ['label' => 'Zurück zur Anmeldung', 'url' => '/login'],
+            ['label' => 'Konto erstellen', 'url' => '/pages/konto-erstellen'],
+        ],
+        'fi' => [
+            ['label' => 'Takaisin kirjautumiseen', 'url' => '/login'],
+            ['label' => 'Luo tili', 'url' => '/pages/luo-tili'],
+        ],
     ];
 
     // Same shape, for the "reset_password_request" Form - see ResetPasswordRequestFormAction for the FormActionInterface key processing it
@@ -86,6 +177,27 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
         'es' => [
             'email' => [FormField::TYPE_EMAIL, 'Email', null],
+        ],
+        'pt' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+        ],
+        'it' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+        ],
+        'no' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+        ],
+        'sv' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+        ],
+        'nl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'de' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-Mail', null],
+        ],
+        'fi' => [
+            'email' => [FormField::TYPE_EMAIL, 'Sähköposti', null],
         ],
     ];
 

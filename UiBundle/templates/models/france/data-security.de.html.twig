@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Was wir versprechen können</h2>
+		<div>
+			Keine Website ist unfehlbar, und <strong>{{ legal_var('site-name') }}</strong> behauptet auch nicht, es zu sein. Diese Seite beschreibt die Maßnahmen, die zum Schutz Ihrer Daten und zur Begrenzung der Folgen eines Vorfalls getroffen wurden.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Verbindung zur Website</h2>
+		<div>
+			Der Datenaustausch zwischen Ihrem Browser und der Website ist verschlüsselt (https): Was Sie dort eingeben, wird nicht im Klartext über das Netz übertragen.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Zugelassene Inhalte</h3>
+		<div>
+			Die Website teilt Ihrem Browser mit, aus welchen Quellen er Inhalte laden darf (Content Security Policy). Das begrenzt die Auswirkungen von Schadcode, der dort eingeschleust werden könnte.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Passwörter</h2>
+		<div>
+			Ihr Passwort wird niemals im Klartext gespeichert: Nur sein Hashwert wird aufbewahrt, und wir können es nicht lesen. Ein neues Passwort muss Kleinbuchstaben, Großbuchstaben, Ziffern und Sonderzeichen enthalten und wird abgelehnt, wenn es in einem bekannten Datenleck vorkommt.
+		</div>
+		<div>
+			Wählen Sie eines, das Sie nirgendwo sonst verwenden. Wir werden Sie niemals danach fragen, weder per E-Mail noch am Telefon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Datensicherungen</h2>
+		<div>
+			Die Website wird regelmäßig gesichert, damit sie nach einem Vorfall wiederhergestellt werden kann. Diese Sicherungen sind nicht öffentlich zugänglich.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Getrennte Kopie</h3>
+		<div>
+			Eine Kopie davon wird außerhalb des Servers aufbewahrt, auf dem die Website gehostet wird.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Aktualisierungen</h2>
+		<div>
+			Vor jeder Veröffentlichung werden die Softwarekomponenten der Website mit der öffentlichen Liste bekannter Sicherheitslücken abgeglichen. Eine gemeldete Sicherheitslücke wird vor der Veröffentlichung behandelt.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Unabhängige Prüfung</h2>
+		<div>
+			Die Sicherheitskonfiguration der Website wird vom Observatory von Mozilla bewertet, einem kostenlosen und unabhängigen Dienst. Bei der letzten Prüfung am {{ legal_var('observatory-date') }} erhielt sie die Note <strong>{{ legal_var('observatory-grade') }}</strong> auf einer Skala von F bis A+.
+		</div>
+		<div>
+			Der Bericht ist öffentlich: {{ legal_var('observatory-report') }}. Diese Note bezieht sich auf die von außen sichtbaren Einstellungen und nicht auf die gesamte Sicherheit der Website.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Eine Sicherheitslücke melden</h2>
+		<div>
+			Wenn Sie glauben, eine Sicherheitslücke gefunden zu haben, schreiben Sie uns an <strong>{{ legal_var('site-security-email') }}</strong> und beschreiben Sie, was Sie festgestellt haben, sowie die Adresse der betroffenen Seite. Bitte machen Sie die Lücke nicht öffentlich, bevor wir sie beheben konnten, und sehen Sie keine Daten anderer Personen ein.
+		</div>
+	</section>
+</div>

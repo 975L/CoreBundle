@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Eine E-Mail-Vorlage trägt in dieser Sprache bereits diesen Namen</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Für diesen Blocktyp ist ein Bild erforderlich.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formel „%output%“: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Format für diese Rolle nicht unterstützt – verwenden Sie ein Bild im Format %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Dateien mit der Endung „.%extension%“ können hier nicht hochgeladen werden.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Diese SVG-Datei ist nicht lesbar: Exportieren Sie sie erneut aus Ihrem Zeichenprogramm.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Diese Adresse wird nicht akzeptiert: Verwenden Sie einen http- oder https-Link, mailto, tel oder einen Pfad der Website.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Das Enddatum der Anzeige muss nach dem Startdatum liegen.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Ihre Eingabe konnte nicht als menschlich bestätigt werden, bitte versuchen Sie es erneut</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Sie müssen dieses Kästchen ankreuzen.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Die Domain dieser E-Mail-Adresse scheint keine E-Mails anzunehmen</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Eine Vorteilsleiste darf höchstens {{ limit }} Argumente enthalten.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Zwei Optionen dürfen nicht denselben Wert haben (%values%): Die Formeln wüssten nicht, welche sie lesen sollen. Schreiben Sie zum Beispiel „1.0“ statt „1“.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Ein Hero-Abschnitt darf höchstens {{ limit }} Bilder enthalten.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Diese Adresse wurde nicht gefunden. Überprüfen Sie sie oder setzen Sie diesen Punkt über seine GPS-Koordinaten.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Geben Sie eine Adresse ein oder setzen Sie diesen Punkt über seine GPS-Koordinaten.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Geben Sie sowohl einen Breiten- als auch einen Längengrad ein.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Ihr Passwort muss mindestens 8 Zeichen lang sein und einen Kleinbuchstaben, einen Großbuchstaben, eine Ziffer und ein Sonderzeichen enthalten</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Ihr Passwort darf höchstens {{ limit }} Zeichen lang sein</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Die Passwörter stimmen nicht überein</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

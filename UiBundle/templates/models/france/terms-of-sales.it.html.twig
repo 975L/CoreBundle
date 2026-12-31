@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Oggetto</h2>
+		<div>
+			Le presenti Condizioni generali di vendita (CGV) hanno lo scopo di definire le condizioni contrattuali applicabili a ogni acquisto effettuato da un utente sul sito
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Sono applicabili fin dalla loro pubblicazione.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Accettazione</h2>
+		<div>
+			Ogni acquisto su
+			<strong>{{ legal_var('site-name') }}</strong>
+			comporta l'accettazione piena e integrale delle CGV in vigore.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Modifica</h2>
+		<div>
+			Ci riserviamo la possibilità di modificare, in tutto o in parte e in qualsiasi momento, le presenti CGV. L'utente è invitato a consultarle regolarmente per prendere conoscenza delle modifiche apportate. Sono applicabili dal momento della loro pubblicazione.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Prezzi</h2>
+		<div>
+			I prezzi applicati sono quelli in vigore il giorno dell'acquisto su
+			<strong>{{ legal_var('site-name') }}</strong>. Possono essere modificati in qualsiasi momento. Tutti i nostri prezzi sono indicati «tasse incluse» (TTC).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Pagamento</h2>
+		<div>
+			L'acquisto si effettua con i mezzi di pagamento proposti su
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.it.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.it.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Consegna</h2>
+		<div>
+			Gli articoli fisici vengono spediti verso le destinazioni proposte al momento dell'ordine. Gli articoli digitali sono messi a disposizione non appena il pagamento è convalidato, tramite download o sull'account dell'utente, e i servizi sono forniti secondo le modalità indicate nella loro descrizione.
+			<br>
+			Le spese di spedizione, l'eventuale importo di acquisto a partire dal quale sono gratuite e i tempi di spedizione sono indicati nel negozio e ricordati prima della conferma definitiva dell'ordine. Gli articoli digitali e i servizi non comportano alcuna spesa di spedizione.
+			<br>
+			In applicazione dell'articolo L 216-1 del Code de la consommation (codice francese del consumo), e in mancanza dell'indicazione di un'altra data, l'ordine viene consegnato senza ingiustificato ritardo e al più tardi trenta (30) giorni dopo la conclusione del contratto. Trascorso tale termine, l'utente può risolvere il contratto dopo averci intimato di effettuare la consegna entro un termine supplementare ragionevole, rimasto senza effetto, e viene allora rimborsato di tutte le somme versate al più tardi quattordici (14) giorni dopo la risoluzione.
+			<br>
+			Il rischio di perdita o di danneggiamento del bene si trasferisce all'utente nel momento in cui questi, o un terzo da lui designato, ne entra fisicamente in possesso.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Rimborso</h2>
+		<div>
+			I servizi non utilizzati sono rimborsabili entro il periodo legale di recesso.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Recesso</h2>
+		<div>
+			In applicazione dell'articolo L 221-18 del Code de la consommation (codice francese del consumo), l'utente dispone di un termine di quattordici (14) giorni liberi per recedere, senza dover motivare la propria decisione. Tale termine decorre dal giorno successivo al ricevimento del bene nel caso di una vendita di beni, e dal giorno successivo all'accettazione dell'offerta nel caso di prestazioni di servizi. Quando scade di sabato, di domenica o in un giorno festivo, è prorogato fino al primo giorno lavorativo successivo.
+			<br>
+			Confermando una prestazione di servizi di cui richiede l'esecuzione immediata, l'utente privato accetta che la iniziamo prima della fine del termine e resta tenuto a pagare l'importo corrispondente a quanto gli è stato fornito fino al suo recesso.
+			<br>
+			In applicazione dell'articolo L 221-28 del Code de la consommation (codice francese del consumo), il diritto di recesso non può essere esercitato per un contenuto digitale fornito senza supporto materiale la cui esecuzione sia iniziata dopo il previo accordo espresso dell'utente e la rinuncia espressa al suo diritto di recesso, come nel caso degli articoli digitali messi a disposizione non appena il pagamento è convalidato, tramite download o sull'account dell'utente. Non può essere esercitato nemmeno per i beni confezionati secondo le specifiche dell'utente o chiaramente personalizzati, né per i servizi pienamente eseguiti prima della fine del termine con il suo previo accordo espresso.
+			<br>
+			La procedura di recesso è la seguente:
+		</div>
+		<ol>
+			<li>Notificarci la decisione di recedere con una dichiarazione priva di ambiguità, contattandoci o tramite il modulo riportato qui sotto</li>
+			<li>Verifica della validità della richiesta da parte dei nostri servizi</li>
+			<li>Restituzione del bene, se del caso</li>
+			<li>Accettazione e riaccredito dell'importo stabilito sul mezzo di pagamento utilizzato
+				<strong>OPPURE</strong>
+				rifiuto della richiesta con spiegazioni</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Modulo di recesso tipo</h3>
+		<div class="legal-boxed">
+			(Compilare e restituire il presente modulo solo se si desidera recedere dal contratto.)
+			<br>
+			Destinatario:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Con la presente io/noi (*) notifico/notifichiamo (*) il recesso dal mio/nostro (*) contratto di vendita del bene (*)/di prestazione di servizi (*) seguente:
+			<br>
+			Ordinato il (*)/ricevuto il (*):
+			<br>
+			Nome del/dei consumatore(i):
+			<br>
+			Indirizzo del/dei consumatore(i):
+			<br>
+			Firma del/dei consumatore(i) (solo se il presente modulo è notificato in versione cartacea):
+			<br>
+			Data:
+			<br>
+			(*) Cancellare la dicitura inutile.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Resi</h2>
+		<div>
+			In caso di recesso, il bene deve esserci restituito senza indebito ritardo e al più tardi quattordici (14) giorni dopo la notifica della decisione di recedere. Salvo diversa indicazione nel negozio, le spese di restituzione restano a carico dell'utente.
+			<br>
+			Il bene va restituito completo e in uno stato che ne consenta la rimessa in vendita. L'utente è responsabile solo della diminuzione del valore del bene risultante da manipolazioni diverse da quelle necessarie per stabilirne la natura, le caratteristiche e il buon funzionamento.
+			<br>
+			Il rimborso, comprese le spese iniziali di consegna standard, avviene al più tardi quattordici (14) giorni dopo il recupero del bene o la prova della sua spedizione, con lo stesso mezzo di pagamento usato per l'ordine. I costi supplementari di una modalità di consegna più costosa dell'offerta standard non sono rimborsati.
+			<br>
+			Un bene ricevuto danneggiato, incompleto o non conforme all'ordine deve esserci segnalato contattandoci: la sua restituzione e la sua sostituzione sono allora a nostro carico, senza che sia necessario invocare il diritto di recesso.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Garanzie legali</h2>
+		<div>
+			Indipendentemente da qualsiasi garanzia commerciale, l'utente consumatore beneficia delle garanzie legali riportate qui sotto, nei termini fissati dall'allegato all'articolo D 211-2 del Code de la consommation (codice francese del consumo).
+		</div>
+		<h3 data-legal-id="warranties.goods">Beni</h3>
+		<div class="legal-boxed">
+			<p>Il consumatore dispone di un termine di due anni dalla consegna del bene per far valere la garanzia legale di conformità in caso di comparsa di un difetto di conformità. Durante tale termine, il consumatore è tenuto a dimostrare solo l'esistenza del difetto di conformità e non la data della sua comparsa.</p>
+			<p>Quando il contratto di vendita del bene prevede la fornitura di un contenuto digitale o di un servizio digitale in modo continuativo per una durata superiore a due anni, la garanzia legale si applica a tale contenuto digitale o servizio digitale per tutto il periodo di fornitura previsto. Durante tale termine, il consumatore è tenuto a dimostrare solo l'esistenza del difetto di conformità che riguarda il contenuto digitale o il servizio digitale e non la data della sua comparsa.</p>
+			<p>La garanzia legale di conformità comporta l'obbligo per il professionista, se del caso, di fornire tutti gli aggiornamenti necessari al mantenimento della conformità del bene.</p>
+			<p>La garanzia legale di conformità dà al consumatore il diritto alla riparazione o alla sostituzione del bene entro trenta giorni dalla sua richiesta, senza spese e senza notevoli inconvenienti per lui.</p>
+			<p>Se il bene viene riparato nell'ambito della garanzia legale di conformità, il consumatore beneficia di un'estensione di sei mesi della garanzia iniziale.</p>
+			<p>Se il consumatore chiede la riparazione del bene, ma il venditore impone la sostituzione, la garanzia legale di conformità è rinnovata per un periodo di due anni a decorrere dalla data di sostituzione del bene.</p>
+			<p>Il consumatore può ottenere una riduzione del prezzo di acquisto conservando il bene, oppure porre fine al contratto facendosi rimborsare integralmente dietro restituzione del bene, se:</p>
+			<ol>
+				<li>Il professionista rifiuta di riparare o di sostituire il bene;</li>
+				<li>La riparazione o la sostituzione del bene avviene dopo un termine di trenta giorni;</li>
+				<li>La riparazione o la sostituzione del bene causa notevoli inconvenienti al consumatore, in particolare quando il consumatore sostiene in via definitiva le spese di ritiro o di rimozione del bene non conforme, o se sostiene le spese di installazione del bene riparato o sostitutivo;</li>
+				<li>La non conformità del bene persiste nonostante il tentativo del venditore di renderlo conforme, rimasto infruttuoso.</li>
+			</ol>
+			<p>Il consumatore ha inoltre diritto a una riduzione del prezzo del bene o alla risoluzione del contratto quando il difetto di conformità è così grave da giustificare che la riduzione del prezzo o la risoluzione del contratto sia immediata. In tal caso il consumatore non è tenuto a chiedere preventivamente la riparazione o la sostituzione del bene.</p>
+			<p>Il consumatore non ha diritto alla risoluzione della vendita se il difetto di conformità è di lieve entità.</p>
+			<p>Ogni periodo di indisponibilità del bene in vista della sua riparazione o della sua sostituzione sospende la garanzia residua fino alla consegna del bene ripristinato.</p>
+			<p>I diritti sopra menzionati derivano dall'applicazione degli articoli da L. 217-1 a L. 217-32 del Code de la consommation (codice francese del consumo).</p>
+			<p>Il venditore che ostacola in malafede l'applicazione della garanzia legale di conformità incorre in una sanzione civile pecuniaria di importo massimo di 300.000 euro, che può essere aumentato fino al 10% del fatturato medio annuo (articolo L. 241-5 del Code de la consommation).</p>
+			<p>Il consumatore beneficia inoltre della garanzia legale per i vizi occulti in applicazione degli articoli da 1641 a 1649 del Code civil (codice civile francese), per una durata di due anni dalla scoperta del difetto. Tale garanzia dà diritto a una riduzione del prezzo se il bene viene conservato o a un rimborso integrale dietro restituzione del bene.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Contenuti e servizi digitali</h3>
+		<div class="legal-boxed">
+			<p>Il consumatore dispone di un termine di due anni dalla fornitura del contenuto digitale o del servizio digitale per far valere la garanzia legale di conformità in caso di comparsa di un difetto di conformità. Durante un termine di un anno dalla data di fornitura, il consumatore è tenuto a dimostrare solo l'esistenza del difetto di conformità e non la data della sua comparsa.</p>
+			<p>Quando il contratto prevede che il contenuto digitale o il servizio digitale sia fornito in modo continuativo, la garanzia legale si applica a tale contenuto digitale o servizio digitale per tutto il periodo di fornitura previsto. Durante tale termine, il consumatore è tenuto a dimostrare solo l'esistenza del difetto di conformità e non la data della sua comparsa.</p>
+			<p>La garanzia legale di conformità comporta l'obbligo di fornire tutti gli aggiornamenti necessari al mantenimento della conformità del contenuto digitale o del servizio digitale.</p>
+			<p>La garanzia legale di conformità dà al consumatore il diritto a che il contenuto digitale o il servizio digitale sia reso conforme senza ingiustificato ritardo dopo la sua richiesta, senza spese e senza notevoli inconvenienti per lui.</p>
+			<p>Il consumatore può ottenere una riduzione del prezzo conservando il contenuto digitale o il servizio digitale, oppure può porre fine al contratto facendosi rimborsare integralmente dietro rinuncia al contenuto digitale o al servizio digitale, se:</p>
+			<ol>
+				<li>Il professionista rifiuta di rendere conforme il contenuto digitale o il servizio digitale;</li>
+				<li>Il ripristino della conformità del contenuto digitale o del servizio digitale è ritardato in modo ingiustificato;</li>
+				<li>Il ripristino della conformità del contenuto digitale o del servizio digitale non può avvenire senza spese imposte al consumatore;</li>
+				<li>Il ripristino della conformità del contenuto digitale o del servizio digitale causa notevoli inconvenienti al consumatore;</li>
+				<li>La non conformità del contenuto digitale o del servizio digitale persiste nonostante il tentativo del professionista di renderlo conforme, rimasto infruttuoso.</li>
+			</ol>
+			<p>Il consumatore ha inoltre diritto a una riduzione del prezzo o alla risoluzione del contratto quando il difetto di conformità è così grave da giustificare che la riduzione del prezzo o la risoluzione del contratto sia immediata. In tal caso il consumatore non è tenuto a chiedere preventivamente il ripristino della conformità del contenuto digitale o del servizio digitale.</p>
+			<p>Nei casi in cui il difetto di conformità è di lieve entità, il consumatore ha diritto all'annullamento del contratto solo se il contratto non prevede il pagamento di un prezzo.</p>
+			<p>Ogni periodo di indisponibilità del contenuto digitale o del servizio digitale in vista del ripristino della sua conformità sospende la garanzia residua fino alla fornitura del contenuto digitale o del servizio digitale di nuovo conforme.</p>
+			<p>I diritti sopra menzionati derivano dall'applicazione degli articoli da L. 224-25-1 a L. 224-25-31 del Code de la consommation (codice francese del consumo).</p>
+			<p>Il professionista che ostacola in malafede l'applicazione della garanzia legale di conformità incorre in una sanzione civile pecuniaria di importo massimo di 300.000 euro, che può essere aumentato fino al 10% del fatturato medio annuo (articolo L. 242-18-1 del Code de la consommation).</p>
+			<p>Il consumatore beneficia inoltre della garanzia legale per i vizi occulti in applicazione degli articoli da 1641 a 1649 del Code civil (codice civile francese), per una durata di due anni dalla scoperta del difetto. Tale garanzia dà diritto a una riduzione del prezzo se il contenuto digitale o il servizio digitale viene conservato o a un rimborso integrale dietro rinuncia al contenuto digitale o al servizio digitale.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Responsabilità</h2>
+		<div>
+			Non possiamo essere ritenuti responsabili in caso di mancata o cattiva esecuzione dell'ordine dovuta al comportamento dell'utente oppure a un caso di forza maggiore non duraturo nel tempo; in caso contrario, potrà essere avviata una procedura di rimborso.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Controversie</h2>
+		<div>
+			In caso di controversia, la procedura da seguire sarà la seguente:
+		</div>
+		<ol>
+			<li>Contattarci per una composizione amichevole</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>In mancanza di una risposta soddisfacente, ricorrere gratuitamente alla mediazione dei consumatori presso:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>In caso di insuccesso, rivolgersi a un
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">mediatore</a>
+				</li>
+			{% endif %}
+			<li>In ultima istanza, ricorso al tribunale competente</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Legge applicabile - Foro competente</h2>
+		<div>
+			Le presenti CGV sono soggette alla legge francese. Ogni controversia relativa all'interpretazione e all'esecuzione di queste condizioni sarà di competenza esclusiva dei tribunali francesi, e più precisamente di quelli situati nel dipartimento francese in cui ha sede l'impresa che pubblica
+			<strong>{{ legal_var('site-name') }}</strong>, fatta salva, per il consumatore, la facoltà di adire il giudice del proprio domicilio (art. R.631-3 del Code de la consommation, codice francese del consumo).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Varie</h2>
+		<div>
+			Se una parte delle CGV dovesse rivelarsi illegale, invalida o inapplicabile, per qualsiasi motivo, le disposizioni in questione si considererebbero non scritte, senza rimettere in discussione la validità delle altre disposizioni, che continueranno ad applicarsi, salvo che si tratti di una clausola essenziale e determinante che abbia portato all'acquisto su
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Ogni reclamo deve esserci inviato con le modalità di contatto indicate sul sito.<br>
+			Le CGV sono soggette al diritto francese.
+		</div>
+	</section>
+</div>

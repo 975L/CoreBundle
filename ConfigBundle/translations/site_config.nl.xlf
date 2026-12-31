@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="nl" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256-vingerafdrukken van de certificaten waarmee de Android-applicatie wordt ondertekend, één per regel: die van de Play Console (Configuratie, App-ondertekening) en die van uw eigen testversies. Een verkeerd geschreven vingerafdruk wordt genegeerd.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Pakketnaam van de applicatie van de site op Google Play (bijvoorbeeld “com.example.app”). Samen met de certificaatvingerafdrukken kan de applicatie zo zelf het venster van Google openen en de voor de site geregistreerde vingerafdrukken gebruiken.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>URL-schema van de mobiele applicatie van de site (bijvoorbeeld “papacalin”), waarnaar de inlogcode van een lid wordt teruggestuurd. Scheid meerdere met komma’s. Laat leeg als de site geen applicatie heeft: inloggen vanuit een applicatie wordt dan geweigerd.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identificatie van de applicatie van de site in de App Store (“Bundle ID”, bijvoorbeeld “com.example.app”). Samen met de Apple-team-ID kan de applicatie zo zelf het venster van Apple openen en de voor de site geregistreerde vingerafdrukken en gezichten gebruiken.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adressen van de site die de iPhone in de applicatie opent wanneer die is geïnstalleerd, één per regel, met “*” voor het deel dat varieert (bijvoorbeeld “/catalogue/*”). Leeg: geen enkele link opent in de applicatie. De Android-applicatie geeft haar eigen adressen zelf op.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Een lid maakt vanuit zijn account het profiel aan van zijn kinderen jonger dan 15 jaar (ouderlijke toestemming, artikel 45 van de Franse wet “Informatique et libertés”): een gebruikersnaam en een wachtwoord waarmee het kind zelf inlogt, op de inlogpagina voor kinderen.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Wat de vermelding “Gehost door” in de voettekst toont: none, logo, name of logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Wat de vermelding “Gemaakt door” in de voettekst toont: none, logo, name of logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>E-mailadres waarvandaan de e-mails worden verzonden, bijv. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Naam waaronder de meldingen vanaf de site worden verzonden.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-mailadres voor antwoorden (optioneel, anders wordt het verzendadres gebruikt)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Naam bij het e-mailadres voor antwoorden</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-mailadres waarop de meldingen binnenkomen (contact, bestellingen...), bijv. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Naam waaronder de meldingen van de site worden ontvangen.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Een beheerder die met een wachtwoord inlogt vanaf een onbekende browser, krijgt een code van 6 cijfers per e-mail, die moet worden ingevoerd voor toegang tot de site. De browser wordt daarna 30 dagen herkend, of tot de volgende wijziging van het wachtwoord. Wordt de e-mail niet verzonden, dan gaat het inloggen zonder code door.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Identificatie (“Key ID”) van de sleutel “Sign in with Apple” die voor deze site is aangemaakt, 10 tekens.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Volledige inhoud van het .p8-bestand van deze sleutel, dat Apple maar één keer laat downloaden. Maak het nooit openbaar: alleen al met dit bestand kan iemand zich bij Apple voordoen als deze site.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Service-ID (“Services ID”) die voor deze site is aangemaakt in het Apple Developer-account: samen met de drie volgende instellingen activeert die de knop “Doorgaan met Apple” op de inlogpagina, die Apple verplicht stelt voor een iPhone-app die Google aanbiedt. Zie de procedure “Inloggen met Apple koppelen”. Laat leeg om inloggen met Apple niet aan te bieden.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Team-ID (“Team ID”) van het Apple Developer-account, 10 tekens, te vinden op de pagina “Membership details”.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identificatie van een OAuth-client van het type “iOS”, aangemaakt in de Google Cloud-console, in hetzelfde project als dat van de site. Laat leeg als de applicatie niet voor iPhone bestaat: inloggen met Google loopt daar dan via de browser.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Client-ID (“OAuth-client-ID”) van het Google-project van deze site, die de knop “Doorgaan met Google” op de inlogpagina activeert. Zie de procedure “Inloggen met Google koppelen”. Laat leeg om inloggen met Google niet aan te bieden.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Clientgeheim dat bij de bovenstaande ID hoort. Maak het nooit openbaar: alleen al met dit geheim kan iemand zich bij Google voordoen als deze site.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Biedt leden aan om in te loggen met de vingerafdruk, het gezicht of de toegangscode van hun apparaat, naast de andere manieren. Het apparaat bewaart alles: de site ontvangt geen vingerafdruk en geen gezicht.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Formulering van de vermelding in de voettekst: made (“Gemaakt door”) of powered (“Mogelijk gemaakt door”), voor een site die het systeem gebruikt zonder dat hij erdoor is gemaakt</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Opent /api/mcp: een AI-agent (Claude Code, Claude Desktop…) werkt daar met de rechten van het account van zijn agenttoken, beperkt tot wat dat token toestaat. Uitgevinkt antwoordt het adres met 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Land van waaruit de site wordt beheerd, zoals vermeld in humans.txt, bijv. Frankrijk</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Het blok “THANKS” van humans.txt, één dankbetuiging per regel (frameworks, auteurs, bijdragers).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Meldt bij elke aanmaak van de sitemaps de nieuwe, gewijzigde of verwijderde pagina’s aan IndexNow (Bing, Yandex, Seznam, Naver), zodat ze binnen enkele minuten opnieuw worden bezocht in plaats van bij de volgende lezing van de sitemap. Standaard ingeschakeld, alleen in productie, nooit op een site die buiten de zoekmachines blijft. Google gebruikt IndexNow niet.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Samenvatting van de site in één zin, gebruikt als geciteerde inleiding van llms.txt. Blijft dit leeg, dan wordt er geen llms.txt geschreven, tenzij een bundle url’s met een titel opgeeft.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>De robots die worden geblokkeerd wanneer de bovenstaande instelling is ingeschakeld, als JSON-array. De antwoordmachines die de gelezen pagina’s citeren (Claude-User, OAI-SearchBot, PerplexityBot…) ontbreken er bewust: ze blokkeren kost alleen maar zichtbaarheid.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>De communitylijst waarmee de uwe elke nacht wordt aangevuld, zonder er ooit antwoordmachines aan toe te voegen. Vul “none” in om uw lijst zelf bij te houden: er wordt dan niets gedownload. Blijft dit leeg, dan wordt het item bij het volgende laden van de configuratie opnieuw ingevuld met de standaardbron.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blokkeert de robots die pagina’s verzamelen om modellen te trainen. Standaard ingeschakeld. De antwoordmachines (Claude-User, OAI-SearchBot, PerplexityBot…) worden nooit geblokkeerd: zij lezen een pagina om een vraag met bronvermelding te beantwoorden, en zij lezen ook de llms.txt. Het blijft hoe dan ook een verzoek, niets dwingt het af.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Paden die in robots.txt verboden zijn, als JSON-array (bijv. ["/*.pdf$"]). Leeg: de hele site mag worden verkend.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Wordt letterlijk in de groep “User-agent: *” van robots.txt geschreven, voor wat de bovenstaande instellingen niet dekken. Een besloten site vermeldt alleen zijn eigen regel, dus daar worden deze regels niet geschreven.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Haalt deze site uit de zoekmachines: robots.txt verbiedt dan alle verkenning en er wordt geen llms.txt geschreven. Het blijft een verzoek - wat niet bereikbaar mag zijn, hoort achter een inlog, nooit achter deze instelling.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Aantal dagen dat een regel in het wijzigingslogboek blijft staan. 0 bewaart alles.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Postadres van de verkoper, overgenomen in het herroepingsformulier van de algemene verkoopvoorwaarden. Optioneel; laat leeg voor een site die vanaf een woonadres wordt beheerd.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Zin die verschijnt bij items met een leeftijd (boek, product). Leeg: er verschijnt niets (HTML toegestaan)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>De auteur die in de metadata wordt vermeld</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Naam van de MySQL-database waarvan een back-up wordt gemaakt</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-host voor de back-ups</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-wachtwoord voor de back-ups</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-gebruiker voor de back-ups</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Andere MySQL-databases waarvan de site afhankelijk is (bijvoorbeeld een statistiekprogramma dat ernaast is geïnstalleerd), gescheiden door komma’s. Hun back-up gebruikt dezelfde inloggegevens als de hoofddatabase, met één archief per database: het account moet dus toegang hebben tot elke database. Leeg: alleen van de hoofddatabase wordt een back-up gemaakt</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-mailadres voor back-uprapporten en fouten</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Als er langer dan deze termijn geen back-up is geregistreerd, waarschuwt het dashboard. Het is het enige signaal dat een helemaal niet meer draaiende back-up kan geven</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Als er langer dan deze termijn geen kopie buiten de server is gebracht, waarschuwt het dashboard. Een back-up die de machine nooit heeft verlaten, beschermt nergens tegen</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>rclone-bestemming van de externe kopie, in de vorm “remote:pad” (bijv. storagebox:example.com). De inloggegevens blijven in de configuratie van rclone, nooit hier. Leeg: er wordt niets verzonden, een externe machine haalt de back-ups dan zelf op</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Aantal dagen dat back-ups op de server worden bewaard. De externe kopie moet er meer bewaren, anders downloadt ze telkens opnieuw wat ze net heeft opgeruimd. 0 bewaart alle archieven</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Naam, adres en contactgegevens van de consumentenbemiddelaar waarbij de site is aangesloten, vermeld in de algemene verkoopvoorwaarden (verplicht bij verkoop aan consumenten)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Openbaar contactadres (e-mail) dat op de juridische pagina’s staat</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Openbaar telefoonnummer dat op de juridische pagina’s staat</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Naam van de verantwoordelijke voor de publicatie (vereist voor de juridische informatie)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Woonplaats of departement van de verantwoordelijke voor de publicatie</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Volledige naam van de DPO (vereist voor het privacybeleid)</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Datum waarop de site online is gegaan (JJJJ-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Uitgevinkt beschrijft het privacybeleid geen account, wachtwoord en inlognaam meer: op een site die ze niet bijhoudt, zou de tekst verwerkingen beschrijven die niet bestaan. Laat aangevinkt zodra er accounts bestaan, ook als de registratie gesloten is. Omdat de entiteit User in de scaffold van de site staat en niet in een bundle, kan dit niet automatisch worden ingesteld.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Aantal dagen geschiedenis van de gezondheidschecks dat in de database wordt bewaard. Het laatste resultaat van elke controle blijft altijd bewaard, hoe oud het ook is. 0 bewaart de hele geschiedenis</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Pad of URL van het logo van de hostingprovider</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Naam van de hostingprovider, zichtbaar wanneer de vermelding een naam toont</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL van de hostingprovider, bijv. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Hostingprovider van de site, vermeld in de juridische informatie (HTML toegestaan)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Pad of URL van het logo van de ontwikkelaar of het bureau</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Naam van de ontwikkelaar of het bureau, zichtbaar wanneer de vermelding een naam toont</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL van de ontwikkelaar of het bureau, bijv. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Schakelt de onderhoudsmodus in (true) of uit (false)</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash waarmee de site in onderhoudsmodus toegankelijk is (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-mailadres dat bericht krijgt van belangrijke mislukte Messenger-verzendingen (optioneel)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Aantal dagen dat mislukte Messenger-berichten worden bewaard voordat ze worden opgeruimd. 0 bewaart ze allemaal</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Naam van de website: bijv. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Aantal dagen dat een kapotte link na de laatste aanvraag in de lijst blijft staan. 0 bewaart alles.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Eigenaar van de site, vermeld in de juridische informatie (HTML toegestaan)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Producent/ontwikkelaar van de site, vermeld in de juridische informatie (HTML toegestaan)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Weigert met 429 een stortvloed aan aanvragen vanaf één adres (IPv6 geteld per /64): 60 aanvragen per 10 seconden. Beschermt het aantal databaseverbindingen, dat door massaal verzamelende robots uitgeput raakt. De controles van de bewakingsconsole tellen niet mee.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Een nieuw account blijft gesloten nadat het adres is bevestigd: u krijgt een e-mail met de naam en een knop om het goed te keuren, waarna de houder bericht krijgt. Voeg de velden “firstname” en “lastname” toe aan het registratieformulier om de naam te kunnen lezen.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Vereiste rol voor de configuratie, bijv. ROLE_ADMIN (standaard)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Rol die de backoffice opent zonder verdere rechten, bijv. ROLE_CONTRIBUTOR (standaard): elk scherm bepaalt zelf of het bijdragers toelaat</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Vereiste rol voor redacteursacties, bijv. ROLE_EDITOR (standaard)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-mailadres om een beveiligingslek te melden, vermeld in security.txt en op de pagina Gegevensbeveiliging (het contactadres als dit leeg is)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Gedeelde sleutel die een console moet tonen om het statusrapport van deze site te lezen - minstens 32 tekens, bijv. “openssl rand -hex 32” (leeg of korter: niemand krijgt antwoord)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Tijdzone waarin datums worden getoond, zowel op de site als in de backoffice. De datums blijven opgeslagen in de tijd van de server</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL van de website, bijv. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL van het privacybeleid, bijv. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL van de gebruiksvoorwaarden, bijv. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>De site een e-mail sturen (adres “E-mail (ontvanger)”) telkens als er een gebruikersaccount wordt aangemaakt</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Een account waarop dit aantal dagen niet is ingelogd, wordt geanonimiseerd, omdat de AVG vraagt persoonsgegevens niet onbeperkt te bewaren. De CNIL adviseert ongeveer 3 jaar (1095). 0 bewaart alle accounts</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Hoeveel dagen vóór de anonimisering de houder een eerste e-mail krijgt, nog vóór de laatste herinnering. Bij 0, of een lager getal dan bij de laatste herinnering, wordt alleen die laatste verzonden</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Hoeveel dagen vóór de anonimisering de houder een e-mail krijgt met de vraag om in te loggen, wat genoeg is om het account te behouden</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Extra rollen die kunnen worden gekozen (naast ROLE_USER), JSON-array, bijv. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Certificaatvingerafdrukken van de Android-applicatie</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Pakketnaam van de Android-applicatie</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>URL-schema’s van de mobiele applicaties</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Identificatie van de iPhone-applicatie</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Adressen die de iPhone-applicatie opent</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Kinderprofielen</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>De vermelding “Gehost door” tonen</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>De vermelding “Gemaakt door” tonen</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-mail (afzender)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Naam bij e-mail (afzender)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-mail (antwoord aan)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Naam bij e-mail (antwoord aan)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-mail (ontvanger)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Naam bij e-mail (ontvanger)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Code per e-mail voor beheerders op een nieuw apparaat</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (inloggen)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Privésleutel van Apple, .p8-bestand (inloggen)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (inloggen)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (inloggen)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Google-client-ID van de iPhone-applicatie</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google OAuth-client-ID (inloggen)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google OAuth-clientgeheim (inloggen)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Inloggen met vingerafdruk of gezicht</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Formulering van de vermelding “Gemaakt door”</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>De site openstellen voor AI-agents (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt - land</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt - dankbetuigingen</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow - gewijzigde pagina’s melden</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt - samenvatting</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt - lijst met AI-robots</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt - bron van de AI-robots</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt - AI-robots blokkeren</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt - verboden paden</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt - extra regels</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt - site buiten de zoekmachines houden</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Bewaartermijn van het wijzigingslogboek (dagen)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postadres</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Leeftijdswaarschuwing</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Auteur van de site</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Database voor de back-up</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Host van de back-updatabase</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Wachtwoord van de back-updatabase</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Gebruiker van de back-updatabase</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Extra databases voor de back-up</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-mailadres voor back-ups</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Maximale leeftijd van een back-up (uren)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Maximale leeftijd van de externe kopie (uren)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Externe bestemming (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Bewaartermijn van de back-ups (dagen)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Consumentenbemiddelaar</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Contactadres (e-mail)</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Telefoonnummer voor contact</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Verantwoordelijke voor de publicatie</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Woonplaats van de verantwoordelijke</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Functionaris voor gegevensbescherming (DPO)</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Datum waarop de site online is gegaan</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>De site houdt gebruikersaccounts bij</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Bewaartermijn van de gezondheidscheck (dagen)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Logo van de hostingprovider</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Naam van de hostingprovider</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL van de hostingprovider</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Hostingprovider van de site</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Logo van de maker</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Naam van de maker</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL van de maker</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Onderhoud van de site</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Onderhoudshash van de site</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-mailadres voor Messenger-waarschuwingen</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Bewaartermijn van Messenger-fouten (dagen)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Naam van de site</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Bewaartermijn van kapotte links (dagen)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Eigenaar van de site</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Producent van de site</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Aanvraaglimiet</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registraties goedkeuren</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Beheerdersrol van de site</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Bijdragersrol van de site</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Redacteursrol van de site</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-mailadres om een lek te melden</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Sleutel van het statusrapport</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Tijdzone</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL van de site</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL van het privacybeleid</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL van de gebruiksvoorwaarden</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Melding bij aanmaken van een account</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Dagen inactiviteit vóór anonimisering</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Eerste herinnering vóór anonimisering (dagen)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Laatste herinnering vóór anonimisering (dagen)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Beschikbare gebruikersrollen</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Dette nettstedet bruker ulike informasjonskapsler og lignende teknologier, fordelt på flere kategorier som behandles hver for seg etter personvernforordningen (GDPR):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Informasjonskapsel for økten</h2>
+		<div class="text text-justify">
+			En teknisk informasjonskapsel som er strengt nødvendig for at nettstedet skal fungere (navigasjon, opprettholdelse av innloggingen), settes automatisk. I samsvar med regelverket krever denne informasjonskapselen ikke samtykke fra deg.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.no.html.twig', '@c975LUi/models/france/providers/analytics.no.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Innebygd innhold fra tredjeparter</h2>
+		<div class="text text-justify">
+			Noen sider kan ha innebygd innhold som ligger på et nettsted som tilhører en tredjepart (for eksempel en YouTube-video). Dette innholdet setter sine egne informasjonskapsler og krever ditt uttrykkelige samtykke, som innhentes via banneret nederst på siden. Så lenge du ikke har godtatt, lastes ikke dette innholdet inn.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Du kan når som helst endre valget ditt for innhold fra tredjeparter, eller slå av alle informasjonskapsler i innstillingene i nettleseren din. Ønsker du mer informasjon, er du i tvil eller trenger du en presisering, er du velkommen til å kontakte oss.
+	</div>
+	<div data-legal-id="learn-more">
+		For å lese mer, dette sier loven i Frankrike: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

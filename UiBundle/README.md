@@ -140,7 +140,7 @@ Two optional checks run on `blur`, driven by data attributes rather than by fiel
 | --- | --- | --- |
 | `data-password-pattern` | the password field | Validates against that regex. Empty value falls back to the built-in "8 chars, one upper, one lower, one digit, one special" |
 | `data-password-confirm` | the confirmation field | Value is the **id** of the field it must match |
-| `data-password-message` | either | Overrides the message shown. Defaults come from `assets/js/translations.js` (en/fr/es), read through `assets/js/handlers.js`' `translate()`, which picks the language off the document's `lang` attribute |
+| `data-password-message` | either | Overrides the message shown. Defaults come from `assets/js/translations.js` (every language the bundle ships), read through `assets/js/handlers.js`' `translate()`, which picks the language off the document's `lang` attribute |
 
 An invalid field gets `.error` plus an `.error-message` paragraph after it; a valid one gets `.success`. The form's submit button is disabled as long as **any** field the controller watches is in error, not just the last one blurred — a confirmation matching a password that doesn't pass its own pattern leaves the button closed. Set the attributes through your form type:
 
@@ -1518,7 +1518,7 @@ $builder->add('captcha', CaptchaType::class, [
 
 1. A service implementing `Contract\CaptchaProviderInterface`, auto-tagged `c975l.captcha_provider`: its slug, its name, `isConfigured()` from its own `configs.json` entries (named `captcha-<slug>-*`), `getSiteKey()` and `verify(token, clientIp)`, failing closed.
 2. A driver beside `assets/js/captcha-recaptcha.js`, registered in the `DRIVERS` map of `assets/js/captcha.js` under the same slug: `load(siteKey)` resolving once it can mint, `token(siteKey, action)` resolving to the token.
-3. Its slug added to the `choices` of `captcha-provider`, and its paragraph in `templates/models/france/providers/captcha-<slug>.{fr,en,es}.html.twig` (a site can add one under `templates/bundles/c975LUiBundle/`).
+3. Its slug added to the `choices` of `captcha-provider`, and its paragraph in `templates/models/france/providers/captcha-<slug>.<locale>.html.twig` (a site can add one under `templates/bundles/c975LUiBundle/`).
 
 ### Age verification
 
@@ -1564,7 +1564,7 @@ nelmio_security:
 
 1. A class implementing `AgeVerificationProviderInterface` (auto-tagged `c975l.age_verification_provider`): `getSlug()` is what `age-verification-provider` names, `getName()` what the visitor is told, `isConfigured()` reads its own config entries (`age-verification-<slug>-*`, declared in a `configs.json`), `getFrameUrl()` builds the frame's url carrying the nonce, and `readVerifiedNonce()` returns the nonce of a result it can prove genuine, recent and successful - null for anything else.
 2. A driver beside `assets/js/age-gate-gocam.js`, registered in the `DRIVERS` map of `assets/js/age-gate.js` under the same slug: `origin`, `permissions`, `start(post)` once the frame loaded, and `read(message, post)` answering `{type: "ready"}`, `{type: "close"}` or `{type: "result", payload}`.
-3. The slug added to the `choices` of `age-verification-provider`, its labels in the three `site_config` xlf, and a line on the headers it needs.
+3. The slug added to the `choices` of `age-verification-provider`, its labels in every `site_config` xlf, and a line on the headers it needs.
 
 ---
 
@@ -2204,7 +2204,7 @@ and saving it untouched stores nothing at all. The comparison ignores the `class
 Trix re-serializes whatever it is handed and drops them - taking that for a rewrite would freeze every section
 of the document on its first save. The delta lives in the block's `data` under `customization`, keyed by the `data-legal-id` each
 `<section>` and `<h3>` of the templates carries — identifiers slugified from the English headings, so they
-mean the same thing in all three locales and a delta survives a locale switch. Everything untouched keeps
+mean the same thing in every locale and a delta survives a locale switch. Everything untouched keeps
 being rendered from the bundle's own template, which means **it keeps arriving with every `composer update`**.
 A block with no delta at all skips the DOM pass entirely and renders exactly what it rendered before this
 existed — nothing to migrate, on any existing site.
@@ -3317,7 +3317,7 @@ The service is a connector, chosen in `analytics-provider`: [Matomo](https://mat
 
 1. A service implementing `Contract\AnalyticsProviderInterface`, auto-tagged `c975l.analytics_provider`: its slug, its name, `isConfigured()` and `getSettings()` from its own `configs.json` entries (named `analytics-<slug>-*`), `getOrigin()`.
 2. A driver beside `assets/js/analytics-matomo.js`, registered in the driver map of `assets/js/analytics.js` under the same slug: `start(settings)` and `trackOrder(order)`.
-3. Its slug added to the `choices` of `analytics-provider`, and its section in `templates/models/france/providers/analytics-<slug>.{fr,en,es}.html.twig` (a site can add one under `templates/bundles/c975LUiBundle/`).
+3. Its slug added to the `choices` of `analytics-provider`, and its section in `templates/models/france/providers/analytics-<slug>.<locale>.html.twig` (a site can add one under `templates/bundles/c975LUiBundle/`).
 
 ## Domain verifications
 

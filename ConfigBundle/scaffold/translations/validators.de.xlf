@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="UhNkXBh">
+                <source>text.agree_terms</source>
+                <target>Sie müssen unsere Bedingungen akzeptieren.</target>
+            </trans-unit>
+            <trans-unit id="8bvxYic">
+                <source>text.email_not_valid</source>
+                <target>Bitte geben Sie eine gültige E-Mail-Adresse ein</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Bitte geben Sie Ihre E-Mail-Adresse ein</target>
+            </trans-unit>
+            <trans-unit id="yP67Xj6">
+                <source>text.email_taken</source>
+                <target>Mit dieser E-Mail-Adresse besteht bereits ein Konto</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Die Passwörter müssen übereinstimmen.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Bitte geben Sie ein Passwort ein</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

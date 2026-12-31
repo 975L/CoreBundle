@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Tarkoitus</h2>
+		<div>
+			Näiden yleisten myyntiehtojen tarkoituksena on määritellä sopimusehdot, joita sovelletaan kaikkiin käyttäjän ostoksiin sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Niitä sovelletaan niiden julkaisemisesta alkaen.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Hyväksyminen</h2>
+		<div>
+			Jokainen ostos sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>
+			merkitsee voimassa olevien yleisten myyntiehtojen täyttä ja varauksetonta hyväksymistä.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Muuttaminen</h2>
+		<div>
+			Pidätämme oikeuden muuttaa näitä yleisiä myyntiehtoja kokonaan tai osittain milloin tahansa. Suosittelemme lukemaan ne säännöllisesti, jotta saat tiedon tehdyistä muutoksista. Ehtoja sovelletaan niiden julkaisuhetkestä alkaen.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Hinnat</h2>
+		<div>
+			Sovellettavat hinnat ovat ostopäivänä voimassa olevat hinnat sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>. Niitä voidaan muuttaa milloin tahansa. Kaikki hintamme ilmoitetaan kaikkine veroineen (TTC).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Maksaminen</h2>
+		<div>
+			Ostos maksetaan maksutavoilla, joita tarjoaa sivusto
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.fi.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.fi.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Toimitus</h2>
+		<div>
+			Fyysiset tuotteet lähetetään tilauksen yhteydessä tarjottuihin kohteisiin. Digitaaliset tuotteet annetaan käyttöön heti maksun vahvistuttua joko ladattavina tai käyttäjän tilillä, ja palvelut toimitetaan niiden kuvauksessa ilmoitetulla tavalla.
+			<br>
+			Toimituskulut, mahdollinen ostosumma, josta alkaen toimitus on maksuton, ja lähetysaika ilmoitetaan kaupassa ja niistä muistutetaan ennen tilauksen lopullista vahvistamista. Digitaalisista tuotteista ja palveluista ei peritä toimituskuluja.
+			<br>
+			Ranskan kuluttajansuojalain (Code de la consommation) L 216-1 §:n mukaisesti, ja jollei muuta päivää ole ilmoitettu, tilaus toimitetaan ilman aiheetonta viivytystä ja viimeistään kolmenkymmenen (30) päivän kuluttua sopimuksen tekemisestä. Tämän määräajan jälkeen käyttäjä voi purkaa sopimuksen vaadittuaan meitä ensin toimittamaan tilauksen kohtuullisessa lisäajassa, jota ei ole noudatettu. Hänelle palautetaan tällöin kaikki maksetut summat viimeistään neljäntoista (14) päivän kuluttua purkamisesta.
+			<br>
+			Tavaran katoamista tai vahingoittumista koskeva riski siirtyy käyttäjälle sillä hetkellä, kun hän tai hänen nimeämänsä kolmas osapuoli saa tavaran fyysisesti haltuunsa.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Hyvitys</h2>
+		<div>
+			Käyttämättömät palvelut voidaan hyvittää lakisääteisen peruuttamisajan puitteissa.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Peruuttaminen</h2>
+		<div>
+			Ranskan kuluttajansuojalain (Code de la consommation) L 221-18 §:n mukaisesti käyttäjällä on neljätoista (14) täyttä päivää aikaa peruuttaa sopimus päätöstään perustelematta. Määräaika alkaa tavarakaupassa tavaran vastaanottamista seuraavasta päivästä ja palvelusopimuksissa tarjouksen hyväksymistä seuraavasta päivästä. Jos se päättyy lauantaina, sunnuntaina tai pyhäpäivänä, sitä jatketaan seuraavaan arkipäivään.
+			<br>
+			Kun yksityishenkilönä toimiva käyttäjä vahvistaa sellaisen palvelun tilauksen, jonka välitöntä suorittamista hän pyytää, hän hyväksyy, että aloitamme sen ennen määräajan päättymistä, ja on velvollinen maksamaan sen osuuden, joka hänelle on toimitettu peruuttamiseen mennessä.
+			<br>
+			Ranskan kuluttajansuojalain (Code de la consommation) L 221-28 §:n mukaisesti peruuttamisoikeutta ei voi käyttää, kun kyse on ilman aineellista tietovälinettä toimitetusta digitaalisesta sisällöstä, jonka toimittaminen on alkanut käyttäjän etukäteen antamalla nimenomaisella suostumuksella ja käyttäjän luovuttua nimenomaisesti peruuttamisoikeudestaan. Tämä koskee digitaalisia tuotteita, jotka annetaan käyttöön heti maksun vahvistuttua joko ladattavina tai käyttäjän tilillä. Peruuttamisoikeutta ei voi käyttää myöskään tavaroihin, jotka on valmistettu käyttäjän määritysten mukaan tai jotka on selvästi räätälöity, eikä palveluihin, jotka on suoritettu kokonaan ennen määräajan päättymistä hänen etukäteen antamallaan nimenomaisella suostumuksella.
+			<br>
+			Peruuttaminen etenee seuraavasti:
+		</div>
+		<ol>
+			<li>Käyttäjä ilmoittaa meille peruuttamispäätöksestään yksiselitteisesti ottamalla meihin yhteyttä tai käyttämällä jäljempänä olevaa lomaketta</li>
+			<li>Palvelumme tarkistaa pyynnön pätevyyden</li>
+			<li>Tavara palautetaan tarvittaessa</li>
+			<li>Pyyntö hyväksytään ja määritetty summa palautetaan käytetylle maksuvälineelle
+				<strong>TAI</strong>
+				pyyntö hylätään perusteluineen</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Peruuttamislomakkeen malli</h3>
+		<div class="legal-boxed">
+			(Täytä ja palauta tämä lomake vain, jos haluat peruuttaa sopimuksen.)
+			<br>
+			Vastaanottaja:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Ilmoitan/Ilmoitamme (*), että haluan/haluamme (*) peruuttaa tekemäni/tekemämme (*) sopimuksen, joka koskee seuraavan tavaran (*) myyntiä/seuraavan palvelun (*) suorittamista:
+			<br>
+			Tilauspäivä (*)/vastaanottopäivä (*):
+			<br>
+			Kuluttajan nimi (kuluttajien nimet):
+			<br>
+			Kuluttajan osoite (kuluttajien osoitteet):
+			<br>
+			Kuluttajan allekirjoitus (kuluttajien allekirjoitukset) (vain jos tämä lomake täytetään paperimuodossa):
+			<br>
+			Päiväys:
+			<br>
+			(*) Tarpeeton yliviivataan.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Palautukset</h2>
+		<div>
+			Jos sopimus peruutetaan, tavara on palautettava meille ilman aiheetonta viivytystä ja viimeistään neljäntoista (14) päivän kuluttua peruuttamispäätöksen ilmoittamisesta. Jollei kaupassa toisin mainita, käyttäjä vastaa palautuskuluista.
+			<br>
+			Tavara palautetaan täydellisenä ja sellaisessa kunnossa, että se voidaan myydä uudelleen. Käyttäjä vastaa vain sellaisesta tavaran arvon alentumisesta, joka johtuu muusta käsittelystä kuin sen luonteen, ominaisuuksien ja moitteettoman toiminnan toteamiseksi on tarpeen.
+			<br>
+			Hyvitys, johon sisältyvät alkuperäiset tavanomaiset toimituskulut, maksetaan viimeistään neljäntoista (14) päivän kuluttua tavaran takaisin saamisesta tai sen lähettämistä koskevasta todisteesta samalla maksutavalla, jota tilauksessa käytettiin. Tavanomaista toimitustapaa kalliimman toimitustavan lisäkuluja ei hyvitetä.
+			<br>
+			Vahingoittuneena, puutteellisena tai tilauksesta poikkeavana vastaanotetusta tavarasta on ilmoitettava meille ottamalla yhteyttä: huolehdimme tällöin sen palauttamisesta ja vaihtamisesta kustannuksellamme ilman, että peruuttamisoikeuteen tarvitsee vedota.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Lakisääteinen virhevastuu</h2>
+		<div>
+			Mahdollisesta kaupallisesta takuusta riippumatta kuluttajana toimiva käyttäjä voi vedota jäljempänä esitettyyn lakisääteiseen virhevastuuseen, sellaisena kuin se on muotoiltu Ranskan kuluttajansuojalain (Code de la consommation) D 211-2 §:n liitteessä.
+		</div>
+		<h3 data-legal-id="warranties.goods">Tavarat</h3>
+		<div class="legal-boxed">
+			<p>Kuluttajalla on kaksi vuotta tavaran luovuttamisesta aikaa vedota sopimuksenmukaisuutta koskevaan lakisääteiseen virhevastuuseen, jos tavarassa ilmenee virhe. Tänä aikana kuluttajan on osoitettava ainoastaan virheen olemassaolo, ei sen ilmenemisajankohtaa.</p>
+			<p>Jos tavaran kauppasopimuksessa määrätään digitaalisen sisällön tai digitaalisen palvelun jatkuvasta toimittamisesta yli kahden vuoden ajan, lakisääteistä virhevastuuta sovelletaan kyseiseen digitaaliseen sisältöön tai digitaaliseen palveluun koko sovitun toimitusajan. Tänä aikana kuluttajan on osoitettava ainoastaan digitaaliseen sisältöön tai digitaaliseen palveluun vaikuttavan virheen olemassaolo, ei sen ilmenemisajankohtaa.</p>
+			<p>Sopimuksenmukaisuutta koskeva lakisääteinen virhevastuu velvoittaa elinkeinonharjoittajan tarvittaessa toimittamaan kaikki päivitykset, jotka ovat välttämättömiä tavaran pitämiseksi sopimuksen mukaisena.</p>
+			<p>Sopimuksenmukaisuutta koskeva lakisääteinen virhevastuu antaa kuluttajalle oikeuden tavaran korjaamiseen tai vaihtamiseen kolmenkymmenen päivän kuluessa pyynnöstään, maksutta ja ilman, että siitä aiheutuu hänelle merkittävää haittaa.</p>
+			<p>Jos tavara korjataan sopimuksenmukaisuutta koskevan lakisääteisen virhevastuun nojalla, kuluttajan alkuperäinen virhevastuuaika pitenee kuudella kuukaudella.</p>
+			<p>Jos kuluttaja pyytää tavaran korjaamista mutta myyjä määrää sen vaihdettavaksi, sopimuksenmukaisuutta koskeva lakisääteinen virhevastuu uusiutuu kahdeksi vuodeksi tavaran vaihtamispäivästä alkaen.</p>
+			<p>Kuluttaja voi saada hinnanalennuksen ja pitää tavaran tai purkaa sopimuksen ja saada täyden palautuksen tavaran palauttamista vastaan, jos:</p>
+			<ol>
+				<li>elinkeinonharjoittaja kieltäytyy korjaamasta tai vaihtamasta tavaraa;</li>
+				<li>tavaran korjaaminen tai vaihtaminen tapahtuu yli kolmenkymmenen päivän kuluttua;</li>
+				<li>tavaran korjaaminen tai vaihtaminen aiheuttaa kuluttajalle merkittävää haittaa, erityisesti jos kuluttaja joutuu lopullisesti vastaamaan virheellisen tavaran palautus- tai noutokuluista tai jos hän vastaa korjatun tai vaihdetun tavaran asennuskuluista;</li>
+				<li>tavara on edelleen virheellinen siitä huolimatta, että myyjä on yrittänyt saattaa sen sopimuksen mukaiseksi.</li>
+			</ol>
+			<p>Kuluttajalla on oikeus tavaran hinnanalennukseen tai sopimuksen purkamiseen myös silloin, kun virhe on niin vakava, että se oikeuttaa välittömään hinnanalennukseen tai sopimuksen purkamiseen. Kuluttajan ei tällöin tarvitse ensin pyytää tavaran korjaamista tai vaihtamista.</p>
+			<p>Kuluttajalla ei ole oikeutta kaupan purkamiseen, jos virhe on vähäinen.</p>
+			<p>Aika, jonka tavara on poissa käytöstä korjaamista tai vaihtamista varten, keskeyttää jäljellä olevan virhevastuuajan siihen asti, kun kunnostettu tavara luovutetaan.</p>
+			<p>Edellä mainitut oikeudet perustuvat Ranskan kuluttajansuojalain (Code de la consommation) L. 217-1–L. 217-32 §:ään.</p>
+			<p>Myyjälle, joka vilpillisessä mielessä estää sopimuksenmukaisuutta koskevan lakisääteisen virhevastuun toteutumisen, voidaan määrätä siviilisakko, jonka enimmäismäärä on 300 000 euroa ja joka voidaan korottaa enintään 10 prosenttiin keskimääräisestä vuotuisesta liikevaihdosta (Ranskan kuluttajansuojalain L. 241-5 §).</p>
+			<p>Kuluttaja voi vedota myös piileviä virheitä koskevaan lakisääteiseen vastuuseen (garantie légale des vices cachés) Ranskan siviililain (Code civil) 1641–1649 §:n nojalla kahden vuoden ajan virheen havaitsemisesta. Tämä vastuu oikeuttaa hinnanalennukseen, jos tavara pidetään, tai täyteen palautukseen tavaran palauttamista vastaan.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitaalinen sisältö ja digitaaliset palvelut</h3>
+		<div class="legal-boxed">
+			<p>Kuluttajalla on kaksi vuotta digitaalisen sisällön tai digitaalisen palvelun toimittamisesta aikaa vedota sopimuksenmukaisuutta koskevaan lakisääteiseen virhevastuuseen, jos siinä ilmenee virhe. Vuoden ajan toimituspäivästä kuluttajan on osoitettava ainoastaan virheen olemassaolo, ei sen ilmenemisajankohtaa.</p>
+			<p>Jos sopimuksessa määrätään digitaalisen sisällön tai digitaalisen palvelun jatkuvasta toimittamisesta, lakisääteistä virhevastuuta sovelletaan kyseiseen digitaaliseen sisältöön tai digitaaliseen palveluun koko sovitun toimitusajan. Tänä aikana kuluttajan on osoitettava ainoastaan virheen olemassaolo, ei sen ilmenemisajankohtaa.</p>
+			<p>Sopimuksenmukaisuutta koskeva lakisääteinen virhevastuu velvoittaa toimittamaan kaikki päivitykset, jotka ovat välttämättömiä digitaalisen sisällön tai digitaalisen palvelun pitämiseksi sopimuksen mukaisena.</p>
+			<p>Sopimuksenmukaisuutta koskeva lakisääteinen virhevastuu antaa kuluttajalle oikeuden siihen, että digitaalinen sisältö tai digitaalinen palvelu saatetaan sopimuksen mukaiseksi ilman aiheetonta viivytystä hänen pyynnöstään, maksutta ja ilman, että siitä aiheutuu hänelle merkittävää haittaa.</p>
+			<p>Kuluttaja voi saada hinnanalennuksen ja pitää digitaalisen sisällön tai digitaalisen palvelun, tai hän voi purkaa sopimuksen ja saada täyden palautuksen luopumalla digitaalisesta sisällöstä tai digitaalisesta palvelusta, jos:</p>
+			<ol>
+				<li>elinkeinonharjoittaja kieltäytyy saattamasta digitaalista sisältöä tai digitaalista palvelua sopimuksen mukaiseksi;</li>
+				<li>digitaalisen sisällön tai digitaalisen palvelun saattaminen sopimuksen mukaiseksi viivästyy aiheettomasti;</li>
+				<li>digitaalista sisältöä tai digitaalista palvelua ei voida saattaa sopimuksen mukaiseksi ilman kuluttajalle aiheutuvia kuluja;</li>
+				<li>digitaalisen sisällön tai digitaalisen palvelun saattaminen sopimuksen mukaiseksi aiheuttaa kuluttajalle merkittävää haittaa;</li>
+				<li>digitaalinen sisältö tai digitaalinen palvelu on edelleen virheellinen siitä huolimatta, että elinkeinonharjoittaja on yrittänyt saattaa sen sopimuksen mukaiseksi.</li>
+			</ol>
+			<p>Kuluttajalla on oikeus hinnanalennukseen tai sopimuksen purkamiseen myös silloin, kun virhe on niin vakava, että se oikeuttaa välittömään hinnanalennukseen tai sopimuksen purkamiseen. Kuluttajan ei tällöin tarvitse ensin pyytää digitaalisen sisällön tai digitaalisen palvelun saattamista sopimuksen mukaiseksi.</p>
+			<p>Jos virhe on vähäinen, kuluttajalla on oikeus sopimuksen purkamiseen vain, jos sopimuksessa ei määrätä hinnan maksamisesta.</p>
+			<p>Aika, jonka digitaalinen sisältö tai digitaalinen palvelu on poissa käytöstä sen saattamiseksi uudelleen sopimuksen mukaiseksi, keskeyttää jäljellä olevan virhevastuuajan siihen asti, kun jälleen sopimuksen mukainen digitaalinen sisältö tai digitaalinen palvelu toimitetaan.</p>
+			<p>Edellä mainitut oikeudet perustuvat Ranskan kuluttajansuojalain (Code de la consommation) L. 224-25-1–L. 224-25-31 §:ään.</p>
+			<p>Elinkeinonharjoittajalle, joka vilpillisessä mielessä estää sopimuksenmukaisuutta koskevan lakisääteisen virhevastuun toteutumisen, voidaan määrätä siviilisakko, jonka enimmäismäärä on 300 000 euroa ja joka voidaan korottaa enintään 10 prosenttiin keskimääräisestä vuotuisesta liikevaihdosta (Ranskan kuluttajansuojalain L. 242-18-1 §).</p>
+			<p>Kuluttaja voi vedota lisäksi piileviä virheitä koskevaan lakisääteiseen vastuuseen (garantie légale des vices cachés) Ranskan siviililain (Code civil) 1641–1649 §:n nojalla kahden vuoden ajan virheen havaitsemisesta. Tämä vastuu oikeuttaa hinnanalennukseen, jos digitaalinen sisältö tai digitaalinen palvelu pidetään, tai täyteen palautukseen digitaalisesta sisällöstä tai digitaalisesta palvelusta luopumista vastaan.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Vastuu</h2>
+		<div>
+			Emme ole vastuussa tilauksen täyttämättä jättämisestä tai puutteellisesta täyttämisestä, jos se johtuu käyttäjästä tai ylivoimaisesta esteestä, joka ei ole ajallisesti pysyvä; päinvastaisessa tapauksessa voidaan käynnistää hyvitysmenettely.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Riidat</h2>
+		<div>
+			Riitatilanteessa noudatetaan seuraavaa menettelyä:
+		</div>
+		<ol>
+			<li>Yhteydenotto meihin sovinnollisen ratkaisun löytämiseksi</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Jos vastaus ei ole tyydyttävä, asian vieminen maksutta kuluttajariitojen sovitteluun, jota hoitaa:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Jos ratkaisua ei löydy, yhteydenotto
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">sovittelijaan</a>
+				</li>
+			{% endif %}
+			<li>Viimeisenä keinona asian vieminen toimivaltaiseen tuomioistuimeen</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Sovellettava laki – Toimivaltainen tuomioistuin</h2>
+		<div>
+			Näihin yleisiin myyntiehtoihin sovelletaan Ranskan lakia. Kaikki näiden ehtojen tulkintaa ja täytäntöönpanoa koskevat riidat kuuluvat yksinomaan ranskalaisten tuomioistuinten toimivaltaan ja erityisesti niiden tuomioistuinten toimivaltaan, jotka sijaitsevat siinä Ranskan departementissa, jossa on kotipaikka yrityksellä, joka julkaisee sivustoa
+			<strong>{{ legal_var('site-name') }}</strong>. Kuluttajalla on kuitenkin mahdollisuus viedä asia oman kotipaikkansa tuomioistuimeen (Ranskan kuluttajansuojalain, Code de la consommation, R.631-3 §).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Muut ehdot</h2>
+		<div>
+			Jos jokin osa yleisistä myyntiehdoista osoittautuu mistä tahansa syystä lainvastaiseksi, pätemättömäksi tai soveltumattomaksi, kyseisiä määräyksiä pidetään kirjoittamattomina. Tämä ei vaikuta muiden määräysten pätevyyteen, ja niitä sovelletaan edelleen, paitsi jos kyse on olennaisesta ja ratkaisevasta lausekkeesta, joka on johtanut ostokseen sivustolla
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Kaikki reklamaatiot on osoitettava meille sivustolla ilmoitetuilla yhteydenottotavoilla.<br>
+			Yleisiin myyntiehtoihin sovelletaan Ranskan oikeutta.
+		</div>
+	</section>
+</div>

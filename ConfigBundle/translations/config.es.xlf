@@ -1540,7 +1540,7 @@
             </trans-unit>
             <trans-unit id="AcObL2B">
                 <source>label.gone_help</source>
-                <target>Marcado = la url se declara suprimida definitivamente (410 Gone), sin redirección: «Url de origen» puede terminar en * para cubrir toda una carpeta (ej. /apidoc/*), y «Url de destino» queda vacía</target>
+                <target>Marcado = la url se declara suprimida definitivamente (410 Gone), sin redirección: «Ruta de origen» puede terminar en * para cubrir toda una carpeta (ej. /apidoc/*), y «URL de destino» queda vacía</target>
             </trans-unit>
             <trans-unit id="gEHa5iE">
                 <source>label.group</source>

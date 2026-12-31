@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Mitä voimme luvata</h2>
+		<div>
+			Mikään verkkosivusto ei ole erehtymätön, eikä <strong>{{ legal_var('site-name') }}</strong> väitä olevansa. Tällä sivulla kuvataan toimet, joilla tietojasi suojataan ja mahdollisen tietoturvahäiriön seurauksia rajoitetaan.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Yhteys sivustoon</h2>
+		<div>
+			Selaimesi ja sivuston välinen liikenne on salattu (https): sivustolle kirjoittamasi tiedot eivät kulje verkossa selväkielisinä.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Sallittu sisältö</h3>
+		<div>
+			Sivusto kertoo selaimellesi, mistä lähteistä se saa ladata sisältöä (Content Security Policy). Tämä rajoittaa sivustolle mahdollisesti ujutetun haittakoodin vaikutuksia.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Salasanat</h2>
+		<div>
+			Salasanaasi ei koskaan tallenneta selväkielisenä: vain sen tiiviste säilytetään, emmekä me pysty lukemaan salasanaa. Uudessa salasanassa on oltava pieniä ja isoja kirjaimia, numeroita ja erikoismerkkejä, ja se hylätään, jos se esiintyy tunnetussa tietovuodossa.
+		</div>
+		<div>
+			Valitse salasana, jota et käytä missään muualla. Emme koskaan kysy sitä sinulta, emme sähköpostitse emmekä puhelimitse.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Varmuuskopiot</h2>
+		<div>
+			Sivusto varmuuskopioidaan säännöllisesti, jotta se voidaan palauttaa häiriön jälkeen. Varmuuskopiot eivät ole julkisesti saatavilla.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Erillinen kopio</h3>
+		<div>
+			Yksi kopio säilytetään muualla kuin palvelimella, jolla sivusto sijaitsee.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Päivitykset</h2>
+		<div>
+			Ennen jokaista julkaisua sivuston ohjelmistokomponentteja verrataan tunnettujen haavoittuvuuksien julkiseen luetteloon. Ilmoitettu haavoittuvuus käsitellään ennen julkaisua.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Riippumaton tarkastus</h2>
+		<div>
+			Sivuston tietoturvamääritykset arvioi Mozillan Observatory, maksuton ja riippumaton palvelu. Viimeisimmän tarkastuksen päivämäärä on {{ legal_var('observatory-date') }} ja sivuston saama arvosana <strong>{{ legal_var('observatory-grade') }}</strong> asteikolla F–A+.
+		</div>
+		<div>
+			Raportti on julkinen: {{ legal_var('observatory-report') }}. Arvosana koskee ulkopuolelta näkyviä asetuksia eikä sivuston koko tietoturvaa.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Haavoittuvuudesta ilmoittaminen</h2>
+		<div>
+			Jos uskot löytäneesi tietoturvahaavoittuvuuden, kirjoita osoitteeseen <strong>{{ legal_var('site-security-email') }}</strong> ja kerro havaintosi sekä kyseisen sivun osoite. Älä julkista haavoittuvuutta ennen kuin olemme ehtineet korjata sen, äläkä katso muiden henkilöiden tietoja.
+		</div>
+	</section>
+</div>

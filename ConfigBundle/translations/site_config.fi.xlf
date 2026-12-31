@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Android-sovelluksen allekirjoittavien varmenteiden SHA-256-sormenjäljet, yksi riviä kohti: Play Consolen sormenjälki (Setup, App signing) ja omien testiversioidesi sormenjälki. Väärin kirjoitettu sormenjälki ohitetaan.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Sivuston sovelluksen paketin nimi Google Playssa (esimerkiksi ”com.example.app”). Yhdessä varmenteen sormenjälkien kanssa se antaa sovelluksen avata itse Googlen ikkunan ja käyttää sivustolle tallennettuja sormenjälkiä.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Sivuston mobiilisovelluksen URL-skeema (esimerkiksi ”papacalin”), johon jäsenen kirjautumiskoodi palautetaan. Erota useat pilkulla. Jätä tyhjäksi, jos sivustolla ei ole sovellusta: sovelluksen kirjautuminen estetään silloin.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Sivuston sovelluksen tunniste App Storessa (”Bundle ID”, esimerkiksi ”com.example.app”). Yhdessä Applen tiimitunnisteen kanssa se antaa sovelluksen avata itse Applen ikkunan ja käyttää sivustolle tallennettuja sormenjälkiä ja kasvoja.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Sivuston osoitteet, jotka iPhone avaa sovelluksessa, kun se on asennettu, yksi riviä kohti. ”*” korvaa vaihtuvan osan (esimerkiksi ”/catalogue/*”). Jos kenttä on tyhjä, mikään linkki ei avaudu sovelluksessa. Android-sovellus määrittelee omat osoitteensa itse.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Jäsen luo tilillään profiilin alle 15-vuotiaille lapsilleen (vanhemman suostumus, Ranskan Informatique et libertés -lain 45 artikla): nimimerkki ja salasana, joilla lapsi kirjautuu itse lasten kirjautumissivulla.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Mitä maininta ”Palvelintila” näyttää alatunnisteessa: none, logo, name tai logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Mitä maininta ”Toteutus” näyttää alatunnisteessa: none, logo, name tai logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Sähköpostien lähetysosoite, esim. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Nimi, jota käytetään sivuston lähettämissä ilmoituksissa.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>Vastausten sähköpostiosoite (valinnainen, muuten käytetään lähetysosoitetta)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Vastausosoitteeseen liitetty nimi</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Sähköpostiosoite, johon ilmoitukset tulevat (yhteydenotot, tilaukset...), esim. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Nimi, jolla sivuston ilmoitukset vastaanotetaan.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Ylläpitäjä, joka kirjautuu salasanalla tuntemattomasta selaimesta, saa sähköpostiin 6-numeroisen koodin, joka on annettava ennen sivustolle pääsyä. Selain tunnistetaan sen jälkeen 30 päivän ajan tai seuraavaan salasanan vaihtoon asti. Jos sähköposti ei lähde, kirjautuminen onnistuu ilman koodia.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Tälle sivustolle luodun ”Sign in with Apple” -avaimen tunniste (”Key ID”), 10 merkkiä.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Tämän avaimen .p8-tiedoston koko sisältö, jonka Apple antaa ladata vain kerran. Älä koskaan jaa sitä: pelkästään sen avulla voi esiintyä Applelle tänä sivustona.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Tälle sivustolle Apple Developer -tilillä luotu palvelutunniste (”Services ID”): yhdessä kolmen seuraavan asetuksen kanssa se ottaa kirjautumissivulla käyttöön painikkeen ”Jatka palvelulla Apple”, jota Apple edellyttää Google-kirjautumista tarjoavalta iPhone-sovellukselta. Katso ohje ”Ota Apple-kirjautuminen käyttöön”. Jätä tyhjäksi, jos et tarjoa Apple-kirjautumista.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Apple Developer -tilin tiimitunniste (”Team ID”), 10 merkkiä, näkyy tilin sivulla ”Membership details”.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Google Cloud -konsolissa luodun ”iOS”-tyyppisen OAuth-asiakkaan tunniste samassa projektissa kuin sivuston oma. Jätä tyhjäksi, jos sovellusta ei ole iPhonelle: Google-kirjautuminen tapahtuu siellä silloin selaimessa.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Tämän sivuston Google-projektin asiakastunnus (”OAuth client ID”), joka ottaa kirjautumissivulla käyttöön painikkeen ”Jatka palvelulla Google”. Katso ohje ”Ota Google-kirjautuminen käyttöön”. Jätä tyhjäksi, jos et tarjoa Google-kirjautumista.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Yllä olevaan tunnukseen liittyvä asiakassalaisuus. Älä koskaan jaa sitä: pelkästään sen avulla voi esiintyä Googlelle tänä sivustona.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Tarjoaa jäsenille kirjautumisen sormenjäljellä, kasvoilla tai laitteen koodilla muiden tapojen lisäksi. Kaikki pysyy laitteella: sivusto ei saa sormenjälkeä eikä kasvoja.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Alatunnisteen maininnan sanamuoto: made (”Toteutus”) tai powered (”Alusta”) sivustolle, joka käyttää järjestelmää mutta jota sen tekijä ei ole toteuttanut</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Avaa osoitteen /api/mcp: tekoälyagentti (Claude Code, Claude Desktop…) toimii siinä pääsytunnisteensa tilin oikeuksilla tunnisteen sallimissa rajoissa. Kun tämä ei ole valittuna, osoite vastaa 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Maa, josta sivustoa hallitaan, sellaisena kuin se näkyy humans.txt-tiedostossa, esim. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>humans.txt-tiedoston ”THANKS”-osio, yksi kiitos riviä kohti (kehykset, tekijät, avustajat).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Ilmoittaa uudet, muuttuneet ja poistetut sivut IndexNow-palveluun (Bing, Yandex, Seznam, Naver) aina, kun sivukartat luodaan, jotta ne indeksoidaan uudelleen muutamassa minuutissa eikä vasta sivukartan seuraavalla lukukerralla. Oletuksena käytössä, vain tuotannossa, ei koskaan sivustolla, joka on hakukoneiden ulkopuolella. Google ei käytä IndexNow-palvelua.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Sivuston tiivistelmä yhtenä virkkeenä, käytetään llms.txt-tiedoston johdantona. Jos kenttä on tyhjä, llms.txt-tiedostoa ei kirjoiteta, ellei jokin bundle määrittele otsikoituja osoitteita.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Robotit, jotka estetään, kun yllä oleva asetus on käytössä, JSON-taulukkona. Vastauskoneet, jotka viittaavat lukemiinsa sivuihin (Claude-User, OAI-SearchBot, PerplexityBot…), puuttuvat siitä tarkoituksella: niiden estäminen vain vähentäisi näkyvyyttä.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Yhteisön luettelo, josta omaasi täydennetään joka yö lisäämättä siihen koskaan vastauskoneita. Kirjoita ”none”, jos haluat pitää luetteloa itse: silloin mitään ei ladata. Jos kenttä on tyhjä, siihen kirjoitetaan oletuslähde, kun määritykset seuraavan kerran ladataan.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Estää robotit, jotka keräävät sivuja mallien kouluttamiseen. Oletuksena käytössä. Vastauskoneita (Claude-User, OAI-SearchBot, PerplexityBot…) ei koskaan estetä: ne lukevat sivun vastatakseen kysymykseen ja viittaavat siihen, ja juuri ne lukevat llms.txt-tiedoston. Tämä on joka tapauksessa vain ilmoitus, jonka noudattamiseen mikään ei pakota.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Polut, jotka on kielletty robots.txt-tiedostossa, JSON-taulukkona (esim. ["/*.pdf$"]). Jos kenttä on tyhjä, koko sivuston voi indeksoida.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Kirjoitetaan sellaisenaan robots.txt-tiedoston ryhmään ”User-agent: *” sitä varten, mitä yllä olevat asetukset eivät kata. Yksityinen sivusto ilmoittaa vain oman sääntönsä, joten näitä rivejä ei silloin kirjoiteta.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Poistaa tämän sivuston hakukoneista: robots.txt kieltää silloin kaiken indeksoinnin, eikä llms.txt-tiedostoa kirjoiteta. Pelkkä ilmoitus – se, mihin ei saa päästä, on suojattava kirjautumisella, ei koskaan tällä asetuksella.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Montako päivää rivi säilyy muutoslokissa. 0 säilyttää kaiken.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Myyjän postiosoite, jota yleisten myyntiehtojen peruuttamislomake käyttää. Valinnainen: jätä tyhjäksi, jos sivustoa pidetään kotoa käsin.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Virke, joka näytetään kohteissa, joilla on ikäraja (kirja, tuote). Jos kenttä on tyhjä, mitään ei näytetä (HTML sallittu)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Tekijä, joka merkitään metatietoihin</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Varmuuskopioitavan MySQL-tietokannan nimi</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>Varmuuskopioinnin MySQL-palvelin</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>Varmuuskopioinnin MySQL-salasana</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>Varmuuskopioinnin MySQL-käyttäjä</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Muut MySQL-tietokannat, joista sivusto on riippuvainen (esimerkiksi rinnalle asennettu tilastotyökalu), pilkulla erotettuina. Ne varmuuskopioidaan samoilla tunnuksilla kuin päätietokanta, yksi arkisto tietokantaa kohti: tilillä on siis oltava pääsy jokaiseen. Jos kenttä on tyhjä, vain päätietokanta varmuuskopioidaan</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>Sähköpostiosoite varmuuskopiointiraporteille ja virheille</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Kun viimeisimmästä kirjatusta varmuuskopioinnista on kulunut tätä pidempi aika, koontinäyttö varoittaa. Se on ainoa merkki, jonka kokonaan pysähtynyt varmuuskopiointi voi antaa</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Kun viimeisimmästä palvelimen ulkopuolelle viedystä kopiosta on kulunut tätä pidempi aika, koontinäyttö varoittaa. Varmuuskopio, joka ei ole koskaan poistunut koneelta, ei suojaa miltään</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Palvelimen ulkopuolisen kopion rclone-kohde muodossa ”remote:chemin” (esim. storagebox:example.com). Tunnukset jäävät rclonen määrityksiin, eivät koskaan tänne. Jos kenttä on tyhjä, mitään ei lähetetä: ulkoinen kone hakee silloin varmuuskopiot</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Montako päivää varmuuskopioita säilytetään palvelimella. Ulkopuolisen kopion on säilytettävä niitä pidempään, muuten se lataa joka kerta uudelleen sen, minkä se juuri poisti. 0 säilyttää kaikki arkistot</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Sen kuluttajariitojen sovittelijan nimi, osoite ja yhteystiedot, johon sivusto on liittynyt. Mainitaan yleisissä myyntiehdoissa (pakollinen kuluttajamyynnissä)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Julkinen yhteyssähköposti, joka näkyy oikeudellisilla sivuilla</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Julkinen yhteyspuhelinnumero, joka näkyy oikeudellisilla sivuilla</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Vastaavan julkaisijan nimi (pakollinen oikeudellisissa tiedoissa)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Vastaavan julkaisijan asuinkaupunki tai -departementti</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Tietosuojavastaavan (DPO) koko nimi, pakollinen tietosuojaselosteessa</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Sivuston julkaisupäivä (VVVV-KK-PP)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Kun tämä ei ole valittuna, tietosuojaseloste ei enää kuvaa tiliä, salasanaa eikä kirjautumistunnusta: sivustolla, jolla niitä ei ole, teksti kuvaisi käsittelyä, jota ei tehdä. Pidä valittuna aina, kun tilejä on olemassa, vaikka rekisteröityminen olisi suljettu. Koska User-entiteetti on sivuston omassa rungossa eikä bundlessa, asetusta ei voi tehdä automaattisesti.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Montako päivää kuntotarkastusten historiaa säilytetään tietokannassa. Kunkin tarkastuksen viimeisin tulos säilytetään aina iästä riippumatta. 0 säilyttää koko historian</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Palvelintilan tarjoajan logon polku tai osoite</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Palvelintilan tarjoajan nimi, joka näkyy, kun maininta näyttää nimen</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Palvelintilan tarjoajan osoite, esim. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Sivuston palvelintilan tarjoaja, joka näkyy oikeudellisissa tiedoissa (HTML sallittu)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Kehittäjän tai toimiston logon polku tai osoite</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Kehittäjän tai toimiston nimi, joka näkyy, kun maininta näyttää nimen</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Kehittäjän tai toimiston osoite, esim. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Ottaa huoltotilan käyttöön (true) tai poistaa sen käytöstä (false)</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Tunniste, jolla sivustolle pääsee huoltotilassa (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>Sähköpostiosoite, johon ilmoitetaan tärkeistä Messenger-lähetysvirheistä (valinnainen)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Montako päivää epäonnistuneita Messenger-viestejä säilytetään ennen poistoa. 0 säilyttää ne kaikki</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Verkkosivuston nimi: esim. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Montako päivää rikkinäinen linkki pysyy luettelossa viimeisen pyynnön jälkeen. 0 säilyttää kaiken.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Sivuston omistaja, joka näkyy oikeudellisissa tiedoissa (HTML sallittu)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Sivuston tuottaja tai kehittäjä, joka näkyy oikeudellisissa tiedoissa (HTML sallittu)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Torjuu vastauksella 429 samasta osoitteesta tulevat pyyntöryöpyt (IPv6 lasketaan /64-verkon mukaan): 60 pyyntöä 10 sekunnissa. Suojaa tietokantayhteyksien määrää, jonka keräilyryöppy kuluttaisi loppuun. Valvontakonsolin pyyntöjä ei lasketa mukaan.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Uusi tili pysyy suljettuna osoitteen vahvistamisen jälkeen: saat sähköpostin, jossa on tilin nimi ja hyväksymispainike, ja hyväksynnästä ilmoitetaan haltijalle. Lisää rekisteröitymislomakkeeseen kentät ”firstname” ja ”lastname”, jotta näet nimen.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Määrityksiin vaadittava rooli, esim. ROLE_ADMIN (oletus)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Rooli, joka avaa ylläpidon ilman muita oikeuksia, esim. ROLE_CONTRIBUTOR (oletus): jokainen näkymä päättää, päästääkö se avustajat</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Toimittajan toimintoihin vaadittava rooli, esim. ROLE_EDITOR (oletus)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Sähköpostiosoite, johon tietoturva-aukosta voi ilmoittaa. Näkyy security.txt-tiedostossa ja Tietoturva-sivulla (yhteyssähköposti, jos kenttä on tyhjä)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Jaettu avain, joka konsolin on esitettävä lukeakseen tämän sivuston tilaraportin – vähintään 32 merkkiä, esim. ”openssl rand -hex 32” (jos avain puuttuu tai on lyhyempi, kenellekään ei vastata)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Aikavyöhyke, jossa päivämäärät näytetään sekä sivustolla että ylläpidossa. Päivämäärät tallennetaan edelleen palvelimen ajassa</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Verkkosivuston osoite, esim. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Tietosuojaselosteen osoite, esim. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Käyttöehtojen osoite, esim. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Lähetä sivustolle sähköposti (osoite ”Sähköposti (vastaanottaja)”) aina, kun käyttäjätili luodaan</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Tili, jolle ei ole kirjauduttu näin moneen päivään, anonymisoidaan, sillä GDPR edellyttää, ettei henkilötietoja säilytetä rajattomasti. CNIL suosittelee noin 3 vuotta (1095). 0 säilyttää kaikki tilit</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Montako päivää ennen anonymisointia haltija saa ensimmäisen sähköpostin ennen viimeistä muistutusta. 0 tai viimeistä muistutusta pienempi luku lähettää vain viimeisen</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Montako päivää ennen anonymisointia haltija saa sähköpostin, jossa häntä kehotetaan kirjautumaan. Kirjautuminen riittää säilyttämään tilin</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Muut valittavissa olevat roolit (roolin ROLE_USER lisäksi), JSON-taulukko, esim. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Android-sovelluksen varmenteen sormenjäljet</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Android-sovelluksen paketin nimi</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Mobiilisovellusten URL-skeemat</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>iPhone-sovelluksen tunniste</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>iPhone-sovelluksessa avautuvat osoitteet</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Lasten profiilit</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Näytä maininta ”Palvelintila”</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Näytä maininta ”Toteutus”</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>Sähköposti (lähettäjä)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Sähköpostin nimi (lähettäjä)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>Sähköposti (vastausosoite)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Sähköpostin nimi (vastausosoite)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>Sähköposti (vastaanottaja)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Sähköpostin nimi (vastaanottaja)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Sähköpostikoodi ylläpitäjille uudella laitteella</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (kirjautuminen)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Applen yksityinen avain, .p8-tiedosto (kirjautuminen)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (kirjautuminen)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (kirjautuminen)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>iPhone-sovelluksen Google-asiakastunnus</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google OAuth -asiakastunnus (kirjautuminen)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google OAuth -asiakassalaisuus (kirjautuminen)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Kirjautuminen sormenjäljellä tai kasvoilla</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Maininnan ”Toteutus” sanamuoto</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Avaa sivusto tekoälyagenteille (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – maa</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – kiitokset</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – ilmoita muuttuneet sivut</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – tiivistelmä</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – tekoälyrobottien luettelo</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – tekoälyrobottien lähde</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – estä tekoälyrobotit</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – kielletyt polut</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – lisärivit</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – sivusto hakukoneiden ulkopuolella</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Muutoslokin säilytys (päivää)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postiosoite</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Ikävaroitus</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Sivuston tekijä</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Varmuuskopioitava tietokanta</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Varmuuskopioinnin tietokantapalvelin</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Varmuuskopioinnin tietokantasalasana</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Varmuuskopioinnin tietokantakäyttäjä</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Muut varmuuskopioitavat tietokannat</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Varmuuskopioinnin sähköposti</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Varmuuskopion enimmäisikä (tuntia)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Ulkopuolisen kopion enimmäisikä (tuntia)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Ulkopuolinen kohde (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Varmuuskopioiden säilytys (päivää)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Kuluttajariitojen sovittelija</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Yhteyssähköposti</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Yhteyspuhelin</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Vastaava julkaisija</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Vastaavan julkaisijan asuinpaikka</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Tietosuojavastaava (DPO)</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Sivuston julkaisupäivä</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Sivustolla on käyttäjätilejä</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Kuntotarkastusten säilytys (päivää)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Palvelintilan tarjoajan logo</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Palvelintilan tarjoajan nimi</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Palvelintilan tarjoajan osoite</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Sivuston palvelintilan tarjoaja</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Toteuttajan logo</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Toteuttajan nimi</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Toteuttajan osoite</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Sivuston huoltotila</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Sivuston huoltotilan tunniste</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Messenger-varoitusten sähköposti</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Messenger-virheiden säilytys (päivää)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Sivuston nimi</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Rikkinäisten linkkien säilytys (päivää)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Sivuston omistaja</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Sivuston tuottaja</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Pyyntöjen rajoittaminen</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Hyväksyttävät rekisteröitymiset</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Sivuston ylläpitäjän rooli</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Sivuston avustajan rooli</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Sivuston toimittajan rooli</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>Sähköposti tietoturva-aukon ilmoittamiseen</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Tilaraportin avain</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Aikavyöhyke</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Sivuston osoite</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Tietosuojaselosteen osoite</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Käyttöehtojen osoite</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Ilmoitus tilin luomisesta</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Käyttämättömyyspäivät ennen anonymisointia</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Ensimmäinen muistutus ennen anonymisointia (päivää)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Viimeinen muistutus ennen anonymisointia (päivää)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Käytettävissä olevat käyttäjäroolit</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

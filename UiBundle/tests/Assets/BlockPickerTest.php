@@ -170,8 +170,11 @@ class BlockPickerTest extends TestCase
     {
         $translations = $this->read(self::TRANSLATIONS_JS);
 
+        $locales = preg_match_all('/^    "\w{2}": \{$/m', $translations);
+        $this->assertGreaterThanOrEqual(3, $locales);
+
         foreach (['block.picker.search', 'block.picker.close', 'block.picker.empty'] as $key) {
-            $this->assertSame(3, substr_count($translations, '"' . $key . '"'), sprintf('The key "%s" is missing from one of the three shipped locales.', $key));
+            $this->assertSame($locales, substr_count($translations, '"' . $key . '"'), sprintf('The key "%s" is missing from one of the shipped locales.', $key));
         }
     }
 

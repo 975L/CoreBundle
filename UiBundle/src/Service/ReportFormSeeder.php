@@ -35,6 +35,34 @@ class ReportFormSeeder
             self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, '¿Qué falla?', null],
             self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Su correo electrónico, solo si desea una respuesta', null, false],
         ],
+        'pt' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'O que é que não está bem?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'O seu email, apenas se quiser uma resposta', null, false],
+        ],
+        'it' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Che cosa non va?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'La tua email, solo se desideri una risposta', null, false],
+        ],
+        'no' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Hva er galt?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'E-postadressen din, bare hvis du ønsker svar', null, false],
+        ],
+        'sv' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Vad är det som är fel?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Din e-postadress, bara om du vill ha ett svar', null, false],
+        ],
+        'nl' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Wat is er mis?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Uw e-mailadres, alleen als u een antwoord wilt', null, false],
+        ],
+        'de' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Was stimmt nicht?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Ihre E-Mail-Adresse, nur wenn Sie eine Antwort wünschen', null, false],
+        ],
+        'fi' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Mikä on vialla?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Sähköpostiosoitteesi, vain jos haluat vastauksen', null, false],
+        ],
     ];
 
     public function __construct(

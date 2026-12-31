@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="nl" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Versleutelingssleutel (“Cipher key”) van het go.cam-partneraccount</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Ondertekeningssleutel (“Hmac key”) van het go.cam-partneraccount, die garandeert dat een resultaat echt van go.cam komt</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Identificatie van het go.cam-partneraccount (pagina “Standard implementation” van de partneromgeving). Samen met de twee sleutels sluit deze alle inhoud die is aangegeven voor 18 jaar en ouder af achter een leeftijdscontrole</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>De dienst die de leeftijd van bezoekers controleert (go.cam wordt meegeleverd). Leeg: er wordt geen inhoud afgesloten. De inloggegevens vult u in bij de items die de naam van de dienst dragen</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>URL van de AI-backend voor de vragen op het dashboard. Leeg = uitgeschakeld (standaard wordt geen backend meegeleverd).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Schakel deze in en vul een endpoint en een token in om de assistent te activeren</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer-token dat naar het endpoint van de AI-assistent van het dashboard wordt gestuurd</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>LLM-API-sleutel van de assistent die antwoordt op basis van de inhoud van deze site, gefactureerd aan de houder ervan</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Basis-URL van de API, verplicht: de volledige URL van het messages-endpoint voor Anthropic, de basis van het product voor een OpenAI-compatibele API (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Naam op de badge van het zoeken, gevolgd door de vermelding (AI); leeg heet de assistent Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Model voor het zoeken op de site, verplicht: bij een leeg item blijft de functie uit</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>AI-aanbieder voor het zoeken op de site: anthropic, openai of euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Aantal dagen waarna een vraag die niemand meer heeft gesteld wordt verwijderd (standaard 90): een bezoeker kan er een persoonsgegeven in hebben geschreven</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>API-sleutel van de gekozen aanbieder, gefactureerd aan de houder ervan</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Basis-URL van de API, verplicht bij elke aanbieder: de volledige URL van het messages-endpoint voor Anthropic, de basis van het product voor een OpenAI-compatibele API (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>LLM-model van Donovan (Writer), verplicht bij elke aanbieder: er is geen reservemodel in de code vastgelegd, bij een leeg item blijft de functie uit</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>AI-aanbieder van Donovan (Writer): anthropic, openai of euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Controleer de ingestelde aanbieder en API-sleutel van Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Vul de aanbieder en de API-sleutel van Donovan (Writer) in om het herformuleren in te schakelen</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>De laatste aanroep van de aanbieder is mislukt (ingetrokken sleutel, tegoed op, storing): bezoekers zien “zoeken niet beschikbaar”</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>ID van de Matomo-site (geheel getal)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>URL van de Matomo-installatie, bijv. https://matomo.example.com. Samen met de ID schakelt deze Matomo in, buiten de cookiebanner om - alleen te gebruiken in de door de CNIL vrijgestelde modus (geanonimiseerd IP-adres, geen kruising van gegevens, cookie ≤13 maanden, DNT gerespecteerd)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>De dienst die het bezoek aan de site meet (Matomo wordt meegeleverd). Leeg: er wordt niets gemeten. De instellingen vult u in bij de items die de naam van de dienst dragen</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>De antirobotdienst voor de openbare formulieren (Google reCAPTCHA wordt meegeleverd). Leeg: de formulieren houden het lokveld en de wachttijd. De sleutels vult u in bij de items die de naam van de dienst dragen</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Scoredrempel (tussen 0 en 1) waaronder ReCaptcha v3 de verzending als verdacht beschouwt</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Geheime sleutel voor ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Sitesleutel voor ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Indien ingeschakeld ziet een ROLE_SUPER_ADMIN een voorbeeld in plaats van dat er echt wordt verzonden</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>E-maildomeinen die door de openbare formulieren worden geweigerd, boven op de communitylijst, als JSON-array. Een domein weigert ook zijn subdomeinen: “my.id” weigert “voorbeeld.my.id”.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>De communitylijst met domeinen van wegwerpadressen, die elke nacht wordt gedownload en door de openbare formulieren wordt geweigerd. Vul “none” in om alleen uw eigen lijst te gebruiken: er wordt dan niets gedownload. Blijft dit leeg, dan wordt het item bij het volgende laden van de configuratie opnieuw ingevuld met de standaardbron.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Het gebruik van cookie consent inschakelen</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Minimale tijd, in seconden, tussen het tonen en het verzenden van een openbaar formulier; wie sneller is, wordt als bot beschouwd</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Achtergrondkleur. Leeg = standaardkleur</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Hoofdkleur (knoppen, titels, links, backoffice). Leeg = standaardkleur</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Primaire kleur in donkere modus. Leeg = neemt de primaire kleur over</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Secundaire kleur van de site. Leeg = standaardkleur</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Secundaire kleur in donkere modus. Leeg = neemt de secundaire kleur over</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Tekstkleur. Leeg = standaardkleur</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Optioneel lettertype voor badges/labels/slagzinnen. Leeg = standaardlettertype</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Lettertype van de lopende tekst. Leeg = standaardlettertype</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Lettertype van de titels (h1-h6). Leeg = standaardlettertype</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Weergavemodus die voor alle bezoekers op de hele site wordt toegepast</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Eigendomstags die door externe diensten worden gevraagd (Pinterest, Meta, Bing…), in de vorm naam=waarde, meerdere gescheiden door komma’s, bijvoorbeeld p:domain_verify=abc123. Elke tag wordt als metatag op alle pagina’s gepubliceerd. Voor Google verloopt de verificatie beter via een DNS-record, dat het hele domein dekt</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Toont de link “Een probleem melden” onder de pagina’s, boeken en filmstappen die volgens de instellingen van de meldingen openstaan. Elke melding wordt per e-mail verzonden en een jaar bewaard. Laat op false staan om er geen te ontvangen.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Laat bezoekers een review plaatsen en toont de gepubliceerde reviews. Het moderatiemenu blijft hoe dan ook beschikbaar. Laat op false staan zolang er geen reviews worden verwacht.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Wordt alleen gelezen als de bovenstaande aanbieder Google is. Een browsersleutel staat noodzakelijkerwijs in de pagina die de bezoeker laadt: wat hem beschermt, is de beperking op HTTP-referrer in de Google Cloud-console, niet dit veld dat hem hier verbergt.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>De dienst die de kaarten toont die met een blok “Landkaart” zijn geplaatst. “leaflet” (OpenStreetMap) en “openfreemap” (OpenFreeMap, scherper op elk zoomniveau) vragen geen sleutel of account en plaatsen geen enkele cookie. Google vraagt een API-sleutel, een factureringsaccount, de toestemming van de bezoeker voordat de kaart wordt getoond, en een Content-Security-Policy die zijn hosts noemt: zonder dat blijft de kaart een lijst met plaatsen, zonder één woord uitleg.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Wat de documenten tekent die de site als pdf levert. “Automatisch” gebruikt WeasyPrint waar dat op de server is geïnstalleerd — het resultaat is daar duidelijk beter — en valt anders terug op de motor die met de bundle wordt meegeleverd en overal werkt. Kies een vaste motor als al uw omgevingen exact hetzelfde document moeten opleveren.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Laat leeg als de opdracht “weasyprint” zonder meer wordt gevonden. Op gedeelde of beheerde hosting is die vaak in een aparte Python-omgeving geïnstalleerd: geef dan het volledige pad op, bijvoorbeeld /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Percentage van een verhaal of een film dat echt afgespeeld moet zijn, gemeten door de server, om als beluisterd te tellen (en te krijgen wat de site daarvoor geeft). Direct naar het einde springen telt niet mee</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Een of twee zinnen over wat de applicatie doet, die Android in het installatievenster toont met de schermafbeeldingen van de applicatie (grafische elementen van de site); maximaal 300 tekens, geen als dit leeg is</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Maakt het mogelijk de site als applicatie op een telefoon of computer te installeren, met een pagina die offline wordt getoond</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Vergrendelt de geïnstalleerde applicatie in staande of liggende stand; leeg volgt het scherm de telefoon</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Pad van de pagina die een link ontvangt die via het menu “Delen” van de telefoon wordt gedeeld (parameters title, text en url); geen als dit leeg is</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Naam onder het pictogram van de applicatie, maximaal 12 tekens; leeg: de naam van de site</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Het symbool waarmee bezoekers beoordelen: ster, hart, duim of glimlach</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Aantal aangeboden pictogrammen. 1 maakt van de beoordeling een simpele “vind ik leuk” en toont het aantal stemmen in plaats van het gemiddelde</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Adres van de demosite waar de voorbeelden in de etalage van de blokken naartoe leiden - hun categorieën en fiches bestaan alleen daar; leeg zijn de voorbeelden niet aanklikbaar, in plaats van naar een niet-bestaande pagina te leiden</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>URL van het cookiebeleid, bijv. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Afstand tussen het watermerk en de randen van de afbeelding, als percentage van de breedte van de afbeelding.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Hoek waarin het watermerk op de foto’s wordt geplaatst: top-left, top-right, bottom-right of bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Breedte van het watermerk, als percentage van de breedte van de afbeelding (13.75 komt overeen met een handtekening van 330 px op een afbeelding van 2400 px).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Leeftijdscontrole go.cam: versleutelingssleutel</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Leeftijdscontrole go.cam: ondertekeningssleutel</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Leeftijdscontrole go.cam: partner-ID</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Leeftijdscontrole: dienst</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>AI-assistent van het dashboard niet ingeschakeld</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>De laatste poging van Donovan (Writer) is mislukt</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) niet ingeschakeld</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>Zoeken met AI op de site is mislukt</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Bezoekersstatistieken Matomo: ID van de site</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Bezoekersstatistieken Matomo: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Bezoekersstatistieken: dienst</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: dienst</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: scoredrempel</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: geheime sleutel</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: sitesleutel</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-mail - Debugmodus</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Openbare formulieren: geweigerde e-maildomeinen</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Openbare formulieren: bron van de wegwerpdomeinen</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Cookietoestemming inschakelen</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Antibotwachttijd van openbare formulieren</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Achtergrondkleur</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Primaire kleur</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Primaire kleur (donkere modus)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Secundaire kleur</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Secundaire kleur (donkere modus)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Tekstkleur</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Accentlettertype</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Lettertype van de tekst</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Lettertype van de titels</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Lichte/donkere modus</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) - Endpoint</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) - Token</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) - LLM-API-sleutel</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) - Basis-URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) - Weergegeven naam</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) - LLM-model</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) - LLM-aanbieder</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) - Bewaartermijn van de vragen (dagen)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) - LLM-API-sleutel</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) - Basis-URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) - LLM-model</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) - LLM-aanbieder</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Domeinverificaties</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Meldingen van bezoekers</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Reviews inschakelen</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>API-sleutel van Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Kaartaanbieder</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>Pdf-motor</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Pad van de WeasyPrint-opdracht</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Beluisterd deel om als beluisterd te tellen</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Beschrijving van de applicatie</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Installeerbare webapplicatie</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Schermstand van de applicatie</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Deelbestemming</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Korte naam van de applicatie</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Pictogram van de beoordelingen</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Schaal van de beoordelingen</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Etalage van de blokken - URL van de demosite</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Watermerk - Marge (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Watermerk - Hoek</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Watermerk - Breedte (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>URL van het cookiebeleid</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

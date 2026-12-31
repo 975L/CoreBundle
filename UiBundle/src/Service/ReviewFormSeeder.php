@@ -38,6 +38,41 @@ class ReviewFormSeeder
             self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Su correo electrónico, nunca se muestra: solo sirve para responderle', null],
             self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Su opinión', null],
         ],
+        'pt' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'O seu nome', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'O seu email, nunca mostrado: serve apenas para lhe responder', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'A sua avaliação', null],
+        ],
+        'it' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Il tuo nome', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'La tua email, mai mostrata: serve solo per risponderti', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'La tua recensione', null],
+        ],
+        'no' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Navnet ditt', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'E-postadressen din, som aldri vises: den brukes bare til å svare deg', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Anmeldelsen din', null],
+        ],
+        'sv' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Ditt namn', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Din e-postadress, visas aldrig: den används bara för att svara dig', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Ditt omdöme', null],
+        ],
+        'nl' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Uw naam', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Uw e-mailadres, wordt nooit getoond: het dient alleen om u te antwoorden', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Uw review', null],
+        ],
+        'de' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Ihr Name', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Ihre E-Mail-Adresse, nie angezeigt: Sie dient nur dazu, Ihnen zu antworten', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Ihre Bewertung', null],
+        ],
+        'fi' => [
+            self::NAME_FIELD => [FormField::TYPE_TEXT, 'Nimesi', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Sähköpostiosoitteesi, jota ei koskaan näytetä: sitä käytetään vain sinulle vastaamiseen', null],
+            self::COMMENT_FIELD => [FormField::TYPE_TEXTAREA, 'Arvostelusi', null],
+        ],
     ];
 
     public function __construct(

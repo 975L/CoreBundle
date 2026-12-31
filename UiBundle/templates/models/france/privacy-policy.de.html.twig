@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Die Datenschutzerklärung ist Bestandteil der Allgemeinen Nutzungsbedingungen (ANB) von
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Personenbezogene Daten</h2>
+		<div>
+			Grundsätzlich können Sie auf
+			<strong>{{ legal_var('site-name') }}</strong>
+			surfen, ohne uns mitzuteilen, wer Sie sind. Beim Besuch von
+			<strong>{{ legal_var('site-name') }}</strong> übermittelt Ihr Browser automatisch verschiedene Daten, die die technische Überwachung der Navigation ermöglichen. Einige Informationen werden zu rein statistischen Zwecken ausgewertet und anschließend gelöscht.
+		</div>
+		<div>
+			Zum Schutz Ihrer Privatsphäre und der personenbezogenen Daten, die Sie uns freiwillig und aus eigener Initiative anvertrauen (zum Beispiel beim Anlegen eines Nutzerkontos), verpflichten wir uns, diese Informationen ohne Ihre Zustimmung NICHT an andere Unternehmen und/oder Organisationen zu deren Verwendung weiterzugeben.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-Mail-Adressen</h2>
+		<div>
+			Wir geben die E-Mail-Adressen, die Sie uns hinterlassen, nicht weiter. Sie werden ausschließlich verwendet, um mit Ihnen zu kommunizieren{% if config('site-has-accounts') %}, und dienen als Anmeldekennung für die Website{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Suche auf der Website</h2>
+		<div>
+			Die in der Suche der Website gestellten Fragen werden zusammen mit Auszügen aus den öffentlichen Seiten der Website an den Anbieter künstlicher Intelligenz gesendet, der die Antwort verfasst. Sie werden ohne jegliche Angaben gespeichert, die Sie identifizieren (weder IP-Adresse noch Konto noch Cookie), damit dieselbe Antwort nicht zweimal bezahlt werden muss und um zu erfahren, was die Website noch nicht abdeckt. Eine Frage, die niemand mehr stellt, wird nach {{ legal_var('ui-ai-assistant-site-retention-days') }} Tagen gelöscht. Geben Sie dort keine personenbezogenen Daten ein.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Konto</h2>
+		<div>
+			Ihr Konto auf
+			<strong>{{ legal_var('site-name') }}</strong>
+			enthält mindestens eine gültige E-Mail-Adresse und ein persönliches Passwort. Die Informationen Ihres Kontos sind durch die Datenschutzgesetze geschützt, die in dem Land gelten, in dem wir gehostet werden.<br>
+			Die gespeicherten Informationen sind der Nutzung durch
+			<strong>{{ legal_var('site-name') }}</strong>
+			vorbehalten und werden NICHT an Dritte weitergegeben.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Passwortrichtlinie</h2>
+		<div>
+			Ihr Passwort wird verschlüsselt
+			<strong>(Einwegverschlüsselung, sodass es nicht entschlüsselt werden kann)</strong>,
+			damit es sicher ist. Es wird jedoch empfohlen, nicht dasselbe Passwort auf mehreren verschiedenen Websites zu verwenden. Ihr Passwort ist der Zugang zu Ihrem Konto auf
+			<strong>{{ legal_var('site-name') }}</strong>, bitte bewahren Sie es sorgfältig auf. Unter keinen Umständen ist eine Person, die mit unseren Diensten oder einem Dritten verbunden ist, berechtigt, Sie nach Ihrem Passwort zu fragen.<br>
+			Wenn Sie das Passwort Ihres Kontos vergessen, können Sie die Funktion „Passwort vergessen“ nutzen. Dabei werden Sie nach Ihrer E-Mail-Adresse gefragt und können ein neues Passwort eingeben, um wieder Zugang zu Ihrem Konto auf
+			<strong>{{ legal_var('site-name') }}</strong> zu erhalten.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Anmeldung mit Fingerabdruck oder Gesicht</h2>
+		<div>
+			Wenn Sie den Fingerabdruck oder das Gesicht auf einem Gerät aktivieren, speichern wir den öffentlichen Schlüssel, den es erzeugt hat, den Namen des Geräts, das Datum der Aktivierung und das der letzten Verwendung. Ihr Fingerabdruck und Ihr Gesicht verlassen das Gerät nie und gelangen nicht zu uns. Ein Gerät lässt sich in Ihrem Konto entfernen, und eine Änderung des Passworts entfernt alle Geräte.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' oder ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.de.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.de.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.de.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.de.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Dienste Dritter</h2>
+		<div>
+			Bestimmte Funktionen von <strong>{{ legal_var('site-name') }}</strong> stützen sich auf Dienstleister, die dabei nur die für ihren Dienst erforderlichen Daten erhalten. Einige können sie außerhalb der Europäischen Union verarbeiten, im Rahmen der in der DSGVO vorgesehenen Garantien (Angemessenheitsbeschluss oder Standardvertragsklauseln).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.de.html.twig', '@c975LUi/models/france/providers/captcha.de.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Anmeldung mit {{ oauthNames }}</h3>
+		<div>
+			Wenn Sie sich mit {{ oauthNames }} anmelden, übermittelt uns der gewählte Dienst Ihre von ihm verifizierte E-Mail-Adresse; sonst speichern wir nichts. Dieser Dienst weiß dann, dass Sie <strong>{{ legal_var('site-name') }}</strong> nutzen.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Ihre Rechte</h2>
+		<div>
+			Gemäß den geltenden Vorschriften haben die Nutzer von
+			<strong>{{ legal_var('site-name') }}</strong>
+			folgende Rechte:
+		</div>
+		<ul class="text text-justify">
+			<li>Recht auf Auskunft, Berichtigung, Aktualisierung, Vervollständigung, Sperrung oder Löschung Ihrer Daten;</li>
+			<li>Recht, eine Einwilligung jederzeit zu widerrufen;</li>
+			<li>Recht auf Einschränkung der Verarbeitung Ihrer Daten;</li>
+			<li>Recht auf Widerspruch gegen die Verarbeitung Ihrer personenbezogenen Daten;</li>
+			<li>Recht auf Beschwerde bei einer Aufsichtsbehörde;</li>
+			<li>Recht auf Übertragbarkeit der bereitgestellten Daten.</li>
+		</ul>
+		<div>
+			Wenn Sie erfahren möchten, wie
+			<strong>{{ legal_var('site-name') }}</strong>
+			Ihre personenbezogenen Daten verwendet, deren Berichtigung verlangen oder einer Verarbeitung widersprechen möchten, können Sie uns über das Kontaktformular oder auf den im Impressum angegebenen Wegen kontaktieren.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Regelung</h2>
+		<div>
+			Die vorliegende Datenschutzregelung beschreibt, wie wir Ihre personenbezogenen Daten behandeln. Wir erheben, verwenden und teilen personenbezogene Daten, damit
+			<strong>{{ legal_var('site-name') }}</strong>
+			ordnungsgemäß funktioniert und geschützt ist. Mit anderen Worten: Wir sind der „Verantwortliche“ für die Verarbeitung Ihrer personenbezogenen Daten. Diese Regelung gilt ab dem Tag ihrer Veröffentlichung.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Änderung der Regelung</h3>
+		<div>
+			Wir behalten uns vor, diese Regelung jederzeit ganz oder teilweise zu ändern. Wir empfehlen Ihnen, sie regelmäßig einzusehen, um von den vorgenommenen Änderungen Kenntnis zu nehmen. Sie gilt ab dem Zeitpunkt ihrer Veröffentlichung.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Erhebung der Daten</h3>
+		<div>
+			Die auf
+			<strong>{{ legal_var('site-name') }}</strong>
+			veröffentlichten Informationen sind öffentlich zugänglich. Unsere Server befinden sich im europäischen Raum, wo Ihre personenbezogenen Daten gespeichert und verarbeitet werden; nur die gegebenenfalls unter „Dienste Dritter“ genannten Dienstleister können einen Teil davon erhalten, unter den dort beschriebenen Bedingungen.
+		</div>
+		<div>
+			Wir erheben und speichern die folgenden personenbezogenen Daten:
+		</div>
+		<ul class="text text-justify">
+			<li>E-Mail-Adresse</li>
+			<li>Verbindungsdaten, Statistiken zu den Seitenaufrufen sowie zum Datenverkehr zu und von
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>weitere Informationen, insbesondere die IP-Adresse des Nutzers und die Standardinformationen des Serverprotokolls</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Verwendung der Daten</h3>
+		<div>
+			Wir verwenden die personenbezogenen Daten der Nutzer, um:
+		</div>
+		<ul class="text text-justify">
+			<li>unsere Dienste zu erbringen</li>
+			<li>Streitigkeiten beizulegen und Probleme zu erkennen</li>
+			<li>sichere Transaktionen zu fördern und unsere Regelungen durchzusetzen</li>
+			<li>aus der Erfahrung unserer Nutzer zu lernen, das Interesse an unseren Diensten zu messen und die Nutzer über unsere Dienste und deren Aktualisierung zu informieren</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Weitergabe der Daten</h3>
+		<div>
+			<strong>Wir verkaufen oder vermieten Ihre personenbezogenen Daten nicht an Dritte</strong>, können jedoch veranlasst sein, personenbezogene Daten weiterzugeben, um gesetzliche Pflichten zu erfüllen, unsere Regelungen durchzusetzen, auf Beschwerden zu reagieren oder die Rechte oder das Eigentum einer Person zu schützen oder ihre Sicherheit zu gewährleisten.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Aufbewahrung der Daten</h3>
+		<div>
+			Wir bewahren Ihre personenbezogenen Daten nur so lange auf, wie es für die verfolgten Zwecke erforderlich ist, entsprechend den gesetzlichen Vorschriften.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Protokolldateien</h3>
+		<div>
+			Bei jedem Aufruf von
+			<strong>{{ legal_var('site-name') }}</strong> speichert unser System in unseren Protokolldateien automatisch Daten und Informationen über das Computersystem des aufrufenden Rechners. Folgende Daten werden erhoben:
+		</div>
+		<ul class="text text-justify">
+			<li>Informationen über den Browsertyp, dessen Sprache und die verwendete Version;</li>
+			<li>Betriebssystem des Nutzers;</li>
+			<li>Internetanbieter des Nutzers;</li>
+			<li>IP-Adresse des Nutzers;</li>
+			<li>Datum und Uhrzeit/Zeitzone des Zugriffs;</li>
+			<li>Inhalt der Anfrage;</li>
+			<li>Zugriffsstatus/HTTP-Statuscode;</li>
+			<li>Webseiten, von denen aus das System des Nutzers auf unsere Website gelangt ist;</li>
+			<li>Webseiten, die das System des Nutzers über unsere Website aufgerufen hat;</li>
+			<li>übertragene Datenmenge;</li>
+		</ul>
+		<div>
+			Bei einer Störung während des Aufrufs einer Seite protokollieren wir die Kennung, die IP-Adresse, die betreffende HTTP-Anfrage und die Daten, die zur Analyse und Behebung der Störung erforderlich sind.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Datensicherheit</h3>
+		<div>
+			Wir setzen eine Vielzahl allgemein anerkannter technischer und organisatorischer Mittel ein, um Ihre personenbezogenen Daten vor unbefugtem Zugriff oder unbefugter Weitergabe zu schützen. Wie Sie sicherlich wissen, gibt es jedoch keinen perfekten Schutz. Wir übernehmen daher in dieser Hinsicht keine Garantie.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Die getroffenen Maßnahmen sind auf der Seite <a href="{{ path('page_display', {page: legalPage.slug}) }}">Datensicherheit</a> beschrieben.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Die Sicherheit personenbezogener Daten ist auch Sache der Nutzer, die sich verpflichten, ihre Kennung und ihr Passwort vertraulich zu behandeln. Die Nutzer verpflichten sich außerdem, ihr Konto nicht mit anderen zu teilen.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Datensicherungen</h3>
+		<div>
+			Gelöschte Daten verschwinden sofort von der Website. Sie können noch etwa 60 Tage in deren Sicherungen verbleiben, die nicht öffentlich zugänglich sind und nur dazu dienen, die Website bei einem Vorfall wiederherzustellen. Danach werden sie endgültig gelöscht.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Datenschutzbeauftragter (DSB)</h3>
+		<div>
+			Verantwortlich für die Verarbeitung und den Schutz der Daten ist
+			<strong>{{ legal_var('site-dpo') }}</strong>. Sie können diese Person über das Kontaktformular oder auf den im Impressum angegebenen Wegen kontaktieren.
+		</div>
+	</section>
+</div>

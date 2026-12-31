@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Het privacybeleid maakt integraal deel uit van de algemene gebruiksvoorwaarden (AGV) van
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Persoonsgegevens</h2>
+		<div>
+			Over het algemeen kunt u surfen op
+			<strong>{{ legal_var('site-name') }}</strong>
+			zonder ons te zeggen wie u bent. Wanneer u surft op
+			<strong>{{ legal_var('site-name') }}</strong>, verstuurt uw browser automatisch diverse gegevens die het technisch volgen van uw surfgedrag mogelijk maken. Sommige informatie wordt uitsluitend voor statistische doeleinden geanalyseerd en daarna gewist.
+		</div>
+		<div>
+			Om uw privacy te beschermen, evenals de persoonsgegevens die u ons vrijwillig en op eigen initiatief toevertrouwt (bijvoorbeeld bij het aanmaken van een gebruikersaccount), verbinden wij ons ertoe deze informatie zonder uw toestemming NIET bekend te maken aan andere bedrijven en/of organisaties voor gebruik door hen.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-mailadressen</h2>
+		<div>
+			Wij verspreiden de e-mailadressen die u bij ons achterlaat niet. Ze worden alleen gebruikt om met u te communiceren{% if config('site-has-accounts') %} en dienen als gebruikersnaam om op de website in te loggen{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Zoeken op de site</h2>
+		<div>
+			De vragen die in de zoekfunctie van de site worden gesteld, worden samen met fragmenten van de openbare pagina’s van de site verstuurd naar de aanbieder van kunstmatige intelligentie die het antwoord opstelt. Ze worden bewaard zonder iets waarmee u kunt worden geïdentificeerd (geen IP-adres, geen account, geen cookie), om niet twee keer voor hetzelfde antwoord te betalen en om te weten wat de site nog niet behandelt. Een vraag die niemand meer stelt, wordt na {{ legal_var('ui-ai-assistant-site-retention-days') }} dagen verwijderd. Voer er geen persoonsgegevens in.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Account</h2>
+		<div>
+			Uw account op
+			<strong>{{ legal_var('site-name') }}</strong>
+			bevat ten minste een geldig e-mailadres en een persoonlijk wachtwoord. De informatie van uw account is beschermd door de wetgeving inzake gegevensbescherming die geldt in het land waar wij worden gehost.<br>
+			De opgeslagen informatie is uitsluitend bestemd voor gebruik door
+			<strong>{{ legal_var('site-name') }}</strong>
+			en wordt NIET aan derden meegedeeld.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Wachtwoordbeleid</h2>
+		<div>
+			Uw wachtwoord wordt versleuteld
+			<strong>(eenrichtingsversleuteling, waardoor het niet kan worden ontsleuteld)</strong>
+			om het te beveiligen. Toch raden wij u aan niet hetzelfde wachtwoord op verschillende websites te gebruiken. Uw wachtwoord geeft toegang tot uw account op
+			<strong>{{ legal_var('site-name') }}</strong>; bewaar het zorgvuldig. In geen geval kan iemand die aan onze diensten of aan een derde partij verbonden is u rechtmatig om uw wachtwoord vragen.<br>
+			Bent u het wachtwoord van uw account vergeten, dan kunt u de functie “Wachtwoord vergeten” gebruiken. Deze procedure vraagt u om uw e-mailadres en laat u een nieuw wachtwoord invoeren, zodat u weer toegang krijgt tot uw account op
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Inloggen met vingerafdruk of gezicht</h2>
+		<div>
+			Schakelt u op een apparaat de vingerafdruk of het gezicht in, dan bewaren wij de publieke sleutel die het heeft aangemaakt, de naam van het apparaat, de datum van inschakeling en die van het laatste gebruik. Uw vingerafdruk en uw gezicht verlaten het apparaat nooit en bereiken ons niet. U verwijdert een apparaat in uw account, en bij een wijziging van het wachtwoord worden ze allemaal verwijderd.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' of ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.nl.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.nl.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.nl.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.nl.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Diensten van derden</h2>
+		<div>
+			Sommige functies van <strong>{{ legal_var('site-name') }}</strong> maken gebruik van dienstverleners, die dan alleen de gegevens ontvangen die voor hun dienst nodig zijn. Sommige kunnen die buiten de Europese Unie verwerken, met de waarborgen waarin de AVG voorziet (adequaatheidsbesluit of standaardcontractbepalingen).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.nl.html.twig', '@c975LUi/models/france/providers/captcha.nl.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Inloggen met {{ oauthNames }}</h3>
+		<div>
+			Kiest u ervoor in te loggen met {{ oauthNames }}, dan geeft de gekozen dienst ons uw e-mailadres door, dat door die dienst is geverifieerd; verder bewaren wij niets. Deze dienst weet dan dat u <strong>{{ legal_var('site-name') }}</strong> gebruikt.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Uw rechten</h2>
+		<div>
+			Volgens de geldende regelgeving hebben de gebruikers van
+			<strong>{{ legal_var('site-name') }}</strong>
+			de volgende rechten:
+		</div>
+		<ul class="text text-justify">
+			<li>recht op inzage, rectificatie, bijwerking, aanvulling, afscherming of verwijdering van uw gegevens;</li>
+			<li>recht om een toestemming op elk moment in te trekken;</li>
+			<li>recht op beperking van de verwerking van uw gegevens;</li>
+			<li>recht van bezwaar tegen de verwerking van uw persoonsgegevens;</li>
+			<li>recht om een klacht in te dienen bij een toezichthoudende autoriteit;</li>
+			<li>recht op overdraagbaarheid van de verstrekte gegevens.</li>
+		</ul>
+		<div>
+			Wilt u weten hoe
+			<strong>{{ legal_var('site-name') }}</strong>
+			uw persoonsgegevens gebruikt, wilt u ze laten rectificeren of bezwaar maken tegen een verwerking, dan kunt u contact met ons opnemen via het contactformulier of op de manieren die in de juridische informatie staan.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Reglement</h2>
+		<div>
+			Dit reglement over het privacybeleid beschrijft hoe wij uw persoonsgegevens behandelen. Wij verzamelen, gebruiken en delen persoonsgegevens om
+			<strong>{{ legal_var('site-name') }}</strong>
+			goed te laten werken en te beschermen. Met andere woorden: wij zijn de “verwerkingsverantwoordelijke” voor uw persoonsgegevens. Dit reglement is van toepassing vanaf de dag van publicatie.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Wijziging van het reglement</h3>
+		<div>
+			Wij behouden ons het recht voor dit reglement op elk moment geheel of gedeeltelijk te wijzigen. Wij nodigen u uit het regelmatig te raadplegen om kennis te nemen van de wijzigingen. Het is van toepassing vanaf het moment van publicatie.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Verzameling van gegevens</h3>
+		<div>
+			De informatie die online staat op
+			<strong>{{ legal_var('site-name') }}</strong>
+			is toegankelijk voor het publiek. Onze servers staan in de Europese ruimte, waar uw persoonlijke informatie wordt opgeslagen en verwerkt; alleen de dienstverleners die eventueel in “Diensten van derden” worden genoemd, kunnen er een deel van ontvangen, onder de voorwaarden die daar zijn beschreven.
+		</div>
+		<div>
+			Wij verzamelen en bewaren de volgende persoonsgegevens:
+		</div>
+		<ul class="text text-justify">
+			<li>e-mailadres</li>
+			<li>verbindingsgegevens, statistieken over het raadplegen van de pagina’s, over het verkeer naar en vanaf
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>andere informatie, met name het IP-adres van de gebruiker en de standaardinformatie van het serverlogboek</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Gebruik van de gegevens</h3>
+		<div>
+			Wij gebruiken de persoonlijke informatie van de gebruikers om:
+		</div>
+		<ul class="text text-justify">
+			<li>onze diensten te leveren</li>
+			<li>geschillen op te lossen en problemen op te sporen</li>
+			<li>veilige transacties te bevorderen en onze reglementen toe te passen</li>
+			<li>te leren van de ervaring van onze gebruikers, de belangstelling voor onze diensten te meten en de gebruikers te informeren over onze diensten en de updates ervan</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Mededeling van gegevens</h3>
+		<div>
+			<strong>Wij verkopen of verhuren uw persoonlijke informatie niet aan derden</strong>, maar het kan nodig zijn persoonlijke informatie mee te delen om aan wettelijke verplichtingen te voldoen, onze reglementen toe te passen, klachten te beantwoorden, of de rechten, de eigendommen of de veiligheid van personen te beschermen.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Bewaring van de gegevens</h3>
+		<div>
+			Wij bewaren uw persoonsgegevens alleen zolang als nodig is voor de nagestreefde doeleinden, overeenkomstig de wettelijke voorschriften.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Logbestanden</h3>
+		<div>
+			Bij elk bezoek aan
+			<strong>{{ legal_var('site-name') }}</strong> registreert ons systeem automatisch in onze logbestanden gegevens en informatie over het computersysteem van de bezoekende computer. De volgende gegevens worden verzameld:
+		</div>
+		<ul class="text text-justify">
+			<li>informatie over het type browser, de taal ervan en de gebruikte versie;</li>
+			<li>het besturingssysteem van de gebruiker;</li>
+			<li>de internetprovider van de gebruiker;</li>
+			<li>het IP-adres van de gebruiker;</li>
+			<li>datum en tijd/tijdzone van de toegang;</li>
+			<li>inhoud van het verzoek;</li>
+			<li>toegangsstatus/HTTP-statuscode;</li>
+			<li>webpagina’s van waaruit het systeem van de gebruiker onze website heeft bereikt;</li>
+			<li>webpagina’s die het systeem van de gebruiker via onze website heeft bezocht;</li>
+			<li>hoeveelheid verzonden gegevens;</li>
+		</ul>
+		<div>
+			Treedt er bij het raadplegen van een pagina een storing op, dan leggen wij de gebruikersnaam, het IP-adres, het betreffende HTTP-verzoek en de gegevens vast die nodig zijn om de storing te analyseren en te verhelpen.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Beveiliging van de gegevens</h3>
+		<div>
+			Wij gebruiken een groot aantal algemeen erkende technische en organisatorische middelen om uw persoonsgegevens te beschermen tegen ongeoorloofde toegang of mededeling. Zoals u ongetwijfeld weet, bestaat volmaakte bescherming echter niet. Wij geven op dit punt dus geen enkele garantie.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			De genomen maatregelen staan beschreven op de pagina <a href="{{ path('page_display', {page: legalPage.slug}) }}">Gegevensbeveiliging</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			De beveiliging van persoonsgegevens is ook een zaak van de gebruikers, die zich ertoe verbinden hun gebruikersnaam en hun wachtwoord geheim te houden. De gebruikers verbinden zich er ook toe hun account niet te delen.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Back-ups</h3>
+		<div>
+			Verwijderde gegevens verdwijnen onmiddellijk van de site. Ze kunnen nog ongeveer 60 dagen aanwezig blijven in de back-ups ervan, die niet toegankelijk zijn voor het publiek en alleen worden gebruikt om de site na een incident te herstellen. Daarna worden ze definitief verwijderd.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Functionaris voor gegevensbescherming (Data Protection Officer, DPO)</h3>
+		<div>
+			De verantwoordelijke voor de verwerking en de bescherming van de gegevens is
+			<strong>{{ legal_var('site-dpo') }}</strong>. U kunt contact opnemen via het contactformulier of op de manieren die in de juridische informatie staan.
+		</div>
+	</section>
+</div>

@@ -25,7 +25,7 @@ use Twig\TwigFunction;
 // Checks shipped templates: customizations key on "data-legal-id", so missing, duplicated or locale-diverging ids lose client work
 class LegalModelTemplatesTest extends TestCase
 {
-    private const array LOCALES = ['fr', 'en', 'es'];
+    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
 
     // The provider each connector is stubbed with, whose own paragraph (models/france/providers/<kind>-<slug>) the model includes
     private const array PROVIDERS = [

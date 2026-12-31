@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Diese Website verwendet verschiedene Cookies und ähnliche Technologien in mehreren Kategorien, die im Hinblick auf die Datenschutz-Grundverordnung (DSGVO) jeweils unterschiedlich behandelt werden:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Sitzungscookie</h2>
+		<div class="text text-justify">
+			Ein technisches Cookie, das für den Betrieb der Website unbedingt erforderlich ist (Navigation, Aufrechterhaltung der Anmeldung), wird automatisch gesetzt. Nach den geltenden Vorschriften ist für dieses Cookie Ihre Einwilligung nicht erforderlich.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.de.html.twig', '@c975LUi/models/france/providers/analytics.de.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Eingebettete Inhalte Dritter</h2>
+		<div class="text text-justify">
+			Einige Seiten können Inhalte einbetten, die auf der Website eines Dritten gehostet werden (zum Beispiel ein YouTube-Video). Diese Inhalte setzen eigene Cookies und erfordern Ihre ausdrückliche Einwilligung, die über das Banner am unteren Seitenrand eingeholt wird. Solange Sie nicht zugestimmt haben, werden diese Inhalte nicht geladen.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Sie können Ihre Entscheidung zu Inhalten Dritter jederzeit ändern oder alle Cookies in den Einstellungen Ihres Browsers deaktivieren. Wenn Sie weitere Informationen wünschen, Zweifel haben oder eine Klarstellung benötigen, kontaktieren Sie uns gern.
+	</div>
+	<div data-legal-id="learn-more">
+		Weiterführend, was das Gesetz in Frankreich besagt: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

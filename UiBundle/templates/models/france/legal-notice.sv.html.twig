@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Åtkomst till webbplatsen</h2>
+		<div>
+			Vi påminner om internets egenskaper och begränsningar och frånsäger oss allt ansvar för följderna av att du ansluter till detta nät via
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			I synnerhet kan vi inte hållas ansvariga för någon materiell eller immateriell skada på din datorutrustning och de data som lagras där, eller för de följder som detta kan få för din personliga, yrkesmässiga eller kommersiella verksamhet.<br>
+			Vi kan inte heller hållas ansvariga om du inte lyckas ansluta till
+			<strong>{{ legal_var('site-name') }}</strong>
+			på grund av ett tekniskt fel eller ett problem som särskilt beror på överbelastning av nätet.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Ägare</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Utgivning</h2>
+		<div>
+			Ansvarig utgivare är
+			<strong>{{ legal_var('site-director') }}</strong>
+			med hemvist i
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Kontakt</h2>
+		<div>
+			Du kan kontakta oss på något av följande sätt:
+		</div>
+		<ul class="text text-justify">
+			<li>kontaktformulär</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>per telefon
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Produktion</h2>
+		<div>
+			Den här webbplatsen är skapad av
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Webbhotell</h2>
+		<div>
+			Den här webbplatsen finns hos
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Bilagor</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ legalPage.title }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

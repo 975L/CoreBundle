@@ -10,7 +10,7 @@
 
 namespace c975L\ConfigBundle\Management;
 
-// Human byte sizes shared by email and dashboard, static and untranslated as units match in all three languages
+// Human byte sizes shared by email and dashboard, static and untranslated, the same units being shown in every language
 class ByteFormatter
 {
     private const array UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];

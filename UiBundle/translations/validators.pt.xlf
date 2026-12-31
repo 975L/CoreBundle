@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pt" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Já existe um modelo de email com este nome nesta língua</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>É necessária uma imagem para este tipo de bloco.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Fórmula «%output%»: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Formato não suportado para esta função - utilize uma imagem %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Os ficheiros com a extensão «.%extension%» não podem ser enviados aqui.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Este ficheiro SVG é ilegível: exporte-o novamente a partir do seu programa de desenho.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Este endereço não é aceite: utilize um link http ou https, mailto, tel, ou um caminho do site.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>A data de fim da apresentação tem de ser posterior à data de início.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Não foi possível verificar que o seu envio é humano, tente novamente</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Tem de assinalar esta caixa.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>O domínio deste endereço de email não parece aceitar correio</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Uma faixa de garantias pode conter no máximo {{ limit }} argumentos.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Duas opções não podem ter o mesmo valor (%values%): as fórmulas não saberiam qual ler. Escreva, por exemplo, «1.0» em vez de «1».</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Uma secção hero pode conter no máximo {{ limit }} imagens.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Não foi possível encontrar esta morada. Verifique-a, ou posicione este ponto pelas suas coordenadas GPS.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Introduza uma morada, ou posicione este ponto pelas suas coordenadas GPS.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Introduza tanto uma latitude como uma longitude.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>A sua palavra-passe tem de ter pelo menos 8 caracteres e incluir uma minúscula, uma maiúscula, um algarismo e um caráter especial</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>A sua palavra-passe não pode ultrapassar {{ limit }} caracteres</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>As palavras-passe não coincidem</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Hva vi kan love</h2>
+		<div>
+			Ingen nettsteder er ufeilbarlige, og <strong>{{ legal_var('site-name') }}</strong> påstår ikke å være det. Denne siden beskriver tiltakene som er på plass for å beskytte dataene dine og redusere følgene av en hendelse.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Tilkobling til nettstedet</h2>
+		<div>
+			Kommunikasjonen mellom nettleseren din og nettstedet er kryptert (https): det du skriver inn der, sendes ikke i klartekst over nettet.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Tillatt innhold</h3>
+		<div>
+			Nettstedet forteller nettleseren din hvilke kilder den kan laste innhold fra (Content Security Policy), noe som begrenser virkningen av eventuell skadelig kode som måtte bli lagt inn der.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Passord</h2>
+		<div>
+			Passordet ditt lagres aldri i klartekst: bare hashverdien av det oppbevares, og vi kan ikke lese det. Et nytt passord må blande små bokstaver, store bokstaver, tall og tegn, og det avvises når det finnes i en kjent datalekkasje.
+		</div>
+		<div>
+			Velg et passord du ikke bruker noe annet sted. Vi vil aldri be deg om det, verken på e-post eller telefon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Sikkerhetskopier</h2>
+		<div>
+			Nettstedet sikkerhetskopieres regelmessig, slik at det kan gjenopprettes etter en hendelse. Disse sikkerhetskopiene er ikke tilgjengelige for allmennheten.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Separat kopi</h3>
+		<div>
+			En kopi oppbevares utenfor serveren som drifter nettstedet.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Oppdateringer</h2>
+		<div>
+			Før hver publisering sammenlignes programvarekomponentene på nettstedet med den offentlige listen over kjente sårbarheter. En rapportert sårbarhet håndteres før publiseringen.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Uavhengig kontroll</h2>
+		<div>
+			Sikkerhetskonfigurasjonen til nettstedet vurderes av Mozillas Observatory, en gratis og uavhengig tjeneste. Ved siste kontroll, den {{ legal_var('observatory-date') }}, fikk det karakteren <strong>{{ legal_var('observatory-grade') }}</strong>, på en skala fra F til A+.
+		</div>
+		<div>
+			Rapporten er offentlig: {{ legal_var('observatory-report') }}. Karakteren gjelder innstillingene som er synlige utenfra, og ikke hele sikkerheten til nettstedet.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Melde fra om en sårbarhet</h2>
+		<div>
+			Tror du at du har funnet en sikkerhetssårbarhet, kan du skrive til oss på <strong>{{ legal_var('site-security-email') }}</strong> og beskrive hva du har sett, og adressen til den aktuelle siden. Vi ber deg om ikke å offentliggjøre den før vi har fått rettet den, og om ikke å se på andres data.
+		</div>
+	</section>
+</div>

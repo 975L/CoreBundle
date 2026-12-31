@@ -24,7 +24,7 @@ use PHPUnit\Framework\TestCase;
 class ReviewFormSeederTest extends TestCase
 {
     // The persisted entities, once the seeder ran over a site holding the given review form
-    private function seed(?Form $existing): array
+    private function seed(?Form $existing, string $locale = 'fr'): array
     {
         $persisted = new \ArrayObject();
         $entityManager = $this->createStub(EntityManagerInterface::class);
@@ -34,7 +34,7 @@ class ReviewFormSeederTest extends TestCase
         $formRepository = $this->createStub(FormRepository::class);
         $formRepository->method('findOneBy')->willReturn($existing);
 
-        new ReviewFormSeeder(new FormSeeder($entityManager, $formRepository, $this->createStub(EmailTemplateRepository::class), new EmailTemplateFactory(), new FormTranslator(), 'fr'))->ensure();
+        new ReviewFormSeeder(new FormSeeder($entityManager, $formRepository, $this->createStub(EmailTemplateRepository::class), new EmailTemplateFactory(), new FormTranslator(), $locale))->ensure();
 
         return $persisted->getArrayCopy();
     }
@@ -65,5 +65,19 @@ class ReviewFormSeederTest extends TestCase
     public function testAnExistingFormIsLeftAlone(): void
     {
         $this->assertSame([], $this->seed(new Form()->setName(ReviewFormSeeder::FORM_NAME)));
+    }
+
+    // Every language shipped has its own field labels, an unknown one reading the English ones
+    public function testTheLabelsAreWrittenInEveryLanguageShipped(): void
+    {
+        $labels = [];
+        foreach (['en', 'fr', 'es', 'it', 'de', 'pt', 'nl', 'sv', 'no', 'fi', 'ja'] as $locale) {
+            $form = $this->seed(null, $locale)[0];
+            $labels[$locale] = implode('|', $form->getFields()->map(static fn (FormField $field): string => (string) $field->getLabel())->toArray());
+        }
+
+        $this->assertSame($labels['en'], $labels['ja']);
+        unset($labels['ja']);
+        $this->assertSame($labels, array_unique($labels));
     }
 }

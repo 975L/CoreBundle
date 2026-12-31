@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="pt" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Chave de cifragem («Cipher key») da conta de parceiro go.cam</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Chave de assinatura («Hmac key») da conta de parceiro go.cam, que garante que um resultado vem mesmo de go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Identificador da conta de parceiro go.cam (página «Standard implementation» da área de parceiros). Com as duas chaves, fecha atrás de uma verificação de idade todo o conteúdo declarado para maiores de 18 anos</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>A ferramenta que verifica a idade dos visitantes (go.cam vem incluído). Se ficar vazio, nenhum conteúdo é fechado. As credenciais indicam-se nas entradas que têm o nome dela</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>URL do backend de IA para as perguntas do painel. Vazio = desativado (nenhum backend incluído por predefinição).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Indique um endpoint e um token para o ativar</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Token Bearer enviado ao endpoint do assistente de IA do painel</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>Chave de API do LLM do assistente que responde sobre o conteúdo deste site, faturada ao titular</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>URL de base da API, obrigatório: o URL completo do endpoint messages para a Anthropic, a base do produto para uma API compatível com OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Nome mostrado no emblema da pesquisa, seguido da menção (IA); se ficar vazio, o assistente chama-se Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Modelo da pesquisa no site, obrigatório: uma entrada vazia deixa a funcionalidade desligada</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Fornecedor de IA da pesquisa no site: anthropic, openai ou euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Número de dias após os quais uma pergunta que ninguém voltou a fazer é eliminada (90 por predefinição): um visitante pode ter escrito nela um dado pessoal</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>Chave de API do fornecedor escolhido, faturada ao titular</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>URL de base da API, obrigatório seja qual for o fornecedor: o URL completo do endpoint messages para a Anthropic, a base do produto para uma API compatível com OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Modelo LLM do Donovan (Writer), obrigatório seja qual for o fornecedor: nenhum modelo está definido no código como recurso, uma entrada vazia deixa a funcionalidade desligada</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Fornecedor de IA do Donovan (Writer): anthropic, openai ou euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Verifique o fornecedor e a chave de API configurados para o Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Indique o fornecedor e a chave de API do Donovan (Writer) para ativar a reformulação</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>A última chamada ao fornecedor falhou (chave revogada, crédito esgotado, avaria): os visitantes veem «pesquisa indisponível»</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Identificador do site no Matomo (inteiro)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>URL da instância Matomo, ex.: https://matomo.example.com. Preenchido com o ID, ativa o Matomo, fora da faixa de cookies - a reservar ao modo isento da CNIL (IP anonimizado, sem cruzamento de dados, cookie ≤13 meses, DNT respeitado)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>A ferramenta que mede a afluência ao site (o Matomo vem incluído). Se ficar vazio, nada é medido. As definições indicam-se nas entradas que têm o nome dela</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>A ferramenta antirrobôs dos formulários públicos (o Google reCAPTCHA vem incluído). Se ficar vazio, os formulários mantêm a armadilha e o tempo mínimo. As chaves indicam-se nas entradas que têm o nome dela</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Limiar de pontuação (entre 0 e 1) abaixo do qual o ReCaptcha v3 considera o envio suspeito</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Chave secreta para o ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Chave do site para o ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Se estiver ativado, um ROLE_SUPER_ADMIN vê uma pré-visualização em vez do envio real</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Domínios de email recusados pelos formulários públicos, além da lista comunitária, em forma de array JSON. Um domínio recusa também os seus subdomínios: «my.id» recusa «example.my.id».</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>A lista comunitária dos domínios de email descartáveis, transferida todas as noites e recusada pelos formulários públicos. Escreva «none» para manter apenas a sua lista: nesse caso, nada é transferido. Se ficar vazia, a entrada é reescrita com a origem predefinida no próximo carregamento das configurações.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Ativar a utilização do consentimento de cookies</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Tempo mínimo, em segundos, entre a apresentação e o envio de um formulário público, abaixo do qual é considerado um robô</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Cor de fundo. Vazio = cor predefinida</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Cor principal (botões, títulos, links, back-office). Vazio = cor predefinida</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Cor primária em modo escuro. Vazio = usa a cor primária</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Cor secundária do site. Vazio = cor predefinida</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Cor secundária em modo escuro. Vazio = usa a cor secundária</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Cor do texto. Vazio = cor predefinida</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Tipo de letra opcional para emblemas/etiquetas/frases de destaque. Vazio = tipo de letra predefinido</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Tipo de letra do texto corrente. Vazio = tipo de letra predefinido</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Tipo de letra dos títulos (h1-h6). Vazio = tipo de letra predefinido</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Modo de apresentação aplicado a todo o site para todos os visitantes</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Etiquetas de propriedade pedidas por serviços de terceiros (Pinterest, Meta, Bing…), no formato nome=valor, várias separadas por vírgulas, por exemplo p:domain_verify=abc123. Cada uma é publicada como etiqueta meta em todas as páginas. O Google verifica-se de preferência com um registo DNS, que abrange todo o domínio</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Mostra o link «Comunicar um problema» por baixo das páginas, dos livros e dos passos dos filmes que as definições das comunicações deixam abertos. Cada comunicação é enviada por email e guardada durante um ano. Deixar em false para não receber nenhuma.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Permite que os visitantes deixem uma avaliação e mostra as avaliações publicadas. O menu de moderação permanece disponível em todos os casos. Deixar em false enquanto não se esperar nenhuma avaliação.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Só é lida se o fornecedor acima for o Google. Uma chave de navegador é necessariamente publicada na página que o visitante carrega: o que a protege é a restrição por referenciador HTTP definida na consola Google Cloud, não este campo que a oculta aqui.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>O serviço que apresenta os mapas colocados por um bloco "Mapa". «leaflet» (OpenStreetMap) e «openfreemap» (OpenFreeMap, mais nítido em todos os níveis de zoom) não pedem chave nem conta e não colocam nenhum cookie. O Google pede uma chave de API, uma conta de faturação, o consentimento do visitante antes de mostrar o mapa e uma Content-Security-Policy que nomeie os seus anfitriões: sem isso, o mapa continua a ser a lista dos locais, sem uma palavra a dizer porquê.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>O que desenha os documentos que o site entrega em PDF. «Automático» usa o WeasyPrint onde este estiver instalado no servidor — o resultado é nitidamente melhor — e, se não, recorre ao motor incluído no bundle, que funciona em todo o lado. Escolha um motor preciso para que todos os seus ambientes produzam exatamente o mesmo documento.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Deixar vazio se o comando «weasyprint» for encontrado tal como está. Num alojamento partilhado ou gerido, está muitas vezes instalado num ambiente Python à parte: indique então o caminho completo, por exemplo /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Percentagem de uma história ou de um filme que tem de ter sido realmente reproduzida, medida pelo servidor, para contar uma reprodução (e ganhar o que o site dá por ela). Avançar diretamente para o fim não conta nada</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Uma ou duas frases que dizem o que a aplicação faz, apresentadas pelo Android na janela de instalação com as capturas de ecrã da aplicação (elementos gráficos do site); 300 caracteres no máximo, nenhuma se ficar vazio</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Permite instalar o site como uma aplicação num telemóvel ou num computador, com uma página apresentada sem ligação</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Bloqueia a aplicação instalada em modo vertical ou horizontal; o ecrã segue o telemóvel se ficar vazio</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Caminho da página que recebe um link partilhado a partir do menu «Partilhar» do telemóvel (parâmetros title, text e url); nenhuma se ficar vazio</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Nome apresentado por baixo do ícone da aplicação, 12 caracteres no máximo; o nome do site se ficar vazio</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>O símbolo com que os visitantes classificam: estrela, coração, polegar ou sorriso</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Número de ícones propostos. 1 transforma a classificação num simples «gosto» e mostra o número de votos em vez da média</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Endereço do site de demonstração para onde levam os exemplos da montra de blocos - as suas categorias e fichas só existem lá; se ficar vazio, os exemplos não são clicáveis, em vez de levarem a uma página inexistente</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>URL da política de cookies, ex.: https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Distância entre a marca de água e as margens da imagem, em percentagem da largura da imagem.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Canto em que a marca de água é aplicada nas fotos: top-left, top-right, bottom-right ou bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Largura da marca de água, em percentagem da largura da imagem (13.75 reproduz uma assinatura de 330 px numa imagem de 2400 px).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Verificação de idade go.cam: chave de cifragem</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Verificação de idade go.cam: chave de assinatura</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Verificação de idade go.cam: identificador de parceiro</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Verificação de idade: ferramenta</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Assistente de IA do painel não ativado</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>O Donovan (Writer) falhou na última tentativa</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) não ativado</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>A pesquisa com IA no site falhou</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Medição de audiência Matomo: ID do site</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Medição de audiência Matomo: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Medição de audiência: ferramenta</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: ferramenta</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: limiar de pontuação</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: chave secreta</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: chave do site</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Email - Modo de depuração</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Formulários públicos: domínios de email recusados</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Formulários públicos: origem dos domínios descartáveis</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Ativar o consentimento de cookies</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Tempo mínimo antirrobôs dos formulários públicos</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Cor de fundo</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Cor primária</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Cor primária (modo escuro)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Cor secundária</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Cor secundária (modo escuro)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Cor do texto</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Tipo de letra de destaque</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Tipo de letra do texto</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Tipo de letra dos títulos</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Modo claro/escuro</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) - Endpoint</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) - Token</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) - Chave de API do LLM</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) - URI base</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) - Nome apresentado</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) - Modelo LLM</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) - Fornecedor do LLM</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) - Conservação das perguntas (dias)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) - Chave de API do LLM</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) - URI base</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) - Modelo LLM</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) - Fornecedor do LLM</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Verificações de domínio</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Problemas comunicados pelos visitantes</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Ativar as avaliações</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>Chave de API do Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Fornecedor de mapas</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>Motor PDF</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Caminho do comando WeasyPrint</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Parte reproduzida para contar uma reprodução</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Descrição da aplicação</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Aplicação web instalável</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Orientação da aplicação</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Destino de partilha</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Nome curto da aplicação</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Ícone das classificações</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Escala das classificações</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Montra de blocos - URL da demonstração</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Marca de água - Margem (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Marca de água - Canto</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Marca de água - Largura (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>URL da política de cookies</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

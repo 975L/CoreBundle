@@ -1,0 +1,229 @@
+{% set updateDate = '2026-10-30' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Objeto</h2>
+		<div>
+			As presentes Condições gerais de venda (CGV) têm por objeto definir as condições contratuais aplicáveis a qualquer compra feita por um/a utilizador/a no site
+			<strong>{{ legal_var('site-name') }}</strong>.
+			São aplicáveis a partir da sua publicação.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Aceitação</h2>
+		<div>
+			Qualquer compra em
+			<strong>{{ legal_var('site-name') }}</strong>
+			implica a aceitação plena e integral das CGV em vigor.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Alteração</h2>
+		<div>
+			Reservamo-nos a possibilidade de alterar, no todo ou em parte e a qualquer momento, as presentes CGV. Convidamo-lo a consultá-las regularmente para tomar conhecimento das alterações introduzidas. São aplicáveis a partir do momento da sua publicação.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Preços</h2>
+		<div>
+			Os preços aplicados são os que estão em vigor no dia da compra em
+			<strong>{{ legal_var('site-name') }}</strong>. Podem ser alterados a qualquer momento. Todos os nossos preços são indicados com "Todos os impostos incluídos" (IVA incluído).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Pagamento</h2>
+		<div>
+			A compra faz-se pelos meios de pagamento propostos em
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.pt.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.pt.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Entrega</h2>
+		<div>
+			Os artigos físicos são expedidos para os destinos propostos no momento da encomenda. Os artigos digitais são disponibilizados logo após a validação do pagamento, para transferência ou na conta do/a utilizador/a, e os serviços são prestados segundo as modalidades indicadas na respetiva descrição.
+			<br>
+			Os portes de envio, o eventual montante de compra a partir do qual são oferecidos e o prazo de expedição são indicados na loja e recordados antes da validação definitiva da encomenda. Os artigos digitais e os serviços não dão lugar a portes de envio.
+			<br>
+			Nos termos do artigo L 216-1 do Code de la consommation (Código do Consumo francês), e na falta de indicação de outra data, a encomenda é entregue sem demora injustificada e, o mais tardar, trinta (30) dias após a celebração do contrato. Decorrido esse prazo, o/a utilizador/a pode resolver o contrato depois de nos ter interpelado para entregar num prazo suplementar razoável que tenha ficado sem efeito, sendo então reembolsado/a da totalidade das quantias pagas, o mais tardar, catorze (14) dias após a resolução.
+			<br>
+			O risco de perda ou de dano do bem transfere-se para o/a utilizador/a no momento em que este/a, ou um terceiro por si designado, toma fisicamente posse do bem.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Reembolso</h2>
+		<div>
+			Os serviços não consumidos são reembolsáveis no âmbito do prazo legal de livre resolução.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Direito de livre resolução</h2>
+		<div>
+			Nos termos do artigo L 221-18 do Code de la consommation, o/a utilizador/a dispõe de um prazo de catorze (14) dias completos para exercer o direito de livre resolução, sem ter de justificar a sua decisão. Este prazo conta-se a partir do dia seguinte ao da receção do bem, no caso de uma venda de bens, e a partir do dia seguinte ao da aceitação da oferta, no caso das prestações de serviços. Quando termina num sábado, num domingo ou num dia feriado, é prorrogado até ao dia útil seguinte.
+			<br>
+			Ao validar uma prestação de serviços cuja execução imediata solicita, o/a utilizador/a particular aceita que a iniciemos antes do fim do prazo e continua a dever o montante correspondente ao que lhe foi prestado até à sua livre resolução.
+			<br>
+			Nos termos do artigo L 221-28 do Code de la consommation, o direito de livre resolução não pode ser exercido em relação a um conteúdo digital fornecido sem suporte material cuja execução tenha começado após acordo prévio e expresso do/a utilizador/a e renúncia expressa ao seu direito de livre resolução, o que é o caso dos artigos digitais disponibilizados logo após a validação do pagamento, para transferência ou na conta do/a utilizador/a. Também não pode ser exercido em relação aos bens confecionados segundo as especificações do/a utilizador/a ou manifestamente personalizados, nem em relação aos serviços plenamente executados antes do fim do prazo com o seu acordo prévio e expresso.
+			<br>
+			O procedimento de livre resolução é o seguinte:
+		</div>
+		<ol>
+			<li>Notificar-nos da decisão de livre resolução por meio de uma declaração inequívoca, contactando-nos ou utilizando o formulário abaixo</li>
+			<li>Verificação da validade do pedido pelos nossos serviços</li>
+			<li>Devolução do bem, se for caso disso</li>
+			<li>Aceitação e reembolso do montante definido, no meio de pagamento utilizado
+				<strong>OU</strong>
+				rejeição do pedido com explicações</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Modelo de formulário de livre resolução</h3>
+		<div class="legal-boxed">
+			(Só deve preencher e devolver o presente formulário se quiser resolver o contrato.)
+			<br>
+			À atenção de
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Pela presente comunico/comunicamos (*) que resolvo/resolvemos (*) o meu/nosso (*) contrato de compra e venda do seguinte bem (*)/para a prestação do seguinte serviço (*):
+			<br>
+			Encomendado em (*)/recebido em (*):
+			<br>
+			Nome do(s) consumidor(es):
+			<br>
+			Endereço do(s) consumidor(es):
+			<br>
+			Assinatura do(s) consumidor(es) (só no caso de o presente formulário ser notificado em papel):
+			<br>
+			Data:
+			<br>
+			(*) Riscar o que não interessa.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Devoluções</h2>
+		<div>
+			Em caso de livre resolução, o bem deve ser-nos devolvido sem demora excessiva e, o mais tardar, catorze (14) dias após a notificação da decisão de livre resolução. Salvo indicação em contrário na loja, os custos de devolução ficam a cargo do/a utilizador/a.
+			<br>
+			O bem é devolvido completo e num estado que permita voltar a colocá-lo à venda. O/A utilizador/a só é responsável pela depreciação do bem que decorra de uma manipulação que exceda o necessário para verificar a sua natureza, as suas características e o seu bom funcionamento.
+			<br>
+			O reembolso, incluindo os custos iniciais de entrega normal, é feito, o mais tardar, catorze (14) dias após a recuperação do bem ou a prova da sua expedição, pelo mesmo meio de pagamento utilizado na encomenda. Os custos suplementares de uma modalidade de entrega mais dispendiosa do que a oferta normal não são reembolsados.
+			<br>
+			Um bem recebido danificado, incompleto ou não conforme com a encomenda deve ser-nos comunicado, contactando-nos: a sua devolução e a sua substituição ficam então a nosso cargo, sem que seja necessário invocar o direito de livre resolução.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Garantias legais</h2>
+		<div>
+			Independentemente de qualquer garantia comercial, o/a utilizador/a consumidor/a beneficia das garantias legais reproduzidas abaixo, nos termos fixados pelo anexo ao artigo D 211-2 do Code de la consommation.
+		</div>
+		<h3 data-legal-id="warranties.goods">Bens</h3>
+		<div class="legal-boxed">
+			<p>O consumidor dispõe de um prazo de dois anos a contar da entrega do bem para obter a aplicação da garantia legal de conformidade em caso de aparecimento de uma falta de conformidade. Durante esse prazo, o consumidor só tem de provar a existência da falta de conformidade e não a data em que esta apareceu.</p>
+			<p>Quando o contrato de venda do bem prevê o fornecimento de um conteúdo digital ou de um serviço digital de forma contínua durante um período superior a dois anos, a garantia legal é aplicável a esse conteúdo digital ou serviço digital ao longo de todo o período de fornecimento previsto. Durante esse prazo, o consumidor só tem de provar a existência da falta de conformidade que afeta o conteúdo digital ou o serviço digital e não a data em que esta apareceu.</p>
+			<p>A garantia legal de conformidade implica a obrigação, para o profissional, de fornecer, se for caso disso, todas as atualizações necessárias à manutenção da conformidade do bem.</p>
+			<p>A garantia legal de conformidade confere ao consumidor o direito à reparação ou à substituição do bem no prazo de trinta dias a contar do seu pedido, sem custos e sem inconveniente grave para o consumidor.</p>
+			<p>Se o bem for reparado no âmbito da garantia legal de conformidade, o consumidor beneficia de uma extensão de seis meses da garantia inicial.</p>
+			<p>Se o consumidor pedir a reparação do bem, mas o vendedor impuser a substituição, a garantia legal de conformidade é renovada por um período de dois anos a contar da data de substituição do bem.</p>
+			<p>O consumidor pode obter uma redução do preço de compra conservando o bem, ou pôr termo ao contrato com reembolso integral contra a restituição do bem, se:</p>
+			<ol>
+				<li>O profissional se recusar a reparar ou a substituir o bem;</li>
+				<li>A reparação ou a substituição do bem ocorrer após um prazo de trinta dias;</li>
+				<li>A reparação ou a substituição do bem causar um inconveniente grave ao consumidor, nomeadamente quando este suporta definitivamente os custos de recolha ou de remoção do bem não conforme, ou se suportar os custos de instalação do bem reparado ou de substituição;</li>
+				<li>A não conformidade do bem persistir apesar da tentativa infrutífera do vendedor de o repor em conformidade.</li>
+			</ol>
+			<p>O consumidor tem igualmente direito a uma redução do preço do bem ou à resolução do contrato quando a falta de conformidade é tão grave que justifica que a redução do preço ou a resolução do contrato seja imediata. Nesse caso, o consumidor não é obrigado a pedir previamente a reparação ou a substituição do bem.</p>
+			<p>O consumidor não tem direito à resolução da venda se a falta de conformidade for menor.</p>
+			<p>Qualquer período de imobilização do bem com vista à sua reparação ou à sua substituição suspende a garantia que ainda estava a decorrer até à entrega do bem reparado.</p>
+			<p>Os direitos acima mencionados resultam da aplicação dos artigos L. 217-1 a L. 217-32 do Code de la consommation.</p>
+			<p>O vendedor que, de má-fé, obste à aplicação da garantia legal de conformidade incorre numa multa civil no montante máximo de 300 000 euros, que pode ser elevado até 10% do volume de negócios médio anual (artigo L. 241-5 do Code de la consommation).</p>
+			<p>O consumidor beneficia igualmente da garantia legal contra os vícios ocultos, nos termos dos artigos 1641 a 1649 do Code civil (Código Civil francês), durante um período de dois anos a contar da descoberta do defeito. Esta garantia confere direito a uma redução do preço se o bem for conservado ou a um reembolso integral contra a restituição do bem.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Conteúdos e serviços digitais</h3>
+		<div class="legal-boxed">
+			<p>O consumidor dispõe de um prazo de dois anos a contar do fornecimento do conteúdo digital ou do serviço digital para obter a aplicação da garantia legal de conformidade em caso de aparecimento de uma falta de conformidade. Durante um prazo de um ano a contar da data de fornecimento, o consumidor só tem de provar a existência da falta de conformidade e não a data em que esta apareceu.</p>
+			<p>Quando o contrato prevê que o conteúdo digital ou o serviço digital é fornecido de forma contínua, a garantia legal é aplicável a esse conteúdo digital ou serviço digital ao longo de todo o período de fornecimento previsto. Durante esse prazo, o consumidor só tem de provar a existência da falta de conformidade e não a data em que esta apareceu.</p>
+			<p>A garantia legal de conformidade implica a obrigação de fornecer todas as atualizações necessárias à manutenção da conformidade do conteúdo digital ou do serviço digital.</p>
+			<p>A garantia legal de conformidade confere ao consumidor o direito à reposição em conformidade do conteúdo digital ou do serviço digital sem demora injustificada após o seu pedido, sem custos e sem inconveniente grave para o consumidor.</p>
+			<p>O consumidor pode obter uma redução do preço conservando o conteúdo digital ou o serviço digital, ou pôr termo ao contrato com reembolso integral contra a renúncia ao conteúdo digital ou ao serviço digital, se:</p>
+			<ol>
+				<li>O profissional se recusar a repor o conteúdo digital ou o serviço digital em conformidade;</li>
+				<li>A reposição em conformidade do conteúdo digital ou do serviço digital for injustificadamente atrasada;</li>
+				<li>A reposição em conformidade do conteúdo digital ou do serviço digital não puder ser feita sem custos impostos ao consumidor;</li>
+				<li>A reposição em conformidade do conteúdo digital ou do serviço digital causar um inconveniente grave ao consumidor;</li>
+				<li>A não conformidade do conteúdo digital ou do serviço digital persistir apesar da tentativa infrutífera do profissional de o repor em conformidade.</li>
+			</ol>
+			<p>O consumidor tem igualmente direito a uma redução do preço ou à resolução do contrato quando a falta de conformidade é tão grave que justifica que a redução do preço ou a resolução do contrato seja imediata. Nesse caso, o consumidor não é obrigado a pedir previamente a reposição em conformidade do conteúdo digital ou do serviço digital.</p>
+			<p>Nos casos em que a falta de conformidade é menor, o consumidor só tem direito à anulação do contrato se este não previr o pagamento de um preço.</p>
+			<p>Qualquer período de indisponibilidade do conteúdo digital ou do serviço digital com vista à sua reposição em conformidade suspende a garantia que ainda estava a decorrer até ao fornecimento do conteúdo digital ou do serviço digital de novo conforme.</p>
+			<p>Os direitos acima mencionados resultam da aplicação dos artigos L. 224-25-1 a L. 224-25-31 do Code de la consommation.</p>
+			<p>O profissional que, de má-fé, obste à aplicação da garantia legal de conformidade incorre numa multa civil no montante máximo de 300 000 euros, que pode ser elevado até 10% do volume de negócios médio anual (artigo L. 242-18-1 do Code de la consommation).</p>
+			<p>O consumidor beneficia ainda da garantia legal contra os vícios ocultos, nos termos dos artigos 1641 a 1649 do Code civil, durante um período de dois anos a contar da descoberta do defeito. Esta garantia confere direito a uma redução do preço se o conteúdo digital ou o serviço digital for conservado ou a um reembolso integral contra a renúncia ao conteúdo digital ou ao serviço digital.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Responsabilidade</h2>
+		<div>
+			Não podemos ser responsabilizados em caso de inexecução ou de má execução da encomenda devidas quer a facto do/a utilizador/a, quer a um caso de força maior não duradouro; no caso contrário, poderá ser iniciado um procedimento de reembolso.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Litígios</h2>
+		<div>
+			Em caso de litígio, o procedimento a seguir será o seguinte:
+		</div>
+		<ol>
+			<li>Contactar-nos para uma resolução amigável</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Na falta de resposta satisfatória, recorrer gratuitamente à mediação do consumo junto de:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Em caso de insucesso, contactar um/a
+					<a href="http://www.economie.gouv.fr/mediation-conso" rel="nofollow">mediador/a</a>
+				</li>
+			{% endif %}
+			<li>Em último recurso, recorrer ao tribunal competente</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Lei aplicável - Atribuição de competência</h2>
+		<div>
+			As presentes CGV estão sujeitas à lei francesa. Qualquer litígio relativo à interpretação e à execução destas condições será da competência exclusiva dos tribunais franceses e, mais particularmente, dos localizados no departamento francês da sede da empresa editora de
+			<strong>{{ legal_var('site-name') }}</strong>, sem prejuízo, para o consumidor, da faculdade de recorrer ao tribunal do seu domicílio (art. R.631-3 do Code de la consommation).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Disposições diversas</h2>
+		<div>
+			Se uma parte das CGV se revelar ilegal, inválida ou inaplicável, seja por que motivo for, as disposições em causa serão consideradas não escritas, sem pôr em causa a validade das outras disposições, que continuarão a aplicar-se, salvo se se tratar de uma cláusula essencial e determinante que tenha levado à compra em
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Qualquer reclamação deve ser-nos dirigida através das modalidades de contacto definidas no site.<br>
+			As CGV estão sujeitas ao direito francês.
+		</div>
+	</section>
+</div>

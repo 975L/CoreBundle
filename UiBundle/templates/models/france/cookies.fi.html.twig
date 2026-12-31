@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Tämä sivusto käyttää erilaisia evästeitä ja vastaavia tekniikoita. Ne jakautuvat useaan luokkaan, joista kutakin käsitellään yleisen tietosuoja-asetuksen (GDPR) kannalta eri tavalla:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Istuntoeväste</h2>
+		<div class="text text-justify">
+			Sivuston toiminnan (selaaminen, kirjautumisen säilyminen) kannalta ehdottoman välttämätön tekninen eväste tallennetaan automaattisesti. Sääntelyn mukaisesti tämä eväste ei edellytä suostumustasi.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.fi.html.twig', '@c975LUi/models/france/providers/analytics.fi.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Upotettu kolmannen osapuolen sisältö</h2>
+		<div class="text text-justify">
+			Joillekin sivuille voi olla upotettu kolmannen osapuolen sivustolla olevaa sisältöä (esimerkiksi YouTube-video). Tällainen sisältö tallentaa omia evästeitään ja edellyttää nimenomaista suostumustasi, joka pyydetään sivun alareunassa näkyvässä palkissa. Sisältöä ei ladata ennen kuin olet hyväksynyt sen.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Voit milloin tahansa muuttaa kolmannen osapuolen sisältöä koskevaa valintaasi tai poistaa kaikki evästeet käytöstä selaimesi asetuksista. Jos haluat lisätietoja, olet epävarma jostakin tai tarvitset tarkennusta, ota rohkeasti yhteyttä.
+	</div>
+	<div data-legal-id="learn-more">
+		Lisätietoa siitä, mitä laki Ranskassa sanoo: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

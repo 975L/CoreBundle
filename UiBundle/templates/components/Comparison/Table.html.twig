@@ -1,8 +1,8 @@
 {# Usage: <twig:c975LUi:Comparison:Table columns="..." rows="..." [eyebrow] [title] [firstColumn] [highlight] [id]/> #}
 {# Dynamic usage (Block system): see templates/blocks/ComparisonTable.html.twig #}
-{# A cell reading ✓ or ✗ (or yes / no, in the site's three languages) is drawn as a tick or a cross, any other words written as they are #}
-{% set yes = ['✓', '✔', 'yes', 'oui', 'sí', 'si'] %}
-{% set no = ['✗', '✘', '×', 'no', 'non'] %}
+{# A cell reading ✓ or ✗ (or yes / no, in the page's language, English, French or Spanish) is drawn as a tick or a cross, any other words written as they are #}
+{% set yes = ['✓', '✔', 'yes', 'oui', 'sí', 'si', 'label.yes'|trans({}, 'ui')|lower] %}
+{% set no = ['✗', '✘', '×', 'no', 'non', 'label.no'|trans({}, 'ui')|lower] %}
 {% set highlight = highlight|default(0) ?: 0 %}
 {% set tag = (eyebrow|default('') or title|default('')) ? 'section' : 'div' %}
 <{{ tag }} class="comparison-table-section"{% if id is defined and id %} id="{{ id }}"{% endif %}>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Tällä kielellä on jo samanniminen sähköpostimalli</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Tämäntyyppinen lohko tarvitsee kuvan.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Kaava ”%output%”: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Muotoa ei tueta tässä roolissa – käytä kuvaa, jonka muoto on %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Tiedostoja, joiden pääte on ”.%extension%”, ei voi lähettää täällä.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Tätä SVG-tiedostoa ei voi lukea: vie se uudelleen piirto-ohjelmastasi.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Tätä osoitetta ei hyväksytä: käytä http- tai https-linkkiä, muotoa mailto tai tel tai sivuston polkua.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Näyttämisen päättymispäivän on oltava alkamispäivän jälkeen.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Lähetystäsi ei voitu vahvistaa ihmisen tekemäksi, yritä uudelleen</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Tämä ruutu on valittava.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Tämän sähköpostiosoitteen verkkotunnus ei näytä ottavan vastaan postia</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Etupalkissa voi olla perusteluja enintään {{ limit }}.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Kahdella vaihtoehdolla ei voi olla samaa arvoa (%values%): kaavat eivät tietäisi, kumpaa lukea. Kirjoita esimerkiksi ”1.0” eikä ”1”.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Hero-osiossa voi olla kuvia enintään {{ limit }}.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Osoitetta ei löydy. Tarkista se tai määritä paikka GPS-koordinaateilla.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Anna osoite tai määritä paikka GPS-koordinaateilla.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Anna sekä leveys- että pituusaste.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Salasanassa on oltava vähintään 8 merkkiä, ja sen on sisällettävä pieni kirjain, iso kirjain, numero ja erikoismerkki</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Salasanan enimmäispituus merkkeinä on {{ limit }}</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Salasanat eivät täsmää</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

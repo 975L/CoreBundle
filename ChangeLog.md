@@ -1,5 +1,18 @@
 # ChangeLog
 
+## v1.130.0
+
+Seven more languages, Norwegian browsers recognised
+
+- Interface in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Legal models: shipped in the same ten languages (31/12/2026)
+- `LocaleListener`: a browser asking for `nb` or `nn` given `no` (31/12/2026)
+- Comparison table: yes and no recognised in the language of the page (31/12/2026)
+- User, report and review forms: seeded in the ten languages (31/12/2026)
+- Procedures: site graphics and error image quoted under their real names (31/12/2026)
+- French: formal address throughout, privacy policy and terms corrected (31/12/2026)
+- French: wording of the unsupported audio and video message corrected (31/12/2026)
+
 ## v1.129.15
 
 Translations read again by a running worker

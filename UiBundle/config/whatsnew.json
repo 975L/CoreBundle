@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-31",
+        "description": [
+            {
+                "en": "Comparison table: yes and no written in the language of the page are drawn as a tick and a cross, whatever that language is.",
+                "fr": "Tableau comparatif : oui et non écrits dans la langue de la page s'affichent en coche et en croix, quelle que soit cette langue.",
+                "es": "Tabla comparativa: sí y no escritos en el idioma de la página se muestran como una marca y una cruz, sea cual sea ese idioma."
+            }
+        ]
+    },
+    {
         "date": "2026-12-28",
         "description": [
             {
