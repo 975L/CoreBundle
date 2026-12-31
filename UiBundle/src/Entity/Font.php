@@ -29,6 +29,9 @@ class Font implements VichMediaNamableInterface, \Stringable
     // The font files a row may hold, whether uploaded one by one, in bulk or by an import
     public const array FILE_EXTENSIONS = ['ttf', 'woff', 'woff2'];
 
+    // Largest file one upload takes, on the screen as from an agent
+    public const string MAX_FILE_SIZE = '5M';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -40,7 +43,7 @@ class Font implements VichMediaNamableInterface, \Stringable
     private ?string $name = null;
 
     #[ORM\Column(options: ['default' => 400])]
-    #[Assert\Range(min: 1, max: 1000)]
+    #[Assert\Range(min: self::WEIGHT_VARIABLE, max: 1000)]
     private int $weight = 400;
 
     #[ORM\Column(length: 10, options: ['default' => 'normal'])]

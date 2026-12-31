@@ -187,7 +187,7 @@ class FontCrudController extends AbstractCrudController
                     'asset_helper' => true,
                     'constraints' => [
                         new File(
-                            maxSize: '5M',
+                            maxSize: Font::MAX_FILE_SIZE,
                             extensions: self::ALLOWED_EXTENSIONS,
                             extensionsMessage: $this->translator->trans('label.font_file_invalid_extension', [], 'ui'),
                         ),

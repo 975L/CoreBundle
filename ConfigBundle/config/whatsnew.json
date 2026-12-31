@@ -16,6 +16,11 @@
                 "en": "The site and its back office can now be offered in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish too, legal documents, forms and e-mails included. The spoken tutorials stay in English, French and Spanish.",
                 "fr": "Le site et son back-office peuvent désormais être proposés aussi en italien, allemand, portugais, néerlandais, suédois, norvégien et finnois, documents légaux, formulaires et e-mails compris. Les tutoriels parlés restent en français, anglais et espagnol.",
                 "es": "El sitio y su back office pueden ofrecerse ahora también en italiano, alemán, portugués, neerlandés, sueco, noruego y finés, incluidos los documentos legales, los formularios y los correos. Los tutoriales hablados siguen en español, francés e inglés."
+            },
+            {
+                "en": "The setting labelled Data Protection Officer is now called Data controller, as the privacy policy names it. What you entered is kept.",
+                "fr": "Le réglage Délégué à la protection des données s'appelle désormais Responsable du traitement, comme dans la politique de confidentialité. Votre saisie est conservée.",
+                "es": "El ajuste Delegado de Protección de Datos se llama ahora Responsable del tratamiento, como en la política de privacidad. Lo que introdujo se conserva."
             }
         ]
     },

@@ -24,6 +24,7 @@ use c975L\UiBundle\Service\LegalModelPlaceholders;
 use c975L\UiBundle\Service\LegalModelRenderer;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
@@ -149,7 +150,7 @@ class LegalModelToolsTest extends TestCase
             $repository,
             new BlockLocationRegistry(),
             new LegalModelCatalog(),
-            new LegalModelCustomizer(new LegalModelRenderer($twig, $placeholders, new LegalModelCatalog())),
+            new LegalModelCustomizer(new LegalModelRenderer($twig, $placeholders, new LegalModelCatalog(), new IdentityTranslator(), new SiteLocales(['fr', 'en'], 'fr'))),
             $placeholders,
             $cache ?? $this->createStub(BlockCacheInvalidator::class),
             $this->createStub(EntityManagerInterface::class),

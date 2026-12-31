@@ -1,5 +1,17 @@
 # ChangeLog
 
+## v1.131.2
+
+Legal pages: French version named as the reference
+
+- Legal models shown in a translation: notice saying that the French version prevails, on a site offering French (31/12/2026)
+- Legal models, French version: outdated or wrong articles of law corrected in the copyright page, the terms and the privacy policy (31/12/2026)
+- Legal models, eleven translations: same corrections, and wordings that said the opposite or named another party put right (31/12/2026)
+- Legal models, privacy policy and terms: revision date moved to the day of these corrections (31/12/2026)
+- Setting `site-dpo`: labelled "Data controller" as in the privacy policy, its slug and value unchanged (31/12/2026)
+- MCP: `ui_font_list`, `ui_font_add`, `ui_font_edit` and `ui_font_delete`, a font file sent in base64 under the editor's role (31/12/2026)
+- Fonts: variable font saved from its own screen, its weight 0 no longer refused (31/12/2026)
+
 ## v1.131.1
 
 Passkey offered again after a failed try

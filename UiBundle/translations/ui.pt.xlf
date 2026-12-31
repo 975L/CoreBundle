@@ -5370,6 +5370,10 @@
                 <source>text.gdpr_information</source>
                 <target><![CDATA[Os dados que introduz aqui servem apenas para tratar o seu pedido. Os seus direitos e o prazo de conservação estão detalhados na <a href="%privacyUrl%" target="_blank">Política de privacidade</a>.]]></target>
             </trans-unit>
+            <trans-unit id="05NtHEF">
+                <source>text.legal_translation_notice</source>
+                <target>Este texto é uma tradução. Em caso de divergência, prevalece a versão francesa.</target>
+            </trans-unit>
             <trans-unit id="vcT08Ej">
                 <source>text.logged_in_as</source>
                 <target>Tem sessão iniciada como %user%,</target>

@@ -5370,6 +5370,10 @@
                 <source>text.gdpr_information</source>
                 <target><![CDATA[Tähän antamiasi tietoja käytetään vain pyyntösi käsittelyyn. Oikeutesi ja tietojen säilytysaika on kuvattu tarkemmin tässä asiakirjassa: <a href="%privacyUrl%" target="_blank">Tietosuojaseloste</a>.]]></target>
             </trans-unit>
+            <trans-unit id="05NtHEF">
+                <source>text.legal_translation_notice</source>
+                <target>Tämä teksti on käännös. Jos versiot poikkeavat toisistaan, ranskankielinen versio on ratkaiseva.</target>
+            </trans-unit>
             <trans-unit id="vcT08Ej">
                 <source>text.logged_in_as</source>
                 <target>Olet kirjautunut käyttäjänä %user%,</target>

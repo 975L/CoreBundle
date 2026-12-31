@@ -14,6 +14,7 @@ use c975L\UiBundle\Form\MediaUploadType;
 use c975L\UiBundle\Registry\BlockRegistry;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\File as FileConstraint;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -36,6 +37,14 @@ class BlockFileReceiver
         if (!$this->blockRegistry->hasMediaTypes($kind)) {
             throw new ToolCallException(sprintf('A "%s" block holds no file.', $kind));
         }
+
+        return $this->decode($content, $filename, [new FileConstraint(maxSize: self::MAX_SIZE), ...MediaUploadType::fileConstraints(implode(',', $mimeTypes ?? $this->blockRegistry->getMediaTypes($kind)))]);
+    }
+
+    // The file decoded and checked against the constraints given, for what is no block, a font say, refused with every message otherwise
+    /** @param list<Constraint> $constraints */
+    public function decode(string $content, string $filename, array $constraints): UploadedFile
+    {
         $bytes = base64_decode($content, true);
         if (false === $bytes || '' === $bytes) {
             throw new ToolCallException('The file is no valid base64.');
@@ -43,7 +52,6 @@ class BlockFileReceiver
         $path = (string) tempnam(sys_get_temp_dir(), 'ui-block-file-');
         file_put_contents($path, $bytes);
         $file = new UploadedFile($path, basename($filename), null, null, true);
-        $constraints = [new FileConstraint(maxSize: self::MAX_SIZE), ...MediaUploadType::fileConstraints(implode(',', $mimeTypes ?? $this->blockRegistry->getMediaTypes($kind)))];
         $messages = [];
         foreach ($this->validator->validate($file, $constraints) as $violation) {
             $messages[] = (string) $violation->getMessage();

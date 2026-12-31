@@ -11,10 +11,12 @@
 namespace c975L\UiBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Service\LegalModelCatalog;
 use c975L\UiBundle\Service\LegalModelPlaceholders;
 use c975L\UiBundle\Service\LegalModelRenderer;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
@@ -61,6 +63,29 @@ class LegalModelRendererTest extends TestCase
     public function testUnknownLocaleFallsBackOnTheAuthoringLocale(): void
     {
         $this->assertStringContainsString('<h2>One</h2>', $this->renderer()->render(self::MODEL, null, [], 'ja'));
+    }
+
+    // A translated model opens on the notice naming the French version as the reference, customized or not
+    public function testTranslatedModelNamesTheFrenchVersionAsTheReference(): void
+    {
+        $notice = '<div class="legal"><p class="text text-center"><em>text.legal_translation_notice</em></p>';
+
+        $this->assertStringContainsString($notice, $this->renderer()->render(self::MODEL, null, [], 'en'));
+        $this->assertStringContainsString($notice, $this->renderer()->render(self::MODEL, null, ['hidden' => ['one']], 'en'));
+    }
+
+    // Nothing to defer to: the French model itself, served as such or as a fallback, and a site offering no French
+    public function testNoNoticeWithoutAnotherFrenchVersion(): void
+    {
+        $this->assertStringNotContainsString('text.legal_translation_notice', $this->renderer()->render(self::MODEL, null, [], 'fr'));
+        $this->assertStringNotContainsString('text.legal_translation_notice', $this->renderer()->render(self::MODEL, null, [], 'ja'));
+        $this->assertStringNotContainsString('text.legal_translation_notice', $this->renderer(['en'], 'en')->render(self::MODEL, null, [], 'en'));
+    }
+
+    // The back office lists the units: the notice is not one an editor can hide or rewrite
+    public function testNoticeIsNoUnitOfTheModel(): void
+    {
+        $this->assertSame($this->renderer()->units(self::MODEL, 'fr'), $this->renderer()->units(self::MODEL, 'en'));
     }
 
     public function testHiddenSectionDisappearsAndTheRestSurvives(): void
@@ -274,7 +299,10 @@ class LegalModelRendererTest extends TestCase
         $this->assertNotSame(LegalModelRenderer::hash('<p>a</p>'), LegalModelRenderer::hash('<p>b</p>'));
     }
 
-    private function renderer(): LegalModelRenderer
+    /**
+     * @param list<string> $locales
+     */
+    private function renderer(array $locales = ['fr', 'en'], string $defaultLocale = 'fr'): LegalModelRenderer
     {
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturnCallback(
@@ -283,8 +311,9 @@ class LegalModelRendererTest extends TestCase
 
         $twig = new Environment(new ArrayLoader([
             '@c975LUi/models/' . self::MODEL . '.fr.html.twig' => self::TEMPLATE,
+            '@c975LUi/models/' . self::MODEL . '.en.html.twig' => self::TEMPLATE,
         ]));
 
-        return new LegalModelRenderer($twig, new LegalModelPlaceholders($config), new LegalModelCatalog());
+        return new LegalModelRenderer($twig, new LegalModelPlaceholders($config), new LegalModelCatalog(), new IdentityTranslator(), new SiteLocales($locales, $defaultLocale));
     }
 }

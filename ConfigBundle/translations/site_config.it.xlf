@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="knIwtDt">
                 <source>description.site_dpo</source>
-                <target>Nome completo del DPO, richiesto per l'informativa sulla privacy</target>
+                <target>Nome completo del titolare del trattamento, richiesto per l'informativa sulla privacy</target>
             </trans-unit>
             <trans-unit id="CnwQ.g0">
                 <source>description.site_first_online_date</source>
@@ -576,7 +576,7 @@
             </trans-unit>
             <trans-unit id="neSsMO1">
                 <source>label.site_dpo</source>
-                <target>Responsabile della protezione dei dati (DPO)</target>
+                <target>Titolare del trattamento</target>
             </trans-unit>
             <trans-unit id="svwpoO7">
                 <source>label.site_first_online_date</source>

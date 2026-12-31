@@ -10,6 +10,8 @@
 
 namespace c975L\UiBundle\Service;
 
+use c975L\ConfigBundle\Service\SiteLocales;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 // Renders the bundle model then applies the sparse delta by "data-legal-id", skipping the DOM pass without one
@@ -19,6 +21,8 @@ class LegalModelRenderer
         private readonly Environment $twig,
         private readonly LegalModelPlaceholders $placeholders,
         private readonly LegalModelCatalog $catalog,
+        private readonly TranslatorInterface $translator,
+        private readonly SiteLocales $siteLocales,
     ) {
     }
 
@@ -26,6 +30,7 @@ class LegalModelRenderer
     public function render(string $model, ?string $latestUpdate, array $customization, string $locale): string
     {
         $html = $this->placeholders->inLocale($locale, fn (): string => $this->renderModel($model, $latestUpdate, $locale));
+        $html = $this->withTranslationNotice($html, $model, $locale);
 
         $customization = $this->forLocale($customization, $locale);
         if ('' !== $html && $this->isCustomized($customization)) {
@@ -33,6 +38,24 @@ class LegalModelRenderer
         }
 
         return $this->placeholders->substitute($html, $locale);
+    }
+
+    // Names the French version as the reference on a translated model; untagged, so neither a unit nor part of any hash
+    private function withTranslationNotice(string $html, string $model, string $locale): string
+    {
+        $isTranslated = LegalModelCatalog::FALLBACK_LOCALE !== $locale && $this->hasTemplate($model, $locale);
+        if (!$isTranslated || !\in_array(LegalModelCatalog::FALLBACK_LOCALE, $this->siteLocales->all(), true)) {
+            return $html;
+        }
+
+        $notice = htmlspecialchars($this->translator->trans('text.legal_translation_notice', [], 'ui', $locale), \ENT_NOQUOTES);
+
+        return (string) preg_replace_callback(
+            '/<div class="legal\b[^>]*>/',
+            static fn (array $match): string => $match[0] . '<p class="text text-center"><em>' . $notice . '</em></p>',
+            $html,
+            1,
+        );
     }
 
     // Delta per locale: hiding and order apply to all languages, wording only to its own
@@ -154,11 +177,13 @@ class LegalModelRenderer
     // A locale with no template of its own falls back on the one the models are authored in, rather than throwing: a site adding a language shows its legal pages in French until someone translates them
     private function templatePath(string $model, string $locale): string
     {
-        $path = sprintf('@c975LUi/models/%s.%s.html.twig', $model, $locale);
+        return sprintf('@c975LUi/models/%s.%s.html.twig', $model, $this->hasTemplate($model, $locale) ? $locale : LegalModelCatalog::FALLBACK_LOCALE);
+    }
 
-        return $this->twig->getLoader()->exists($path)
-            ? $path
-            : sprintf('@c975LUi/models/%s.%s.html.twig', $model, LegalModelCatalog::FALLBACK_LOCALE);
+    // Tells whether the bundle ships this model in this very language
+    private function hasTemplate(string $model, string $locale): bool
+    {
+        return $this->twig->getLoader()->exists(sprintf('@c975LUi/models/%s.%s.html.twig', $model, $locale));
     }
 
     private function parse(string $html): ?\Dom\Element

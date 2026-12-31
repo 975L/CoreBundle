@@ -315,7 +315,8 @@ medias still lacking one, read through `Repository\MediaRepository::findForAgent
 and `ui_media_edit`, which writes only the alt text and caption given, each checked by the entity's own
 constraints first, and refuses a site graphic as the library does. Uploading, replacing and deleting
 a file of the library stay a human's; a block's own files go through the `ui_block_file` tools of
-`Mcp\BlockTools`, held to `MediaUploadType::fileConstraints()` and 10 MB. The uploader's account is never part of the output: **a field added to what these
+`Mcp\BlockTools`, held to `MediaUploadType::fileConstraints()` and 10 MB, and
+the fonts through `Mcp\FontTools` (both decode through `Mcp\BlockFileReceiver`). The uploader's account is never part of the output: **a field added to what these
 tools return is read for personal data first.**
 
 ## Showing the progress of an upload

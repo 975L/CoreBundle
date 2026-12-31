@@ -293,7 +293,7 @@ the layer does. Anything that is not a string — a boolean, a number, a decoded
 | --- | --- |
 | `system` | Access control, maintenance mode |
 | `general` | Site identity (name, author, url, timezone) |
-| `legal` | Terms of use, cookies, legal notice, DPO |
+| `legal` | Terms of use, cookies, legal notice, data controller |
 | `credits` | Hosted-by / made-by links and logos |
 | `analytics` | Matomo and other tracking |
 | `backup` | Database backup settings |

@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="knIwtDt">
                 <source>description.site_dpo</source>
-                <target>Vollständiger Name des Datenschutzbeauftragten, für die Datenschutzerklärung erforderlich</target>
+                <target>Vollständiger Name des Verantwortlichen, für die Datenschutzerklärung erforderlich</target>
             </trans-unit>
             <trans-unit id="CnwQ.g0">
                 <source>description.site_first_online_date</source>
@@ -576,7 +576,7 @@
             </trans-unit>
             <trans-unit id="neSsMO1">
                 <source>label.site_dpo</source>
-                <target>Datenschutzbeauftragter (DSB)</target>
+                <target>Verantwortlicher</target>
             </trans-unit>
             <trans-unit id="svwpoO7">
                 <source>label.site_first_online_date</source>

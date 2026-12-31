@@ -1760,6 +1760,8 @@ An admin uploads their own font files straight from the dashboard (`Controller\M
 
 The Font list's "Bulk import" toolbar action (`Controller\Management\FontBulkImportController`) uploads several font files at once instead of one row at a time: each file's name/weight/style is guessed from its filename (`Service\FontFilenameParser`, following the `FamilyName-WeightStyle.ext` convention used by Google Fonts and most foundries, eg. `OpenSans-Bold.ttf`), then goes through the same `Font`/`FontCssListener` pipeline as a single upload. A wrong guess is fixed afterward on that row's own edit screen.
 
+An agent does the same through the `ui_font_*` tools of the MCP endpoint, and `config_entry_edit` (administrator) writes the family in `theme-font-family-title`, `-body` or `-accent`. The compiled `@font-face` rules carry no `unicode-range`: a language whose letters a file lacks (Polish `ł`, `ę`...) takes a file holding every letter, put in place of the current one, not a second file beside it.
+
 `Service\FontService` is this bundle's own `FontProviderInterface` implementation, so every uploaded family shows up in the `FontChoiceType` select above — which is what the `theme-font-family-*` configs of `c975l/site-bundle` are rendered with. Selected fonts can be exported the same way as any other content: an "Export selection" batch action, `site-role-admin`-gated, producing a zip re-importable via ConfigBundle's **Import content** screen (`Management\FontImportProvider`). `Management\FontExportProvider` also plugs Fonts into ConfigBundle's **Export sync (everything)** dashboard shortcut.
 
 `Twig\FontPreloadExtension` exposes **`font_preloads()`**: the admin-uploaded font files the current theme actually uses (2 at most, `path` + MIME `type` each), to emit as `<link rel="preload">` in the `<head>` — the `@font-face` rules live inside the compiled stylesheet, so without it the browser only discovers the files after downloading *and* parsing it. Cached, refreshed on any font or theme-font change.
@@ -2076,7 +2078,10 @@ The blocks are emptied first, so the tile does what it is named after even if a 
 
 ## Legal models
 
-Pre-built legal templates are available for **France**, in French (`fr`), English (`en`) and Spanish (`es`).
+Pre-built legal templates are available for **France**, in French (`fr`), the language they are written in, and
+translated into Danish, Dutch, English, Finnish, German, Italian, Norwegian, Polish, Portuguese, Spanish and Swedish.
+A translated model opens on a notice saying that the French version prevails, on a site offering French (page, PDF and
+e-mail attachments alike).
 They live here rather than in SiteBundle so a site running Ui with a satellite bundle (shop, book…) and no page
 management at all still has its terms of sales and its privacy policy.
 Templates live under `templates/models/{country}/{model}.{locale}.html.twig` — the country is a directory,
@@ -2147,7 +2152,8 @@ Its third and fourth arguments are the customization delta and the locale, both 
 the bundle's own text in the request's locale. There is no customization screen behind that call - a delta
 handed to it is the caller's own.
 
-The plain `{% include %}` works too, for a page wanting the template and nothing else:
+The plain `{% include %}` works too, for a page wanting the template and nothing else, without the notice a
+translated model opens on:
 
 ```twig
 {% extends 'layout.html.twig' %}
@@ -3825,6 +3831,9 @@ The blocks of every owner a bundle declares — a page, a menu, a shared run, a 
 | `ui_ai_answer_delete` | Admin: a kept answer deleted, the next visitor asking it having it written again |
 | `ui_field_templates`, `ui_field_template_save` | Admin: the form field templates, added or changed in what is given (`Mcp\FieldTemplateTools`) |
 | `ui_field_template_delete` | Admin: a field template deleted, one the site seeded refused |
+| `ui_font_list` | Editor: the uploaded fonts, name, weight (0 for a variable font), style, url and size (`Mcp\FontTools`) |
+| `ui_font_add` | Editor: a font `file` in base64 (TTF/WOFF/WOFF2, 5 MB max), its name, weight and style read off `filename` unless given |
+| `ui_font_edit`, `ui_font_delete` | Editor: a font's name, weight, style or file changed, only those given; a font deleted with its file |
 | `ui_legal_models` | The `legal_model` blocks, each with its location, model and how many sections are hidden, rewritten, added or drifted (`Mcp\LegalModelTools`) |
 | `ui_legal_model_get` | A legal document in one `locale`, section by section as its screen lists them, its sections of the site's own and the `%markers%` a text may use |
 | `ui_legal_model_customize` | Sections hidden, shown, rewritten or restored, sections of the site's own added, rewritten, placed `first` or removed, through `LegalModelCustomizer` as the screen stores them |

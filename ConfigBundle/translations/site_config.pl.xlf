@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="knIwtDt">
                 <source>description.site_dpo</source>
-                <target>Imię i nazwisko inspektora ochrony danych, wymagane w polityce prywatności</target>
+                <target>Pełna nazwa administratora danych, wymagana w polityce prywatności</target>
             </trans-unit>
             <trans-unit id="CnwQ.g0">
                 <source>description.site_first_online_date</source>
@@ -576,7 +576,7 @@
             </trans-unit>
             <trans-unit id="neSsMO1">
                 <source>label.site_dpo</source>
-                <target>Inspektor ochrony danych (IOD)</target>
+                <target>Administrator danych</target>
             </trans-unit>
             <trans-unit id="svwpoO7">
                 <source>label.site_first_online_date</source>

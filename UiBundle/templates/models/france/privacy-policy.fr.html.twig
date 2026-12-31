@@ -1,4 +1,4 @@
-{% set updateDate = '2026-12-25' %}
+{% set updateDate = '2026-12-31' %}
 
 <div class="legal">
 	<p class="text text-center">
@@ -26,7 +26,7 @@
 	<section data-legal-id="email-addresses">
 		<h2>Adresses email</h2>
 		<div>
-			Nous ne diffusons pas les adresses emails que vous prenez le soin de nous laisser. Elles sont uniquement utilisées pour communiquer avec vous{% if config('site-has-accounts') %} et constituent l'identifiant de connexion au site web{% endif %}.
+			Nous ne diffusons pas les adresses e-mail que vous prenez le soin de nous laisser. Elles sont uniquement utilisées pour communiquer avec vous{% if config('site-has-accounts') %} et constituent l'identifiant de connexion au site web{% endif %}.
 		</div>
 	</section>
 
@@ -47,10 +47,10 @@
 		<div>
 			Votre compte sur
 			<strong>{{ legal_var('site-name') }}</strong>
-			contiendra au minimum une adresse email valide et un mot de passe personnel. Les informations de votre compte sont protégées par les lois de protection des données applicables dans le pays qui nous héberge.<br>
+			contiendra au minimum une adresse e-mail valide et un mot de passe personnel. Les informations de votre compte sont protégées par le règlement général sur la protection des données (RGPD) et la loi française « Informatique et Libertés ».<br>
 			Les informations enregistrées sont réservées à l'usage de
 			<strong>{{ legal_var('site-name') }}</strong>
-			et NE sont PAS communiquées à des tiers.
+			et ne sont communiquées à aucun tiers, hormis les prestataires éventuellement cités dans « Services tiers ».
 		</div>
 	</section>
 
@@ -116,7 +116,7 @@
 			disposent des droits suivants :
 		</div>
 		<ul class="text text-justify">
-			<li>droit d'accès, de rectification, de mise à jour, de complétude, de verrouillage ou de suppression de vos données;</li>
+			<li>droit d'accès, de rectification, de mise à jour, de complétude ou de suppression de vos données ;</li>
 			<li>droit de retirer à tout moment un consentement ;</li>
 			<li>droit à la limitation du traitement de vos données ;</li>
 			<li>droit d'opposition au traitement de vos données personnelles ;</li>
@@ -126,7 +126,7 @@
 		<div>
 			Si vous souhaitez savoir comment
 			<strong>{{ legal_var('site-name') }}</strong>
-			utilise vos données personnelles, demander à les rectifier ou s'opposer à un traitement vous pouvez nous contacter via le formulaire de contact ou via les moyens indiqués dans les Mentions légales.
+			utilise vos données personnelles, demander leur rectification ou vous opposer à un traitement, vous pouvez nous contacter via le formulaire de contact ou via les moyens indiqués dans les Mentions légales.
 		</div>
 	</section>
 
@@ -147,7 +147,7 @@
 		<div>
 			Les informations mises en ligne sur
 			<strong>{{ legal_var('site-name') }}</strong>
-			sont accessibles au public. Nos serveurs se trouvent dans l'espace européen, où vos informations personnelles sont stockées et traitées ; seuls les prestataires éventuellement cités dans « Services tiers » peuvent en recevoir une partie, dans les conditions qui y sont décrites.
+			sont accessibles au public. Nos serveurs se trouvent dans l'Union européenne ou dans un pays dont la Commission européenne reconnaît le niveau de protection des données, comme la Suisse, où vos informations personnelles sont stockées et traitées ; seuls les prestataires éventuellement cités dans « Services tiers » peuvent en recevoir une partie, dans les conditions qui y sont décrites.
 		</div>
 		<div>
 			Nous collectons et stockons les données personnelles suivantes :
@@ -223,7 +223,7 @@
 			Les données supprimées disparaissent aussitôt du site. Elles peuvent subsister environ 60 jours dans ses sauvegardes, non accessibles au public et utilisées uniquement pour le rétablir en cas d'incident. Elles sont ensuite définitivement supprimées.
 		</div>
 
-		<h3 data-legal-id="regulations.dpo">Data Protection Officer (DPO)</h3>
+		<h3 data-legal-id="regulations.dpo">Responsable du traitement</h3>
 		<div>
 			Le responsable du traitement et de la protection des données est
 			<strong>{{ legal_var('site-dpo') }}</strong>. Vous pouvez le contacter via le formulaire de contact ou via les moyens indiqués dans les Mentions légales.

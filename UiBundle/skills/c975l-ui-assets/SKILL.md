@@ -231,7 +231,11 @@ Stay out of a theme file: colors and fonts, the per-variant section tokens mixed
 `--section-bg-*` instead), and the tokens JavaScript writes at runtime.
 
 Fonts are uploaded in the back office; `FontProviderInterface` feeds the `font` config kind's select,
-and `font_preloads()` returns the files the current theme really uses.
+and `font_preloads()` returns the files the current theme really uses. An agent uploads them too:
+`Mcp\FontTools` gives an editor `ui_font_list`, `ui_font_add`, `ui_font_edit` and `ui_font_delete`, the file
+in base64, and `config_entry_edit` writes the family of a `theme-font-family-*` entry. The `@font-face`
+rules carry no `unicode-range`: a language whose letters are missing takes a complete file in place of
+the current one, never a second file of the same weight.
 
 **The family, the weight and the style are read off the uploaded file's own name** by
 `Service\FontFilenameParser`, so the face a theme references is whatever the filename declares — not a

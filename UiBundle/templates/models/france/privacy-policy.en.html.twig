@@ -1,4 +1,4 @@
-{% set updateDate = '2026-12-25' %}
+{% set updateDate = '2026-12-31' %}
 
 <div class="legal">
 	<p class="text text-center">
@@ -6,7 +6,7 @@
 	</p>
 
 	<p class="text text-center" data-legal-id="preamble">
-		The Privacy Rules are an integral part of the Terms and Conditions of Use (ToU) of
+		The Privacy Rules are an integral part of the Terms of use (TOU) of
 		<strong>{{ legal_var('site-name') }}</strong>.
 	</p>
 
@@ -47,10 +47,10 @@
 		<div>
 			Your account on
 			<strong>{{ legal_var('site-name') }}</strong>
-			will contain at least a valid email address and a personal password. Your account information is protected by data protection laws applicable in the country that hosts us.<br>
+			will contain at least a valid email address and a personal password. Your account information is protected by the General Data Protection Regulation (GDPR) and the French Data Protection Act ("Informatique et Libertés").<br>
 			The recorded information is reserved for the use of
 			<strong>{{ legal_var('site-name') }}</strong>
-			and is NOT communicated to third parties.
+			and is not communicated to any third party, other than the providers that may be listed under "Third-party services".
 		</div>
 	</section>
 
@@ -116,7 +116,7 @@
 			have the following rights:
 		</div>
 		<ul class="text text-justify">
-			<li>right of access, rectification, updating, completeness, locking or deletion of your data;</li>
+			<li>right of access, rectification, updating, completion or deletion of your data;</li>
 			<li>right to withdraw consent at any time;</li>
 			<li>right to restrict the processing of your data;</li>
 			<li>right to object to the processing of your personal data;</li>
@@ -140,21 +140,21 @@
 
 		<h3 data-legal-id="regulations.modification">Modification of Regulations</h3>
 		<div>
-			We reserve the right to modify, in whole or in part, and at any time, these regulations. You are invited to consult them regularly to learn about the changes made. It applies at the time of its publication.
+			We reserve the right to modify, in whole or in part, and at any time, these regulations. You are invited to consult them regularly to learn about the changes made. They apply from the time of their publication.
 		</div>
 
 		<h3 data-legal-id="regulations.data-collection">Data Collection</h3>
 		<div>
 			The information posted on
 			<strong>{{ legal_var('site-name') }}</strong>
-			is publicly accessible. Our servers are located in the European area, where your personal information is stored and processed; only the providers that may be listed under "Third-party services" can receive part of it, under the conditions described there.
+			is publicly accessible. Our servers are located in the European Union or in a country whose level of data protection is recognized by the European Commission, such as Switzerland, where your personal information is stored and processed; only the providers that may be listed under "Third-party services" can receive part of it, under the conditions described there.
 		</div>
 		<div>
 			We collect and store the following personal data:
 		</div>
 		<ul class="text text-justify">
 			<li>email address</li>
-			<li>login data, statistics relating to page views, traffic to and from
+			<li>connection data, statistics relating to page views, traffic to and from
 				<strong>{{ legal_var('site-name') }}</strong>
 			</li>
 			<li>other information, including the user's IP address and standard server log information</li>
@@ -205,7 +205,7 @@
 
 		<h3 data-legal-id="regulations.data-security">Data Security</h3>
 		<div>
-			We use a large number of technically and organizationally recognized tools to ensure the protection of your personal data against unauthorized access or disclosure. However, as you probably know, there is no perfect protection. We therefore offer no guarantee in this regard.
+			We use a large number of generally recognized technical and organizational tools to ensure the protection of your personal data against unauthorized access or disclosure. However, as you probably know, there is no perfect protection. We therefore offer no guarantee in this regard.
 		</div>
 		{# Public pages only: this block is cached whoever renders it first #}
 		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
@@ -224,9 +224,9 @@
 			Deleted data leaves the site at once. It may remain for about 60 days in the site's backups, which are not publicly accessible and only serve to restore it after an incident. It is then permanently deleted.
 		</div>
 
-		<h3 data-legal-id="regulations.dpo">Data Protection Officer (DPO)</h3>
+		<h3 data-legal-id="regulations.dpo">Data controller</h3>
 		<div>
-			The controller and data protection officer is
+			The controller, who is also responsible for data protection, is
 			<strong>{{ legal_var('site-dpo') }}</strong>. You can contact them via the contact form or via the means indicated in the Legal Notice.
 		</div>
 	</section>

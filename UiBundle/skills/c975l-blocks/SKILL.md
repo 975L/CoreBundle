@@ -498,6 +498,8 @@ Its reporting address is `legal_var('site-security-email')`, the one `security.t
 The customization is a delta stored in the block's `customization`: hiding and reordering apply in every
 language, wording does not — a rewrite lives under `overrides.{locale}.{id}`, an added section keeps one
 `title`/`content` per locale and falls back to the French one where a language has none.
+`LegalModelRenderer` opens every translated model on a notice saying the French version prevails, on a site
+offering French: do not write one into a template or an added section.
 A negative `positions` entry puts a top-level added section ahead of the model's, and the screen keeps it
 when saved. An agent customizes through `LegalModelTools` (`ui_legal_models`, `ui_legal_model_get`,
 `ui_legal_model_customize`), never by writing `customization` into the block's data by hand.

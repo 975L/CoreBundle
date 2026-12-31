@@ -11,11 +11,13 @@
 namespace c975L\UiBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Service\LegalModelCatalog;
 use c975L\UiBundle\Service\LegalModelPlaceholders;
 use c975L\UiBundle\Service\LegalModelRenderer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Extra\Intl\IntlExtension;
 use Twig\Loader\FilesystemLoader;
@@ -285,9 +287,24 @@ class LegalModelTemplatesTest extends TestCase
         }
     }
 
+    // Whatever the markup of a model, its translations open on the notice, ahead of a section the site placed first
+    public function testEveryTranslationOpensOnTheNotice(): void
+    {
+        $customization = ['positions' => ['extra-1' => -1], 'extra' => [['id' => 'extra-1', 'parent' => '', 'title' => ['fr' => 'Added'], 'content' => ['fr' => '<div>Added</div>']]]];
+
+        foreach ((new LegalModelCatalog())->all() as $model) {
+            foreach (self::LOCALES as $locale) {
+                $html = $this->renderer()->render($model, null, $customization, $locale);
+
+                $this->assertSame('fr' === $locale ? 0 : 1, substr_count($html, 'text.legal_translation_notice'), $model . ' ' . $locale);
+                $this->assertGreaterThan((int) strpos($html, 'text.legal_translation_notice'), strpos($html, 'Added'), $model . ' ' . $locale);
+            }
+        }
+    }
+
     private function renderer(): LegalModelRenderer
     {
-        return new LegalModelRenderer($this->twig(), $this->placeholders(), new LegalModelCatalog());
+        return new LegalModelRenderer($this->twig(), $this->placeholders(), new LegalModelCatalog(), new IdentityTranslator(), new SiteLocales(['fr', 'en'], 'fr'));
     }
 
     // The models' own Twig environment, with the handful of things they call that come from the app stubbed down to what the markup needs

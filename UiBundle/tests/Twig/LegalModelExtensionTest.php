@@ -11,6 +11,7 @@
 namespace c975L\UiBundle\Tests\Twig;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Service\LegalDocument;
 use c975L\UiBundle\Service\LegalModelCatalog;
@@ -22,6 +23,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Extension\AttributeExtension;
 use Twig\Loader\ArrayLoader;
@@ -51,7 +53,7 @@ class LegalModelExtensionTest extends TestCase
         }
 
         return new LegalModelExtension(
-            new LegalModelRenderer($twig, $placeholders, new LegalModelCatalog()),
+            new LegalModelRenderer($twig, $placeholders, new LegalModelCatalog(), new IdentityTranslator(), new SiteLocales(['fr', 'en'], 'fr')),
             $this->createStub(LegalDocument::class),
             $placeholders,
             $requestStack,

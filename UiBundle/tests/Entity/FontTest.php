@@ -13,6 +13,7 @@ namespace c975L\UiBundle\Tests\Entity;
 use c975L\UiBundle\Entity\Font;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Validator\Validation;
 
 class FontTest extends TestCase
 {
@@ -38,6 +39,15 @@ class FontTest extends TestCase
     {
         $this->assertTrue(new Font()->setWeight(Font::WEIGHT_VARIABLE)->isVariable());
         $this->assertFalse(new Font()->setWeight(400)->isVariable());
+    }
+
+    // A variable font passes the constraints the back-office form runs, an impossible weight does not
+    public function testVariableWeightIsValid(): void
+    {
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+
+        $this->assertCount(0, $validator->validate(new Font()->setWeight(Font::WEIGHT_VARIABLE)));
+        $this->assertCount(1, $validator->validate(new Font()->setWeight(1001)));
     }
 
     public function testSetWeightDefaultsToRegularWhenGivenNull(): void

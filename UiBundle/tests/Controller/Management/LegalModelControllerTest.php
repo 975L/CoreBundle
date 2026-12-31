@@ -11,6 +11,7 @@
 namespace c975L\UiBundle\Tests\Controller\Management;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Contract\BlockLocationProviderInterface;
 use c975L\UiBundle\Controller\Management\LegalModelController;
 use c975L\UiBundle\Entity\Block;
@@ -30,6 +31,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
@@ -55,7 +57,7 @@ class LegalModelControllerTest extends TestCase
             '@c975LUi/models/' . self::MODEL . '.fr.html.twig' => self::TEMPLATE,
         ]));
 
-        return new LegalModelCustomizer(new LegalModelRenderer($twig, new LegalModelPlaceholders($config), new LegalModelCatalog()));
+        return new LegalModelCustomizer(new LegalModelRenderer($twig, new LegalModelPlaceholders($config), new LegalModelCatalog(), new IdentityTranslator(), new SiteLocales(['fr', 'en'], 'fr')));
     }
 
     private function createBlock(array $data, string $kind = 'legal_model', int $id = 1): Block

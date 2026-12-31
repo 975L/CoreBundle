@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="knIwtDt">
                 <source>description.site_dpo</source>
-                <target>Nome completo do encarregado da proteção de dados, necessário para a política de privacidade</target>
+                <target>Nome completo do responsável pelo tratamento, necessário para a política de privacidade</target>
             </trans-unit>
             <trans-unit id="CnwQ.g0">
                 <source>description.site_first_online_date</source>
@@ -576,7 +576,7 @@
             </trans-unit>
             <trans-unit id="neSsMO1">
                 <source>label.site_dpo</source>
-                <target>Encarregado da proteção de dados (DPO)</target>
+                <target>Responsável pelo tratamento</target>
             </trans-unit>
             <trans-unit id="svwpoO7">
                 <source>label.site_first_online_date</source>

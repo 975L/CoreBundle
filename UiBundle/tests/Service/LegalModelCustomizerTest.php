@@ -11,11 +11,13 @@
 namespace c975L\UiBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Service\LegalModelCatalog;
 use c975L\UiBundle\Service\LegalModelCustomizer;
 use c975L\UiBundle\Service\LegalModelPlaceholders;
 use c975L\UiBundle\Service\LegalModelRenderer;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
@@ -367,7 +369,7 @@ class LegalModelCustomizerTest extends TestCase
         ]));
 
         return new LegalModelCustomizer(
-            new LegalModelRenderer($twig, new LegalModelPlaceholders($config), new LegalModelCatalog())
+            new LegalModelRenderer($twig, new LegalModelPlaceholders($config), new LegalModelCatalog(), new IdentityTranslator(), new SiteLocales(['fr', 'en'], 'fr'))
         );
     }
 }

@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="knIwtDt">
                 <source>description.site_dpo</source>
-                <target>DPO's full name, required for the privacy policy</target>
+                <target>Data controller's full name, required for the privacy policy</target>
             </trans-unit>
             <trans-unit id="CnwQ.g0">
                 <source>description.site_first_online_date</source>
@@ -576,7 +576,7 @@
             </trans-unit>
             <trans-unit id="neSsMO1">
                 <source>label.site_dpo</source>
-                <target>Data Protection Officer (DPO)</target>
+                <target>Data controller</target>
             </trans-unit>
             <trans-unit id="svwpoO7">
                 <source>label.site_first_online_date</source>

@@ -15,9 +15,11 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Contract\MediaUsageProviderInterface;
 use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Mcp\AiAnswerTools;
+use c975L\UiBundle\Mcp\BlockFileReceiver;
 use c975L\UiBundle\Mcp\BlockTools;
 use c975L\UiBundle\Mcp\EmailTemplateTools;
 use c975L\UiBundle\Mcp\FieldTemplateTools;
+use c975L\UiBundle\Mcp\FontTools;
 use c975L\UiBundle\Mcp\FormTools;
 use c975L\UiBundle\Mcp\LegalModelTools;
 use c975L\UiBundle\Mcp\ReportTools;
@@ -28,12 +30,14 @@ use c975L\UiBundle\Registry\FavoriteItemRegistry;
 use c975L\UiBundle\Registry\MediaUsageRegistry;
 use c975L\UiBundle\Repository\EmailBlockRepository;
 use c975L\UiBundle\Repository\EmailTemplateRepository;
+use c975L\UiBundle\Repository\FontRepository;
 use c975L\UiBundle\Repository\FormFieldRepository;
 use c975L\UiBundle\Repository\FormRepository;
 use c975L\UiBundle\Repository\MediaRepository;
 use c975L\UiBundle\Repository\ReviewRepository;
 use c975L\UiBundle\Repository\SharedBlockRepository;
 use c975L\UiBundle\Service\BlockTextCollector;
+use c975L\UiBundle\Service\FontFilenameParser;
 use c975L\UiBundle\Service\FormFieldNamer;
 use c975L\UiBundle\Service\ReviewService;
 use c975L\UiBundle\Service\SharedBlockUsage;
@@ -56,9 +60,9 @@ class UiMcpProviderTest extends TestCase
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
         $this->assertSame('ui', $this->provider()->getMcpKey());
-        $this->assertSame(['ui_media_list', 'ui_media_get', 'ui_media_edit', 'ui_shared_block_list', 'ui_shared_block_get', 'ui_shared_block_create', 'ui_shared_block_edit', 'ui_review_list', 'ui_review_decide', 'ui_review_reply', 'ui_email_template_list', 'ui_email_template_get', 'ui_email_block_edit', 'ui_form_list', 'ui_form_get', 'ui_form_field_edit', 'ui_ai_answers', 'ui_ai_answer_delete', 'ui_field_templates', 'ui_field_template_save', 'ui_field_template_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['ui_media_list', 'ui_media_get', 'ui_media_edit', 'ui_shared_block_list', 'ui_shared_block_get', 'ui_shared_block_create', 'ui_shared_block_edit', 'ui_review_list', 'ui_review_decide', 'ui_review_reply', 'ui_email_template_list', 'ui_email_template_get', 'ui_email_block_edit', 'ui_form_list', 'ui_form_get', 'ui_form_field_edit', 'ui_ai_answers', 'ui_ai_answer_delete', 'ui_field_templates', 'ui_field_template_save', 'ui_field_template_delete', 'ui_font_list', 'ui_font_add', 'ui_font_edit', 'ui_font_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
         $this->assertSame([false, false, true], array_map(static fn ($tool): bool => $tool->writes, \array_slice($tools, 0, 3)));
-        $this->assertSame(['ui_ai_answer_delete', 'ui_field_template_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
+        $this->assertSame(['ui_ai_answer_delete', 'ui_field_template_delete', 'ui_font_edit', 'ui_font_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
     }
 
     // The medias the repository finds, each with its url and where it is used, the limit kept within its bounds
@@ -264,6 +268,7 @@ class UiMcpProviderTest extends TestCase
             new FieldTemplateTools($this->createStub(McpGuard::class), $this->createStub(EntityManagerInterface::class)),
             $this->createStub(LegalModelTools::class),
             $this->createStub(ReportTools::class),
+            new FontTools($this->createStub(McpGuard::class), $this->createStub(FontRepository::class), $this->createStub(EntityManagerInterface::class), new FontFilenameParser(), $this->createStub(BlockFileReceiver::class)),
         );
     }
 }
