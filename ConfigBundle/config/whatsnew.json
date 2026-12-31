@@ -21,6 +21,11 @@
                 "en": "The setting labelled Data Protection Officer is now called Data controller, as the privacy policy names it. What you entered is kept.",
                 "fr": "Le réglage Délégué à la protection des données s'appelle désormais Responsable du traitement, comme dans la politique de confidentialité. Votre saisie est conservée.",
                 "es": "El ajuste Delegado de Protección de Datos se llama ahora Responsable del tratamiento, como en la política de privacidad. Lo que introdujo se conserva."
+            },
+            {
+                "en": "The health check now runs to the end on a site with many pages and a long history of checks.",
+                "fr": "Le bilan de santé va désormais au bout sur un site qui compte beaucoup de pages et un long historique de contrôles.",
+                "es": "El estado de salud llega ahora hasta el final en un sitio con muchas páginas y un largo historial de controles."
             }
         ]
     },

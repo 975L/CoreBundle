@@ -16,49 +16,44 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\ORMSetup;
-use Doctrine\ORM\Query;
-use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\SchemaTool;
 use Doctrine\Persistence\ManagerRegistry;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 
-// What findLatestPerUrlAndKindIn() answers for: the row a run reads back for each (url, kind) of a whole batch of urls, in one query (see ExternalLinkCheckSchedule)
+// The queries reading the health check history, which must stay bounded in SQL as it grows with every run
 class HealthCheckResultRepositoryTest extends TestCase
 {
-    #[AllowMockObjectsWithoutExpectations]
-    public function testFindLatestPerUrlAndKindInKeepsTheMostRecentRowOfEachPair(): void
+    // A batch of urls, run on a real SQLite database: the latest row of each (url, kind), the older runs never hydrated as they exhausted the memory
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindLatestPerUrlAndKindInHydratesTheLatestRowsOnly(): void
     {
-        $latest = $this->row('/a', 'urls-site', '2026-08-25');
-        $older = $this->row('/a', 'urls-site', '2026-07-25');
+        $entityManager = $this->createEntityManager();
+        $rows = [
+            $this->row('/a', 'urls-site', '2026-07-25'),
+            $this->row('/a', 'urls-site', '2026-08-25'),
+            $this->row('/a', 'security-headers', '2026-08-24'),
+            $this->row('/b', 'urls-site', '2026-07-26'),
+            $this->row('/b', 'urls-site', '2026-08-26'),
+            $this->row('/c', 'urls-site', '2026-08-27'),
+        ];
+        foreach ($rows as $row) {
+            $entityManager->persist($row);
+        }
+        $entityManager->flush();
+        $entityManager->clear();
 
-        $found = $this->find(['/a'], [$latest, $older]);
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $found = new HealthCheckResultRepository($registry, $this->cache())->findLatestPerUrlAndKindIn(['/a', '/b']);
 
-        $this->assertSame([$latest], $found);
-    }
-
-    #[AllowMockObjectsWithoutExpectations]
-    public function testFindLatestPerUrlAndKindInTellsTwoKindsOfTheSameUrlApart(): void
-    {
-        $quality = $this->row('/a', 'urls-site', '2026-08-25');
-        $headers = $this->row('/a', 'security-headers', '2026-08-24');
-
-        $found = $this->find(['/a'], [$quality, $headers]);
-
-        // Both kept: the same url is checked by several providers, and only one of them carries what the caller is looking for
-        $this->assertSame([$quality, $headers], $found);
-    }
-
-    #[AllowMockObjectsWithoutExpectations]
-    public function testFindLatestPerUrlAndKindInAsksForEveryUrlAtOnce(): void
-    {
-        $asked = [];
-        $this->find(['/a', '/b'], [], $asked);
-
-        $this->assertSame([['/a', '/b']], $asked);
+        $this->assertSame(
+            ['/a security-headers 2026-08-24', '/a urls-site 2026-08-25', '/b urls-site 2026-08-26'],
+            array_map(static fn (HealthCheckResult $row): string => $row->getUrl() . ' ' . $row->getKind() . ' ' . $row->getCheckedAt()->format('Y-m-d'), $found)
+        );
+        $this->assertCount(3, $entityManager->getUnitOfWork()->getIdentityMap()[HealthCheckResult::class]);
     }
 
     // The dashboard alert's aggregate, run on a real SQLite database: the latest row of each (url, kind) counted per status, acknowledged rows and older runs left out
@@ -200,40 +195,6 @@ class HealthCheckResultRepositoryTest extends TestCase
         new SchemaTool($entityManager)->createSchema([$entityManager->getClassMetadata(HealthCheckResult::class)]);
 
         return $entityManager;
-    }
-
-    // Runs findLatestPerUrlAndKindIn() against a repository whose query answers $rows, collecting into $asked the parameters each query was given
-    /**
-     * @param list<string>            $urls
-     * @param list<HealthCheckResult> $rows
-     * @param list<list<string>>|null $asked
-     *
-     * @return HealthCheckResult[]
-     */
-    private function find(array $urls, array $rows, ?array &$asked = null): array
-    {
-        $asked ??= [];
-
-        $repository = $this->createPartialMock(HealthCheckResultRepository::class, ['createQueryBuilder']);
-        $repository->method('createQueryBuilder')->willReturnCallback(function () use (&$asked, $rows): QueryBuilder {
-            $query = $this->createMock(Query::class);
-            $query->method('getResult')->willReturn($rows);
-
-            $queryBuilder = $this->createMock(QueryBuilder::class);
-            $queryBuilder->method('andWhere')->willReturnSelf();
-            $queryBuilder->method('orderBy')->willReturnSelf();
-            $queryBuilder->method('addOrderBy')->willReturnSelf();
-            $queryBuilder->method('getQuery')->willReturn($query);
-            $queryBuilder->method('setParameter')->willReturnCallback(function (string $name, mixed $value) use (&$asked, $queryBuilder): QueryBuilder {
-                $asked[] = $value;
-
-                return $queryBuilder;
-            });
-
-            return $queryBuilder;
-        });
-
-        return $repository->findLatestPerUrlAndKindIn($urls);
     }
 
     private function row(string $url, string $kind, string $checkedAt): HealthCheckResult

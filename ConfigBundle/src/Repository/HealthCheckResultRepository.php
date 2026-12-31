@@ -38,7 +38,17 @@ class HealthCheckResultRepository extends ServiceEntityRepository
     // The latest row per (url, kind), sorted for the dashboard, bounded in SQL as hydrating the whole history exhausted the memory of /management
     public function findLatestPerUrlAndKind(): array
     {
-        $ids = $this->findLatestIdPerUrlAndKind();
+        return $this->findSortedByIds($this->findLatestIdPerUrlAndKind());
+    }
+
+    // The rows of these ids, sorted by url then kind
+    /**
+     * @param int[] $ids
+     *
+     * @return HealthCheckResult[]
+     */
+    private function findSortedByIds(array $ids): array
+    {
         if ([] === $ids) {
             return [];
         }
@@ -97,27 +107,11 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Latest row per (url, kind) among the urls, in one query; keyed by both since several providers check the same url @return HealthCheckResult[]
+    // Latest row per (url, kind) among the urls, bounded in SQL as the history of a large site exhausted the memory of the health check
+    /** @return HealthCheckResult[] */
     public function findLatestPerUrlAndKindIn(array $urls): array
     {
-        if (!$urls) {
-            return [];
-        }
-
-        $rows = $this->createQueryBuilder('h')
-            ->andWhere('h.url IN (:urls)')
-            ->setParameter('urls', $urls)
-            ->orderBy('h.checkedAt', \SortDirection::Descending)
-            ->addOrderBy('h.id', \SortDirection::Descending)
-            ->getQuery()
-            ->getResult();
-
-        $latest = [];
-        foreach ($rows as $row) {
-            $latest[$row->getUrl() . '|' . $row->getKind()] ??= $row;
-        }
-
-        return array_values($latest);
+        return [] === $urls ? [] : $this->findSortedByIds($this->findLatestIdPerUrlAndKind($urls));
     }
 
     // The latest row of one (url, kind) or null, to compare a run with the previous one, bounded in SQL so the growing history is never hydrated
@@ -162,15 +156,26 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Id of the latest row per (url, kind), which the retention purge must keep whatever its age; MAX(id) works as rows are only appended @return int[]
-    public function findLatestIdPerUrlAndKind(): array
+    // Id of the latest row per (url, kind), kept by the purge whatever its age, null $urls reading them all; MAX(id) works as rows are only appended
+    /**
+     * @param string[]|null $urls
+     *
+     * @return int[]
+     */
+    public function findLatestIdPerUrlAndKind(?array $urls = null): array
     {
-        return array_map(intval(...), $this->createQueryBuilder('h')
+        $qb = $this->createQueryBuilder('h')
             ->select('MAX(h.id)')
             ->groupBy('h.url')
-            ->addGroupBy('h.kind')
-            ->getQuery()
-            ->getSingleColumnResult());
+            ->addGroupBy('h.kind');
+
+        if (null !== $urls) {
+            $qb
+                ->andWhere('h.url IN (:urls)')
+                ->setParameter('urls', $urls);
+        }
+
+        return array_map(intval(...), $qb->getQuery()->getSingleColumnResult());
     }
 
     // Bulk DQL deletes rows checked before $limit except $keepIds, as they number in thousands and are useless to the identity map

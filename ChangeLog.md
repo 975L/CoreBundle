@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.131.5
+
+Health check: memory no longer exhausted on a large site
+
+- Health check: external link schedule reading the latest result of each url and kind only, not their whole history (31/12/2026)
+
 ## v1.131.4
 
 Fonts: file replaced every time
