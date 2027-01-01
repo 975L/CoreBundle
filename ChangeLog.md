@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.131.7
+
+CI actions up to date
+
+- CI actions bumped: setup-php 2.41.0, codeql-action v4.39.7 (01/01/2027)
+
 ## v1.131.6
 
 Health check: latest results read in one query
