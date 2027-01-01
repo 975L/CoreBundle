@@ -40,20 +40,16 @@ class HealthCheckAlertMailer
         $item = $this->cache->getItem(self::MAILED_CACHE_KEY);
         $mailed = $item->isHit() ? (array) $item->get() : [];
 
-        // Back to ok on a kind that ran: forgotten, so its next failure is mailed again
         $errors = [];
-        foreach ($this->healthCheckResultRepository->findLatestPerUrlAndKind() as $result) {
-            if (!\in_array($result->getKind(), $kinds, true)) {
-                continue;
-            }
-
-            $key = $this->key($result);
-            if (HealthCheckResult::STATUS_ERROR !== $result->getStatus()) {
-                unset($mailed[$key]);
-            } elseif (!isset($mailed[$key])) {
-                $errors[$key] = $result;
+        foreach ($this->healthCheckResultRepository->findLatestOfStatuses([HealthCheckResult::STATUS_ERROR]) as $result) {
+            if (\in_array($result->getKind(), $kinds, true)) {
+                $errors[$this->key($result)] = $result;
             }
         }
+
+        // No longer in error on a kind that ran: forgotten, so its next failure is mailed again
+        $mailed = array_filter($mailed, static fn (string $key): bool => isset($errors[$key]) || !\in_array(strstr($key, '|', true), $kinds, true), \ARRAY_FILTER_USE_KEY);
+        $errors = array_diff_key($errors, $mailed);
 
         $this->cache->save($item->set($mailed));
 

@@ -45,11 +45,7 @@ class HealthCheckReportBuilder
     {
         $results = [];
 
-        foreach ($this->healthCheckResultRepository->findLatestPerUrlAndKind() as $row) {
-            if (!\in_array($row->getStatus(), self::REPORTED_STATUSES, true)) {
-                continue;
-            }
-
+        foreach ($this->healthCheckResultRepository->findLatestOfStatuses(self::REPORTED_STATUSES) as $row) {
             $results[] = [
                 'kind' => $row->getKind(),
                 'url' => $row->getUrl(),

@@ -20,6 +20,8 @@ use PHPUnit\Framework\TestCase;
 
 class StatusReportBuilderTest extends TestCase
 {
+    use LatestResultsTrait;
+
     // One health check row, only the fields the report reads being set
     private function row(string $status, string $kind = 'ssl', string $url = 'https://example.com', string $checkedAt = '2026-08-01 03:00:00', array $details = ['raw' => 'payload that must not travel']): HealthCheckResult
     {
@@ -38,12 +40,11 @@ class StatusReportBuilderTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('https://example.com');
 
-        $repository = $this->createStub(HealthCheckResultRepository::class);
-
         if ($rows instanceof \Throwable) {
-            $repository->method('findLatestPerUrlAndKind')->willThrowException($rows);
+            $repository = $this->createStub(HealthCheckResultRepository::class);
+            $repository->method('countLatestPerKindAndStatus')->willThrowException($rows);
         } else {
-            $repository->method('findLatestPerUrlAndKind')->willReturn($rows);
+            $repository = $this->createLatestResults($rows);
         }
 
         return new StatusReportBuilder($statusProviders, $configService, $repository, 'prod');

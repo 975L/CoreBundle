@@ -114,19 +114,19 @@ class HealthCheckControllerTest extends TestCase
         return $builder;
     }
 
-    // The latest rows as the repository hands them to the page: summed per kind, the site-wide ones whole, the others by batch
+    // The latest rows as the repository hands them to the page: summed per kind, the site-wide ones and the others each by batch
     /** @param HealthCheckResult[] $results */
     private function createResultRepository(array $results): HealthCheckResultRepository
     {
         $summary = [];
         foreach ($results as $result) {
-            $summary[$result->getKind()] = ['count' => 1, 'actionable' => 0, 'lastCheckedAt' => $result->getCheckedAt()];
+            $summary[$result->getKind()] = ['count' => ($summary[$result->getKind()]['count'] ?? 0) + 1, 'actionable' => 0, 'lastCheckedAt' => $result->getCheckedAt()];
         }
         ksort($summary);
 
         $repository = $this->createStub(HealthCheckResultRepository::class);
         $repository->method('summarizeLatestPerKind')->willReturn($summary);
-        $repository->method('findLatestOfKinds')->willReturnCallback(static fn (array $kinds): array => array_values(array_filter($results, static fn (HealthCheckResult $result): bool => \in_array($result->getKind(), $kinds, true))));
+        $repository->method('findLatestOfKinds')->willReturnCallback(static fn (array $kinds, int $offset = 0, ?int $limit = null): array => \array_slice(array_values(array_filter($results, static fn (HealthCheckResult $result): bool => \in_array($result->getKind(), $kinds, true))), $offset, $limit));
         $repository->method('findLatestBatchExceptKinds')->willReturnCallback(static fn (array $kinds): array => array_values(array_filter($results, static fn (HealthCheckResult $result): bool => !\in_array($result->getKind(), $kinds, true))));
 
         return $repository;
@@ -151,6 +151,8 @@ class HealthCheckControllerTest extends TestCase
                     'pagesActionable' => 0,
                     'siteResults' => [],
                     'siteKinds' => [],
+                    'siteTotal' => 0,
+                    'siteActionable' => 0,
                     'alerts' => ['danger' => ['some-alert']],
                     'trendChart' => null,
                     'lastCheckedAt' => $resultB->getCheckedAt(),
@@ -217,6 +219,8 @@ class HealthCheckControllerTest extends TestCase
                     'pagesActionable' => 0,
                     'siteResults' => [$securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult, $observatoryResult],
                     'siteKinds' => [AiCrawlersHealthCheckProvider::KIND, DatabaseLoadHealthCheckProvider::KIND, 'deployment', ObservatoryHealthCheckProvider::KIND, 'security-headers', 'security-misconfig', 'ssl-certificate', 'svg-fonts'],
+                    'siteTotal' => 8,
+                    'siteActionable' => 0,
                     'alerts' => [],
                     'trendChart' => null,
                     'lastCheckedAt' => $pagespeedResult->getCheckedAt(),
@@ -268,6 +272,8 @@ class HealthCheckControllerTest extends TestCase
                     'pagesActionable' => 0,
                     'siteResults' => [$backupResult],
                     'siteKinds' => [BackupResultRecorder::KIND],
+                    'siteTotal' => 1,
+                    'siteActionable' => 0,
                     'alerts' => [],
                     'trendChart' => null,
                     'lastCheckedAt' => $pagespeedResult->getCheckedAt(),
@@ -299,6 +305,20 @@ class HealthCheckControllerTest extends TestCase
         $controller->index();
     }
 
+    // A site-wide kind may record hundreds of rows: the page carries the first batch and the number of them all
+    public function testIndexCarriesTheFirstBatchOfTheSiteSection(): void
+    {
+        $results = array_map(static fn (int $i): HealthCheckResult => new HealthCheckResult()->setKind('redirect-chains')->setUrl('https://example.com/item-' . $i)->setStatus(HealthCheckResult::STATUS_OK)->setCheckedAt(new \DateTime('2026-07-24 10:00:00')), range(1, 91));
+
+        $twig = $this->createMock(Environment::class);
+        $twig->expects($this->once())
+            ->method('render')
+            ->with($this->anything(), $this->callback(static fn (array $context): bool => 90 === \count($context['siteResults']) && 91 === $context['siteTotal'] && [] === $context['results']))
+            ->willReturn('<html></html>');
+
+        $this->rowsThrough($this->createResultRepository($results), $twig, true)->index();
+    }
+
     public function testIndexPassesNullLastCheckedAtWhenThereAreNoResults(): void
     {
         $healthCheckResultRepository = $this->createResultRepository([]);
@@ -315,6 +335,8 @@ class HealthCheckControllerTest extends TestCase
                     'pagesActionable' => 0,
                     'siteResults' => [],
                     'siteKinds' => [],
+                    'siteTotal' => 0,
+                    'siteActionable' => 0,
                     'alerts' => [],
                     'trendChart' => null,
                     'lastCheckedAt' => null,
@@ -480,10 +502,31 @@ class HealthCheckControllerTest extends TestCase
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
             ->method('render')
-            ->with('@c975LConfig/management/health_check/_rows.html.twig', ['results' => [$result], 'advice' => ['w3c-css|https://example.com/' => []]])
+            ->with('@c975LConfig/management/health_check/_rows.html.twig', ['results' => [$result], 'advice' => ['w3c-css|https://example.com/' => []], 'group' => true])
             ->willReturn('<tr></tr>');
 
         $this->assertSame('<tr></tr>', $this->rowsThrough($healthCheckResultRepository, $twig, true)->rows(90)->getContent());
+    }
+
+    // The site section asks for its own batches, its rows leading to the back office rather than grouped by page
+    public function testRowsRendersTheNextBatchOfTheSiteSection(): void
+    {
+        $result = new HealthCheckResult()->setKind('redirect-chains')->setUrl('https://example.com/old')->setStatus(HealthCheckResult::STATUS_OK);
+
+        $healthCheckResultRepository = $this->createMock(HealthCheckResultRepository::class);
+        $healthCheckResultRepository->expects($this->never())->method('findLatestBatchExceptKinds');
+        $healthCheckResultRepository->expects($this->once())
+            ->method('findLatestOfKinds')
+            ->with($this->callback(static fn (array $kinds): bool => \in_array('redirect-chains', $kinds, true) && \in_array('catalog-integrity', $kinds, true)), 90, 90)
+            ->willReturn([$result]);
+
+        $twig = $this->createMock(Environment::class);
+        $twig->expects($this->once())
+            ->method('render')
+            ->with('@c975LConfig/management/health_check/_rows.html.twig', ['results' => [$result], 'advice' => ['w3c-css|https://example.com/' => []], 'group' => false])
+            ->willReturn('<tr></tr>');
+
+        $this->assertSame('<tr></tr>', $this->rowsThrough($healthCheckResultRepository, $twig, true)->rows(90, true)->getContent());
     }
 
     // An offset typed by hand below zero reads from the start instead of failing in the database

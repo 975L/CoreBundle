@@ -201,11 +201,19 @@ class HealthCheckTableBehaviourTest extends JsCase
         $this->assertSame('1 masquees', $refused['count']);
     }
 
-    private function table(string $probe, bool $batches = false): mixed
+    // The site section's address already carries a parameter, the offset being added to it
+    public function testTheOffsetIsAddedToAnAddressCarryingAParameter(): void
+    {
+        $asked = $this->table('return window.__asked;', true, '/rows?site=1');
+
+        $this->assertSame(['/rows?site=1&offset=4'], $asked);
+    }
+
+    private function table(string $probe, bool $batches = false, string $rowsUrl = '/rows'): mixed
     {
         $markup = $this->markup();
         if ($batches) {
-            $markup = str_replace('data-controller="health-check-table"', 'data-controller="health-check-table" data-health-check-table-rows-url-value="/rows" data-health-check-table-total-value="6" data-health-check-table-actionable-value="5"', $markup);
+            $markup = str_replace('data-controller="health-check-table"', 'data-controller="health-check-table" data-health-check-table-rows-url-value="' . $rowsUrl . '" data-health-check-table-total-value="6" data-health-check-table-actionable-value="5"', $markup);
         }
 
         return $this->observe(
@@ -219,7 +227,7 @@ class HealthCheckTableBehaviourTest extends JsCase
                 'before' => 'window.__ok = true;
                     window.__asked = [];
                     const row = (id, url, status) => `<tr id="${id}" data-health-check-table-target="row" data-url="${url}" data-status="${status}" data-acknowledged="0" data-kind="w3c" data-search-text="${id}"><td><span data-health-check-table-target="label">${url}</span></td><td>${id}</td><td></td></tr>`;
-                    const batches = { "/rows?offset=4": row("late-error", "/blog", "error"), "/rows?offset=5": row("late-ok", "/blog-2", "ok") };
+                    const batches = { "/rows?offset=4": row("late-error", "/blog", "error"), "/rows?offset=5": row("late-ok", "/blog-2", "ok"), "/rows?site=1&offset=4": row("late-site", "/blog", "error") };
                     window.fetch = (url) => {
                         if (url in batches) window.__asked.push(url);
 

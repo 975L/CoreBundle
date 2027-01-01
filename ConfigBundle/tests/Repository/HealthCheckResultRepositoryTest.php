@@ -143,6 +143,19 @@ class HealthCheckResultRepositoryTest extends TestCase
         $this->assertSame(['/b pagespeed', '/c w3c-css', '/a w3c-css'], $names($repository->findLatestBatchExceptKinds(['ssl-certificate'], 0, 3)));
         $this->assertSame(['/b w3c-css'], $names($repository->findLatestBatchExceptKinds(['ssl-certificate'], 3, 3)));
         $this->assertSame(['/ ssl-certificate'], $names($repository->findLatestOfKinds(['ssl-certificate'])));
+        $this->assertSame(['/a w3c-css'], $names($repository->findLatestOfKinds(['w3c-css'], 1, 1)));
+        $this->assertSame(['/ ssl-certificate', '/b pagespeed', '/c w3c-css'], $names($repository->findLatestOfStatuses([HealthCheckResult::STATUS_ERROR, HealthCheckResult::STATUS_WARNING])));
+        $this->assertSame(['/ ssl-certificate'], $names($repository->findLatestOfStatuses([HealthCheckResult::STATUS_ERROR], 1)));
+
+        $groups = array_column(array_map(static fn (array $group): array => [$group['kind'] . ' ' . $group['status'], [$group['count'], $group['acknowledged'], $group['lastCheckedAt']->format('Y-m-d')]], $repository->countLatestPerKindAndStatus()), 1, 0);
+        ksort($groups);
+        $this->assertSame([
+            'pagespeed error' => [1, 0, '2026-08-24'],
+            'ssl-certificate error' => [1, 0, '2026-08-28'],
+            'w3c-css ok' => [1, 0, '2026-08-25'],
+            'w3c-css skipped' => [1, 0, '2026-08-23'],
+            'w3c-css warning' => [1, 1, '2026-08-26'],
+        ], $groups);
     }
 
     // The panel of one page, run on a real SQLite database: the latest row of each kind, sorted by kind, the older runs and the other pages left out

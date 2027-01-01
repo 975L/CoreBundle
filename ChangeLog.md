@@ -1,5 +1,14 @@
 # ChangeLog
 
+## v1.132.2
+
+Health check reports and Site section without reading every row
+
+- Health check: the Site section read by batch, as the Pages table (01/01/2027)
+- Status report, diagnosis report and alert mail: only the rows they list read, the counts made in SQL (01/01/2027)
+- Alert mail: an error whose row is gone is mailed again when it comes back (01/01/2027)
+- HealthCheckResultRepository: `countLatestPerKindAndStatus()` and `findLatestOfStatuses()`, an offset and a limit on `findLatestOfKinds()` (01/01/2027)
+
 ## v1.132.1
 
 Health check page opened without reading every row

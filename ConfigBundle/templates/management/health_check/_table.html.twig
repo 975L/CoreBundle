@@ -2,7 +2,7 @@
 <div data-controller="health-check-table"
     data-health-check-table-group-value="{{ (group ?? true) ? 'true' : 'false' }}"
     data-health-check-table-token-value="{{ csrf_token('management_health_check_acknowledge') }}"
-    {# rowsUrl: given by the pages table alone, whose rows beyond the first batch are fetched by the controller #}
+    {# rowsUrl: given by the health check page alone, whose rows beyond the first batch are fetched by the controller #}
     {% if rowsUrl ?? null %}
     data-health-check-table-rows-url-value="{{ rowsUrl }}"
     data-health-check-table-total-value="{{ total }}"

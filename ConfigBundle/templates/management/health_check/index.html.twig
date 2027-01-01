@@ -41,7 +41,7 @@
 
     {% if siteResults %}
         <h2>{{ 'label.health_check_site_heading'|trans({}, 'config') }}</h2>
-        {{ include('@c975LConfig/management/health_check/_table.html.twig', { results: siteResults, kinds: siteKinds, showFilters: siteResults|length > 5, advice: advice, group: false }) }}
+        {{ include('@c975LConfig/management/health_check/_table.html.twig', { results: siteResults, kinds: siteKinds, showFilters: siteTotal > 5, advice: advice, group: false, rowsUrl: path('management_health_check_rows', { site: 1 }), total: siteTotal, actionable: siteActionable }) }}
     {% endif %}
 
     <h2>{{ 'label.health_check_pages_heading'|trans({}, 'config') }}</h2>

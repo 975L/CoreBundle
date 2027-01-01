@@ -117,24 +117,56 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         return $kinds;
     }
 
-    // The latest rows of some kinds only, by url then kind
+    // The latest rows counted per kind and status, with the acknowledged ones among them and the date of the last one, for the reports
+    /** @return list<array{kind: string, status: string, count: int, acknowledged: int, lastCheckedAt: \DateTimeImmutable}> */
+    public function countLatestPerKindAndStatus(): array
+    {
+        $rows = $this->createLatestQueryBuilder()
+            ->select('h.kind AS kind', 'h.status AS status', 'COUNT(h.id) AS total', 'COUNT(h.acknowledgedAt) AS acknowledged', 'MAX(h.checkedAt) AS lastCheckedAt')
+            ->groupBy('h.kind')
+            ->addGroupBy('h.status')
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_map(static fn (array $row): array => [
+            'kind' => (string) $row['kind'],
+            'status' => (string) $row['status'],
+            'count' => (int) $row['total'],
+            'acknowledged' => (int) $row['acknowledged'],
+            'lastCheckedAt' => new \DateTimeImmutable((string) $row['lastCheckedAt']),
+        ], $rows);
+    }
+
+    // The latest rows of some statuses only, by url then kind, a null $limit reading them all
+    /**
+     * @param string[] $statuses
+     *
+     * @return HealthCheckResult[]
+     */
+    public function findLatestOfStatuses(array $statuses, ?int $limit = null): array
+    {
+        return $this->createLatestQueryBuilder()
+            ->andWhere('h.status IN (:statuses)')
+            ->setParameter('statuses', $statuses)
+            ->orderBy('h.url', \SortDirection::Ascending)
+            ->addOrderBy('h.kind', \SortDirection::Ascending)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    // The latest rows of some kinds only, in the order of a batch, a null $limit reading them all
     /**
      * @param string[] $kinds
      *
      * @return HealthCheckResult[]
      */
-    public function findLatestOfKinds(array $kinds): array
+    public function findLatestOfKinds(array $kinds, int $offset = 0, ?int $limit = null): array
     {
-        return $this->createLatestQueryBuilder()
-            ->andWhere('h.kind IN (:kinds)')
-            ->setParameter('kinds', $kinds)
-            ->orderBy('h.url', \SortDirection::Ascending)
-            ->addOrderBy('h.kind', \SortDirection::Ascending)
-            ->getQuery()
-            ->getResult();
+        return $this->findBatch($this->createLatestQueryBuilder()->andWhere('h.kind IN (:kinds)'), $kinds, $offset, $limit);
     }
 
-    // A batch of the latest rows of every other kind, warnings and errors first, acknowledged or not so a dismissal moves no batch
+    // A batch of the latest rows of every other kind
     /**
      * @param string[] $kinds
      *
@@ -142,9 +174,19 @@ class HealthCheckResultRepository extends ServiceEntityRepository
      */
     public function findLatestBatchExceptKinds(array $kinds, int $offset, int $limit): array
     {
-        return $this->createLatestQueryBuilder()
+        return $this->findBatch($this->createLatestQueryBuilder()->andWhere('h.kind NOT IN (:kinds)'), $kinds, $offset, $limit);
+    }
+
+    // Warnings and errors first, acknowledged or not so a dismissal moves no batch, then by url and kind
+    /**
+     * @param string[] $kinds
+     *
+     * @return HealthCheckResult[]
+     */
+    private function findBatch(QueryBuilder $qb, array $kinds, int $offset, ?int $limit): array
+    {
+        return $qb
             ->addSelect('CASE WHEN h.status IN (:actionable) THEN 0 ELSE 1 END AS HIDDEN priority')
-            ->andWhere('h.kind NOT IN (:kinds)')
             ->setParameter('actionable', self::ACTIONABLE)
             ->setParameter('kinds', $kinds)
             ->orderBy('priority', \SortDirection::Ascending)

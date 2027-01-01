@@ -12,7 +12,6 @@ namespace c975L\ConfigBundle\Tests\Management;
 
 use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Management\HealthCheckAlertMailer;
-use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\UiBundle\Model\EmailSendRequest;
 use c975L\UiBundle\Service\EmailService;
@@ -22,6 +21,8 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class HealthCheckAlertMailerTest extends TestCase
 {
+    use LatestResultsTrait;
+
     private array $sent = [];
 
     private ArrayAdapter $cache;
@@ -73,6 +74,28 @@ class HealthCheckAlertMailerTest extends TestCase
         $this->assertCount(2, $this->sent);
     }
 
+    // A row an exhaustive run took away is no longer in error: back later, it is a new failure
+    public function testAnErrorWhoseRowIsGoneIsForgotten(): void
+    {
+        $results = [$this->createResult('files-gallery', '/gallery', HealthCheckResult::STATUS_ERROR)];
+        $this->createMailer($results)->notify(['files-gallery']);
+        $this->createMailer([])->notify(['files-gallery']);
+
+        $this->assertSame(1, $this->createMailer($results)->notify(['files-gallery']));
+        $this->assertCount(2, $this->sent);
+    }
+
+    // A known error survives a run of other kinds, and is not mailed again afterwards
+    public function testAKnownErrorIsKeptByARunOfOtherKinds(): void
+    {
+        $results = [$this->createResult('files-gallery', '/gallery', HealthCheckResult::STATUS_ERROR)];
+        $this->createMailer($results)->notify(['files-gallery']);
+        $this->createMailer($results)->notify(['pagespeed']);
+
+        $this->assertSame(0, $this->createMailer($results)->notify(['files-gallery']));
+        $this->assertCount(1, $this->sent);
+    }
+
     // A run narrowed to one kind says nothing about the others, whose latest rows are older than it
     public function testAnErrorOfAKindThatDidNotRunIsLeftAlone(): void
     {
@@ -110,8 +133,7 @@ class HealthCheckAlertMailerTest extends TestCase
 
     private function createMailer(array $results, string $mailto = 'ops@example.com', bool $sends = true): HealthCheckAlertMailer
     {
-        $repository = $this->createStub(HealthCheckResultRepository::class);
-        $repository->method('findLatestPerUrlAndKind')->willReturn($results);
+        $repository = $this->createLatestResults($results);
 
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturnCallback(static fn (string $name): string => match ($name) {

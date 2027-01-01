@@ -83,7 +83,8 @@ class HealthCheckController extends AbstractController
         $siteWideKinds = $this->siteWideKinds();
         $summary = $this->healthCheckResultRepository->summarizeLatestPerKind();
         $pageSummary = array_diff_key($summary, array_flip($siteWideKinds));
-        $siteResults = $this->healthCheckResultRepository->findLatestOfKinds($siteWideKinds);
+        $siteSummary = array_intersect_key($summary, array_flip($siteWideKinds));
+        $siteResults = $this->healthCheckResultRepository->findLatestOfKinds($siteWideKinds, 0, self::BATCH);
         $pageResults = $this->healthCheckResultRepository->findLatestBatchExceptKinds($siteWideKinds, 0, self::BATCH);
 
         // Excludes the frequent backup rows, which would hide a stopped health check
@@ -94,11 +95,13 @@ class HealthCheckController extends AbstractController
             [
                 'results' => $pageResults,
                 'kinds' => array_keys($pageSummary),
-                // What the table loads on its own after the first batch: the warnings and errors, then the rest once asked for
+                // What each table loads on its own after the first batch: the warnings and errors, then the rest once asked for
                 'pagesTotal' => array_sum(array_column($pageSummary, 'count')),
                 'pagesActionable' => array_sum(array_column($pageSummary, 'actionable')),
                 'siteResults' => $siteResults,
-                'siteKinds' => array_keys(array_intersect_key($summary, array_flip($siteWideKinds))),
+                'siteKinds' => array_keys($siteSummary),
+                'siteTotal' => array_sum(array_column($siteSummary, 'count')),
+                'siteActionable' => array_sum(array_column($siteSummary, 'actionable')),
                 // Full dashboard alert list, so configs providers need, like the pagespeed api key, show here too
                 'alerts' => $this->alertBuilder->getAlerts(),
                 'trendChart' => $this->healthCheckTrendChartBuilder->build(),
@@ -110,17 +113,21 @@ class HealthCheckController extends AbstractController
         );
     }
 
-    // The next rows of the pages table, as html, fetched by the table itself
+    // The next rows of the pages table, or of the site one, as html, fetched by the table itself
     #[AdminRoute(path: '/health-check/rows', name: 'health_check_rows')]
-    public function rows(#[MapQueryParameter] int $offset = 0): Response
+    public function rows(#[MapQueryParameter] int $offset = 0, #[MapQueryParameter] bool $site = false): Response
     {
         $this->denyAccessUnlessGranted($this->configService->get('site-role-admin'));
 
-        $results = $this->healthCheckResultRepository->findLatestBatchExceptKinds($this->siteWideKinds(), max(0, $offset), self::BATCH);
+        $offset = max(0, $offset);
+        $results = $site
+            ? $this->healthCheckResultRepository->findLatestOfKinds($this->siteWideKinds(), $offset, self::BATCH)
+            : $this->healthCheckResultRepository->findLatestBatchExceptKinds($this->siteWideKinds(), $offset, self::BATCH);
 
         return $this->render('@c975LConfig/management/health_check/_rows.html.twig', [
             'results' => $results,
             'advice' => $this->healthCheckAdviceBuilder->build($results),
+            'group' => !$site,
         ]);
     }
 

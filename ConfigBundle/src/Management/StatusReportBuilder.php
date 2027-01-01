@@ -104,29 +104,28 @@ class StatusReportBuilder
     private function getChecks(): ?array
     {
         try {
-            $rows = $this->healthCheckResultRepository->findLatestPerUrlAndKind();
+            $groups = $this->healthCheckResultRepository->countLatestPerKindAndStatus();
+            // Only error rows travel, as they need acting on today; warnings still show in "counts", so a drifting site stays visible
+            $errors = $this->healthCheckResultRepository->findLatestOfStatuses([HealthCheckResult::STATUS_ERROR], self::MAX_ISSUES);
         } catch (\Throwable) {
             // Without migrations the version and packages are still reported; a missing section means checks are unavailable, not that no issue was found
             return null;
         }
 
         $counts = array_fill_keys(HealthCheckResult::STATUSES, 0);
-        $issues = [];
         $acknowledged = 0;
         $lastRunAt = null;
 
-        foreach ($rows as $row) {
-            ++$counts[$row->getStatus()];
+        foreach ($groups as $group) {
+            $counts[$group['status']] += $group['count'];
 
             // The backups write their row every 6 hours: counted, they would keep the date fresh while the health check cron itself is dead
-            if (BackupResultRecorder::KIND !== $row->getKind() && (null === $lastRunAt || $row->getCheckedAt() > $lastRunAt)) {
-                $lastRunAt = $row->getCheckedAt();
+            if (BackupResultRecorder::KIND !== $group['kind']) {
+                $lastRunAt = max($lastRunAt, $group['lastCheckedAt']);
             }
 
-            // Only error rows travel, as they need acting on today; warnings still show in "counts", so a drifting site stays visible
-            if (HealthCheckResult::STATUS_ERROR === $row->getStatus()) {
-                $acknowledged += null !== $row->getAcknowledgedAt() ? 1 : 0;
-                $issues[] = $this->getIssue($row);
+            if (HealthCheckResult::STATUS_ERROR === $group['status']) {
+                $acknowledged += $group['acknowledged'];
             }
         }
 
@@ -135,8 +134,8 @@ class StatusReportBuilder
             // The errors among "counts" an admin declared dealt with, each issue carrying its own acknowledgedAt, so a console tells an error still to act on from a false positive already seen
             'acknowledged' => $acknowledged,
             'lastRunAt' => $lastRunAt?->format(\DateTimeInterface::ATOM),
-            'issues' => \array_slice($issues, 0, self::MAX_ISSUES),
-            'issuesTruncated' => \count($issues) > self::MAX_ISSUES,
+            'issues' => array_map($this->getIssue(...), $errors),
+            'issuesTruncated' => $counts[HealthCheckResult::STATUS_ERROR] > self::MAX_ISSUES,
         ];
     }
 

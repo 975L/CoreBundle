@@ -17,7 +17,7 @@ export default class extends Controller {
         token: String,
         // Carries a literal __count__ the count is substituted into - Twig holds the wording, this only fills the hole
         hiddenCountMessage: String,
-        // Pages table only: where the rows beyond the first batch are read, how many there are, and how many are warnings or errors
+        // Health check page only: where the rows beyond the first batch are read, how many there are, and how many are warnings or errors
         rowsUrl: String,
         total: Number,
         actionable: Number,
@@ -92,7 +92,8 @@ export default class extends Controller {
 
     // Adds the next batch, skipping a row already there as a check may be recorded meanwhile, and tells whether any came
     async loadBatch() {
-        const response = await fetch(`${this.rowsUrlValue}?offset=${this.offset}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).catch(() => null);
+        const separator = this.rowsUrlValue.includes('?') ? '&' : '?';
+        const response = await fetch(`${this.rowsUrlValue}${separator}offset=${this.offset}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).catch(() => null);
         if (!response?.ok) {
             return false;
         }

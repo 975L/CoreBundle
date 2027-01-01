@@ -14,13 +14,14 @@ use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Management\BackupResultRecorder;
 use c975L\ConfigBundle\Management\HealthCheckReportBuilder;
 use c975L\ConfigBundle\Management\StatusReportBuilder;
-use c975L\ConfigBundle\Repository\HealthCheckResultRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 
 class HealthCheckReportBuilderTest extends TestCase
 {
+    use LatestResultsTrait;
+
     // One health check row, only the fields the report reads being set
     private function row(string $status, ?\DateTimeInterface $acknowledgedAt = null): HealthCheckResult
     {
@@ -46,8 +47,7 @@ class HealthCheckReportBuilderTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('https://example.com');
 
-        $repository = $this->createStub(HealthCheckResultRepository::class);
-        $repository->method('findLatestPerUrlAndKind')->willReturn($rows);
+        $repository = $this->createLatestResults($rows);
 
         return new HealthCheckReportBuilder(
             new StatusReportBuilder([], $configService, $repository, 'prod'),
