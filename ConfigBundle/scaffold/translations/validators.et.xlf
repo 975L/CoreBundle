@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="UhNkXBh">
+                <source>text.agree_terms</source>
+                <target>Peate meie tingimustega nõustuma.</target>
+            </trans-unit>
+            <trans-unit id="8bvxYic">
+                <source>text.email_not_valid</source>
+                <target>Sisestage kehtiv e-posti aadress</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Sisestage oma e-posti aadress</target>
+            </trans-unit>
+            <trans-unit id="yP67Xj6">
+                <source>text.email_taken</source>
+                <target>Selle e-posti aadressiga konto on juba olemas</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Paroolid peavad kattuma.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Sisestage parool</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

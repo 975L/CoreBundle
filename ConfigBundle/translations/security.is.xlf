@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="fTdJ6iJ">
+                <source>Your account is waiting for an administrator to approve it.</source>
+                <target>Aðgangurinn þinn bíður samþykkis kerfisstjóra: þú færð tölvupóst um leið og hann hefur verið samþykktur.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

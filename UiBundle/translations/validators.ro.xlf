@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Un șablon de e-mail poartă deja acest nume în această limbă</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Este necesară o imagine pentru acest tip de bloc.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formula „%output%”: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Format neacceptat pentru acest rol – folosiți o imagine %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Fișierele cu extensia „.%extension%” nu pot fi încărcate aici.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Acest fișier SVG nu poate fi citit: exportați-l din nou din programul de desen.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Această adresă nu este acceptată: folosiți un link http sau https, mailto, tel sau o cale a site-ului.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Data de sfârșit a afișării trebuie să fie după data de început.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Nu s-a putut verifica dacă trimiterea a fost făcută de un om, încercați din nou</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Trebuie să bifați această casetă.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Domeniul acestei adrese de e-mail nu pare să accepte mesaje</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>O bandă de argumente poate conține cel mult {{ limit }} argumente.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Două opțiuni nu pot avea aceeași valoare (%values%): formulele nu ar ști pe care să o citească. Scrieți, de exemplu, „1.0” în loc de „1”.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>O secțiune hero poate conține cel mult {{ limit }} imagini.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Această adresă nu a fost găsită. Verificați-o sau plasați punctul după coordonatele GPS.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Introduceți o adresă sau plasați punctul după coordonatele GPS.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Introduceți atât o latitudine, cât și o longitudine.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Parola trebuie să aibă cel puțin 8 caractere și să includă o literă mică, o literă mare, o cifră și un caracter special</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Parola nu trebuie să depășească {{ limit }} caractere</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Parolele nu coincid</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

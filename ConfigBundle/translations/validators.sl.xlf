@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sl" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="kwKBmBM">
+                <source>child.age_range</source>
+                <target>Otroški profil je namenjen otroku od %min%. do %max%. leta starosti; pri 15 letih si lahko otrok sam ustvari račun.</target>
+            </trans-unit>
+            <trans-unit id="N0rSe8C">
+                <source>child.password_mismatch</source>
+                <target>Gesli se ne ujemata.</target>
+            </trans-unit>
+            <trans-unit id="3ipO4hl">
+                <source>child.password_strength</source>
+                <target>Geslo mora vsebovati veliko črko, malo črko in številko.</target>
+            </trans-unit>
+            <trans-unit id="vsnNyzJ">
+                <source>child.pseudo_format</source>
+                <target>Samo črke, številke in vezaji.</target>
+            </trans-unit>
+            <trans-unit id="o8oS.Rr">
+                <source>child.pseudo_taken</source>
+                <target>To uporabniško ime je že zasedeno, poskusite z drugim.</target>
+            </trans-unit>
+            <trans-unit id=".FEManO">
+                <source>label.invalid_choice</source>
+                <target>Ta vrednost mora biti ena od naslednjih: %choices%</target>
+            </trans-unit>
+            <trans-unit id="gDPKXt0">
+                <source>label.invalid_json</source>
+                <target>Ta vrednost mora biti veljavno polje JSON</target>
+            </trans-unit>
+            <trans-unit id="GD0aiBK">
+                <source>label.invalid_theme_color</source>
+                <target>Ta vrednost ni videti kot veljavna barva CSS</target>
+            </trans-unit>
+            <trans-unit id="o8eL7Qn">
+                <source>label.slug_exists</source>
+                <target>Slug že obstaja</target>
+            </trans-unit>
+            <trans-unit id="3CVOZQA">
+                <source>label.static_asset_path</source>
+                <target>Ta pot se streže kot datoteka, preusmeritev se ne bi nikoli sprožila</target>
+            </trans-unit>
+            <trans-unit id="hsRY63H">
+                <source>text.account_delete_email_mismatch</source>
+                <target>To ni e-poštni naslov mojega računa</target>
+            </trans-unit>
+            <trans-unit id="N8U3bhv">
+                <source>text.current_password_wrong</source>
+                <target>To ni vaše trenutno geslo</target>
+            </trans-unit>
+            <trans-unit id="tRDrJNh">
+                <source>text.email_invalid</source>
+                <target>Ta e-poštni naslov ni veljaven.</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Vnesite e-poštni naslov.</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Gesli se morata ujemati.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Vnesite geslo</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

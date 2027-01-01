@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Privātuma politika ir neatņemama daļa no lietošanas noteikumiem, kas ir spēkā vietnē
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Personas dati</h2>
+		<div>
+			Kopumā vietni
+			<strong>{{ legal_var('site-name') }}</strong>
+			varat pārlūkot, nepasakot, kas esat. Kad pārlūkojat vietni
+			<strong>{{ legal_var('site-name') }}</strong>, jūsu pārlūkprogramma automātiski nosūta dažādus datus, kas ļauj nodrošināt pārlūkošanas tehnisko uzraudzību. Daļa informācijas tiek analizēta tikai statistikas nolūkā un pēc tam dzēsta.
+		</div>
+		<div>
+			Lai ievērotu jūsu privātās dzīves un to personas datu aizsardzību, ko mums uzticat brīvprātīgi un pēc savas iniciatīvas (piemēram, izveidojot lietotāja kontu), mēs apņemamies bez jūsu piekrišanas NEIZPAUST šo informāciju citiem uzņēmumiem un/vai organizācijām izmantošanai to vajadzībām.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-pasta adreses</h2>
+		<div>
+			Mēs neizplatām e-pasta adreses, ko mums atstājat. Tās tiek izmantotas tikai saziņai ar jums{% if config('site-has-accounts') %} un ir identifikators, ar ko pierakstāties tīmekļa vietnē{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Meklēšana vietnē</h2>
+		<div>
+			Vietnes meklētājā uzdotie jautājumi kopā ar vietnes publisko lapu fragmentiem tiek nosūtīti mākslīgā intelekta pakalpojumu sniedzējam, kas sagatavo atbildi. Tie tiek glabāti bez jebkādas informācijas, kas ļautu jūs identificēt (bez IP adreses, konta un sīkdatnēm), lai par vienu un to pašu atbildi nebūtu jāmaksā divreiz un lai zinātu, par ko vietnē vēl nav informācijas. Jautājums, ko vairs neviens neuzdod, pēc noteikta laika tiek dzēsts (dienu skaits: {{ legal_var('ui-ai-assistant-site-retention-days') }}). Neievadiet tajā personas datus.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Konts</h2>
+		<div>
+			Jūsu kontā vietnē
+			<strong>{{ legal_var('site-name') }}</strong>
+			ir vismaz derīga e-pasta adrese un personiska parole. Jūsu konta informāciju aizsargā Vispārīgā datu aizsardzības regula (VDAR) un Francijas datu aizsardzības likums “Informatique et Libertés”.<br>
+			Saglabātā informācija ir paredzēta tikai vietnes
+			<strong>{{ legal_var('site-name') }}</strong>
+			vajadzībām un netiek nodota nevienai trešajai personai, izņemot pakalpojumu sniedzējus, kas, iespējams, ir minēti sadaļā “Trešo personu pakalpojumi”.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Paroļu politika</h2>
+		<div>
+			Lai jūsu parole būtu drošībā, tiek glabāta tikai tās
+			<strong>jaucējvērtība (vienvirziena nospiedums, no kura paroli nevar atjaunot)</strong>.
+			Tomēr ieteicams neizmantot vienu un to pašu paroli vairākās interneta vietnēs. Parole ir līdzeklis, ar ko piekļūstat savam kontam vietnē
+			<strong>{{ legal_var('site-name') }}</strong>, tāpēc rūpīgi to glabājiet. Neviena persona, kas saistīta ar mūsu pakalpojumiem vai ar trešo personu, nekādā gadījumā nav tiesīga prasīt jūsu paroli.<br>
+			Ja aizmirstat sava konta paroli, varat izmantot funkciju “Aizmirsta parole”: jums būs jānorāda sava e-pasta adrese un varēsiet ievadīt jaunu paroli, lai atkal piekļūtu savam kontam vietnē
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Pierakstīšanās ar pirksta nospiedumu vai seju</h2>
+		<div>
+			Ja kādā ierīcē aktivizējat pierakstīšanos ar pirksta nospiedumu vai seju, mēs glabājam ierīces izveidoto publisko atslēgu, ierīces nosaukumu, aktivizēšanas datumu un pēdējās izmantošanas datumu. Jūsu pirksta nospiedums un sejas attēls nekad neatstāj ierīci un nenonāk pie mums. Ierīci var noņemt savā kontā, un, nomainot paroli, tiek noņemtas visas ierīces.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' vai ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.lv.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.lv.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.lv.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.lv.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Trešo personu pakalpojumi</h2>
+		<div>
+			Dažas vietnes <strong>{{ legal_var('site-name') }}</strong> funkcijas nodrošina pakalpojumu sniedzēji, kas šādā gadījumā saņem tikai to pakalpojumam nepieciešamos datus. Daži no tiem var datus apstrādāt ārpus Eiropas Savienības, ievērojot VDAR paredzētās garantijas (lēmums par aizsardzības līmeņa pietiekamību vai līguma standartklauzulas).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.lv.html.twig', '@c975LUi/models/france/providers/captcha.lv.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Pierakstīšanās ar {{ oauthNames }}</h3>
+		<div>
+			Ja izvēlaties pierakstīties ar {{ oauthNames }}, izvēlētais pakalpojums mums nosūta jūsu e-pasta adresi, ko tas ir pārbaudījis; neko citu mēs neglabājam. Šis pakalpojums tad zina, ka izmantojat vietni <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Jūsu tiesības</h2>
+		<div>
+			Saskaņā ar spēkā esošo tiesisko regulējumu vietnes
+			<strong>{{ legal_var('site-name') }}</strong>
+			lietotājiem ir šādas tiesības:
+		</div>
+		<ul class="text text-justify">
+			<li>tiesības piekļūt saviem datiem, tos labot, atjaunināt, papildināt vai dzēst;</li>
+			<li>tiesības jebkurā laikā atsaukt piekrišanu;</li>
+			<li>tiesības ierobežot savu datu apstrādi;</li>
+			<li>tiesības iebilst pret savu personas datu apstrādi;</li>
+			<li>tiesības iesniegt sūdzību uzraudzības iestādē;</li>
+			<li>tiesības uz sniegto datu pārnesamību.</li>
+		</ul>
+		<div>
+			Ja vēlaties uzzināt, kā vietnē
+			<strong>{{ legal_var('site-name') }}</strong>
+			tiek izmantoti jūsu personas dati, lūgt tos labot vai iebilst pret to apstrādi, varat sazināties ar mums, izmantojot saziņas veidlapu vai lapā “Juridiskā informācija” norādītos līdzekļus.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Noteikumi</h2>
+		<div>
+			Šajos privātuma noteikumos ir aprakstīts, kā mēs apstrādājam jūsu personas datus. Mēs vācam, izmantojam un kopīgojam personas datus, lai vietne
+			<strong>{{ legal_var('site-name') }}</strong>
+			varētu pareizi darboties un lai to aizsargātu. Citiem vārdiem, mēs esam jūsu personas datu “pārzinis”. Šie noteikumi ir piemērojami no to publicēšanas dienas.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Noteikumu grozīšana</h3>
+		<div>
+			Mēs paturam iespēju jebkurā laikā pilnībā vai daļēji grozīt šos noteikumus. Aicinām tos regulāri pārlasīt, lai uzzinātu par veiktajām izmaiņām. Tie ir piemērojami no publicēšanas brīža.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Datu vākšana</h3>
+		<div>
+			Informācija, kas ievietota vietnē
+			<strong>{{ legal_var('site-name') }}</strong>,
+			ir publiski pieejama. Mūsu serveri, kuros tiek glabāti un apstrādāti jūsu personas dati, atrodas Eiropas Savienībā vai valstī, kuras datu aizsardzības līmeni ir atzinusi Eiropas Komisija, piemēram, Šveicē; daļu šo datu var saņemt tikai tie pakalpojumu sniedzēji, kas, iespējams, ir minēti sadaļā “Trešo personu pakalpojumi”, ievērojot tajā aprakstītos nosacījumus.
+		</div>
+		<div>
+			Mēs vācam un glabājam šādus personas datus:
+		</div>
+		<ul class="text text-justify">
+			<li>e-pasta adrese</li>
+			<li>savienojuma dati, statistika par lapu skatījumiem un par datplūsmu uz vietni
+				<strong>{{ legal_var('site-name') }}</strong> un no tās
+			</li>
+			<li>cita informācija, jo īpaši lietotāja IP adrese un servera žurnāla standarta informācija</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Datu izmantošana</h3>
+		<div>
+			Lietotāju personas datus mēs izmantojam, lai:
+		</div>
+		<ul class="text text-justify">
+			<li>sniegtu savus pakalpojumus</li>
+			<li>risinātu domstarpības un noteiktu problēmas</li>
+			<li>veicinātu drošus darījumus un piemērotu savus noteikumus</li>
+			<li>mācītos no lietotāju pieredzes, novērtētu interesi par mūsu pakalpojumiem un informētu lietotājus par mūsu pakalpojumiem un to atjauninājumiem</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Datu izpaušana</h3>
+		<div>
+			<strong>Mēs nepārdodam un neiznomājam jūsu personas datus trešajām personām</strong>, taču mums var nākties izpaust personas datus, lai izpildītu juridiskus pienākumus, piemērotu savus noteikumus, atbildētu uz sūdzībām vai aizsargātu jebkuras personas tiesības vai īpašumu, vai garantētu tās drošību.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Datu glabāšana</h3>
+		<div>
+			Jūsu personas datus mēs glabājam tikai tik ilgi, cik nepieciešams apstrādes nolūkiem, saskaņā ar tiesību aktu prasībām.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Žurnālfaili</h3>
+		<div>
+			Katru reizi, kad tiek apmeklēta vietne
+			<strong>{{ legal_var('site-name') }}</strong>, mūsu sistēma žurnālfailos automātiski reģistrē datus un informāciju par apmeklētāja datorsistēmu. Tiek vākti šādi dati:
+		</div>
+		<ul class="text text-justify">
+			<li>informācija par pārlūkprogrammas veidu, valodu un izmantoto versiju;</li>
+			<li>lietotāja operētājsistēma;</li>
+			<li>lietotāja interneta pakalpojumu sniedzējs;</li>
+			<li>lietotāja IP adrese;</li>
+			<li>piekļuves datums un laiks/laika josla;</li>
+			<li>pieprasījuma saturs;</li>
+			<li>piekļuves statuss/http statusa kods;</li>
+			<li>tīmekļa lapas, no kurām lietotāja sistēma ir nonākusi mūsu vietnē;</li>
+			<li>tīmekļa lapas, ko lietotāja sistēma ir atvērusi ar mūsu vietnes starpniecību;</li>
+			<li>pārsūtīto datu apjoms;</li>
+		</ul>
+		<div>
+			Ja, atverot lapu, rodas kļūme, mēs reģistrējam identifikatoru, IP adresi, attiecīgo http pieprasījumu un datus, kas vajadzīgi kļūmes analīzei un novēršanai.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Datu drošība</h3>
+		<div>
+			Lai aizsargātu jūsu personas datus pret neatļautu piekļuvi vai izpaušanu, mēs izmantojam daudzus vispāratzītus tehniskus un organizatoriskus līdzekļus. Tomēr, kā jūs noteikti zināt, pilnīgas aizsardzības nav. Tāpēc šajā ziņā mēs nesniedzam nekādu garantiju.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Ieviestie pasākumi ir aprakstīti lapā <a href="{{ path('page_display', {page: legalPage.slug}) }}">Datu drošība</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Par personas datu drošību ir jārūpējas arī lietotājiem, kas apņemas neizpaust savu identifikatoru un paroli. Lietotāji apņemas arī nedalīties ar savu kontu.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Dublējumi</h3>
+		<div>
+			Dzēstie dati no vietnes pazūd uzreiz. Aptuveni 60 dienas tie var saglabāties vietnes dublējumos, kas nav publiski pieejami un tiek izmantoti tikai vietnes atjaunošanai pēc incidenta. Pēc tam tie tiek neatgriezeniski dzēsti.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Pārzinis</h3>
+		<div>
+			Par datu apstrādi un aizsardzību atbild
+			<strong>{{ legal_var('site-dpo') }}</strong>. Ar šo personu varat sazināties, izmantojot saziņas veidlapu vai lapā “Juridiskā informācija” norādītos līdzekļus.
+		</div>
+	</section>
+</div>

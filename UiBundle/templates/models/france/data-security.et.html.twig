@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Mida saame lubada</h2>
+		<div>
+			Ükski veebisait ei ole eksimatu ja ka <strong>{{ legal_var('site-name') }}</strong> ei väida seda enda kohta. Sellel lehel kirjeldatakse meetmeid, millega kaitstakse teie andmeid ja vähendatakse võimaliku intsidendi tagajärgi.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Ühendus saidiga</h2>
+		<div>
+			Teie brauseri ja saidi vaheline andmevahetus on krüpteeritud (https): see, mida te saidil sisestate, ei liigu võrgus avatekstina.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Lubatud sisu</h3>
+		<div>
+			Sait annab teie brauserile teada, millistest allikatest tohib sisu laadida (Content Security Policy). See piirab saidile sattunud pahatahtliku koodi mõju.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Paroolid</h2>
+		<div>
+			Teie parooli ei salvestata kunagi avatekstina: alles hoitakse ainult selle räsi ja meie parooli lugeda ei saa. Uus parool peab sisaldama nii väike- ja suurtähti, numbreid kui ka märke ning see lükatakse tagasi, kui see esineb mõnes teadaolevas andmelekkes.
+		</div>
+		<div>
+			Valige parool, mida te mujal ei kasuta. Me ei küsi teie parooli kunagi, ei e-posti ega telefoni teel.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Varukoopiad</h2>
+		<div>
+			Saidist tehakse korrapäraselt varukoopiaid, et seda saaks pärast intsidenti taastada. Need varukoopiad ei ole avalikult kättesaadavad.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Eraldi hoitav koopia</h3>
+		<div>
+			Üht koopiat hoitakse väljaspool serverit, kus sait asub.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Uuendused</h2>
+		<div>
+			Enne iga uue versiooni avaldamist võrreldakse saidi tarkvarakomponente teadaolevate turvanõrkuste avaliku loeteluga. Kui leitakse turvanõrkus, kõrvaldatakse see enne avaldamist.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Sõltumatu kontroll</h2>
+		<div>
+			Saidi turvaseadistust hindab Mozilla tasuta ja sõltumatu teenus Observatory. Viimase kontrolli (kuupäev: {{ legal_var('observatory-date') }}) tulemus oli hinne <strong>{{ legal_var('observatory-grade') }}</strong> skaalal F kuni A+.
+		</div>
+		<div>
+			Aruanne on avalik: {{ legal_var('observatory-report') }}. Hinne käib väljastpoolt nähtavate seadete, mitte saidi kogu turvalisuse kohta.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Turvanõrkusest teatamine</h2>
+		<div>
+			Kui arvate, et olete leidnud turvanõrkuse, kirjutage meile aadressil <strong>{{ legal_var('site-security-email') }}</strong>, kirjeldage, mida märkasite, ja lisage asjaomase lehe aadress. Palun ärge avalikustage turvanõrkust enne, kui oleme saanud selle parandada, ja ärge vaadake teiste inimeste andmeid.
+		</div>
+	</section>
+</div>

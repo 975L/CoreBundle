@@ -3832,7 +3832,7 @@
             </trans-unit>
             <trans-unit id="CX8vDp9">
                 <source>text.sessions_close</source>
-                <target>Cierra todas las demás sesiones abiertas en esta cuenta, «Recordarme» incluido: útil tras usar un ordenador compartido o perder un dispositivo. Usted sigue conectado aquí.</target>
+                <target>Cierra todas las demás sesiones abiertas en esta cuenta, «Mantener la sesión iniciada» incluido: útil tras usar un ordenador compartido o perder un dispositivo. Usted sigue conectado aquí.</target>
             </trans-unit>
             <trans-unit id="g6ka9K.">
                 <source>text.user_created</source>

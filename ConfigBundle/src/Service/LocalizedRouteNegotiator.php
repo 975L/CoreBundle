@@ -48,7 +48,7 @@ class LocalizedRouteNegotiator
 
         $locale = $request->getLocale();
 
-        $asked = $locale === $request->getPreferredLanguage($this->siteLocales->all())
+        $asked = $locale === $this->siteLocales->preferred($request)
             || $locale === $request->query->get('_locale')
             || ($request->hasPreviousSession() && $locale === $request->getSession()->get('_locale'));
 

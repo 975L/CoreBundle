@@ -87,6 +87,66 @@ class UserFormSeeder implements EmailTemplateProviderInterface
             'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Hasło', null],
             'cgu' => [FormField::TYPE_CHECKBOX, 'Akceptuję [regulamin]', '/pages/regulamin'],
         ],
+        'el' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Κωδικός πρόσβασης', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Αποδέχομαι τους [Όρους χρήσης]', '/pages/oroi-khrisis'],
+        ],
+        'cs' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Heslo', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Souhlasím s [Podmínkami používání]', '/pages/podminky-pouzivani'],
+        ],
+        'hu' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Jelszó', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Elfogadom a [Felhasználási feltételeket]', '/pages/felhasznalasi-feltetelek'],
+        ],
+        'ro' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Parolă', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Accept [condițiile generale de utilizare]', '/pages/conditii-generale-de-utilizare'],
+        ],
+        'sk' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Heslo', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Súhlasím s [podmienkami používania]', '/pages/podmienky-pouzivania'],
+        ],
+        'bg' => [
+            'email' => [FormField::TYPE_EMAIL, 'Имейл', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Парола', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Приемам [Общите условия за ползване]', '/pages/obshti-usloviya-za-polzvane'],
+        ],
+        'hr' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pošta', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Lozinka', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Prihvaćam [uvjete korištenja]', '/pages/uvjeti-koristenja'],
+        ],
+        'sl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pošta', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Geslo', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Sprejemam [pogoje uporabe]', '/pages/pogoji-uporabe'],
+        ],
+        'et' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Parool', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Nõustun [kasutustingimustega]', '/pages/kasutustingimused'],
+        ],
+        'lv' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pasts', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Parole', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Piekrītu [lietošanas noteikumiem]', '/pages/lietosanas-noteikumi'],
+        ],
+        'lt' => [
+            'email' => [FormField::TYPE_EMAIL, 'El. paštas', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Slaptažodis', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Sutinku su [naudojimo sąlygomis]', '/pages/naudojimo-salygos'],
+        ],
+        'is' => [
+            'email' => [FormField::TYPE_EMAIL, 'Netfang', null],
+            'plainPassword' => [FormField::TYPE_PASSWORD_REPEATED, 'Lykilorð', null],
+            'cgu' => [FormField::TYPE_CHECKBOX, 'Ég samþykki [notkunarskilmálana]', '/pages/notkunarskilmalar'],
+        ],
     ];
 
     // Links under the register button for existing or forgetful users; "/login" and a default page, a missing page leaving a dead link
@@ -138,6 +198,54 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         'pl' => [
             ['label' => 'Mam już konto, zaloguj się', 'url' => '/login'],
             ['label' => 'Nie pamiętasz hasła?', 'url' => '/pages/nie-pamietam-hasla'],
+        ],
+        'el' => [
+            ['label' => 'Έχω ήδη λογαριασμό, σύνδεση', 'url' => '/login'],
+            ['label' => 'Ξεχάσατε τον κωδικό πρόσβασης;', 'url' => '/pages/xekhasmenos-kodhikos-prosvasis'],
+        ],
+        'cs' => [
+            ['label' => 'Už mám účet, přihlásit se', 'url' => '/login'],
+            ['label' => 'Zapomenuté heslo?', 'url' => '/pages/zapomenute-heslo'],
+        ],
+        'hu' => [
+            ['label' => 'Már van fiókom, bejelentkezem', 'url' => '/login'],
+            ['label' => 'Elfelejtette a jelszavát?', 'url' => '/pages/elfelejtett-jelszo'],
+        ],
+        'ro' => [
+            ['label' => 'Am deja un cont, conectare', 'url' => '/login'],
+            ['label' => 'Ați uitat parola?', 'url' => '/pages/parola-uitata'],
+        ],
+        'sk' => [
+            ['label' => 'Už mám účet, prihlásiť sa', 'url' => '/login'],
+            ['label' => 'Zabudli ste heslo?', 'url' => '/pages/zabudnute-heslo'],
+        ],
+        'bg' => [
+            ['label' => 'Вече имам акаунт, вход', 'url' => '/login'],
+            ['label' => 'Забравена парола?', 'url' => '/pages/zabravena-parola'],
+        ],
+        'hr' => [
+            ['label' => 'Već imam račun, prijava', 'url' => '/login'],
+            ['label' => 'Zaboravili ste lozinku?', 'url' => '/pages/zaboravljena-lozinka'],
+        ],
+        'sl' => [
+            ['label' => 'Že imam račun, prijavi me', 'url' => '/login'],
+            ['label' => 'Ste pozabili geslo?', 'url' => '/pages/pozabljeno-geslo'],
+        ],
+        'et' => [
+            ['label' => 'Mul on juba konto, logi sisse', 'url' => '/login'],
+            ['label' => 'Unustasite parooli?', 'url' => '/pages/unustasite-parooli'],
+        ],
+        'lv' => [
+            ['label' => 'Man jau ir konts, pierakstīties', 'url' => '/login'],
+            ['label' => 'Aizmirsāt paroli?', 'url' => '/pages/aizmirsta-parole'],
+        ],
+        'lt' => [
+            ['label' => 'Jau turiu paskyrą, prisijungti', 'url' => '/login'],
+            ['label' => 'Pamiršote slaptažodį?', 'url' => '/pages/pamirsote-slaptazodi'],
+        ],
+        'is' => [
+            ['label' => 'Ég er með aðgang, skrá mig inn', 'url' => '/login'],
+            ['label' => 'Gleymt lykilorð?', 'url' => '/pages/gleymt-lykilord'],
         ],
     ];
 
@@ -191,6 +299,54 @@ class UserFormSeeder implements EmailTemplateProviderInterface
             ['label' => 'Wróć do logowania', 'url' => '/login'],
             ['label' => 'Utwórz konto', 'url' => '/pages/utworz-konto'],
         ],
+        'el' => [
+            ['label' => 'Επιστροφή στη σύνδεση', 'url' => '/login'],
+            ['label' => 'Δημιουργία λογαριασμού', 'url' => '/pages/dhimiouryia-logariasmou'],
+        ],
+        'cs' => [
+            ['label' => 'Zpět na přihlášení', 'url' => '/login'],
+            ['label' => 'Vytvořit účet', 'url' => '/pages/vytvorit-ucet'],
+        ],
+        'hu' => [
+            ['label' => 'Vissza a bejelentkezéshez', 'url' => '/login'],
+            ['label' => 'Fiók létrehozása', 'url' => '/pages/fiok-letrehozasa'],
+        ],
+        'ro' => [
+            ['label' => 'Înapoi la conectare', 'url' => '/login'],
+            ['label' => 'Creează un cont', 'url' => '/pages/creeaza-un-cont'],
+        ],
+        'sk' => [
+            ['label' => 'Späť na prihlásenie', 'url' => '/login'],
+            ['label' => 'Vytvoriť účet', 'url' => '/pages/vytvorit-ucet'],
+        ],
+        'bg' => [
+            ['label' => 'Обратно към входа', 'url' => '/login'],
+            ['label' => 'Създаване на акаунт', 'url' => '/pages/suzdavane-na-akaunt'],
+        ],
+        'hr' => [
+            ['label' => 'Natrag na prijavu', 'url' => '/login'],
+            ['label' => 'Izradi račun', 'url' => '/pages/izradi-racun'],
+        ],
+        'sl' => [
+            ['label' => 'Nazaj na prijavo', 'url' => '/login'],
+            ['label' => 'Ustvari račun', 'url' => '/pages/ustvari-racun'],
+        ],
+        'et' => [
+            ['label' => 'Tagasi sisselogimise juurde', 'url' => '/login'],
+            ['label' => 'Loo konto', 'url' => '/pages/loo-konto'],
+        ],
+        'lv' => [
+            ['label' => 'Atpakaļ uz pierakstīšanos', 'url' => '/login'],
+            ['label' => 'Izveidot kontu', 'url' => '/pages/izveidot-kontu'],
+        ],
+        'lt' => [
+            ['label' => 'Grįžti į prisijungimą', 'url' => '/login'],
+            ['label' => 'Sukurti paskyrą', 'url' => '/pages/sukurti-paskyra'],
+        ],
+        'is' => [
+            ['label' => 'Aftur í innskráningu', 'url' => '/login'],
+            ['label' => 'Stofna aðgang', 'url' => '/pages/stofna-adgang'],
+        ],
     ];
 
     // Same shape, for the "reset_password_request" Form - see ResetPasswordRequestFormAction for the FormActionInterface key processing it
@@ -230,6 +386,42 @@ class UserFormSeeder implements EmailTemplateProviderInterface
         ],
         'pl' => [
             'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'el' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+        ],
+        'cs' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'hu' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'ro' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'sk' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+        ],
+        'bg' => [
+            'email' => [FormField::TYPE_EMAIL, 'Имейл', null],
+        ],
+        'hr' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pošta', null],
+        ],
+        'sl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pošta', null],
+        ],
+        'et' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+        ],
+        'lv' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pasts', null],
+        ],
+        'lt' => [
+            'email' => [FormField::TYPE_EMAIL, 'El. paštas', null],
+        ],
+        'is' => [
+            'email' => [FormField::TYPE_EMAIL, 'Netfang', null],
         ],
     ];
 

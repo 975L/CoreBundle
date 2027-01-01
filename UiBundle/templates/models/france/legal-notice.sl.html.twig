@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Dostop do spletnega mesta</h2>
+		<div>
+			Opozarjamo vas na značilnosti in omejitve internetnega omrežja ter zavračamo vsakršno odgovornost za posledice vaše povezave s tem omrežjem prek spletnega mesta
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Zlasti ne odgovarjamo za premoženjsko ali nepremoženjsko škodo na vaši računalniški opremi in podatkih, shranjenih na njej, niti za posledice, ki bi jih to lahko imelo za vašo osebno, poklicno ali poslovno dejavnost.<br>
+			Prav tako ne odgovarjamo, če se ne bi mogli povezati s spletnim mestom
+			<strong>{{ legal_var('site-name') }}</strong>
+			zaradi tehnične okvare ali težave, povezane zlasti s preobremenjenostjo omrežja.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Lastnik</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Izdajanje</h2>
+		<div>
+			Odgovorna oseba za objavo:
+			<strong>{{ legal_var('site-director') }}</strong>,
+			prebivališče:
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Stik</h2>
+		<div>
+			Z nami lahko stopite v stik na enega od naslednjih načinov:
+		</div>
+		<ul class="text text-justify">
+			<li>obrazec za stik</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>po telefonu:
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Izdelava</h2>
+		<div>
+			Izdelava tega spletnega mesta:
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Gostovanje spletnega mesta</h2>
+		<div>
+			Ponudnik gostovanja tega spletnega mesta:
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Priloge</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

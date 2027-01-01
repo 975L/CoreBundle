@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>URL scheme of the site's mobile app (for instance "papacalin"), which a member's connection code is sent back to. Several separated by commas. Leave empty if the site has no app: connecting an app is then refused.</target>
+                <target>URL scheme of the site's mobile app (for instance "mysite"), which a member's connection code is sent back to. Several separated by commas. Leave empty if the site has no app: connecting an app is then refused.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>
@@ -340,7 +340,7 @@
             </trans-unit>
             <trans-unit id="Cni6boK">
                 <source>description.user_creation_notification</source>
-                <target>Send an email to the site ("Email to" address) whenever a user account is created</target>
+                <target>Send an email to the site ("Email (to)" address) whenever a user account is created</target>
             </trans-unit>
             <trans-unit id="qUH2vtE">
                 <source>description.user_inactivity_days</source>

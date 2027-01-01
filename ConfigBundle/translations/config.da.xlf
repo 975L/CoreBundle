@@ -1560,7 +1560,7 @@
             </trans-unit>
             <trans-unit id="YT1qsFL">
                 <source>label.group_credits</source>
-                <target>Kreditter</target>
+                <target>Kreditering</target>
             </trans-unit>
             <trans-unit id="XRPo6XS">
                 <source>label.group_email</source>
@@ -3832,7 +3832,7 @@
             </trans-unit>
             <trans-unit id="CX8vDp9">
                 <source>text.sessions_close</source>
-                <target>Lukker alle andre åbne sessioner på denne konto, også ”Husk mig”: nyttigt efter brug af en delt computer eller tab af en enhed. Du forbliver logget ind her.</target>
+                <target>Lukker alle andre åbne sessioner på denne konto, også ”Forbliv logget ind”: nyttigt efter brug af en delt computer eller tab af en enhed. Du forbliver logget ind her.</target>
             </trans-unit>
             <trans-unit id="g6ka9K.">
                 <source>text.user_created</source>

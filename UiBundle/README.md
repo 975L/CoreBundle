@@ -2079,7 +2079,7 @@ The blocks are emptied first, so the tile does what it is named after even if a 
 ## Legal models
 
 Pre-built legal templates are available for **France**, in French (`fr`), the language they are written in, and
-translated into Danish, Dutch, English, Finnish, German, Italian, Norwegian, Polish, Portuguese, Spanish and Swedish.
+translated into the other twenty-three languages the bundles speak.
 A translated model opens on a notice saying that the French version prevails, on a site offering French (page, PDF and
 e-mail attachments alike).
 They live here rather than in SiteBundle so a site running Ui with a satellite bundle (shop, book…) and no page

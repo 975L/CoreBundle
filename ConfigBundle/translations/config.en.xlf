@@ -448,7 +448,7 @@
             </trans-unit>
             <trans-unit id="9M8rHji">
                 <source>description.guided_step_config_registration_approval</source>
-                <target>On a private site, also tick « Registrations to approve » in Settings, Security group: each confirmed account then waits for your approval, given from the button of the email you receive.</target>
+                <target>On a private site, also tick "Registrations to approve" in Settings, Security group: each confirmed account then waits for your approval, given from the button of the email you receive.</target>
             </trans-unit>
             <trans-unit id="W.D1lDM">
                 <source>description.guided_step_config_registration_done</source>
@@ -656,7 +656,7 @@
             </trans-unit>
             <trans-unit id="n9r4S2p">
                 <source>flash.config_prune_deleted</source>
-                <target>%count% config entrie(s) deleted</target>
+                <target>%count% config entry(ies) deleted</target>
             </trans-unit>
             <trans-unit id="pFXTVkA">
                 <source>flash.config_prune_nothing_deleted</source>
@@ -3832,7 +3832,7 @@
             </trans-unit>
             <trans-unit id="CX8vDp9">
                 <source>text.sessions_close</source>
-                <target>Closes every other session open on this account, "Remember me" included: useful after using a shared computer or losing a device. You stay signed in here.</target>
+                <target>Closes every other session open on this account, "Keep me signed in" included: useful after using a shared computer or losing a device. You stay signed in here.</target>
             </trans-unit>
             <trans-unit id="g6ka9K.">
                 <source>text.user_created</source>

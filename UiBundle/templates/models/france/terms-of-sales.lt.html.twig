@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Dalykas</h2>
+		<div>
+			Šiomis pardavimo sąlygomis nustatomos sutartinės sąlygos, taikomos kiekvienam naudotojo pirkimui svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Jos taikomos nuo paskelbimo momento.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Sutikimas su sąlygomis</h2>
+		<div>
+			Kiekvienas pirkimas svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>
+			reiškia visišką ir besąlygišką sutikimą su galiojančiomis pardavimo sąlygomis.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Pakeitimai</h2>
+		<div>
+			Pasiliekame galimybę bet kada pakeisti visas šias pardavimo sąlygas ar jų dalį. Kviečiame reguliariai jas peržiūrėti ir susipažinti su padarytais pakeitimais. Jos taikomos nuo paskelbimo momento.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Kainos</h2>
+		<div>
+			Taikomos pirkimo dieną galiojančios kainos svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>. Jos gali būti bet kada pakeistos. Visos mūsų kainos nurodytos su visais mokesčiais (su PVM).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Mokėjimas</h2>
+		<div>
+			Už pirkinius mokama mokėjimo būdais, siūlomais svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.lt.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.lt.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Pristatymas</h2>
+		<div>
+			Fizinės prekės siunčiamos į užsakant siūlomas vietas. Skaitmeninės prekės pateikiamos iš karto patvirtinus mokėjimą: jas galima atsisiųsti arba rasti naudotojo paskyroje, o paslaugos teikiamos jų aprašyme nurodyta tvarka.
+			<br>
+			Pristatymo mokestis, pirkimo suma, nuo kurios pristatymas nemokamas (jei taikoma), ir išsiuntimo terminas nurodomi parduotuvėje ir dar kartą parodomi prieš galutinai patvirtinant užsakymą. Už skaitmenines prekes ir paslaugas pristatymo mokestis neimamas.
+			<br>
+			Pagal Prancūzijos vartotojų kodekso (Code de la consommation) L 216-1 straipsnį, jei nenurodyta kita data, užsakymas pristatomas nepagrįstai nedelsiant ir ne vėliau kaip per trisdešimt (30) dienų nuo sutarties sudarymo. Praėjus šiam terminui, naudotojas gali nutraukti sutartį, jei pareikalavo, kad pristatytume per pagrįstą papildomą terminą, ir tai nebuvo padaryta; tokiu atveju ne vėliau kaip per keturiolika (14) dienų nuo sutarties nutraukimo jam grąžinamos visos sumokėtos sumos.
+			<br>
+			Prekės praradimo ar gedimo rizika perduodama naudotojui, kai jis arba jo nurodyta trečioji šalis fiziškai įgyja prekę.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Pinigų grąžinimas</h2>
+		<div>
+			Už nepanaudotas paslaugas pinigai grąžinami per teisės aktuose nustatytą sutarties atsisakymo laikotarpį.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Sutarties atsisakymas</h2>
+		<div>
+			Pagal Prancūzijos vartotojų kodekso L 221-18 straipsnį naudotojas gali atsisakyti sutarties per keturiolika (14) pilnų dienų, nenurodydamas savo sprendimo priežasčių. Parduodant prekes šis terminas skaičiuojamas nuo kitos dienos po prekės gavimo, o teikiant paslaugas – nuo kitos dienos po sutarties sudarymo. Jei terminas baigiasi šeštadienį, sekmadienį ar švenčių dieną, jis pratęsiamas iki artimiausios darbo dienos.
+			<br>
+			Patvirtindamas paslaugos užsakymą, kurį prašo vykdyti nedelsiant, naudotojas, kuris yra privatus asmuo, sutinka, kad paslaugą pradėtume teikti nepasibaigus terminui, ir lieka skolingas sumą, atitinkančią tai, kas jam buvo suteikta iki sutarties atsisakymo.
+			<br>
+			Pagal Prancūzijos vartotojų kodekso L 221-28 straipsnį teise atsisakyti sutarties negalima pasinaudoti dėl fizinėje laikmenoje neįrašyto skaitmeninio turinio, kurį pradėta teikti gavus išankstinį aiškų naudotojo sutikimą ir jam aiškiai atsisakius teisės atsisakyti sutarties; taip yra skaitmeninių prekių, kurios iš karto patvirtinus mokėjimą pateikiamos atsisiųsti arba naudotojo paskyroje, atveju. Šia teise taip pat negalima pasinaudoti dėl prekių, pagamintų pagal naudotojo nurodytas specifikacijas arba aiškiai pritaikytų jo asmeninėms reikmėms, ir dėl paslaugų, kurios gavus išankstinį aiškų naudotojo sutikimą visiškai suteiktos nepasibaigus terminui.
+			<br>
+			Sutarties atsisakymo tvarka yra tokia:
+		</div>
+		<ol>
+			<li>Pranešti mums apie sprendimą atsisakyti sutarties nedviprasmišku pareiškimu, susisiekiant su mumis arba pasinaudojant toliau pateikta forma</li>
+			<li>Mūsų tarnybos patikrina prašymo pagrįstumą</li>
+			<li>Grąžinama prekė, jei taikoma</li>
+			<li>Prašymas priimamas ir nustatyta suma grąžinama naudojant tą pačią mokėjimo priemonę
+				<strong>ARBA</strong>
+				prašymas atmetamas pateikiant paaiškinimą</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Pavyzdinė sutarties atsisakymo forma</h3>
+		<div class="legal-boxed">
+			(Šią formą pildyti ir grąžinti tik tada, jei norite atsisakyti sutarties.)
+			<br>
+			Kam:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Aš/Mes (*) pranešu (-ame), kad atsisakau (-ome) toliau išvardytų prekių pardavimo (*)/toliau nurodytos paslaugos teikimo sutarties (*):
+			<br>
+			Užsakytos (*)/gautos (*):
+			<br>
+			Vartotojo (-ų) vardas, pavardė:
+			<br>
+			Vartotojo (-ų) adresas:
+			<br>
+			Vartotojo (-ų) parašas (-ai) (tik jei forma pateikiama popieriuje):
+			<br>
+			Data:
+			<br>
+			(*) Išbraukti, kas nereikalinga.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Prekių grąžinimas</h2>
+		<div>
+			Atsisakius sutarties, prekė turi būti mums išsiųsta atgal nedelsiant ir bet kuriuo atveju ne vėliau kaip per keturiolika (14) dienų nuo pranešimo apie sprendimą atsisakyti sutarties. Jei parduotuvėje nenurodyta kitaip, grąžinimo išlaidas padengia naudotojas.
+			<br>
+			Grąžinama prekė turi būti sukomplektuota ir tokios būklės, kad ją būtų galima vėl parduoti. Naudotojas atsako tik už prekės vertės sumažėjimą dėl veiksmų su preke, nebūtinų nustatyti, koks yra prekės pobūdis, savybės ir kaip ji veikia.
+			<br>
+			Pinigai, įskaitant pradines standartinio pristatymo išlaidas, grąžinami ne vėliau kaip per keturiolika (14) dienų nuo prekės atgavimo arba jos išsiuntimo įrodymo pateikimo, naudojant tą pačią mokėjimo priemonę kaip ir užsakant. Papildomos išlaidos dėl pasirinkto brangesnio pristatymo būdo nei siūlomas standartinis negrąžinamos.
+			<br>
+			Apie gautą sugadintą, nesukomplektuotą ar užsakymo neatitinkančią prekę reikia mums pranešti susisiekiant su mumis: tokiu atveju jos grąžinimu ir pakeitimu pasirūpiname savo sąskaita ir remtis teise atsisakyti sutarties nebūtina.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Teisinės garantijos</h2>
+		<div>
+			Nepaisant jokios komercinės garantijos, naudotojas, kuris yra vartotojas, naudojasi toliau pateiktomis teisinėmis garantijomis, kurių formuluotės nustatytos Prancūzijos vartotojų kodekso D 211-2 (prekės), D 211-3 ir D 211-4 (skaitmeninis turinys ir skaitmeninės paslaugos) straipsnių prieduose.
+		</div>
+		<h3 data-legal-id="warranties.goods">Prekės</h3>
+		<div class="legal-boxed">
+			<p>Atsiradus neatitikčiai, vartotojas gali pasinaudoti teisine atitikties garantija per dvejus metus nuo prekės pristatymo. Šiuo laikotarpiu vartotojas privalo įrodyti tik neatitikties buvimą, bet ne jos atsiradimo datą.</p>
+			<p>Jei prekės pirkimo–pardavimo sutartyje numatyta, kad skaitmeninis turinys ar skaitmeninė paslauga nepertraukiamai teikiami ilgiau nei dvejus metus, teisinė garantija šiam skaitmeniniam turiniui ar šiai skaitmeninei paslaugai taikoma visą numatytą teikimo laikotarpį. Šiuo laikotarpiu vartotojas privalo įrodyti tik skaitmeninio turinio ar skaitmeninės paslaugos neatitikties buvimą, bet ne jos atsiradimo datą.</p>
+			<p>Pagal teisinę atitikties garantiją prekiautojas privalo, jei taikoma, pateikti visus naujinius, būtinus prekės atitikčiai išlaikyti.</p>
+			<p>Teisinė atitikties garantija suteikia vartotojui teisę, kad prekė būtų pataisyta ar pakeista per trisdešimt dienų nuo jo prašymo, nemokamai ir nesukeliant jam didelių nepatogumų.</p>
+			<p>Jei prekė pataisoma pagal teisinę atitikties garantiją, vartotojui pradinė garantija pratęsiama šešiais mėnesiais.</p>
+			<p>Jei vartotojas prašo prekę pataisyti, bet pardavėjas primeta jos pakeitimą, teisinė atitikties garantija atnaujinama dvejų metų laikotarpiui nuo prekės pakeitimo dienos.</p>
+			<p>Vartotojas gali pasilikti prekę ir gauti pirkimo kainos sumažinimą arba nutraukti sutartį ir, grąžinęs prekę, atgauti visą sumokėtą sumą, jei:</p>
+			<ol>
+				<li>prekiautojas atsisako prekę pataisyti ar pakeisti;</li>
+				<li>prekė pataisoma ar pakeičiama praėjus daugiau kaip trisdešimčiai dienų;</li>
+				<li>prekės pataisymas ar pakeitimas sukelia vartotojui didelių nepatogumų, visų pirma kai galutinai vartotojui tenka neatitinkančios prekės atsiėmimo ar išvežimo išlaidos arba pataisytos ar pakeistos prekės įrengimo išlaidos;</li>
+				<li>prekės neatitiktis išlieka nepaisant nesėkmingo pardavėjo bandymo užtikrinti atitiktį.</li>
+			</ol>
+			<p>Vartotojas taip pat turi teisę į prekės kainos sumažinimą arba sutarties nutraukimą, kai neatitiktis yra tokia didelė, kad pagrįsta nedelsiant sumažinti kainą arba nutraukti sutartį. Tokiu atveju vartotojas neprivalo prieš tai prašyti prekę pataisyti ar pakeisti.</p>
+			<p>Vartotojas neturi teisės nutraukti pirkimo–pardavimo sutarties, jei neatitiktis yra nedidelė.</p>
+			<p>Laikotarpiu, kai prekė negali būti naudojama, nes yra taisoma ar keičiama, likusios garantijos eiga sustabdoma, kol pristatoma sutvarkyta prekė.</p>
+			<p>Pirmiau nurodytos teisės kyla taikant Prancūzijos vartotojų kodekso L. 217-1–L. 217-32 straipsnius.</p>
+			<p>Pardavėjui, kuris nesąžiningai trukdo pasinaudoti teisine atitikties garantija, gresia civilinė bauda iki 300 000 eurų; ji gali būti padidinta iki 10 % vidutinės metinės apyvartos (Prancūzijos vartotojų kodekso L. 241-5 straipsnis).</p>
+			<p>Vartotojas taip pat naudojasi teisine garantija dėl paslėptų trūkumų pagal Prancūzijos civilinio kodekso (Code civil) 1641–1649 straipsnius dvejus metus nuo trūkumo aptikimo. Ši garantija suteikia teisę į kainos sumažinimą, jei prekė pasiliekama, arba į visos sumos grąžinimą, jei prekė grąžinama.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Skaitmeninis turinys ir skaitmeninės paslaugos</h3>
+		<div class="legal-boxed">
+			<p>Atsiradus neatitikčiai, vartotojas gali pasinaudoti teisine atitikties garantija per dvejus metus nuo skaitmeninio turinio ar skaitmeninės paslaugos pateikimo. Vienus metus nuo pateikimo dienos vartotojas privalo įrodyti tik neatitikties buvimą, bet ne jos atsiradimo datą.</p>
+			<p>Jei sutartyje numatyta, kad skaitmeninis turinys ar skaitmeninė paslauga teikiami nepertraukiamai, teisinė garantija šiam skaitmeniniam turiniui ar šiai skaitmeninei paslaugai taikoma visą numatytą teikimo laikotarpį. Šiuo laikotarpiu vartotojas privalo įrodyti tik neatitikties buvimą, bet ne jos atsiradimo datą.</p>
+			<p>Pagal teisinę atitikties garantiją privaloma pateikti visus naujinius, būtinus skaitmeninio turinio ar skaitmeninės paslaugos atitikčiai išlaikyti.</p>
+			<p>Teisinė atitikties garantija suteikia vartotojui teisę, kad skaitmeninio turinio ar skaitmeninės paslaugos atitiktis būtų užtikrinta nepagrįstai nedelsiant po jo prašymo, nemokamai ir nesukeliant jam didelių nepatogumų.</p>
+			<p>Vartotojas gali pasilikti skaitmeninį turinį ar skaitmeninę paslaugą ir gauti kainos sumažinimą arba nutraukti sutartį ir, atsisakęs skaitmeninio turinio ar skaitmeninės paslaugos, atgauti visą sumokėtą sumą, jei:</p>
+			<ol>
+				<li>prekiautojas atsisako užtikrinti skaitmeninio turinio ar skaitmeninės paslaugos atitiktį;</li>
+				<li>skaitmeninio turinio ar skaitmeninės paslaugos atitikties užtikrinimas nepagrįstai vėluoja;</li>
+				<li>skaitmeninio turinio ar skaitmeninės paslaugos atitikties negalima užtikrinti nesukeliant vartotojui išlaidų;</li>
+				<li>skaitmeninio turinio ar skaitmeninės paslaugos atitikties užtikrinimas sukelia vartotojui didelių nepatogumų;</li>
+				<li>skaitmeninio turinio ar skaitmeninės paslaugos neatitiktis išlieka nepaisant nesėkmingo prekiautojo bandymo užtikrinti atitiktį.</li>
+			</ol>
+			<p>Vartotojas taip pat turi teisę į kainos sumažinimą arba sutarties nutraukimą, kai neatitiktis yra tokia didelė, kad pagrįsta nedelsiant sumažinti kainą arba nutraukti sutartį. Tokiu atveju vartotojas neprivalo prieš tai prašyti užtikrinti skaitmeninio turinio ar skaitmeninės paslaugos atitiktį.</p>
+			<p>Jei neatitiktis yra nedidelė, vartotojas turi teisę panaikinti sutartį tik tuo atveju, kai sutartyje nenumatyta mokėti kainos.</p>
+			<p>Laikotarpiu, kai skaitmeninis turinys ar skaitmeninė paslauga neprieinami, nes atkuriama jų atitiktis, likusios garantijos eiga sustabdoma, kol vėl pateikiamas atitinkantis skaitmeninis turinys ar skaitmeninė paslauga.</p>
+			<p>Pirmiau nurodytos teisės kyla taikant Prancūzijos vartotojų kodekso L. 224-25-1–L. 224-25-31 straipsnius.</p>
+			<p>Prekiautojui, kuris nesąžiningai trukdo pasinaudoti teisine atitikties garantija, gresia civilinė bauda iki 300 000 eurų; ji gali būti padidinta iki 10 % vidutinės metinės apyvartos (Prancūzijos vartotojų kodekso L. 242-18-1 straipsnis).</p>
+			<p>Be to, vartotojas naudojasi teisine garantija dėl paslėptų trūkumų pagal Prancūzijos civilinio kodekso 1641–1649 straipsnius dvejus metus nuo trūkumo aptikimo. Ši garantija suteikia teisę į kainos sumažinimą, jei skaitmeninis turinys ar skaitmeninė paslauga pasiliekami, arba į visos sumos grąžinimą, jei skaitmeninio turinio ar skaitmeninės paslaugos atsisakoma.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Atsakomybė</h2>
+		<div>
+			Mums negali kilti atsakomybė už užsakymo neįvykdymą ar netinkamą įvykdymą, jei tai įvyko dėl naudotojo kaltės arba dėl laikinų nenugalimos jėgos (force majeure) aplinkybių; priešingu atveju gali būti pradėta pinigų grąžinimo procedūra.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Ginčai</h2>
+		<div>
+			Kilus ginčui, taikoma tokia tvarka:
+		</div>
+		<ol>
+			<li>Susisiekti su mumis, kad ginčas būtų išspręstas taikiai</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Negavus tenkinančio atsakymo, nemokamai kreiptis į vartotojų ginčų tarpininką:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Nepavykus susitarti, kreiptis į
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">vartotojų ginčų tarpininką</a>
+				</li>
+			{% endif %}
+			<li>Kraštutiniu atveju kreiptis į kompetentingą teismą</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Taikytina teisė ir teismingumas</h2>
+		<div>
+			Šioms pardavimo sąlygoms taikoma Prancūzijos teisė. Visi ginčai dėl šių sąlygų aiškinimo ir vykdymo priklauso išimtinei Prancūzijos teismų, konkrečiai – teismų, esančių Prancūzijos departamente, kuriame yra svetainę leidžiančios įmonės buveinė, jurisdikcijai (svetainė:
+			<strong>{{ legal_var('site-name') }}</strong>), nepažeidžiant vartotojo galimybės kreiptis į savo gyvenamosios vietos teismą (Prancūzijos vartotojų kodekso R.631-3 straipsnis).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Kitos nuostatos</h2>
+		<div>
+			Jei kuri nors pardavimo sąlygų dalis dėl kokios nors priežasties pasirodytų neteisėta, negaliojanti ar netaikytina, tos nuostatos būtų laikomos neįrašytomis, o kitų nuostatų galiojimas dėl to nepasikeistų ir jos būtų taikomos toliau, nebent tai būtų esminė ir lemiama nuostata, paskatinusi pirkti svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Visos pretenzijos turi būti siunčiamos mums svetainėje nurodytais kontaktais.<br>
+			Pardavimo sąlygoms taikoma Prancūzijos teisė.
+		</div>
+	</section>
+</div>

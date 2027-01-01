@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Priekšmets</h2>
+		<div>
+			Šo pārdošanas noteikumu mērķis ir noteikt līguma nosacījumus, kas piemērojami jebkuram lietotāja pirkumam vietnē
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Tie ir piemērojami no to publicēšanas brīža.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Piekrišana</h2>
+		<div>
+			Jebkurš pirkums vietnē
+			<strong>{{ legal_var('site-name') }}</strong>
+			nozīmē pilnīgu un bezierunu piekrišanu spēkā esošajiem pārdošanas noteikumiem.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Grozījumi</h2>
+		<div>
+			Mēs paturam iespēju jebkurā laikā pilnībā vai daļēji grozīt šos pārdošanas noteikumus. Aicinām tos regulāri pārlasīt, lai uzzinātu par veiktajām izmaiņām. Tie ir piemērojami no publicēšanas brīža.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Cenas</h2>
+		<div>
+			Tiek piemērotas cenas, kas ir spēkā pirkuma dienā vietnē
+			<strong>{{ legal_var('site-name') }}</strong>. Tās var mainīt jebkurā laikā. Visas mūsu cenas ir norādītas ar visiem nodokļiem (ar PVN).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Maksājums</h2>
+		<div>
+			Par pirkumu maksā ar maksāšanas līdzekļiem, kas tiek piedāvāti vietnē
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.lv.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.lv.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Piegāde</h2>
+		<div>
+			Fiziskās preces tiek nosūtītas uz galamērķiem, kas tiek piedāvāti pasūtīšanas laikā. Digitālās preces kļūst pieejamas, tiklīdz ir apstiprināts maksājums, – lejupielādei vai lietotāja kontā –, un pakalpojumi tiek sniegti atbilstoši to aprakstā norādītajai kārtībai.
+			<br>
+			Piegādes maksa, pirkuma summa, no kuras piegāde, iespējams, ir bez maksas, un nosūtīšanas termiņš ir norādīti veikalā un tiek atgādināti pirms pasūtījuma galīgās apstiprināšanas. Par digitālajām precēm un pakalpojumiem piegādes maksa netiek iekasēta.
+			<br>
+			Saskaņā ar Francijas Patērētāju tiesību kodeksa (Code de la consommation) L 216-1. pantu, ja nav norādīts cits datums, pasūtījums tiek piegādāts bez nepamatotas kavēšanās un ne vēlāk kā trīsdesmit (30) dienas pēc līguma noslēgšanas. Ja šis termiņš ir pagājis, lietotājs var lauzt līgumu pēc tam, kad ir aicinājis mūs veikt piegādi saprātīgā papildu termiņā un tas nav ievērots; tādā gadījumā lietotājam ne vēlāk kā četrpadsmit (14) dienas pēc līguma laušanas tiek atmaksātas visas samaksātās summas.
+			<br>
+			Preces nozaudēšanas vai bojājuma risks pāriet lietotājam brīdī, kad lietotājs vai trešā persona, ko tas izraudzījies, iegūst preci fiziskā valdījumā.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Naudas atmaksa</h2>
+		<div>
+			Par neizmantotiem pakalpojumiem naudu var atgūt likumā noteiktajā atteikuma termiņā.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Atteikuma tiesības</h2>
+		<div>
+			Saskaņā ar Francijas Patērētāju tiesību kodeksa L 221-18. pantu lietotājam ir četrpadsmit (14) pilnu dienu termiņš, lai atteiktos no līguma, nenorādot sava lēmuma iemeslu. Preču pārdošanas gadījumā šis termiņš sākas nākamajā dienā pēc preces saņemšanas, bet pakalpojumu gadījumā – nākamajā dienā pēc līguma noslēgšanas. Ja termiņš beidzas sestdienā, svētdienā vai svētku dienā, tas tiek pagarināts līdz nākamajai darba dienai.
+			<br>
+			Apstiprinot pakalpojumu, kura tūlītēja izpilde tiek pieprasīta, lietotājs, kas ir privātpersona, piekrīt, ka mēs to sākam sniegt pirms termiņa beigām, un viņam ir jāsamaksā summa, kas atbilst tam, kas sniegts līdz atteikumam.
+			<br>
+			Saskaņā ar Francijas Patērētāju tiesību kodeksa L 221-28. pantu atteikuma tiesības nevar izmantot attiecībā uz digitālo saturu, kas netiek piegādāts materiālā datu nesējā, ja tā izpilde ir sākta ar lietotāja iepriekš skaidri paustu piekrišanu un lietotājs ir skaidri atteicies no savām atteikuma tiesībām; tas attiecas uz digitālajām precēm, kas kļūst pieejamas, tiklīdz ir apstiprināts maksājums, – lejupielādei vai lietotāja kontā. Tās nevar izmantot arī attiecībā uz precēm, kas izgatavotas pēc lietotāja specifikācijām vai ir nepārprotami personalizētas, un attiecībā uz pakalpojumiem, kas ar lietotāja iepriekš skaidri paustu piekrišanu ir pilnībā sniegti pirms termiņa beigām.
+			<br>
+			Atteikuma procedūra ir šāda:
+		</div>
+		<ol>
+			<li>Paziņot mums par lēmumu atteikties no līguma ar nepārprotamu paziņojumu, sazinoties ar mums vai izmantojot tālāk iekļauto veidlapu</li>
+			<li>Mūsu dienesti pārbauda pieprasījuma derīgumu</li>
+			<li>Attiecīgā gadījumā prece tiek nosūtīta atpakaļ</li>
+			<li>Pieprasījums tiek pieņemts, un noteiktā summa tiek atmaksāta ar izmantoto maksāšanas līdzekli,
+				<strong>VAI</strong>
+				pieprasījums tiek noraidīts, sniedzot paskaidrojumu</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Atteikuma veidlapas paraugs</h3>
+		<div class="legal-boxed">
+			(aizpildiet un nosūtiet šo veidlapu tikai tad, ja vēlaties atteikties no līguma)
+			<br>
+			Adresāts:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Es/mēs (*) paziņoju/paziņojam, ka es/mēs (*) vēlos/vēlamies atteikties no manis/mūsu (*) noslēgtā pārdošanas līguma par šādu preču iegādi (*)/pakalpojumu sniegšanu (*):
+			<br>
+			Pasūtīšanas datums (*)/saņemšanas datums (*):
+			<br>
+			Patērētāja(-u) vārds(-i) un uzvārds(-i):
+			<br>
+			Patērētāja(-u) adrese:
+			<br>
+			Patērētāja(-u) paraksts (tikai tad, ja šo veidlapu nosūta uz papīra):
+			<br>
+			Datums:
+			<br>
+			(*) Nevajadzīgo svītrot.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Preču atgriešana</h2>
+		<div>
+			Atteikuma gadījumā prece mums jānosūta atpakaļ bez nepamatotas kavēšanās un ne vēlāk kā četrpadsmit (14) dienas pēc paziņojuma par lēmumu atteikties no līguma. Ja veikalā nav norādīts citādi, atpakaļ sūtīšanas izmaksas sedz lietotājs.
+			<br>
+			Prece jāatgriež pilnā komplektā un tādā stāvoklī, lai to varētu pārdot no jauna. Lietotājs ir atbildīgs tikai par preces vērtības samazināšanos, kas radusies, rīkojoties ar preci citādi, nekā nepieciešams, lai konstatētu tās veidu, īpašības un darbību.
+			<br>
+			Nauda, ieskaitot sākotnējās standarta piegādes izmaksas, tiek atmaksāta ne vēlāk kā četrpadsmit (14) dienas pēc preces saņemšanas atpakaļ vai pierādījuma par tās nosūtīšanu, izmantojot to pašu maksāšanas līdzekli, ar ko samaksāts par pasūtījumu. Papildu izmaksas par piegādes veidu, kas ir dārgāks par standarta piedāvājumu, netiek atmaksātas.
+			<br>
+			Ja saņemtā prece ir bojāta, nepilnīga vai neatbilst pasūtījumam, par to mums jāpaziņo, sazinoties ar mums: tādā gadījumā tās atgriešanu un nomaiņu uzņemamies mēs un nav jāatsaucas uz atteikuma tiesībām.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Juridiskās garantijas</h2>
+		<div>
+			Neatkarīgi no jebkādas komerciālās garantijas lietotājam, kas ir patērētājs, ir tālāk izklāstītās juridiskās garantijas, kuru formulējums ir noteikts Francijas Patērētāju tiesību kodeksa D 211-2. panta (preces), D 211-3. un D 211-4. panta (digitālais saturs un digitālie pakalpojumi) pielikumos.
+		</div>
+		<h3 data-legal-id="warranties.goods">Preces</h3>
+		<div class="legal-boxed">
+			<p>Patērētājam ir divu gadu termiņš no preces piegādes, lai neatbilstības gadījumā panāktu juridiskās atbilstības garantijas izpildi. Šajā termiņā patērētājam ir jāpierāda tikai neatbilstības esība, nevis diena, kad tā kļuvusi redzama.</p>
+			<p>Ja preces pārdošanas līgumā ir paredzēts, ka digitālais saturs vai digitālais pakalpojums tiek nepārtraukti sniegts ilgāk par diviem gadiem, juridiskā garantija šim digitālajam saturam vai digitālajam pakalpojumam ir piemērojama visā paredzētajā sniegšanas laikposmā. Šajā termiņā patērētājam ir jāpierāda tikai digitālā satura vai digitālā pakalpojuma neatbilstības esība, nevis diena, kad tā kļuvusi redzama.</p>
+			<p>Juridiskā atbilstības garantija uzliek tirgotājam pienākumu attiecīgā gadījumā nodrošināt visus atjauninājumus, kas vajadzīgi, lai saglabātu preces atbilstību.</p>
+			<p>Juridiskā atbilstības garantija dod patērētājam tiesības uz preces labošanu vai nomaiņu trīsdesmit dienu laikā pēc viņa pieprasījuma, bez maksas un bez būtiskām neērtībām viņam.</p>
+			<p>Ja prece tiek salabota saskaņā ar juridisko atbilstības garantiju, patērētājam sākotnējā garantija tiek pagarināta par sešiem mēnešiem.</p>
+			<p>Ja patērētājs pieprasa preces labošanu, bet pārdevējs uzspiež nomaiņu, juridiskā atbilstības garantija tiek atjaunota uz diviem gadiem no preces nomaiņas dienas.</p>
+			<p>Patērētājs var panākt pirkuma cenas samazinājumu, paturot preci, vai izbeigt līgumu un saņemt visu naudu atpakaļ, atdodot preci, ja:</p>
+			<ol>
+				<li>tirgotājs atsakās preci salabot vai nomainīt;</li>
+				<li>preces labošana vai nomaiņa notiek vēlāk nekā pēc trīsdesmit dienām;</li>
+				<li>preces labošana vai nomaiņa rada patērētājam būtiskas neērtības, jo īpaši tad, ja patērētājs galīgi sedz neatbilstošās preces atpakaļ pieņemšanas vai aizvešanas izmaksas vai ja viņš sedz salabotās preces vai aizstājējpreces uzstādīšanas izmaksas;</li>
+				<li>preces neatbilstība saglabājas, lai gan pārdevējs ir nesekmīgi mēģinājis panākt tās atbilstību.</li>
+			</ol>
+			<p>Patērētājam ir tiesības uz preces cenas samazinājumu vai līguma izbeigšanu arī tad, ja neatbilstība ir tik nopietna, ka attaisno tūlītēju cenas samazinājumu vai līguma izbeigšanu. Šādā gadījumā patērētājam nav iepriekš jāpieprasa preces labošana vai nomaiņa.</p>
+			<p>Patērētājam nav tiesību izbeigt pārdošanas līgumu, ja neatbilstība ir nebūtiska.</p>
+			<p>Jebkurš laikposms, kurā prece nav lietojama tās labošanas vai nomaiņas dēļ, aptur atlikušo garantijas termiņu līdz atjaunotās preces piegādei.</p>
+			<p>Iepriekš minētās tiesības izriet no Francijas Patērētāju tiesību kodeksa L. 217-1. līdz L. 217-32. panta piemērošanas.</p>
+			<p>Pārdevējam, kas ļaunticīgi kavē juridiskās atbilstības garantijas izpildi, draud civiltiesisks naudas sods līdz 300 000 euro, ko var palielināt līdz 10 % no gada vidējā apgrozījuma (Francijas Patērētāju tiesību kodeksa L. 241-5. pants).</p>
+			<p>Patērētājam ir arī juridiskā garantija attiecībā uz slēptiem defektiem saskaņā ar Francijas Civilkodeksa (Code civil) 1641.–1649. pantu divus gadus no defekta atklāšanas. Šī garantija dod tiesības uz cenas samazinājumu, ja prece tiek paturēta, vai uz pilnu naudas atmaksu, ja prece tiek atdota.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitālais saturs un digitālie pakalpojumi</h3>
+		<div class="legal-boxed">
+			<p>Patērētājam ir divu gadu termiņš no digitālā satura vai digitālā pakalpojuma sniegšanas, lai neatbilstības gadījumā panāktu juridiskās atbilstības garantijas izpildi. Viena gada laikā no sniegšanas dienas patērētājam ir jāpierāda tikai neatbilstības esība, nevis diena, kad tā kļuvusi redzama.</p>
+			<p>Ja līgumā ir paredzēts, ka digitālais saturs vai digitālais pakalpojums tiek sniegts nepārtraukti, juridiskā garantija šim digitālajam saturam vai digitālajam pakalpojumam ir piemērojama visā paredzētajā sniegšanas laikposmā. Šajā termiņā patērētājam ir jāpierāda tikai neatbilstības esība, nevis diena, kad tā kļuvusi redzama.</p>
+			<p>Juridiskā atbilstības garantija uzliek pienākumu nodrošināt visus atjauninājumus, kas vajadzīgi, lai saglabātu digitālā satura vai digitālā pakalpojuma atbilstību.</p>
+			<p>Juridiskā atbilstības garantija dod patērētājam tiesības uz digitālā satura vai digitālā pakalpojuma atbilstības nodrošināšanu bez nepamatotas kavēšanās pēc viņa pieprasījuma, bez maksas un bez būtiskām neērtībām viņam.</p>
+			<p>Patērētājs var panākt cenas samazinājumu, paturot digitālo saturu vai digitālo pakalpojumu, vai izbeigt līgumu un saņemt visu naudu atpakaļ, atsakoties no digitālā satura vai digitālā pakalpojuma, ja:</p>
+			<ol>
+				<li>tirgotājs atsakās nodrošināt digitālā satura vai digitālā pakalpojuma atbilstību;</li>
+				<li>digitālā satura vai digitālā pakalpojuma atbilstības nodrošināšana tiek nepamatoti kavēta;</li>
+				<li>digitālā satura vai digitālā pakalpojuma atbilstību nevar nodrošināt, neradot patērētājam izmaksas;</li>
+				<li>digitālā satura vai digitālā pakalpojuma atbilstības nodrošināšana rada patērētājam būtiskas neērtības;</li>
+				<li>digitālā satura vai digitālā pakalpojuma neatbilstība saglabājas, lai gan tirgotājs ir nesekmīgi mēģinājis nodrošināt atbilstību.</li>
+			</ol>
+			<p>Patērētājam ir tiesības uz cenas samazinājumu vai līguma izbeigšanu arī tad, ja neatbilstība ir tik nopietna, ka attaisno tūlītēju cenas samazinājumu vai līguma izbeigšanu. Šādā gadījumā patērētājam nav iepriekš jāpieprasa digitālā satura vai digitālā pakalpojuma atbilstības nodrošināšana.</p>
+			<p>Ja neatbilstība ir nebūtiska, patērētājam ir tiesības atcelt līgumu tikai tad, ja līgumā nav paredzēta cenas samaksa.</p>
+			<p>Jebkurš laikposms, kurā digitālais saturs vai digitālais pakalpojums nav pieejams atbilstības atjaunošanas dēļ, aptur atlikušo garantijas termiņu līdz brīdim, kad tiek sniegts atkal atbilstošs digitālais saturs vai digitālais pakalpojums.</p>
+			<p>Iepriekš minētās tiesības izriet no Francijas Patērētāju tiesību kodeksa L. 224-25-1. līdz L. 224-25-31. panta piemērošanas.</p>
+			<p>Tirgotājam, kas ļaunticīgi kavē juridiskās atbilstības garantijas izpildi, draud civiltiesisks naudas sods līdz 300 000 euro, ko var palielināt līdz 10 % no gada vidējā apgrozījuma (Francijas Patērētāju tiesību kodeksa L. 242-18-1. pants).</p>
+			<p>Patērētājam ir arī juridiskā garantija attiecībā uz slēptiem defektiem saskaņā ar Francijas Civilkodeksa 1641.–1649. pantu divus gadus no defekta atklāšanas. Šī garantija dod tiesības uz cenas samazinājumu, ja digitālais saturs vai digitālais pakalpojums tiek paturēts, vai uz pilnu naudas atmaksu, ja no digitālā satura vai digitālā pakalpojuma atsakās.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Atbildība</h2>
+		<div>
+			Mēs neesam atbildīgi par pasūtījuma neizpildi vai nepienācīgu izpildi, ja tās cēlonis ir lietotāja rīcība vai laika ziņā neilgstoša nepārvarama vara; pretējā gadījumā var tikt sākta naudas atmaksas procedūra.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Strīdi</h2>
+		<div>
+			Strīda gadījumā jārīkojas šādi:
+		</div>
+		<ol>
+			<li>Sazināties ar mums, lai rastu izlīgumu</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Ja atbilde nav apmierinoša, bez maksas izmantot patērētāju strīdu mediāciju, vēršoties pie:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Ja tas neizdodas, sazināties ar
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">patērētāju strīdu mediatoru</a>
+				</li>
+			{% endif %}
+			<li>Kā pēdējais līdzeklis – vērsties kompetentajā tiesā</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Piemērojamie tiesību akti un piekritība</h2>
+		<div>
+			Šiem pārdošanas noteikumiem ir piemērojami Francijas tiesību akti. Jebkurš strīds par šo noteikumu interpretāciju un izpildi ir vienīgi Francijas tiesu kompetencē, konkrētāk, to tiesu kompetencē, kuras atrodas Francijas departamentā, kur ir juridiskā adrese uzņēmumam, kas izdod vietni
+			<strong>{{ legal_var('site-name') }}</strong>, neskarot patērētāja iespēju vērsties savas dzīvesvietas tiesā (Francijas Patērētāju tiesību kodeksa R.631-3. pants).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Citi noteikumi</h2>
+		<div>
+			Ja kāda pārdošanas noteikumu daļa jebkāda iemesla dēļ izrādītos nelikumīga, spēkā neesoša vai nepiemērojama, attiecīgie noteikumi tiktu uzskatīti par nerakstītiem, neietekmējot pārējo noteikumu spēkā esību, kuri joprojām būtu piemērojami, izņemot gadījumu, ja runa ir par pamudinošu un izšķirošu nosacījumu, kura dēļ veikts pirkums vietnē
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Visas sūdzības jānosūta mums, izmantojot vietnē norādītos saziņas veidus.<br>
+			Pārdošanas noteikumiem ir piemērojamas Francijas tiesības.
+		</div>
+	</section>
+</div>

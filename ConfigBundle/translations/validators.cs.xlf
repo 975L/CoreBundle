@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="cs" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="kwKBmBM">
+                <source>child.age_range</source>
+                <target>Profil dítěte je určen pro věk od %min% do %max% let. Od 15 let si dítě může vytvořit vlastní účet.</target>
+            </trans-unit>
+            <trans-unit id="N0rSe8C">
+                <source>child.password_mismatch</source>
+                <target>Hesla se neshodují.</target>
+            </trans-unit>
+            <trans-unit id="3ipO4hl">
+                <source>child.password_strength</source>
+                <target>Heslo musí obsahovat velké písmeno, malé písmeno a číslici.</target>
+            </trans-unit>
+            <trans-unit id="vsnNyzJ">
+                <source>child.pseudo_format</source>
+                <target>Jen písmena, číslice a pomlčky.</target>
+            </trans-unit>
+            <trans-unit id="o8oS.Rr">
+                <source>child.pseudo_taken</source>
+                <target>Toto uživatelské jméno už je obsazené, zkuste jiné.</target>
+            </trans-unit>
+            <trans-unit id=".FEManO">
+                <source>label.invalid_choice</source>
+                <target>Tato hodnota musí být jedna z následujících: %choices%</target>
+            </trans-unit>
+            <trans-unit id="gDPKXt0">
+                <source>label.invalid_json</source>
+                <target>Tato hodnota musí být platné pole JSON</target>
+            </trans-unit>
+            <trans-unit id="GD0aiBK">
+                <source>label.invalid_theme_color</source>
+                <target>Tato hodnota nevypadá jako platná barva CSS</target>
+            </trans-unit>
+            <trans-unit id="o8eL7Qn">
+                <source>label.slug_exists</source>
+                <target>Tento slug už existuje</target>
+            </trans-unit>
+            <trans-unit id="3CVOZQA">
+                <source>label.static_asset_path</source>
+                <target>Tato cesta vede přímo na soubor, přesměrování by se nikdy neprovedlo</target>
+            </trans-unit>
+            <trans-unit id="hsRY63H">
+                <source>text.account_delete_email_mismatch</source>
+                <target>Toto není e-mailová adresa mého účtu</target>
+            </trans-unit>
+            <trans-unit id="N8U3bhv">
+                <source>text.current_password_wrong</source>
+                <target>Toto není vaše současné heslo</target>
+            </trans-unit>
+            <trans-unit id="tRDrJNh">
+                <source>text.email_invalid</source>
+                <target>Tato e-mailová adresa není platná.</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Zadejte e-mailovou adresu.</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Hesla se musí shodovat.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Zadejte heslo</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

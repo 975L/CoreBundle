@@ -67,7 +67,7 @@ class ReportFormSeederTest extends TestCase
     public function testTheLabelsAreWrittenInEveryLanguageShipped(): void
     {
         $labels = [];
-        foreach (['en', 'fr', 'es', 'it', 'de', 'pt', 'nl', 'sv', 'no', 'fi', 'ja', 'da', 'pl'] as $locale) {
+        foreach (['en', 'fr', 'es', 'it', 'de', 'pt', 'nl', 'sv', 'no', 'fi', 'ja', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'] as $locale) {
             $form = $this->seed(null, $locale)[0];
             $labels[$locale] = implode('|', $form->getFields()->map(static fn (FormField $field): string => (string) $field->getLabel())->toArray());
         }

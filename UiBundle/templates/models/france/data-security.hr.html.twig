@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Što možemo obećati</h2>
+		<div>
+			Nijedno web-mjesto nije nepogrešivo, a ni <strong>{{ legal_var('site-name') }}</strong> ne tvrdi da jest. Ova stranica opisuje mjere uspostavljene radi zaštite vaših podataka i ublažavanja posljedica mogućeg incidenta.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Veza s web-mjestom</h2>
+		<div>
+			Razmjena podataka između vašeg preglednika i web-mjesta šifrirana je (https): ono što unosite ne putuje mrežom u čitljivom obliku.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Dopušteni sadržaji</h3>
+		<div>
+			Web-mjesto vašem pregledniku navodi izvore iz kojih smije učitavati sadržaje (Content Security Policy), čime se ograničavaju učinci zlonamjernog koda koji bi se mogao ubaciti u njega.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Lozinke</h2>
+		<div>
+			Vaša se lozinka nikada ne sprema u čitljivom obliku: čuva se samo njezin sažetak i ne možemo je pročitati. Nova lozinka mora sadržavati mala i velika slova, znamenke i znakove, a odbija se ako se pojavljuje u poznatom curenju podataka.
+		</div>
+		<div>
+			Odaberite lozinku koju ne upotrebljavate nigdje drugdje. Nikada je nećemo tražiti od vas, ni e-poštom ni telefonom.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Sigurnosne kopije</h2>
+		<div>
+			Redovito se izrađuje sigurnosna kopija web-mjesta kako bi se ono moglo ponovno uspostaviti nakon incidenta. Te sigurnosne kopije nisu dostupne javnosti.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Odvojena kopija</h3>
+		<div>
+			Jedna se kopija čuva izvan poslužitelja na kojem je smješteno web-mjesto.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Ažuriranja</h2>
+		<div>
+			Prije svakog objavljivanja nove verzije softverske komponente web-mjesta uspoređuju se s javnim popisom poznatih propusta. Prijavljeni se propust rješava prije objavljivanja.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Neovisna provjera</h2>
+		<div>
+			Sigurnosnu konfiguraciju web-mjesta ocjenjuje Mozillin Observatory, besplatna i neovisna usluga. Pri posljednjoj provjeri ({{ legal_var('observatory-date') }}) dobilo je ocjenu <strong>{{ legal_var('observatory-grade') }}</strong>, na ljestvici od F do A+.
+		</div>
+		<div>
+			Izvješće je javno: {{ legal_var('observatory-report') }}. Ta se ocjena odnosi na postavke vidljive izvana, a ne na cjelokupnu sigurnost web-mjesta.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Prijava sigurnosnog propusta</h2>
+		<div>
+			Ako mislite da ste pronašli sigurnosni propust, pišite nam na adresu <strong>{{ legal_var('site-security-email') }}</strong>, opišite što ste uočili i navedite adresu dotične stranice. Molimo vas da propust ne objavljujete prije nego što ga uspijemo ispraviti i da ne pregledavate podatke drugih osoba.
+		</div>
+	</section>
+</div>

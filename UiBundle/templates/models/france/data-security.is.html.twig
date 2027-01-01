@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Það sem við getum lofað</h2>
+		<div>
+			Enginn vefur er óbrigðull og vefurinn <strong>{{ legal_var('site-name') }}</strong> þykist ekki vera það. Á þessari síðu er lýst þeim ráðstöfunum sem eru fyrir hendi til að vernda gögnin þín og draga úr afleiðingum atvika.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Tenging við vefinn</h2>
+		<div>
+			Samskipti milli vafrans þíns og vefsins eru dulkóðuð (https): það sem þú slærð inn fer ekki ódulkóðað um netið.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Leyfilegt efni</h3>
+		<div>
+			Vefurinn segir vafranum þínum frá hvaða uppsprettum hann má sækja efni (Content Security Policy). Það takmarkar áhrif spillikóða sem kynni að vera komið fyrir á vefnum.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Lykilorð</h2>
+		<div>
+			Lykilorðið þitt er aldrei vistað ódulkóðað: aðeins tætigildi þess er geymt og við getum ekki lesið það. Nýtt lykilorð þarf að blanda saman lágstöfum, hástöfum, tölustöfum og táknum, og því er hafnað ef það er að finna í þekktum gagnaleka.
+		</div>
+		<div>
+			Veldu lykilorð sem þú notar hvergi annars staðar. Við biðjum þig aldrei um það, hvorki í tölvupósti né síma.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Öryggisafrit</h2>
+		<div>
+			Öryggisafrit er tekið af vefnum með reglulegu millibili svo að hægt sé að endurheimta hann eftir atvik. Þessi öryggisafrit eru ekki aðgengileg almenningi.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Aðskilið afrit</h3>
+		<div>
+			Eitt afrit er geymt utan þjónsins sem hýsir vefinn.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Uppfærslur</h2>
+		<div>
+			Fyrir hverja útgáfu eru hugbúnaðareiningar vefsins bornar saman við opinberan lista yfir þekkta veikleika. Veikleiki sem finnst er lagfærður áður en útgáfan fer í loftið.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Óháð úttekt</h2>
+		<div>
+			Öryggisstillingar vefsins eru metnar af Observatory frá Mozilla, sem er ókeypis og óháð þjónusta. Við síðustu úttekt, {{ legal_var('observatory-date') }}, fékk vefurinn einkunnina <strong>{{ legal_var('observatory-grade') }}</strong> á kvarða frá F upp í A+.
+		</div>
+		<div>
+			Skýrslan er opinber: {{ legal_var('observatory-report') }}. Einkunnin nær til þeirra stillinga sem sjást utan frá, en ekki til öryggis vefsins í heild.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Tilkynna veikleika</h2>
+		<div>
+			Ef þú telur þig hafa fundið öryggisveikleika skaltu skrifa okkur á netfangið <strong>{{ legal_var('site-security-email') }}</strong> og lýsa því sem þú tókst eftir ásamt slóð viðkomandi síðu. Vinsamlegast gerðu veikleikann ekki opinberan fyrr en okkur hefur gefist færi á að lagfæra hann og skoðaðu ekki gögn annarra.
+		</div>
+	</section>
+</div>

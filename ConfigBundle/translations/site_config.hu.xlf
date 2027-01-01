@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Az Android-alkalmazást aláíró tanúsítványok SHA-256 ujjlenyomatai, soronként egy: a Play Console-é (Beállítás, Alkalmazás-aláírás) és a saját tesztverzióié. A hibásan írt ujjlenyomatot a rendszer figyelmen kívül hagyja.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>A webhely alkalmazásának csomagneve a Google Playen (például „com.exemple.app”). A tanúsítványának ujjlenyomataival együtt lehetővé teszi, hogy az alkalmazás maga nyissa meg a Google ablakát, és a webhelyhez mentett ujjlenyomatokat használja.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>A webhely mobilalkalmazásának URL-sémája (például „mysite”), ahová a tagok összekapcsolási kódja visszakerül. Több séma vesszővel elválasztva adható meg. Hagyja üresen, ha a webhelynek nincs alkalmazása: ilyenkor az alkalmazások csatlakozását a rendszer elutasítja.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>A webhely alkalmazásának azonosítója az App Store-ban („Bundle ID”, például „com.exemple.app”). Az Apple-csapatazonosítóval együtt lehetővé teszi, hogy az alkalmazás maga nyissa meg az Apple ablakát, és a webhelyhez mentett ujjlenyomatokat és arcokat használja.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>A webhely azon címei, amelyeket az iPhone az alkalmazásban nyit meg, ha az telepítve van; soronként egy, a változó részt „*” helyettesíti (például „/catalogue/*”). Ha üres, egyetlen link sem nyílik meg az alkalmazásban. Az Android-alkalmazás maga deklarálja a sajátjait.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>A tag a saját fiókjából hozza létre 15 évesnél fiatalabb gyermekei profilját (szülői hozzájárulás, a francia adatvédelmi törvény, a loi Informatique et libertés 45. cikke): egy becenevet és egy jelszót, amellyel a gyermek önállóan jelentkezik be a gyermekek bejelentkezési oldalán.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Amit a „Tárhelyszolgáltató:” felirat a láblécben megjelenít: none, logo, name vagy logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Amit a „Készítette:” felirat a láblécben megjelenít: none, logo, name vagy logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Az e-mailek küldéséhez használt e-mail-cím, pl. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>A webhelyről érkező értesítések feladójaként használt név.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-mail-cím a válaszokhoz (nem kötelező, ennek hiányában a feladó címe érvényes)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>A válaszcímhez tartozó név</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Az értesítések (kapcsolatfelvétel, rendelések...) fogadására használt e-mail-cím, pl. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>A webhelyről érkező értesítések címzettjeként használt név.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Az ismeretlen böngészőből jelszóval bejelentkező adminisztrátor e-mailben 6 számjegyű kódot kap, amelyet a webhelyre lépés előtt kell beírnia. A rendszer ezután 30 napig, illetve a következő jelszómódosításig felismeri a böngészőt. Ha az e-mailt nem sikerül elküldeni, a bejelentkezés kód nélkül is megtörténik.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Az ehhez a webhelyhez létrehozott „Sign in with Apple” kulcs azonosítója („Key ID”), 10 karakter.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>A kulcs .p8 fájljának teljes tartalma, amelyet az Apple csak egyszer enged letölteni. Soha ne adja ki: önmagában elég ahhoz, hogy valaki ennek a webhelynek adja ki magát az Apple előtt.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Az Apple Developer-fiókban ehhez a webhelyhez létrehozott szolgáltatásazonosító („Services ID”): a következő három beállítással együtt bekapcsolja a bejelentkezési oldalon a „Folytatás ezzel: Apple” gombot, amelyet az Apple minden Google-bejelentkezést kínáló iPhone-alkalmazástól megkövetel. Lásd az „Apple-bejelentkezés összekapcsolása” útmutatót. Hagyja üresen, ha nem szeretne Apple-bejelentkezést kínálni.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Az Apple Developer-fiók csapatazonosítója („Team ID”), 10 karakter, a fiók „Membership details” oldalán látható.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>A Google Cloud konzolban, a webhelyével azonos projektben létrehozott „iOS” típusú OAuth-kliens azonosítója. Hagyja üresen, ha az alkalmazás iPhone-ra nem létezik: a Google-bejelentkezés ilyenkor a böngészőn keresztül történik.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>A webhely Google-projektjének ügyfélazonosítója („OAuth client ID”), amely bekapcsolja a „Folytatás ezzel: Google” gombot a bejelentkezési oldalon. Lásd a „Google-bejelentkezés összekapcsolása” útmutatót. Hagyja üresen, ha nem szeretne Google-bejelentkezést kínálni.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>A fenti azonosítóhoz tartozó ügyfélkulcs. Soha ne adja ki: önmagában elég ahhoz, hogy valaki ennek a webhelynek adja ki magát a Google előtt.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>A tagok a többi mód mellett az eszközük ujjlenyomatával, arcfelismerésével vagy kódjával is bejelentkezhetnek. Minden az eszközön marad: a webhely sem ujjlenyomatot, sem arcot nem kap meg.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>A láblécben lévő felirat megfogalmazása: made („Készítette:”) vagy powered („Működteti:”), olyan webhelyhez, amely a rendszert használja, de nem az készítette</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Megnyitja az /api/mcp címet: egy AI-ügynök (Claude Code, Claude Desktop…) itt az ügynöktokenéhez tartozó fiók jogosultságaival dolgozik, a token által engedélyezett körben. Ha nincs bejelölve, a cím 404-es választ ad.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Az ország, ahonnan a webhelyet kezelik, ahogyan a humans.txt fájlban megjelenik, pl. Franciaország</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>A humans.txt „THANKS” blokkja, soronként egy köszönetnyilvánítás (keretrendszerek, szerzők, közreműködők).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>A webhelytérképek minden létrehozásakor jelzi az IndexNow-nak (Bing, Yandex, Seznam, Naver) az új, módosított vagy törölt oldalakat, hogy perceken belül újra feltérképezzék őket, ne csak a webhelytérkép következő beolvasásakor. Alapértelmezés szerint be van kapcsolva, kizárólag éles környezetben, a keresőkből kizárt webhelyen soha. A Google nem használja az IndexNow-t.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>A webhely egymondatos összefoglalója, az llms.txt idézett bevezetője. Ha üresen hagyja, és egyetlen bundle sem deklarál címmel ellátott URL-eket, llms.txt nem készül.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>A fenti beállítás bekapcsolásakor letiltott robotok, JSON-tömbként. Az olvasott oldalakat idéző válaszkeresők (Claude-User, OAI-SearchBot, PerplexityBot…) szándékosan hiányoznak belőle: a letiltásuk csak láthatóságba kerülne.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Az a közösségi lista, amelyből az Öné minden éjjel kiegészül, a válaszkeresők hozzáadása nélkül. Írja be a „none” értéket, ha kézzel szeretné kezelni a listáját: ilyenkor semmi sem töltődik le. Ha üresen hagyja, a konfigurációk következő betöltésekor a bejegyzésbe visszakerül az alapértelmezett forrás.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Letiltja azokat a robotokat, amelyek modellek betanításához gyűjtik be az oldalakat. Alapértelmezés szerint be van kapcsolva. A válaszkeresők (Claude-User, OAI-SearchBot, PerplexityBot…) soha nincsenek letiltva: azért olvasnak el egy oldalt, hogy rá hivatkozva válaszoljanak egy kérdésre, és az llms.txt fájlt is ezek olvassák. Mindenképpen csak jelzésértékű, semmi sem kényszeríti ki.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>A robots.txt által tiltott útvonalak, JSON-tömbként (pl. ["/*.pdf$"]). Ha üres, az egész webhely feltérképezhető.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Változtatás nélkül bekerül a robots.txt „User-agent: *” csoportjába; arra szolgál, amit a fenti beállítások nem fednek le. Egy privát webhely a saját szabályán kívül semmi mást nem deklarál, ezért ott ezek a sorok nem kerülnek be.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Kivonja ezt a webhelyet a keresőkből: a robots.txt ilyenkor minden feltérképezést megtilt, és llms.txt sem készül. Csak jelzésértékű – amihez nem szabad hozzáférni, azt hitelesítésnek kell védenie, soha nem ennek a beállításnak.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Hány napig marad meg egy sor a módosítási naplóban. A 0 mindent megőriz.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Az eladó postai címe, amely az általános szerződési feltételek elállásinyilatkozat-mintájában szerepel. Nem kötelező; hagyja üresen, ha a webhelyet otthonról üzemeltetik.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>A korhatárt feltüntető adatlapokon (könyv, termék) megjelenő mondat. Ha üres, semmi sem jelenik meg (HTML engedélyezett)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>A metaadatokban feltüntetett szerző</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>A mentendő MySQL-adatbázis neve</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-kiszolgáló a biztonsági mentésekhez</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-jelszó a biztonsági mentésekhez</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-felhasználó a biztonsági mentésekhez</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>További MySQL-adatbázisok, amelyekre a webhely épül (például egy mellé telepített statisztikai eszközé), vesszővel elválasztva. Mentésük a fő adatbáziséval azonos hitelesítő adatokkal történik, adatbázisonként egy archívumba: a fióknak tehát mindegyikhez hozzá kell férnie. Ha üres, csak a fő adatbázisról készül mentés</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-mail-cím a biztonsági mentések jelentéseihez és hibáihoz</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Ha ennyi idő óta nincs rögzített biztonsági mentés, a vezérlőpult figyelmeztet. Ez az egyetlen jel, amelyet egy teljesen leállt mentés adni tud</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Ha ennyi idő óta nem hagyta el másolat a kiszolgálót, a vezérlőpult figyelmeztet. Az a biztonsági mentés, amely soha nem hagyta el a gépet, semmitől sem véd</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>A külső másolat rclone-célhelye „remote:útvonal” formában (pl. storagebox:example.com). A hitelesítő adatok az rclone konfigurációjában maradnak, soha nem itt. Ha üres, semmi sem kerül elküldésre: ilyenkor egy külső gép jön el a biztonsági mentésekért</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Hány napnyi biztonsági mentés marad meg a kiszolgálón. A külső másolatnak ennél többet kell megőriznie, különben minden futáskor újra letölti, amit éppen törölt. A 0 minden archívumot megőriz</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Annak a fogyasztói jogvitákat rendező közvetítőnek a neve, címe és elérhetőségei, amelyhez a webhely csatlakozott; az általános szerződési feltételekben szerepel (kötelező a magánszemélyeknek történő értékesítéshez)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>A jogi oldalakon megjelenő nyilvános kapcsolattartási e-mail-cím</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>A jogi oldalakon megjelenő nyilvános kapcsolattartási telefonszám</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>A kiadásért felelős személy teljes neve (az impresszumhoz szükséges)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>A kiadásért felelős személy lakóhelye (város vagy megye)</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Az adatkezelő teljes neve, az adatvédelmi tájékoztatóhoz szükséges</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>A webhely indulásának dátuma (ÉÉÉÉ-HH-NN)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Ha nincs bejelölve, az adatvédelmi tájékoztató nem ír többé fiókról, jelszóról és bejelentkezési azonosítóról: egy fiókok nélküli webhelyen ez a szöveg nem létező adatkezeléseket írna le. Hagyja bejelölve, amint vannak fiókok, akkor is, ha a regisztráció le van zárva. Mivel a User entitás a webhely vázában van, nem egy bundle-ben, ezt nem lehet automatikusan beállítani.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Az állapotellenőrzések előzményei hány napig maradnak meg az adatbázisban. Az egyes ellenőrzések utolsó eredménye mindig megmarad, bármilyen régi. A 0 az összes előzményt megőrzi</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>A tárhelyszolgáltató logójának útvonala vagy URL-je</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>A tárhelyszolgáltató neve, akkor jelenik meg, ha a felirat nevet mutat</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>A tárhelyszolgáltató URL-je, pl. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>A webhely tárhelyszolgáltatója, az impresszumban jelenik meg (HTML engedélyezett)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>A fejlesztő/ügynökség logójának útvonala vagy URL-je</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>A fejlesztő/ügynökség neve, akkor jelenik meg, ha a felirat nevet mutat</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>A fejlesztő/ügynökség URL-je, pl. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Bekapcsolja (true) vagy kikapcsolja (false) a karbantartási módot</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>A karbantartási módban lévő webhely eléréséhez használt hash (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>A fontos Messenger-küldési hibákról értesített e-mail-cím (nem kötelező)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Hány napig maradnak meg a sikertelen Messenger-üzenetek a törlésük előtt. A 0 mindet megőrzi</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>A webhely neve: pl. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Hány napig marad a listán egy hibás link az utolsó kérés után. A 0 mindent megőriz.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>A webhely tulajdonosa, az impresszumban jelenik meg (HTML engedélyezett)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>A webhely készítője/fejlesztője, az impresszumban jelenik meg (HTML engedélyezett)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>429-es válasszal elutasítja az egyazon címről érkező kéréssorozatokat (az IPv6-címek a /64-es tartományuk szerint számítanak): 10 másodpercenként 60 kérés. Védi az adatbázis-kapcsolatok keretét, amelyet egy adatgyűjtő roham kimerítene. A felügyeleti konzol saját ellenőrzései nem számítanak bele.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Az új fiók a címének megerősítése után is zárva marad: Ön e-mailt kap a névvel és egy jóváhagyó gombbal, majd a fiók tulajdonosa is értesül róla. A név kiolvasásához adjon „firstname” és „lastname” mezőt a regisztrációs űrlaphoz.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>A konfigurációhoz szükséges szerepkör, pl. ROLE_ADMIN (alapértelmezett)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Az a szerepkör, amely megnyitja az adminisztrációs felületet, és semmi mást, pl. ROLE_CONTRIBUTOR (alapértelmezett): minden képernyő maga dönti el, hogy beengedi-e a közreműködőket</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>A szerkesztői műveletekhez szükséges szerepkör, pl. ROLE_EDITOR (alapértelmezett)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Az e-mail-cím, ahol egy biztonsági rés bejelenthető; a security.txt és az Adatbiztonság oldal adja meg (ha üres, a kapcsolattartási e-mail-cím)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Megosztott kulcs, amelyet egy konzolnak meg kell adnia a webhely állapotjelentésének olvasásához – legalább 32 karakter, pl. „openssl rand -hex 32” (ha üres vagy rövidebb, senkinek sem válaszol)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Az az időzóna, amelyben a dátumok megjelennek a webhelyen és az adminisztrációs felületen. A dátumok tárolása továbbra is a kiszolgáló ideje szerint történik</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>A webhely URL-je, pl. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Az adatvédelmi tájékoztató URL-je, pl. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>A felhasználási feltételek URL-je, pl. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>E-mail küldése a webhelynek („E-mail (címzett)” cím) minden új felhasználói fiók létrehozásakor</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Az a fiók, amelybe ennyi napja senki sem jelentkezett be, anonimizálásra kerül, mivel a GDPR szerint a személyes adatok nem őrizhetők korlátlan ideig. A CNIL (a francia adatvédelmi hatóság) körülbelül 3 évet (1095 napot) javasol. A 0 minden fiókot megőriz</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Hány nappal az anonimizálás előtt kap a fiók tulajdonosa egy első e-mailt, még az utolsó emlékeztető előtt. Ha az érték 0 vagy kisebb az utolsó emlékeztetőénél, csak az utolsó kerül elküldésre</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Hány nappal az anonimizálás előtt kap a fiók tulajdonosa e-mailt, amely bejelentkezésre kéri; ennyi elég a fiókja megtartásához</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Választható további szerepkörök (a ROLE_USER mellett), JSON-tömb, pl. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Az Android-alkalmazás tanúsítvány-ujjlenyomatai</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Az Android-alkalmazás csomagneve</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>A mobilalkalmazások URL-sémái</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Az iPhone-alkalmazás azonosítója</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Az iPhone-alkalmazás által megnyitott címek</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Gyermekprofilok</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>A „Tárhelyszolgáltató:” felirat megjelenítése</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>A „Készítette:” felirat megjelenítése</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-mail (feladó)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Név az e-mailben (feladó)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-mail (válaszcím)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Név az e-mailben (válaszcím)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-mail (címzett)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Név az e-mailben (címzett)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>E-mailes kód adminisztrátoroknak új eszközön</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (bejelentkezés)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Apple titkos kulcs, .p8 fájl (bejelentkezés)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (bejelentkezés)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (bejelentkezés)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Az iPhone-alkalmazás Google-ügyfélazonosítója</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google OAuth-ügyfélazonosító (bejelentkezés)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google OAuth ügyfélkulcs (bejelentkezés)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Bejelentkezés ujjlenyomattal vagy arccal</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>A „Készítette:” felirat megfogalmazása</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Webhely megnyitása az AI-ügynökök előtt (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – ország</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – köszönetnyilvánítás</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – módosított oldalak jelzése</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – összefoglaló</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – AI-robotok listája</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – AI-robotok forrása</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – AI-robotok letiltása</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – tiltott útvonalak</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – további sorok</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – webhely kizárása a keresőkből</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Módosítási napló megőrzése (nap)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postai cím</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Korhatár-figyelmeztetés</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>A webhely szerzője</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>A biztonsági mentés adatbázisa</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>A mentendő adatbázis kiszolgálója</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>A mentendő adatbázis jelszava</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>A mentendő adatbázis felhasználója</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>További mentendő adatbázisok</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>A biztonsági mentés e-mail-címe</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Biztonsági mentés legnagyobb kora (óra)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Külső másolat legnagyobb kora (óra)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Külső célhely (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Biztonsági mentések megőrzése (nap)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Fogyasztói jogvitákat rendező közvetítő</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Kapcsolattartási e-mail-cím</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Kapcsolattartási telefonszám</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Kiadásért felelős személy</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>A kiadásért felelős személy lakóhelye</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Adatkezelő</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>A webhely indulásának dátuma</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>A webhely felhasználói fiókokat kezel</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Állapotellenőrzések megőrzése (nap)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>A tárhelyszolgáltató logója</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>A tárhelyszolgáltató neve</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>A tárhelyszolgáltató URL-je</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>A webhely tárhelyszolgáltatója</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>A készítő logója</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>A készítő neve</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>A készítő URL-je</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>A webhely karbantartása</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>A webhely karbantartási hashe</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Messenger-figyelmeztetések e-mail-címe</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Messenger-hibák megőrzése (nap)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>A webhely neve</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Hibás linkek megőrzése (nap)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>A webhely tulajdonosa</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>A webhely fejlesztője</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Kérések korlátozása</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Jóváhagyandó regisztrációk</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>A webhely adminisztrátori szerepköre</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>A webhely közreműködői szerepköre</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>A webhely szerkesztői szerepköre</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-mail-cím biztonsági rés bejelentéséhez</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Az állapotjelentés kulcsa</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Időzóna</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>A webhely URL-je</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Az adatvédelmi tájékoztató URL-je</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>A felhasználási feltételek URL-je</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Értesítés fiók létrehozásáról</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Inaktív napok az anonimizálás előtt</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Első emlékeztető az anonimizálás előtt (nap)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Utolsó emlékeztető az anonimizálás előtt (nap)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Elérhető felhasználói szerepkörök</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

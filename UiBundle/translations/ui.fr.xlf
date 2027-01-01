@@ -296,7 +296,7 @@
             </trans-unit>
             <trans-unit id="QhLAp.W">
                 <source>description.guided_step_ui_content_export_import</source>
-                <target>Sur l'autre site, l'écran « Import de contenu » des paramètres accepte ce zip : ce qui existe déjà est mis à jour, le reste est créé. Les polices s'exportent de la même façon depuis leur écran, et les éléments graphiques du site voyagent avec « Exporter la synchro (tout) » du tableau de bord.</target>
+                <target>Sur l'autre site, l'écran « Importer du contenu » des paramètres accepte ce zip : ce qui existe déjà est mis à jour, le reste est créé. Les polices s'exportent de la même façon depuis leur écran, et les éléments graphiques du site voyagent avec « Exporter la synchro (tout) » du tableau de bord.</target>
             </trans-unit>
             <trans-unit id="ENOwuSL">
                 <source>description.guided_step_ui_content_export_open</source>
@@ -1004,7 +1004,7 @@
             </trans-unit>
             <trans-unit id="lnnGqK7">
                 <source>label.ai_rephrase_setup_step_base_uri</source>
-                <target>Renseignez l'URL de base (obligatoire : l'endpoint messages pour Anthropic, la base du produit pour OpenAI/Euria)</target>
+                <target>Renseignez l'URI de base (obligatoire : l'endpoint messages pour Anthropic, la base du produit pour OpenAI/Euria)</target>
             </trans-unit>
             <trans-unit id="_eIfjEL">
                 <source>label.ai_rephrase_setup_step_key</source>
@@ -2152,7 +2152,7 @@
             </trans-unit>
             <trans-unit id="1vyz2Yp">
                 <source>label.edit</source>
-                <target>Editer</target>
+                <target>Éditer</target>
             </trans-unit>
             <trans-unit id="ykW6lkh">
                 <source>label.email</source>

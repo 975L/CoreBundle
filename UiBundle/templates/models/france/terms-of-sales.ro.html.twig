@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Obiect</h2>
+		<div>
+			Prezentele Condiții generale de vânzare (CGV) au ca obiect definirea condițiilor contractuale aplicabile oricărei achiziții efectuate de un utilizator pe site-ul
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Ele se aplică de la publicarea lor.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Acceptare</h2>
+		<div>
+			Orice achiziție pe
+			<strong>{{ legal_var('site-name') }}</strong>
+			echivalează cu acceptarea deplină și integrală a CGV în vigoare.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Modificare</h2>
+		<div>
+			Ne rezervăm posibilitatea de a modifica, integral sau parțial și în orice moment, prezentele CGV. Vă invităm să le consultați regulat pentru a lua cunoștință de modificările aduse. Ele se aplică din momentul publicării lor.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Prețuri</h2>
+		<div>
+			Prețurile aplicate sunt cele în vigoare în ziua achiziției pe
+			<strong>{{ legal_var('site-name') }}</strong>. Ele pot fi modificate în orice moment. Toate prețurile noastre sunt indicate cu toate taxele incluse (TTC).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Plată</h2>
+		<div>
+			Achiziția se face prin metodele de plată oferite pe
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.ro.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.ro.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Livrare</h2>
+		<div>
+			Articolele fizice sunt expediate către destinațiile propuse la plasarea comenzii. Articolele digitale sunt puse la dispoziție de la validarea plății, prin descărcare sau în contul utilizatorului, iar serviciile sunt prestate conform modalităților indicate în descrierea lor.
+			<br>
+			Costul de livrare, eventuala valoare a cumpărăturilor de la care livrarea este gratuită și termenul de expediere sunt indicate în magazin și reamintite înainte de validarea definitivă a comenzii. Articolele digitale și serviciile nu implică niciun cost de livrare.
+			<br>
+			În temeiul articolului L 216-1 din Codul francez al consumului și în lipsa indicării unei alte date, comanda este livrată fără întârzieri nejustificate și cel târziu în treizeci (30) de zile de la încheierea contractului. După acest termen, utilizatorul poate rezilia contractul dacă ne-a solicitat să livrăm într-un termen suplimentar rezonabil, rămas fără efect, și i se rambursează atunci totalitatea sumelor plătite, cel târziu în paisprezece (14) zile de la reziliere.
+			<br>
+			Riscul de pierdere sau de deteriorare a bunului se transferă utilizatorului în momentul în care acesta, sau un terț desemnat de acesta, intră fizic în posesia bunului.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Rambursare</h2>
+		<div>
+			Serviciile neconsumate sunt rambursabile în cadrul termenului legal de retragere.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Retragere</h2>
+		<div>
+			În temeiul articolului L 221-18 din Codul francez al consumului, utilizatorul dispune de un termen de paisprezece (14) zile întregi pentru a se retrage din contract, fără a fi nevoit să își motiveze decizia. Acest termen curge din ziua următoare primirii bunului, în cazul unei vânzări de bunuri, și din ziua următoare încheierii contractului, în cazul prestărilor de servicii. Când expiră într-o sâmbătă, într-o duminică sau într-o zi de sărbătoare legală, termenul se prelungește până la următoarea zi lucrătoare.
+			<br>
+			Prin validarea unei prestări de servicii a cărei executare imediată o solicită, utilizatorul persoană fizică acceptă ca noi să o începem înainte de expirarea termenului și datorează suma corespunzătoare serviciilor care i-au fost furnizate până la retragerea sa.
+			<br>
+			În temeiul articolului L 221-28 din Codul francez al consumului, dreptul de retragere nu poate fi exercitat pentru un conținut digital care nu este livrat pe un suport material și a cărui executare a început cu acordul prealabil expres al utilizatorului și cu renunțarea sa expresă la dreptul de retragere, ceea ce este cazul articolelor digitale puse la dispoziție de la validarea plății, prin descărcare sau în contul utilizatorului. De asemenea, nu poate fi exercitat pentru bunurile confecționate după specificațiile utilizatorului sau personalizate în mod clar, nici pentru serviciile prestate integral înainte de expirarea termenului, cu acordul său prealabil expres.
+			<br>
+			Procedura de retragere este următoarea:
+		</div>
+		<ol>
+			<li>Notificarea către noi a deciziei de retragere printr-o declarație neechivocă, contactându-ne sau folosind formularul de mai jos</li>
+			<li>Verificarea de către serviciile noastre a validității cererii</li>
+			<li>Returnarea bunului, dacă este cazul</li>
+			<li>Acceptarea și rambursarea sumei stabilite prin metoda de plată utilizată
+				<strong>SAU</strong>
+				respingerea cererii, cu explicații</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Model de formular de retragere</h3>
+		<div class="legal-boxed">
+			(Vă rugăm să completați și să returnați prezentul formular numai dacă doriți să vă retrageți din contract.)
+			<br>
+			Către
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Vă informez/vă informăm (*) prin prezenta cu privire la retragerea mea/noastră (*) din contractul referitor la vânzarea următoarelor bunuri (*)/prestarea următoarelor servicii (*):
+			<br>
+			Comandate la data (*)/primite la data (*):
+			<br>
+			Numele consumatorului (consumatorilor):
+			<br>
+			Adresa consumatorului (consumatorilor):
+			<br>
+			Semnătura consumatorului (consumatorilor) (doar în cazul în care acest formular este notificat pe hârtie):
+			<br>
+			Data:
+			<br>
+			(*) Tăiați mențiunea inutilă.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Retururi</h2>
+		<div>
+			În caz de retragere, bunul trebuie să ne fie returnat fără întârzieri nejustificate și cel târziu în paisprezece (14) zile de la notificarea deciziei de retragere. Cu excepția cazului în care magazinul menționează altfel, costurile de returnare rămân în sarcina utilizatorului.
+			<br>
+			Bunul se returnează complet și într-o stare care să permită repunerea lui în vânzare. Utilizatorul răspunde numai pentru diminuarea valorii bunului rezultată din manipulări, altele decât cele necesare pentru determinarea naturii, a caracteristicilor și a funcționării acestuia.
+			<br>
+			Rambursarea, inclusiv a costului inițial al livrării standard, se efectuează cel târziu în paisprezece (14) zile de la recuperarea bunului sau de la dovada expedierii sale, prin aceeași metodă de plată ca cea utilizată pentru comandă. Costurile suplimentare ale unui mod de livrare mai scump decât oferta standard nu se rambursează.
+			<br>
+			Un bun primit deteriorat, incomplet sau neconform cu comanda trebuie să ne fie semnalat, contactându-ne: returnarea și înlocuirea lui sunt atunci suportate de noi, fără a fi necesar să se invoce dreptul de retragere.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Garanții legale</h2>
+		<div>
+			Independent de orice garanție comercială, utilizatorul care are calitatea de consumator beneficiază de garanțiile legale reproduse mai jos, în termenii stabiliți de anexele la articolele D 211-2 (bunuri), D 211-3 și D 211-4 (conținut și servicii digitale) din Codul francez al consumului.
+		</div>
+		<h3 data-legal-id="warranties.goods">Bunuri</h3>
+		<div class="legal-boxed">
+			<p>Consumatorul dispune de un termen de doi ani de la livrarea bunului pentru a obține aplicarea garanției legale de conformitate în cazul apariției unei neconformități. În acest termen, consumatorul este obligat să dovedească numai existența neconformității, nu și data apariției acesteia.</p>
+			<p>Atunci când contractul de vânzare a bunului prevede furnizarea continuă a unui conținut digital sau a unui serviciu digital pe o perioadă mai mare de doi ani, garanția legală se aplică acestui conținut digital sau serviciu digital pe toată perioada de furnizare prevăzută. În acest termen, consumatorul este obligat să dovedească numai existența neconformității care afectează conținutul digital sau serviciul digital, nu și data apariției acesteia.</p>
+			<p>Garanția legală de conformitate implică obligația comerciantului de a furniza, dacă este cazul, toate actualizările necesare pentru menținerea conformității bunului.</p>
+			<p>Garanția legală de conformitate îi dă consumatorului dreptul la repararea sau la înlocuirea bunului în termen de treizeci de zile de la cererea sa, fără costuri și fără vreun inconvenient semnificativ pentru acesta.</p>
+			<p>Dacă bunul este reparat în cadrul garanției legale de conformitate, consumatorul beneficiază de o prelungire cu șase luni a garanției inițiale.</p>
+			<p>Dacă consumatorul solicită repararea bunului, dar vânzătorul impune înlocuirea, garanția legală de conformitate se reînnoiește pentru o perioadă de doi ani de la data înlocuirii bunului.</p>
+			<p>Consumatorul poate obține o reducere a prețului de cumpărare, păstrând bunul, sau poate pune capăt contractului, obținând rambursarea integrală în schimbul restituirii bunului, dacă:</p>
+			<ol>
+				<li>Comerciantul refuză să repare sau să înlocuiască bunul;</li>
+				<li>Repararea sau înlocuirea bunului are loc după un termen de treizeci de zile;</li>
+				<li>Repararea sau înlocuirea bunului provoacă un inconvenient semnificativ pentru consumator, în special atunci când consumatorul suportă definitiv costurile de preluare sau de ridicare a bunului neconform ori dacă suportă costurile de instalare a bunului reparat sau a celui de înlocuire;</li>
+				<li>Neconformitatea bunului persistă în pofida încercării nereușite a vânzătorului de a-l aduce în conformitate.</li>
+			</ol>
+			<p>Consumatorul are, de asemenea, dreptul la o reducere a prețului bunului sau la încetarea contractului atunci când neconformitatea este atât de gravă încât justifică reducerea imediată a prețului sau încetarea imediată a contractului. În acest caz, consumatorul nu este obligat să solicite în prealabil repararea sau înlocuirea bunului.</p>
+			<p>Consumatorul nu are dreptul la încetarea contractului de vânzare dacă neconformitatea este minoră.</p>
+			<p>Orice perioadă de imobilizare a bunului în vederea reparării sau a înlocuirii sale suspendă garanția rămasă până la livrarea bunului readus în stare bună.</p>
+			<p>Drepturile menționate mai sus rezultă din aplicarea articolelor L. 217-1 – L. 217-32 din Codul francez al consumului.</p>
+			<p>Vânzătorul care împiedică cu rea-credință aplicarea garanției legale de conformitate este pasibil de o amendă civilă în cuantum maxim de 300.000 de euro, care poate fi majorată până la 10% din cifra de afaceri medie anuală (articolul L. 241-5 din Codul francez al consumului).</p>
+			<p>Consumatorul beneficiază, de asemenea, de garanția legală pentru vicii ascunse, în temeiul articolelor 1641-1649 din Codul civil francez, timp de doi ani de la descoperirea defectului. Această garanție dă dreptul la o reducere a prețului, dacă bunul este păstrat, sau la rambursarea integrală, în schimbul restituirii bunului.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Conținut și servicii digitale</h3>
+		<div class="legal-boxed">
+			<p>Consumatorul dispune de un termen de doi ani de la furnizarea conținutului digital sau a serviciului digital pentru a obține aplicarea garanției legale de conformitate în cazul apariției unei neconformități. Timp de un an de la data furnizării, consumatorul este obligat să dovedească numai existența neconformității, nu și data apariției acesteia.</p>
+			<p>Atunci când contractul prevede furnizarea continuă a conținutului digital sau a serviciului digital, garanția legală se aplică acestui conținut digital sau serviciu digital pe toată perioada de furnizare prevăzută. În acest termen, consumatorul este obligat să dovedească numai existența neconformității, nu și data apariției acesteia.</p>
+			<p>Garanția legală de conformitate implică obligația de a furniza toate actualizările necesare pentru menținerea conformității conținutului digital sau a serviciului digital.</p>
+			<p>Garanția legală de conformitate îi dă consumatorului dreptul la aducerea în conformitate a conținutului digital sau a serviciului digital, fără întârzieri nejustificate de la cererea sa, fără costuri și fără vreun inconvenient semnificativ pentru acesta.</p>
+			<p>Consumatorul poate obține o reducere a prețului, păstrând conținutul digital sau serviciul digital, ori poate pune capăt contractului, obținând rambursarea integrală în schimbul renunțării la conținutul digital sau la serviciul digital, dacă:</p>
+			<ol>
+				<li>Comerciantul refuză să aducă în conformitate conținutul digital sau serviciul digital;</li>
+				<li>Aducerea în conformitate a conținutului digital sau a serviciului digital este întârziată în mod nejustificat;</li>
+				<li>Aducerea în conformitate a conținutului digital sau a serviciului digital nu poate avea loc fără costuri impuse consumatorului;</li>
+				<li>Aducerea în conformitate a conținutului digital sau a serviciului digital provoacă un inconvenient semnificativ pentru consumator;</li>
+				<li>Neconformitatea conținutului digital sau a serviciului digital persistă în pofida încercării nereușite a comerciantului de a-l aduce în conformitate.</li>
+			</ol>
+			<p>Consumatorul are, de asemenea, dreptul la o reducere a prețului sau la încetarea contractului atunci când neconformitatea este atât de gravă încât justifică reducerea imediată a prețului sau încetarea imediată a contractului. În acest caz, consumatorul nu este obligat să solicite în prealabil aducerea în conformitate a conținutului digital sau a serviciului digital.</p>
+			<p>În cazurile în care neconformitatea este minoră, consumatorul are dreptul la anularea contractului numai dacă acesta nu prevede plata unui preț.</p>
+			<p>Orice perioadă de indisponibilitate a conținutului digital sau a serviciului digital în vederea readucerii sale în conformitate suspendă garanția rămasă până la furnizarea conținutului digital sau a serviciului digital din nou conform.</p>
+			<p>Drepturile menționate mai sus rezultă din aplicarea articolelor L. 224-25-1 – L. 224-25-31 din Codul francez al consumului.</p>
+			<p>Comerciantul care împiedică cu rea-credință aplicarea garanției legale de conformitate este pasibil de o amendă civilă în cuantum maxim de 300.000 de euro, care poate fi majorată până la 10% din cifra de afaceri medie anuală (articolul L. 242-18-1 din Codul francez al consumului).</p>
+			<p>Consumatorul beneficiază, în plus, de garanția legală pentru vicii ascunse, în temeiul articolelor 1641-1649 din Codul civil francez, timp de doi ani de la descoperirea defectului. Această garanție dă dreptul la o reducere a prețului, dacă se păstrează conținutul digital sau serviciul digital, ori la rambursarea integrală, în schimbul renunțării la conținutul digital sau la serviciul digital.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Răspundere</h2>
+		<div>
+			Răspunderea noastră nu poate fi angajată în caz de neexecutare sau de executare necorespunzătoare a comenzii, cauzată fie de utilizator, fie de un caz de forță majoră care nu durează în timp; în caz contrar, va putea fi inițiată o procedură de rambursare.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Litigii</h2>
+		<div>
+			În caz de litigiu, procedura de urmat va fi următoarea:
+		</div>
+		<ol>
+			<li>Contactarea noastră pentru o soluționare pe cale amiabilă</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>În lipsa unui răspuns satisfăcător, recurgerea gratuită la medierea în materie de consum, la:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>În caz de eșec, contactarea unui
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">mediator</a>
+				</li>
+			{% endif %}
+			<li>În ultimă instanță, sesizarea instanței competente</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Legea aplicabilă - Atribuirea competenței</h2>
+		<div>
+			Prezentele CGV sunt supuse legii franceze. Orice litigiu privind interpretarea și executarea acestor condiții va fi de competența exclusivă a instanțelor franceze, mai precis a celor situate în departamentul francez în care se află sediul întreprinderii care editează
+			<strong>{{ legal_var('site-name') }}</strong>, sub rezerva posibilității consumatorului de a sesiza instanța de la domiciliul său (art. R.631-3 din Codul francez al consumului).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Diverse</h2>
+		<div>
+			Dacă o parte a CGV s-ar dovedi ilegală, nevalidă sau inaplicabilă, indiferent de motiv, dispozițiile în cauză ar fi considerate nescrise, fără a pune în discuție validitatea celorlalte dispoziții, care vor continua să se aplice, cu excepția cazului în care este vorba despre o clauză esențială și determinantă care a condus la achiziția pe
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Orice reclamație trebuie să ne fie adresată prin modalitățile de contact stabilite pe site.<br>
+			CGV sunt supuse dreptului francez.
+		</div>
+	</section>
+</div>

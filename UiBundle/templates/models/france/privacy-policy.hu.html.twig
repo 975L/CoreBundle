@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Az Adatvédelmi tájékoztató a webhelyre
+		(<strong>{{ legal_var('site-name') }}</strong>) vonatkozó Felhasználási feltételek szerves részét képezi.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Személyes adatok</h2>
+		<div>
+			Ön általában úgy böngészhet a webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>),
+			hogy nem közli velünk, kicsoda. Amikor a webhelyet
+			(<strong>{{ legal_var('site-name') }}</strong>) böngészi, a böngészője automatikusan különféle adatokat továbbít, amelyek a böngészés technikai nyomon követését biztosítják. Egyes információkat kizárólag statisztikai célból elemzünk, majd törlünk.
+		</div>
+		<div>
+			Magánélete és az Ön által önként, saját kezdeményezésére (például felhasználói fiók létrehozásakor) ránk bízott személyes adatok védelmének tiszteletben tartása érdekében vállaljuk, hogy ezeket az információkat az Ön beleegyezése nélkül NEM adjuk át más társaságoknak és/vagy szervezeteknek saját célú felhasználásra.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-mail-címek</h2>
+		<div>
+			Az Ön által megadott e-mail-címeket nem adjuk tovább. Kizárólag az Önnel való kommunikációra használjuk őket{% if config('site-has-accounts') %}, és ezek szolgálnak a webhelyre való bejelentkezés azonosítójaként{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Keresés a webhelyen</h2>
+		<div>
+			A webhely keresőjében feltett kérdéseket a webhely nyilvános oldalainak részleteivel együtt elküldjük a választ megfogalmazó mesterségesintelligencia-szolgáltatónak. A kérdéseket minden Önt azonosító adat nélkül (IP-cím, fiók és cookie nélkül) őrizzük meg, hogy ne kelljen kétszer fizetni ugyanazért a válaszért, és hogy megtudjuk, mire nem tér még ki a webhely. Azokat a kérdéseket, amelyeket már senki sem tesz fel, {{ legal_var('ui-ai-assistant-site-retention-days') }} nap elteltével töröljük. Ne adjon meg személyes adatokat a keresőben.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Fiók</h2>
+		<div>
+			Az Ön fiókja a webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			legalább egy érvényes e-mail-címet és egy személyes jelszót tartalmaz. A fiókjában szereplő információkat az általános adatvédelmi rendelet (GDPR) és a francia adatvédelmi törvény („Informatique et Libertés”) védi.<br>
+			A rögzített információk kizárólag a webhely
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			használatára szolgálnak, és harmadik féllel nem közöljük őket, a „Harmadik felek szolgáltatásai” szakaszban esetlegesen megnevezett szolgáltatók kivételével.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Jelszavakra vonatkozó szabályok</h2>
+		<div>
+			A jelszavát a biztonsága érdekében titkosítjuk
+			<strong>(egyirányú titkosítással, amely nem fejthető vissza)</strong>.
+			Ennek ellenére ajánlott, hogy ne használja ugyanazt a jelszót több különböző webhelyen. A jelszava biztosít hozzáférést a webhelyen lévő fiókjához
+			(<strong>{{ legal_var('site-name') }}</strong>), ezért kérjük, gondosan őrizze meg. Szolgáltatásainkhoz vagy harmadik félhez kapcsolódó személy semmilyen körülmények között nem kérheti el jogosan a jelszavát.<br>
+			Ha elfelejti a fiókja jelszavát, használhatja az „Elfelejtett jelszó” funkciót: ez az eljárás kéri az e-mail-címe megadását, majd lehetővé teszi új jelszó beállítását, hogy ismét hozzáférhessen a webhelyen lévő fiókjához
+			(<strong>{{ legal_var('site-name') }}</strong>).
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Bejelentkezés ujjlenyomattal vagy arccal</h2>
+		<div>
+			Ha egy eszközön bekapcsolja az ujjlenyomattal vagy arccal történő bejelentkezést, megőrizzük az eszköz által létrehozott nyilvános kulcsot, az eszköz nevét, valamint a bekapcsolás és az utolsó használat dátumát. Az ujjlenyomata és az arca soha nem hagyja el az eszközt, és nem jut el hozzánk. Az eszköz a fiókjában távolítható el, a jelszó megváltoztatása pedig az összes eszközt eltávolítja.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' vagy ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.hu.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.hu.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.hu.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.hu.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Harmadik felek szolgáltatásai</h2>
+		<div>
+			A webhely (<strong>{{ legal_var('site-name') }}</strong>) egyes funkciói szolgáltatókra támaszkodnak, amelyek ilyenkor kizárólag a szolgáltatásukhoz szükséges adatokat kapják meg. Egyesek ezeket az Európai Unión kívül is kezelhetik, a GDPR-ban előírt garanciák mellett (megfelelőségi határozat vagy általános adatvédelmi kikötések).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.hu.html.twig', '@c975LUi/models/france/providers/captcha.hu.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Bejelentkezés külső fiókkal: {{ oauthNames }}</h3>
+		<div>
+			Ha külső fiókkal jelentkezik be ({{ oauthNames }}), a választott szolgáltatás továbbítja nekünk az Ön általa ellenőrzött e-mail-címét; semmi mást nem őrzünk meg. Ez a szolgáltatás ilyenkor tudomást szerez arról, hogy Ön használja a webhelyet (<strong>{{ legal_var('site-name') }}</strong>).
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Az Ön jogai</h2>
+		<div>
+			A hatályos jogszabályoknak megfelelően a webhely
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			felhasználóit a következő jogok illetik meg:
+		</div>
+		<ul class="text text-justify">
+			<li>az adataihoz való hozzáféréshez, azok helyesbítéséhez, frissítéséhez, kiegészítéséhez vagy törléséhez való jog;</li>
+			<li>a hozzájárulás bármikor történő visszavonásához való jog;</li>
+			<li>az adatkezelés korlátozásához való jog;</li>
+			<li>a személyes adatai kezelése elleni tiltakozáshoz való jog;</li>
+			<li>a felügyeleti hatóságnál történő panasztételhez való jog;</li>
+			<li>a megadott adatok hordozhatóságához való jog.</li>
+		</ul>
+		<div>
+			Ha szeretné megtudni, hogyan használja a webhely
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			a személyes adatait, kérni szeretné azok helyesbítését, vagy tiltakozni szeretne valamely adatkezelés ellen, a kapcsolatfelvételi űrlapon vagy az Impresszumban megadott módokon léphet velünk kapcsolatba.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Szabályzat</h2>
+		<div>
+			A jelen adatvédelmi szabályzat azt ismerteti, hogyan kezeljük az Ön személyes adatait. A személyes adatokat azért gyűjtjük, használjuk fel és osztjuk meg, hogy a webhely
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			megfelelően működhessen, és hogy megvédjük azt. Más szóval mi vagyunk az Ön személyes adatainak „adatkezelője”. A jelen szabályzat a közzététele napjától alkalmazandó.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">A szabályzat módosítása</h3>
+		<div>
+			Fenntartjuk a jogot, hogy a jelen szabályzatot egészben vagy részben, bármikor módosítsuk. Kérjük, rendszeresen olvassa el, hogy megismerje a változásokat. A szabályzat a közzétételétől alkalmazandó.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Az adatok gyűjtése</h3>
+		<div>
+			A webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			közzétett információk nyilvánosan hozzáférhetők. Kiszolgálóink, amelyeken az Ön személyes adatait tároljuk és kezeljük, az Európai Unióban vagy olyan országban találhatók, amelynek adatvédelmi szintjét az Európai Bizottság elismeri, ilyen például Svájc; az adatok egy részét csak a „Harmadik felek szolgáltatásai” szakaszban esetlegesen megnevezett szolgáltatók kaphatják meg, az ott leírt feltételek szerint.
+		</div>
+		<div>
+			A következő személyes adatokat gyűjtjük és tároljuk:
+		</div>
+		<ul class="text text-justify">
+			<li>e-mail-cím</li>
+			<li>kapcsolódási adatok, valamint az oldalak megtekintésére, továbbá a webhely
+				(<strong>{{ legal_var('site-name') }}</strong>) bejövő és kimenő forgalmára vonatkozó statisztikák
+			</li>
+			<li>egyéb információk, különösen a felhasználó IP-címe és a kiszolgáló naplójának szokásos adatai</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Az adatok felhasználása</h3>
+		<div>
+			A felhasználók személyes adatait a következő célokra használjuk fel:
+		</div>
+		<ul class="text text-justify">
+			<li>szolgáltatásaink nyújtása</li>
+			<li>viták rendezése és problémák feltárása</li>
+			<li>a biztonságos tranzakciók ösztönzése és szabályzataink alkalmazása</li>
+			<li>felhasználóink tapasztalatainak hasznosítása, a szolgáltatásaink iránti érdeklődés mérése, valamint a felhasználók tájékoztatása szolgáltatásainkról és azok frissítéséről</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Az adatok közlése</h3>
+		<div>
+			<strong>Az Ön személyes adatait nem adjuk el és nem adjuk bérbe harmadik feleknek</strong>, de előfordulhat, hogy jogi kötelezettségek teljesítése, szabályzataink alkalmazása, a panaszok megválaszolása, illetve bármely személy jogainak, vagyonának vagy biztonságának védelme érdekében személyes adatokat kell közölnünk.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Az adatok megőrzése</h3>
+		<div>
+			Az Ön személyes adatait kizárólag az adatkezelés céljaihoz szükséges ideig őrizzük meg, a jogszabályi előírásoknak megfelelően.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Naplófájlok</h3>
+		<div>
+			A webhely
+			(<strong>{{ legal_var('site-name') }}</strong>) minden megtekintésekor rendszerünk automatikusan adatokat és információkat rögzít naplófájljainkban a megtekintéshez használt számítógép informatikai rendszeréről. A következő adatokat gyűjtjük:
+		</div>
+		<ul class="text text-justify">
+			<li>a böngésző típusára, nyelvére és a használt verzióra vonatkozó információk;</li>
+			<li>a felhasználó operációs rendszere;</li>
+			<li>a felhasználó internetszolgáltatója;</li>
+			<li>a felhasználó IP-címe;</li>
+			<li>a hozzáférés dátuma és időpontja/időzónája;</li>
+			<li>a kérés tartalma;</li>
+			<li>a hozzáférés állapota/http-állapotkód;</li>
+			<li>azok a weboldalak, amelyekről a felhasználó rendszere a webhelyünkre érkezett;</li>
+			<li>azok a weboldalak, amelyeket a felhasználó rendszere a webhelyünkön keresztül megtekintett;</li>
+			<li>a továbbított adatok mennyisége;</li>
+		</ul>
+		<div>
+			Ha egy oldal megtekintésekor rendellenesség lép fel, naplózzuk az azonosítót, az IP-címet, az érintett http-kérést, valamint a rendellenesség elemzéséhez és elhárításához szükséges adatokat.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Az adatok biztonsága</h3>
+		<div>
+			Számos általánosan elismert technikai és szervezési eszközt alkalmazunk annak érdekében, hogy megvédjük személyes adatait a jogosulatlan hozzáféréssel vagy közléssel szemben. Mindazonáltal, amint azt Ön bizonyára tudja, tökéletes védelem nem létezik. Ezért e tekintetben nem vállalunk garanciát.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			A bevezetett intézkedéseket a következő oldal ismerteti: <a href="{{ path('page_display', {page: legalPage.slug}) }}">Adatbiztonság</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			A személyes adatok biztonsága a felhasználókon is múlik, akik vállalják, hogy bizalmasan kezelik azonosítójukat és jelszavukat. A felhasználók azt is vállalják, hogy a fiókjukat nem osztják meg másokkal.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Biztonsági mentések</h3>
+		<div>
+			A törölt adatok azonnal eltűnnek a webhelyről. A biztonsági mentésekben körülbelül 60 napig még megmaradhatnak; ezek nyilvánosan nem hozzáférhetők, és kizárólag a webhely incidens utáni helyreállítására szolgálnak. Ezt követően az adatok véglegesen törlődnek.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Adatkezelő</h3>
+		<div>
+			Az adatok kezeléséért és védelméért felelős személy:
+			<strong>{{ legal_var('site-dpo') }}</strong>. A kapcsolatfelvételi űrlapon vagy az Impresszumban megadott módokon léphet vele kapcsolatba.
+		</div>
+	</section>
+</div>

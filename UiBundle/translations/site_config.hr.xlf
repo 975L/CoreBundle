@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="hr" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Ključ za šifriranje („Cipher key”) partnerskog računa go.cam</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Ključ za potpisivanje („Hmac key”) partnerskog računa go.cam, koji jamči da rezultat doista dolazi od servisa go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Identifikator partnerskog računa go.cam (stranica „Standard implementation” u partnerskom prostoru). Zajedno s oba ključa zatvara iza provjere dobi svaki sadržaj deklariran za osobe od 18 godina i starije</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Alat koji provjerava dob posjetitelja (go.cam je uključen u isporuku). Ako ostane prazno, nijedan sadržaj nije zatvoren. Njegovi se podaci za pristup upisuju u unose koji nose njegovo ime</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>URL AI servisa za pitanja s nadzorne ploče. Prazno = isključeno (nijedan servis nije zadan).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Za aktivaciju ga uključite i upišite krajnju točku i token</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer token koji se šalje krajnjoj točki AI asistenta nadzorne ploče</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>API ključ LLM-a za asistenta koji odgovara o sadržaju ovog web-mjesta, naplaćuje se njegovu vlasniku</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Osnovni URL API-ja, obavezan: puni URL krajnje točke messages za Anthropic, osnovica proizvoda za API kompatibilan s OpenAI-jem (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Ime prikazano na znački pretraživanja, iza kojeg stoji oznaka (AI); ako ostane prazno, asistent se zove Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Model za pretraživanje web-mjesta, obavezan: ako je unos prazan, funkcija ostaje isključena</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Pružatelj AI usluge za pretraživanje web-mjesta: anthropic, openai ili euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Broj dana nakon kojih se briše pitanje koje više nitko nije postavio (zadano 90): posjetitelj je u njega mogao upisati osobni podatak</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>API ključ odabranog pružatelja, naplaćuje se njegovu vlasniku</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Osnovni URL API-ja, obavezan bez obzira na pružatelja: puni URL krajnje točke messages za Anthropic, osnovica proizvoda za API kompatibilan s OpenAI-jem (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>LLM model za Donovan (Writer), obavezan bez obzira na pružatelja: nijedan model nije ugrađen kao zamjena, a ako je unos prazan, funkcija ostaje isključena</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Pružatelj AI usluge za Donovan (Writer): anthropic, openai ili euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Provjerite pružatelja i API ključ konfigurirane za Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Za uključivanje preformuliranja upišite pružatelja i API ključ za Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Zadnji poziv pružatelju nije uspio (opozvan ključ, potrošen kredit, kvar): posjetitelji vide „pretraživanje nije dostupno”</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Identifikator web-mjesta u Matomu (cijeli broj)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>URL instance Matoma, npr. https://matomo.example.com. Upisan zajedno s ID-om uključuje Matomo, izvan trake za kolačiće – samo za način rada koji je CNIL izuzeo od privole (anonimizirana IP adresa, bez križanja podataka, kolačić ≤13 mjeseci, poštuje se DNT)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Alat koji mjeri posjećenost web-mjesta (Matomo je uključen u isporuku). Ako ostane prazno, ništa se ne mjeri. Njegove se postavke upisuju u unose koji nose njegovo ime</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Alat koji štiti javne obrasce od robota (Google reCAPTCHA je uključena u isporuku). Ako ostane prazno, obrasci zadržavaju zamku i odgodu. Njegovi se ključevi upisuju u unose koji nose njegovo ime</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Prag ocjene (između 0 i 1) ispod kojeg ReCaptcha v3 slanje smatra sumnjivim</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Tajni ključ za ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Ključ web-mjesta za ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ako je uključeno, ROLE_SUPER_ADMIN vidi pregled umjesto stvarnog slanja</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Domene e-pošte koje javni obrasci odbijaju, uz popis zajednice, u obliku JSON niza. Domena odbija i svoje poddomene: „my.id” odbija „exemple.my.id”.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Popis zajednice s domenama jednokratne e-pošte, koji se preuzima svake noći i koji javni obrasci odbijaju. Upišite „none” ako želite zadržati samo svoj popis: tada se ništa ne preuzima. Ako ostane prazno, unos se pri sljedećem učitavanju konfiguracija ponovno zapisuje sa zadanim izvorom.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Uključiti upotrebu privole za kolačiće</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Najkraće vrijeme, u sekundama, između prikaza i slanja javnog obrasca; brže se slanje smatra robotom</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Boja pozadine. Prazno = zadana boja</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Glavna boja (gumbi, naslovi, poveznice, administracijsko sučelje). Prazno = zadana boja</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Primarna boja u tamnom načinu. Prazno = preuzima primarnu boju</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Sekundarna boja web-mjesta. Prazno = zadana boja</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Sekundarna boja u tamnom načinu. Prazno = preuzima sekundarnu boju</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Boja teksta. Prazno = zadana boja</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Neobavezan font za značke, oznake i uvodne fraze. Prazno = zadani font</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Font običnog teksta. Prazno = zadani font</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Font naslova (h1-h6). Prazno = zadani font</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Način prikaza koji se primjenjuje na cijelo web-mjesto za sve posjetitelje</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Oznake vlasništva koje traže vanjske usluge (Pinterest, Meta, Bing…), u obliku naziv=vrijednost, više njih odvojeno zarezima, na primjer p:domain_verify=abc123. Svaka se objavljuje kao meta oznaka na svim stranicama. Google je bolje potvrditi DNS zapisom, koji pokriva cijelu domenu</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Prikazuje poveznicu „Prijavi problem” ispod stranica, knjiga i koraka filmova koje postavke prijava problema ostavljaju otvorenima. Svaka se prijava šalje e-poštom i čuva godinu dana. Ostavite false ako ih ne želite primati.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Omogućuje posjetiteljima da ostave recenziju i prikazuje objavljene recenzije. Izbornik za moderiranje u svakom je slučaju dostupan. Ostavite false dok ne očekujete nijednu recenziju.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Čita se samo ako je gornja usluga Google. Ključ preglednika nužno se objavljuje na stranici koju posjetitelj učitava: štiti ga ograničenje prema HTTP refereru postavljeno u konzoli Google Cloud, a ne ovo polje koje ga ovdje skriva.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Usluga koja prikazuje zemljovide postavljene blokom „Zemljovid”. „leaflet” (OpenStreetMap) i „openfreemap” (OpenFreeMap, oštriji pri svakom povećanju) ne traže ni ključ ni račun i ne postavljaju nikakve kolačiće. Google traži API ključ, račun za naplatu, privolu posjetitelja prije prikaza zemljovida i Content-Security-Policy koji navodi njegove poslužitelje: bez toga umjesto zemljovida ostaje popis mjesta, bez ikakva objašnjenja.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Ono što iscrtava dokumente koje web-mjesto izdaje kao PDF. „Automatski” upotrebljava WeasyPrint ondje gdje je instaliran na poslužitelju – prikaz je tada znatno bolji – a inače se vraća na pogon isporučen s bundleom, koji radi svugdje. Odaberite određeni pogon ako želite da sva vaša okruženja daju potpuno isti dokument.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Ostavite prazno ako sustav sam pronalazi naredbu „weasyprint”. Na dijeljenom ili upravljanom hostingu često je instalirana u zasebnom Python okruženju: tada upišite njezinu punu putanju, na primjer /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Postotak priče ili filma koji mora biti stvarno reproduciran, prema mjerenju poslužitelja, da bi se brojilo slušanje (i dobilo ono što web-mjesto za njega daje). Preskakanje izravno na kraj ne broji se</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Jedna ili dvije rečenice o tome što aplikacija radi, koje Android prikazuje u prozoru za instalaciju zajedno sa snimkama zaslona aplikacije (grafički elementi web-mjesta); najviše 300 znakova, ništa ako je prazno</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Omogućuje instalaciju web-mjesta kao aplikacije na telefon ili računalo, uz stranicu koja se prikazuje izvan mreže</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Zaključava instaliranu aplikaciju u uspravnom ili vodoravnom položaju; ako je prazno, zaslon slijedi telefon</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Putanja stranice koja prima poveznicu podijeljenu iz izbornika „Podijeli” na telefonu (parametri title, text i url); ništa ako je prazno</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Naziv prikazan ispod ikone aplikacije, najviše 12 znakova; ako je prazno, naziv web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Simbol kojim posjetitelji ocjenjuju: zvjezdica, srce, palac ili osmijeh</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Broj ponuđenih ikona. 1 pretvara ocjenu u obično „sviđa mi se” i prikazuje broj glasova umjesto prosjeka</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Adresa demo web-mjesta na koje vode primjeri iz izloga blokova – njihove kategorije i stranice postoje samo ondje; ako je prazno, primjeri se ne mogu kliknuti umjesto da vode na nepostojeću stranicu</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>URL pravila o kolačićima, npr. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Razmak između vodenog žiga i rubova slike, u postotku širine slike.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Kut u koji se na fotografije stavlja vodeni žig: top-left, top-right, bottom-right ili bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Širina vodenog žiga, u postotku širine slike (13.75 odgovara potpisu od 330 px na slici od 2400 px).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Provjera dobi go.cam: ključ za šifriranje</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Provjera dobi go.cam: ključ za potpisivanje</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Provjera dobi go.cam: identifikator partnera</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Provjera dobi: alat</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>AI asistent nadzorne ploče nije uključen</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Zadnji pokušaj za Donovan (Writer) nije uspio</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) nije uključen</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>AI pretraživanje web-mjesta nije uspjelo</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Mjerenje posjećenosti Matomo: ID web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Mjerenje posjećenosti Matomo: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Mjerenje posjećenosti: alat</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: alat</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: prag ocjene</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: tajni ključ</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: ključ web-mjesta</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-pošta – način otklanjanja pogrešaka</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Javni obrasci: odbijene domene e-pošte</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Javni obrasci: izvor jednokratnih domena</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Uključi privolu za kolačiće</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Odgoda protiv robota na javnim obrascima</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Boja pozadine</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Primarna boja</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Primarna boja (tamni način)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Sekundarna boja</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Sekundarna boja (tamni način)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Boja teksta</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Font za isticanje</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Font teksta</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Font naslova</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Svijetli/tamni način</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – krajnja točka</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – token</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – API ključ LLM-a</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – osnovni URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – prikazano ime</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM model</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – pružatelj LLM-a</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – čuvanje pitanja (dani)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – API ključ LLM-a</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – osnovni URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM model</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – pružatelj LLM-a</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Potvrde vlasništva domene</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Prijave problema posjetitelja</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Uključi recenzije</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>API ključ za Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Usluga zemljovida</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>Pogon za PDF</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Putanja naredbe WeasyPrint</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Reproducirani udio potreban za slušanje</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Opis aplikacije</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Web-aplikacija koja se može instalirati</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Usmjerenje aplikacije</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Odredište dijeljenja</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Kratki naziv aplikacije</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Ikona ocjena</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Ljestvica ocjena</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Izlog blokova – URL demoa</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vodeni žig – margina (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vodeni žig – kut</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vodeni žig – širina (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>URL pravila o kolačićima</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

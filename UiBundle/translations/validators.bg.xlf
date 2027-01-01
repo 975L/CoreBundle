@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Вече има имейл шаблон с това име на този език</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>За този тип блок е необходимо изображение.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Формула „%output%“: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Неподдържан формат за тази роля – използвайте изображение във формат %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Файлове с разширение „.%extension%“ не могат да се качват тук.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Този SVG файл не може да бъде прочетен: експортирайте го отново от програмата си за рисуване.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Този адрес не се приема: използвайте линк http или https, mailto, tel или път от сайта.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Крайната дата на показване трябва да е след началната.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Не можа да се потвърди, че изпращането е направено от човек, моля, опитайте отново</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Трябва да отметнете това поле.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Домейнът на този имейл адрес изглежда не приема поща</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Лентата с предимства може да съдържа най-много {{ limit }} елемента.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Две опции не могат да имат една и съща стойност (%values%): формулите няма да знаят коя да прочетат. Напишете например „1.0“ вместо „1“.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Една hero секция може да съдържа най-много {{ limit }} изображения.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Този адрес не е намерен. Проверете го или поставете точката чрез GPS координатите ѝ.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Въведете адрес или поставете точката чрез GPS координатите ѝ.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Въведете и географска ширина, и географска дължина.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Паролата ви трябва да е поне 8 знака и да включва малка буква, главна буква, цифра и специален знак</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Паролата ви не трябва да надвишава {{ limit }} знака</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Паролите не съвпадат</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

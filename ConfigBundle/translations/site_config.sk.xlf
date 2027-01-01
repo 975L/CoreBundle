@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sk" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Odtlačky SHA-256 certifikátov, ktorými je podpísaná aplikácia pre Android, každý na samostatnom riadku: ten z Play Console (Nastavenie, Podpisovanie aplikácie) a ten z vašich vlastných skúšobných verzií. Nesprávne zapísaný odtlačok sa ignoruje.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Názov balíka aplikácie webu v Google Play (napríklad „com.exemple.app“). Spolu s odtlačkami certifikátov umožňuje aplikácii, aby sama otvorila okno Google a používala odtlačky prstov uložené pre tento web.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Schéma URL mobilnej aplikácie webu (napríklad „mysite“), na ktorú sa posiela prihlasovací kód člena. Viac schém oddeľte čiarkami. Ak web nemá aplikáciu, nechajte prázdne: pripojenie aplikácie sa potom odmietne.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identifikátor aplikácie webu v App Store („Bundle ID“, napríklad „com.exemple.app“). Spolu s identifikátorom tímu Apple umožňuje aplikácii, aby sama otvorila okno Apple a používala odtlačky prstov a tváre uložené pre tento web.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adresy webu, ktoré iPhone otvorí v nainštalovanej aplikácii, každá na samostatnom riadku, pričom „*“ nahrádza premenlivú časť (napríklad „/catalogue/*“). Ak je pole prázdne, v aplikácii sa neotvorí žiadny odkaz. Aplikácia pre Android si svoje adresy deklaruje sama.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Člen vytvára zo svojho účtu profily svojich detí do 15 rokov (súhlas rodiča, článok 45 francúzskeho zákona o ochrane údajov „Informatique et libertés“): používateľské meno a heslo, ktorými sa dieťa samo prihlasuje na prihlasovacej stránke pre deti.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Čo zobrazuje údaj „Hosting zabezpečuje“ v päte stránky: none, logo, name alebo logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Čo zobrazuje údaj „Realizácia“ v päte stránky: none, logo, name alebo logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>E-mailová adresa, z ktorej sa odosielajú e-maily, napr. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Meno, pod ktorým web odosiela oznámenia.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-mailová adresa na odpovede (nepovinné, inak sa použije adresa odosielateľa)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Meno priradené k e-mailovej adrese na odpovede</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-mailová adresa, na ktorú chodia oznámenia (kontakt, objednávky...), napr. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Meno, pod ktorým sa prijímajú oznámenia z webu.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Administrátor, ktorý sa prihlasuje heslom z neznámeho prehliadača, dostane e-mailom šesťmiestny kód a pred vstupom na web ho musí zadať. Prehliadač je potom rozpoznaný 30 dní alebo do najbližšej zmeny hesla. Ak sa e-mail nepodarí odoslať, prihlásenie prebehne bez kódu.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Identifikátor („Key ID“) kľúča „Sign in with Apple“ vytvoreného pre tento web, 10 znakov.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Celý obsah súboru .p8 s týmto kľúčom, ktorý Apple dovolí stiahnuť iba raz. Nikdy ho nezverejňujte: už on sám umožňuje vydávať sa pred Apple za tento web.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Identifikátor služieb („Services ID“) vytvorený pre tento web v účte Apple Developer: spolu s tromi nasledujúcimi nastaveniami zapína na prihlasovacej stránke tlačidlo „Pokračovať cez Apple“, ktoré Apple vyžaduje od aplikácie pre iPhone ponúkajúcej Google. Pozrite si postup „Pripojiť prihlásenie cez Apple“. Ak nechcete ponúkať prihlásenie cez Apple, nechajte prázdne.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Identifikátor tímu („Team ID“) účtu Apple Developer, 10 znakov, zobrazený na jeho stránke „Membership details“.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identifikátor klienta OAuth typu „iOS“ vytvoreného v konzole Google Cloud, v tom istom projekte ako klient webu. Ak aplikácia pre iPhone neexistuje, nechajte prázdne: prihlásenie cez Google tam potom prebieha v prehliadači.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Identifikátor klienta („ID klienta OAuth“) projektu Google tohto webu, ktorý na prihlasovacej stránke zapína tlačidlo „Pokračovať cez Google“. Pozrite si postup „Pripojiť prihlásenie cez Google“. Ak nechcete ponúkať prihlásenie cez Google, nechajte prázdne.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Tajný kľúč klienta priradený k identifikátoru uvedenému vyššie. Nikdy ho nezverejňujte: už on sám umožňuje vydávať sa pred Google za tento web.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Ponúka členom, aby sa okrem iných spôsobov prihlasovali aj odtlačkom prsta, tvárou alebo kódom svojho zariadenia. Všetko zostáva v zariadení: web nedostane odtlačok ani tvár.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Znenie údaja v päte stránky: made („Realizácia“) alebo powered („Beží na“) pre web, ktorý systém používa, ale jeho autor ho nevytvoril</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Otvorí /api/mcp: agent AI (Claude Code, Claude Desktop…) tam koná s právami účtu, ku ktorému patrí jeho token agenta, a iba v rozsahu, ktorý tento token dovoľuje. Ak políčko nie je začiarknuté, adresa odpovie 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Krajina, z ktorej sa web spravuje, ako sa zobrazuje v humans.txt, napr. Francúzsko</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Blok „THANKS“ v súbore humans.txt, jedno poďakovanie na riadok (frameworky, autori, prispievatelia).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Pri každom vytvorení máp webu oznámi službe IndexNow (Bing, Yandex, Seznam, Naver) nové, upravené alebo odstránené stránky, aby ich roboty znova prešli do niekoľkých minút, a nie až pri ďalšom čítaní mapy webu. Predvolene zapnuté, iba v produkcii a nikdy na webe vyradenom z vyhľadávačov. Google IndexNow nepoužíva.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Zhrnutie webu v jednej vete, použité ako citovaný úvod súboru llms.txt. Ak je pole prázdne a žiadny bundle nedeklaruje adresy URL s názvami, llms.txt sa nezapíše.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Roboty blokované, keď je zapnuté nastavenie vyššie, vo formáte poľa JSON. Vyhľadávače s odpoveďami, ktoré citujú prečítané stránky (Claude-User, OAI-SearchBot, PerplexityBot…), v ňom zámerne chýbajú: ich blokovaním by ste prišli iba o viditeľnosť.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Komunitný zoznam, z ktorého sa váš zoznam každú noc dopĺňa; vyhľadávače s odpoveďami sa doň nikdy nepridávajú. Ak chcete zoznam spravovať ručne, zadajte „none“: nič sa potom nesťahuje. Ak pole necháte prázdne, pri ďalšom načítaní konfigurácií sa doň znova zapíše predvolený zdroj.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blokuje roboty, ktoré hromadne zbierajú stránky na trénovanie modelov. Predvolene zapnuté. Vyhľadávače s odpoveďami (Claude-User, OAI-SearchBot, PerplexityBot…) sa nikdy neblokujú: stránku čítajú, aby odpovedali na otázku a citovali ju, a práve ony čítajú súbor llms.txt. V každom prípade ide iba o vyhlásenie, nič ho nevynucuje.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Cesty zakázané v robots.txt vo formáte poľa JSON (napr. ["/*.pdf$"]). Ak je pole prázdne, prehľadávať sa dá celý web.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Zapíše sa bez zmeny do skupiny „User-agent: *“ v súbore robots.txt, pre všetko, čo nastavenia vyššie nepokrývajú. Súkromný web nedeklaruje nič okrem vlastného pravidla, tieto riadky sa preň preto nezapíšu.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Vyradí tento web z vyhľadávačov: robots.txt potom zakáže akékoľvek prehľadávanie a llms.txt sa nezapíše. Ide iba o vyhlásenie – čo nemá byť dostupné, musí byť chránené prihlásením, nikdy nie týmto nastavením.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Počet dní, počas ktorých riadok zostáva v histórii zmien. 0 uchová všetko.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Poštová adresa predávajúceho, ktorú preberá formulár na odstúpenie od zmluvy vo všeobecných obchodných podmienkach. Nepovinná, pri webe prevádzkovanom z domu ju nechajte prázdnu.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Veta zobrazená pri záznamoch, ktoré uvádzajú vek (kniha, produkt). Ak je pole prázdne, nič sa nezobrazí (HTML je povolené)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Autor, ktorý sa uvedie v metaúdajoch</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Názov databázy MySQL, ktorá sa má zálohovať</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>Hostiteľ MySQL pre zálohy</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>Heslo MySQL pre zálohy</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>Používateľ MySQL pre zálohy</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Ďalšie databázy MySQL, od ktorých web závisí (napríklad štatistický nástroj nainštalovaný popri ňom), oddelené čiarkami. Zálohujú sa s rovnakými prihlasovacími údajmi ako hlavná databáza, každá do samostatného archívu: účet teda musí mať prístup ku každej z nich. Ak je pole prázdne, zálohuje sa iba hlavná databáza</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-mailová adresa na správy o zálohovaní a chybách</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Ak sa počas tejto lehoty nezaznamená žiadna záloha, riadiaci panel na to upozorní. Je to jediný signál, ktorý môže vydať zálohovanie, čo sa už vôbec nespúšťa</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Ak počas tejto lehoty žiadna kópia neopustí server, riadiaci panel na to upozorní. Záloha, ktorá nikdy neopustila počítač, pred ničím nechráni</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Cieľ rclone pre kópiu mimo servera v tvare „remote:chemin“ (napr. storagebox:example.com). Prihlasovacie údaje zostávajú v konfigurácii rclone, nikdy nie tu. Ak je pole prázdne, nič sa neodosiela: je to režim, v ktorom si zálohy sťahuje vonkajší počítač</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Koľko dní sa zálohy uchovávajú na serveri. Kópia mimo servera ich musí uchovávať dlhšie, inak pri každom spustení znova stiahne to, čo práve vymazala. 0 uchová všetky archívy</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Názov, adresa a kontaktné údaje mediátora spotrebiteľských sporov, ku ktorému je web pridružený; uvádzajú sa vo všeobecných obchodných podmienkach (povinné pri predaji spotrebiteľom)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Verejná kontaktná e-mailová adresa zobrazená na stránkach s právnymi informáciami</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Verejné kontaktné telefónne číslo zobrazené na stránkach s právnymi informáciami</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Meno osoby zodpovednej za obsah (vyžadované v právnych informáciách)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Mesto alebo departement, v ktorom má bydlisko osoba zodpovedná za obsah</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Celé meno prevádzkovateľa osobných údajov, vyžadované v zásadách ochrany osobných údajov</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Dátum spustenia webu (RRRR-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Ak políčko nie je začiarknuté, zásady ochrany osobných údajov prestanú opisovať účet, heslo a prihlasovací identifikátor: na webe, ktorý žiadne účty nevedie, by tento text opisoval spracúvanie, ktoré neexistuje. Nechajte ho začiarknuté, len čo existujú nejaké účty, aj keď sú registrácie zatvorené. Entita User je súčasťou kostry webu, nie bundlu, preto sa to nedá nastaviť automaticky.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Koľko dní sa história kontrol stavu uchováva v databáze. Posledný výsledok každej kontroly sa uchová vždy, bez ohľadu na jeho vek. 0 uchová celú históriu</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Cesta alebo adresa URL loga poskytovateľa hostingu</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Názov poskytovateľa hostingu, zobrazený, ak údaj v päte obsahuje názov</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Adresa URL poskytovateľa hostingu, napr. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Poskytovateľ hostingu webu, zobrazený v právnych informáciách (HTML je povolené)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Cesta alebo adresa URL loga vývojára alebo agentúry</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Názov vývojára alebo agentúry, zobrazený, ak údaj v päte obsahuje názov</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Adresa URL vývojára alebo agentúry, napr. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Zapne (true) alebo vypne (false) režim údržby</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash na prístup k webu v režime údržby (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-mailová adresa, na ktorú prídu upozornenia na závažné zlyhania odosielania cez Messenger (nepovinné)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Koľko dní sa zlyhané správy Messengera uchovávajú pred vymazaním. 0 ich uchová všetky</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Názov webu, napr. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Koľko dní od poslednej požiadavky zostáva nefunkčný odkaz v zozname. 0 uchová všetko.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Vlastník webu, zobrazený v právnych informáciách (HTML je povolené)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Tvorca/vývojár webu, zobrazený v právnych informáciách (HTML je povolené)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Odmietne s kódom 429 nárazové požiadavky z jednej adresy (IPv6 sa počíta podľa /64): 60 požiadaviek za 10 sekúnd. Chráni počet pripojení k databáze, ktorý hromadné zbieranie údajov vyčerpá. Sondy monitorovacej konzoly sa nepočítajú.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Nový účet zostane po potvrdení adresy zatvorený: dostanete e-mail s menom a tlačidlom na schválenie a jeho držiteľ sa potom o schválení dozvie. Ak chcete vidieť meno, pridajte do registračného formulára polia „firstname“ a „lastname“.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Rola vyžadovaná pre konfiguráciu, napr. ROLE_ADMIN (predvolené)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Rola, ktorá sprístupní administráciu a nič iné, napr. ROLE_CONTRIBUTOR (predvolené): každá obrazovka určuje, či prispievateľov pustí</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Rola vyžadovaná pre akcie redaktora, napr. ROLE_EDITOR (predvolené)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-mailová adresa na nahlásenie bezpečnostnej chyby, uvedená v súbore security.txt a na stránke Bezpečnosť údajov (ak je prázdna, použije sa kontaktný e-mail)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Zdieľaný kľúč, ktorým sa musí konzola preukázať, aby mohla čítať správu o stave tohto webu – aspoň 32 znakov, napr. „openssl rand -hex 32“ (prázdny alebo kratší kľúč neodpovie nikomu)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Časové pásmo, v ktorom sa zobrazujú dátumy na webe aj v administrácii. Dátumy sa naďalej ukladajú v čase servera</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Adresa URL webu, napr. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Adresa URL zásad ochrany osobných údajov, napr. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Adresa URL podmienok používania, napr. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Poslať webu (na adresu „E-mail (príjemca)“) e-mail pri každom vytvorení používateľského účtu</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Účet, do ktorého sa nikto neprihlásil počas tohto počtu dní, sa anonymizuje, lebo GDPR nedovoľuje uchovávať osobné údaje bez obmedzenia. Francúzsky úrad CNIL odporúča približne 3 roky (1095). 0 uchová všetky účty</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Koľko dní pred anonymizáciou dostane držiteľ účtu prvý e-mail, ešte pred poslednou pripomienkou. 0 alebo číslo nižšie než pri poslednej pripomienke odošle iba tú poslednú</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Koľko dní pred anonymizáciou dostane držiteľ účtu e-mail s výzvou, aby sa prihlásil, čo na zachovanie účtu stačí</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Ďalšie roly, ktoré sa dajú vybrať (okrem ROLE_USER), pole JSON, napr. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Odtlačky certifikátov aplikácie pre Android</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Názov balíka aplikácie pre Android</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Schémy URL mobilných aplikácií</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Identifikátor aplikácie pre iPhone</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Adresy, ktoré otvára aplikácia pre iPhone</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Detské profily</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Zobraziť údaj „Hosting zabezpečuje“</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Zobraziť údaj „Realizácia“</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-mail (odosielateľ)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Meno v e-maile (odosielateľ)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-mail (odpoveď komu)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Meno v e-maile (odpoveď komu)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-mail (príjemca)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Meno v e-maile (príjemca)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Kód e-mailom pre administrátorov na novom zariadení</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Key ID Apple (prihlásenie)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Súkromný kľúč Apple, súbor .p8 (prihlásenie)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Services ID Apple (prihlásenie)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Team ID Apple (prihlásenie)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Identifikátor klienta Google aplikácie pre iPhone</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Identifikátor klienta OAuth Google (prihlásenie)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Tajný kľúč klienta OAuth Google (prihlásenie)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Prihlásenie odtlačkom prsta alebo tvárou</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Znenie údaja „Realizácia“</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Otvoriť web agentom AI (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – krajina</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – poďakovania</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – oznamovať zmenené stránky</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – zhrnutie</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – zoznam robotov AI</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – zdroj robotov AI</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – blokovať roboty AI</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – zakázané cesty</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – ďalšie riadky</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – web mimo vyhľadávačov</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Uchovávanie histórie zmien (dni)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Poštová adresa</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Upozornenie na vek</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Autor webu</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Databáza na zálohovanie</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Hostiteľ databázy na zálohovanie</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Heslo k databáze na zálohovanie</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Používateľ databázy na zálohovanie</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Ďalšie databázy na zálohovanie</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-mail pre zálohy</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Maximálny vek zálohy (hodiny)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Maximálny vek kópie mimo servera (hodiny)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Cieľ mimo servera (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Uchovávanie záloh (dni)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Mediátor spotrebiteľských sporov</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Kontaktný e-mail</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Kontaktný telefón</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Osoba zodpovedná za obsah</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Bydlisko osoby zodpovednej za obsah</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Prevádzkovateľ osobných údajov</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Dátum spustenia webu</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Web vedie používateľské účty</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Uchovávanie kontrol stavu (dni)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Logo poskytovateľa hostingu</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Názov poskytovateľa hostingu</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL poskytovateľa hostingu</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Poskytovateľ hostingu webu</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Logo tvorcu webu</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Názov tvorcu webu</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL tvorcu webu</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Údržba webu</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Hash údržby webu</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-mail pre upozornenia Messengera</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Uchovávanie zlyhaní Messengera (dni)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Názov webu</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Uchovávanie nefunkčných odkazov (dni)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Vlastník webu</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Tvorca webu</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Obmedzenie počtu požiadaviek</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registrácie na schválenie</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Rola administrátora webu</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Rola prispievateľa webu</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Rola redaktora webu</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-mail na nahlásenie bezpečnostnej chyby</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Kľúč k správe o stave</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Časové pásmo</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL webu</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL zásad ochrany osobných údajov</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL podmienok používania</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Oznámenie o vytvorení účtu</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Počet dní neaktivity pred anonymizáciou</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Prvá pripomienka pred anonymizáciou (dni)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Posledná pripomienka pred anonymizáciou (dni)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Dostupné používateľské roly</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

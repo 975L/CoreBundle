@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Predmet</h2>
+		<div>
+			Ti splošni pogoji prodaje določajo pogodbene pogoje, ki veljajo za vsak nakup uporabnika na spletnem mestu
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Veljajo od svoje objave.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Sprejetje</h2>
+		<div>
+			Vsak nakup na spletnem mestu
+			<strong>{{ legal_var('site-name') }}</strong>
+			pomeni, da uporabnik v celoti in brez pridržkov sprejema veljavne splošne pogoje prodaje.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Spremembe</h2>
+		<div>
+			Pridržujemo si možnost, da te splošne pogoje prodaje kadar koli v celoti ali deloma spremenimo. Priporočamo vam, da jih redno pregledujete in se tako seznanite s spremembami. Veljajo od trenutka objave.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Cene</h2>
+		<div>
+			Uporabljajo se cene, ki na dan nakupa veljajo na spletnem mestu
+			<strong>{{ legal_var('site-name') }}</strong>. Kadar koli se lahko spremenijo. Vse naše cene so navedene „z vsemi davki“ (z DDV).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Plačilo</h2>
+		<div>
+			Nakup se plača s plačilnimi sredstvi, ki jih ponuja spletno mesto
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.sl.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.sl.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Dostava</h2>
+		<div>
+			Fizični izdelki se pošiljajo na namembne kraje, ki so na voljo ob naročilu. Digitalni izdelki so na voljo takoj po potrditvi plačila, in sicer za prenos ali v uporabniškem računu, storitve pa se opravijo tako, kot je navedeno v njihovem opisu.
+			<br>
+			Poštnina, morebitni znesek nakupa, od katerega je brezplačna, in rok odpošiljanja so navedeni v trgovini in ponovno prikazani pred dokončno potrditvijo naročila. Za digitalne izdelke in storitve se poštnina ne zaračuna.
+			<br>
+			Na podlagi člena L 216-1 francoskega zakonika o potrošnji (Code de la consommation) se naročilo, če ni naveden drug datum, dostavi brez nepotrebnega odlašanja in najpozneje v tridesetih (30) dneh po sklenitvi pogodbe. Po izteku tega roka lahko uporabnik odstopi od pogodbe, če nas je pred tem pozval, naj dostavo opravimo v razumnem dodatnem roku, in je bil poziv neuspešen; v tem primeru se mu vsi plačani zneski povrnejo najpozneje v štirinajstih (14) dneh po odstopu.
+			<br>
+			Nevarnost izgube ali poškodovanja blaga preide na uporabnika v trenutku, ko blago fizično prevzame sam ali tretja oseba, ki jo je določil.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Vračilo denarja</h2>
+		<div>
+			Za neizkoriščene storitve se denar vrne v okviru zakonskega odstopnega roka.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Odstop od pogodbe</h2>
+		<div>
+			Na podlagi člena L 221-18 francoskega zakonika o potrošnji ima uporabnik na voljo štirinajst (14) celih dni, da odstopi od pogodbe, ne da bi moral svojo odločitev obrazložiti. Ta rok začne pri prodaji blaga teči naslednji dan po prejemu blaga, pri opravljanju storitev pa naslednji dan po sklenitvi pogodbe. Če se izteče v soboto, nedeljo ali na praznik, se podaljša do naslednjega delovnega dne.
+			<br>
+			Kadar uporabnik, ki je fizična oseba, potrdi storitev in zahteva njeno takojšnjo izvedbo, se strinja, da jo začnemo opravljati pred iztekom roka, in je dolžan plačati znesek, ki ustreza temu, kar je prejel do odstopa.
+			<br>
+			Na podlagi člena L 221-28 francoskega zakonika o potrošnji pravice do odstopa od pogodbe ni mogoče uveljavljati za digitalno vsebino, ki se ne dobavi na otipljivem nosilcu podatkov in katere izvajanje se je začelo po izrecnem predhodnem soglasju uporabnika in njegovi izrecni odpovedi pravici do odstopa; to velja za digitalne izdelke, ki so na voljo takoj po potrditvi plačila, za prenos ali v uporabniškem računu. Prav tako je ni mogoče uveljavljati za blago, izdelano po specifikacijah uporabnika ali očitno prilagojeno njegovim osebnim željam, niti za storitve, ki so bile z njegovim izrecnim predhodnim soglasjem v celoti opravljene pred iztekom roka.
+			<br>
+			Postopek odstopa je naslednji:
+		</div>
+		<ol>
+			<li>Uporabnik nas o odločitvi o odstopu obvesti z nedvoumno izjavo, tako da stopi v stik z nami ali uporabi spodnji obrazec</li>
+			<li>Naša služba preveri veljavnost zahteve</li>
+			<li>Uporabnik po potrebi vrne blago</li>
+			<li>Zahtevo sprejmemo in določeni znesek vrnemo na uporabljeno plačilno sredstvo
+				<strong>ALI</strong>
+				pa jo zavrnemo z obrazložitvijo</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Vzorčni odstopni obrazec</h3>
+		<div class="legal-boxed">
+			(Ta obrazec izpolnite in pošljite samo, če želite odstopiti od pogodbe.)
+			<br>
+			Naslovnik:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Obveščam/Obveščamo (*) vas, da odstopam/odstopamo (*) od pogodbe za prodajo naslednjega blaga (*)/za zagotovitev naslednje storitve (*):
+			<br>
+			Naročeno dne (*)/prejeto dne (*):
+			<br>
+			Ime potrošnika(-ov):
+			<br>
+			Naslov potrošnika(-ov):
+			<br>
+			Podpis potrošnika(-ov) (samo če se obrazec pošlje na papirju):
+			<br>
+			Datum:
+			<br>
+			(*) Po potrebi črtajte.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Vračilo blaga</h2>
+		<div>
+			V primeru odstopa od pogodbe nam je treba blago vrniti brez nepotrebnega odlašanja in najpozneje v štirinajstih (14) dneh po obvestilu o odločitvi o odstopu. Če v trgovini ni navedeno drugače, stroške vračila krije uporabnik.
+			<br>
+			Blago je treba vrniti v celoti in v stanju, ki omogoča ponovno prodajo. Uporabnik odgovarja samo za zmanjšano vrednost blaga, ki je posledica ravnanja, ki ni nujno potrebno za ugotovitev narave, lastnosti in delovanja blaga.
+			<br>
+			Denar, vključno s prvotnimi stroški standardne dostave, vrnemo najpozneje v štirinajstih (14) dneh po prevzemu vrnjenega blaga ali prejemu dokazila, da je bilo odposlano, in sicer z enakim plačilnim sredstvom, kot je bilo uporabljeno za naročilo. Dodatni stroški zaradi izbire dostave, ki je dražja od standardne, se ne povrnejo.
+			<br>
+			O blagu, ki je ob prejemu poškodovano, nepopolno ali ne ustreza naročilu, nas je treba obvestiti: njegovo vračilo in zamenjavo v tem primeru uredimo na svoje stroške, ne da bi se bilo treba sklicevati na pravico do odstopa od pogodbe.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Zakonska jamstva</h2>
+		<div>
+			Uporabnik, ki je potrošnik, ima ne glede na morebitno tržno garancijo pravico do spodaj navedenih zakonskih jamstev, kot jih določajo priloge k členom D 211-2 (blago), D 211-3 in D 211-4 (digitalne vsebine in storitve) francoskega zakonika o potrošnji.
+		</div>
+		<h3 data-legal-id="warranties.goods">Blago</h3>
+		<div class="legal-boxed">
+			<p>Potrošnik lahko v dveh letih od dobave blaga uveljavlja zakonsko jamstvo o skladnosti, če se pokaže neskladnost. V tem obdobju mora potrošnik dokazati samo obstoj neskladnosti, ne pa tudi datuma, ko se je pojavila.</p>
+			<p>Kadar prodajna pogodba za blago predvideva neprekinjeno dobavo digitalne vsebine ali digitalne storitve v obdobju, daljšem od dveh let, velja zakonsko jamstvo za to digitalno vsebino ali digitalno storitev ves čas predvidene dobave. V tem obdobju mora potrošnik dokazati samo obstoj neskladnosti digitalne vsebine ali digitalne storitve, ne pa tudi datuma, ko se je pojavila.</p>
+			<p>Zakonsko jamstvo o skladnosti trgovca zavezuje, da po potrebi zagotovi vse posodobitve, ki so nujne za ohranitev skladnosti blaga.</p>
+			<p>Zakonsko jamstvo o skladnosti daje potrošniku pravico do popravila ali zamenjave blaga v tridesetih dneh od njegove zahteve, brezplačno in brez znatnih nevšečnosti zanj.</p>
+			<p>Če se blago popravi v okviru zakonskega jamstva o skladnosti, se prvotno jamstvo potrošniku podaljša za šest mesecev.</p>
+			<p>Če potrošnik zahteva popravilo blaga, prodajalec pa vztraja pri zamenjavi, začne zakonsko jamstvo o skladnosti znova teči za dve leti od datuma zamenjave blaga.</p>
+			<p>Potrošnik lahko blago obdrži in doseže znižanje kupnine ali pa odstopi od pogodbe in ob vrnitvi blaga prejme celotno kupnino, če:</p>
+			<ol>
+				<li>trgovec zavrne popravilo ali zamenjavo blaga;</li>
+				<li>se popravilo ali zamenjava blaga opravi po izteku tridesetih dni;</li>
+				<li>popravilo ali zamenjava blaga potrošniku povzroči znatne nevšečnosti, zlasti kadar potrošnik dokončno nosi stroške prevzema ali odvoza neskladnega blaga ali kadar nosi stroške namestitve popravljenega ali nadomestnega blaga;</li>
+				<li>neskladnost blaga kljub neuspešnemu poskusu prodajalca, da bi vzpostavil skladnost, še vedno obstaja.</li>
+			</ol>
+			<p>Potrošnik ima pravico do znižanja kupnine ali do odstopa od pogodbe tudi, kadar je neskladnost tako resna, da upravičuje takojšnje znižanje kupnine ali takojšen odstop od pogodbe. V tem primeru potrošniku ni treba predhodno zahtevati popravila ali zamenjave blaga.</p>
+			<p>Potrošnik nima pravice do odstopa od prodajne pogodbe, če je neskladnost neznatna.</p>
+			<p>Vsako obdobje, v katerem blaga zaradi popravila ali zamenjave ni mogoče uporabljati, zadrži tek preostalega jamstva do dobave popravljenega blaga.</p>
+			<p>Zgoraj navedene pravice izhajajo iz uporabe členov od L. 217-1 do L. 217-32 francoskega zakonika o potrošnji.</p>
+			<p>Prodajalcu, ki v slabi veri ovira uveljavljanje zakonskega jamstva o skladnosti, se lahko naloži civilna denarna kazen v višini največ 300.000 evrov, ki se lahko zviša na največ 10 % povprečnega letnega prometa (člen L. 241-5 francoskega zakonika o potrošnji).</p>
+			<p>Potrošnik ima na podlagi členov od 1641 do 1649 francoskega civilnega zakonika (Code civil) dve leti od odkritja napake tudi pravico do zakonskega jamstva za skrite napake. To jamstvo daje pravico do znižanja kupnine, če se blago obdrži, ali do vračila celotne kupnine ob vrnitvi blaga.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitalne vsebine in storitve</h3>
+		<div class="legal-boxed">
+			<p>Potrošnik lahko v dveh letih od dobave digitalne vsebine ali digitalne storitve uveljavlja zakonsko jamstvo o skladnosti, če se pokaže neskladnost. V enem letu od datuma dobave mora potrošnik dokazati samo obstoj neskladnosti, ne pa tudi datuma, ko se je pojavila.</p>
+			<p>Kadar pogodba predvideva neprekinjeno dobavo digitalne vsebine ali digitalne storitve, velja zakonsko jamstvo za to digitalno vsebino ali digitalno storitev ves čas predvidene dobave. V tem obdobju mora potrošnik dokazati samo obstoj neskladnosti, ne pa tudi datuma, ko se je pojavila.</p>
+			<p>Zakonsko jamstvo o skladnosti zavezuje k zagotovitvi vseh posodobitev, ki so nujne za ohranitev skladnosti digitalne vsebine ali digitalne storitve.</p>
+			<p>Zakonsko jamstvo o skladnosti daje potrošniku pravico, da se skladnost digitalne vsebine ali digitalne storitve vzpostavi brez nepotrebnega odlašanja po njegovi zahtevi, brezplačno in brez znatnih nevšečnosti zanj.</p>
+			<p>Potrošnik lahko digitalno vsebino ali digitalno storitev obdrži in doseže znižanje kupnine ali pa odstopi od pogodbe in prejme celotno kupnino, če se digitalni vsebini ali digitalni storitvi odpove, kadar:</p>
+			<ol>
+				<li>trgovec zavrne vzpostavitev skladnosti digitalne vsebine ali digitalne storitve;</li>
+				<li>se vzpostavitev skladnosti digitalne vsebine ali digitalne storitve neupravičeno zavleče;</li>
+				<li>skladnosti digitalne vsebine ali digitalne storitve ni mogoče vzpostaviti brez stroškov za potrošnika;</li>
+				<li>vzpostavitev skladnosti digitalne vsebine ali digitalne storitve potrošniku povzroči znatne nevšečnosti;</li>
+				<li>neskladnost digitalne vsebine ali digitalne storitve kljub neuspešnemu poskusu trgovca, da bi vzpostavil skladnost, še vedno obstaja.</li>
+			</ol>
+			<p>Potrošnik ima pravico do znižanja kupnine ali do odstopa od pogodbe tudi, kadar je neskladnost tako resna, da upravičuje takojšnje znižanje kupnine ali takojšen odstop od pogodbe. V tem primeru potrošniku ni treba predhodno zahtevati vzpostavitve skladnosti digitalne vsebine ali digitalne storitve.</p>
+			<p>Kadar je neskladnost neznatna, ima potrošnik pravico do odstopa od pogodbe samo, če pogodba ne predvideva plačila kupnine.</p>
+			<p>Vsako obdobje, v katerem digitalna vsebina ali digitalna storitev zaradi vzpostavljanja skladnosti ni na voljo, zadrži tek preostalega jamstva do dobave digitalne vsebine ali digitalne storitve, ki je znova skladna.</p>
+			<p>Zgoraj navedene pravice izhajajo iz uporabe členov od L. 224-25-1 do L. 224-25-31 francoskega zakonika o potrošnji.</p>
+			<p>Trgovcu, ki v slabi veri ovira uveljavljanje zakonskega jamstva o skladnosti, se lahko naloži civilna denarna kazen v višini največ 300.000 evrov, ki se lahko zviša na največ 10 % povprečnega letnega prometa (člen L. 242-18-1 francoskega zakonika o potrošnji).</p>
+			<p>Potrošnik ima na podlagi členov od 1641 do 1649 francoskega civilnega zakonika (Code civil) dve leti od odkritja napake tudi pravico do zakonskega jamstva za skrite napake. To jamstvo daje pravico do znižanja kupnine, če se digitalna vsebina ali digitalna storitev obdrži, ali do vračila celotne kupnine, če se potrošnik digitalni vsebini ali digitalni storitvi odpove.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Odgovornost</h2>
+		<div>
+			Ne odgovarjamo za neizpolnitev ali nepravilno izpolnitev naročila, ki je posledica ravnanja uporabnika ali višje sile, ki ni trajna; v nasprotnem primeru se lahko začne postopek za vračilo denarja.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Spori</h2>
+		<div>
+			V primeru spora je postopek naslednji:
+		</div>
+		<ol>
+			<li>Uporabnik stopi v stik z nami, da zadevo rešimo sporazumno</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Če z odgovorom ni zadovoljen, se lahko brezplačno obrne na mediatorja za potrošniške spore:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Če sporazum ni dosežen, se obrne na
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">mediatorja</a>
+				</li>
+			{% endif %}
+			<li>V skrajnem primeru se zadeva predloži pristojnemu sodišču</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Pravo, ki se uporablja, in sodna pristojnost</h2>
+		<div>
+			Za te splošne pogoje prodaje velja francosko pravo. Za vse spore v zvezi z razlago in izvajanjem teh pogojev so izključno pristojna francoska sodišča, zlasti sodišča v francoskem departmaju, v katerem ima sedež podjetje, ki izdaja spletno mesto
+			<strong>{{ legal_var('site-name') }}</strong>, pri čemer potrošnik ohrani možnost, da se obrne na sodišče v kraju svojega stalnega prebivališča (člen R.631-3 francoskega zakonika o potrošnji).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Razno</h2>
+		<div>
+			Če bi se del splošnih pogojev prodaje iz katerega koli razloga izkazal za nezakonitega, neveljavnega ali neizvršljivega, se zadevna določila štejejo za nezapisana, kar ne vpliva na veljavnost drugih določil, ki se še naprej uporabljajo, razen če gre za bistveno določilo, ki je bilo odločilen razlog za nakup na spletnem mestu
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Vse reklamacije nam je treba poslati na način, ki je za stik z nami določen na spletnem mestu.<br>
+			Za splošne pogoje prodaje velja francosko pravo.
+		</div>
+	</section>
+</div>

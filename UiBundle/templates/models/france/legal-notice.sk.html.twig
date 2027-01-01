@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Prístup k webovému sídlu</h2>
+		<div>
+			Pripomíname vám vlastnosti a obmedzenia internetovej siete a odmietame akúkoľvek zodpovednosť spojenú s následkami vášho pripojenia k tejto sieti prostredníctvom webového sídla
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Predovšetkým nezodpovedáme za žiadnu hmotnú ani nehmotnú škodu spôsobenú na vašich počítačových zariadeniach a na údajoch, ktoré sú v nich uložené, ani za následky, ktoré z nej môžu vyplynúť pre vašu osobnú, profesijnú alebo obchodnú činnosť.<br>
+			Nezodpovedáme ani za to, ak by sa vám nepodarilo pripojiť k webovému sídlu
+			<strong>{{ legal_var('site-name') }}</strong>
+			z dôvodu akejkoľvek technickej poruchy alebo akéhokoľvek problému spojeného najmä s preťažením siete.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Vlastník</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Vydavateľ</h2>
+		<div>
+			Osoba zodpovedná za publikovanie (directeur de la publication):
+			<strong>{{ legal_var('site-director') }}</strong>,
+			bydlisko alebo sídlo:
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Kontakt</h2>
+		<div>
+			Môžete nás kontaktovať jedným z týchto spôsobov:
+		</div>
+		<ul class="text text-justify">
+			<li>kontaktný formulár</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>telefonicky:
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Realizácia</h2>
+		<div>
+			Tvorca tohto webového sídla:
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Hosting webového sídla</h2>
+		<div>
+			Poskytovateľ hostingu tohto webového sídla:
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Prílohy</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

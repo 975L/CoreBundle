@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Accesul la site-ul de internet</h2>
+		<div>
+			Vă reamintim caracteristicile și limitele rețelei internet și ne declinăm orice răspundere legată de consecințele conectării dumneavoastră la această rețea prin intermediul
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			În special, nu putem fi trași la răspundere pentru niciun prejudiciu, material sau nematerial, cauzat echipamentelor dumneavoastră informatice și datelor stocate pe acestea, nici pentru consecințele care pot decurge din acesta asupra activității dumneavoastră personale, profesionale sau comerciale.<br>
+			De asemenea, nu putem fi trași la răspundere în cazul în care nu reușiți să vă conectați la
+			<strong>{{ legal_var('site-name') }}</strong>
+			din cauza unui defect tehnic sau a oricărei probleme legate în special de aglomerarea rețelei.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Proprietar</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Publicare</h2>
+		<div>
+			Directorul publicației este
+			<strong>{{ legal_var('site-director') }}</strong>,
+			cu domiciliul în
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Contact</h2>
+		<div>
+			Ne puteți contacta prin unul dintre următoarele mijloace:
+		</div>
+		<ul class="text text-justify">
+			<li>formularul de contact</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>prin telefon
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Realizare</h2>
+		<div>
+			Acest site este realizat de
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Găzduirea site-ului de internet</h2>
+		<div>
+			Acest site de internet este găzduit de
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Anexe</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Privaatsuspoliitika on saidi
+		<strong>{{ legal_var('site-name') }}</strong> kasutustingimuste lahutamatu osa.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Isikuandmed</h2>
+		<div>
+			Üldiselt saate saidil
+			<strong>{{ legal_var('site-name') }}</strong>
+			liikuda ilma meile ütlemata, kes te olete. Kui külastate saiti
+			<strong>{{ legal_var('site-name') }}</strong>, edastab teie brauser automaatselt mitmesuguseid andmeid, mis võimaldavad sirvimist tehniliselt jälgida. Osa teabest analüüsitakse üksnes statistilisel eesmärgil ja seejärel kustutatakse.
+		</div>
+		<div>
+			Et kaitsta teie eraelu puutumatust ja isikuandmeid, mille meile vabatahtlikult ja omal algatusel usaldate (näiteks kasutajakonto loomisel), kohustume MITTE avaldama seda teavet ilma teie nõusolekuta teistele ettevõtetele ja/või organisatsioonidele nende enda tarbeks kasutamiseks.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-posti aadressid</h2>
+		<div>
+			Me ei levita e-posti aadresse, mille meile jätate. Neid kasutatakse ainult teiega suhtlemiseks{% if config('site-has-accounts') %} ja need on ühtlasi veebisaidile sisselogimise tunnuseks{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Otsing saidil</h2>
+		<div>
+			Saidi otsingus esitatud küsimused saadetakse koos väljavõtetega saidi avalikest lehtedest tehisaruteenuse pakkujale, kes koostab vastuse. Küsimusi säilitatakse ilma igasuguste teid tuvastavate andmeteta (ei IP-aadressi, kontot ega küpsist), et mitte maksta sama vastuse eest kaks korda ja et teada saada, mida sait veel ei käsitle. Küsimus, mida keegi enam ei esita, kustutatakse pärast säilitusaja möödumist (päevi: {{ legal_var('ui-ai-assistant-site-retention-days') }}). Palun ärge sisestage sinna isikuandmeid.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Konto</h2>
+		<div>
+			Teie konto saidil
+			<strong>{{ legal_var('site-name') }}</strong>
+			sisaldab vähemalt kehtivat e-posti aadressi ja isiklikku parooli. Teie konto andmeid kaitsevad isikuandmete kaitse üldmäärus (IKÜM) ja Prantsuse andmekaitseseadus „Informatique et Libertés“.<br>
+			Salvestatud teave on ette nähtud kasutamiseks ainult saidil
+			<strong>{{ legal_var('site-name') }}</strong>
+			ja seda ei edastata ühelegi kolmandale isikule peale teenuseosutajate, kes võivad olla nimetatud jaotises „Kolmandate isikute teenused“.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Paroolipoliitika</h2>
+		<div>
+			Teie parool on turvalisuse tagamiseks räsitud
+			<strong>(ühesuunaline räsi, millest ei ole võimalik parooli taastada)</strong>.
+			Siiski on soovitatav mitte kasutada sama parooli mitmel veebisaidil. Parool annab juurdepääsu teie kontole saidil
+			<strong>{{ legal_var('site-name') }}</strong>, seepärast hoidke seda hoolikalt. Mitte ühelgi juhul ei ole meie teenustega või kolmanda isikuga seotud inimesel õigust teilt parooli küsida.<br>
+			Kui unustate oma konto parooli, võite kasutada funktsiooni „Unustasite parooli?“. Selle käigus palutakse teil märkida oma e-posti aadress ja seejärel saate sisestada uue parooli, et pääseda taas oma kontole saidil
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Sisselogimine sõrmejälje või näoga</h2>
+		<div>
+			Kui lülitate seadmes sisse sõrmejälje või näotuvastuse, säilitame seadme loodud avaliku võtme, seadme nime, sisselülitamise kuupäeva ja viimase kasutuskorra kuupäeva. Teie sõrmejälg ja nägu ei lahku kunagi seadmest ega jõua meieni. Seadme saate eemaldada oma konto alt ja parooli muutmine eemaldab need kõik.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' või ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.et.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.et.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.et.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.et.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Kolmandate isikute teenused</h2>
+		<div>
+			Mõne saidi <strong>{{ legal_var('site-name') }}</strong> funktsiooni jaoks kasutatakse teenuseosutajaid, kes saavad sel juhul ainult oma teenuse jaoks vajalikud andmed. Mõni neist võib andmeid töödelda väljaspool Euroopa Liitu, järgides IKÜMis ette nähtud kaitsemeetmeid (kaitse piisavuse otsus või lepingu tüüptingimused).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.et.html.twig', '@c975LUi/models/france/providers/captcha.et.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Sisselogimine välise teenusega ({{ oauthNames }})</h3>
+		<div>
+			Kui otsustate sisse logida välise teenuse kaudu ({{ oauthNames }}), edastab valitud teenus meile teie e-posti aadressi, mille ta on kontrollinud; midagi muud me ei säilita. Teenus saab sel juhul teada, et kasutate saiti <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Teie õigused</h2>
+		<div>
+			Kehtivate õigusnormide kohaselt on saidi
+			<strong>{{ legal_var('site-name') }}</strong>
+			kasutajatel järgmised õigused:
+		</div>
+		<ul class="text text-justify">
+			<li>õigus oma andmetega tutvuda, lasta neid parandada, ajakohastada, täiendada või kustutada;</li>
+			<li>õigus nõusolek igal ajal tagasi võtta;</li>
+			<li>õigus oma andmete töötlemise piiramisele;</li>
+			<li>õigus esitada vastuväiteid oma isikuandmete töötlemise suhtes;</li>
+			<li>õigus esitada kaebus järelevalveasutusele;</li>
+			<li>õigus esitatud andmete ülekandmisele.</li>
+		</ul>
+		<div>
+			Kui soovite teada, kuidas sait
+			<strong>{{ legal_var('site-name') }}</strong>
+			teie isikuandmeid kasutab, taotleda nende parandamist või esitada töötlemise suhtes vastuväite, võite meiega ühendust võtta kontaktivormi kaudu või õigusteabe lehel märgitud viisidel.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Eeskiri</h2>
+		<div>
+			Käesolevas privaatsuseeskirjas kirjeldatakse, kuidas me teie isikuandmeid töötleme. Me kogume, kasutame ja jagame isikuandmeid selleks, et sait
+			<strong>{{ legal_var('site-name') }}</strong>
+			saaks nõuetekohaselt toimida ja oleks kaitstud. Teisisõnu oleme meie teie isikuandmete „vastutav töötleja“. Käesolevat eeskirja kohaldatakse alates selle avaldamise päevast.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Eeskirja muutmine</h3>
+		<div>
+			Jätame endale võimaluse käesolevat eeskirja igal ajal täielikult või osaliselt muuta. Palume teil seda korrapäraselt lugeda, et olla muudatustega kursis. Eeskirja kohaldatakse alates selle avaldamise hetkest.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Andmete kogumine</h3>
+		<div>
+			Saidil
+			<strong>{{ legal_var('site-name') }}</strong>
+			avaldatud teave on avalikult kättesaadav. Meie serverid, kus teie isikuandmeid säilitatakse ja töödeldakse, asuvad Euroopa Liidus või riigis, mille andmekaitse taset Euroopa Komisjon tunnustab, näiteks Šveitsis; osa andmeid võivad saada ainult teenuseosutajad, kes võivad olla nimetatud jaotises „Kolmandate isikute teenused“, ja seda seal kirjeldatud tingimustel.
+		</div>
+		<div>
+			Kogume ja säilitame järgmisi isikuandmeid:
+		</div>
+		<ul class="text text-justify">
+			<li>e-posti aadress</li>
+			<li>ühenduse andmed, statistika lehtede vaatamise kohta ning liikluse kohta saidile ja saidilt
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>muu teave, eelkõige kasutaja IP-aadress ja serverilogi tavapärane teave</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Andmete kasutamine</h3>
+		<div>
+			Kasutame kasutajate isikuandmeid selleks, et:
+		</div>
+		<ul class="text text-justify">
+			<li>osutada oma teenuseid</li>
+			<li>lahendada vaidlusi ja tuvastada probleeme</li>
+			<li>soodustada turvalisi tehinguid ja kohaldada oma eeskirju</li>
+			<li>õppida kasutajate kogemustest, mõõta huvi oma teenuste vastu ning teavitada kasutajaid oma teenustest ja nende uuendustest</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Andmete edastamine</h3>
+		<div>
+			<strong>Me ei müü ega rendi teie isikuandmeid kolmandatele isikutele</strong>, kuid meil võib tulla isikuandmeid edastada selleks, et täita õiguslikke kohustusi, kohaldada oma eeskirju, vastata kaebustele või kaitsta mis tahes isiku õigusi, vara või turvalisust.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Andmete säilitamine</h3>
+		<div>
+			Säilitame teie isikuandmeid ainult nii kaua, kui see on töötlemise eesmärkide täitmiseks vajalik, järgides seaduses sätestatud nõudeid.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Logifailid</h3>
+		<div>
+			Iga kord, kui külastatakse saiti
+			<strong>{{ legal_var('site-name') }}</strong>, salvestab meie süsteem automaatselt oma logifailidesse andmeid ja teavet külastava arvuti süsteemi kohta. Kogutakse järgmisi andmeid:
+		</div>
+		<ul class="text text-justify">
+			<li>teave brauseri tüübi, keele ja kasutatava versiooni kohta;</li>
+			<li>kasutaja operatsioonisüsteem;</li>
+			<li>kasutaja internetiteenuse pakkuja;</li>
+			<li>kasutaja IP-aadress;</li>
+			<li>külastuse kuupäev ja kellaaeg/ajavöönd;</li>
+			<li>päringu sisu;</li>
+			<li>juurdepääsu olek/HTTP olekukood;</li>
+			<li>veebilehed, millelt kasutaja süsteem meie veebisaidile jõudis;</li>
+			<li>veebilehed, mida kasutaja süsteem meie veebisaidi kaudu külastas;</li>
+			<li>edastatud andmete maht;</li>
+		</ul>
+		<div>
+			Kui lehe vaatamisel tekib tõrge, salvestame kasutajatunnuse, IP-aadressi, asjaomase HTTP-päringu ning tõrke analüüsimiseks ja kõrvaldamiseks vajalikud andmed.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Andmete turvalisus</h3>
+		<div>
+			Kasutame suurt hulka üldtunnustatud tehnilisi ja korralduslikke vahendeid, et kaitsta teie isikuandmeid loata juurdepääsu ja edastamise eest. Nagu te ilmselt teate, ei ole siiski olemas täiuslikku kaitset. Seepärast ei anna me selles osas mingit garantiid.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Rakendatavaid meetmeid kirjeldatakse lehel <a href="{{ path('page_display', {page: legalPage.slug}) }}">Andmete turvalisus</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Isikuandmete turvalisus sõltub ka kasutajatest, kes kohustuvad hoidma oma kasutajatunnuse ja parooli salajas. Samuti kohustuvad kasutajad oma kontot teistega mitte jagama.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Varukoopiad</h3>
+		<div>
+			Kustutatud andmed kaovad saidilt kohe. Need võivad umbes 60 päeva säilida saidi varukoopiates, mis ei ole avalikult kättesaadavad ja mida kasutatakse ainult saidi taastamiseks intsidendi korral. Seejärel kustutatakse need jäädavalt.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Vastutav töötleja</h3>
+		<div>
+			Vastutav töötleja, kes vastutab ka andmekaitse eest, on
+			<strong>{{ legal_var('site-dpo') }}</strong>. Võite temaga ühendust võtta kontaktivormi kaudu või õigusteabe lehel märgitud viisidel.
+		</div>
+	</section>
+</div>

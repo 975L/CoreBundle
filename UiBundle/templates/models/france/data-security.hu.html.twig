@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Amit megígérhetünk</h2>
+		<div>
+			Egyetlen webhely sem tévedhetetlen, és ez a webhely (<strong>{{ legal_var('site-name') }}</strong>) sem állítja magáról, hogy az lenne. Ez az oldal azokat az intézkedéseket ismerteti, amelyek az Ön adatainak védelmét és az esetleges incidensek következményeinek csökkentését szolgálják.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Kapcsolat a webhellyel</h2>
+		<div>
+			A böngészője és a webhely közötti adatforgalom titkosított (https): amit itt megad, nem olvasható formában halad át a hálózaton.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Engedélyezett tartalmak</h3>
+		<div>
+			A webhely közli a böngészőjével, hogy mely forrásokból tölthet be tartalmat (Content Security Policy), ami korlátozza egy esetlegesen bejuttatott rosszindulatú kód hatásait.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Jelszavak</h2>
+		<div>
+			A jelszavát soha nem tároljuk olvasható formában: csak a lenyomatát őrizzük meg, és nem tudjuk elolvasni. Az új jelszónak kisbetűket, nagybetűket, számokat és írásjeleket egyaránt tartalmaznia kell, és elutasítjuk, ha szerepel egy ismert adatszivárgásban.
+		</div>
+		<div>
+			Olyan jelszót válasszon, amelyet sehol máshol nem használ. Soha nem fogjuk elkérni Öntől, sem e-mailben, sem telefonon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Biztonsági mentések</h2>
+		<div>
+			A webhelyről rendszeresen készül biztonsági mentés, hogy egy incidens után helyreállítható legyen. Ezek a biztonsági mentések nyilvánosan nem hozzáférhetők.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Elkülönített másolat</h3>
+		<div>
+			Egy másolatot a webhelyet tároló kiszolgálón kívül őrzünk.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Frissítések</h2>
+		<div>
+			Minden élesítés előtt a webhely szoftverösszetevőit összevetjük az ismert sebezhetőségek nyilvános listájával. A jelzett sebezhetőséget az élesítés előtt kezeljük.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Független ellenőrzés</h2>
+		<div>
+			A webhely biztonsági beállításait a Mozilla Observatory, egy ingyenes és független szolgáltatás értékeli. A legutóbbi ellenőrzés időpontja: {{ legal_var('observatory-date') }}, a webhely által ekkor kapott értékelés: <strong>{{ legal_var('observatory-grade') }}</strong>, az F-től A+-ig terjedő skálán.
+		</div>
+		<div>
+			A jelentés nyilvános: {{ legal_var('observatory-report') }}. Ez az értékelés a kívülről látható beállításokra vonatkozik, nem pedig a webhely biztonságának egészére.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Sebezhetőség bejelentése</h2>
+		<div>
+			Ha úgy gondolja, hogy biztonsági rést talált, írjon nekünk a következő címre: <strong>{{ legal_var('site-security-email') }}</strong>. Írja le, mit tapasztalt, és adja meg az érintett oldal címét. Kérjük, ne hozza nyilvánosságra, amíg ki nem javítottuk, és ne tekintse meg mások adatait.
+		</div>
+	</section>
+</div>

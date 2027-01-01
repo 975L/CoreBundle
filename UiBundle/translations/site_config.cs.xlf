@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="cs" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Šifrovací klíč („Cipher key“) partnerského účtu go.cam</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Podpisový klíč („Hmac key“) partnerského účtu go.cam, který zaručuje, že výsledek opravdu pochází z go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Identifikátor partnerského účtu go.cam (stránka „Standard implementation“ v partnerské sekci). Spolu s oběma klíči uzavře za ověření věku veškerý obsah označený pro 18 let a více</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Nástroj, který ověřuje věk návštěvníků (go.cam je součástí). Pokud zůstane prázdné, žádný obsah se neuzavře. Jeho přístupové údaje se vyplňují v položkách, které nesou jeho název</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>URL backendu AI pro otázky z řídicího panelu. Prázdné = vypnuto (ve výchozím stavu není dodán žádný backend).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Pro zprovoznění ho zapněte a vyplňte endpoint a token</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Token Bearer odesílaný na endpoint asistenta AI na řídicím panelu</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>Klíč API LLM asistenta, který odpovídá na otázky k obsahu tohoto webu, účtovaný jeho držiteli</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Základní URL rozhraní API, povinná: úplná URL endpointu messages pro Anthropic, základ produktu pro API kompatibilní s OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Jméno zobrazené na odznaku vyhledávání, za ním údaj (AI); pokud zůstane prázdné, asistent se jmenuje Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Model vyhledávání na webu, povinný: prázdná položka ponechá funkci vypnutou</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Poskytovatel AI pro vyhledávání na webu: anthropic, openai nebo euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Počet dní, po kterých se smaže otázka, kterou už nikdo znovu nepoložil (výchozí hodnota 90): návštěvník do ní mohl napsat osobní údaj</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>Klíč API zvoleného poskytovatele, účtovaný jeho držiteli</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Základní URL rozhraní API, povinná u každého poskytovatele: úplná URL endpointu messages pro Anthropic, základ produktu pro API kompatibilní s OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Model LLM pro asistenta Donovan (Writer), povinný u každého poskytovatele: v kódu není žádný náhradní model, prázdná položka ponechá funkci vypnutou</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Poskytovatel AI pro asistenta Donovan (Writer): anthropic, openai nebo euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Zkontrolujte nastaveného poskytovatele a klíč API asistenta Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Chcete-li zapnout přeformulování, vyplňte poskytovatele a klíč API asistenta Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Poslední volání poskytovatele selhalo (zneplatněný klíč, vyčerpaný kredit, výpadek): návštěvníci vidí „vyhledávání není dostupné“</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Identifikátor webu v Matomu (celé číslo)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>URL instance Matomo, např. https://matomo.example.com. Pokud je vyplněná spolu s ID, zapne Matomo mimo cookie banner – jen pro režim osvobozený od souhlasu podle úřadu CNIL (anonymizovaná IP, žádné propojování údajů, cookie ≤13 měsíců, respektování DNT)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Nástroj, který měří návštěvnost webu (Matomo je součástí). Pokud zůstane prázdné, nic se neměří. Jeho nastavení se vyplňují v položkách, které nesou jeho název</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Nástroj, který chrání veřejné formuláře před roboty (Google reCAPTCHA je součástí). Pokud zůstane prázdné, formulářům zůstane skrytá past a časová prodleva. Jeho klíče se vyplňují v položkách, které nesou jeho název</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Práh skóre (od 0 do 1), pod kterým ReCaptcha v3 považuje odeslání za podezřelé</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Tajný klíč pro ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Klíč webu pro ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Po zapnutí uvidí ROLE_SUPER_ADMIN náhled místo skutečného odeslání</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>E-mailové domény, které veřejné formuláře odmítají navíc ke komunitnímu seznamu, ve formě pole JSON. Doména odmítá i své subdomény: „my.id“ odmítne „example.my.id“.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Komunitní seznam domén pro jednorázové e-maily, který se stahuje každou noc a který veřejné formuláře odmítají. Zadejte „none“, pokud chcete používat jen svůj seznam: nic se pak nestahuje. Prázdná položka se při příštím načtení konfigurací přepíše výchozím zdrojem.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Zapnout používání cookie consent</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Minimální prodleva v sekundách mezi zobrazením a odesláním veřejného formuláře, při kratší se odesílatel považuje za robota</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Barva pozadí. Prázdné = výchozí barva</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Hlavní barva (tlačítka, nadpisy, odkazy, administrace). Prázdné = výchozí barva</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Primární barva v tmavém režimu. Prázdné = převezme primární barvu</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Sekundární barva webu. Prázdné = výchozí barva</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Sekundární barva v tmavém režimu. Prázdné = převezme sekundární barvu</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Barva textu. Prázdné = výchozí barva</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Volitelné písmo pro odznaky/štítky/úvodní hesla. Prázdné = výchozí písmo</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Písmo běžného textu. Prázdné = výchozí písmo</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Písmo nadpisů (h1-h6). Prázdné = výchozí písmo</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Režim zobrazení použitý na celém webu pro všechny návštěvníky</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Značky vlastnictví, které požadují služby třetích stran (Pinterest, Meta, Bing…), ve tvaru název=hodnota, více značek oddělte čárkami, například p:domain_verify=abc123. Každá se publikuje jako značka meta na všech stránkách. Google se ověřuje spíše záznamem DNS, který pokryje celou doménu</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Zobrazuje odkaz „Nahlásit problém“ pod stránkami, knihami a kroky videí, u kterých to nastavení nahlášení povoluje. Každé nahlášení se odešle e-mailem a uchovává se rok. Pokud žádná nechcete dostávat, nechte false.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Umožňuje návštěvníkům psát recenze a zobrazuje ty publikované. Menu pro schvalování zůstává dostupné v každém případě. Dokud žádné recenze neočekáváte, nechte false.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Čte se jen tehdy, když je výše zvolený poskytovatel Google. Klíč pro prohlížeč se nutně publikuje ve stránce, kterou návštěvník načítá: chrání ho omezení podle HTTP referreru nastavené v konzoli Google Cloud, ne toto pole, které ho zde skrývá.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Služba, která zobrazuje mapy vložené blokem „Mapa“. „leaflet“ (OpenStreetMap) a „openfreemap“ (OpenFreeMap, ostřejší při každém přiblížení) nevyžadují klíč ani účet a neukládají žádné cookies. Google vyžaduje klíč API, fakturační účet, souhlas návštěvníka před zobrazením mapy a Content-Security-Policy, která uvádí jeho hostitele: bez toho zůstane místo mapy jen seznam míst a nikde se nedozvíte proč.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Co vykresluje dokumenty, které web předává v PDF. „Automaticky“ použije WeasyPrint tam, kde je na serveru nainstalovaný (výsledek je znatelně lepší), a jinak se vrátí k modulu dodávanému s bundlem, který funguje všude. Zvolte konkrétní modul, pokud mají všechna vaše prostředí vytvářet přesně stejný dokument.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Pokud se příkaz „weasyprint“ najde sám, nechte prázdné. Na sdíleném nebo spravovaném hostingu bývá nainstalovaný v samostatném prostředí Pythonu: pak uveďte jeho úplnou cestu, například /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Procento příběhu nebo filmu, které se musí skutečně přehrát podle měření serveru, aby se přehrání započítalo (a přineslo to, co za něj web dává). Při přeskočení rovnou na konec se nezapočítá nic</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Jedna nebo dvě věty o tom, co aplikace dělá, které Android zobrazí v instalačním okně spolu se snímky aplikace (grafika webu); nejvýše 300 znaků, při prázdném poli se nezobrazí nic</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Umožňuje nainstalovat web jako aplikaci do telefonu nebo počítače, se stránkou zobrazovanou bez připojení</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Uzamkne nainstalovanou aplikaci na výšku nebo na šířku; pokud je pole prázdné, obrazovka se řídí telefonem</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Cesta ke stránce, která přijme odkaz sdílený z menu „Sdílet“ v telefonu (parametry title, text a url); při prázdném poli žádná</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Název zobrazený pod ikonou aplikace, nejvýše 12 znaků; při prázdném poli název webu</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Symbol, kterým návštěvníci hodnotí: hvězdička, srdce, palec nebo úsměv</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Počet nabízených ikon. Hodnota 1 změní hodnocení na prosté „to se mi líbí“ a místo průměru zobrazí počet hlasů</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Adresa ukázkového webu, na který vedou příklady z ukázky bloků – jejich kategorie a záznamy existují jen tam. Při prázdném poli na příklady nelze kliknout, aby nevedly na neexistující stránku</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>URL zásad používání cookies, např. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Vzdálenost vodoznaku od okrajů obrázku v procentech šířky obrázku.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Roh, do kterého se vodoznak na fotografie umístí: top-left, top-right, bottom-right nebo bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Šířka vodoznaku v procentech šířky obrázku (13.75 odpovídá podpisu o šířce 330 px na obrázku širokém 2400 px).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Ověření věku go.cam: šifrovací klíč</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Ověření věku go.cam: podpisový klíč</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Ověření věku go.cam: identifikátor partnera</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Ověření věku: nástroj</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Asistent AI na řídicím panelu není zapnutý</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Poslední pokus asistenta Donovan (Writer) selhal</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) není zapnutý</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>Vyhledávání AI na webu selhalo</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Měření návštěvnosti Matomo: ID webu</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Měření návštěvnosti Matomo: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Měření návštěvnosti: nástroj</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: nástroj</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: práh skóre</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: tajný klíč</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: klíč webu</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-mail – režim debug</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Veřejné formuláře: odmítané e-mailové domény</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Veřejné formuláře: zdroj jednorázových domén</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Zapnout souhlas s používáním cookies</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Prodleva veřejných formulářů proti robotům</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Barva pozadí</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Primární barva</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Primární barva (tmavý režim)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Sekundární barva</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Sekundární barva (tmavý režim)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Barva textu</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Doplňkové písmo</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Písmo textu</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Písmo nadpisů</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Světlý/tmavý režim</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – Endpoint</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – Token</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – Klíč API LLM</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – Základní URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – Zobrazené jméno</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – Model LLM</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – Poskytovatel LLM</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – Doba uchování otázek (dny)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – Klíč API LLM</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – Základní URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – Model LLM</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – Poskytovatel LLM</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Ověření domény</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Nahlášení od návštěvníků</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Zapnout recenze</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>Klíč API Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Poskytovatel map</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>Modul PDF</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Cesta k příkazu WeasyPrint</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Podíl poslechu pro započítání přehrání</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Popis aplikace</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Instalovatelná webová aplikace</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Orientace aplikace</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Cíl sdílení</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Krátký název aplikace</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Ikona hodnocení</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Stupnice hodnocení</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Ukázka bloků – URL ukázkového webu</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vodoznak – Okraj (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vodoznak – Roh</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vodoznak – Šířka (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>URL zásad používání cookies</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

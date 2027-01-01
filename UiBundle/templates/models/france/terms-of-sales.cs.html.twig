@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Předmět</h2>
+		<div>
+			Tyto Všeobecné obchodní podmínky (dále jen „VOP“) vymezují smluvní podmínky, které se vztahují na každý nákup uživatele na webu
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Platí od okamžiku svého zveřejnění.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Souhlas s podmínkami</h2>
+		<div>
+			Každý nákup na webu
+			<strong>{{ legal_var('site-name') }}</strong>
+			znamená plný a bezvýhradný souhlas s platnými VOP.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Změny</h2>
+		<div>
+			Vyhrazujeme si možnost tyto VOP kdykoli zcela nebo zčásti změnit. Doporučujeme vám je pravidelně číst, abyste se seznámili s provedenými změnami. Platí od okamžiku svého zveřejnění.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Ceny</h2>
+		<div>
+			Uplatňují se ceny platné v den nákupu na webu
+			<strong>{{ legal_var('site-name') }}</strong>. Ceny se mohou kdykoli změnit. Všechny naše ceny jsou uvedeny včetně všech daní (včetně DPH).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Platba</h2>
+		<div>
+			Nákup se hradí platebními prostředky nabízenými na webu
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.cs.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.cs.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Dodání</h2>
+		<div>
+			Fyzické zboží se odesílá do míst nabízených při objednávce. Digitální položky jsou zpřístupněny ihned po potvrzení platby, ke stažení nebo v účtu uživatele, a služby se poskytují způsobem uvedeným v jejich popisu.
+			<br>
+			Poštovné, případná hodnota nákupu, od které je poštovné zdarma, a lhůta odeslání jsou uvedeny v obchodě a připomenuty před konečným potvrzením objednávky. U digitálních položek a služeb se žádné poštovné neplatí.
+			<br>
+			Podle článku L 216-1 francouzského spotřebitelského zákoníku (Code de la consommation) a není-li uvedeno jiné datum, je objednávka dodána bez zbytečného odkladu, nejpozději však do třiceti (30) dnů od uzavření smlouvy. Po uplynutí této lhůty může uživatel smlouvu ukončit, pokud nás předtím vyzval k dodání v přiměřené dodatečné lhůtě a tato výzva zůstala bez účinku; veškeré zaplacené částky mu pak budou vráceny nejpozději do čtrnácti (14) dnů od ukončení smlouvy.
+			<br>
+			Riziko ztráty nebo poškození zboží přechází na uživatele v okamžiku, kdy zboží fyzicky převezme on nebo jím určená třetí osoba.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Vrácení peněz</h2>
+		<div>
+			Za nevyužité služby lze získat peníze zpět v rámci zákonné lhůty pro odstoupení od smlouvy.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Odstoupení od smlouvy</h2>
+		<div>
+			Podle článku L 221-18 francouzského spotřebitelského zákoníku má uživatel na odstoupení od smlouvy lhůtu čtrnácti (14) celých dnů, aniž by musel své rozhodnutí zdůvodňovat. Tato lhůta běží u prodeje zboží ode dne následujícího po převzetí zboží a u poskytování služeb ode dne následujícího po uzavření smlouvy. Připadne-li její konec na sobotu, neděli nebo svátek, prodlužuje se do nejbližšího pracovního dne.
+			<br>
+			Potvrzením objednávky služby, o jejíž okamžité poskytnutí žádá, uživatel, který je soukromou osobou, souhlasí s tím, abychom ji začali poskytovat před koncem lhůty, a je povinen zaplatit částku odpovídající tomu, co mu bylo do odstoupení od smlouvy poskytnuto.
+			<br>
+			Podle článku L 221-28 francouzského spotřebitelského zákoníku nelze právo odstoupit od smlouvy uplatnit u digitálního obsahu, který není poskytnut na hmotném nosiči a jehož plnění začalo s předchozím výslovným souhlasem uživatele a poté, co se výslovně vzdal svého práva odstoupit od smlouvy; to je případ digitálních položek zpřístupněných ihned po potvrzení platby, ke stažení nebo v účtu uživatele. Nelze je uplatnit ani u zboží vyrobeného podle požadavků uživatele nebo zjevně přizpůsobeného jeho osobním potřebám, ani u služeb, které byly s jeho předchozím výslovným souhlasem v plném rozsahu poskytnuty před koncem lhůty.
+			<br>
+			Postup při odstoupení od smlouvy je tento:
+		</div>
+		<ol>
+			<li>Oznámení rozhodnutí odstoupit od smlouvy jednoznačným prohlášením, které nám uživatel zašle prostřednictvím našich kontaktů nebo níže uvedeného formuláře</li>
+			<li>Ověření platnosti žádosti z naší strany</li>
+			<li>Případné vrácení zboží</li>
+			<li>Přijetí žádosti a vrácení stanovené částky na použitý platební prostředek
+				<strong>NEBO</strong>
+				zamítnutí žádosti s vysvětlením</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Vzorový formulář pro odstoupení od smlouvy</h3>
+		<div class="legal-boxed">
+			(Vyplňte tento formulář a pošlete jej zpět pouze v případě, že chcete odstoupit od smlouvy.)
+			<br>
+			Adresát:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Oznamuji/oznamujeme (*), že tímto odstupuji/odstupujeme (*) od smlouvy o nákupu tohoto zboží (*)/o poskytnutí těchto služeb (*):
+			<br>
+			Datum objednání (*)/datum obdržení (*):
+			<br>
+			Jméno spotřebitele/spotřebitelů:
+			<br>
+			Adresa spotřebitele/spotřebitelů:
+			<br>
+			Podpis spotřebitele/spotřebitelů (pouze pokud je tento formulář zasílán v papírové podobě):
+			<br>
+			Datum:
+			<br>
+			(*) Nehodící se škrtněte.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Vrácení zboží</h2>
+		<div>
+			V případě odstoupení od smlouvy nám musí být zboží zasláno zpět bez zbytečného odkladu, nejpozději však do čtrnácti (14) dnů od oznámení rozhodnutí odstoupit od smlouvy. Není-li v obchodě uvedeno jinak, hradí náklady na vrácení zboží uživatel.
+			<br>
+			Zboží se vrací kompletní a ve stavu, který umožňuje jeho opětovný prodej. Uživatel odpovídá pouze za snížení hodnoty zboží v důsledku nakládání s ním jiným způsobem, než je nutné k tomu, aby se obeznámil s jeho povahou, vlastnostmi a funkčností.
+			<br>
+			Peníze, včetně původních nákladů na standardní dodání, vracíme nejpozději do čtrnácti (14) dnů od zpětného převzetí zboží nebo od doložení jeho odeslání, a to stejným platebním prostředkem, jaký byl použit pro objednávku. Dodatečné náklady na způsob dodání dražší než standardní nabídka se nevracejí.
+			<br>
+			Zboží, které dorazí poškozené, neúplné nebo neodpovídá objednávce, nám nahlaste prostřednictvím našich kontaktů: jeho vrácení a výměnu pak zajistíme na své náklady, aniž by bylo nutné uplatnit právo odstoupit od smlouvy.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Zákonné záruky</h2>
+		<div>
+			Nezávisle na jakékoli obchodní záruce má uživatel, který je spotřebitelem, nárok na níže uvedené zákonné záruky ve znění stanoveném přílohami k článkům D 211-2 (zboží), D 211-3 a D 211-4 (digitální obsah a digitální služby) francouzského spotřebitelského zákoníku.
+		</div>
+		<h3 data-legal-id="warranties.goods">Zboží</h3>
+		<div class="legal-boxed">
+			<p>Spotřebitel má lhůtu dvou let od dodání zboží na to, aby v případě nesouladu uplatnil zákonnou záruku za soulad se smlouvou. Během této lhůty je spotřebitel povinen prokázat pouze existenci nesouladu, nikoli datum, kdy se projevil.</p>
+			<p>Stanoví-li kupní smlouva, že se digitální obsah nebo digitální služba poskytují nepřetržitě po dobu delší než dva roky, vztahuje se zákonná záruka na tento digitální obsah nebo digitální službu po celou sjednanou dobu poskytování. Během této lhůty je spotřebitel povinen prokázat pouze existenci nesouladu digitálního obsahu nebo digitální služby, nikoli datum, kdy se projevil.</p>
+			<p>Ze zákonné záruky za soulad se smlouvou vyplývá pro obchodníka povinnost poskytnout případně všechny aktualizace nezbytné k zachování souladu zboží.</p>
+			<p>Zákonná záruka za soulad se smlouvou dává spotřebiteli právo na opravu nebo výměnu zboží do třiceti dnů od jeho žádosti, a to bezplatně a bez významných obtíží pro něj.</p>
+			<p>Je-li zboží opraveno v rámci zákonné záruky za soulad se smlouvou, prodlužuje se spotřebiteli původní záruka o šest měsíců.</p>
+			<p>Požádá-li spotřebitel o opravu zboží, ale prodávající prosadí jeho výměnu, obnovuje se zákonná záruka za soulad se smlouvou na dobu dvou let ode dne výměny zboží.</p>
+			<p>Spotřebitel může získat snížení kupní ceny a zboží si ponechat, nebo ukončit smlouvu a proti vrácení zboží dostat zpět celou částku, pokud:</p>
+			<ol>
+				<li>obchodník odmítne zboží opravit nebo vyměnit;</li>
+				<li>k opravě nebo výměně zboží dojde po uplynutí lhůty třiceti dnů;</li>
+				<li>oprava nebo výměna zboží způsobí spotřebiteli významné obtíže, zejména pokud spotřebitel s konečnou platností nese náklady na zpětné převzetí nebo odvoz nevyhovujícího zboží nebo náklady na instalaci opraveného nebo náhradního zboží;</li>
+				<li>nesoulad zboží přetrvává i přes neúspěšný pokus prodávajícího uvést je do souladu.</li>
+			</ol>
+			<p>Spotřebitel má rovněž právo na snížení ceny zboží nebo na ukončení smlouvy, je-li nesoulad tak závažný, že odůvodňuje okamžité snížení ceny nebo ukončení smlouvy. V takovém případě není spotřebitel povinen předem žádat o opravu nebo výměnu zboží.</p>
+			<p>Spotřebitel nemá právo na ukončení kupní smlouvy, je-li nesoulad nevýznamný.</p>
+			<p>Po dobu, kdy zboží nelze používat z důvodu jeho opravy nebo výměny, se běh zbývající záruky staví až do dodání zboží uvedeného do pořádku.</p>
+			<p>Výše uvedená práva vyplývají z článků L. 217-1 až L. 217-32 francouzského spotřebitelského zákoníku.</p>
+			<p>Prodávajícímu, který ve zlé víře brání uplatnění zákonné záruky za soulad se smlouvou, hrozí civilní pokuta až do výše 300 000 eur, která může být zvýšena až na 10 % průměrného ročního obratu (článek L. 241-5 francouzského spotřebitelského zákoníku).</p>
+			<p>Spotřebitel má rovněž nárok na zákonnou záruku za skryté vady podle článků 1641 až 1649 francouzského občanského zákoníku (Code civil), a to po dobu dvou let od zjištění vady. Tato záruka dává právo na snížení ceny, pokud si spotřebitel zboží ponechá, nebo na vrácení celé částky proti vrácení zboží.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitální obsah a digitální služby</h3>
+		<div class="legal-boxed">
+			<p>Spotřebitel má lhůtu dvou let od poskytnutí digitálního obsahu nebo digitální služby na to, aby v případě nesouladu uplatnil zákonnou záruku za soulad se smlouvou. Po dobu jednoho roku ode dne poskytnutí je spotřebitel povinen prokázat pouze existenci nesouladu, nikoli datum, kdy se projevil.</p>
+			<p>Stanoví-li smlouva, že se digitální obsah nebo digitální služba poskytují nepřetržitě, vztahuje se zákonná záruka na tento digitální obsah nebo digitální službu po celou sjednanou dobu poskytování. Během této lhůty je spotřebitel povinen prokázat pouze existenci nesouladu, nikoli datum, kdy se projevil.</p>
+			<p>Ze zákonné záruky za soulad se smlouvou vyplývá povinnost poskytnout všechny aktualizace nezbytné k zachování souladu digitálního obsahu nebo digitální služby.</p>
+			<p>Zákonná záruka za soulad se smlouvou dává spotřebiteli právo na uvedení digitálního obsahu nebo digitální služby do souladu bez zbytečného odkladu po jeho žádosti, a to bezplatně a bez významných obtíží pro něj.</p>
+			<p>Spotřebitel může získat snížení ceny a digitální obsah nebo digitální službu si ponechat, nebo může ukončit smlouvu a dostat zpět celou částku, vzdá-li se digitálního obsahu nebo digitální služby, pokud:</p>
+			<ol>
+				<li>obchodník odmítne uvést digitální obsah nebo digitální službu do souladu;</li>
+				<li>uvedení digitálního obsahu nebo digitální služby do souladu se bezdůvodně zpožďuje;</li>
+				<li>digitální obsah nebo digitální službu nelze uvést do souladu, aniž by spotřebiteli vznikly náklady;</li>
+				<li>uvedení digitálního obsahu nebo digitální služby do souladu způsobí spotřebiteli významné obtíže;</li>
+				<li>nesoulad digitálního obsahu nebo digitální služby přetrvává i přes neúspěšný pokus obchodníka uvést je do souladu.</li>
+			</ol>
+			<p>Spotřebitel má rovněž právo na snížení ceny nebo na ukončení smlouvy, je-li nesoulad tak závažný, že odůvodňuje okamžité snížení ceny nebo ukončení smlouvy. V takovém případě není spotřebitel povinen předem žádat o uvedení digitálního obsahu nebo digitální služby do souladu.</p>
+			<p>Je-li nesoulad nevýznamný, má spotřebitel právo na zrušení smlouvy pouze tehdy, pokud smlouva nestanoví zaplacení ceny.</p>
+			<p>Po dobu, kdy digitální obsah nebo digitální služba nejsou dostupné z důvodu jejich opětovného uvedení do souladu, se běh zbývající záruky staví až do poskytnutí digitálního obsahu nebo digitální služby, které jsou opět v souladu se smlouvou.</p>
+			<p>Výše uvedená práva vyplývají z článků L. 224-25-1 až L. 224-25-31 francouzského spotřebitelského zákoníku.</p>
+			<p>Obchodníkovi, který ve zlé víře brání uplatnění zákonné záruky za soulad se smlouvou, hrozí civilní pokuta až do výše 300 000 eur, která může být zvýšena až na 10 % průměrného ročního obratu (článek L. 242-18-1 francouzského spotřebitelského zákoníku).</p>
+			<p>Spotřebitel má dále nárok na zákonnou záruku za skryté vady podle článků 1641 až 1649 francouzského občanského zákoníku, a to po dobu dvou let od zjištění vady. Tato záruka dává právo na snížení ceny, pokud si spotřebitel digitální obsah nebo digitální službu ponechá, nebo na vrácení celé částky, pokud se digitálního obsahu nebo digitální služby vzdá.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Odpovědnost</h2>
+		<div>
+			Neneseme odpovědnost za nesplnění nebo vadné splnění objednávky, které způsobil uživatel nebo které nastalo v důsledku vyšší moci, jež netrvá dlouhodobě; v opačném případě může být zahájen postup pro vrácení peněz.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Spory</h2>
+		<div>
+			V případě sporu se postupuje takto:
+		</div>
+		<ol>
+			<li>Kontaktovat nás za účelem smírného řešení</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Nebude-li odpověď uspokojivá, obrátit se bezplatně na mediátora spotřebitelských sporů:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>V případě neúspěchu se obrátit na
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">mediátora spotřebitelských sporů</a>
+				</li>
+			{% endif %}
+			<li>V krajním případě podat žalobu u příslušného soudu</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Rozhodné právo a příslušnost soudů</h2>
+		<div>
+			Tyto VOP se řídí francouzským právem. Veškeré spory týkající se výkladu a plnění těchto podmínek spadají do výlučné pravomoci francouzských soudů, konkrétně soudů nacházejících se ve francouzském departementu, v němž má sídlo společnost provozující web
+			<strong>{{ legal_var('site-name') }}</strong>; tím není dotčena možnost spotřebitele obrátit se na soud v místě svého bydliště (čl. R.631-3 francouzského spotřebitelského zákoníku).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Různá ustanovení</h2>
+		<div>
+			Pokud by se některá část VOP z jakéhokoli důvodu ukázala jako nezákonná, neplatná nebo neuplatnitelná, považují se dotčená ustanovení za nenapsaná, aniž by tím byla dotčena platnost ostatních ustanovení, která platí i nadále, ledaže by šlo o podstatné ustanovení, které bylo rozhodující pohnutkou k nákupu na webu
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Veškeré reklamace a stížnosti nám zasílejte kontaktními způsoby uvedenými na webu.<br>
+			VOP se řídí francouzským právem.
+		</div>
+	</section>
+</div>

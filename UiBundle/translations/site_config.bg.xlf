@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="bg" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Ключ за шифроване („Cipher key“) на партньорския акаунт в go.cam</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Ключ за подписване („Hmac key“) на партньорския акаунт в go.cam, който гарантира, че резултатът наистина идва от go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Идентификатор на партньорския акаунт в go.cam (страница „Standard implementation“ в партньорската зона). Заедно с двата ключа той поставя зад проверка на възрастта всяко съдържание, обявено за 18 и повече години</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Инструментът, който проверява възрастта на посетителите (go.cam е включен). Ако е празно, никое съдържание не се затваря. Данните му за достъп се въвеждат в записите, които носят неговото име</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>URL адрес на ИИ сървъра за въпросите от таблото. Празно = изключено (по подразбиране не е предоставен сървър).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>За да работи, включете го и въведете крайна точка и токен</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer токен, изпращан до крайната точка на ИИ асистента в таблото</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>LLM API ключ на асистента, който отговаря по съдържанието на този сайт, таксуван на притежателя му</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Базов URL адрес на API, задължителен: пълният URL адрес на крайната точка messages за Anthropic, базовият адрес на продукта за API, съвместим с OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Име, показвано на етикета на търсенето, последвано от пояснението (ИИ); ако е празно, асистентът се казва Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Модел за търсенето в сайта, задължителен: ако записът е празен, функцията остава изключена</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>ИИ доставчик за търсенето в сайта: anthropic, openai или euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Брой дни, след които се изтрива въпрос, който никой повече не е задал (по подразбиране 90): възможно е посетител да е написал в него лични данни</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>API ключ за избрания доставчик, таксуван на притежателя му</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Базов URL адрес на API, задължителен независимо от доставчика: пълният URL адрес на крайната точка messages за Anthropic, базовият адрес на продукта за API, съвместим с OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>LLM модел на Donovan (Writer), задължителен независимо от доставчика: в кода няма резервен модел и ако записът е празен, функцията остава изключена</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>ИИ доставчик за Donovan (Writer): anthropic, openai или euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Проверете зададените доставчик и API ключ на Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Въведете доставчик и API ключ на Donovan (Writer), за да включите преформулирането</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Последното обръщение към доставчика е неуспешно (отменен ключ, изчерпан кредит, срив): посетителите виждат „търсенето не е налично“</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Идентификатор на сайта в Matomo (цяло число)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>URL адрес на инсталацията на Matomo, напр. https://matomo.example.com. Въведен заедно с идентификатора, той включва Matomo извън лентата за бисквитки – само за режима, освободен от съгласие според CNIL (анонимизиран IP адрес, без съпоставяне на данни, бисквитка ≤13 месеца, зачитане на DNT)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Инструментът, който измерва посещаемостта на сайта (Matomo е включен). Ако е празно, не се измерва нищо. Настройките му се въвеждат в записите, които носят неговото име</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Инструментът срещу роботи за публичните формуляри (Google reCAPTCHA е включен). Ако е празно, формулярите запазват скритото поле капан и минималното време. Ключовете му се въвеждат в записите, които носят неговото име</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Праг на оценката (между 0 и 1), под който ReCaptcha v3 смята изпращането за подозрително</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Таен ключ за ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Ключ на сайта за ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ако е включено, ROLE_SUPER_ADMIN вижда преглед вместо реално изпращане</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Имейл домейни, които публичните формуляри отхвърлят в допълнение към общностния списък, под формата на JSON масив. Заедно с домейна се отхвърлят и поддомейните му: „my.id“ отхвърля „exemple.my.id“.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Общностният списък с домейни за еднократни имейли, който се изтегля всяка нощ и се отхвърля от публичните формуляри. Въведете „none“, за да остане само вашият списък: тогава нищо не се изтегля. Ако полето остане празно, при следващото зареждане на конфигурациите то отново получава източника по подразбиране.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Включване на искането за съгласие за бисквитките (cookie consent)</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Минимално време в секунди между показването и изпращането на публичен формуляр, под което подателят се смята за бот</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Цвят на фона. Празно = цвят по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Основен цвят (бутони, заглавия, линкове, административен панел). Празно = цвят по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Основен цвят в тъмен режим. Празно = използва се основният цвят</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Допълнителен цвят на сайта. Празно = цвят по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Допълнителен цвят в тъмен режим. Празно = използва се допълнителният цвят</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Цвят на текста. Празно = цвят по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Незадължителен шрифт за баджове/етикети/надзаглавия. Празно = шрифт по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Шрифт на основния текст. Празно = шрифт по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Шрифт на заглавията (h1-h6). Празно = шрифт по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Режим на показване, приложен към целия сайт за всички посетители</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Тагове за собственост, изисквани от външни услуги (Pinterest, Meta, Bing…), във формат име=стойност, при няколко – разделени със запетаи, например p:domain_verify=abc123. Всеки се публикува като meta таг на всички страници. За Google е по-добре да се използва DNS запис, който обхваща целия домейн</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Показва линка „Сигнал за проблем“ под страниците, книгите и стъпките на филмите, които настройките на сигналите оставят отворени. Всеки сигнал се изпраща по имейл и се пази една година. Оставете false, за да не получавате сигнали.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Позволява на посетителите да оставят отзив и показва публикуваните отзиви. Менюто за модериране остава достъпно във всички случаи. Оставете false, докато не очаквате отзиви.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Чете се само ако доставчикът по-горе е Google. Ключът за браузър неизбежно се публикува в страницата, която посетителят зарежда: предпазва го ограничението по HTTP referrer, зададено в конзолата Google Cloud, а не това поле, което го скрива тук.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Услугата, която показва картите, поставени с блок „Карта на местата“. „leaflet“ (OpenStreetMap) и „openfreemap“ (OpenFreeMap, по-ясна при всяко мащабиране) не изискват нито ключ, нито акаунт и не записват бисквитки. Google изисква API ключ, акаунт за фактуриране, съгласието на посетителя преди показването на картата и Content-Security-Policy, която посочва хостовете му: без тях картата остава само списък на местата, без да се обяснява защо.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>С какво се създават документите, които сайтът предоставя като PDF. „Автоматично“ използва WeasyPrint там, където е инсталиран на сървъра – резултатът е значително по-добър – а в противен случай преминава към предоставения с бъндъла инструмент, който работи навсякъде. Изберете конкретен инструмент, ако искате всичките ви среди да създават точно един и същ документ.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Оставете празно, ако командата „weasyprint“ се намира направо. На споделен или управляван хостинг тя често е инсталирана в отделна среда на Python: тогава посочете пълния ѝ път, например /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Процент от историята или филма, който трябва наистина да е възпроизведен според измерването на сървъра, за да се отчете слушане (и да се получи това, което сайтът дава за него). Прескачането направо към края не се отчита</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Едно или две изречения за това какво прави приложението, показвани от Android в прозореца за инсталиране заедно със снимките на екрана на приложението (графика на сайта); най-много 300 знака, нищо, ако е празно</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Позволява сайтът да се инсталира като приложение на телефон или компютър, със страница, която се показва без интернет връзка</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Заключва инсталираното приложение във вертикална или хоризонтална ориентация; ако е празно, екранът следва телефона</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Път на страницата, която получава линк, споделен от менюто „Споделяне“ на телефона (параметри title, text и url); никоя, ако е празно</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Име, показвано под иконата на приложението, най-много 12 знака; името на сайта, ако е празно</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Символът, с който посетителите оценяват: звезда, сърце, палец или усмивка</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Брой на предлаганите икони. 1 превръща оценката в просто „харесвам“ и показва броя на гласовете вместо средната оценка</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Адрес на демонстрационния сайт, към който водят примерите от витрината с блокове – техните категории и страници съществуват само там; ако е празно, примерите нямат линкове, вместо да водят към несъществуваща страница</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>URL адрес на политиката за бисквитките, напр. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Разстояние между водния знак и краищата на изображението, като процент от ширината на изображението.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Ъгъл, в който водният знак се поставя върху снимките: top-left, top-right, bottom-right или bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Ширина на водния знак, като процент от ширината на изображението (13.75 отговаря на подпис от 330 px върху изображение от 2400 px).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Проверка на възрастта с go.cam: ключ за шифроване</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Проверка на възрастта с go.cam: ключ за подписване</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Проверка на възрастта с go.cam: идентификатор на партньора</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Проверка на възрастта: инструмент</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>ИИ асистентът в таблото не е включен</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Последният опит на Donovan (Writer) е неуспешен</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) не е включен</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>ИИ търсенето в сайта е неуспешно</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Измерване на посещаемостта с Matomo: идентификатор на сайта</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Измерване на посещаемостта с Matomo: URL адрес</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Измерване на посещаемостта: инструмент</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: инструмент</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: праг на оценката</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: таен ключ</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: ключ на сайта</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Имейл – режим за отстраняване на грешки</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Публични формуляри: отхвърляни имейл домейни</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Публични формуляри: източник на домейните за еднократни имейли</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Включване на съгласието за бисквитки</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Минимално време срещу ботове в публичните формуляри</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Цвят на фона</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Основен цвят</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Основен цвят (тъмен режим)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Допълнителен цвят</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Допълнителен цвят (тъмен режим)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Цвят на текста</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Акцентен шрифт</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Шрифт на текста</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Шрифт на заглавията</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Светъл/тъмен режим</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – крайна точка</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – токен</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – LLM API ключ</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – базов URI адрес</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – показвано име</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM модел</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – LLM доставчик</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – съхраняване на въпросите (дни)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – LLM API ключ</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – базов URI адрес</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM модел</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – LLM доставчик</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Потвърждения на домейна</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Сигнали от посетителите</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Включване на отзивите</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>API ключ за Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Доставчик на карти</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>Инструмент за PDF</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Път до командата WeasyPrint</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Възпроизведена част, за да се отчете слушане</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Описание на приложението</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Уеб приложение за инсталиране</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Ориентация на приложението</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Цел за споделяне</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Кратко име на приложението</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Икона за оценките</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Скала на оценките</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Витрина с блокове – URL адрес на демонстрацията</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Воден знак – отстояние (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Воден знак – ъгъл</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Воден знак – ширина (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>URL адрес на политиката за бисквитките</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

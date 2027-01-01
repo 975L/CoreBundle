@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Zásady ochrany osobních údajů jsou nedílnou součástí Podmínek používání webu
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Osobní údaje</h2>
+		<div>
+			Web
+			<strong>{{ legal_var('site-name') }}</strong>
+			můžete v zásadě procházet bez toho, že by bylo nutné nám sdělit, kdo jste. Při procházení webu
+			<strong>{{ legal_var('site-name') }}</strong> váš prohlížeč automaticky předává různé údaje, které umožňují technické sledování provozu. Některé informace se analyzují výhradně pro statistické účely a poté se vymažou.
+		</div>
+		<div>
+			V zájmu ochrany vašeho soukromí a osobních údajů, které nám svěřujete dobrovolně a z vlastního podnětu (například při vytvoření uživatelského účtu), se zavazujeme, že tyto informace bez vašeho souhlasu NEPŘEDÁME jiným společnostem ani organizacím, aby je samy využívaly.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>E-mailové adresy</h2>
+		<div>
+			E-mailové adresy, které nám poskytnete, nezveřejňujeme. Slouží pouze ke komunikaci s vámi{% if config('site-has-accounts') %} a jako přihlašovací jméno na webu{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Vyhledávání na webu</h2>
+		<div>
+			Otázky položené ve vyhledávání na webu se spolu s úryvky z veřejných stránek webu odesílají poskytovateli umělé inteligence, která odpověď sepíše. Uchovávají se bez čehokoli, co by vás identifikovalo (bez IP adresy, účtu i cookie), abychom za stejnou odpověď neplatili dvakrát a věděli, co na webu zatím chybí. Otázka, kterou už nikdo nepokládá, se smaže po {{ legal_var('ui-ai-assistant-site-retention-days') }} dnech. Nezadávejte do ní osobní údaje.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Účet</h2>
+		<div>
+			Váš účet na webu
+			<strong>{{ legal_var('site-name') }}</strong>
+			obsahuje přinejmenším platnou e-mailovou adresu a osobní heslo. Informace o vašem účtu jsou chráněny obecným nařízením o ochraně osobních údajů (GDPR) a francouzským zákonem o informatice a svobodách („Informatique et Libertés“).<br>
+			Uložené informace jsou určeny výhradně pro potřeby webu
+			<strong>{{ legal_var('site-name') }}</strong>
+			a nesdělují se žádné třetí straně s výjimkou poskytovatelů případně uvedených v oddíle „Služby třetích stran“.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Zásady pro hesla</h2>
+		<div>
+			Vaše heslo je v zájmu bezpečnosti šifrováno
+			<strong>(jednosměrným šifrováním, které nelze dešifrovat)</strong>.
+			Přesto doporučujeme nepoužívat stejné heslo na více různých webech. Heslo je prostředkem přístupu k vašemu účtu na webu
+			<strong>{{ legal_var('site-name') }}</strong>, pečlivě je proto uchovávejte. Nikdo, kdo je spojen s našimi službami nebo s třetí stranou, nemá za žádných okolností právo vaše heslo požadovat.<br>
+			Pokud heslo ke svému účtu zapomenete, můžete použít funkci „Zapomenuté heslo“. Tento postup si vyžádá vaši e-mailovou adresu a umožní vám zadat nové heslo, a tím znovu získat přístup ke svému účtu na webu
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Přihlášení otiskem prstu nebo obličejem</h2>
+		<div>
+			Pokud na některém zařízení zapnete přihlášení otiskem prstu nebo obličejem, uchováváme veřejný klíč, který zařízení vytvořilo, název zařízení, datum zapnutí a datum posledního použití. Váš otisk prstu ani váš obličej zařízení nikdy neopustí a k nám se nedostanou. Zařízení lze odebrat ve vašem účtu a změna hesla odebere všechna zařízení.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' nebo ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.cs.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.cs.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.cs.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.cs.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Služby třetích stran</h2>
+		<div>
+			Některé funkce webu <strong>{{ legal_var('site-name') }}</strong> využívají externí poskytovatele, kteří přitom dostávají pouze údaje nezbytné pro svou službu. Někteří z nich je mohou zpracovávat mimo Evropskou unii, a to v rámci záruk stanovených v GDPR (rozhodnutí o odpovídající ochraně nebo standardní smluvní doložky).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.cs.html.twig', '@c975LUi/models/france/providers/captcha.cs.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Přihlášení přes službu {{ oauthNames }}</h3>
+		<div>
+			Pokud se rozhodnete přihlásit přes službu {{ oauthNames }}, zvolená služba nám předá vaši e-mailovou adresu, kterou ověřila; nic jiného neuchováváme. Tato služba pak ví, že používáte web <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Vaše práva</h2>
+		<div>
+			V souladu s platnými předpisy mají uživatelé webu
+			<strong>{{ legal_var('site-name') }}</strong>
+			tato práva:
+		</div>
+		<ul class="text text-justify">
+			<li>právo na přístup ke svým údajům a na jejich opravu, aktualizaci, doplnění nebo výmaz;</li>
+			<li>právo souhlas kdykoli odvolat;</li>
+			<li>právo na omezení zpracování svých údajů;</li>
+			<li>právo vznést námitku proti zpracování svých osobních údajů;</li>
+			<li>právo podat stížnost u dozorového úřadu;</li>
+			<li>právo na přenositelnost poskytnutých údajů.</li>
+		</ul>
+		<div>
+			Pokud chcete vědět, jak web
+			<strong>{{ legal_var('site-name') }}</strong>
+			vaše osobní údaje používá, požádat o jejich opravu nebo vznést námitku proti zpracování, můžete nás kontaktovat prostřednictvím kontaktního formuláře nebo způsoby uvedenými v Právních informacích.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Pravidla</h2>
+		<div>
+			Tato pravidla ochrany osobních údajů popisují, jak nakládáme s vašimi osobními údaji. Osobní údaje shromažďujeme, používáme a sdílíme proto, aby web
+			<strong>{{ legal_var('site-name') }}</strong>
+			mohl řádně fungovat a byl chráněn. Jinými slovy, jsme „správcem“ vašich osobních údajů. Tato pravidla platí ode dne svého zveřejnění.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Změna pravidel</h3>
+		<div>
+			Vyhrazujeme si možnost tato pravidla kdykoli zcela nebo zčásti změnit. Doporučujeme vám je pravidelně číst, abyste se seznámili s provedenými změnami. Platí od okamžiku svého zveřejnění.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Shromažďování údajů</h3>
+		<div>
+			Informace zveřejněné na webu
+			<strong>{{ legal_var('site-name') }}</strong>
+			jsou přístupné veřejnosti. Naše servery, na nichž se vaše osobní údaje ukládají a zpracovávají, se nacházejí v Evropské unii nebo v zemi, jejíž úroveň ochrany údajů uznává Evropská komise, například ve Švýcarsku; část údajů mohou dostat pouze poskytovatelé případně uvedení v oddíle „Služby třetích stran“, a to za podmínek, které jsou tam popsány.
+		</div>
+		<div>
+			Shromažďujeme a ukládáme tyto osobní údaje:
+		</div>
+		<ul class="text text-justify">
+			<li>e-mailová adresa</li>
+			<li>údaje o připojení, statistiky zobrazení stránek a statistiky příchozího a odchozího provozu webu
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>další informace, zejména IP adresa uživatele a standardní informace z protokolu serveru</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Použití údajů</h3>
+		<div>
+			Osobní údaje uživatelů používáme k těmto účelům:
+		</div>
+		<ul class="text text-justify">
+			<li>poskytování našich služeb</li>
+			<li>řešení sporů a zjišťování problémů</li>
+			<li>podpora bezpečných transakcí a uplatňování našich pravidel</li>
+			<li>využití zkušeností našich uživatelů, měření zájmu o naše služby a informování uživatelů o našich službách a jejich aktualizacích</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Sdělování údajů</h3>
+		<div>
+			<strong>Vaše osobní údaje neprodáváme ani nepronajímáme třetím stranám</strong>, můžeme však být nuceni osobní údaje sdělit, abychom splnili zákonné povinnosti, uplatnili svá pravidla, odpověděli na stížnosti nebo ochránili práva, majetek či bezpečnost jakékoli osoby.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Uchovávání údajů</h3>
+		<div>
+			Vaše osobní údaje uchováváme pouze po dobu nezbytnou pro sledované účely, v souladu se zákonnými požadavky.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Soubory protokolu</h3>
+		<div>
+			Při každé návštěvě webu
+			<strong>{{ legal_var('site-name') }}</strong> náš systém automaticky zaznamenává do našich souborů protokolu údaje a informace o systému počítače, ze kterého se web zobrazuje. Shromažďují se tyto údaje:
+		</div>
+		<ul class="text text-justify">
+			<li>informace o typu prohlížeče, jeho jazyku a použité verzi;</li>
+			<li>operační systém uživatele;</li>
+			<li>poskytovatel internetového připojení uživatele;</li>
+			<li>IP adresa uživatele;</li>
+			<li>datum a čas / časové pásmo přístupu;</li>
+			<li>obsah požadavku;</li>
+			<li>stav přístupu / stavový kód http;</li>
+			<li>webové stránky, ze kterých systém uživatele na náš web přišel;</li>
+			<li>webové stránky, které systém uživatele zobrazil prostřednictvím našeho webu;</li>
+			<li>množství přenesených dat;</li>
+		</ul>
+		<div>
+			Pokud při zobrazení stránky dojde k chybě, zaznamenáme přihlašovací jméno, IP adresu, příslušný požadavek http a údaje potřebné k analýze a odstranění chyby.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Zabezpečení údajů</h3>
+		<div>
+			K ochraně vašich osobních údajů před neoprávněným přístupem nebo sdělením používáme velké množství obecně uznávaných technických a organizačních nástrojů. Jak ale jistě víte, dokonalá ochrana neexistuje. V tomto ohledu proto neposkytujeme žádnou záruku.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Zavedená opatření popisuje stránka <a href="{{ path('page_display', {page: legalPage.slug}) }}">Zabezpečení údajů</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Zabezpečení osobních údajů je i věcí uživatelů, kteří se zavazují zachovávat důvěrnost svého přihlašovacího jména a hesla. Uživatelé se rovněž zavazují svůj účet nesdílet.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Zálohy</h3>
+		<div>
+			Smazané údaje z webu okamžitě zmizí. V jeho zálohách, které nejsou přístupné veřejnosti a slouží pouze k jeho obnovení po incidentu, mohou zůstat přibližně 60 dní. Poté jsou trvale smazány.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Správce údajů</h3>
+		<div>
+			Správcem údajů a osobou odpovědnou za jejich ochranu je
+			<strong>{{ legal_var('site-dpo') }}</strong>. Kontakt je možný prostřednictvím kontaktního formuláře nebo způsoby uvedenými v Právních informacích.
+		</div>
+	</section>
+</div>

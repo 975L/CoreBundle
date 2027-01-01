@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256 fingraför skilríkjanna sem undirrita Android-appið, eitt í hverri línu: fingrafarið í Play Console (Uppsetning, Undirritun forrits) og fingrafar þinna eigin prufuútgáfna. Rangt skrifað fingrafar er hunsað.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Pakkaheiti apps vefsins á Google Play (til dæmis „com.exemple.app“). Ásamt fingraförum skilríkjanna gerir það appinu kleift að opna sjálft glugga Google og nota fingraförin sem eru skráð fyrir vefinn.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Vefslóðarskema farsímaapps vefsins (til dæmis „mysite“) sem innskráningarkóði félaga er sendur til. Ef þau eru fleiri eru þau aðskilin með kommum. Skildu reitinn eftir tóman ef vefurinn er ekki með app: þá er tengingu apps hafnað.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Auðkenni apps vefsins í App Store („Bundle ID“, til dæmis „com.exemple.app“). Ásamt Apple-teymisauðkenninu gerir það appinu kleift að opna sjálft glugga Apple og nota fingraförin og andlitin sem eru skráð fyrir vefinn.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Vefslóðir vefsins sem iPhone opnar í appinu þegar það er uppsett, ein í hverri línu, þar sem „*“ kemur í stað þess sem breytist (til dæmis „/catalogue/*“). Ef reiturinn er tómur opnast enginn tengill í appinu. Android-appið tilgreinir sínar vefslóðir sjálft.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Félagi býr til prófíl fyrir börn sín yngri en 15 ára á aðganginum sínum (samþykki foreldris, 45. gr. frönsku persónuverndarlaganna, loi Informatique et libertés): gælunafn og lykilorð sem barnið notar til að skrá sig sjálft inn á innskráningarsíðu barna.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Það sem línan „Hýst hjá“ sýnir í síðufætinum: none, logo, name eða logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Það sem línan „Unnið af“ sýnir í síðufætinum: none, logo, name eða logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Netfang sem tölvupóstur er sendur frá, t.d. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Nafnið sem er notað þegar tilkynningar eru sendar frá vefnum.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>Netfang fyrir svör (valfrjálst, annars er netfang sendanda notað)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Nafn sem fylgir svarnetfanginu</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Netfang sem tekur við tilkynningum (fyrirspurnir, pantanir...), t.d. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Nafnið sem er notað þegar tekið er við tilkynningum frá vefnum.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Kerfisstjóri sem skráir sig inn með lykilorði úr óþekktum vafra fær 6 stafa kóða í tölvupósti sem þarf að slá inn til að komast á vefinn. Vafrinn er síðan þekktur í 30 daga, eða þar til lykilorðinu er breytt næst. Ef ekki tekst að senda tölvupóstinn fer innskráningin í gegn án kóða.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Auðkenni („Key ID“) lykilsins „Sign in with Apple“ sem var búinn til fyrir þennan vef, 10 stafir.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Allt innihald .p8-skrár þessa lykils, sem Apple leyfir þér að sækja aðeins einu sinni. Láttu hana aldrei frá þér: hún nægir ein og sér til að þykjast vera þessi vefur gagnvart Apple.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Þjónustuauðkenni („Services ID“) sem var búið til fyrir þennan vef í Apple Developer-aðganginum: ásamt næstu þremur stillingum virkjar það hnappinn „Halda áfram með Apple“ á innskráningarsíðunni, en Apple krefst hans í iPhone-öppum sem bjóða upp á Google. Sjá leiðbeiningarnar „Tengja Apple-innskráningu“. Skildu reitinn eftir tóman til að bjóða ekki upp á innskráningu með Apple.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Teymisauðkenni („Team ID“) Apple Developer-aðgangsins, 10 stafir, sýnt á síðu hans „Membership details“.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Auðkenni OAuth-biðlara af gerðinni „iOS“ sem var búinn til í Google Cloud-stjórnborðinu, í sama verkefni og biðlari vefsins. Skildu reitinn eftir tóman ef appið er ekki til á iPhone: þá fer Google-innskráningin þar fram í vafranum.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Auðkenni biðlara („OAuth client ID“) í Google-verkefni þessa vefs, sem virkjar hnappinn „Halda áfram með Google“ á innskráningarsíðunni. Sjá leiðbeiningarnar „Tengja Google-innskráningu“. Skildu reitinn eftir tóman til að bjóða ekki upp á innskráningu með Google.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Leyndarmál biðlarans sem tilheyrir auðkenninu hér að ofan. Láttu það aldrei frá þér: það nægir eitt og sér til að þykjast vera þessi vefur gagnvart Google.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Býður félögum að skrá sig inn með fingrafari, andliti eða kóða tækisins síns, til viðbótar við aðrar leiðir. Tækið geymir allt: vefurinn fær hvorki fingrafar né andlit.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Orðalag línunnar í síðufætinum: made („Unnið af“) eða powered („Keyrt á“), fyrir vef sem notar kerfið án þess að hafa verið smíðaður af höfundi þess</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Opnar /api/mcp: þar starfar gervigreindarfulltrúi (Claude Code, Claude Desktop…) með réttindum aðgangsins sem á fulltrúatókann, innan þeirra marka sem tókinn leyfir. Ef ekki er hakað við svarar vefslóðin 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Landið þaðan sem vefnum er stjórnað, eins og það birtist í humans.txt, t.d. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>„THANKS“-hlutinn í humans.txt, einar þakkir í hverri línu (rammar, höfundar, þátttakendur).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Tilkynnir IndexNow (Bing, Yandex, Seznam, Naver) um nýjar, breyttar eða eyddar síður í hvert sinn sem veftrén eru búin til, svo að þær séu skriðaðar aftur á nokkrum mínútum frekar en næst þegar farið er yfir veftréð. Sjálfgefið virkt, aðeins í raunumhverfi, aldrei á vef sem er haldið utan leitarvéla. Google notar ekki IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Samantekt á vefnum í einni setningu, notuð sem tilvitnaður inngangur að llms.txt. Ef reiturinn er tómur er engin llms.txt skrifuð, nema pakki tilgreini vefslóðir með titli.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Vélmennin sem lokað er á þegar kveikt er á stillingunni hér að ofan, sem JSON-fylki. Svarvélar sem vitna í síðurnar sem þær lesa (Claude-User, OAI-SearchBot, PerplexityBot…) eru viljandi ekki með: að loka á þær kostar aðeins sýnileika.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Samfélagslistinn sem listinn þinn er uppfærður eftir á hverri nóttu, án þess að svarvélum sé nokkurn tíma bætt við. Settu „none“ til að halda listanum við handvirkt: þá er ekkert sótt. Ef færslan er skilin eftir tóm er sjálfgefni listinn skrifaður í hana aftur næst þegar stillingar eru hlaðnar.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Lokar á vélmenni sem safna síðum til að þjálfa líkön. Sjálfgefið virkt. Aldrei er lokað á svarvélar (Claude-User, OAI-SearchBot, PerplexityBot…): þær lesa síðu til að svara spurningu og vitna í hana, og það eru þær sem lesa llms.txt. Þetta eru þó aðeins tilmæli, ekkert knýr vélmennin til að fara eftir þeim.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Slóðir sem robots.txt bannar, sem JSON-fylki (t.d. ["/*.pdf$"]). Ef reiturinn er tómur má skríða allan vefinn.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Skrifað óbreytt í hópinn „User-agent: *“ í robots.txt, fyrir það sem stillingarnar hér að ofan ná ekki yfir. Lokaður vefur tilgreinir ekkert annað en sína eigin reglu og þar eru þessar línur því ekki skrifaðar.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Heldur þessum vef utan leitarvéla: robots.txt bannar þá allt skrið og engin llms.txt er skrifuð. Aðeins tilmæli - það sem enginn á að komast í verður að vera á bak við innskráningu, aldrei á bak við þessa stillingu.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Fjöldi daga sem lína er geymd í breytingaskránni. 0 geymir allt.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Póstfang seljanda, notað í eyðublaðinu um að falla frá samningi í söluskilmálunum. Valfrjálst, skildu reitinn eftir tóman ef vefnum er haldið úti frá heimili.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Setning sem birtist á síðum þar sem aldur er tilgreindur (bók, vara). Ef reiturinn er tómur birtist ekkert (HTML leyft)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Höfundurinn sem verður skráður í lýsigögnin</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Heiti MySQL-gagnagrunnsins sem á að öryggisafrita</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-hýsill fyrir öryggisafritun</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-lykilorð fyrir öryggisafritun</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-notandi fyrir öryggisafritun</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Aðrir MySQL-gagnagrunnar sem vefurinn reiðir sig á (til dæmis greiningartól sem er sett upp við hlið hans), aðskildir með kommum. Þeir eru afritaðir með sömu innskráningarupplýsingum og aðalgagnagrunnurinn, eitt safn fyrir hvern gagnagrunn: notandinn þarf því að hafa aðgang að þeim öllum. Ef reiturinn er tómur er aðeins aðalgagnagrunnurinn afritaður</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>Netfang fyrir skýrslur og villur úr öryggisafritun</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Þegar lengra er liðið en þetta án skráðrar öryggisafritunar varar stjórnborðið við. Þetta er eina merkið sem öryggisafritun sem er alveg hætt að keyra getur gefið</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Þegar lengra er liðið en þetta án þess að afrit hafi farið af þjóninum varar stjórnborðið við. Öryggisafrit sem hefur aldrei farið af vélinni ver ekki neitt</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Rclone-áfangastaður afritsins utan þjónsins, á forminu „remote:slóð“ (t.d. storagebox:example.com). Innskráningarupplýsingarnar eru áfram í stillingum rclone, aldrei hér. Ef reiturinn er tómur er ekkert sent: þá sækir utanaðkomandi vél öryggisafritin</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Hversu marga daga öryggisafrit eru geymd á þjóninum. Afritið utan þjónsins verður að ná lengra aftur, annars sækir það í hvert sinn aftur það sem það var að hreinsa út. 0 geymir öll söfn</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Nafn, heimilisfang og samskiptaleiðir sáttamiðlarans í neytendamálum sem vefurinn er aðili að, tilgreint í söluskilmálunum (skylda til að mega selja neytendum)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Opinbert netfang til að hafa samband, birt á lagalegum síðum</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Opinbert símanúmer til að hafa samband, birt á lagalegum síðum</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Nafn ábyrgðarmanns útgáfu (nauðsynlegt fyrir lagalegar upplýsingar)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Borg eða sýsla þar sem ábyrgðarmaður útgáfu býr</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Fullt nafn ábyrgðaraðila vinnslunnar, nauðsynlegt fyrir persónuverndarstefnuna</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Dagurinn sem vefurinn fór í loftið (ÁÁÁÁ-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Ef ekki er hakað við hættir persónuverndarstefnan að lýsa aðgangi, lykilorði og innskráningarauðkenni: á vef sem geymir ekkert slíkt lýsir sá texti vinnslu sem er ekki til. Hafðu hakað við um leið og aðgangar eru til, líka þótt lokað sé fyrir nýskráningar. Einingin User er hluti af grunngrind vefsins en ekki pakka og því er ekki hægt að stilla þetta sjálfvirkt.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Fjöldi daga sem saga ástandsskoðana er geymd í gagnagrunninum. Síðasta niðurstaða hverrar athugunar er alltaf geymd, sama hversu gömul hún er. 0 geymir alla söguna</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Slóð eða vefslóð merkis hýsingaraðilans</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Nafn hýsingaraðilans, birt þegar línan sýnir nafn</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Vefslóð hýsingaraðilans, t.d. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Hýsingaraðili vefsins, birtur í lagalegum upplýsingum (HTML leyft)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Slóð eða vefslóð merkis forritarans/stofunnar</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Nafn forritarans/stofunnar, birt þegar línan sýnir nafn</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Vefslóð forritarans/stofunnar, t.d. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Kveikir (true) eða slekkur (false) á viðhaldsham</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Tætigildi (hash) sem veitir aðgang að vefnum í viðhaldsham (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>Netfang sem er látið vita þegar mikilvægar sendingar í Messenger mistakast (valfrjálst)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Hversu marga daga misheppnuð skilaboð í Messenger eru geymd áður en þeim er eytt. 0 geymir þau öll</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Heiti vefsins: t.d. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Fjöldi daga sem brotinn tengill er áfram á listanum eftir síðustu beiðni. 0 geymir allt.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Eigandi vefsins, birtur í lagalegum upplýsingum (HTML leyft)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Framleiðandi/forritari vefsins, birtur í lagalegum upplýsingum (HTML leyft)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Hafnar með 429 hrinum beiðna sem koma frá einni og sömu IP-tölunni (IPv6 er talið eftir /64-netinu): 60 beiðnir á hverjum 10 sekúndum. Ver fjölda tenginga við gagnagrunninn, sem skröpunarhrina klárar. Kannanir vöktunarborðsins eru ekki taldar.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Nýr aðgangur er áfram lokaður eftir að netfangið hefur verið staðfest: þú færð tölvupóst með nafni og hnappi til að samþykkja hann og síðan er eigandinn látinn vita. Bættu reitunum „firstname“ og „lastname“ við nýskráningareyðublaðið til að sjá nafnið.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Hlutverk sem þarf til að komast í kerfisstillingar, t.d. ROLE_ADMIN (sjálfgefið)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Hlutverk sem opnar umsjónarkerfið og ekkert annað, t.d. ROLE_CONTRIBUTOR (sjálfgefið): hver skjár ákveður hvort hann hleypir efnishöfundum að</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Hlutverk sem þarf fyrir aðgerðir ritstjóra, t.d. ROLE_EDITOR (sjálfgefið)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Netfang til að tilkynna öryggisgalla, gefið upp í security.txt og á síðunni Gagnaöryggi (almenna netfangið ef reiturinn er tómur)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Sameiginlegur lykill sem vöktunarborð þarf að framvísa til að lesa stöðuskýrslu þessa vefs - minnst 32 stafir, t.d. „openssl rand -hex 32“ (ef lykillinn er tómur eða styttri fær enginn svar)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Tímabeltið sem dagsetningar eru sýndar í, bæði á vefnum og í umsjónarkerfinu. Dagsetningar eru áfram vistaðar á tíma þjónsins</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Vefslóð vefsins, t.d. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Vefslóð persónuverndarstefnunnar, t.d. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Vefslóð notkunarskilmálanna, t.d. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Senda vefnum tölvupóst (á „Netfang (viðtakandi)“) í hvert sinn sem notandaaðgangur er stofnaður</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Aðgangur sem enginn hefur skráð sig inn á í þennan fjölda daga er gerður nafnlaus, því almenna persónuverndarreglugerðin (GDPR) kveður á um að persónuupplýsingar séu ekki geymdar ótímabundið. Franska persónuverndarstofnunin CNIL mælir með um 3 árum (1095). 0 geymir alla aðganga</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Hversu mörgum dögum áður en aðgangurinn er gerður nafnlaus eigandinn fær fyrsta tölvupóstinn, á undan síðustu áminningunni. Með 0, eða lægri tölu en fyrir síðustu áminninguna, er aðeins sú síðasta send</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Hversu mörgum dögum áður en aðgangurinn er gerður nafnlaus eigandinn fær tölvupóst með boði um að skrá sig inn, sem nægir til að halda aðganginum</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Viðbótarhlutverk sem hægt er að velja (auk ROLE_USER), JSON-fylki, t.d. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Fingraför skilríkja Android-appsins</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Pakkaheiti Android-appsins</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Vefslóðarskemu farsímaappa</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Auðkenni iPhone-appsins</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Vefslóðir sem iPhone-appið opnar</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Barnaprófílar</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Sýna línuna „Hýst hjá“</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Sýna línuna „Unnið af“</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>Netfang (sendandi)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Nafn á tölvupósti (sendandi)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>Netfang (svar til)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Nafn á tölvupósti (svar til)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>Netfang (viðtakandi)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Nafn á tölvupósti (viðtakandi)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Kóði í tölvupósti fyrir kerfisstjóra á nýju tæki</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Key ID hjá Apple (innskráning)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Einkalykill Apple, .p8-skrá (innskráning)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Services ID hjá Apple (innskráning)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Team ID hjá Apple (innskráning)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Google-biðlaraauðkenni iPhone-appsins</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>OAuth-biðlaraauðkenni Google (innskráning)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>OAuth-biðlaraleyndarmál Google (innskráning)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Innskráning með fingrafari eða andliti</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Orðalag línunnar „Unnið af“</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Opna vefinn fyrir gervigreindarfulltrúum (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt - land</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt - þakkir</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow - tilkynna breyttar síður</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt - samantekt</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt - listi yfir gervigreindarvélmenni</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt - uppruni listans yfir gervigreindarvélmenni</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt - loka á gervigreindarvélmenni</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt - bannaðar slóðir</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt - viðbótarlínur</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt - vefurinn utan leitarvéla</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Varðveislutími breytingaskrár (dagar)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Póstfang</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Aldursviðvörun</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Höfundur vefsins</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Gagnagrunnur til öryggisafritunar</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Hýsill gagnagrunns til öryggisafritunar</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Lykilorð gagnagrunns til öryggisafritunar</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Notandi gagnagrunns til öryggisafritunar</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Fleiri gagnagrunnar til öryggisafritunar</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Netfang fyrir öryggisafritun</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Hámarksaldur öryggisafrits (klst.)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Hámarksaldur afrits utan þjónsins (klst.)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Áfangastaður utan þjónsins (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Varðveislutími öryggisafrita (dagar)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Sáttamiðlari í neytendamálum</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Netfang til að hafa samband</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Símanúmer til að hafa samband</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Ábyrgðarmaður útgáfu</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Búseta ábyrgðarmanns</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Ábyrgðaraðili vinnslu</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Dagurinn sem vefurinn fór í loftið</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Vefurinn heldur notandaaðganga</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Varðveislutími ástandsskoðana (dagar)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Merki hýsingaraðilans</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Nafn hýsingaraðilans</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Vefslóð hýsingaraðilans</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Hýsingaraðili vefsins</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Merki vefsmiðsins</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Nafn vefsmiðsins</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Vefslóð vefsmiðsins</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Viðhald vefsins</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Tætigildi (hash) fyrir viðhald vefsins</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Netfang fyrir viðvaranir Messenger</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Varðveislutími misheppnaðra skilaboða í Messenger (dagar)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Heiti vefsins</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Varðveislutími brotinna tengla (dagar)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Eigandi vefsins</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Framleiðandi vefsins</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Takmörkun á fjölda beiðna</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Nýskráningar sem bíða samþykkis</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Hlutverk kerfisstjóra á vefnum</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Hlutverk efnishöfundar á vefnum</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Hlutverk ritstjóra á vefnum</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>Netfang til að tilkynna öryggisgalla</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Lykill að stöðuskýrslu</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Tímabelti</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Vefslóð vefsins</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Vefslóð persónuverndarstefnu</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Vefslóð notkunarskilmála</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Tilkynning um nýjan aðgang</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Dagar án virkni áður en aðgangur er gerður nafnlaus</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Fyrsta áminning áður en aðgangur er gerður nafnlaus (dagar)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Síðasta áminning áður en aðgangur er gerður nafnlaus (dagar)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Tiltæk notandahlutverk</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

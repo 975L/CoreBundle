@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="kwKBmBM">
+                <source>child.age_range</source>
+                <target>Ένα παιδικό προφίλ προορίζεται για παιδί από %min% έως %max% ετών. Στα 15 του, μπορεί να δημιουργήσει δικό του λογαριασμό.</target>
+            </trans-unit>
+            <trans-unit id="N0rSe8C">
+                <source>child.password_mismatch</source>
+                <target>Οι δύο κωδικοί πρόσβασης δεν είναι ίδιοι.</target>
+            </trans-unit>
+            <trans-unit id="3ipO4hl">
+                <source>child.password_strength</source>
+                <target>Ο κωδικός πρόσβασης πρέπει να περιέχει ένα κεφαλαίο γράμμα, ένα πεζό γράμμα και ένα ψηφίο.</target>
+            </trans-unit>
+            <trans-unit id="vsnNyzJ">
+                <source>child.pseudo_format</source>
+                <target>Μόνο γράμματα, ψηφία και παύλες.</target>
+            </trans-unit>
+            <trans-unit id="o8oS.Rr">
+                <source>child.pseudo_taken</source>
+                <target>Αυτό το όνομα χρήστη χρησιμοποιείται ήδη, δοκιμάστε ένα άλλο.</target>
+            </trans-unit>
+            <trans-unit id=".FEManO">
+                <source>label.invalid_choice</source>
+                <target>Αυτή η τιμή πρέπει να είναι μία από τις εξής: %choices%</target>
+            </trans-unit>
+            <trans-unit id="gDPKXt0">
+                <source>label.invalid_json</source>
+                <target>Αυτή η τιμή πρέπει να είναι έγκυρος πίνακας JSON</target>
+            </trans-unit>
+            <trans-unit id="GD0aiBK">
+                <source>label.invalid_theme_color</source>
+                <target>Αυτή η τιμή δεν μοιάζει με έγκυρο χρώμα CSS</target>
+            </trans-unit>
+            <trans-unit id="o8eL7Qn">
+                <source>label.slug_exists</source>
+                <target>Το slug υπάρχει ήδη</target>
+            </trans-unit>
+            <trans-unit id="3CVOZQA">
+                <source>label.static_asset_path</source>
+                <target>Αυτή η διαδρομή εξυπηρετείται ως αρχείο, η ανακατεύθυνση δεν θα εκτελούνταν ποτέ</target>
+            </trans-unit>
+            <trans-unit id="hsRY63H">
+                <source>text.account_delete_email_mismatch</source>
+                <target>Αυτή δεν είναι η διεύθυνση email του λογαριασμού σας</target>
+            </trans-unit>
+            <trans-unit id="N8U3bhv">
+                <source>text.current_password_wrong</source>
+                <target>Αυτός δεν είναι ο τρέχων κωδικός πρόσβασής σας</target>
+            </trans-unit>
+            <trans-unit id="tRDrJNh">
+                <source>text.email_invalid</source>
+                <target>Αυτή η διεύθυνση email δεν είναι έγκυρη.</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Εισαγάγετε μια διεύθυνση email.</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Οι κωδικοί πρόσβασης πρέπει να είναι ίδιοι.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Συμπληρώστε έναν κωδικό πρόσβασης</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

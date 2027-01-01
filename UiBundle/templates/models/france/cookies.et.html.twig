@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		See sait kasutab küpsiseid ja sarnaseid tehnoloogiaid. Need jagunevad mitmesse kategooriasse, mida kõiki käsitletakse isikuandmete kaitse üldmääruse (IKÜM) alusel erinevalt:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Seansiküpsis</h2>
+		<div class="text text-justify">
+			Automaatselt salvestatakse tehniline küpsis, mis on saidi toimimiseks (navigeerimiseks ja sisselogituna püsimiseks) hädavajalik. Õigusnormide kohaselt ei ole selle küpsise jaoks teie nõusolekut vaja.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.et.html.twig', '@c975LUi/models/france/providers/analytics.et.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Manustatud kolmandate isikute sisu</h2>
+		<div class="text text-justify">
+			Mõnele lehele võib olla manustatud sisu, mida majutab kolmanda isiku sait (näiteks YouTube’i video). Selline sisu salvestab oma küpsiseid ja vajab teie selgesõnalist nõusolekut, mida küsitakse lehe allservas kuvataval bänneril. Seni kuni te ei ole nõusolekut andnud, seda sisu ei laadita.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Saate kolmandate isikute sisu kohta tehtud valikut igal ajal muuta või kõik küpsised oma brauseri seadetes keelata. Kui soovite lisateavet, teil on kahtlusi või vajate täpsustust, võtke meiega julgelt ühendust.
+	</div>
+	<div data-legal-id="learn-more">
+		Lisateave selle kohta, mida ütleb Prantsuse seadus: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

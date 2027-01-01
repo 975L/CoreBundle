@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="kwKBmBM">
+                <source>child.age_range</source>
+                <target>Un profil de copil este pentru o vârstă între %min% și %max% ani; la 15 ani, copilul își poate crea propriul cont.</target>
+            </trans-unit>
+            <trans-unit id="N0rSe8C">
+                <source>child.password_mismatch</source>
+                <target>Cele două parole nu sunt identice.</target>
+            </trans-unit>
+            <trans-unit id="3ipO4hl">
+                <source>child.password_strength</source>
+                <target>Parola trebuie să conțină o literă mare, o literă mică și o cifră.</target>
+            </trans-unit>
+            <trans-unit id="vsnNyzJ">
+                <source>child.pseudo_format</source>
+                <target>Numai litere, cifre și cratime.</target>
+            </trans-unit>
+            <trans-unit id="o8oS.Rr">
+                <source>child.pseudo_taken</source>
+                <target>Acest pseudonim este deja folosit, încercați altul.</target>
+            </trans-unit>
+            <trans-unit id=".FEManO">
+                <source>label.invalid_choice</source>
+                <target>Această valoare trebuie să fie una dintre următoarele: %choices%</target>
+            </trans-unit>
+            <trans-unit id="gDPKXt0">
+                <source>label.invalid_json</source>
+                <target>Această valoare trebuie să fie un tablou JSON valid</target>
+            </trans-unit>
+            <trans-unit id="GD0aiBK">
+                <source>label.invalid_theme_color</source>
+                <target>Această valoare nu arată ca o culoare CSS validă</target>
+            </trans-unit>
+            <trans-unit id="o8eL7Qn">
+                <source>label.slug_exists</source>
+                <target>Slugul există deja</target>
+            </trans-unit>
+            <trans-unit id="3CVOZQA">
+                <source>label.static_asset_path</source>
+                <target>Această cale este servită ca fișier, redirecționarea nu s-ar declanșa niciodată</target>
+            </trans-unit>
+            <trans-unit id="hsRY63H">
+                <source>text.account_delete_email_mismatch</source>
+                <target>Aceasta nu este adresa de e-mail a contului meu</target>
+            </trans-unit>
+            <trans-unit id="N8U3bhv">
+                <source>text.current_password_wrong</source>
+                <target>Aceasta nu este parola dumneavoastră actuală</target>
+            </trans-unit>
+            <trans-unit id="tRDrJNh">
+                <source>text.email_invalid</source>
+                <target>Această adresă de e-mail nu este validă.</target>
+            </trans-unit>
+            <trans-unit id="DIc4dyr">
+                <source>text.email_required</source>
+                <target>Introduceți o adresă de e-mail.</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Parolele trebuie să fie identice.</target>
+            </trans-unit>
+            <trans-unit id="aK3FX9r">
+                <source>text.password_required</source>
+                <target>Introduceți o parolă</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

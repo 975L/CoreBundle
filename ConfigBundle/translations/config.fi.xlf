@@ -1560,7 +1560,7 @@
             </trans-unit>
             <trans-unit id="YT1qsFL">
                 <source>label.group_credits</source>
-                <target>Krediitit</target>
+                <target>Tekijätiedot</target>
             </trans-unit>
             <trans-unit id="XRPo6XS">
                 <source>label.group_email</source>

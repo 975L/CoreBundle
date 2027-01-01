@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>Url-schema för webbplatsens mobilapp (till exempel ”papacalin”), dit en medlems inloggningskod skickas. Flera separeras med kommatecken. Lämna tomt om webbplatsen inte har någon app: inloggning från en app nekas då.</target>
+                <target>Url-schema för webbplatsens mobilapp (till exempel ”mysite”), dit en medlems inloggningskod skickas. Flera separeras med kommatecken. Lämna tomt om webbplatsen inte har någon app: inloggning från en app nekas då.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

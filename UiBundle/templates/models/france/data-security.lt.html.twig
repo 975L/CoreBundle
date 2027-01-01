@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Ką galime pažadėti</h2>
+		<div>
+			Jokia interneto svetainė nėra visiškai apsaugota, ir svetainė <strong>{{ legal_var('site-name') }}</strong> neteigia esanti išimtis. Šiame puslapyje aprašomos priemonės, kurių imamasi jūsų duomenims apsaugoti ir incidento padariniams sumažinti.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Ryšys su svetaine</h2>
+		<div>
+			Duomenys, kuriais keičiasi jūsų naršyklė ir svetainė, yra šifruojami (https): tai, ką įvedate, tinklu nekeliauja atviru tekstu.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Leidžiamas turinys</h3>
+		<div>
+			Svetainė nurodo jūsų naršyklei, iš kokių šaltinių ji gali įkelti turinį (Content Security Policy). Taip ribojamas į svetainę galinčio patekti kenkėjiško kodo poveikis.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Slaptažodžiai</h2>
+		<div>
+			Jūsų slaptažodis niekada neįrašomas atviru tekstu: saugoma tik jo maišos reikšmė, ir mes jo perskaityti negalime. Naujame slaptažodyje turi būti mažųjų ir didžiųjų raidžių, skaitmenų ir ženklų, o jei jis yra viename iš žinomų nutekintų duomenų rinkinių, jis atmetamas.
+		</div>
+		<div>
+			Pasirinkite tokį slaptažodį, kurio nenaudojate niekur kitur. Mes jo niekada neprašysime nei el. paštu, nei telefonu.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Atsarginės kopijos</h2>
+		<div>
+			Reguliariai daromos svetainės atsarginės kopijos, kad po incidento ją būtų galima atkurti. Šios kopijos viešai neprieinamos.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Atskirai laikoma kopija</h3>
+		<div>
+			Viena kopija saugoma ne tame serveryje, kuriame talpinama svetainė.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Atnaujinimai</h2>
+		<div>
+			Prieš kiekvieną svetainės versijos paskelbimą jos programinės įrangos komponentai palyginami su viešu žinomų saugumo spragų sąrašu. Aptikta spraga pašalinama dar prieš paskelbiant.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Nepriklausomas patikrinimas</h2>
+		<div>
+			Svetainės saugumo konfigūraciją vertina „Mozilla“ tarnyba „Observatory“ – nemokama ir nepriklausoma paslauga. Paskutinio patikrinimo data: {{ legal_var('observatory-date') }}. Gautas įvertinimas: <strong>{{ legal_var('observatory-grade') }}</strong> (skalė nuo F iki A+).
+		</div>
+		<div>
+			Ataskaita yra vieša: {{ legal_var('observatory-report') }}. Šis įvertinimas susijęs su iš išorės matomais nustatymais, o ne su visu svetainės saugumu.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Pranešti apie spragą</h2>
+		<div>
+			Jei manote, kad radote saugumo spragą, parašykite mums adresu <strong>{{ legal_var('site-security-email') }}</strong> ir aprašykite, ką pastebėjote, bei nurodykite atitinkamo puslapio adresą. Prašome jos neviešinti, kol nespėjome jos ištaisyti, ir neperžiūrėti kitų asmenų duomenų.
+		</div>
+	</section>
+</div>

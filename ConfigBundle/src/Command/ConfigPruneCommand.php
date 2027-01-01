@@ -85,7 +85,7 @@ class ConfigPruneCommand extends Command
 
         if (!empty($unregistered)) {
             $io->warning(array_merge(
-                [sprintf('%d entrie(s) are declared by a c975L bundle installed but not registered in config/bundles.php. Left alone: register the bundle rather than delete them.', count($unregistered))],
+                [sprintf('%d entry(ies) are declared by a c975L bundle installed but not registered in config/bundles.php. Left alone: register the bundle rather than delete them.', count($unregistered))],
                 $unregistered,
             ));
         }
@@ -96,7 +96,7 @@ class ConfigPruneCommand extends Command
             return Command::SUCCESS;
         }
 
-        $io->section(sprintf('%d config entrie(s) no longer declared', count($orphans)));
+        $io->section(sprintf('%d config entry(ies) no longer declared', count($orphans)));
         $io->listing($orphans);
 
         if (!$input->getOption('force')) {
@@ -105,7 +105,7 @@ class ConfigPruneCommand extends Command
             return Command::SUCCESS;
         }
 
-        if ($input->isInteractive() && !$io->confirm(sprintf('Delete these %d entrie(s) and their values?', count($orphans)), false)) {
+        if ($input->isInteractive() && !$io->confirm(sprintf('Delete these %d entry(ies) and their values?', count($orphans)), false)) {
             $io->note('Aborted, nothing deleted.');
 
             return Command::SUCCESS;
@@ -118,7 +118,7 @@ class ConfigPruneCommand extends Command
         $this->manager->flush();
         $this->configService->invalidateCache();
 
-        $io->success(sprintf('%d entrie(s) deleted.', count($orphans)));
+        $io->success(sprintf('%d entry(ies) deleted.', count($orphans)));
 
         return Command::SUCCESS;
     }

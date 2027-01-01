@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="lt" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>go.cam partnerio paskyros šifravimo raktas („Cipher key“)</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>go.cam partnerio paskyros pasirašymo raktas („Hmac key“), užtikrinantis, kad rezultatas tikrai gautas iš go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>go.cam partnerio paskyros identifikatorius (partnerio erdvės puslapis „Standard implementation“). Kartu su abiem raktais jis uždaro visą turinį, pažymėtą kaip skirtą asmenims nuo 18 metų, kol bus patikrintas amžius</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Įrankis, tikrinantis lankytojų amžių (go.cam pateikiamas kartu). Palikus tuščią, joks turinys neuždaromas. Jo prisijungimo duomenys įrašomi į įrašus, kurių pavadinime yra jo vardas</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>DI sistemos, atsakančios į valdymo skydelio klausimus, URL. Tuščia – išjungta (numatytosios sistemos nėra).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Kad veiktų, įjunkite jį ir nurodykite prieigos tašką bei atpažinimo ženklą</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer atpažinimo ženklas, siunčiamas valdymo skydelio DI pagalbininko prieigos taškui</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>Pagalbininko, atsakančio apie šios svetainės turinį, LLM API raktas; išlaidas apmoka jo savininkas</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Pagrindinis API URL, privalomas: „Anthropic“ – visas pranešimų prieigos taško URL, su OpenAI suderinamai API („OpenAI“, „Euria“) – pagrindinis produkto URL</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Vardas, rodomas paieškos ženklelyje, po jo – žyma (DI); palikus tuščią, pagalbininkas vadinamas Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Paieškos svetainėje modelis, privalomas: palikus tuščią įrašą, funkcija lieka išjungta</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Paieškos svetainėje DI teikėjas: anthropic, openai arba euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Po kiek dienų ištrinamas klausimas, kurio daugiau niekas neuždavė (numatyta 90): lankytojas galėjo jame įrašyti asmens duomenų</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>Pasirinkto teikėjo API raktas; išlaidas apmoka jo savininkas</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Pagrindinis API URL, privalomas, kad ir koks būtų teikėjas: „Anthropic“ – visas pranešimų prieigos taško URL, su OpenAI suderinamai API („OpenAI“, „Euria“) – pagrindinis produkto URL</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Donovan (Writer) LLM modelis, privalomas, kad ir koks būtų teikėjas: atsarginio modelio kode nėra, tad palikus tuščią įrašą funkcija lieka išjungta</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) DI teikėjas: anthropic, openai arba euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Patikrinkite nustatytą Donovan (Writer) teikėją ir API raktą</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Kad įjungtumėte performulavimą, nurodykite Donovan (Writer) teikėją ir API raktą</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Paskutinis kreipimasis į teikėją nepavyko (atšauktas raktas, išnaudotas kreditas, gedimas): lankytojai mato „paieška neveikia“</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>„Matomo“ svetainės identifikatorius (sveikasis skaičius)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>„Matomo“ egzemplioriaus URL, pvz., https://matomo.example.com. Nurodytas kartu su ID, jis įjungia „Matomo“ be slapukų juostos – naudokite tik su CNIL (Prancūzijos duomenų apsaugos institucijos) leidžiamos išimties sąlygomis (nuasmenintas IP, nesiejami duomenys, slapukas ≤13 mėnesių, paisoma DNT)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Įrankis, matuojantis svetainės lankomumą („Matomo“ pateikiamas kartu). Palikus tuščią, niekas nematuojama. Jo nustatymai įrašomi į įrašus, kurių pavadinime yra jo vardas</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Viešų formų apsaugos nuo robotų įrankis („Google reCAPTCHA“ pateikiamas kartu). Palikus tuščią, formose lieka robotams skirti spąstai ir delsa. Jo raktai įrašomi į įrašus, kurių pavadinime yra jo vardas</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Įverčio riba (nuo 0 iki 1), žemiau kurios „reCAPTCHA v3“ pateiktą formą laiko įtartina</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Slaptasis „reCAPTCHA v3“ raktas</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>„reCAPTCHA v3“ svetainės raktas</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Jei įjungta, ROLE_SUPER_ADMIN vietoj tikro siuntimo mato peržiūrą</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>El. pašto domenai, kurių nepriima viešos formos, be tų, kurie yra bendruomenės sąraše; pateikiami JSON masyvu. Atmetus domeną, atmetami ir jo subdomenai: „my.id“ atmeta ir „exemple.my.id“.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Bendruomenės sudarytas vienkartinių el. pašto domenų sąrašas, atsisiunčiamas kasnakt ir nepriimamas viešose formose. Įrašykite „none“, jei norite palikti tik savo sąrašą: tada niekas neatsisiunčiama. Palikus tuščią, kitą kartą įkeliant konfigūraciją vėl įrašomas numatytasis šaltinis.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Įjungti sutikimo su slapukais prašymą</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Trumpiausias laikas sekundėmis nuo viešos formos parodymo iki jos išsiuntimo; jei forma išsiunčiama greičiau, siuntėjas laikomas robotu</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Fono spalva. Tuščia = numatytoji spalva</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Pagrindinė spalva (mygtukai, antraštės, nuorodos, administravimo aplinka). Tuščia = numatytoji spalva</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Pagrindinė tamsiojo režimo spalva. Tuščia = naudojama pagrindinė spalva</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Antrinė svetainės spalva. Tuščia = numatytoji spalva</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Antrinė tamsiojo režimo spalva. Tuščia = naudojama antrinė spalva</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Teksto spalva. Tuščia = numatytoji spalva</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Papildomas šriftas ženkleliams, etiketėms ir trumpoms įžanginėms eilutėms. Tuščia = numatytasis šriftas</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Pagrindinio teksto šriftas. Tuščia = numatytasis šriftas</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Antraščių (h1–h6) šriftas. Tuščia = numatytasis šriftas</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Rodymo režimas, taikomas visai svetainei visiems lankytojams</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Nuosavybės žymos, kurių prašo trečiųjų šalių paslaugos („Pinterest“, „Meta“, „Bing“ ir kt.), užrašomos kaip pavadinimas=reikšmė, kelios atskiriamos kableliais, pavyzdžiui, p:domain_verify=abc123. Kiekviena visuose puslapiuose paskelbiama kaip meta žyma. „Google“ geriau patvirtinti DNS įrašu, kuris apima visą domeną</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Rodo nuorodą „Pranešti apie problemą“ po puslapiais, knygomis ir filmų žingsniais, kuriuos pranešimų nustatymai palieka atvirus. Kiekvienas pranešimas išsiunčiamas el. paštu ir saugomas metus. Jei pranešimų gauti nenorite, palikite false.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Leidžia lankytojams palikti atsiliepimą ir rodo paskelbtus atsiliepimus. Moderavimo meniu pasiekiamas bet kuriuo atveju. Kol atsiliepimų nelaukiate, palikite false.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Naudojama tik tada, kai pirmiau pasirinktas teikėjas yra „Google“. Naršyklės raktas neišvengiamai paskelbiamas lankytojo įkeliamame puslapyje: jį saugo „Google Cloud“ konsolėje nustatytas HTTP referento apribojimas, o ne šis laukas, kuris jį čia paslepia.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Paslauga, rodanti žemėlapius, įdėtus bloku „Žemėlapis“. „leaflet“ („OpenStreetMap“) ir „openfreemap“ („OpenFreeMap“, ryškesnis bet kokiu masteliu) nereikalauja nei rakto, nei paskyros ir neįrašo jokių slapukų. „Google“ reikalauja API rakto, atsiskaitymo paskyros, lankytojo sutikimo prieš parodant žemėlapį ir Content-Security-Policy antraštės, kurioje nurodyti jos serveriai: be jų žemėlapis lieka vien vietų sąrašas ir niekur nepaaiškinama kodėl.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Kas kuria svetainės pateikiamus PDF dokumentus. „Automatinis“ naudoja „WeasyPrint“, jei ji įdiegta serveryje – tada rezultatas gerokai geresnis, – o kitu atveju su moduliu pateikiamą variklį, kuris veikia visur. Pasirinkite konkretų variklį, jei norite, kad visose jūsų aplinkose būtų sukuriamas lygiai toks pats dokumentas.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Palikite tuščią, jei komanda „weasyprint“ randama be papildomų nurodymų. Bendroje ar prižiūrimoje prieglobos aplinkoje ji dažnai įdiegiama atskiroje „Python“ aplinkoje: tada nurodykite visą kelią, pavyzdžiui, /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Kiek procentų istorijos ar filmo turi būti iš tikrųjų atkurta, serverio matavimu, kad perklausa būtų įskaityta (ir būtų gauta tai, ką svetainė už ją duoda). Iškart persukus į pabaigą, niekas neįskaitoma</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Vienas ar du sakiniai apie tai, ką daro programėlė; „Android“ juos rodo diegimo lange kartu su programėlės ekrano nuotraukomis (svetainės grafika). Daugiausia 300 ženklų; palikus tuščią, nieko nerodoma</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Leidžia įdiegti svetainę kaip programėlę telefone ar kompiuteryje, su puslapiu, rodomu nesant interneto ryšio</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Užfiksuoja įdiegtą programėlę stačiame arba gulsčiame režime; palikus tuščią, ekranas sukasi kartu su telefonu</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Kelias į puslapį, kuris priima nuorodą, pasidalytą per telefono meniu „Bendrinti“ (parametrai title, text ir url); palikus tuščią, tokio puslapio nėra</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Pavadinimas po programėlės piktograma, daugiausia 12 ženklų; palikus tuščią, naudojamas svetainės pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Simbolis, kuriuo vertina lankytojai: žvaigždutė, širdelė, nykštys arba šypsenėlė</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Siūlomų piktogramų skaičius. Įrašius 1, įvertinimas tampa paprastu „patinka“ ir vietoj vidurkio rodomas balsų skaičius</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Demonstracinės svetainės, į kurią veda blokų vitrinos pavyzdžiai, adresas – jų kategorijos ir puslapiai yra tik ten; palikus tuščią, pavyzdžių spustelėti negalima, užuot vedus į neegzistuojantį puslapį</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>Slapukų politikos URL, pvz., https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Atstumas tarp vandenženklio ir paveikslėlio kraštų, procentais nuo paveikslėlio pločio.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Kampas, kuriame ant nuotraukų dedamas vandenženklis: top-left, top-right, bottom-right arba bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Vandenženklio plotis, procentais nuo paveikslėlio pločio (13.75 atitinka 330 px pločio parašą 2400 px paveikslėlyje).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Amžiaus tikrinimas go.cam: šifravimo raktas</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Amžiaus tikrinimas go.cam: pasirašymo raktas</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Amžiaus tikrinimas go.cam: partnerio identifikatorius</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Amžiaus tikrinimas: įrankis</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Valdymo skydelio DI pagalbininkas neįjungtas</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Paskutinis Donovan (Writer) bandymas nepavyko</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) neįjungtas</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>DI paieška svetainėje nepavyko</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Lankomumo matavimas „Matomo“: svetainės ID</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Lankomumo matavimas „Matomo“: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Lankomumo matavimas: įrankis</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: įrankis</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: įverčio riba</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: slaptasis raktas</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: svetainės raktas</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>El. paštas – derinimo režimas</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Viešos formos: nepriimami el. pašto domenai</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Viešos formos: vienkartinių domenų šaltinis</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Įjungti sutikimą su slapukais</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Viešų formų apsaugos nuo robotų delsa</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Fono spalva</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Pagrindinė spalva</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Pagrindinė spalva (tamsusis režimas)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Antrinė spalva</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Antrinė spalva (tamsusis režimas)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Teksto spalva</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Akcentų šriftas</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Teksto šriftas</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Antraščių šriftas</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Šviesusis / tamsusis režimas</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – prieigos taškas</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – atpažinimo ženklas</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – LLM API raktas</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – pagrindinis URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – rodomas vardas</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM modelis</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – LLM teikėjas</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – klausimų saugojimo laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – LLM API raktas</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – pagrindinis URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM modelis</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – LLM teikėjas</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Domeno patvirtinimai</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Lankytojų pranešimai apie problemas</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Įjungti atsiliepimus</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>„Google Maps“ API raktas</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Žemėlapių teikėjas</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>PDF variklis</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Komandos „WeasyPrint“ kelias</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Kokią dalį reikia išklausyti, kad perklausa būtų įskaityta</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Programėlės aprašymas</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Įdiegiama žiniatinklio programėlė</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Programėlės orientacija</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Bendrinimo paskirties vieta</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Trumpasis programėlės pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Įvertinimų piktograma</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Įvertinimų skalė</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Blokų vitrina – demonstracijos URL</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vandenženklis – atstumas nuo krašto (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vandenženklis – kampas</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vandenženklis – plotis (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>Slapukų politikos URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

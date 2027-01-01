@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sl" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Predloga e-sporočila s tem imenom v tem jeziku že obstaja</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Za to vrsto bloka je potrebna slika.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formula „%output%“: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Oblika zapisa za to vlogo ni podprta – uporabite sliko v obliki %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Datotek s pripono „.%extension%“ tukaj ni mogoče naložiti.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Te datoteke SVG ni mogoče prebrati: znova jo izvozite iz programa za risanje.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Ta naslov ni sprejet: uporabite povezavo http ali https, mailto, tel ali pot na spletnem mestu.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Končni datum prikaza mora biti po začetnem datumu.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Ni bilo mogoče preveriti, ali je oddajo poslal človek, poskusite znova</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>To polje morate potrditi.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Domena tega e-poštnega naslova očitno ne sprejema pošte</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Pas s prednostmi lahko vsebuje največ {{ limit }} argumentov.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Dve možnosti ne moreta imeti enake vrednosti (%values%): formule ne bi vedele, katero naj preberejo. Napišite na primer „1.0“ namesto „1“.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Uvodna pasica lahko vsebuje največ {{ limit }} slik.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Tega naslova ni mogoče najti. Preverite ga ali pa to točko postavite s koordinatami GPS.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Vnesite naslov ali pa to točko postavite s koordinatami GPS.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Vnesite zemljepisno širino in zemljepisno dolžino.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Geslo mora imeti vsaj 8 znakov ter vsebovati malo črko, veliko črko, številko in poseben znak</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Geslo ne sme presegati dolžine {{ limit }} znakov</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Gesli se ne ujemata</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

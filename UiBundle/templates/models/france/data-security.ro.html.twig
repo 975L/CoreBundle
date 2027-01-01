@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Ce putem promite</h2>
+		<div>
+			Niciun site de internet nu este infailibil, iar <strong>{{ legal_var('site-name') }}</strong> nu pretinde că ar fi. Această pagină descrie măsurile aplicate pentru a vă proteja datele și a reduce consecințele unui incident.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Conexiunea la site</h2>
+		<div>
+			Schimburile dintre browserul dumneavoastră și site sunt criptate (https): ceea ce introduceți aici nu circulă în clar prin rețea.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Conținut autorizat</h3>
+		<div>
+			Site-ul indică browserului dumneavoastră sursele din care poate încărca conținut (Content Security Policy), ceea ce limitează efectele unui cod rău intenționat care ar fi introdus în site.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Parole</h2>
+		<div>
+			Parola dumneavoastră nu este niciodată înregistrată în clar: se păstrează doar amprenta ei criptografică, iar noi nu o putem citi. O parolă nouă trebuie să combine litere mici, litere mari, cifre și semne și este refuzată dacă apare într-o scurgere de date cunoscută.
+		</div>
+		<div>
+			Alegeți o parolă pe care nu o folosiți nicăieri altundeva. Nu v-o vom cere niciodată, nici prin e-mail, nici prin telefon.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Copii de rezervă</h2>
+		<div>
+			Site-ul este salvat regulat, pentru a putea fi restabilit după un incident. Aceste copii de rezervă nu sunt accesibile publicului.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Copie separată</h3>
+		<div>
+			O copie este păstrată în afara serverului care găzduiește site-ul.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Actualizări</h2>
+		<div>
+			Înainte de fiecare punere online, componentele software ale site-ului sunt comparate cu lista publică a vulnerabilităților cunoscute. O vulnerabilitate semnalată este tratată înainte de punerea online.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Verificare independentă</h2>
+		<div>
+			Configurația de securitate a site-ului este evaluată de Observatory de la Mozilla, un serviciu gratuit și independent. La ultima verificare, din {{ legal_var('observatory-date') }}, site-ul a obținut nota <strong>{{ legal_var('observatory-grade') }}</strong>, pe o scară de la F la A+.
+		</div>
+		<div>
+			Raportul este public: {{ legal_var('observatory-report') }}. Această notă se referă la setările vizibile din exterior, nu la securitatea site-ului în ansamblu.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Semnalarea unei vulnerabilități</h2>
+		<div>
+			Dacă credeți că ați găsit o vulnerabilitate de securitate, scrieți-ne la <strong>{{ legal_var('site-security-email') }}</strong>, descriind ce ați constatat și adresa paginii în cauză. Vă rugăm să nu o faceți publică înainte de a o putea corecta și să nu consultați datele altor persoane.
+		</div>
+	</section>
+</div>

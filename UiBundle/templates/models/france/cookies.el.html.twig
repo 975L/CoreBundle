@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Ο ιστότοπος αυτός χρησιμοποιεί διάφορα cookies και παρόμοιες τεχνολογίες, που χωρίζονται σε κατηγορίες. Κάθε κατηγορία αντιμετωπίζεται διαφορετικά ως προς τον Γενικό Κανονισμό για την Προστασία Δεδομένων (ΓΚΠΔ):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Cookie συνεδρίας</h2>
+		<div class="text text-justify">
+			Ένα τεχνικό cookie, απολύτως αναγκαίο για τη λειτουργία του ιστότοπου (πλοήγηση, διατήρηση της σύνδεσης), αποθηκεύεται αυτόματα. Σύμφωνα με τη νομοθεσία, το cookie αυτό δεν απαιτεί τη συγκατάθεσή σας.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.el.html.twig', '@c975LUi/models/france/providers/analytics.el.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Ενσωματωμένο περιεχόμενο τρίτων</h2>
+		<div class="text text-justify">
+			Ορισμένες σελίδες ενδέχεται να ενσωματώνουν περιεχόμενο που φιλοξενείται σε ιστότοπο τρίτου (για παράδειγμα, βίντεο YouTube). Το περιεχόμενο αυτό αποθηκεύει τα δικά του cookies και απαιτεί τη ρητή συγκατάθεσή σας, την οποία δίνετε μέσω του μπάνερ στο κάτω μέρος της σελίδας. Όσο δεν έχετε συμφωνήσει, το περιεχόμενο αυτό δεν φορτώνεται.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Μπορείτε ανά πάσα στιγμή να αλλάξετε την επιλογή σας για το περιεχόμενο τρίτων ή να απενεργοποιήσετε όλα τα cookies από τις ρυθμίσεις του προγράμματος περιήγησής σας. Για περισσότερες πληροφορίες, ή αν έχετε κάποια αμφιβολία ή χρειάζεστε μια διευκρίνιση, μη διστάσετε να επικοινωνήσετε μαζί μας.
+	</div>
+	<div data-legal-id="learn-more">
+		Για περισσότερα, τι ορίζει ο νόμος στη Γαλλία: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

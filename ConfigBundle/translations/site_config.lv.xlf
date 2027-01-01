@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lv" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Android lietotnes parakstīšanas sertifikātu SHA-256 nospiedumi, pa vienam rindā: Play Console nospiedums (Iestatīšana, Lietotņu parakstīšana) un jūsu pašu izmēģinājuma versiju nospiedums. Nepareizi uzrakstīts nospiedums tiek ignorēts.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Vietnes lietotnes pakotnes nosaukums Google Play veikalā (piemēram, “com.exemple.app”). Kopā ar sertifikātu nospiedumiem tas ļauj lietotnei pašai atvērt Google logu un izmantot vietnei reģistrētos pirkstu nospiedumus.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Vietnes mobilās lietotnes URL shēma (piemēram, “mysite”), uz kuru tiek nosūtīts dalībnieka pierakstīšanās kods. Vairākas shēmas atdaliet ar komatiem. Ja vietnei nav lietotnes, atstājiet tukšu: lietotnes pierakstīšanās tad tiek noraidīta.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Vietnes lietotnes identifikators App Store veikalā (“Bundle ID”, piemēram, “com.exemple.app”). Kopā ar Apple komandas identifikatoru tas ļauj lietotnei pašai atvērt Apple logu un izmantot vietnei reģistrētos pirkstu nospiedumus un sejas.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Vietnes adreses, ko iPhone atver lietotnē, ja tā ir instalēta, pa vienai rindā; “*” aizstāj mainīgo daļu (piemēram, “/catalogue/*”). Ja lauks ir tukšs, lietotnē neatveras neviena saite. Android lietotne savas adreses deklarē pati.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Dalībnieks savā kontā izveido savu bērnu, kas jaunāki par 15 gadiem, profilus (vecāku piekrišana, Francijas Datu aizsardzības likuma 45. pants): segvārdu un paroli, ar ko bērns patstāvīgi pierakstās bērnu pierakstīšanās lapā.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Ko kājenē rāda norāde “Mitina”: none, logo, name vai logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Ko kājenē rāda norāde “Izstrādāja”: none, logo, name vai logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>E-pasta adrese, no kuras sūta e-pastus, piem., contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Vārds, ar kādu vietne sūta paziņojumus.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-pasta adrese atbildēm (neobligāta; ja tās nav, izmanto sūtītāja adresi)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Ar atbilžu e-pasta adresi saistītais vārds</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-pasta adrese, uz kuru saņem paziņojumus (saziņa, pasūtījumi...), piem., contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Vārds, ar kādu saņem vietnes paziņojumus.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Administrators, kas ar paroli pierakstās no nepazīstama pārlūka, e-pastā saņem 6 ciparu kodu, kurš jāievada pirms piekļuves vietnei. Pēc tam pārlūks tiek atpazīts 30 dienas vai līdz nākamajai paroles maiņai. Ja e-pastu nevar nosūtīt, pierakstīšanās notiek bez koda.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Šai vietnei izveidotās “Sign in with Apple” atslēgas identifikators (“Key ID”), 10 rakstzīmes.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Viss šīs atslēgas .p8 faila saturs; Apple ļauj to lejupielādēt tikai vienreiz. Nekad to neizpaudiet: ar to vien pietiek, lai Apple sistēmā uzdotos par šo vietni.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Pakalpojumu identifikators (“Services ID”), kas šai vietnei izveidots Apple Developer kontā: kopā ar trim nākamajiem iestatījumiem tas pierakstīšanās lapā ieslēdz pogu “Turpināt ar Apple”, ko Apple pieprasa iPhone lietotnei, kura piedāvā Google. Skatiet procedūru “Pievienot pierakstīšanos ar Apple”. Atstājiet tukšu, lai nepiedāvātu pierakstīšanos ar Apple.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Apple Developer konta komandas identifikators (“Team ID”), 10 rakstzīmes; tas redzams konta lapā “Membership details”.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Google Cloud konsolē izveidota “iOS” tipa OAuth klienta identifikators tajā pašā projektā, kurā ir vietnes klients. Ja iPhone lietotnes nav, atstājiet tukšu: pierakstīšanās ar Google tad notiek pārlūkā.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Šīs vietnes Google projekta klienta identifikators (“OAuth klienta ID”), kas pierakstīšanās lapā ieslēdz pogu “Turpināt ar Google”. Skatiet procedūru “Pievienot pierakstīšanos ar Google”. Atstājiet tukšu, lai nepiedāvātu pierakstīšanos ar Google.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Iepriekš norādītajam identifikatoram atbilstošais klienta noslēpums. Nekad to neizpaudiet: ar to vien pietiek, lai Google sistēmā uzdotos par šo vietni.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Piedāvā dalībniekiem papildus citiem veidiem pierakstīties ar pirksta nospiedumu, seju vai savas ierīces kodu. Viss paliek ierīcē: vietne nesaņem ne pirksta nospiedumu, ne seju.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Norādes formulējums kājenē: made (“Izstrādāja”) vai powered (“Darbojas ar”) – vietnei, kas izmanto sistēmu, bet nav ar to izstrādāta</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Atver /api/mcp: MI aģents (Claude Code, Claude Desktop…) tur darbojas ar sava aģenta marķiera konta tiesībām, tikai tik, cik šis marķieris atļauj. Ja nav atzīmēts, adrese atbild ar 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Valsts, no kuras vietne tiek administrēta, kā tā parādās failā humans.txt, piem., Francija</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Faila humans.txt bloks “THANKS”, viens pateicības ieraksts rindā (ietvari, autori, līdzstrādnieki).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Katru reizi, kad tiek veidotas vietnes kartes, paziņo IndexNow (Bing, Yandex, Seznam, Naver) par jaunām, mainītām vai dzēstām lapām, lai tās tiktu pārmeklētas dažu minūšu laikā, nevis tikai nākamajā vietnes kartes apskates reizē. Pēc noklusējuma ieslēgts, tikai produkcijas vidē un nekad vietnē, kas izslēgta no meklētājprogrammām. Google neizmanto IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Vietnes kopsavilkums vienā teikumā, ko izmanto kā citētu ievadu failā llms.txt. Ja tas ir tukšs un neviena pakotne nedeklarē URL ar virsrakstiem, fails llms.txt netiek rakstīts.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Roboti, kas tiek bloķēti, ja iepriekšējais iestatījums ir ieslēgts, JSON masīva veidā. Atbilžu meklētāji, kas citē izlasītās lapas (Claude-User, OAI-SearchBot, PerplexityBot…), tajā apzināti nav iekļauti: to bloķēšana tikai samazina redzamību.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Kopienas saraksts, no kura katru nakti tiek papildināts jūsējais, nekad nepievienojot atbilžu meklētājus. Ievadiet “none”, lai sarakstu uzturētu ar roku: tad nekas netiek lejupielādēts. Ja lauks ir tukšs, nākamajā konfigurācijas ielādes reizē ierakstā atkal tiek ierakstīts noklusējuma avots.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Bloķē robotus, kas ievāc lapas, lai apmācītu modeļus. Pēc noklusējuma ieslēgts. Atbilžu meklētāji (Claude-User, OAI-SearchBot, PerplexityBot…) nekad netiek bloķēti: tie izlasa lapu, lai atbildētu uz jautājumu, to citējot, un tieši tie lasa failu llms.txt. Jebkurā gadījumā tas ir tikai lūgums, nekas neliek to ievērot.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Failā robots.txt aizliegtie ceļi JSON masīva veidā (piem., ["/*.pdf$"]). Ja lauks ir tukšs, drīkst pārmeklēt visu vietni.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Tiek ierakstīts bez izmaiņām robots.txt grupā “User-agent: *” – tam, ko neaptver iepriekšējie iestatījumi. Privāta vietne deklarē tikai savu noteikumu, tāpēc šīs rindas tajā netiek rakstītas.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Izslēdz šo vietni no meklētājprogrammām: robots.txt tad aizliedz jebkādu pārmeklēšanu, un fails llms.txt netiek rakstīts. Tas ir tikai lūgums: tam, kam nedrīkst piekļūt, jāatrodas aiz autentifikācijas, nevis aiz šī iestatījuma.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Cik dienu rinda paliek izmaiņu žurnālā. 0 saglabā visu.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Pārdevēja pasta adrese, ko izmanto pārdošanas noteikumu atteikuma veidlapā. Nav obligāta; atstājiet tukšu, ja vietne tiek uzturēta no dzīvesvietas.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Teikums, ko rāda lapās, kurās norādīts vecums (grāmata, produkts). Ja lauks ir tukšs, nekas netiek rādīts (HTML ir atļauts)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Autors, kas tiks norādīts metadatos</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Dublējamās MySQL datubāzes nosaukums</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL resursdators dublējumiem</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL parole dublējumiem</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL lietotājs dublējumiem</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Citas MySQL datubāzes, no kurām vietne ir atkarīga (piemēram, blakus instalēts statistikas rīks), atdalītas ar komatiem. Tās tiek dublētas ar tiem pašiem piekļuves datiem kā galvenā datubāze, katra savā arhīvā, tāpēc kontam jābūt piekļuvei katrai no tām. Ja lauks ir tukšs, tiek dublēta tikai galvenā datubāze</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-pasta adrese dublēšanas pārskatiem un kļūdām</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Ja ilgāk par šo laiku nav reģistrēts neviens dublējums, infopanelis brīdina. Tas ir vienīgais signāls, ko var dot dublēšana, kas vairs nedarbojas vispār</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Ja ilgāk par šo laiku neviena kopija nav nosūtīta ārpus servera, infopanelis brīdina. Dublējums, kas nekad nav atstājis iekārtu, neaizsargā ne no kā</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>rclone mērķis kopijai ārpus servera formā “remote:chemin” (piem., storagebox:example.com). Piekļuves dati paliek rclone konfigurācijā, nekad ne šeit. Ja lauks ir tukšs, nekas netiek sūtīts: šajā režīmā dublējumus paņem ārējs dators</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Cik dienu dublējumi tiek glabāti serverī. Kopijai ārpus servera tie jāglabā ilgāk, citādi tā katrā reizē no jauna lejupielādē to, ko tikko iztīrījusi. 0 saglabā visus arhīvus</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Patērētāju strīdu mediatora, kuram vietne ir piesaistīta, nosaukums, adrese un kontaktinformācija, kas norādīta pārdošanas noteikumos (obligāti, lai pārdotu patērētājiem)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Publiska saziņas e-pasta adrese, ko rāda juridiskajās lapās</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Publisks saziņas tālruņa numurs, ko rāda juridiskajās lapās</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Par publikāciju atbildīgās personas vārds un uzvārds (nepieciešams juridiskajai informācijai)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Pilsēta vai departaments, kurā dzīvo par publikāciju atbildīgā persona</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Pārziņa pilns vārds, nepieciešams privātuma politikai</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Vietnes publicēšanas datums (GGGG-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Ja nav atzīmēts, privātuma politika vairs neapraksta kontu, paroli un pierakstīšanās identifikatoru: vietnē, kurā to nav, šis teksts apraksta apstrādi, kas nepastāv. Atstājiet atzīmētu, tiklīdz pastāv konti, pat ja reģistrācija ir slēgta. Entītija User atrodas vietnes sagatavē, nevis pakotnē, tāpēc automātiski to iestatīt nav iespējams.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Cik dienu datubāzē tiek glabāta stāvokļa pārbaužu vēsture. Katras pārbaudes jaunākais rezultāts tiek saglabāts vienmēr, neatkarīgi no tā vecuma. 0 saglabā visu vēsturi</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Mitinātāja logotipa ceļš vai URL</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Mitinātāja nosaukums, ko rāda, ja norādē ir nosaukums</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Mitinātāja URL, piem., https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Vietnes mitināšanas pakalpojuma sniedzējs, norādīts juridiskajā informācijā (HTML ir atļauts)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Izstrādātāja vai aģentūras logotipa ceļš vai URL</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Izstrādātāja vai aģentūras nosaukums, ko rāda, ja norādē ir nosaukums</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Izstrādātāja vai aģentūras URL, piem., https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Ieslēdz (true) vai izslēdz (false) apkopes režīmu</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Jaucējkods, ar ko piekļūst vietnei apkopes režīmā (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-pasta adrese, uz kuru paziņo par svarīgām Messenger nosūtīšanas kļūmēm (neobligāti)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Cik dienu nenosūtītās Messenger ziņas tiek glabātas pirms iztīrīšanas. 0 saglabā visas</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Vietnes nosaukums, piem., Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Cik dienu bojāta saite paliek sarakstā pēc pēdējā pieprasījuma. 0 saglabā visu.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Vietnes īpašnieks, norādīts juridiskajā informācijā (HTML ir atļauts)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Vietnes veidotājs/izstrādātājs, norādīts juridiskajā informācijā (HTML ir atļauts)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Ar 429 noraida pieprasījumu lavīnas no vienas adreses (IPv6 tiek skaitīta pēc tās /64): 60 pieprasījumi 10 sekundēs. Aizsargā datubāzes savienojumu skaitu, ko izsmeļ masveida satura ievākšana. Uzraudzības konsoles pārbaudes netiek skaitītas.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Jauns konts paliek slēgts arī pēc adreses apstiprināšanas: jūs saņemat e-pastu ar personas vārdu un pogu, ar ko kontu apstiprināt, un pēc tam par to tiek paziņots konta īpašniekam. Lai redzētu vārdu, pievienojiet reģistrācijas veidlapai laukus “firstname” un “lastname”.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Konfigurācijai nepieciešamā loma, piem., ROLE_ADMIN (pēc noklusējuma)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Loma, kas atver tikai administrēšanas vidi un neko citu, piem., ROLE_CONTRIBUTOR (pēc noklusējuma): katrs ekrāns pats nosaka, vai tas pieņem satura autorus</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Redaktora darbībām nepieciešamā loma, piem., ROLE_EDITOR (pēc noklusējuma)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-pasta adrese, uz kuru ziņot par drošības ievainojamību; to norāda security.txt un lapa Datu drošība (ja lauks ir tukšs – saziņas e-pasts)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Kopīgā atslēga, kas konsolei jāuzrāda, lai nolasītu šīs vietnes statusa pārskatu, – vismaz 32 rakstzīmes, piem., “openssl rand -hex 32” (ja tā ir tukša vai īsāka, neviens nesaņem atbildi)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Laika josla, kurā rāda datumus gan vietnē, gan administrēšanas vidē. Datumi joprojām tiek glabāti pēc servera laika</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Vietnes URL, piem., https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Privātuma politikas URL, piem., https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Lietošanas noteikumu URL, piem., https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Nosūtīt vietnei e-pastu (uz adresi “E-pasts (saņēmējs)”) katru reizi, kad tiek izveidots lietotāja konts</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Konts, kurā neviens nav pierakstījies tik dienu, tiek anonimizēts, jo VDAR prasa personas datus neglabāt bez termiņa. CNIL iesaka apmēram 3 gadus (1095). 0 saglabā visus kontus</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Cik dienu pirms anonimizēšanas konta īpašnieks saņem pirmo e-pastu, vēl pirms pēdējā atgādinājuma. Ja norādīts 0 vai skaitlis, kas mazāks nekā pēdējam atgādinājumam, tiek nosūtīts tikai pēdējais</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Cik dienu pirms anonimizēšanas konta īpašnieks saņem e-pastu ar aicinājumu pierakstīties; ar to pietiek, lai kontu saglabātu</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Papildu izvēlamās lomas (līdztekus ROLE_USER), JSON masīvs, piem., ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Android lietotnes sertifikātu nospiedumi</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Android lietotnes pakotnes nosaukums</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Mobilo lietotņu URL shēmas</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>iPhone lietotnes identifikators</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>iPhone lietotnē atveramās adreses</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Bērnu profili</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Rādīt norādi “Mitina”</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Rādīt norādi “Izstrādāja”</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-pasts (sūtītājs)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>E-pasta vārds (sūtītājs)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-pasts (atbildēm)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>E-pasta vārds (atbildēm)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-pasts (saņēmējs)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>E-pasta vārds (saņēmējs)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>E-pasta kods administratoriem jaunā ierīcē</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (pierakstīšanās)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Apple privātā atslēga, .p8 fails (pierakstīšanās)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (pierakstīšanās)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (pierakstīšanās)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>iPhone lietotnes Google klienta identifikators</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google OAuth klienta identifikators (pierakstīšanās)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google OAuth klienta noslēpums (pierakstīšanās)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Pierakstīšanās ar pirksta nospiedumu vai seju</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Norādes “Izstrādāja” formulējums</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Atvērt vietni MI aģentiem (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – valsts</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – pateicības</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – paziņot par mainītām lapām</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – kopsavilkums</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – MI robotu saraksts</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – MI robotu avots</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – bloķēt MI robotus</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – aizliegtie ceļi</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – papildu rindas</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – vietne ārpus meklētājprogrammām</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Izmaiņu žurnāla glabāšanas termiņš (dienas)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Pasta adrese</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Vecuma brīdinājums</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Vietnes autors</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Dublējuma datubāze</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Dublējuma datubāzes resursdators</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Dublējuma datubāzes parole</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Dublējuma datubāzes lietotājs</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Papildu dublējamās datubāzes</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Dublējumu e-pasts</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Dublējuma maksimālais vecums (stundas)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Ārpus servera esošās kopijas maksimālais vecums (stundas)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Mērķis ārpus servera (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Dublējumu glabāšanas termiņš (dienas)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Patērētāju strīdu mediators</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Saziņas e-pasts</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Saziņas tālrunis</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Par publikāciju atbildīgā persona</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Par publikāciju atbildīgās personas dzīvesvieta</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Pārzinis</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Vietnes publicēšanas datums</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Vietnē ir lietotāju konti</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Stāvokļa pārbaužu glabāšanas termiņš (dienas)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Mitinātāja logotips</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Mitinātāja nosaukums</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Mitinātāja URL</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Vietnes mitinātājs</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Izstrādātāja logotips</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Izstrādātāja nosaukums</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Izstrādātāja URL</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Vietnes apkope</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Vietnes apkopes jaucējkods</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Messenger brīdinājumu e-pasts</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Messenger kļūmju glabāšanas termiņš (dienas)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Vietnes nosaukums</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Bojāto saišu glabāšanas termiņš (dienas)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Vietnes īpašnieks</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Vietnes veidotājs</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Pieprasījumu skaita ierobežošana</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Apstiprināmās reģistrācijas</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Vietnes administratora loma</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Vietnes satura autora loma</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Vietnes redaktora loma</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-pasts ziņošanai par ievainojamību</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Statusa pārskata atslēga</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Laika josla</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Vietnes URL</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Privātuma politikas URL</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Lietošanas noteikumu URL</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Paziņojums par konta izveidi</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Neaktivitātes dienas pirms anonimizēšanas</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Pirmais atgādinājums pirms anonimizēšanas (dienas)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Pēdējais atgādinājums pirms anonimizēšanas (dienas)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Pieejamās lietotāju lomas</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

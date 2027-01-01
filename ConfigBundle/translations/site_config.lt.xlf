@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lt" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Sertifikatų, kuriais pasirašoma „Android“ programėlė, SHA-256 kontroliniai kodai, po vieną eilutėje: iš „Play Console“ (sąranka, programėlių pasirašymas) ir jūsų pačių bandomųjų versijų. Neteisingai užrašyto kodo nepaisoma.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Svetainės programėlės paketo pavadinimas „Google Play“ parduotuvėje (pavyzdžiui, „com.exemple.app“). Kartu su sertifikato kontroliniais kodais jis leidžia programėlei pačiai atverti „Google“ langą ir naudoti svetainei įrašytus pirštų atspaudus.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Svetainės mobiliosios programėlės URL schema (pavyzdžiui, „mysite“), kuria grąžinamas nario prisijungimo kodas. Kelias atskirkite kableliais. Jei svetainė programėlės neturi, palikite tuščią: tada programėlėms prisijungti neleidžiama.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Svetainės programėlės identifikatorius „App Store“ parduotuvėje („Bundle ID“, pavyzdžiui, „com.exemple.app“). Kartu su „Apple“ komandos identifikatoriumi jis leidžia programėlei pačiai atverti „Apple“ langą ir naudoti svetainei įrašytus pirštų atspaudus ir veidus.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Svetainės adresai, kuriuos „iPhone“ atveria įdiegtoje programėlėje, po vieną eilutėje; „*“ žymi kintamą dalį (pavyzdžiui, „/catalogue/*“). Palikus tuščią, jokia nuoroda programėlėje neatsiveria. „Android“ programėlė savo adresus nurodo pati.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Narys savo paskyroje sukuria savo vaikų iki 15 metų profilius (tėvų sutikimas, Prancūzijos duomenų apsaugos įstatymo „Informatique et libertés“ 45 straipsnis): slapyvardį ir slaptažodį, su kuriais vaikas pats prisijungia vaikų prisijungimo puslapyje.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Ką poraštėje rodo įrašas „Prieglobos teikėjas“: none, logo, name arba logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Ką poraštėje rodo įrašas „Sukūrė“: none, logo, name arba logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>El. pašto adresas, iš kurio siunčiami laiškai, pvz., contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Vardas, kuriuo siunčiami svetainės pranešimai.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>El. pašto adresas atsakymams (neprivaloma; nenurodžius naudojamas siuntimo adresas)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Vardas, susietas su atsakymų el. pašto adresu</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>El. pašto adresas, kuriuo gaunami pranešimai (susisiekimo forma, užsakymai ir kt.), pvz., contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Vardas, kuriuo gaunami svetainės pranešimai.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Administratorius, prisijungiantis slaptažodžiu iš nepažįstamos naršyklės, el. paštu gauna 6 skaitmenų kodą, kurį turi įvesti prieš patekdamas į svetainę. Vėliau naršyklė atpažįstama 30 dienų arba iki kito slaptažodžio pakeitimo. Jei laiško išsiųsti nepavyksta, prisijungiama be kodo.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Šiai svetainei sukurto „Sign in with Apple“ rakto identifikatorius („Key ID“), 10 ženklų.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Visas šio rakto .p8 failo turinys; „Apple“ leidžia jį atsisiųsti tik vieną kartą. Niekada juo nesidalykite: vien jo pakanka apsimesti šia svetaine „Apple“ sistemoje.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Šiai svetainei „Apple Developer“ paskyroje sukurtas paslaugų identifikatorius („Services ID“): kartu su trimis tolesniais nustatymais jis prisijungimo puslapyje įjungia mygtuką „Tęsti su Apple“, kurio „Apple“ reikalauja iš „iPhone“ programėlės, siūlančios „Google“. Žr. procedūrą „Prijungti prisijungimą per Apple“. Jei prisijungimo per „Apple“ siūlyti nenorite, palikite tuščią.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>„Apple Developer“ paskyros komandos identifikatorius („Team ID“), 10 ženklų, rodomas jos puslapyje „Membership details“.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>„iOS“ tipo OAuth kliento, sukurto „Google Cloud“ konsolėje tame pačiame projekte kaip ir svetainės klientas, identifikatorius. Jei „iPhone“ programėlės nėra, palikite tuščią: tada prisijungiant per „Google“ naudojama naršyklė.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Šios svetainės „Google“ projekto kliento identifikatorius („OAuth client ID“), prisijungimo puslapyje įjungiantis mygtuką „Tęsti su Google“. Žr. procedūrą „Prijungti prisijungimą per Google“. Jei prisijungimo per „Google“ siūlyti nenorite, palikite tuščią.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Su pirmiau nurodytu identifikatoriumi susieta kliento paslaptis. Niekada ja nesidalykite: vien jos pakanka apsimesti šia svetaine „Google“ sistemoje.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Siūlo nariams, be kitų būdų, prisijungti ir piršto atspaudu, veidu arba savo įrenginio kodu. Viskas lieka įrenginyje: svetainė negauna nei piršto atspaudo, nei veido.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Įrašo poraštėje formuluotė: made („Sukūrė“) arba powered („Naudojama sistema“), kai svetainė naudoja sistemą, bet buvo sukurta ne jos kūrėjų</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Atveria /api/mcp: DI agentas („Claude Code“, „Claude Desktop“ ir kt.) ten veikia su savo agento atpažinimo ženklo paskyros teisėmis, neviršydamas to, ką leidžia šis ženklas. Nepažymėjus, adresas grąžina 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Šalis, iš kurios administruojama svetainė, tokia, kokia rodoma humans.txt, pvz., Prancūzija</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>humans.txt blokas „THANKS“, po vieną padėką eilutėje (karkasai, autoriai, prisidėję žmonės).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Kaskart kuriant svetainės žemėlapius, praneša „IndexNow“ („Bing“, „Yandex“, „Seznam“, „Naver“) apie naujus, pakeistus ar ištrintus puslapius, kad jie būtų iš naujo nuskaityti per kelias minutes, o ne kitą kartą tikrinant svetainės žemėlapį. Pagal numatytuosius nustatymus įjungta, tik veikiančioje svetainėje, niekada svetainėje, kurios nėra paieškos sistemose. „Google“ „IndexNow“ nenaudoja.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Svetainės santrauka vienu sakiniu, naudojama kaip cituojama llms.txt įžanga. Palikus tuščią ir jei joks modulis nenurodo URL su pavadinimais, llms.txt nekuriamas.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Robotai, blokuojami įjungus pirmiau esantį nustatymą, pateikti JSON masyvu. Atsakymų sistemų, kurios cituoja perskaitytus puslapius („Claude-User“, „OAI-SearchBot“, „PerplexityBot“ ir kt.), sąraše nėra sąmoningai: jas blokuojant tik prarandamas matomumas.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Bendruomenės sąrašas, iš kurio kasnakt papildomas jūsiškis; atsakymų sistemos į jį niekada neįtraukiamos. Įrašykite „none“, jei sąrašą norite tvarkyti patys: tada niekas neatsisiunčiama. Palikus tuščią, kitą kartą įkeliant konfigūraciją vėl įrašomas numatytasis šaltinis.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blokuoja robotus, renkančius puslapius modeliams mokyti. Pagal numatytuosius nustatymus įjungta. Atsakymų sistemos („Claude-User“, „OAI-SearchBot“, „PerplexityBot“ ir kt.) niekada neblokuojamos: jos perskaito puslapį, kad atsakytų į klausimą jį cituodamos, ir būtent jos skaito llms.txt. Bet kuriuo atveju tai tik prašymas, niekas neverčia jo laikytis.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>robots.txt draudžiami keliai, pateikti JSON masyvu (pvz., ["/*.pdf$"]). Palikus tuščią, galima naršyti visą svetainę.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Nepakeista įrašoma į robots.txt grupę „User-agent: *“ tam, ko neapima pirmiau esantys nustatymai. Privati svetainė nurodo tik savo pačios taisyklę, todėl šios eilutės į ją neįrašomos.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Pašalina šią svetainę iš paieškos sistemų: robots.txt tada draudžia bet kokį naršymą, o llms.txt nekuriamas. Tai tik prašymas – tai, kas neturi būti pasiekiama, turi būti apsaugota prisijungimu, o ne vien šiuo nustatymu.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Kiek dienų eilutė lieka pakeitimų žurnale. 0 – saugoma viskas.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Pardavėjo pašto adresas, naudojamas pardavimo sąlygų sutarties atsisakymo formoje. Neprivalomas; palikite tuščią, jei svetainė tvarkoma iš namų.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Sakinys, rodomas puslapiuose su nurodytu amžiumi (knygos, prekės). Palikus tuščią, nieko nerodoma (HTML leidžiamas)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Autorius, kuris bus nurodytas metaduomenyse</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>MySQL duomenų bazės, kurios atsarginė kopija daroma, pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL serveris atsarginėms kopijoms</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL slaptažodis atsarginėms kopijoms</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL naudotojas atsarginėms kopijoms</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Kitos MySQL duomenų bazės, nuo kurių priklauso svetainė (pavyzdžiui, šalia įdiegto statistikos įrankio), atskirtos kableliais. Jų kopijos daromos su tais pačiais prisijungimo duomenimis kaip ir pagrindinės bazės, po vieną archyvą kiekvienai bazei, todėl paskyra turi turėti prieigą prie kiekvienos iš jų. Palikus tuščią, daroma tik pagrindinės bazės kopija</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>El. pašto adresas atsarginių kopijų ataskaitoms ir klaidoms</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Jei per šį laiką neužfiksuojama nė viena atsarginė kopija, valdymo skydelis įspėja. Tai vienintelis ženklas, kad atsarginės kopijos visai nebedaromos</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Jei per šį laiką už serverio ribų neperkeliama nė viena kopija, valdymo skydelis įspėja. Atsarginė kopija, niekada nepalikusi serverio, nuo nieko neapsaugo</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Išorinės kopijos rclone paskirties vieta, užrašyta kaip „remote:kelias“ (pvz., storagebox:example.com). Prisijungimo duomenys lieka rclone konfigūracijoje, niekada čia. Palikus tuščią, niekas nesiunčiama: tokiu atveju atsargines kopijas pasiima išorinis kompiuteris</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Kelių dienų atsarginės kopijos saugomos serveryje. Išorinėje saugykloje jų turi būti laikoma daugiau, kitaip ji kaskart iš naujo atsisiųs tai, ką ką tik pašalino. 0 – saugomi visi archyvai</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Vartotojų ginčų tarpininko, prie kurio prisijungusi svetainė, pavadinimas, adresas ir kontaktiniai duomenys, nurodomi pardavimo sąlygose (privaloma, jei parduodama fiziniams asmenims)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Viešas kontaktinis el. pašto adresas, rodomas teisiniuose puslapiuose</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Viešas kontaktinis telefono numeris, rodomas teisiniuose puslapiuose</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Už leidybą atsakingo asmens vardas ir pavardė (būtina teisinei informacijai)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Miestas arba departamentas, kuriame gyvena už leidybą atsakingas asmuo</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Duomenų valdytojo vardas ir pavardė, būtini privatumo politikai</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Svetainės paskelbimo internete data (MMMM-mm-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Nepažymėjus, privatumo politikoje nebeaprašomi paskyra, slaptažodis ir prisijungimo vardas: svetainėje, kurioje paskyrų nėra, toks tekstas aprašytų neegzistuojantį duomenų tvarkymą. Palikite pažymėtą, jei yra bent viena paskyra, net kai registracija uždaryta. Kadangi User esybė yra svetainės karkase, o ne modulyje, automatiškai šio nustatymo parinkti neįmanoma.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Kelių dienų būklės patikrų istorija saugoma duomenų bazėje. Paskutinis kiekvienos patikros rezultatas saugomas visada, kad ir koks senas būtų. 0 – saugoma visa istorija</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Prieglobos teikėjo logotipo kelias arba URL</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Prieglobos teikėjo pavadinimas, rodomas, kai įraše pateikiamas pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Prieglobos teikėjo URL, pvz., https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Svetainės prieglobos teikėjas, rodomas teisinėje informacijoje (HTML leidžiamas)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Kūrėjo ar agentūros logotipo kelias arba URL</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Kūrėjo ar agentūros pavadinimas, rodomas, kai įraše pateikiamas pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Kūrėjo ar agentūros URL, pvz., https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Įjungia (true) arba išjungia (false) priežiūros režimą</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Maišos kodas, su kuriuo galima patekti į svetainę veikiant priežiūros režimui (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>El. pašto adresas, kuriuo pranešama apie svarbias „Messenger“ siuntimo klaidas (neprivaloma)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Kiek dienų nepavykę „Messenger“ pranešimai saugomi prieš juos pašalinant. 0 – saugomi visi</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Svetainės pavadinimas, pvz., Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Kiek dienų po paskutinės užklausos neveikianti nuoroda lieka sąraše. 0 – saugoma viskas.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Svetainės savininkas, rodomas teisinėje informacijoje (HTML leidžiamas)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Svetainės gamintojas arba kūrėjas, rodomas teisinėje informacijoje (HTML leidžiamas)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Atmeta su kodu 429 užklausų antplūdį iš vieno adreso (IPv6 skaičiuojamas pagal /64): 60 užklausų per 10 sekundžių. Apsaugo duomenų bazės ryšių skaičių, kurį išeikvoja masinis turinio rinkimas. Stebėjimo konsolės užklausos neskaičiuojamos.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Patvirtinus adresą nauja paskyra dar lieka uždaryta: gaunate el. laišką su vardu ir mygtuku paskyrai patvirtinti, tada apie tai pranešama jos savininkui. Kad matytumėte vardą ir pavardę, į registracijos formą įtraukite laukus „firstname“ ir „lastname“.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Konfigūracijai būtinas vaidmuo, pvz., ROLE_ADMIN (numatytasis)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Vaidmuo, atveriantis administravimo aplinką ir nieko daugiau, pvz., ROLE_CONTRIBUTOR (numatytasis): kiekvienas ekranas pats nusprendžia, ar įsileisti turinio autorius</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Redaktoriaus veiksmams būtinas vaidmuo, pvz., ROLE_EDITOR (numatytasis)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>El. pašto adresas, kuriuo pranešama apie saugumo spragą; nurodomas security.txt ir puslapyje „Duomenų sauga“ (jei tuščia – kontaktinis el. pašto adresas)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Bendras raktas, kurį konsolė turi pateikti, kad perskaitytų šios svetainės būsenos ataskaitą – ne trumpesnis nei 32 ženklai, pvz., „openssl rand -hex 32“ (jei tuščias arba trumpesnis, neatsakoma niekam)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Laiko juosta, pagal kurią rodomos datos svetainėje ir administravimo aplinkoje. Datos ir toliau įrašomos serverio laiku</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Svetainės URL, pvz., https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Privatumo politikos URL, pvz., https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Naudojimo sąlygų URL, pvz., https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Kaskart sukūrus naudotojo paskyrą, siųsti svetainei el. laišką (adresu „El. paštas (gavėjas)“)</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Paskyra, prie kurios neprisijungta tiek dienų, nuasmeninama, nes BDAR reikalauja nesaugoti asmens duomenų neribotą laiką. Prancūzijos duomenų apsaugos institucija CNIL rekomenduoja maždaug 3 metus (1095). 0 – saugomos visos paskyros</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Prieš kiek dienų iki nuasmeninimo savininkas gauna pirmą el. laišką, dar prieš paskutinį priminimą. Įrašius 0 arba mažesnį skaičių nei paskutinio priminimo, siunčiamas tik pastarasis</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Prieš kiek dienų iki nuasmeninimo savininkas gauna el. laišką su kvietimu prisijungti; to pakanka, kad paskyra būtų išsaugota</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Papildomi vaidmenys, kuriuos galima pasirinkti (be ROLE_USER), JSON masyvas, pvz., ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Android programėlės sertifikato kontroliniai kodai</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Android programėlės paketo pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Mobiliųjų programėlių URL schemos</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>„iPhone“ programėlės identifikatorius</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>„iPhone“ programėlėje atveriami adresai</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Vaikų profiliai</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Rodyti įrašą „Prieglobos teikėjas“</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Rodyti įrašą „Sukūrė“</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>El. paštas (siuntėjas)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>El. pašto vardas (siuntėjas)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>El. paštas (atsakymams)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>El. pašto vardas (atsakymams)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>El. paštas (gavėjas)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>El. pašto vardas (gavėjas)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>El. paštu siunčiamas kodas administratoriams naujame įrenginyje</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple Key ID (prisijungimas)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Privatusis „Apple“ raktas, .p8 failas (prisijungimas)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple Services ID (prisijungimas)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple Team ID (prisijungimas)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>„iPhone“ programėlės „Google“ kliento identifikatorius</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>„Google“ OAuth kliento identifikatorius (prisijungimas)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>„Google“ OAuth kliento paslaptis (prisijungimas)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Prisijungimas piršto atspaudu arba veidu</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Įrašo „Sukūrė“ formuluotė</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Atverti svetainę DI agentams (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – šalis</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – padėkos</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – pranešti apie pakeistus puslapius</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – santrauka</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – DI robotų sąrašas</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – DI robotų sąrašo šaltinis</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – blokuoti DI robotus</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – draudžiami keliai</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – papildomos eilutės</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – svetainės nėra paieškos sistemose</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Pakeitimų žurnalo saugojimo laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Pašto adresas</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Įspėjimas dėl amžiaus</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Svetainės autorius</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Atsarginių kopijų duomenų bazė</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Atsarginių kopijų duomenų bazės serveris</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Atsarginių kopijų duomenų bazės slaptažodis</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Atsarginių kopijų duomenų bazės naudotojas</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Papildomos duomenų bazės, kurių kopijos daromos</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Atsarginių kopijų el. paštas</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Didžiausias atsarginės kopijos amžius (valandomis)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Didžiausias išorinės kopijos amžius (valandomis)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Išorinės kopijos paskirties vieta (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Atsarginių kopijų saugojimo laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Vartotojų ginčų tarpininkas</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Kontaktinis el. paštas</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Kontaktinis telefonas</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Už leidybą atsakingas asmuo</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Už leidybą atsakingo asmens gyvenamoji vieta</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Duomenų valdytojas</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Svetainės paskelbimo internete data</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Svetainėje yra naudotojų paskyrų</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Būklės patikros duomenų saugojimo laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Prieglobos teikėjo logotipas</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Prieglobos teikėjo pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Prieglobos teikėjo URL</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Svetainės prieglobos teikėjas</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Kūrėjo logotipas</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Kūrėjo pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Kūrėjo URL</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Svetainės priežiūra</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Svetainės priežiūros režimo maišos kodas</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>„Messenger“ įspėjimų el. paštas</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>„Messenger“ klaidų saugojimo laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Svetainės pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Neveikiančių nuorodų saugojimo laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Svetainės savininkas</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Svetainės gamintojas</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Užklausų dažnio ribojimas</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registracijų tvirtinimas</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Svetainės administratoriaus vaidmuo</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Svetainės turinio autoriaus vaidmuo</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Svetainės redaktoriaus vaidmuo</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>El. paštas pranešti apie saugumo spragą</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Būsenos ataskaitos raktas</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Laiko juosta</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Svetainės URL</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Privatumo politikos URL</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Naudojimo sąlygų URL</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Pranešimas apie sukurtą paskyrą</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Neaktyvumo dienos iki nuasmeninimo</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Pirmas priminimas prieš nuasmeninimą (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Paskutinis priminimas prieš nuasmeninimą (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Galimi naudotojų vaidmenys</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

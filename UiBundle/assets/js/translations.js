@@ -103,5 +103,101 @@ export default {
         "block.picker.search": "Szukaj bloku…",
         "block.picker.close": "Zamknij",
         "block.picker.empty": "Żaden blok nie odpowiada temu wyszukiwaniu."
+    },
+    "el": {
+        "form.password.error": "Ο κωδικός πρόσβασης πρέπει να έχει τουλάχιστον 8 χαρακτήρες, μεταξύ των οποίων ένα κεφαλαίο γράμμα, ένα πεζό γράμμα, ένα ψηφίο και έναν ειδικό χαρακτήρα.",
+        "form.password.confirmation.error": "Οι κωδικοί πρόσβασης δεν ταιριάζουν.",
+        "form.password.show": "Εμφάνιση κωδικού πρόσβασης",
+        "block.picker.search": "Αναζήτηση μπλοκ…",
+        "block.picker.close": "Κλείσιμο",
+        "block.picker.empty": "Κανένα μπλοκ δεν αντιστοιχεί σε αυτή την αναζήτηση."
+    },
+    "cs": {
+        "form.password.error": "Heslo musí mít alespoň 8 znaků, z toho jedno velké písmeno, jedno malé písmeno, jednu číslici a jeden speciální znak.",
+        "form.password.confirmation.error": "Hesla se neshodují.",
+        "form.password.show": "Zobrazit heslo",
+        "block.picker.search": "Vyhledat blok…",
+        "block.picker.close": "Zavřít",
+        "block.picker.empty": "Tomuto hledání neodpovídá žádný blok."
+    },
+    "hu": {
+        "form.password.error": "A jelszónak legalább 8 karakterből kell állnia, és tartalmaznia kell nagybetűt, kisbetűt, számjegyet és különleges karaktert.",
+        "form.password.confirmation.error": "A két jelszó nem egyezik.",
+        "form.password.show": "Jelszó megjelenítése",
+        "block.picker.search": "Blokk keresése…",
+        "block.picker.close": "Bezárás",
+        "block.picker.empty": "Egyetlen blokk sem felel meg ennek a keresésnek."
+    },
+    "ro": {
+        "form.password.error": "Parola trebuie să aibă cel puțin 8 caractere, dintre care o literă mare, o literă mică, o cifră și un caracter special.",
+        "form.password.confirmation.error": "Parolele nu corespund.",
+        "form.password.show": "Afișează parola",
+        "block.picker.search": "Caută un bloc…",
+        "block.picker.close": "Închide",
+        "block.picker.empty": "Niciun bloc nu corespunde acestei căutări."
+    },
+    "sk": {
+        "form.password.error": "Heslo musí mať aspoň 8 znakov vrátane veľkého písmena, malého písmena, číslice a špeciálneho znaku.",
+        "form.password.confirmation.error": "Heslá sa nezhodujú.",
+        "form.password.show": "Zobraziť heslo",
+        "block.picker.search": "Hľadať blok…",
+        "block.picker.close": "Zavrieť",
+        "block.picker.empty": "Tomuto hľadaniu nezodpovedá žiadny blok."
+    },
+    "bg": {
+        "form.password.error": "Паролата трябва да съдържа поне 8 знака, включително една главна буква, една малка буква, една цифра и един специален знак.",
+        "form.password.confirmation.error": "Паролите не съвпадат.",
+        "form.password.show": "Показване на паролата",
+        "block.picker.search": "Търсене на блок…",
+        "block.picker.close": "Затваряне",
+        "block.picker.empty": "Нито един блок не отговаря на това търсене."
+    },
+    "hr": {
+        "form.password.error": "Lozinka mora imati najmanje 8 znakova, od toga jedno veliko slovo, jedno malo slovo, jednu brojku i jedan poseban znak.",
+        "form.password.confirmation.error": "Lozinke se ne podudaraju.",
+        "form.password.show": "Prikaži lozinku",
+        "block.picker.search": "Traži blok…",
+        "block.picker.close": "Zatvori",
+        "block.picker.empty": "Nijedan blok ne odgovara ovom pretraživanju."
+    },
+    "sl": {
+        "form.password.error": "Geslo mora imeti vsaj 8 znakov, od tega eno veliko črko, eno malo črko, eno številko in en poseben znak.",
+        "form.password.confirmation.error": "Gesli se ne ujemata.",
+        "form.password.show": "Pokaži geslo",
+        "block.picker.search": "Poišči blok …",
+        "block.picker.close": "Zapri",
+        "block.picker.empty": "Temu iskanju ne ustreza noben blok."
+    },
+    "et": {
+        "form.password.error": "Paroolis peab olema vähemalt 8 märki, sealhulgas üks suurtäht, üks väiketäht, üks number ja üks erimärk.",
+        "form.password.confirmation.error": "Paroolid ei kattu.",
+        "form.password.show": "Näita parooli",
+        "block.picker.search": "Otsi plokki…",
+        "block.picker.close": "Sule",
+        "block.picker.empty": "Ükski plokk ei vasta sellele otsingule."
+    },
+    "lv": {
+        "form.password.error": "Parolē jābūt vismaz 8 rakstzīmēm, tostarp vienam lielajam burtam, vienam mazajam burtam, vienam ciparam un vienai speciālajai rakstzīmei.",
+        "form.password.confirmation.error": "Paroles nesakrīt.",
+        "form.password.show": "Rādīt paroli",
+        "block.picker.search": "Meklēt bloku…",
+        "block.picker.close": "Aizvērt",
+        "block.picker.empty": "Neviens bloks neatbilst šim meklējumam."
+    },
+    "lt": {
+        "form.password.error": "Slaptažodį turi sudaryti bent 8 simboliai, tarp jų didžioji raidė, mažoji raidė, skaitmuo ir specialusis simbolis.",
+        "form.password.confirmation.error": "Slaptažodžiai nesutampa.",
+        "form.password.show": "Rodyti slaptažodį",
+        "block.picker.search": "Ieškoti bloko…",
+        "block.picker.close": "Uždaryti",
+        "block.picker.empty": "Šios paieškos neatitinka nė vienas blokas."
+    },
+    "is": {
+        "form.password.error": "Lykilorðið þarf að vera minnst 8 stafir, þar af hástafur, lágstafur, tölustafur og sértákn.",
+        "form.password.confirmation.error": "Lykilorðin eru ekki eins.",
+        "form.password.show": "Sýna lykilorðið",
+        "block.picker.search": "Leita að blokk…",
+        "block.picker.close": "Loka",
+        "block.picker.empty": "Engin blokk passar við þessa leit."
     }
 };

@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 // A template asking for a key the bundle doesn't ship renders that key's raw name to the visitor - which is what pointing a component at the consuming app's "site" domain did for years
 class TemplateDomainCatalogueTest extends TestCase
 {
-    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'];
+    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'];
 
     // The two the bundle ships. Anything else - "site" above all - belongs to the app, which owes this bundle nothing
     private const array OWN_DOMAINS = ['ui', 'validators'];

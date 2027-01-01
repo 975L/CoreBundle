@@ -44,7 +44,7 @@
             </trans-unit>
             <trans-unit id="hsRY63H">
                 <source>text.account_delete_email_mismatch</source>
-                <target>This is not the email address of your account</target>
+                <target>This is not the email address of my account</target>
             </trans-unit>
             <trans-unit id="N8U3bhv">
                 <source>text.current_password_wrong</source>

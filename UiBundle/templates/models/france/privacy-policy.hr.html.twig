@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Pravila o privatnosti sastavni su dio Uvjeta korištenja web-mjesta
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Osobni podaci</h2>
+		<div>
+			Web-mjesto
+			<strong>{{ legal_var('site-name') }}</strong>
+			u načelu možete pregledavati a da nam ne kažete tko ste. Dok pregledavate web-mjesto
+			<strong>{{ legal_var('site-name') }}</strong>, vaš preglednik automatski prenosi različite podatke koji omogućuju tehničko praćenje pregledavanja. Neke se informacije analiziraju isključivo u statističke svrhe, a zatim brišu.
+		</div>
+		<div>
+			Radi zaštite vaše privatnosti i osobnih podataka koje nam povjeravate dobrovoljno i na vlastitu inicijativu (na primjer pri izradi korisničkog računa), obvezujemo se da te informacije bez vašeg pristanka NEĆEMO otkrivati drugim društvima i/ili organizacijama kako bi ih one upotrebljavale.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>Adrese e-pošte</h2>
+		<div>
+			Adrese e-pošte koje nam povjerite ne prosljeđujemo. Služe isključivo za komunikaciju s vama{% if config('site-has-accounts') %} i kao identifikator za prijavu na web-mjesto{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Pretraživanje web-mjesta</h2>
+		<div>
+			Pitanja postavljena u tražilici web-mjesta šalju se, zajedno s ulomcima javnih stranica web-mjesta, pružatelju usluge umjetne inteligencije koji sastavlja odgovor. Čuvaju se bez ičega što bi vas moglo identificirati (bez IP adrese, korisničkog računa i kolačića), kako se isti odgovor ne bi plaćao dvaput i kako bismo znali što web-mjesto još ne obuhvaća. Pitanje koje više nitko ne postavlja briše se nakon {{ legal_var('ui-ai-assistant-site-retention-days') }} dana. U tražilicu ne unosite osobne podatke.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Korisnički račun</h2>
+		<div>
+			Vaš korisnički račun na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>
+			sadržavat će najmanje valjanu adresu e-pošte i osobnu lozinku. Informacije na vašem korisničkom računu zaštićene su Općom uredbom o zaštiti podataka (GDPR) i francuskim zakonom „Informatique et Libertés”.<br>
+			Spremljene informacije namijenjene su isključivo web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>
+			i ne priopćuju se nijednoj trećoj strani, osim pružateljima usluga koji su možda navedeni u odjeljku „Usluge trećih strana”.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Pravila o lozinkama</h2>
+		<div>
+			Vaša se lozinka pretvara u sažetak
+			<strong>(jednosmjerni otisak iz kojeg se lozinka ne može ponovno dobiti)</strong>
+			kako bi bila zaštićena. Ipak, preporučujemo da istu lozinku ne upotrebljavate na više različitih web-mjesta. Vaša lozinka omogućuje pristup vašem korisničkom računu na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>, stoga je pažljivo čuvajte. Nijedna osoba povezana s našim službama ili s trećom stranom ni u kojem slučaju ne može opravdano tražiti vašu lozinku.<br>
+			Ako zaboravite lozinku svojeg korisničkog računa, možete se poslužiti funkcijom „Zaboravljena lozinka”: u tom ćete postupku navesti svoju adresu e-pošte i moći ćete unijeti novu lozinku kako biste ponovno pristupili svojem korisničkom računu na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Prijava otiskom prsta ili licem</h2>
+		<div>
+			Ako na nekom uređaju uključite otisak prsta ili lice, čuvamo javni ključ koji je taj uređaj izradio, naziv uređaja, datum uključivanja i datum posljednje uporabe. Vaš otisak prsta i vaše lice nikada ne napuštaju uređaj i ne dolaze do nas. Uređaj se uklanja na vašem korisničkom računu, a promjenom lozinke uklanjaju se svi uređaji.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' ili ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.hr.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.hr.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.hr.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.hr.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Usluge trećih strana</h2>
+		<div>
+			Neke funkcije web-mjesta <strong>{{ legal_var('site-name') }}</strong> oslanjaju se na pružatelje usluga, koji tada primaju samo podatke potrebne za svoju uslugu. Neki ih od njih mogu obrađivati izvan Europske unije, u okviru zaštitnih mjera predviđenih GDPR-om (odluka o primjerenosti ili standardne ugovorne klauzule).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.hr.html.twig', '@c975LUi/models/france/providers/captcha.hr.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Prijava putem usluge {{ oauthNames }}</h3>
+		<div>
+			Ako se odlučite prijaviti putem usluge {{ oauthNames }}, odabrana nam usluga prenosi vašu adresu e-pošte, koju je provjerila; ništa drugo ne čuvamo. Ta usluga tada zna da upotrebljavate web-mjesto <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Vaša prava</h2>
+		<div>
+			U skladu s važećim propisima korisnici web-mjesta
+			<strong>{{ legal_var('site-name') }}</strong>
+			imaju sljedeća prava:
+		</div>
+		<ul class="text text-justify">
+			<li>pravo na pristup svojim podacima te na njihov ispravak, ažuriranje, dopunu ili brisanje;</li>
+			<li>pravo na povlačenje privole u svakom trenutku;</li>
+			<li>pravo na ograničenje obrade svojih podataka;</li>
+			<li>pravo na prigovor na obradu svojih osobnih podataka;</li>
+			<li>pravo na podnošenje pritužbe nadzornom tijelu;</li>
+			<li>pravo na prenosivost dostavljenih podataka.</li>
+		</ul>
+		<div>
+			Ako želite znati kako
+			<strong>{{ legal_var('site-name') }}</strong>
+			upotrebljava vaše osobne podatke, zatražiti njihov ispravak ili uložiti prigovor na obradu, možete nam se obratiti putem obrasca za kontakt ili na načine navedene na stranici „Pravne informacije”.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Pravila</h2>
+		<div>
+			Ova pravila o privatnosti opisuju način na koji postupamo s vašim osobnim podacima. Osobne podatke prikupljamo, upotrebljavamo i dijelimo kako bismo omogućili da web-mjesto
+			<strong>{{ legal_var('site-name') }}</strong>
+			pravilno radi i kako bismo ga zaštitili. Drugim riječima, mi smo „voditelj obrade” vaših osobnih podataka. Ova se pravila primjenjuju od dana objavljivanja.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Izmjena pravila</h3>
+		<div>
+			Zadržavamo mogućnost da ova pravila u svakom trenutku izmijenimo, u cijelosti ili djelomično. Pozivamo vas da ih redovito čitate kako biste se upoznali s unesenim izmjenama. Primjenjuju se od trenutka objavljivanja.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Prikupljanje podataka</h3>
+		<div>
+			Informacije objavljene na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>
+			dostupne su javnosti. Naši se poslužitelji nalaze u Europskoj uniji ili u zemlji čiju razinu zaštite podataka priznaje Europska komisija, poput Švicarske, gdje se vaši osobni podaci pohranjuju i obrađuju; njihov dio mogu primiti samo pružatelji usluga koji su možda navedeni u odjeljku „Usluge trećih strana”, pod ondje opisanim uvjetima.
+		</div>
+		<div>
+			Prikupljamo i pohranjujemo sljedeće osobne podatke:
+		</div>
+		<ul class="text text-justify">
+			<li>adresu e-pošte</li>
+			<li>podatke o povezivanju, statistiku o pregledavanju stranica te o prometu prema web-mjestu i s web-mjesta
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>druge informacije, osobito IP adresu korisnika i standardne informacije iz zapisnika poslužitelja</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Uporaba podataka</h3>
+		<div>
+			Osobne podatke korisnika upotrebljavamo kako bismo:
+		</div>
+		<ul class="text text-justify">
+			<li>pružali svoje usluge</li>
+			<li>rješavali sporove i utvrđivali probleme</li>
+			<li>poticali sigurne transakcije i primjenjivali svoja pravila</li>
+			<li>učili iz iskustva svojih korisnika, mjerili zanimanje za svoje usluge te obavještavali korisnike o svojim uslugama i njihovu ažuriranju</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Priopćavanje podataka</h3>
+		<div>
+			<strong>Vaše osobne podatke ne prodajemo i ne iznajmljujemo trećim stranama</strong>, ali ih možemo biti dužni priopćiti radi ispunjavanja zakonskih obveza, primjene svojih pravila, odgovaranja na pritužbe ili zaštite prava, imovine ili sigurnosti bilo koje osobe.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Čuvanje podataka</h3>
+		<div>
+			Vaše osobne podatke čuvamo samo onoliko dugo koliko je potrebno za svrhe u koje se obrađuju, u skladu sa zakonskim propisima.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Datoteke zapisnika</h3>
+		<div>
+			Pri svakom pregledavanju web-mjesta
+			<strong>{{ legal_var('site-name') }}</strong> naš sustav u datoteke zapisnika automatski bilježi podatke i informacije o računalnom sustavu računala s kojeg se pristupa. Prikupljaju se sljedeći podaci:
+		</div>
+		<ul class="text text-justify">
+			<li>informacije o vrsti preglednika, njegovu jeziku i upotrijebljenoj verziji;</li>
+			<li>operacijski sustav korisnika;</li>
+			<li>pružatelj internetskih usluga korisnika;</li>
+			<li>IP adresa korisnika;</li>
+			<li>datum i vrijeme / vremenska zona pristupa;</li>
+			<li>sadržaj zahtjeva;</li>
+			<li>status pristupa / HTTP statusni kôd;</li>
+			<li>web-stranice s kojih je sustav korisnika pristupio našem web-mjestu;</li>
+			<li>web-stranice koje je sustav korisnika otvorio putem našeg web-mjesta;</li>
+			<li>količina prenesenih podataka;</li>
+		</ul>
+		<div>
+			U slučaju nepravilnosti pri pregledavanju stranice bilježimo identifikator, IP adresu, dotični HTTP zahtjev i podatke potrebne za analizu i uklanjanje nepravilnosti.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Sigurnost podataka</h3>
+		<div>
+			Upotrebljavamo velik broj općepriznatih tehničkih i organizacijskih sredstava kako bismo vaše osobne podatke zaštitili od neovlaštenog pristupa ili priopćavanja. Ipak, kao što zasigurno znate, savršena zaštita ne postoji. Stoga u tom pogledu ne dajemo nikakvo jamstvo.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Uspostavljene mjere opisane su na stranici <a href="{{ path('page_display', {page: legalPage.slug}) }}">Sigurnost podataka</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			O sigurnosti osobnih podataka trebaju se brinuti i korisnici, koji se obvezuju čuvati povjerljivost svojeg identifikatora i svoje lozinke. Korisnici se također obvezuju da neće dijeliti svoj korisnički račun.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Sigurnosne kopije</h3>
+		<div>
+			Izbrisani podaci odmah nestaju s web-mjesta. Mogu ostati još otprilike 60 dana u njegovim sigurnosnim kopijama, koje nisu dostupne javnosti i služe isključivo za njegovu ponovnu uspostavu u slučaju incidenta. Nakon toga se trajno brišu.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Voditelj obrade</h3>
+		<div>
+			Voditelj obrade i osoba odgovorna za zaštitu podataka:
+			<strong>{{ legal_var('site-dpo') }}</strong>. Voditelju obrade možete se obratiti putem obrasca za kontakt ili na načine navedene na stranici „Pravne informacije”.
+		</div>
+	</section>
+</div>

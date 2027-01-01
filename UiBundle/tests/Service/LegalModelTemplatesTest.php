@@ -27,7 +27,7 @@ use Twig\TwigFunction;
 // Checks shipped templates: customizations key on "data-legal-id", so missing, duplicated or locale-diverging ids lose client work
 class LegalModelTemplatesTest extends TestCase
 {
-    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'];
+    private const array LOCALES = ['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'];
 
     // The provider each connector is stubbed with, whose own paragraph (models/france/providers/<kind>-<slug>) the model includes
     private const array PROVIDERS = [
@@ -241,7 +241,7 @@ class LegalModelTemplatesTest extends TestCase
                 ['latestUpdate' => '2026-01-01'],
             );
 
-            $this->assertStringContainsString('Public page', $html);
+            $this->assertStringContainsString('Translated Public page', $html);
             $this->assertStringNotContainsString('Members page', $html);
         }
     }
@@ -332,6 +332,8 @@ class LegalModelTemplatesTest extends TestCase
         // Every measure in place, so all the units of the data security page render
         $twig->addFunction(new TwigFunction('security_measure', static fn (string $measure): bool => \in_array($measure, $measures, true)));
         $twig->addFunction(new TwigFunction('site_legal_pages', static fn (): array => $legalPages));
+        // Marks the title as read through the translation, a raw one showing the writing language to every reader
+        $twig->addFunction(new TwigFunction('page_title', static fn (array $page): string => 'Translated ' . $page['title']));
         $twig->addFunction(new TwigFunction('path', static fn (): string => '/'));
         $twig->addFilter(new TwigFilter('trans', static fn (string $key): string => $key));
 

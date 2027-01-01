@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>URL-schema van de mobiele applicatie van de site (bijvoorbeeld “papacalin”), waarnaar de inlogcode van een lid wordt teruggestuurd. Scheid meerdere met komma’s. Laat leeg als de site geen applicatie heeft: inloggen vanuit een applicatie wordt dan geweigerd.</target>
+                <target>URL-schema van de mobiele applicatie van de site (bijvoorbeeld “mysite”), waarnaar de inlogcode van een lid wordt teruggestuurd. Scheid meerdere met komma’s. Laat leeg als de site geen applicatie heeft: inloggen vanuit een applicatie wordt dan geweigerd.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

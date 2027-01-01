@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Šioje svetainėje naudojami įvairūs slapukai ir panašios technologijos. Jie skirstomi į kelias kategorijas, kurių kiekvienai pagal Bendrąjį duomenų apsaugos reglamentą (BDAR) taikoma skirtinga tvarka:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Seanso slapukas</h2>
+		<div class="text text-justify">
+			Automatiškai įrašomas techninis slapukas, būtinas svetainei veikti (naršymui, prisijungimui išlaikyti). Pagal teisės aktus šiam slapukui jūsų sutikimo nereikia.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.lt.html.twig', '@c975LUi/models/france/providers/analytics.lt.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Įterptas trečiųjų šalių turinys</h2>
+		<div class="text text-justify">
+			Kai kuriuose puslapiuose gali būti įterptas trečiosios šalies svetainėje talpinamas turinys (pvz., „YouTube“ vaizdo įrašas). Toks turinys įrašo savo slapukus, todėl jam reikia aiškaus jūsų sutikimo, kurio prašoma puslapio apačioje rodomoje juostoje. Kol nesutinkate, šis turinys neįkeliamas.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Savo pasirinkimą dėl trečiųjų šalių turinio galite bet kada pakeisti, o visus slapukus – išjungti naršyklės nustatymuose. Jei norite sužinoti daugiau, turite abejonių ar reikia paaiškinimo, susisiekite su mumis.
+	</div>
+	<div data-legal-id="learn-more">
+		Daugiau apie tai, ką numato Prancūzijos teisė: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

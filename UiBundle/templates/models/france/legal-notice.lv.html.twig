@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Piekļuve tīmekļa vietnei</h2>
+		<div>
+			Atgādinām par interneta tīkla īpatnībām un ierobežojumiem un neuzņemamies nekādu atbildību par sekām, kas rodas, savienojoties ar šo tīklu caur vietni
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Konkrētāk, mēs neatbildam ne par kādu materiālu vai nemateriālu kaitējumu, kas nodarīts jūsu datortehnikai un tajā glabātajiem datiem, ne par sekām, kas no tā var izrietēt jūsu personiskajai, profesionālajai vai komerciālajai darbībai.<br>
+			Mēs neatbildam arī tad, ja jums neizdodas izveidot savienojumu ar vietni
+			<strong>{{ legal_var('site-name') }}</strong>
+			tehniska defekta vai kādas citas problēmas dēļ, jo īpaši tīkla pārslodzes dēļ.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Īpašnieks</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Izdevējs</h2>
+		<div>
+			Par publikāciju atbildīgā persona ir
+			<strong>{{ legal_var('site-director') }}</strong>,
+			adrese:
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Saziņa</h2>
+		<div>
+			Ar mums var sazināties kādā no šiem veidiem:
+		</div>
+		<ul class="text text-justify">
+			<li>saziņas veidlapa</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>pa tālruni:
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Izstrāde</h2>
+		<div>
+			Šīs vietnes izstrādātājs:
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Tīmekļa vietnes mitināšana</h2>
+		<div>
+			Šīs tīmekļa vietnes mitināšanas pakalpojumu sniedzējs:
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Pielikumi</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Αποτυπώματα SHA-256 των πιστοποιητικών που υπογράφουν την εφαρμογή Android, ένα ανά γραμμή: του Play Console (Διαμόρφωση, Υπογραφή εφαρμογής) και των δικών σας δοκιμαστικών εκδόσεων. Ένα αποτύπωμα με λανθασμένη μορφή αγνοείται.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Όνομα πακέτου της εφαρμογής του ιστότοπου στο Google Play (για παράδειγμα «com.exemple.app»). Μαζί με τα αποτυπώματα των πιστοποιητικών της, επιτρέπει στην εφαρμογή να ανοίγει η ίδια το παράθυρο της Google και να χρησιμοποιεί τα δακτυλικά αποτυπώματα που έχουν αποθηκευτεί για τον ιστότοπο.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Σχήμα URL της εφαρμογής του ιστότοπου για κινητά (για παράδειγμα «mysite»), στο οποίο επιστρέφεται ο κωδικός σύνδεσης ενός μέλους. Περισσότερα από ένα χωρίζονται με κόμμα. Αφήστε το κενό αν ο ιστότοπος δεν έχει εφαρμογή: η σύνδεση εφαρμογών τότε απορρίπτεται.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Αναγνωριστικό της εφαρμογής του ιστότοπου στο App Store («Bundle ID», για παράδειγμα «com.exemple.app»). Μαζί με το αναγνωριστικό ομάδας της Apple, επιτρέπει στην εφαρμογή να ανοίγει η ίδια το παράθυρο της Apple και να χρησιμοποιεί τα αποτυπώματα και τα πρόσωπα που έχουν αποθηκευτεί για τον ιστότοπο.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Διευθύνσεις του ιστότοπου που το iPhone ανοίγει στην εφαρμογή όταν είναι εγκατεστημένη, μία ανά γραμμή, με το «*» στη θέση όσων μεταβάλλονται (για παράδειγμα «/catalogue/*»). Αν μείνει κενό, κανένας σύνδεσμος δεν ανοίγει στην εφαρμογή. Η εφαρμογή Android δηλώνει η ίδια τις δικές της.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Ένα μέλος δημιουργεί από τον λογαριασμό του το προφίλ των παιδιών του κάτω των 15 ετών (γονική συγκατάθεση, άρθρο 45 του γαλλικού νόμου «Informatique et libertés»): ένα όνομα χρήστη και έναν κωδικό πρόσβασης με τα οποία το παιδί συνδέεται μόνο του, στη σελίδα σύνδεσης για παιδιά.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Τι εμφανίζει η ένδειξη «Φιλοξενία από» στο υποσέλιδο: none, logo, name ή logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Τι εμφανίζει η ένδειξη «Κατασκευή από» στο υποσέλιδο: none, logo, name ή logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Διεύθυνση email από την οποία στέλνονται τα email, π.χ. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Όνομα που χρησιμοποιείται για την αποστολή των ειδοποιήσεων από τον ιστότοπο.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>Διεύθυνση email για τις απαντήσεις (προαιρετικό, αλλιώς χρησιμοποιείται η διεύθυνση αποστολής)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Όνομα που αντιστοιχεί στη διεύθυνση email για τις απαντήσεις</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Διεύθυνση email όπου φτάνουν οι ειδοποιήσεις (επικοινωνία, παραγγελίες...), π.χ. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Όνομα που χρησιμοποιείται για τη λήψη των ειδοποιήσεων από τον ιστότοπο.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Ένας διαχειριστής που συνδέεται με κωδικό πρόσβασης από άγνωστο πρόγραμμα περιήγησης λαμβάνει με email έναν εξαψήφιο κωδικό, τον οποίο πληκτρολογεί πριν μπει στον ιστότοπο. Το πρόγραμμα περιήγησης αναγνωρίζεται έπειτα για 30 ημέρες ή μέχρι την επόμενη αλλαγή κωδικού πρόσβασης. Αν το email δεν σταλεί, η σύνδεση γίνεται χωρίς κωδικό.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Αναγνωριστικό («Key ID») του κλειδιού «Sign in with Apple» που δημιουργήθηκε για αυτόν τον ιστότοπο, 10 χαρακτήρες.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Ολόκληρο το περιεχόμενο του αρχείου .p8 αυτού του κλειδιού, που η Apple επιτρέπει να ληφθεί μία μόνο φορά. Μην το κοινοποιήσετε ποτέ: αρκεί από μόνο του για να εμφανιστεί κάποιος στην Apple ως αυτός ο ιστότοπος.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Αναγνωριστικό υπηρεσιών («Services ID») που δημιουργήθηκε για αυτόν τον ιστότοπο στον λογαριασμό Apple Developer: μαζί με τις τρεις επόμενες ρυθμίσεις, ενεργοποιεί στη σελίδα σύνδεσης το κουμπί «Συνέχεια με Apple», που η Apple επιβάλλει σε μια εφαρμογή iPhone η οποία προσφέρει Google. Δείτε τη διαδικασία «Ρύθμιση της σύνδεσης μέσω Apple». Αφήστε το κενό για να μην προσφέρεται η σύνδεση μέσω Apple.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Αναγνωριστικό ομάδας («Team ID») του λογαριασμού Apple Developer, 10 χαρακτήρες, που εμφανίζεται στη σελίδα του «Membership details».</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Αναγνωριστικό ενός πελάτη OAuth τύπου «iOS» που δημιουργήθηκε στην κονσόλα Google Cloud, στο ίδιο έργο με αυτό του ιστότοπου. Αφήστε το κενό αν δεν υπάρχει εφαρμογή για iPhone: η σύνδεση μέσω Google γίνεται τότε από το πρόγραμμα περιήγησης.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Αναγνωριστικό πελάτη («OAuth client ID») του έργου Google αυτού του ιστότοπου, που ενεργοποιεί το κουμπί «Συνέχεια με Google» στη σελίδα σύνδεσης. Δείτε τη διαδικασία «Ρύθμιση της σύνδεσης μέσω Google». Αφήστε το κενό για να μην προσφέρεται η σύνδεση μέσω Google.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Μυστικό κλειδί πελάτη που αντιστοιχεί στο παραπάνω αναγνωριστικό. Μην το κοινοποιήσετε ποτέ: αρκεί από μόνο του για να εμφανιστεί κάποιος στην Google ως αυτός ο ιστότοπος.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Προτείνει στα μέλη να συνδέονται με το αποτύπωμα, το πρόσωπο ή τον κωδικό της συσκευής τους, επιπλέον των άλλων τρόπων. Η συσκευή τα κρατά όλα: ο ιστότοπος δεν λαμβάνει ούτε αποτύπωμα ούτε πρόσωπο.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Διατύπωση της ένδειξης στο υποσέλιδο: made («Κατασκευή από») ή powered («Λειτουργεί με»), για έναν ιστότοπο που χρησιμοποιεί το σύστημα χωρίς να έχει κατασκευαστεί από τον δημιουργό του</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Ανοίγει το /api/mcp: ένας πράκτορας AI (Claude Code, Claude Desktop…) ενεργεί εκεί με τα δικαιώματα του λογαριασμού στον οποίο ανήκει το διακριτικό πράκτορα, στα όρια όσων επιτρέπει αυτό το διακριτικό. Αν δεν είναι επιλεγμένο, η διεύθυνση απαντά 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Χώρα από την οποία γίνεται η διαχείριση του ιστότοπου, όπως εμφανίζεται στο humans.txt, π.χ. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Το τμήμα «THANKS» του humans.txt, μία ευχαριστία ανά γραμμή (frameworks, δημιουργοί, συνεισφέροντες).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Ενημερώνει το IndexNow (Bing, Yandex, Seznam, Naver) για τις νέες, τις τροποποιημένες ή τις διαγραμμένες σελίδες σε κάθε δημιουργία των sitemaps, ώστε να εξερευνηθούν ξανά μέσα σε λίγα λεπτά αντί στην επόμενη ανάγνωση του sitemap. Ενεργό από προεπιλογή, μόνο σε περιβάλλον παραγωγής, ποτέ σε ιστότοπο που μένει εκτός μηχανών αναζήτησης. Η Google δεν χρησιμοποιεί το IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Περίληψη του ιστότοπου σε μία φράση, που χρησιμοποιείται ως εισαγωγή σε μορφή παράθεσης στο llms.txt. Αν μείνει κενό, και εκτός αν κάποιο bundle δηλώνει url με τίτλο, δεν γράφεται κανένα llms.txt.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Τα ρομπότ που αποκλείονται όταν είναι ενεργή η παραπάνω ρύθμιση, σε μορφή πίνακα JSON. Οι μηχανές απαντήσεων που παραθέτουν τις σελίδες που διαβάζουν (Claude-User, OAI-SearchBot, PerplexityBot…) λείπουν σκόπιμα: ο αποκλεισμός τους κοστίζει μόνο σε προβολή.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Η λίστα της κοινότητας από την οποία συμπληρώνεται κάθε νύχτα η δική σας, χωρίς να προστίθενται ποτέ οι μηχανές απαντήσεων. Βάλτε «none» για να τηρείτε τη λίστα σας με το χέρι: τότε δεν γίνεται καμία λήψη. Αν μείνει κενή, η καταχώριση γράφεται ξανά με την προεπιλεγμένη πηγή στην επόμενη φόρτωση των διαμορφώσεων.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Αποκλείει τα ρομπότ που συλλέγουν μαζικά σελίδες για την εκπαίδευση μοντέλων. Ενεργό από προεπιλογή. Οι μηχανές απαντήσεων (Claude-User, OAI-SearchBot, PerplexityBot…) δεν αποκλείονται ποτέ: διαβάζουν μια σελίδα για να απαντήσουν σε μια ερώτηση παραθέτοντάς την, και αυτές είναι που διαβάζουν το llms.txt. Σε κάθε περίπτωση πρόκειται για απλή δήλωση, τίποτα δεν την επιβάλλει.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Απαγορευμένες διαδρομές στο robots.txt, σε μορφή πίνακα JSON (π.χ. ["/*.pdf$"]). Αν μείνει κενό, ολόκληρος ο ιστότοπος μπορεί να εξερευνηθεί.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Γράφεται ως έχει στην ομάδα «User-agent: *» του robots.txt, για όσα δεν καλύπτουν οι παραπάνω ρυθμίσεις. Ένας ιδιωτικός ιστότοπος δεν δηλώνει τίποτε άλλο εκτός από τον δικό του κανόνα, επομένως αυτές οι γραμμές δεν γράφονται εκεί.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Αφαιρεί αυτόν τον ιστότοπο από τις μηχανές αναζήτησης: το robots.txt απαγορεύει τότε κάθε εξερεύνηση και δεν γράφεται κανένα llms.txt. Πρόκειται για απλή δήλωση - ό,τι δεν πρέπει να είναι προσβάσιμο πρέπει να προστατεύεται με έλεγχο ταυτότητας, ποτέ με αυτή τη ρύθμιση.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Πόσες ημέρες παραμένει μια γραμμή στο ιστορικό αλλαγών. Με 0 διατηρούνται όλα.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Ταχυδρομική διεύθυνση του πωλητή, που χρησιμοποιείται στη φόρμα υπαναχώρησης των γενικών όρων πώλησης. Προαιρετική, αφήστε την κενή για έναν ιστότοπο που εκδίδεται από κατοικία.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Φράση που εμφανίζεται στις σελίδες όσων φέρουν ένδειξη ηλικίας (βιβλίο, προϊόν). Αν μείνει κενή, δεν εμφανίζεται τίποτα (επιτρέπεται HTML)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Ο δημιουργός που θα αναγράφεται στα μεταδεδομένα</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Όνομα της βάσης δεδομένων MySQL προς αντιγραφή ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>Host MySQL για τα αντίγραφα ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>Κωδικός πρόσβασης MySQL για τα αντίγραφα ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>Χρήστης MySQL για τα αντίγραφα ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Άλλες βάσεις MySQL από τις οποίες εξαρτάται ο ιστότοπος (για παράδειγμα ένα εργαλείο στατιστικών εγκατεστημένο δίπλα του), χωρισμένες με κόμμα. Τα αντίγραφα ασφαλείας τους δημιουργούνται με τα ίδια στοιχεία σύνδεσης όπως της κύριας βάσης, ένα αρχείο ανά βάση: ο λογαριασμός πρέπει επομένως να έχει πρόσβαση σε καθεμία. Αν μείνει κενό, δημιουργείται αντίγραφο μόνο της κύριας βάσης</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>Διεύθυνση email για τις αναφορές και τα σφάλματα των αντιγράφων ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Αν περάσει αυτό το διάστημα χωρίς καταγεγραμμένο αντίγραφο ασφαλείας, ο πίνακας ελέγχου εμφανίζει ειδοποίηση. Είναι το μόνο σήμα που μπορεί να δώσει μια δημιουργία αντιγράφων που έχει σταματήσει εντελώς</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Αν περάσει αυτό το διάστημα χωρίς αντίγραφο εκτός του διακομιστή, ο πίνακας ελέγχου εμφανίζει ειδοποίηση. Ένα αντίγραφο ασφαλείας που δεν βγήκε ποτέ από το μηχάνημα δεν προστατεύει από τίποτα</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Προορισμός rclone του αντιγράφου εκτός διακομιστή, στη μορφή «remote:διαδρομή» (π.χ. storagebox:example.com). Τα στοιχεία σύνδεσης μένουν στη διαμόρφωση του rclone, ποτέ εδώ. Αν μείνει κενό, δεν στέλνεται τίποτα: σε αυτή την περίπτωση ένα εξωτερικό μηχάνημα έρχεται και παίρνει τα αντίγραφα</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Για πόσες ημέρες διατηρούνται τα αντίγραφα ασφαλείας στον διακομιστή. Το αντίγραφο εκτός διακομιστή πρέπει να κρατά περισσότερες, αλλιώς κατεβάζει ξανά κάθε φορά ό,τι μόλις εκκαθάρισε. Με 0 διατηρούνται όλα τα αρχεία</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Όνομα, διεύθυνση και τρόποι επικοινωνίας του διαμεσολαβητή καταναλωτικών διαφορών στον οποίο υπάγεται ο ιστότοπος, όπως αναφέρονται στους γενικούς όρους πώλησης (υποχρεωτικό για πωλήσεις σε ιδιώτες)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Δημόσια διεύθυνση email επικοινωνίας που εμφανίζεται στις νομικές σελίδες</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Δημόσιος αριθμός τηλεφώνου επικοινωνίας που εμφανίζεται στις νομικές σελίδες</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Όνομα του υπευθύνου έκδοσης (απαιτείται για τις νομικές πληροφορίες)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Πόλη ή νομός κατοικίας του υπευθύνου έκδοσης</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Πλήρες όνομα του υπευθύνου επεξεργασίας, απαιτείται για την πολιτική απορρήτου</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Ημερομηνία έναρξης λειτουργίας του ιστότοπου (ΕΕΕΕ-ΜΜ-ΗΗ)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Αν δεν είναι επιλεγμένο, η πολιτική απορρήτου παύει να περιγράφει λογαριασμό, κωδικό πρόσβασης και αναγνωριστικό σύνδεσης: σε έναν ιστότοπο που δεν τηρεί λογαριασμούς, το κείμενο αυτό περιγράφει επεξεργασίες που δεν υπάρχουν. Αφήστε το επιλεγμένο εφόσον υπάρχουν λογαριασμοί, ακόμη και αν οι εγγραφές είναι κλειστές. Επειδή η οντότητα User βρίσκεται στο scaffold του ιστότοπου και όχι σε κάποιο bundle, δεν είναι δυνατή καμία αυτόματη ρύθμιση.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Πλήθος ημερών ιστορικού των ελέγχων κατάστασης που διατηρείται στη βάση δεδομένων. Το τελευταίο αποτέλεσμα κάθε ελέγχου διατηρείται πάντα, όσο παλιό και αν είναι. Με 0 διατηρείται όλο το ιστορικό</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Διαδρομή ή URL του λογότυπου του παρόχου φιλοξενίας</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Όνομα του παρόχου φιλοξενίας, εμφανίζεται όταν η ένδειξη περιλαμβάνει όνομα</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL του παρόχου φιλοξενίας, π.χ. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Πάροχος φιλοξενίας του ιστότοπου, εμφανίζεται στις νομικές πληροφορίες (επιτρέπεται HTML)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Διαδρομή ή URL του λογότυπου του προγραμματιστή/της εταιρείας</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Όνομα του προγραμματιστή/της εταιρείας, εμφανίζεται όταν η ένδειξη περιλαμβάνει όνομα</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL του προγραμματιστή/της εταιρείας, π.χ. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Ενεργοποιεί (true) ή απενεργοποιεί (false) τη λειτουργία συντήρησης</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash για την πρόσβαση στον ιστότοπο σε λειτουργία συντήρησης (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>Διεύθυνση email που ειδοποιείται για τις σημαντικές αποτυχίες αποστολής του Messenger (προαιρετικό)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Ημέρες διατήρησης των αποτυχημένων μηνυμάτων Messenger πριν από την εκκαθάριση. Με 0 διατηρούνται όλα</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Όνομα του ιστότοπου: π.χ. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Πόσες ημέρες παραμένει στη λίστα ένας μη λειτουργικός σύνδεσμος μετά το τελευταίο αίτημα. Με 0 διατηρούνται όλα.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Ιδιοκτήτης του ιστότοπου, εμφανίζεται στις νομικές πληροφορίες (επιτρέπεται HTML)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Παραγωγός/προγραμματιστής του ιστότοπου, εμφανίζεται στις νομικές πληροφορίες (επιτρέπεται HTML)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Απορρίπτει με 429 τις ριπές αιτημάτων από την ίδια διεύθυνση (η IPv6 υπολογίζεται ανά /64): 60 αιτήματα ανά 10 δευτερόλεπτα. Προστατεύει το πλήθος των συνδέσεων με τη βάση, που εξαντλείται από μια ριπή μαζικής συλλογής σελίδων. Οι έλεγχοι της κονσόλας παρακολούθησης δεν υπολογίζονται.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Ένας νέος λογαριασμός μένει κλειστός και μετά την επιβεβαίωση της διεύθυνσής του: λαμβάνετε ένα email με το όνομα και ένα κουμπί για την έγκρισή του, και έπειτα ο κάτοχός του ειδοποιείται. Προσθέστε στη φόρμα εγγραφής τα πεδία «firstname» και «lastname» για να διαβάζετε το όνομα.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Ρόλος που απαιτείται για τη διαμόρφωση, π.χ. ROLE_ADMIN (προεπιλογή)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Ρόλος που ανοίγει το περιβάλλον διαχείρισης και τίποτε άλλο, π.χ. ROLE_CONTRIBUTOR (προεπιλογή): κάθε οθόνη αποφασίζει αν δέχεται τους συνεργάτες</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Ρόλος που απαιτείται για τις ενέργειες συντάκτη, π.χ. ROLE_EDITOR (προεπιλογή)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Διεύθυνση email για την αναφορά κενών ασφαλείας, που αναγράφεται στο security.txt και στη σελίδα «Ασφάλεια δεδομένων» (αν μείνει κενή, το email επικοινωνίας)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Κοινό κλειδί που πρέπει να παρουσιάσει μια κονσόλα για να διαβάσει την αναφορά κατάστασης αυτού του ιστότοπου - τουλάχιστον 32 χαρακτήρες, π.χ. «openssl rand -hex 32» (αν είναι κενό ή μικρότερο, δεν δίνεται απάντηση σε κανέναν)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Ζώνη ώρας στην οποία εμφανίζονται οι ημερομηνίες, τόσο στον ιστότοπο όσο και στο περιβάλλον διαχείρισης. Οι ημερομηνίες εξακολουθούν να αποθηκεύονται στην ώρα του διακομιστή</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL του ιστότοπου, π.χ. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL της πολιτικής απορρήτου, π.χ. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL των όρων χρήσης, π.χ. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Αποστολή email στον ιστότοπο (στη διεύθυνση «Email (παραλήπτης)») σε κάθε δημιουργία λογαριασμού χρήστη</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Ένας λογαριασμός χωρίς καμία σύνδεση για τόσες ημέρες ανωνυμοποιείται, καθώς ο ΓΚΠΔ ζητά να μη διατηρούνται δεδομένα προσωπικού χαρακτήρα χωρίς όριο. Η γαλλική αρχή CNIL συνιστά περίπου 3 έτη (1095). Με 0 διατηρούνται όλοι οι λογαριασμοί</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Πόσες ημέρες πριν από την ανωνυμοποίηση λαμβάνει ο κάτοχος ένα πρώτο email, πριν από την τελευταία υπενθύμιση. Με 0, ή με αριθμό μικρότερο από αυτόν της τελευταίας υπενθύμισης, στέλνεται μόνο η τελευταία</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Πόσες ημέρες πριν από την ανωνυμοποίηση λαμβάνει ο κάτοχος ένα email που τον καλεί να συνδεθεί, κάτι που αρκεί για να διατηρηθεί ο λογαριασμός του</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Επιπλέον ρόλοι προς επιλογή (εκτός από τον ROLE_USER), πίνακας JSON, π.χ. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Αποτυπώματα πιστοποιητικού της εφαρμογής Android</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Όνομα πακέτου της εφαρμογής Android</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Σχήματα URL των εφαρμογών για κινητά</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Αναγνωριστικό της εφαρμογής iPhone</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Διευθύνσεις που ανοίγει η εφαρμογή iPhone</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Παιδικά προφίλ</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Εμφάνιση της ένδειξης «Φιλοξενία από»</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Εμφάνιση της ένδειξης «Κατασκευή από»</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>Email (αποστολέας)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Όνομα email (αποστολέας)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>Email (απάντηση σε)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Όνομα email (απάντηση σε)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>Email (παραλήπτης)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Όνομα email (παραλήπτης)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Κωδικός μέσω email για τους διαχειριστές σε νέα συσκευή</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Key ID της Apple (σύνδεση)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Ιδιωτικό κλειδί της Apple, αρχείο .p8 (σύνδεση)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Services ID της Apple (σύνδεση)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Team ID της Apple (σύνδεση)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Αναγνωριστικό πελάτη Google της εφαρμογής iPhone</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Αναγνωριστικό πελάτη OAuth της Google (σύνδεση)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Μυστικό κλειδί πελάτη OAuth της Google (σύνδεση)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Σύνδεση με αποτύπωμα ή πρόσωπο</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Διατύπωση της ένδειξης «Κατασκευή από»</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Άνοιγμα του ιστότοπου στους πράκτορες AI (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt - χώρα</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt - ευχαριστίες</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow - ενημέρωση για τις τροποποιημένες σελίδες</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt - περίληψη</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt - λίστα των ρομπότ AI</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt - πηγή των ρομπότ AI</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt - αποκλεισμός των ρομπότ AI</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt - απαγορευμένες διαδρομές</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt - πρόσθετες γραμμές</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt - ιστότοπος εκτός μηχανών αναζήτησης</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Διατήρηση του ιστορικού αλλαγών (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Ταχυδρομική διεύθυνση</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Προειδοποίηση ηλικίας</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Δημιουργός του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Βάση δεδομένων για αντίγραφο ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Host της βάσης δεδομένων για αντίγραφο ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Κωδικός της βάσης δεδομένων για αντίγραφο ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Χρήστης της βάσης δεδομένων για αντίγραφο ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Πρόσθετες βάσεις για αντίγραφο ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Email για τα αντίγραφα ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Μέγιστη ηλικία ενός αντιγράφου ασφαλείας (ώρες)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Μέγιστη ηλικία του αντιγράφου εκτός διακομιστή (ώρες)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Προορισμός εκτός διακομιστή (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Διατήρηση των αντιγράφων ασφαλείας (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Διαμεσολαβητής καταναλωτικών διαφορών</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Email επικοινωνίας</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Τηλέφωνο επικοινωνίας</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Υπεύθυνος έκδοσης</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Τόπος κατοικίας του υπευθύνου έκδοσης</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Υπεύθυνος επεξεργασίας</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Ημερομηνία έναρξης λειτουργίας του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Ο ιστότοπος τηρεί λογαριασμούς χρηστών</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Διατήρηση του ελέγχου κατάστασης (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Λογότυπο του παρόχου φιλοξενίας</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Όνομα του παρόχου φιλοξενίας</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL του παρόχου φιλοξενίας</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Πάροχος φιλοξενίας του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Λογότυπο του κατασκευαστή</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Όνομα του κατασκευαστή</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL του κατασκευαστή</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Συντήρηση του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Hash συντήρησης του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Email ειδοποίησης Messenger</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Διατήρηση των αποτυχιών Messenger (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Όνομα του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Διατήρηση των μη λειτουργικών συνδέσμων (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Ιδιοκτήτης του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Παραγωγός του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Περιορισμός ρυθμού αιτημάτων</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Εγγραφές προς έγκριση</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Ρόλος διαχειριστή του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Ρόλος συνεργάτη του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Ρόλος συντάκτη του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>Email για την αναφορά κενού ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Κλειδί της αναφοράς κατάστασης</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Ζώνη ώρας</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL της πολιτικής απορρήτου</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL των όρων χρήσης</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Ειδοποίηση δημιουργίας λογαριασμού</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Ημέρες αδράνειας πριν από την ανωνυμοποίηση</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Πρώτη υπενθύμιση πριν από την ανωνυμοποίηση (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Τελευταία υπενθύμιση πριν από την ανωνυμοποίηση (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Διαθέσιμοι ρόλοι χρήστη</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

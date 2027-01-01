@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Tento web používá různé soubory cookie a podobné technologie, rozdělené do několika kategorií, s nimiž se podle obecného nařízení o ochraně osobních údajů (GDPR) zachází různě:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Cookie relace</h2>
+		<div class="text text-justify">
+			Automaticky se ukládá technický soubor cookie, který je pro fungování webu nezbytně nutný (procházení stránek, udržení přihlášení). V souladu s předpisy tento soubor cookie nevyžaduje váš souhlas.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.cs.html.twig', '@c975LUi/models/france/providers/analytics.cs.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Vložený obsah třetích stran</h2>
+		<div class="text text-justify">
+			Některé stránky mohou obsahovat obsah umístěný na webu třetí strany (například video z YouTube). Tento obsah ukládá vlastní soubory cookie a vyžaduje váš výslovný souhlas, který získáváme prostřednictvím banneru zobrazeného v dolní části stránky. Dokud souhlas neudělíte, tento obsah se nenačte.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Svou volbu týkající se obsahu třetích stran můžete kdykoli změnit, nebo můžete všechny soubory cookie vypnout v nastavení svého prohlížeče. Potřebujete-li další informace, máte-li pochybnosti nebo chcete něco upřesnit, neváhejte nás kontaktovat.
+	</div>
+	<div data-legal-id="learn-more">
+		Více o tom, co říká zákon ve Francii: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

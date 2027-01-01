@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Politica de confidențialitate face parte integrantă din Condițiile generale de utilizare (CGU) ale site-ului
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Date cu caracter personal</h2>
+		<div>
+			În general, puteți naviga pe
+			<strong>{{ legal_var('site-name') }}</strong>
+			fără să ne spuneți cine sunteți. Când navigați pe
+			<strong>{{ legal_var('site-name') }}</strong>, browserul dumneavoastră transmite automat diverse date care permit urmărirea tehnică a navigării. Unele informații sunt analizate în scopuri pur statistice, apoi sunt șterse.
+		</div>
+		<div>
+			Pentru a respecta protecția vieții dumneavoastră private și a datelor cu caracter personal pe care ni le încredințați în mod voluntar și din proprie inițiativă (de exemplu, la crearea unui cont de utilizator), ne angajăm să NU divulgăm aceste informații altor societăți și/sau organizații pentru a fi utilizate de acestea, fără acordul dumneavoastră.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>Adrese de e-mail</h2>
+		<div>
+			Nu difuzăm adresele de e-mail pe care ni le lăsați. Ele sunt utilizate numai pentru a comunica cu dumneavoastră{% if config('site-has-accounts') %} și constituie identificatorul de conectare la site-ul web{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Căutarea pe site</h2>
+		<div>
+			Întrebările adresate în căutarea site-ului sunt trimise, împreună cu fragmente din paginile publice ale site-ului, furnizorului de inteligență artificială care redactează răspunsul. Ele sunt păstrate fără nimic care să vă identifice (nici adresă IP, nici cont, nici cookie), pentru a nu plăti de două ori același răspuns și pentru a ști ce nu acoperă încă site-ul. O întrebare pe care nimeni nu o mai adresează este ștearsă la expirarea perioadei de stocare (număr de zile: {{ legal_var('ui-ai-assistant-site-retention-days') }}). Nu introduceți date cu caracter personal în căutare.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Cont</h2>
+		<div>
+			Contul dumneavoastră de pe
+			<strong>{{ legal_var('site-name') }}</strong>
+			va conține cel puțin o adresă de e-mail validă și o parolă personală. Informațiile contului dumneavoastră sunt protejate de Regulamentul general privind protecția datelor (RGPD) și de legea franceză „Informatique et Libertés” (informatică și libertăți).<br>
+			Informațiile înregistrate sunt rezervate uzului
+			<strong>{{ legal_var('site-name') }}</strong>
+			și nu sunt comunicate niciunui terț, cu excepția prestatorilor eventual menționați la „Servicii ale terților”.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Politica privind parolele</h2>
+		<div>
+			Parola dumneavoastră este criptată
+			<strong>(criptare unidirecțională, care face ca parola să nu poată fi decriptată)</strong>
+			pentru a fi securizată. Totuși, se recomandă să nu utilizați aceeași parolă pe mai multe site-uri de internet diferite. Parola este mijlocul de acces la contul dumneavoastră de pe
+			<strong>{{ legal_var('site-name') }}</strong>, vă rugăm să o păstrați cu grijă. În niciun caz o persoană afiliată serviciilor noastre sau unui terț nu vă poate cere în mod legitim parola.<br>
+			Dacă uitați parola contului, puteți utiliza funcția „Parolă uitată”: această procedură vă va cere să indicați adresa de e-mail și vă va permite să introduceți o parolă nouă, pentru a vă recupera contul de pe
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Conectare cu amprenta sau cu fața</h2>
+		<div>
+			Dacă activați amprenta digitală sau recunoașterea feței pe un dispozitiv, păstrăm cheia publică pe care acesta a creat-o, numele dispozitivului, data activării și data ultimei utilizări. Amprenta și fața dumneavoastră nu părăsesc niciodată dispozitivul și nu ajung la noi. Un dispozitiv se elimină din contul dumneavoastră, iar o schimbare a parolei le elimină pe toate.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' sau ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.ro.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.ro.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.ro.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.ro.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Servicii ale terților</h2>
+		<div>
+			Unele funcții de pe <strong>{{ legal_var('site-name') }}</strong> se bazează pe prestatori, care primesc atunci numai datele necesare serviciului lor. Unii le pot prelucra în afara Uniunii Europene, în cadrul garanțiilor prevăzute de RGPD (decizie privind caracterul adecvat al nivelului de protecție sau clauze contractuale standard).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.ro.html.twig', '@c975LUi/models/france/providers/captcha.ro.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Conectare cu {{ oauthNames }}</h3>
+		<div>
+			Dacă alegeți să vă conectați cu {{ oauthNames }}, serviciul ales ne transmite adresa dumneavoastră de e-mail, pe care a verificat-o; nu păstrăm nimic altceva. Acest serviciu știe atunci că utilizați <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Drepturile dumneavoastră</h2>
+		<div>
+			În conformitate cu reglementările în vigoare, utilizatorii
+			<strong>{{ legal_var('site-name') }}</strong>
+			dispun de următoarele drepturi:
+		</div>
+		<ul class="text text-justify">
+			<li>dreptul de acces, de rectificare, de actualizare, de completare sau de ștergere a datelor dumneavoastră;</li>
+			<li>dreptul de a vă retrage consimțământul în orice moment;</li>
+			<li>dreptul la restricționarea prelucrării datelor dumneavoastră;</li>
+			<li>dreptul la opoziție față de prelucrarea datelor dumneavoastră cu caracter personal;</li>
+			<li>dreptul de a depune o plângere la o autoritate de supraveghere;</li>
+			<li>dreptul la portabilitatea datelor furnizate.</li>
+		</ul>
+		<div>
+			Dacă doriți să aflați cum utilizează
+			<strong>{{ legal_var('site-name') }}</strong>
+			datele dumneavoastră cu caracter personal, să solicitați rectificarea lor sau să vă opuneți unei prelucrări, ne puteți contacta prin formularul de contact sau prin mijloacele indicate în Mențiunile legale.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Regulament</h2>
+		<div>
+			Prezentul regulament privind politica de confidențialitate descrie modul în care prelucrăm informațiile dumneavoastră cu caracter personal. Colectăm, utilizăm și partajăm date cu caracter personal pentru a permite
+			<strong>{{ legal_var('site-name') }}</strong>
+			să funcționeze corect și pentru a proteja site-ul. Cu alte cuvinte, suntem „operatorul” datelor dumneavoastră cu caracter personal. Prezentul regulament se aplică începând cu ziua publicării sale.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Modificarea regulamentului</h3>
+		<div>
+			Ne rezervăm posibilitatea de a modifica, integral sau parțial și în orice moment, prezentul regulament. Vă invităm să îl consultați regulat pentru a lua cunoștință de modificările aduse. Acesta se aplică din momentul publicării sale.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Colectarea datelor</h3>
+		<div>
+			Informațiile publicate pe
+			<strong>{{ legal_var('site-name') }}</strong>
+			sunt accesibile publicului. Serverele noastre se află în Uniunea Europeană sau într-o țară al cărei nivel de protecție a datelor este recunoscut de Comisia Europeană, precum Elveția, unde informațiile dumneavoastră cu caracter personal sunt stocate și prelucrate; numai prestatorii eventual menționați la „Servicii ale terților” pot primi o parte dintre ele, în condițiile descrise acolo.
+		</div>
+		<div>
+			Colectăm și stocăm următoarele date cu caracter personal:
+		</div>
+		<ul class="text text-justify">
+			<li>adresa de e-mail</li>
+			<li>datele de conectare, statisticile privind consultarea paginilor, traficul către și dinspre
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>alte informații, în special adresa IP a utilizatorului și informațiile standard din jurnalul serverului</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Utilizarea datelor</h3>
+		<div>
+			Utilizăm informațiile cu caracter personal ale utilizatorilor pentru:
+		</div>
+		<ul class="text text-justify">
+			<li>a ne furniza serviciile</li>
+			<li>a soluționa disputele și a identifica problemele</li>
+			<li>a încuraja tranzacțiile sigure și a ne aplica regulamentele</li>
+			<li>a valorifica experiența utilizatorilor noștri, a măsura interesul pentru serviciile noastre și a informa utilizatorii despre serviciile noastre și despre actualizarea acestora</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Comunicarea datelor</h3>
+		<div>
+			<strong>Nu vindem și nu închiriem terților informațiile dumneavoastră cu caracter personal</strong>, dar este posibil să fim nevoiți să comunicăm informații cu caracter personal pentru a îndeplini obligații legale, a ne aplica regulamentele, a răspunde reclamațiilor sau a proteja drepturile ori bunurile oricărei persoane sau a-i asigura siguranța.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Păstrarea datelor</h3>
+		<div>
+			Păstrăm datele dumneavoastră cu caracter personal numai atât timp cât este necesar pentru scopurile urmărite, în conformitate cu prevederile legale.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Fișiere jurnal</h3>
+		<div>
+			La fiecare consultare a site-ului
+			<strong>{{ legal_var('site-name') }}</strong>, sistemul nostru înregistrează automat, în fișierele noastre jurnal, date și informații despre sistemul informatic al calculatorului de pe care se face consultarea. Sunt colectate următoarele date:
+		</div>
+		<ul class="text text-justify">
+			<li>informații privind tipul browserului, limba acestuia și versiunea utilizată;</li>
+			<li>sistemul de operare al utilizatorului;</li>
+			<li>furnizorul de servicii de internet al utilizatorului;</li>
+			<li>adresa IP a utilizatorului;</li>
+			<li>data și ora/fusul orar al accesului;</li>
+			<li>conținutul cererii;</li>
+			<li>starea accesului/codul de stare http;</li>
+			<li>paginile web de pe care sistemul utilizatorului a accesat site-ul nostru web;</li>
+			<li>paginile web consultate de sistemul utilizatorului prin intermediul site-ului nostru web;</li>
+			<li>cantitatea de date transmise;</li>
+		</ul>
+		<div>
+			În cazul unei anomalii la consultarea unei pagini, consemnăm identificatorul, adresa IP, cererea http în cauză și datele necesare pentru analizarea și eliminarea anomaliei.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Securitatea datelor</h3>
+		<div>
+			Utilizăm un număr mare de instrumente tehnice și organizatorice general recunoscute pentru a asigura protecția datelor dumneavoastră cu caracter personal împotriva accesului sau a comunicării neautorizate. Totuși, după cum probabil știți, nu există o protecție perfectă. Prin urmare, nu oferim nicio garanție în această privință.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Măsurile aplicate sunt descrise în pagina <a href="{{ path('page_display', {page: legalPage.slug}) }}">Securitatea datelor</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Securitatea datelor cu caracter personal îi privește și pe utilizatori, care se angajează să păstreze confidențialitatea identificatorului și a parolei lor. Utilizatorii se angajează, de asemenea, să nu își partajeze contul.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Copii de rezervă</h3>
+		<div>
+			Datele șterse dispar imediat de pe site. Ele pot rămâne aproximativ 60 de zile în copiile sale de rezervă, care nu sunt accesibile publicului și sunt utilizate numai pentru a restabili site-ul în cazul unui incident. Ulterior sunt șterse definitiv.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Operatorul datelor</h3>
+		<div>
+			Operatorul, care răspunde de prelucrarea și de protecția datelor, este
+			<strong>{{ legal_var('site-dpo') }}</strong>. Îl puteți contacta prin formularul de contact sau prin mijloacele indicate în Mențiunile legale.
+		</div>
+	</section>
+</div>

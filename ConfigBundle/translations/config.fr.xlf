@@ -648,7 +648,7 @@
             </trans-unit>
             <trans-unit id="BZlFFu5">
                 <source>flash.config_indexnow_error</source>
-                <target>Sitemaps créées, mais IndexNow n'a pas accepté les pages modifiées : %error% Elles seront renvoyées au prochain passage.</target>
+                <target>Sitemaps créés, mais IndexNow n'a pas accepté les pages modifiées : %error% Elles seront renvoyées au prochain passage.</target>
             </trans-unit>
             <trans-unit id="J_JSPbh">
                 <source>flash.config_indexnow_submitted</source>
@@ -684,11 +684,11 @@
             </trans-unit>
             <trans-unit id="VcrLnzm">
                 <source>flash.config_sitemaps_created</source>
-                <target>Sitemaps créées avec succès</target>
+                <target>Sitemaps créés avec succès</target>
             </trans-unit>
             <trans-unit id="x.ODRRJ">
                 <source>flash.config_sitemaps_error</source>
-                <target>Les sitemaps n'ont pas pu être créées : %error%</target>
+                <target>Les sitemaps n'ont pas pu être créés : %error%</target>
             </trans-unit>
             <trans-unit id="8oxIund">
                 <source>flash.content_import_file_too_large</source>
@@ -2596,7 +2596,7 @@
             </trans-unit>
             <trans-unit id="JOx_E7E">
                 <source>label.health_check_security_headers_scope</source>
-                <target>ces en-têtes s'appliquent à tout le site, vérifiées une seule fois via la page d'accueil</target>
+                <target>ces en-têtes s'appliquent à tout le site, vérifiés une seule fois via la page d'accueil</target>
             </trans-unit>
             <trans-unit id="TbBDhdd">
                 <source>label.health_check_security_misconfig_call_failed</source>
@@ -3832,7 +3832,7 @@
             </trans-unit>
             <trans-unit id="CX8vDp9">
                 <source>text.sessions_close</source>
-                <target>Ferme toutes les autres sessions ouvertes sur ce compte, « Se souvenir de moi » compris : utile après avoir utilisé un ordinateur partagé ou perdu un appareil. Vous restez connecté ici.</target>
+                <target>Ferme toutes les autres sessions ouvertes sur ce compte, « Rester connecté » compris : utile après avoir utilisé un ordinateur partagé ou perdu un appareil. Vous restez connecté ici.</target>
             </trans-unit>
             <trans-unit id="g6ka9K.">
                 <source>text.user_created</source>

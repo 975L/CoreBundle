@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Šī vietne izmanto dažādas sīkdatnes un līdzīgas tehnoloģijas, kas iedalītas vairākās kategorijās; katrai no tām saskaņā ar Vispārīgo datu aizsardzības regulu (VDAR) ir sava kārtība:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Sesijas sīkdatne</h2>
+		<div class="text text-justify">
+			Automātiski tiek saglabāta tehniska sīkdatne, kas ir noteikti nepieciešama vietnes darbībai (pārlūkošanai, pierakstīšanās saglabāšanai). Saskaņā ar tiesisko regulējumu šai sīkdatnei jūsu piekrišana nav vajadzīga.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.lv.html.twig', '@c975LUi/models/france/providers/analytics.lv.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Iegultais trešo personu saturs</h2>
+		<div class="text text-justify">
+			Dažās lapās var būt iegults saturs, kas tiek mitināts trešās personas vietnē (piemēram, YouTube video). Šāds saturs saglabā savas sīkdatnes, un tam ir vajadzīga jūsu nepārprotama piekrišana, ko lūdzam lapas apakšā redzamajā banerī. Kamēr neesat devuši piekrišanu, šis saturs netiek ielādēts.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Jūs jebkurā laikā varat mainīt savu izvēli par trešo personu saturu vai izslēgt visas sīkdatnes pārlūkprogrammas iestatījumos. Ja vēlaties uzzināt vairāk, ja rodas šaubas vai ir vajadzīgs precizējums, droši sazinieties ar mums.
+	</div>
+	<div data-legal-id="learn-more">
+		Plašāka informācija par to, ko nosaka likums Francijā: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

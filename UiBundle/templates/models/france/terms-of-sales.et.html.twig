@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Eesmärk</h2>
+		<div>
+			Käesolevate müügitingimuste eesmärk on määrata kindlaks lepingutingimused, mida kohaldatakse kasutaja igale ostule saidil
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Neid kohaldatakse alates nende avaldamisest.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Tingimustega nõustumine</h2>
+		<div>
+			Iga ost saidil
+			<strong>{{ legal_var('site-name') }}</strong>
+			tähendab täielikku ja tingimusteta nõustumist kehtivate müügitingimustega.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Muutmine</h2>
+		<div>
+			Jätame endale võimaluse käesolevaid müügitingimusi igal ajal täielikult või osaliselt muuta. Palume teil neid korrapäraselt lugeda, et olla muudatustega kursis. Tingimusi kohaldatakse alates nende avaldamise hetkest.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Hinnad</h2>
+		<div>
+			Kohaldatakse hindu, mis kehtivad ostu sooritamise päeval saidil
+			<strong>{{ legal_var('site-name') }}</strong>. Hindu võidakse igal ajal muuta. Kõik meie hinnad sisaldavad kõiki makse.
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Maksmine</h2>
+		<div>
+			Ostu eest saab tasuda makseviisidega, mida pakutakse saidil
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.et.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.et.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Kohaletoimetamine</h2>
+		<div>
+			Füüsilised kaubad saadetakse tellimisel pakutud sihtkohtadesse. Digitaalsed kaubad tehakse kättesaadavaks kohe pärast makse kinnitamist, kas allalaadimiseks või kasutaja kontol, ning teenuseid osutatakse nende kirjelduses märgitud korras.
+			<br>
+			Saatmiskulud, võimalik ostusumma, millest alates on saatmine tasuta, ja väljasaatmise aeg on märgitud poes ning neid tuletatakse meelde enne tellimuse lõplikku kinnitamist. Digitaalsete kaupade ja teenuste puhul saatmiskulusid ei ole.
+			<br>
+			Vastavalt Prantsuse tarbijaseadustiku (Code de la consommation) artiklile L 216-1 toimetatakse tellimus, kui muud kuupäeva ei ole märgitud, kohale põhjendamatu viivituseta ja hiljemalt kolmkümmend (30) päeva pärast lepingu sõlmimist. Kui see tähtaeg on möödunud, võib kasutaja lepingu lõpetada, olles eelnevalt nõudnud meilt kohaletoimetamist mõistliku lisatähtaja jooksul, mis on tulemuseta möödunud; sel juhul makstakse talle hiljemalt neliteist (14) päeva pärast lepingu lõpetamist tagasi kõik tasutud summad.
+			<br>
+			Kauba hävimise või kahjustumise riisiko läheb kasutajale üle hetkel, kui tema või tema määratud kolmas isik saab kauba füüsiliselt oma valdusse.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Tagasimaksmine</h2>
+		<div>
+			Kasutamata teenuste eest saab raha tagasi seaduses sätestatud taganemistähtaja jooksul.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Lepingust taganemine</h2>
+		<div>
+			Vastavalt Prantsuse tarbijaseadustiku artiklile L 221-18 on kasutajal lepingust taganemiseks aega neliteist (14) täispäeva, ilma et ta peaks oma otsust põhjendama. Tähtaeg hakkab kulgema kauba müügi korral kauba kättesaamisele järgnevast päevast ja teenuse osutamise korral lepingu sõlmimisele järgnevast päevast. Kui tähtaeg lõpeb laupäeval, pühapäeval või riigipühal, pikeneb see järgmise tööpäevani.
+			<br>
+			Kinnitades teenuse, mille kohest osutamist ta taotleb, nõustub eraisikust kasutaja sellega, et alustame teenuse osutamist enne tähtaja lõppu, ja ta peab tasuma summa, mis vastab talle kuni taganemiseni osutatule.
+			<br>
+			Vastavalt Prantsuse tarbijaseadustiku artiklile L 221-28 ei saa taganemisõigust kasutada digisisu puhul, mida ei tarnita füüsilisel andmekandjal ja mille üleandmine on alanud kasutaja eelneval sõnaselgel nõusolekul ning pärast seda, kui ta on sõnaselgelt loobunud oma taganemisõigusest; see kehtib digitaalsete kaupade kohta, mis tehakse kättesaadavaks kohe pärast makse kinnitamist, kas allalaadimiseks või kasutaja kontol. Taganemisõigust ei saa kasutada ka kaupade puhul, mis on valmistatud kasutaja esitatud nõuete järgi või on selgelt tema vajadustele kohandatud, ega teenuste puhul, mis on tema eelneval sõnaselgel nõusolekul enne tähtaja lõppu täielikult osutatud.
+			<br>
+			Taganemise kord on järgmine:
+		</div>
+		<ol>
+			<li>taganemisotsusest teatatakse meile ühemõttelise avaldusega, võttes meiega ühendust või kasutades allolevat vormi</li>
+			<li>meie töötajad kontrollivad taotluse kehtivust</li>
+			<li>vajaduse korral saadetakse kaup tagasi</li>
+			<li>taotlus rahuldatakse ja kindlaks määratud summa kantakse tagasi kasutatud maksevahendile
+				<strong>VÕI</strong>
+				taotlus lükatakse põhjendustega tagasi</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Taganemisteate näidisvorm</h3>
+		<div class="legal-boxed">
+			(Täitke ja tagastage käesolev vorm üksnes juhul, kui soovite lepingust taganeda.)
+			<br>
+			Kellele:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Käesolevaga soovin/soovime (*) taganeda lepingust, millega on ostetud järgmine kaup (*) / on tellitud järgmine teenus (*):
+			<br>
+			Tellimuse esitamise kuupäev (*) / kättesaamise kuupäev (*):
+			<br>
+			Tarbija nimi / tarbijate nimed:
+			<br>
+			Tarbija(te) aadress(id):
+			<br>
+			Tarbija allkiri / tarbijate allkirjad (ainult juhul, kui käesolev vorm esitatakse paberkandjal):
+			<br>
+			Kuupäev:
+			<br>
+			(*) Mittevajalik maha tõmmata.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Kauba tagastamine</h2>
+		<div>
+			Taganemise korral tuleb kaup meile tagasi saata põhjendamatu viivituseta ja hiljemalt neliteist (14) päeva pärast taganemisotsusest teatamist. Kui poes ei ole märgitud teisiti, kannab tagasisaatmise kulud kasutaja.
+			<br>
+			Kaup tagastatakse komplektsena ja seisukorras, mis võimaldab selle uuesti müüki panna. Kasutaja vastutab ainult kauba väärtuse vähenemise eest, mis on tingitud kauba kasutamisest muul viisil, kui on vaja kauba olemuses, omadustes ja toimimises veendumiseks.
+			<br>
+			Raha, sealhulgas algse standardtarne kulud, makstakse tagasi hiljemalt neliteist (14) päeva pärast kauba tagasisaamist või selle tagasisaatmise kohta tõendi saamist, kasutades sama makseviisi, mida kasutati tellimuse eest tasumisel. Täiendavaid kulusid, mis tulenevad standardtarnest kallimast tarneviisist, ei hüvitata.
+			<br>
+			Kui saadud kaup on kahjustatud, mittetäielik või ei vasta tellimusele, tuleb sellest meile teatada, võttes meiega ühendust: sel juhul korraldame ja tasume selle tagastamise ja asendamise meie, ilma et oleks vaja tugineda taganemisõigusele.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Seadusest tulenevad garantiid</h2>
+		<div>
+			Sõltumata mis tahes müügigarantiist on tarbijast kasutajal allpool esitatud seadusest tulenevad garantiid, mille sõnastus on kindlaks määratud Prantsuse tarbijaseadustiku artiklite D 211-2 (kaubad) ning D 211-3 ja D 211-4 (digisisu ja digiteenused) lisades.
+		</div>
+		<h3 data-legal-id="warranties.goods">Kaubad</h3>
+		<div class="legal-boxed">
+			<p>Tarbijal on alates kauba üleandmisest kaks aastat aega, et nõuda nõuetele mittevastavuse ilmnemise korral seadusest tuleneva vastavusgarantii kohaldamist. Selle aja jooksul peab tarbija tõendama üksnes nõuetele mittevastavuse olemasolu, mitte selle ilmnemise kuupäeva.</p>
+			<p>Kui kauba müügileping näeb ette digisisu või digiteenuse pideva üleandmise või osutamise kauem kui kahe aasta jooksul, kohaldatakse seadusest tulenevat garantiid sellele digisisule või digiteenusele kogu ettenähtud üleandmise või osutamise aja jooksul. Selle aja jooksul peab tarbija tõendama üksnes digisisu või digiteenust mõjutava nõuetele mittevastavuse olemasolu, mitte selle ilmnemise kuupäeva.</p>
+			<p>Seadusest tulenev vastavusgarantii kohustab kauplejat vajaduse korral pakkuma kõiki uuendusi, mis on vajalikud kauba nõuetele vastavuse säilitamiseks.</p>
+			<p>Seadusest tulenev vastavusgarantii annab tarbijale õiguse kauba parandamisele või asendamisele kolmekümne päeva jooksul alates tema nõudest, tasuta ja talle olulist ebamugavust põhjustamata.</p>
+			<p>Kui kaupa parandatakse seadusest tuleneva vastavusgarantii alusel, pikeneb tarbija esialgne garantii kuue kuu võrra.</p>
+			<p>Kui tarbija nõuab kauba parandamist, kuid müüja otsustab selle asendada, uueneb seadusest tulenev vastavusgarantii kaheks aastaks alates kauba asendamise kuupäevast.</p>
+			<p>Tarbija võib nõuda ostuhinna alandamist, jättes kauba endale, või lepingu lõpetada ja saada kauba tagastamisel kogu raha tagasi, kui:</p>
+			<ol>
+				<li>kaupleja keeldub kaupa parandamast või asendamast;</li>
+				<li>kaup parandatakse või asendatakse pärast kolmekümne päeva möödumist;</li>
+				<li>kauba parandamine või asendamine põhjustab tarbijale olulist ebamugavust, eelkõige kui nõuetele mittevastava kauba tagasivõtmise või äraviimise kulud jäävad lõplikult tarbija kanda või kui tema kannab parandatud kauba või asenduskauba paigaldamise kulud;</li>
+				<li>kauba nõuetele mittevastavus püsib hoolimata müüja tulemusteta jäänud katsest viia kaup nõuetega vastavusse.</li>
+			</ol>
+			<p>Tarbijal on õigus kauba hinna alandamisele või lepingu lõpetamisele ka siis, kui nõuetele mittevastavus on nii tõsine, et õigustab kohest hinna alandamist või lepingu lõpetamist. Sel juhul ei pea tarbija eelnevalt nõudma kauba parandamist ega asendamist.</p>
+			<p>Tarbijal ei ole õigust müügilepingut lõpetada, kui nõuetele mittevastavus on ebaoluline.</p>
+			<p>Iga ajavahemik, mil kaupa ei saa selle parandamise või asendamise tõttu kasutada, peatab garantii järelejäänud aja kulgemise kuni korda tehtud kauba üleandmiseni.</p>
+			<p>Eespool nimetatud õigused tulenevad Prantsuse tarbijaseadustiku artiklite L. 217-1 kuni L. 217-32 kohaldamisest.</p>
+			<p>Müüjat, kes pahauskselt takistab seadusest tuleneva vastavusgarantii kohaldamist, võib karistada tsiviiltrahviga kuni 300 000 eurot, mida võib suurendada kuni 10%-ni keskmisest aastakäibest (Prantsuse tarbijaseadustiku artikkel L. 241-5).</p>
+			<p>Tarbijal on Prantsuse tsiviilseadustiku (Code civil) artiklite 1641 kuni 1649 alusel ka seadusest tulenev garantii varjatud puuduste suhtes kahe aasta jooksul alates puuduse avastamisest. See garantii annab õiguse hinna alandamisele, kui kaup jäetakse endale, või kogu raha tagasisaamisele kauba tagastamisel.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digisisu ja digiteenused</h3>
+		<div class="legal-boxed">
+			<p>Tarbijal on alates digisisu üleandmisest või digiteenuse osutamisest kaks aastat aega, et nõuda nõuetele mittevastavuse ilmnemise korral seadusest tuleneva vastavusgarantii kohaldamist. Ühe aasta jooksul alates üleandmise või osutamise kuupäevast peab tarbija tõendama üksnes nõuetele mittevastavuse olemasolu, mitte selle ilmnemise kuupäeva.</p>
+			<p>Kui leping näeb ette digisisu pideva üleandmise või digiteenuse pideva osutamise, kohaldatakse seadusest tulenevat garantiid sellele digisisule või digiteenusele kogu ettenähtud üleandmise või osutamise aja jooksul. Selle aja jooksul peab tarbija tõendama üksnes nõuetele mittevastavuse olemasolu, mitte selle ilmnemise kuupäeva.</p>
+			<p>Seadusest tulenev vastavusgarantii toob kaasa kohustuse pakkuda kõiki uuendusi, mis on vajalikud digisisu või digiteenuse nõuetele vastavuse säilitamiseks.</p>
+			<p>Seadusest tulenev vastavusgarantii annab tarbijale õiguse sellele, et digisisu või digiteenus viiakse pärast tema nõuet põhjendamatu viivituseta nõuetega vastavusse, tasuta ja talle olulist ebamugavust põhjustamata.</p>
+			<p>Tarbija võib nõuda hinna alandamist, jättes digisisu või digiteenuse endale, või lepingu lõpetada ja saada digisisust või digiteenusest loobumisel kogu raha tagasi, kui:</p>
+			<ol>
+				<li>kaupleja keeldub digisisu või digiteenust nõuetega vastavusse viimast;</li>
+				<li>digisisu või digiteenuse nõuetega vastavusse viimine viibib põhjendamatult;</li>
+				<li>digisisu või digiteenust ei ole võimalik nõuetega vastavusse viia ilma tarbijale kulusid tekitamata;</li>
+				<li>digisisu või digiteenuse nõuetega vastavusse viimine põhjustab tarbijale olulist ebamugavust;</li>
+				<li>digisisu või digiteenuse nõuetele mittevastavus püsib hoolimata kaupleja tulemusteta jäänud katsest viia see nõuetega vastavusse.</li>
+			</ol>
+			<p>Tarbijal on õigus hinna alandamisele või lepingu lõpetamisele ka siis, kui nõuetele mittevastavus on nii tõsine, et õigustab kohest hinna alandamist või lepingu lõpetamist. Sel juhul ei pea tarbija eelnevalt nõudma digisisu või digiteenuse nõuetega vastavusse viimist.</p>
+			<p>Kui nõuetele mittevastavus on ebaoluline, on tarbijal õigus leping tühistada ainult juhul, kui leping ei näe ette hinna tasumist.</p>
+			<p>Iga ajavahemik, mil digisisu või digiteenus ei ole selle uuesti nõuetega vastavusse viimise tõttu kättesaadav, peatab garantii järelejäänud aja kulgemise, kuni taas nõuetele vastav digisisu üle antakse või digiteenust osutatakse.</p>
+			<p>Eespool nimetatud õigused tulenevad Prantsuse tarbijaseadustiku artiklite L. 224-25-1 kuni L. 224-25-31 kohaldamisest.</p>
+			<p>Kauplejat, kes pahauskselt takistab seadusest tuleneva vastavusgarantii kohaldamist, võib karistada tsiviiltrahviga kuni 300 000 eurot, mida võib suurendada kuni 10%-ni keskmisest aastakäibest (Prantsuse tarbijaseadustiku artikkel L. 242-18-1).</p>
+			<p>Lisaks on tarbijal Prantsuse tsiviilseadustiku artiklite 1641 kuni 1649 alusel seadusest tulenev garantii varjatud puuduste suhtes kahe aasta jooksul alates puuduse avastamisest. See garantii annab õiguse hinna alandamisele, kui digisisu või digiteenus jäetakse endale, või kogu raha tagasisaamisele digisisust või digiteenusest loobumisel.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Vastutus</h2>
+		<div>
+			Me ei vastuta tellimuse täitmata jätmise või mittenõuetekohase täitmise eest, mille põhjuseks on kas kasutaja või ajutine vääramatu jõud; vastasel juhul võidakse algatada tagasimaksemenetlus.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Vaidlused</h2>
+		<div>
+			Vaidluse korral toimitakse järgmiselt:
+		</div>
+		<ol>
+			<li>võetakse meiega ühendust, et leida lahendus kokkuleppel</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>kui rahuldavat vastust ei saada, pöördutakse tasuta tarbijavaidluste lahendaja poole:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>kui kokkuleppele ei jõuta, võetakse ühendust
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">tarbijavaidluste lahendajaga</a>
+				</li>
+			{% endif %}
+			<li>viimase võimalusena pöördutakse pädevasse kohtusse</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Kohaldatav õigus ja kohtualluvus</h2>
+		<div>
+			Käesolevatele müügitingimustele kohaldatakse Prantsuse õigust. Kõik käesolevate tingimuste tõlgendamise ja täitmisega seotud vaidlused kuuluvad Prantsuse kohtute ainupädevusse, täpsemalt nende kohtute pädevusse, mis asuvad Prantsusmaa departemangus, kus on selle ettevõtte asukoht, mis annab välja saiti
+			<strong>{{ legal_var('site-name') }}</strong>, ilma et see piiraks tarbija võimalust pöörduda oma elukohajärgsesse kohtusse (Prantsuse tarbijaseadustiku artikkel R.631-3).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Muud sätted</h2>
+		<div>
+			Kui mõni müügitingimuste osa osutub mis tahes põhjusel ebaseaduslikuks, kehtetuks või kohaldamatuks, loetakse asjaomased sätted kirjapanemata jäetuks, ilma et see mõjutaks ülejäänud sätete kehtivust, mida kohaldatakse edasi, välja arvatud juhul, kui tegemist on ajendava ja määrava tingimusega, mis viis ostuni saidil
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Kõik kaebused tuleb esitada meile saidil märgitud kontaktivõimaluste kaudu.<br>
+			Müügitingimustele kohaldatakse Prantsuse õigust.
+		</div>
+	</section>
+</div>

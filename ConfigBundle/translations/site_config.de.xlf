@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>URL-Schema der mobilen App der Website (zum Beispiel „papacalin“), an das der Anmeldecode eines Mitglieds übergeben wird. Mehrere durch Kommas getrennt. Leer lassen, wenn die Website keine App hat: Die Anmeldung einer App wird dann abgelehnt.</target>
+                <target>URL-Schema der mobilen App der Website (zum Beispiel „mysite“), an das der Anmeldecode eines Mitglieds übergeben wird. Mehrere durch Kommas getrennt. Leer lassen, wenn die Website keine App hat: Die Anmeldung einer App wird dann abgelehnt.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

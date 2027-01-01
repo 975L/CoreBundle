@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Tárgy</h2>
+		<div>
+			A jelen Általános szerződési feltételek (ÁSZF) célja, hogy meghatározzák a felhasználó által a webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			végrehajtott valamennyi vásárlásra alkalmazandó szerződéses feltételeket. Az ÁSZF a közzétételétől alkalmazandó.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Elfogadás</h2>
+		<div>
+			A webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>)
+			történő bármely vásárlás a hatályos ÁSZF teljes körű és fenntartás nélküli elfogadását jelenti.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Módosítás</h2>
+		<div>
+			Fenntartjuk a jogot, hogy a jelen ÁSZF-et egészben vagy részben, bármikor módosítsuk. Kérjük, rendszeresen olvassa el, hogy megismerje a változásokat. Az ÁSZF a közzétételétől alkalmazandó.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Árak</h2>
+		<div>
+			A vásárlás napján a webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>) érvényes árak alkalmazandók. Az árak bármikor módosulhatnak. Minden árunk bruttó ár, azaz valamennyi adót tartalmazza.
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Fizetés</h2>
+		<div>
+			A vásárlás a webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>) felkínált fizetési módokkal történik.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.hu.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.hu.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Szállítás</h2>
+		<div>
+			A fizikai termékeket a megrendeléskor felkínált célállomásokra küldjük. A digitális termékek a fizetés jóváhagyásától elérhetők, letöltéssel vagy a felhasználói fiókban, a szolgáltatásokat pedig a leírásukban megadott módon nyújtjuk.
+			<br>
+			A szállítási költséget, azt az esetleges vásárlási összeget, amelytől a szállítás ingyenes, valamint a feladási határidőt a webáruházban feltüntetjük, és a megrendelés végleges jóváhagyása előtt ismét megjelenítjük. A digitális termékekért és a szolgáltatásokért nem számítunk fel szállítási költséget.
+			<br>
+			A francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L 216-1. cikke értelmében, más időpont megjelölése hiányában a megrendelést indokolatlan késedelem nélkül, de legkésőbb a szerződés megkötését követő harminc (30) napon belül teljesítjük. E határidő lejárta után a felhasználó megszüntetheti a szerződést, ha előzőleg ésszerű póthatáridő kitűzésével felszólított bennünket a teljesítésre, és ez eredménytelen maradt; ebben az esetben a teljes befizetett összeget legkésőbb a szerződés megszüntetését követő tizennégy (14) napon belül visszatérítjük.
+			<br>
+			Az áru elvesztésének vagy károsodásának kockázata akkor száll át a felhasználóra, amikor ő vagy az általa kijelölt harmadik személy az árut fizikailag birtokba veszi.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Visszatérítés</h2>
+		<div>
+			Az igénybe nem vett szolgáltatások díja a jogszabályban előírt elállási határidőn belül visszatéríthető.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Elállás</h2>
+		<div>
+			A francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L 221-18. cikke értelmében a felhasználónak tizennégy (14) teljes nap áll rendelkezésére, hogy indokolás nélkül elálljon a szerződéstől. Ez a határidő áruk adásvétele esetén az áru átvételét követő napon, szolgáltatásnyújtás esetén a szerződés megkötését követő napon kezdődik. Ha szombaton, vasárnap vagy munkaszüneti napon jár le, a következő munkanapig meghosszabbodik.
+			<br>
+			Az azonnali teljesítéssel kért szolgáltatás jóváhagyásával a magánszemély felhasználó elfogadja, hogy a szolgáltatás nyújtását a határidő lejárta előtt megkezdjük, és köteles megfizetni az elállásáig részére nyújtott szolgáltatásnak megfelelő összeget.
+			<br>
+			A francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L 221-28. cikke értelmében az elállási jog nem gyakorolható olyan, nem tárgyi adathordozón nyújtott digitális tartalom esetében, amelynek teljesítése a felhasználó kifejezett előzetes beleegyezésével és az elállási jogáról való kifejezett lemondása után kezdődött meg; ez a helyzet azoknál a digitális termékeknél, amelyek a fizetés jóváhagyásától elérhetők, letöltéssel vagy a felhasználói fiókban. Nem gyakorolható továbbá a felhasználó által megadott jellemzőknek megfelelően elkészített vagy egyértelműen személyre szabott áruk esetében, sem az olyan szolgáltatások esetében, amelyeket a felhasználó kifejezett előzetes beleegyezésével a határidő lejárta előtt teljes egészében teljesítettek.
+			<br>
+			Az elállás menete a következő:
+		</div>
+		<ol>
+			<li>Az elállási döntés közlése velünk egyértelmű nyilatkozat útján, kapcsolatfelvétellel vagy az alábbi nyomtatványon</li>
+			<li>A kérelem érvényességének ellenőrzése szolgálataink által</li>
+			<li>Adott esetben az áru visszaküldése</li>
+			<li>A kérelem elfogadása és a megállapított összeg jóváírása az igénybe vett fizetési módon,
+				<strong>VAGY</strong>
+				a kérelem indokolással ellátott elutasítása</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Elállásinyilatkozat-minta</h3>
+		<div class="legal-boxed">
+			(Csak a szerződéstől való elállási szándék esetén töltse ki és juttassa vissza.)
+			<br>
+			Címzett:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Alulírott/ak (*) kijelentem/kijelentjük (*), hogy elállok/elállunk (*) az alábbi áru adásvételére (*)/az alábbi szolgáltatás nyújtására (*) irányuló szerződéstől:
+			<br>
+			Megrendelés időpontja (*)/átvétel időpontja (*):
+			<br>
+			A fogyasztó(k) neve:
+			<br>
+			A fogyasztó(k) címe:
+			<br>
+			A fogyasztó(k) aláírása (kizárólag a nyomtatvány papíron történő megküldése esetén):
+			<br>
+			Kelt:
+			<br>
+			(*) A nem kívánt rész törlendő.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Visszaküldés</h2>
+		<div>
+			Elállás esetén az árut indokolatlan késedelem nélkül, de legkésőbb az elállási döntés közlését követő tizennégy (14) napon belül vissza kell küldeni részünkre. A visszaküldés költségeit a felhasználó viseli, kivéve, ha a webáruház másként rendelkezik.
+			<br>
+			Az árut hiánytalanul, újraértékesíthető állapotban kell visszaküldeni. A felhasználó kizárólag az áru olyan értékcsökkenéséért felel, amely az áru jellegének, tulajdonságainak és működésének megállapításához szükséges kezelést meghaladó használatból ered.
+			<br>
+			A visszatérítésre, amely az eredeti, szokásos szállítási költséget is magában foglalja, legkésőbb az áru visszaérkezését vagy feladásának igazolását követő tizennégy (14) napon belül kerül sor, a megrendeléshez használttal azonos fizetési móddal. A szokásos ajánlatnál költségesebb szállítási mód többletköltségeit nem térítjük vissza.
+			<br>
+			Ha az áru sérülten, hiányosan vagy a megrendeléstől eltérően érkezik meg, ezt kapcsolatfelvétel útján jelezni kell nekünk: ilyenkor a visszaküldéséről és a cseréjéről mi gondoskodunk a saját költségünkre, anélkül, hogy az elállási jogra hivatkozni kellene.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Jogszabályban előírt szavatosság</h2>
+		<div>
+			A fogyasztónak minősülő felhasználót a kereskedelmi jótállástól függetlenül megilletik az alább ismertetett, jogszabályban előírt szavatossági jogok, a francia fogyasztóvédelmi törvénykönyv (Code de la consommation) D 211-2. (áruk), D 211-3. és D 211-4. (digitális tartalmak és szolgáltatások) cikkének mellékleteiben rögzített szöveg szerint.
+		</div>
+		<h3 data-legal-id="warranties.goods">Áruk</h3>
+		<div class="legal-boxed">
+			<p>A fogyasztó az áru átadásától számított két éven belül érvényesítheti a jogszabályban előírt megfelelőségi szavatosságot, ha hibás teljesítés mutatkozik. E határidőn belül a fogyasztónak csak a hiba fennállását kell bizonyítania, a hiba megjelenésének időpontját nem.</p>
+			<p>Ha az áru adásvételi szerződése digitális tartalom vagy digitális szolgáltatás két évnél hosszabb ideig tartó, folyamatos nyújtását írja elő, a jogszabályban előírt szavatosság erre a digitális tartalomra vagy digitális szolgáltatásra a nyújtás előirányzott időszakának teljes tartama alatt alkalmazandó. Ezen időszak alatt a fogyasztónak csak a digitális tartalmat vagy digitális szolgáltatást érintő hiba fennállását kell bizonyítania, a hiba megjelenésének időpontját nem.</p>
+			<p>A jogszabályban előírt megfelelőségi szavatosság alapján a kereskedő adott esetben köteles biztosítani az áru szerződésszerűségének fenntartásához szükséges valamennyi frissítést.</p>
+			<p>A jogszabályban előírt megfelelőségi szavatosság alapján a fogyasztó a kérésétől számított harminc napon belül díjmentesen és számára okozott jelentős kényelmetlenség nélkül jogosult az áru kijavítására vagy kicserélésére.</p>
+			<p>Ha az árut a jogszabályban előírt megfelelőségi szavatosság keretében kijavítják, a fogyasztó eredeti szavatossága hat hónappal meghosszabbodik.</p>
+			<p>Ha a fogyasztó az áru kijavítását kéri, de az eladó a kicserélést írja elő, a jogszabályban előírt megfelelőségi szavatosság az áru kicserélésének napjától számított kétéves időtartamra megújul.</p>
+			<p>A fogyasztó az áru megtartása mellett vételárcsökkentést kaphat, vagy az áru visszaadása ellenében, a teljes vételár visszatérítésével megszüntetheti a szerződést, ha:</p>
+			<ol>
+				<li>a kereskedő megtagadja az áru kijavítását vagy kicserélését;</li>
+				<li>az áru kijavítására vagy kicserélésére harminc napnál hosszabb idő elteltével kerül sor;</li>
+				<li>az áru kijavítása vagy kicserélése jelentős kényelmetlenséget okoz a fogyasztónak, különösen, ha a nem szerződésszerű áru visszavételének vagy elszállításának költségeit véglegesen a fogyasztó viseli, vagy ha ő viseli a kijavított vagy a csereként kapott áru üzembe helyezésének költségeit;</li>
+				<li>az áru hibája az eladónak a szerződésszerűvé tételre irányuló, eredménytelen kísérlete ellenére továbbra is fennáll.</li>
+			</ol>
+			<p>A fogyasztó az áru árának csökkentésére vagy a szerződés megszüntetésére akkor is jogosult, ha a hiba olyan súlyos, hogy indokolja az azonnali árcsökkentést vagy a szerződés azonnali megszüntetését. Ebben az esetben a fogyasztó nem köteles előzetesen kérni az áru kijavítását vagy kicserélését.</p>
+			<p>A fogyasztó nem jogosult az adásvétel megszüntetésére, ha a hiba jelentéktelen.</p>
+			<p>Minden olyan időszak, amely alatt az áru kijavítása vagy kicserélése miatt nem használható, a kijavított áru átadásáig felfüggeszti a szavatosság hátralévő idejének folyását.</p>
+			<p>A fent említett jogok a francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L. 217-1–L. 217-32. cikkének alkalmazásából erednek.</p>
+			<p>Az az eladó, aki rosszhiszeműen akadályozza a jogszabályban előírt megfelelőségi szavatosság érvényesítését, legfeljebb 300 000 euró összegű polgári bírsággal sújtható, amely az éves átlagos árbevétel 10%-áig emelhető (a francia fogyasztóvédelmi törvénykönyv [Code de la consommation] L. 241-5. cikke).</p>
+			<p>A fogyasztót a francia polgári törvénykönyv (Code civil) 1641–1649. cikke alapján a hiba felfedezésétől számított két évig a rejtett hibákra vonatkozó, jogszabályban előírt szavatosság is megilleti. Ez a szavatosság az áru megtartása esetén árcsökkentésre, az áru visszaadása ellenében pedig teljes visszatérítésre jogosít.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitális tartalmak és szolgáltatások</h3>
+		<div class="legal-boxed">
+			<p>A fogyasztó a digitális tartalom vagy digitális szolgáltatás nyújtásától számított két éven belül érvényesítheti a jogszabályban előírt megfelelőségi szavatosságot, ha hibás teljesítés mutatkozik. A nyújtás időpontjától számított egy éven belül a fogyasztónak csak a hiba fennállását kell bizonyítania, a hiba megjelenésének időpontját nem.</p>
+			<p>Ha a szerződés a digitális tartalom vagy digitális szolgáltatás folyamatos nyújtását írja elő, a jogszabályban előírt szavatosság erre a digitális tartalomra vagy digitális szolgáltatásra a nyújtás előirányzott időszakának teljes tartama alatt alkalmazandó. Ezen időszak alatt a fogyasztónak csak a hiba fennállását kell bizonyítania, a hiba megjelenésének időpontját nem.</p>
+			<p>A jogszabályban előírt megfelelőségi szavatosság magában foglalja a digitális tartalom vagy digitális szolgáltatás szerződésszerűségének fenntartásához szükséges valamennyi frissítés biztosításának kötelezettségét.</p>
+			<p>A jogszabályban előírt megfelelőségi szavatosság alapján a fogyasztó a kérését követően indokolatlan késedelem nélkül, díjmentesen és számára okozott jelentős kényelmetlenség nélkül jogosult a digitális tartalom vagy digitális szolgáltatás szerződésszerűvé tételére.</p>
+			<p>A fogyasztó a digitális tartalom vagy digitális szolgáltatás megtartása mellett árcsökkentést kaphat, vagy a digitális tartalomról vagy digitális szolgáltatásról való lemondás ellenében, a teljes ár visszatérítésével megszüntetheti a szerződést, ha:</p>
+			<ol>
+				<li>a kereskedő megtagadja a digitális tartalom vagy digitális szolgáltatás szerződésszerűvé tételét;</li>
+				<li>a digitális tartalom vagy digitális szolgáltatás szerződésszerűvé tétele indokolatlanul késik;</li>
+				<li>a digitális tartalom vagy digitális szolgáltatás szerződésszerűvé tétele nem lehetséges a fogyasztóra háruló költség nélkül;</li>
+				<li>a digitális tartalom vagy digitális szolgáltatás szerződésszerűvé tétele jelentős kényelmetlenséget okoz a fogyasztónak;</li>
+				<li>a digitális tartalom vagy digitális szolgáltatás hibája a kereskedőnek a szerződésszerűvé tételre irányuló, eredménytelen kísérlete ellenére továbbra is fennáll.</li>
+			</ol>
+			<p>A fogyasztó árcsökkentésre vagy a szerződés megszüntetésére akkor is jogosult, ha a hiba olyan súlyos, hogy indokolja az azonnali árcsökkentést vagy a szerződés azonnali megszüntetését. Ebben az esetben a fogyasztó nem köteles előzetesen kérni a digitális tartalom vagy digitális szolgáltatás szerződésszerűvé tételét.</p>
+			<p>Ha a hiba jelentéktelen, a fogyasztó csak akkor jogosult a szerződés felbontására, ha a szerződés nem ír elő árfizetést.</p>
+			<p>Minden olyan időszak, amely alatt a digitális tartalom vagy digitális szolgáltatás a szerződésszerűség helyreállítása miatt nem érhető el, az ismét szerződésszerű digitális tartalom vagy digitális szolgáltatás nyújtásáig felfüggeszti a szavatosság hátralévő idejének folyását.</p>
+			<p>A fent említett jogok a francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L. 224-25-1–L. 224-25-31. cikkének alkalmazásából erednek.</p>
+			<p>Az a kereskedő, aki rosszhiszeműen akadályozza a jogszabályban előírt megfelelőségi szavatosság érvényesítését, legfeljebb 300 000 euró összegű polgári bírsággal sújtható, amely az éves átlagos árbevétel 10%-áig emelhető (a francia fogyasztóvédelmi törvénykönyv [Code de la consommation] L. 242-18-1. cikke).</p>
+			<p>A fogyasztót ezenfelül a francia polgári törvénykönyv (Code civil) 1641–1649. cikke alapján a hiba felfedezésétől számított két évig a rejtett hibákra vonatkozó, jogszabályban előírt szavatosság is megilleti. Ez a szavatosság a digitális tartalom vagy digitális szolgáltatás megtartása esetén árcsökkentésre, a digitális tartalomról vagy digitális szolgáltatásról való lemondás ellenében pedig teljes visszatérítésre jogosít.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Felelősség</h2>
+		<div>
+			Nem vállalunk felelősséget a megrendelés teljesítésének elmaradásáért vagy hibás teljesítéséért, ha az a felhasználónak felróható, vagy időben nem tartós vis maiorból ered; ellenkező esetben visszatérítési eljárás indítható.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Jogviták</h2>
+		<div>
+			Jogvita esetén a következő eljárást kell követni:
+		</div>
+		<ol>
+			<li>Kapcsolatfelvétel velünk a békés rendezés érdekében</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Kielégítő válasz hiányában a fogyasztói jogvitákat rendező közvetítés díjmentesen igénybe vehető a következő közvetítőnél:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Ennek sikertelensége esetén kapcsolatfelvétel egy
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">fogyasztói jogvitákat rendező közvetítővel</a>
+				</li>
+			{% endif %}
+			<li>Végső esetben az illetékes bírósághoz fordulás</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Alkalmazandó jog – Joghatóság és illetékesség</h2>
+		<div>
+			A jelen ÁSZF-re a francia jog az irányadó. Az e feltételek értelmezésével és teljesítésével kapcsolatos minden jogvita a francia bíróságok kizárólagos joghatóságába, azon belül különösen a webhelyet
+			(<strong>{{ legal_var('site-name') }}</strong>) kiadó vállalkozás székhelye szerinti francia megyében (département) található bíróságok illetékességébe tartozik, azzal, hogy a fogyasztó a lakóhelye szerinti bírósághoz is fordulhat (a francia fogyasztóvédelmi törvénykönyv [Code de la consommation] R.631-3. cikke).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Egyéb rendelkezések</h2>
+		<div>
+			Ha az ÁSZF valamely része bármilyen okból jogellenesnek, érvénytelennek vagy alkalmazhatatlannak bizonyulna, az érintett rendelkezéseket nem létezőnek kell tekinteni, ami nem érinti a továbbra is alkalmazandó többi rendelkezés érvényességét, kivéve, ha olyan, indítékul szolgáló és meghatározó feltételről van szó, amely a vásárláshoz vezetett a webhelyen
+			(<strong>{{ legal_var('site-name') }}</strong>).<br>
+			Minden panaszt a webhelyen megadott kapcsolatfelvételi módokon kell eljuttatni hozzánk.<br>
+			Az ÁSZF-re a francia jog az irányadó.
+		</div>
+	</section>
+</div>

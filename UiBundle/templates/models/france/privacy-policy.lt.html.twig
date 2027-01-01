@@ -1,0 +1,233 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Privatumo politika yra neatsiejama svetainės
+		<strong>{{ legal_var('site-name') }}</strong>
+		naudojimo sąlygų dalis.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Asmens duomenys</h2>
+		<div>
+			Apskritai svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>
+			galite naršyti nenurodydami, kas esate. Jums naršant svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>, jūsų naršyklė automatiškai perduoda įvairius duomenis, reikalingus techninei naršymo stebėsenai. Dalis informacijos analizuojama tik statistikos tikslais, o paskui ištrinama.
+		</div>
+		<div>
+			Siekdami apsaugoti jūsų privatumą ir asmens duomenis, kuriuos mums patikite laisva valia ir savo iniciatyva (pvz., kurdami naudotojo paskyrą), įsipareigojame be jūsų sutikimo NEATSKLEISTI šios informacijos kitoms bendrovėms ir (arba) organizacijoms, kad jos ją naudotų savo tikslais.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>El. pašto adresai</h2>
+		<div>
+			Mums paliktų el. pašto adresų neplatiname. Jie naudojami tik bendrauti su jumis{% if config('site-has-accounts') %} ir kaip prisijungimo prie svetainės vardas{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Paieška svetainėje</h2>
+		<div>
+			Svetainės paieškoje užduoti klausimai kartu su viešų svetainės puslapių ištraukomis siunčiami dirbtinio intelekto paslaugų teikėjui, kuris parengia atsakymą. Jie saugomi be jokios jūsų tapatybę nurodančios informacijos (be IP adreso, paskyros ar slapuko), kad už tą patį atsakymą nereikėtų mokėti du kartus ir kad žinotume, ko svetainėje dar trūksta. Klausimas, kurio niekas nebeužduoda, ištrinamas pasibaigus saugojimo laikotarpiui (dienų skaičius: {{ legal_var('ui-ai-assistant-site-retention-days') }}). Neveskite čia asmens duomenų.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Paskyra</h2>
+		<div>
+			Jūsų paskyroje svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>
+			bus bent galiojantis el. pašto adresas ir asmeninis slaptažodis. Jūsų paskyros informaciją saugo Bendrasis duomenų apsaugos reglamentas (BDAR) ir Prancūzijos duomenų apsaugos įstatymas („Informatique et Libertés“).<br>
+			Įrašyta informacija skirta tik svetainei
+			<strong>{{ legal_var('site-name') }}</strong>
+			ir neperduodama jokiai trečiajai šaliai, išskyrus skirsnyje „Trečiųjų šalių paslaugos“ galbūt nurodytus paslaugų teikėjus.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Slaptažodžių politika</h2>
+		<div>
+			Saugumo sumetimais saugoma tik jūsų slaptažodžio maišos reikšmė
+			<strong>(vienakryptis atspaudas, iš kurio slaptažodžio atkurti neįmanoma)</strong>.
+			Vis dėlto rekomenduojama nenaudoti to paties slaptažodžio keliose skirtingose svetainėse. Slaptažodis suteikia prieigą prie jūsų paskyros svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>, todėl rūpestingai jį saugokite. Joks su mūsų tarnybomis ar trečiąja šalimi susijęs asmuo jokiomis aplinkybėmis negali teisėtai prašyti jūsų slaptažodžio.<br>
+			Pamiršę paskyros slaptažodį, galite pasinaudoti funkcija „Pamiršote slaptažodį?“: jūsų bus paprašyta nurodyti savo el. pašto adresą ir galėsite įvesti naują slaptažodį, kad vėl galėtumėte naudotis savo paskyra svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Prisijungimas piršto atspaudu arba veidu</h2>
+		<div>
+			Jei įrenginyje įjungiate prisijungimą piršto atspaudu arba veidu, saugome įrenginio sukurtą viešąjį raktą, įrenginio pavadinimą, įjungimo datą ir paskutinio naudojimo datą. Jūsų piršto atspaudas ir veido duomenys niekada nepalieka įrenginio ir mūsų nepasiekia. Įrenginį galima pašalinti savo paskyroje, o pakeitus slaptažodį pašalinami visi įrenginiai.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' arba ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.lt.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.lt.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.lt.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.lt.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Trečiųjų šalių paslaugos</h2>
+		<div>
+			Kai kurias svetainės <strong>{{ legal_var('site-name') }}</strong> funkcijas padeda teikti paslaugų teikėjai, kurie tokiu atveju gauna tik jų paslaugai būtinus duomenis. Kai kurie iš jų gali tvarkyti duomenis už Europos Sąjungos ribų, taikydami BDAR numatytas apsaugos priemones (sprendimas dėl tinkamumo arba standartinės sutarčių sąlygos).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.lt.html.twig', '@c975LUi/models/france/providers/captcha.lt.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Prisijungimas naudojantis išorine paslauga ({{ oauthNames }})</h3>
+		<div>
+			Jei nusprendžiate prisijungti naudodamiesi išorine paslauga ({{ oauthNames }}), pasirinkta paslauga mums perduoda jūsų el. pašto adresą, kurį ji yra patikrinusi; nieko daugiau nesaugome. Tokiu atveju ši paslauga žino, kad naudojatės svetaine <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Jūsų teisės</h2>
+		<div>
+			Pagal galiojančius teisės aktus svetainės
+			<strong>{{ legal_var('site-name') }}</strong>
+			naudotojai turi šias teises:
+		</div>
+		<ul class="text text-justify">
+			<li>teisę susipažinti su savo duomenimis, juos ištaisyti, atnaujinti, papildyti ar ištrinti;</li>
+			<li>teisę bet kuriuo metu atšaukti sutikimą;</li>
+			<li>teisę apriboti savo duomenų tvarkymą;</li>
+			<li>teisę nesutikti su savo asmens duomenų tvarkymu;</li>
+			<li>teisę pateikti skundą priežiūros institucijai;</li>
+			<li>teisę į pateiktų duomenų perkeliamumą.</li>
+		</ul>
+		<div>
+			Jei norite sužinoti, kaip svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>
+			naudojami jūsų asmens duomenys, prašyti juos ištaisyti arba nesutikti su jų tvarkymu, galite susisiekti su mumis per kontaktų formą arba teisinėje informacijoje nurodytais būdais.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Taisyklės</h2>
+		<div>
+			Šiose privatumo taisyklėse aprašoma, kaip tvarkome jūsų asmens duomenis. Asmens duomenis renkame, naudojame ir jais dalijamės tam, kad svetainė
+			<strong>{{ legal_var('site-name') }}</strong>
+			tinkamai veiktų ir būtų apsaugota. Kitaip tariant, esame jūsų asmens duomenų „duomenų valdytojas“. Šios taisyklės taikomos nuo jų paskelbimo dienos.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Taisyklių keitimas</h3>
+		<div>
+			Pasiliekame galimybę bet kada pakeisti visas šias taisykles ar jų dalį. Kviečiame reguliariai jas peržiūrėti ir susipažinti su padarytais pakeitimais. Jos taikomos nuo paskelbimo momento.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Duomenų rinkimas</h3>
+		<div>
+			Svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>
+			skelbiama informacija prieinama viešai. Mūsų serveriai, kuriuose saugomi ir tvarkomi jūsų asmens duomenys, yra Europos Sąjungoje arba šalyje, kurios duomenų apsaugos lygį pripažįsta Europos Komisija, pavyzdžiui, Šveicarijoje; dalį šių duomenų gali gauti tik skirsnyje „Trečiųjų šalių paslaugos“ galbūt nurodyti paslaugų teikėjai ten aprašytomis sąlygomis.
+		</div>
+		<div>
+			Renkame ir saugome šiuos asmens duomenis:
+		</div>
+		<ul class="text text-justify">
+			<li>el. pašto adresą</li>
+			<li>prisijungimo duomenis, puslapių peržiūrų statistiką ir srauto į svetainę ir iš jos statistiką (svetainė:
+				<strong>{{ legal_var('site-name') }}</strong>)
+			</li>
+			<li>kitą informaciją, visų pirma naudotojo IP adresą ir standartinę serverio žurnalo informaciją</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Duomenų naudojimas</h3>
+		<div>
+			Naudotojų asmens duomenis naudojame tam, kad galėtume:
+		</div>
+		<ul class="text text-justify">
+			<li>teikti savo paslaugas</li>
+			<li>spręsti ginčus ir nustatyti problemas</li>
+			<li>skatinti saugius sandorius ir taikyti savo taisykles</li>
+			<li>pasinaudoti naudotojų patirtimi, įvertinti susidomėjimą mūsų paslaugomis ir informuoti naudotojus apie mūsų paslaugas ir jų atnaujinimus</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Duomenų perdavimas</h3>
+		<div>
+			<strong>Jūsų asmens duomenų trečiosioms šalims neparduodame ir nenuomojame</strong>, tačiau mums gali tekti atskleisti asmens duomenis, kad įvykdytume teisines prievoles, taikytume savo taisykles, atsakytume į pretenzijas, apsaugotume bet kurio asmens teises ar turtą arba užtikrintume jo saugumą.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Duomenų saugojimas</h3>
+		<div>
+			Jūsų asmens duomenis, laikydamiesi teisės aktų reikalavimų, saugome tik tiek, kiek būtina siekiamiems tikslams.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Žurnalo failai</h3>
+		<div>
+			Kiekvieną kartą apsilankius svetainėje
+			<strong>{{ legal_var('site-name') }}</strong>, mūsų sistema automatiškai įrašo į žurnalo failus duomenis ir informaciją apie kompiuterio, iš kurio jungiamasi, sistemą. Renkami šie duomenys:
+		</div>
+		<ul class="text text-justify">
+			<li>informacija apie naršyklės tipą, kalbą ir naudojamą versiją;</li>
+			<li>naudotojo operacinė sistema;</li>
+			<li>naudotojo interneto paslaugų teikėjas;</li>
+			<li>naudotojo IP adresas;</li>
+			<li>prisijungimo data ir laikas / laiko juosta;</li>
+			<li>užklausos turinys;</li>
+			<li>prieigos būsena / http būsenos kodas;</li>
+			<li>tinklalapiai, iš kurių naudotojo sistema pateko į mūsų svetainę;</li>
+			<li>tinklalapiai, kuriuos naudotojo sistema peržiūrėjo per mūsų svetainę;</li>
+			<li>perduotų duomenų kiekis;</li>
+		</ul>
+		<div>
+			Jei peržiūrint puslapį įvyksta klaida, įrašome naudotojo identifikatorių, IP adresą, atitinkamą http užklausą ir duomenis, būtinus klaidai išanalizuoti ir pašalinti.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Duomenų sauga</h3>
+		<div>
+			Naudojame daug visuotinai pripažintų techninių ir organizacinių priemonių, kad apsaugotume jūsų asmens duomenis nuo neteisėtos prieigos ar atskleidimo. Vis dėlto, kaip tikriausiai žinote, tobulos apsaugos nėra. Todėl šiuo atžvilgiu jokios garantijos nesuteikiame.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Taikomos priemonės aprašytos puslapyje <a href="{{ path('page_display', {page: legalPage.slug}) }}">Duomenų sauga</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Asmens duomenų saugumas priklauso ir nuo pačių naudotojų, kurie įsipareigoja neatskleisti savo prisijungimo vardo ir slaptažodžio. Naudotojai taip pat įsipareigoja nesidalyti savo paskyra.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Atsarginės kopijos</h3>
+		<div>
+			Ištrinti duomenys iš svetainės dingsta iš karto. Jie gali dar maždaug 60 dienų išlikti jos atsarginėse kopijose, kurios viešai neprieinamos ir naudojamos tik svetainei atkurti įvykus incidentui. Paskui jie ištrinami visam laikui.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Duomenų valdytojas</h3>
+		<div>
+			Duomenų valdytojas, atsakingas ir už duomenų apsaugą, –
+			<strong>{{ legal_var('site-dpo') }}</strong>. Su juo galite susisiekti per kontaktų formą arba teisinėje informacijoje nurodytais būdais.
+		</div>
+	</section>
+</div>

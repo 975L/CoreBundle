@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Androidi rakendust allkirjastavate sertifikaatide SHA-256 sõrmejäljed, üks rea kohta: Play Console’i oma (seadistamine, rakenduse allkirjastamine) ja teie enda testversioonide oma. Valesti kirjutatud sõrmejälge eiratakse.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Saidi rakenduse paketinimi Google Plays (näiteks „com.exemple.app“). Koos sertifikaadi sõrmejälgedega võimaldab see rakendusel ise Google’i akna avada ja kasutada saidi jaoks salvestatud sõrmejälgi.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Saidi mobiilirakenduse URL-i skeem (näiteks „mysite“), kuhu saadetakse tagasi liikme sisselogimiskood. Mitu skeemi eraldage komadega. Kui saidil rakendust ei ole, jätke tühjaks: siis rakenduse ühendamisest keeldutakse.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Saidi rakenduse identifikaator App Store’is („Bundle ID“, näiteks „com.exemple.app“). Koos Apple’i meeskonna identifikaatoriga võimaldab see rakendusel ise Apple’i akna avada ja kasutada saidi jaoks salvestatud sõrmejälgi ja nägusid.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Saidi aadressid, mille iPhone avab rakenduses, kui see on paigaldatud, üks rea kohta; muutuvat osa tähistab „*“ (näiteks „/catalogue/*“). Kui väli on tühi, ei avane ükski link rakenduses. Androidi rakendus määrab enda aadressid ise.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Liige loob oma kontolt oma alla 15-aastaste laste profiilid (vanema nõusolek, Prantsuse andmekaitseseaduse „Informatique et libertés“ artikkel 45): hüüdnimi ja parool, millega laps logib ise sisse laste sisselogimise lehel.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Mida autorluse märge „Majutab“ jaluses kuvab: none, logo, name või logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Mida autorluse märge „Teostus:“ jaluses kuvab: none, logo, name või logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>E-posti aadress, millelt kirju saadetakse, nt contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Nimi, mida kasutatakse saidilt teavituste saatmisel.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>E-posti aadress vastuste jaoks (valikuline, muidu kasutatakse saatmisaadressi)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Vastuste e-posti aadressiga seotud nimi</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>E-posti aadress, kuhu saabuvad teavitused (kontakt, tellimused...), nt contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Nimi, mida kasutatakse saidi teavituste saamisel.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Administraator, kes logib tundmatust brauserist parooliga sisse, saab e-postiga 6-kohalise koodi, mille ta peab enne saidile pääsemist sisestama. Seejärel tuntakse brauser ära 30 päeva jooksul või järgmise parooli muutmiseni. Kui e-kirja ei õnnestu saata, toimub sisselogimine ilma koodita.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Selle saidi jaoks loodud „Sign in with Apple“ võtme identifikaator („Key ID“), 10 märki.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Selle võtme .p8-faili kogu sisu, mille Apple lubab alla laadida ainult ühe korra. Ärge seda kunagi jagage: juba ainuüksi sellega saab end Apple’i ees selleks saidiks esitada.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Selle saidi jaoks Apple Developeri kontol loodud teenuste identifikaator („Services ID“): koos kolme järgmise seadistusega lülitab see sisselogimislehel sisse nupu „Jätka Apple’iga“, mida Apple nõuab Google’i pakkuvalt iPhone’i rakenduselt. Vaadake juhendit „Ühenda Apple’i sisselogimine“. Kui te ei soovi Apple’i sisselogimist pakkuda, jätke tühjaks.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Apple Developeri konto meeskonna identifikaator („Team ID“), 10 märki, kuvatakse lehel „Membership details“.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Google Cloudi konsoolis loodud „iOS“-tüüpi OAuth-kliendi identifikaator, samas projektis kui saidi oma. Kui iPhone’i rakendust ei ole, jätke tühjaks: Google’iga sisselogimine käib siis brauseri kaudu.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Selle saidi Google’i projekti kliendi identifikaator („OAuth-kliendi ID“), mis lülitab sisselogimislehel sisse nupu „Jätka Google’iga“. Vaadake juhendit „Ühenda Google’i sisselogimine“. Kui te ei soovi Google’i sisselogimist pakkuda, jätke tühjaks.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Ülaltoodud identifikaatorile vastav kliendi saladus. Ärge seda kunagi jagage: juba ainuüksi sellega saab end Google’i ees selleks saidiks esitada.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Pakub liikmetele lisaks teistele viisidele võimalust logida sisse oma seadme sõrmejälje, näo või koodiga. Kõik jääb seadmesse: sait ei saa sõrmejälge ega nägu.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Autorluse märke sõnastus jaluses: made („Teostus:“) või powered („Platvorm:“), kui sait kasutab süsteemi, kuid ei ole selle tehtud</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Avab aadressi /api/mcp: tehisaru agent (Claude Code, Claude Desktop…) tegutseb seal oma pääsutõendi konto õigustega, piirdudes sellega, mida pääsutõend lubab. Kui see on märkimata, vastab aadress 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Riik, kust saiti hallatakse, nagu seda kuvatakse failis humans.txt, nt France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Faili humans.txt plokk „THANKS“, üks tänu rea kohta (raamistikud, autorid, kaasaaitajad).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Teatab IndexNow’le (Bing, Yandex, Seznam, Naver) uutest, muudetud ja kustutatud lehtedest iga kord, kui saidikaardid luuakse, et need vaadataks uuesti läbi mõne minutiga, mitte alles järgmisel saidikaardi lugemisel. Vaikimisi sisse lülitatud, ainult tootmiskeskkonnas, mitte kunagi saidil, mis on otsimootorite eest suletud. Google IndexNow’d ei kasuta.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Saidi ühelauseline kokkuvõte, mida kasutatakse faili llms.txt tsiteeritud sissejuhatusena. Kui see on tühi ja ükski moodul ei deklareeri pealkirjaga URL-e, siis faili llms.txt ei kirjutata.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Robotid, mis blokeeritakse, kui ülaltoodud seadistus on sisse lülitatud, JSON-massiivina. Loetud lehti tsiteerivad vastusemootorid (Claude-User, OAI-SearchBot, PerplexityBot…) on teadlikult välja jäetud: nende blokeerimine vähendaks ainult nähtavust.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Kogukonna loend, mille põhjal teie loendit igal ööl täiendatakse, lisamata sinna kunagi vastusemootoreid. Kui soovite loendit käsitsi hallata, sisestage „none“: siis ei laadita midagi alla. Kui see on tühi, kirjutatakse järgmisel konfiguratsioonide laadimisel kirjesse uuesti vaikeallikas.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blokeerib robotid, mis koguvad lehti mudelite treenimiseks. Vaikimisi sisse lülitatud. Vastusemootoreid (Claude-User, OAI-SearchBot, PerplexityBot…) ei blokeerita kunagi: nad loevad lehte, et küsimusele vastata ja lehte tsiteerida, ning just nemad loevad faili llms.txt. Igal juhul on see vaid soovitus, mille järgimist miski ei taga.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Failis robots.txt keelatud teed JSON-massiivina (nt ["/*.pdf$"]). Kui väli on tühi, võib läbi vaadata kogu saidi.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Kirjutatakse muutmata kujul faili robots.txt rühma „User-agent: *“ selle jaoks, mida ülaltoodud seadistused ei hõlma. Privaatne sait ei deklareeri peale omaenda reegli midagi, seega neid ridu sinna ei kirjutata.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Eemaldab selle saidi otsimootoritest: robots.txt keelab siis igasuguse läbivaatamise ja faili llms.txt ei kirjutata. See on üksnes soovitus: mis peab jääma kättesaamatuks, peab olema sisselogimise taga, mitte kunagi selle seadistuse taga.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Mitu päeva rida muudatuste logis alles hoitakse. 0 säilitab kõik.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Müüja postiaadress, mida kasutatakse müügitingimuste taganemisvormil. Valikuline, kodust hallatava saidi puhul jätke tühjaks.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Lause, mida kuvatakse vanusemärgisega kirjete juures (raamat, toode). Kui väli on tühi, ei kuvata midagi (HTML lubatud)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Autor, kes märgitakse metaandmetesse</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Varundatava MySQL-i andmebaasi nimi</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL-i host varukoopiate jaoks</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL-i parool varukoopiate jaoks</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL-i kasutaja varukoopiate jaoks</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Muud MySQL-i andmebaasid, millest sait sõltub (näiteks kõrvale paigaldatud statistikatööriist), komadega eraldatult. Need varundatakse samade pääsuandmetega nagu põhiandmebaas, igast andmebaasist eraldi arhiiv: kontol peab seega olema juurdepääs neile kõigile. Kui väli on tühi, varundatakse ainult põhiandmebaas</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>E-posti aadress varundamise aruannete ja vigade jaoks</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Kui selle aja jooksul ei ole ühtegi varukoopiat kirja pandud, kuvab töölaud hoiatuse. See on ainus märk, mille täielikult seiskunud varundamine endast anda saab</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Kui selle aja jooksul ei ole ükski koopia serverist välja jõudnud, kuvab töölaud hoiatuse. Varukoopia, mis ei ole kunagi masinast lahkunud, ei kaitse millegi eest</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Väljaspool serverit hoitava koopia rclone’i sihtkoht kujul „remote:tee“ (nt storagebox:example.com). Pääsuandmed jäävad rclone’i konfiguratsiooni, mitte kunagi siia. Kui väli on tühi, ei saadeta midagi: siis käib varukoopiaid toomas väline masin</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Mitme päeva varukoopiaid serveris hoitakse. Väljaspool serverit tuleb koopiaid hoida kauem, muidu laaditakse iga kord uuesti alla see, mis äsja kustutati. 0 säilitab kõik arhiivid</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Tarbijavaidluste lahendaja, kelle juurde sait kuulub: nimi, aadress ja kontaktandmed, mis märgitakse müügitingimustesse (eraisikutele müümiseks kohustuslik)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Avalik kontakti e-posti aadress, mida kuvatakse õiguslikel lehtedel</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Avalik kontakttelefoni number, mida kuvatakse õiguslikel lehtedel</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Vastutava väljaandja nimi (õigusteabe jaoks nõutav)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Vastutava väljaandja elukoha linn või departemang</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Vastutava töötleja täisnimi, nõutav privaatsuspoliitika jaoks</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Saidi avamise kuupäev (AAAA-KK-PP)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Kui see on märkimata, ei kirjelda privaatsuspoliitika enam kontot, parooli ega sisselogimistunnust: saidil, kus neid ei ole, kirjeldaks see tekst olematut andmetöötlust. Jätke märgituks niipea, kui mõni konto on olemas, isegi kui registreerumine on suletud. Kuna User-olem asub saidi aluskoodis, mitte moodulis, ei saa seda automaatselt määrata.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Mitme päeva seisundikontrollide ajalugu andmebaasis hoitakse. Iga kontrolli viimane tulemus säilitatakse alati, olenemata selle vanusest. 0 säilitab kogu ajaloo</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Majutusteenuse pakkuja logo tee või URL</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Majutusteenuse pakkuja nimi, kuvatakse siis, kui autorluse märge näitab nime</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>Majutusteenuse pakkuja URL, nt https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Saidi majutusteenuse pakkuja, kuvatakse õigusteabes (HTML lubatud)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Arendaja/agentuuri logo tee või URL</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Arendaja/agentuuri nimi, kuvatakse siis, kui autorluse märge näitab nime</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>Arendaja/agentuuri URL, nt https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Lülitab hooldusrežiimi sisse (true) või välja (false)</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Räsi, millega pääseb hooldusrežiimis saidile (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>E-posti aadress, kuhu teatatakse olulistest Messengeri saatmistõrgetest (valikuline)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Mitu päeva Messengeri saatmata jäänud sõnumeid enne kustutamist säilitatakse. 0 säilitab kõik</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Veebisaidi nimi, nt Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Mitu päeva katkine link pärast viimast päringut loendisse jääb. 0 säilitab kõik.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Saidi omanik, kuvatakse õigusteabes (HTML lubatud)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Saidi tootja/arendaja, kuvatakse õigusteabes (HTML lubatud)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Vastab samalt aadressilt tulevatele päringuhoogudele koodiga 429 (IPv6 puhul arvestatakse /64 vahemikku): lubatud on 60 päringut 10 sekundi jooksul. Kaitseb andmebaasiühenduste arvu, mille andmekogumishoog võib ammendada. Seirekonsooli enda päringuid ei arvestata.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Uus konto jääb suletuks ka pärast aadressi kinnitamist: te saate e-kirja konto omaniku nime ja kinnitamisnupuga, seejärel teatatakse talle. Nime nägemiseks lisage registreerumisvormile väljad „firstname“ ja „lastname“.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Konfiguratsiooni jaoks nõutav roll, nt ROLE_ADMIN (vaikimisi)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Roll, mis avab halduskeskkonna ja ei midagi muud, nt ROLE_CONTRIBUTOR (vaikimisi): iga ekraan otsustab ise, kas lubab kaastöölisi</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Toimetaja toimingute jaoks nõutav roll, nt ROLE_EDITOR (vaikimisi)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>E-posti aadress, kuhu teatada turvanõrkusest; selle annavad security.txt ja andmeturbe leht (kui väli on tühi, kasutatakse kontakti e-posti aadressi)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Jagatud võti, mille konsool peab selle saidi olekuaruande lugemiseks esitama – vähemalt 32 märki, nt „openssl rand -hex 32“ (tühja või lühema võtme korral ei vastata kellelegi)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Ajavöönd, milles kuupäevi kuvatakse nii saidil kui ka halduskeskkonnas. Salvestatakse need endiselt serveri aja järgi</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>Veebisaidi URL, nt https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>Privaatsuspoliitika URL, nt https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Kasutustingimuste URL, nt https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Saada saidile (aadress „E-post (saaja)“) e-kiri iga kord, kui luuakse kasutajakonto</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Konto, kuhu ei ole nii mitme päeva jooksul sisse logitud, muudetakse anonüümseks, sest IKÜM-i järgi ei tohi isikuandmeid piiramatult säilitada. CNIL soovitab umbes 3 aastat (1095). 0 säilitab kõik kontod</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Mitu päeva enne anonüümseks muutmist saab konto omanik esimese e-kirja, enne viimast meeldetuletust. 0 või viimase meeldetuletuse omast väiksem arv saadab ainult viimase</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Mitu päeva enne anonüümseks muutmist saab konto omanik e-kirja kutsega sisse logida; konto säilitamiseks sellest piisab</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Valitavad lisarollid (peale ROLE_USERi), JSON-massiiv, nt ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Androidi rakenduse sertifikaadi sõrmejäljed</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Androidi rakenduse paketinimi</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Mobiilirakenduste URL-i skeemid</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>iPhone’i rakenduse identifikaator</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>iPhone’i rakenduses avatavad aadressid</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Laste profiilid</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Kuva autorluse märge „Majutab“</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Kuva autorluse märge „Teostus:“</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-post (saatja)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>E-posti nimi (saatja)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-post (vastuse aadress)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>E-posti nimi (vastuse aadress)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-post (saaja)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>E-posti nimi (saaja)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>E-postiga saadetav kood administraatoritele uues seadmes</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Apple’i Key ID (sisselogimine)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Apple’i privaatvõti, .p8-fail (sisselogimine)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Apple’i Services ID (sisselogimine)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Apple’i Team ID (sisselogimine)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>iPhone’i rakenduse Google’i kliendi ID</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Google’i OAuth-kliendi ID (sisselogimine)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Google’i OAuth-kliendi saladus (sisselogimine)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Sisselogimine sõrmejälje või näoga</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Autorluse märke „Teostus:“ sõnastus</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Ava sait tehisaru agentidele (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – riik</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – tänud</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – teata muudetud lehtedest</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – kokkuvõte</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – tehisaru robotite loend</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – tehisaru robotite allikas</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – blokeeri tehisaru robotid</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – keelatud teed</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – lisaread</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – sait väljaspool otsimootoreid</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Muudatuste logi säilitusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Postiaadress</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Vanusehoiatus</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Saidi autor</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Varundatav andmebaas</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Varundatava andmebaasi host</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Varundatava andmebaasi parool</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Varundatava andmebaasi kasutaja</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Täiendavad varundatavad andmebaasid</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Varundamise e-post</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Varukoopia suurim vanus (tundides)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Väljaspool serverit hoitava koopia suurim vanus (tundides)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Sihtkoht väljaspool serverit (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Varukoopiate säilitusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Tarbijavaidluste lahendaja</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Kontakti e-post</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Kontakttelefon</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Vastutav väljaandja</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Vastutava väljaandja elukoht</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Vastutav töötleja</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Saidi avamise kuupäev</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Saidil on kasutajakontod</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Seisundikontrolli säilitusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Majutusteenuse pakkuja logo</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Majutusteenuse pakkuja nimi</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>Majutusteenuse pakkuja URL</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Saidi majutusteenuse pakkuja</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Teostaja logo</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Teostaja nimi</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>Teostaja URL</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Saidi hooldus</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Saidi hooldusräsi</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Messengeri hoiatuste e-post</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Messengeri tõrgete säilitusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Saidi nimi</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Katkiste linkide säilitusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Saidi omanik</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Saidi tootja</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Päringute arvu piiramine</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Kinnitamist vajavad registreerumised</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Saidi administraatori roll</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Saidi kaastöölise roll</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Saidi toimetaja roll</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-post turvanõrkusest teatamiseks</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Olekuaruande võti</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Ajavöönd</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>Saidi URL</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>Privaatsuspoliitika URL</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Kasutustingimuste URL</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Teavitus konto loomisest</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Tegevuseta päevi enne anonüümseks muutmist</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Esimene meeldetuletus enne anonüümseks muutmist (päevades)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Viimane meeldetuletus enne anonüümseks muutmist (päevades)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Saadaolevad kasutajarollid</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

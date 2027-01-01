@@ -1,5 +1,20 @@
 # ChangeLog
 
+## v1.132.0
+
+Twelve more languages, English for a visitor the site does not speak to
+
+- Interface in Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic, the spoken narrations staying in English, French and Spanish (01/01/2027)
+- Legal models: shipped in the same languages (01/01/2027)
+- User, report and review forms: seeded in the same languages (01/01/2027)
+- French and English screens: buttons and screens quoted under their real names (01/01/2027)
+- Legal notice: linked legal pages named in the reader's language (01/01/2027)
+- Privacy policy in French: a password told hashed, no longer encrypted (01/01/2027)
+- Terms: link to the consumer mediators in https (01/01/2027)
+- LocaleListener: a browser asking for a language the site does not offer answered in English, no longer in the default language; a visitor announcing none, as crawlers do, still gets the default one (01/01/2027)
+- LocalizedRouteNegotiator: Norwegian browsers (`nb`, `nn`) redirected to the `no` url (01/01/2027)
+- SiteLocales: `preferred()`, the language a request is answered in (01/01/2027)
+
 ## v1.131.7
 
 CI actions up to date

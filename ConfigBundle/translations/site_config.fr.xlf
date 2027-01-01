@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>Schéma d'URL de l'application mobile du site (par exemple « papacalin »), auquel est renvoyé le code de connexion d'un membre. Plusieurs séparés par des virgules. Laisser vide si le site n'a pas d'application : la connexion d'une application est alors refusée.</target>
+                <target>Schéma d'URL de l'application mobile du site (par exemple « mysite »), auquel est renvoyé le code de connexion d'un membre. Plusieurs séparés par des virgules. Laisser vide si le site n'a pas d'application : la connexion d'une application est alors refusée.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>
@@ -340,7 +340,7 @@
             </trans-unit>
             <trans-unit id="Cni6boK">
                 <source>description.user_creation_notification</source>
-                <target>Envoyer un email au site (adresse « Email destinataire ») à chaque création de compte utilisateur</target>
+                <target>Envoyer un email au site (adresse « Email (destinataire) ») à chaque création de compte utilisateur</target>
             </trans-unit>
             <trans-unit id="qUH2vtE">
                 <source>description.user_inactivity_days</source>

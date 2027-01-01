@@ -31,6 +31,18 @@ class TermsOfSalesModelTest extends TestCase
         yield ['fi', 'tili'];
         yield ['da', 'konto'];
         yield ['pl', 'koncie'];
+        yield ['el', 'λογαριασμ'];
+        yield ['cs', 'účtu'];
+        yield ['hu', 'fiók'];
+        yield ['ro', 'contul'];
+        yield ['sk', 'účte'];
+        yield ['bg', 'акаунт'];
+        yield ['hr', 'korisničkom računu'];
+        yield ['sl', 'uporabniškem računu'];
+        yield ['et', 'konto'];
+        yield ['lv', 'kontā'];
+        yield ['lt', 'paskyr'];
+        yield ['is', 'aðgangi notandans'];
     }
 
     #[DataProvider('locales')]
@@ -84,13 +96,25 @@ class TermsOfSalesModelTest extends TestCase
         yield ['fi'];
         yield ['da'];
         yield ['pl'];
+        yield ['el'];
+        yield ['cs'];
+        yield ['hu'];
+        yield ['ro'];
+        yield ['sk'];
+        yield ['bg'];
+        yield ['hr'];
+        yield ['sl'];
+        yield ['et'];
+        yield ['lv'];
+        yield ['lt'];
+        yield ['is'];
     }
 
     /** @return iterable<array{string, string}> */
     public static function jurisdictions(): iterable
     {
         foreach (['terms-of-sales', 'terms-of-use'] as $model) {
-            foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
+            foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'] as $locale) {
                 yield $model . '.' . $locale => [$model, $locale];
             }
         }

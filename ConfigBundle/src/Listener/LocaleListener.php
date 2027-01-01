@@ -71,20 +71,10 @@ class LocaleListener
         // hasPreviousSession() rather than getSession(), which would start a session - and a cookie - for every anonymous visitor of the front
         $chosen = $request->hasPreviousSession() ? $request->getSession()->get($sessionKey) : null;
 
-        // Falls back on what the browser asks for and, failing any match, on the first locale declared
+        // Falls back on what the browser asks for and, failing any match, on English
         $request->setLocale(\is_string($chosen) && \in_array($chosen, $locales, true)
             ? $chosen
-            : $this->browserLanguage($request, $locales));
-    }
-
-    // The browser's language among the site's, "no" answering for the "nb" and "nn" Norwegian browsers send
-    /** @param list<string> $locales */
-    private function browserLanguage(Request $request, array $locales): ?string
-    {
-        $norwegian = \in_array('no', $locales, true) ? array_diff(['nb', 'nn'], $locales) : [];
-        $language = $request->getPreferredLanguage([...$locales, ...$norwegian]);
-
-        return \in_array($language, $norwegian, true) ? 'no' : $language;
+            : $this->siteLocales->preferred($request));
     }
 
     // Drops "?_locale=xx" after a menu pick, except back office, already redirected and sessionless visitors

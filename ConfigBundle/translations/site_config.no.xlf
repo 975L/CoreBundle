@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>URL-skjemaet til nettstedets mobilapp (for eksempel «papacalin»), dit innloggingskoden til et medlem sendes tilbake. Flere skilles med komma. La stå tomt hvis nettstedet ikke har noen app: tilkobling fra en app blir da avvist.</target>
+                <target>URL-skjemaet til nettstedets mobilapp (for eksempel «mysite»), dit innloggingskoden til et medlem sendes tilbake. Flere skilles med komma. La stå tomt hvis nettstedet ikke har noen app: tilkobling fra en app blir da avvist.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

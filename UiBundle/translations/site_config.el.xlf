@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="el" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Κλειδί κρυπτογράφησης («Cipher key») του λογαριασμού συνεργάτη go.cam</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Κλειδί υπογραφής («Hmac key») του λογαριασμού συνεργάτη go.cam, που εγγυάται ότι ένα αποτέλεσμα προέρχεται πράγματι από το go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Αναγνωριστικό του λογαριασμού συνεργάτη go.cam (σελίδα «Standard implementation» του χώρου συνεργατών). Μαζί με τα δύο κλειδιά, κλείνει πίσω από έναν έλεγχο ηλικίας κάθε περιεχόμενο που δηλώνεται για 18 ετών και άνω</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Το εργαλείο που ελέγχει την ηλικία των επισκεπτών (παρέχεται το go.cam). Αν μείνει κενό, κανένα περιεχόμενο δεν κλείνει. Τα στοιχεία σύνδεσής του συμπληρώνονται στις καταχωρίσεις που φέρουν το όνομά του</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>URL του backend AI για τις ερωτήσεις του πίνακα ελέγχου. Κενό = απενεργοποιημένο (δεν παρέχεται κανένα προεπιλεγμένο backend).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Για να λειτουργήσει, ενεργοποιήστε το και συμπληρώστε ένα endpoint και ένα διακριτικό</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Διακριτικό Bearer που στέλνεται στο endpoint του βοηθού AI του πίνακα ελέγχου</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>Κλειδί API LLM του βοηθού που απαντά για το περιεχόμενο αυτού του ιστότοπου, με χρέωση στον κάτοχό του</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Βασικό URL του API, υποχρεωτικό: το πλήρες URL του endpoint messages για την Anthropic, η βάση του προϊόντος για ένα API συμβατό με OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Όνομα που εμφανίζεται στο σήμα της αναζήτησης, ακολουθούμενο από την ένδειξη (AI). Αν μείνει κενό, ο βοηθός ονομάζεται Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Μοντέλο της αναζήτησης στον ιστότοπο, υποχρεωτικό: μια κενή καταχώριση αφήνει τη λειτουργία κλειστή</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Πάροχος AI της αναζήτησης στον ιστότοπο: anthropic, openai ή euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Πλήθος ημερών μετά τις οποίες διαγράφεται μια ερώτηση που δεν έκανε ξανά κανείς (90 από προεπιλογή): ένας επισκέπτης μπορεί να έγραψε σε αυτήν δεδομένα προσωπικού χαρακτήρα</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>Κλειδί API του παρόχου που επιλέχθηκε, με χρέωση στον κάτοχό του</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Βασικό URL του API, υποχρεωτικό όποιος και αν είναι ο πάροχος: το πλήρες URL του endpoint messages για την Anthropic, η βάση του προϊόντος για ένα API συμβατό με OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Μοντέλο LLM του Donovan (Writer), υποχρεωτικό όποιος και αν είναι ο πάροχος: κανένα εφεδρικό μοντέλο δεν υπάρχει στον κώδικα, μια κενή καταχώριση αφήνει τη λειτουργία κλειστή</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Πάροχος AI του Donovan (Writer): anthropic, openai ή euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Ελέγξτε τον πάροχο και το κλειδί API που έχουν ρυθμιστεί για τον Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Συμπληρώστε τον πάροχο και το κλειδί API του Donovan (Writer) για να ενεργοποιηθεί η αναδιατύπωση</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Η τελευταία κλήση προς τον πάροχο απέτυχε (ανακλημένο κλειδί, εξαντλημένο υπόλοιπο, βλάβη): οι επισκέπτες βλέπουν «η αναζήτηση δεν είναι διαθέσιμη»</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Αναγνωριστικό του ιστότοπου στο Matomo (ακέραιος)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>URL της εγκατάστασης Matomo, π.χ. https://matomo.example.com. Αν συμπληρωθεί μαζί με το ID, ενεργοποιεί το Matomo εκτός του μπάνερ cookies - μόνο για ρύθμιση που εξαιρείται σύμφωνα με τη γαλλική αρχή CNIL (ανωνυμοποιημένη IP, χωρίς διασταύρωση δεδομένων, cookie ≤13 μήνες, σεβασμός του DNT)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Το εργαλείο που μετρά την επισκεψιμότητα του ιστότοπου (παρέχεται το Matomo). Αν μείνει κενό, δεν μετριέται τίποτα. Οι ρυθμίσεις του συμπληρώνονται στις καταχωρίσεις που φέρουν το όνομά του</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Το εργαλείο κατά των ρομπότ για τις δημόσιες φόρμες (παρέχεται το Google reCAPTCHA). Αν μείνει κενό, οι φόρμες διατηρούν την παγίδα και τη χρονική καθυστέρηση. Τα κλειδιά του συμπληρώνονται στις καταχωρίσεις που φέρουν το όνομά του</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Κατώφλι βαθμολογίας (από 0 έως 1) κάτω από το οποίο το ReCaptcha v3 θεωρεί ύποπτη την υποβολή</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Μυστικό κλειδί για το ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Κλειδί ιστότοπου για το ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Αν ενεργοποιηθεί, ένας ROLE_SUPER_ADMIN βλέπει μια προεπισκόπηση αντί να γίνει πραγματική αποστολή</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Τομείς email που απορρίπτουν οι δημόσιες φόρμες, επιπλέον της λίστας της κοινότητας, σε μορφή πίνακα JSON. Ένας τομέας απορρίπτει και τους υποτομείς του: το «my.id» απορρίπτει το «exemple.my.id».</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Η λίστα της κοινότητας με τους τομείς email μίας χρήσης, που λαμβάνεται κάθε νύχτα και απορρίπτεται από τις δημόσιες φόρμες. Βάλτε «none» για να κρατήσετε μόνο τη δική σας λίστα: τότε δεν γίνεται καμία λήψη. Αν μείνει κενή, η καταχώριση γράφεται ξανά με την προεπιλεγμένη πηγή στην επόμενη φόρτωση των διαμορφώσεων.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Ενεργοποίηση της χρήσης του cookie consent</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Ελάχιστος χρόνος, σε δευτερόλεπτα, ανάμεσα στην εμφάνιση και την αποστολή μιας δημόσιας φόρμας, πριν θεωρηθεί ότι πρόκειται για bot</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Χρώμα φόντου. Κενό = προεπιλεγμένο χρώμα</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Βασικό χρώμα (κουμπιά, τίτλοι, σύνδεσμοι, περιβάλλον διαχείρισης). Κενό = προεπιλεγμένο χρώμα</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Κύριο χρώμα στη σκοτεινή λειτουργία. Κενό = χρησιμοποιείται το κύριο χρώμα</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Δευτερεύον χρώμα του ιστότοπου. Κενό = προεπιλεγμένο χρώμα</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Δευτερεύον χρώμα στη σκοτεινή λειτουργία. Κενό = χρησιμοποιείται το δευτερεύον χρώμα</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Χρώμα του κειμένου. Κενό = προεπιλεγμένο χρώμα</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Προαιρετική γραμματοσειρά για σήματα/ετικέτες/υπέρτιτλους. Κενό = προεπιλεγμένη γραμματοσειρά</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Γραμματοσειρά του κυρίως κειμένου. Κενό = προεπιλεγμένη γραμματοσειρά</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Γραμματοσειρά των τίτλων (h1-h6). Κενό = προεπιλεγμένη γραμματοσειρά</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Λειτουργία εμφάνισης που εφαρμόζεται σε όλο τον ιστότοπο για όλους τους επισκέπτες</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Ετικέτες ιδιοκτησίας που ζητούν υπηρεσίες τρίτων (Pinterest, Meta, Bing…), στη μορφή όνομα=τιμή, χωρισμένες με κόμμα αν είναι περισσότερες, για παράδειγμα p:domain_verify=abc123. Καθεμία δημοσιεύεται ως ετικέτα meta σε όλες τις σελίδες. Για την Google προτιμάται η επαλήθευση με εγγραφή DNS, που καλύπτει ολόκληρο τον τομέα</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Εμφανίζει τον σύνδεσμο «Αναφορά προβλήματος» κάτω από τις σελίδες, τα βιβλία και τα βήματα των βίντεο που αφήνουν ανοιχτά οι ρυθμίσεις των αναφορών. Κάθε αναφορά στέλνεται με email και διατηρείται για έναν χρόνο. Αφήστε το στο false για να μη λαμβάνετε καμία.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Επιτρέπει στους επισκέπτες να γράφουν κριτικές και εμφανίζει όσες έχουν δημοσιευτεί. Το μενού εποπτείας παραμένει διαθέσιμο σε κάθε περίπτωση. Αφήστε το στο false όσο δεν περιμένετε κριτικές.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Διαβάζεται μόνο αν ο παραπάνω πάροχος είναι η Google. Ένα κλειδί προγράμματος περιήγησης δημοσιεύεται αναγκαστικά στη σελίδα που φορτώνει ο επισκέπτης: αυτό που το προστατεύει είναι ο περιορισμός ανά αναφορέα HTTP που ορίζεται στην κονσόλα Google Cloud, όχι αυτό το πεδίο που το κρύβει εδώ.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Η υπηρεσία που εμφανίζει τους χάρτες ενός μπλοκ «Χάρτης». Το «leaflet» (OpenStreetMap) και το «openfreemap» (OpenFreeMap, πιο ευκρινές σε κάθε επίπεδο εστίασης) δεν ζητούν ούτε κλειδί ούτε λογαριασμό και δεν τοποθετούν κανένα cookie. Η Google ζητά κλειδί API, λογαριασμό χρέωσης, τη συγκατάθεση του επισκέπτη πριν από την εμφάνιση του χάρτη και μια Content-Security-Policy που να κατονομάζει τα host της: χωρίς αυτά ο χάρτης παραμένει μια λίστα τοποθεσιών, χωρίς καμία εξήγηση.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Τι σχεδιάζει τα έγγραφα που δίνει ο ιστότοπος σε PDF. Το «Αυτόματα» χρησιμοποιεί το WeasyPrint όπου είναι εγκατεστημένο στον διακομιστή — το αποτέλεσμα είναι εκεί σαφώς καλύτερο — και αλλιώς καταφεύγει στη μηχανή που συνοδεύει το bundle και λειτουργεί παντού. Επιλέξτε συγκεκριμένη μηχανή για να παράγουν όλα τα περιβάλλοντά σας ακριβώς το ίδιο έγγραφο.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Αφήστε το κενό αν η εντολή «weasyprint» εντοπίζεται ως έχει. Σε κοινόχρηστη ή διαχειριζόμενη φιλοξενία είναι συχνά εγκατεστημένη σε ξεχωριστό περιβάλλον Python: δώστε τότε την πλήρη διαδρομή της, για παράδειγμα /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Ποσοστό μιας ιστορίας ή ενός βίντεο που πρέπει να έχει παιχτεί πραγματικά, με μέτρηση από τον διακομιστή, για να υπολογιστεί μία ακρόαση (και να κερδηθεί ό,τι δίνει ο ιστότοπος για αυτήν). Η απευθείας μετάβαση στο τέλος δεν μετρά καθόλου</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Μία ή δύο φράσεις για το τι κάνει η εφαρμογή, που εμφανίζει το Android στο παράθυρο εγκατάστασης μαζί με τα στιγμιότυπα οθόνης της εφαρμογής (γραφικά ιστότοπου). Το πολύ 300 χαρακτήρες, καμία αν μείνει κενό</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Επιτρέπει την εγκατάσταση του ιστότοπου ως εφαρμογής σε τηλέφωνο ή υπολογιστή, με μια σελίδα που εμφανίζεται εκτός σύνδεσης</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Κλειδώνει την εγκατεστημένη εφαρμογή σε κατακόρυφο ή οριζόντιο προσανατολισμό. Αν μείνει κενό, η οθόνη ακολουθεί το τηλέφωνο</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Διαδρομή της σελίδας που δέχεται έναν σύνδεσμο από το μενού «Κοινοποίηση» του τηλεφώνου (παράμετροι title, text και url). Καμία αν μείνει κενό</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Όνομα που εμφανίζεται κάτω από το εικονίδιο της εφαρμογής, το πολύ 12 χαρακτήρες. Αν μείνει κενό, το όνομα του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Το σύμβολο με το οποίο βαθμολογούν οι επισκέπτες: αστέρι, καρδιά, αντίχειρας ή χαμόγελο</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Πλήθος εικονιδίων που προσφέρονται. Το 1 μετατρέπει τη βαθμολογία σε ένα απλό «Μου αρέσει» και εμφανίζει το πλήθος των ψήφων αντί για τον μέσο όρο</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Διεύθυνση του ιστότοπου επίδειξης στον οποίο οδηγούν τα παραδείγματα της βιτρίνας των μπλοκ - οι κατηγορίες και οι σελίδες τους υπάρχουν μόνο εκεί. Αν μείνει κενή, τα παραδείγματα δεν ανοίγουν με κλικ, αντί να οδηγούν σε ανύπαρκτη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>URL της πολιτικής cookies, π.χ. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Απόσταση ανάμεσα στο υδατογράφημα και τα άκρα της εικόνας, ως ποσοστό του πλάτους της εικόνας.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Γωνία όπου τοποθετείται το υδατογράφημα στις φωτογραφίες: top-left, top-right, bottom-right ή bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Πλάτος του υδατογραφήματος, ως ποσοστό του πλάτους της εικόνας (το 13.75 αποδίδει μια υπογραφή 330 px σε εικόνα 2400 px).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Έλεγχος ηλικίας go.cam: κλειδί κρυπτογράφησης</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Έλεγχος ηλικίας go.cam: κλειδί υπογραφής</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Έλεγχος ηλικίας go.cam: αναγνωριστικό συνεργάτη</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Έλεγχος ηλικίας: εργαλείο</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Ο βοηθός AI του πίνακα ελέγχου δεν είναι ενεργός</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Η τελευταία προσπάθεια του Donovan (Writer) απέτυχε</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Ο Donovan (Writer) δεν είναι ενεργός</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>Η αναζήτηση AI στον ιστότοπο απέτυχε</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Μέτρηση επισκεψιμότητας Matomo: ID του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Μέτρηση επισκεψιμότητας Matomo: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Μέτρηση επισκεψιμότητας: εργαλείο</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: εργαλείο</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: κατώφλι βαθμολογίας</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: μυστικό κλειδί</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: κλειδί ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Email - Λειτουργία αποσφαλμάτωσης</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Δημόσιες φόρμες: τομείς email που απορρίπτονται</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Δημόσιες φόρμες: πηγή των τομέων μίας χρήσης</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Ενεργοποίηση της συγκατάθεσης για cookies</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Χρονική καθυστέρηση κατά των bot στις δημόσιες φόρμες</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Χρώμα φόντου</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Κύριο χρώμα</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Κύριο χρώμα (σκοτεινή λειτουργία)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Δευτερεύον χρώμα</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Δευτερεύον χρώμα (σκοτεινή λειτουργία)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Χρώμα κειμένου</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Γραμματοσειρά έμφασης</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Γραμματοσειρά κειμένου</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Γραμματοσειρά τίτλων</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Φωτεινή/σκοτεινή λειτουργία</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) - Endpoint</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) - Διακριτικό</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) - Κλειδί API LLM</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) - Βασικό URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) - Εμφανιζόμενο όνομα</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) - Μοντέλο LLM</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) - Πάροχος LLM</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) - Διατήρηση των ερωτήσεων (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) - Κλειδί API LLM</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) - Βασικό URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) - Μοντέλο LLM</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) - Πάροχος LLM</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Επαληθεύσεις τομέα</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Αναφορές επισκεπτών</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Ενεργοποίηση των κριτικών</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>Κλειδί API Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Πάροχος χαρτών</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>Μηχανή PDF</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Διαδρομή της εντολής WeasyPrint</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Ποσοστό αναπαραγωγής για να μετρήσει μία ακρόαση</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Περιγραφή της εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Εγκαταστάσιμη διαδικτυακή εφαρμογή</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Προσανατολισμός της εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Προορισμός κοινοποίησης</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Σύντομο όνομα της εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Εικονίδιο βαθμολογίας</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Κλίμακα βαθμολογίας</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Βιτρίνα των μπλοκ - URL της επίδειξης</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Υδατογράφημα - Περιθώριο (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Υδατογράφημα - Γωνία</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Υδατογράφημα - Πλάτος (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>URL της πολιτικής cookies</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

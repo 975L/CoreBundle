@@ -131,7 +131,7 @@ class ConfigPruneCommandTest extends TestCase
         $tester->execute([]);
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
-        $this->assertStringContainsString('2 config entrie(s) no longer declared', $tester->getDisplay());
+        $this->assertStringContainsString('2 config entry(ies) no longer declared', $tester->getDisplay());
         $this->assertStringContainsString('site-favicon', $tester->getDisplay());
         $this->assertStringContainsString('site-logo', $tester->getDisplay());
         $this->assertStringContainsString('Re-run with --force', $tester->getDisplay());
@@ -153,7 +153,7 @@ class ConfigPruneCommandTest extends TestCase
         $tester->execute(['--force' => true]);
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
-        $this->assertStringContainsString('1 entrie(s) deleted', $tester->getDisplay());
+        $this->assertStringContainsString('1 entry(ies) deleted', $tester->getDisplay());
     }
 
     public function testExecuteKeepsOrphansWhenConfirmationIsDeclined(): void
@@ -182,7 +182,7 @@ class ConfigPruneCommandTest extends TestCase
         $tester = $this->createTester(['site-name', 'site-favicon'], $manager);
         $tester->execute(['--force' => true], ['interactive' => false]);
 
-        $this->assertStringContainsString('1 entrie(s) deleted', $tester->getDisplay());
+        $this->assertStringContainsString('1 entry(ies) deleted', $tester->getDisplay());
     }
 
     // The application's own config/configs.json declares entries too, and must not be seen as orphaned

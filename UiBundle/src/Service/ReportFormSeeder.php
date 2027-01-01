@@ -71,6 +71,54 @@ class ReportFormSeeder
             self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Co jest nie tak?', null],
             self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Twój e-mail, tylko jeśli chcesz otrzymać odpowiedź', null, false],
         ],
+        'el' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Ποιο είναι το πρόβλημα;', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Το email σας, μόνο αν θέλετε απάντηση', null, false],
+        ],
+        'cs' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Co je špatně?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Váš e-mail, jen pokud si přejete odpověď', null, false],
+        ],
+        'hu' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Mi a probléma?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Az Ön e-mail-címe, csak ha választ szeretne kapni', null, false],
+        ],
+        'ro' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Ce nu este în regulă?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'E-mailul dumneavoastră, doar dacă doriți un răspuns', null, false],
+        ],
+        'sk' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Čo nie je v poriadku?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Váš e-mail, iba ak chcete odpoveď', null, false],
+        ],
+        'bg' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Какво не е наред?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Вашият имейл, само ако желаете отговор', null, false],
+        ],
+        'hr' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Što nije u redu?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Vaša adresa e-pošte, samo ako želite odgovor', null, false],
+        ],
+        'sl' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Kaj je narobe?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Vaš e-poštni naslov, samo če želite odgovor', null, false],
+        ],
+        'et' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Mis on valesti?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Teie e-posti aadress, ainult kui soovite vastust', null, false],
+        ],
+        'lv' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Kas nav kārtībā?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Jūsu e-pasts, tikai ja vēlaties saņemt atbildi', null, false],
+        ],
+        'lt' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Kas negerai?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Jūsų el. paštas, tik jei norite sulaukti atsakymo', null, false],
+        ],
+        'is' => [
+            self::MESSAGE_FIELD => [FormField::TYPE_TEXTAREA, 'Hvað er að?', null],
+            self::EMAIL_FIELD => [FormField::TYPE_EMAIL, 'Netfangið þitt, aðeins ef þú vilt fá svar', null, false],
+        ],
     ];
 
     public function __construct(

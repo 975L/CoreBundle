@@ -1,0 +1,83 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Πρόσβαση στον ιστότοπο</h2>
+		<div>
+			Σας υπενθυμίζουμε τα χαρακτηριστικά και τους περιορισμούς του διαδικτύου και αποποιούμαστε κάθε ευθύνη για τις συνέπειες της σύνδεσής σας στο δίκτυο αυτό μέσω του ιστότοπου
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Ειδικότερα, δεν φέρουμε ευθύνη για οποιαδήποτε υλική ή άυλη ζημία προκληθεί στον εξοπλισμό πληροφορικής σας και στα δεδομένα που είναι αποθηκευμένα σε αυτόν, ούτε για τις συνέπειες που μπορεί να έχει στην προσωπική, επαγγελματική ή εμπορική σας δραστηριότητα.<br>
+			Επίσης, δεν φέρουμε ευθύνη σε περίπτωση που δεν καταφέρετε να συνδεθείτε στον ιστότοπο
+			<strong>{{ legal_var('site-name') }}</strong>
+			λόγω τεχνικής βλάβης ή οποιουδήποτε προβλήματος που σχετίζεται ιδίως με τη συμφόρηση του δικτύου.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Ιδιοκτήτης</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Έκδοση</h2>
+		<div>
+			Υπεύθυνος έκδοσης:
+			<strong>{{ legal_var('site-director') }}</strong>,
+			τόπος κατοικίας:
+			<strong>{{ legal_var('site-director-location') }}</strong>.
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Επικοινωνία</h2>
+		<div>
+			Μπορείτε να επικοινωνήσετε μαζί μας με έναν από τους εξής τρόπους:
+		</div>
+		<ul class="text text-justify">
+			<li>φόρμα επικοινωνίας</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>τηλέφωνο:
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Υλοποίηση</h2>
+		<div>
+			Υλοποίηση αυτού του ιστότοπου:
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Φιλοξενία του ιστότοπου</h2>
+		<div>
+			Πάροχος φιλοξενίας αυτού του ιστότοπου:
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Παραρτήματα</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>

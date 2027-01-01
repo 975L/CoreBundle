@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Tilgangur</h2>
+		<div>
+			Tilgangur þessara söluskilmála er að skilgreina þá samningsskilmála sem gilda um öll kaup notanda á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Þeir gilda frá því að þeir eru birtir.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Samþykki</h2>
+		<div>
+			Öll kaup á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>
+			jafngilda fullu og óskoruðu samþykki gildandi söluskilmála.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Breytingar</h2>
+		<div>
+			Við áskiljum okkur rétt til að breyta þessum söluskilmálum, í heild eða að hluta, hvenær sem er. Við hvetjum þig til að skoða þá reglulega til að kynna þér breytingar. Þeir gilda frá því að þeir eru birtir.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Verð</h2>
+		<div>
+			Gildandi verð er það sem er í gildi á kaupdegi á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>. Verði er hægt að breyta hvenær sem er. Öll verð okkar eru tilgreind „með öllum sköttum“ (með VSK).
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Greiðsla</h2>
+		<div>
+			Greitt er með þeim greiðslumiðlum sem boðið er upp á á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.is.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.is.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Afhending</h2>
+		<div>
+			Áþreifanlegar vörur eru sendar til þeirra áfangastaða sem boðið er upp á við pöntun. Stafrænar vörur eru gerðar aðgengilegar um leið og greiðslan er staðfest, til niðurhals eða á aðgangi notandans, og þjónusta er veitt með þeim hætti sem tilgreindur er í lýsingu hennar.
+			<br>
+			Sendingarkostnaður, sú kaupupphæð sem kann að veita ókeypis sendingu og afgreiðslutími koma fram í versluninni og eru rifjuð upp áður en pöntun er endanlega staðfest. Enginn sendingarkostnaður leggst á stafrænar vörur og þjónustu.
+			<br>
+			Samkvæmt grein L 216-1 í frönsku neytendalögunum (Code de la consommation) og ef annar dagur er ekki tilgreindur er pöntunin afhent án ástæðulausrar tafar og í síðasta lagi þrjátíu (30) dögum eftir að samningurinn var gerður. Að þeim fresti liðnum getur notandinn rift samningnum, hafi hann krafist þess að við afhendum vöruna innan hæfilegs viðbótarfrests án árangurs, og fær hann þá allar greiddar fjárhæðir endurgreiddar í síðasta lagi fjórtán (14) dögum eftir riftunina.
+			<br>
+			Áhættan af því að varan glatist eða skemmist flyst til notandans þegar hann, eða þriðji aðili sem hann hefur tilnefnt, fær vöruna í hendur.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Endurgreiðsla</h2>
+		<div>
+			Þjónusta sem ekki hefur verið nýtt er endurgreidd innan lögbundins frests til að falla frá samningi.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Réttur til að falla frá samningi</h2>
+		<div>
+			Samkvæmt grein L 221-18 í frönsku neytendalögunum (Code de la consommation) hefur notandinn fjórtán (14) heila daga til að falla frá samningi án þess að þurfa að tilgreina ástæðu. Fresturinn telst frá næsta degi eftir móttöku vörunnar þegar um sölu á vöru er að ræða og frá næsta degi eftir að samningurinn var gerður þegar um þjónustu er að ræða. Renni fresturinn út á laugardegi, sunnudegi eða almennum frídegi framlengist hann til næsta virka dags.
+			<br>
+			Þegar notandi, sem er einstaklingur, staðfestir kaup á þjónustu og óskar eftir að hún hefjist tafarlaust samþykkir hann að við hefjum hana áður en fresturinn rennur út og ber honum að greiða þá fjárhæð sem samsvarar því sem honum hefur verið látið í té þar til hann fellur frá samningnum.
+			<br>
+			Samkvæmt grein L 221-28 í frönsku neytendalögunum (Code de la consommation) er ekki hægt að nýta réttinn til að falla frá samningi um stafrænt efni sem er ekki afhent á áþreifanlegum miðli ef afhending þess er hafin með ótvíræðu fyrirframsamþykki notandans og hann hefur berum orðum afsalað sér rétti sínum til að falla frá samningi. Þetta á við um stafrænar vörur sem gerðar eru aðgengilegar um leið og greiðslan er staðfest, til niðurhals eða á aðgangi notandans. Ekki er heldur hægt að nýta réttinn vegna vöru sem er framleidd samkvæmt forskrift notandans eða ber skýrt auðkenni hans, né vegna þjónustu sem hefur verið veitt að fullu áður en fresturinn rennur út með ótvíræðu fyrirframsamþykki hans.
+			<br>
+			Til að falla frá samningi skal fara þannig að:
+		</div>
+		<ol>
+			<li>Þú tilkynnir okkur ákvörðun þína um að falla frá samningnum með ótvíræðri yfirlýsingu, með því að hafa samband við okkur eða nota eyðublaðið hér á eftir</li>
+			<li>Við göngum úr skugga um að beiðnin sé gild</li>
+			<li>Þú endursendir vöruna, ef við á</li>
+			<li>Við samþykkjum beiðnina og endurgreiðum ákvarðaða fjárhæð með sama greiðslumiðli og notaður var
+				<strong>EÐA</strong>
+				höfnum beiðninni með skýringum</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Staðlað uppsagnareyðublað</h3>
+		<div class="legal-boxed">
+			(Fylltu út og sendu þetta eyðublað aðeins ef þú óskar eftir að falla frá samningnum.)
+			<br>
+			Til
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Ég/Við (*) tilkynni/tilkynnum (*) hér með að ég/við (*) óska/óskum (*) eftir að falla frá samningi mínum/okkar (*) um sölu á eftirfarandi vöru (*)/um veitingu eftirfarandi þjónustu (*):
+			<br>
+			Sem voru pantaðar hinn (*)/mótteknar hinn (*):
+			<br>
+			Nafn neytanda/neytenda:
+			<br>
+			Heimilisfang neytanda/neytenda:
+			<br>
+			Undirritun neytanda/neytenda (einungis ef þetta eyðublað er á pappírsformi):
+			<br>
+			Dagsetning:
+			<br>
+			(*) Eyðið eftir því sem við á.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Vöruskil</h2>
+		<div>
+			Þegar fallið er frá samningi skal endursenda okkur vöruna án ástæðulausrar tafar og í síðasta lagi fjórtán (14) dögum eftir að ákvörðunin um að falla frá samningnum var tilkynnt. Notandinn ber kostnað við endursendinguna nema annað sé tekið fram í versluninni.
+			<br>
+			Vörunni skal skilað heilli og í því ástandi að hægt sé að selja hana aftur. Notandinn ber aðeins ábyrgð á rýrnun á verðgildi vörunnar sem stafar af meðferð hennar annarri en þeirri sem nauðsynleg er til að staðfesta eiginleika, einkenni og virkni hennar.
+			<br>
+			Endurgreiðslan, að meðtöldum upphaflegum kostnaði við staðlaða afhendingu, fer fram í síðasta lagi fjórtán (14) dögum eftir að við fáum vöruna aftur eða sönnun fyrir því að hún hafi verið send, með sama greiðslumiðli og notaður var við pöntunina. Viðbótarkostnaður vegna dýrari afhendingarmáta en þess staðlaða er ekki endurgreiddur.
+			<br>
+			Tilkynna skal okkur um vöru sem berst skemmd, ófullkomin eða ekki í samræmi við pöntunina með því að hafa samband við okkur: við sjáum þá um endursendingu hennar og skipti, án þess að beita þurfi réttinum til að falla frá samningi.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Lögbundin ábyrgð</h2>
+		<div>
+			Óháð hvers kyns viðskiptaábyrgð nýtur notandi sem er neytandi þeirrar lögbundnu ábyrgðar sem greint er frá hér á eftir, með því orðalagi sem ákveðið er í viðaukum við greinar D 211-2 (vörur), D 211-3 og D 211-4 (stafrænt efni og stafræn þjónusta) í frönsku neytendalögunum (Code de la consommation).
+		</div>
+		<h3 data-legal-id="warranties.goods">Vörur</h3>
+		<div class="legal-boxed">
+			<p>Neytandinn hefur tveggja ára frest frá afhendingu vörunnar til að krefjast þess að lögbundinni samræmisábyrgð sé beitt ef ósamræmi kemur í ljós. Á þeim tíma þarf neytandinn aðeins að sýna fram á að ósamræmið sé fyrir hendi en ekki hvenær það kom fram.</p>
+			<p>Þegar sölusamningur um vöruna kveður á um samfellda afhendingu stafræns efnis eða stafrænnar þjónustu lengur en í tvö ár gildir lögbundna ábyrgðin um þetta stafræna efni eða þessa stafrænu þjónustu allan umsaminn afhendingartíma. Á þeim tíma þarf neytandinn aðeins að sýna fram á að ósamræmi stafræna efnisins eða stafrænu þjónustunnar sé fyrir hendi en ekki hvenær það kom fram.</p>
+			<p>Lögbundin samræmisábyrgð felur í sér skyldu seljanda til að láta í té, þegar við á, allar uppfærslur sem nauðsynlegar eru til að varan haldist í samræmi við samning.</p>
+			<p>Lögbundin samræmisábyrgð veitir neytandanum rétt til viðgerðar eða skipta á vörunni innan þrjátíu daga frá beiðni hans, án endurgjalds og án verulegra óþæginda fyrir hann.</p>
+			<p>Ef gert er við vöruna á grundvelli lögbundinnar samræmisábyrgðar framlengist upphaflega ábyrgðin um sex mánuði neytandanum til handa.</p>
+			<p>Ef neytandinn óskar eftir viðgerð á vörunni en seljandinn knýr fram skipti endurnýjast lögbundna samræmisábyrgðin í tvö ár frá þeim degi er skipt var um vöruna.</p>
+			<p>Neytandinn getur fengið afslátt af kaupverðinu og haldið vörunni eða rift samningnum og fengið fulla endurgreiðslu gegn því að skila vörunni ef:</p>
+			<ol>
+				<li>Seljandinn neitar að gera við vöruna eða skipta um hana;</li>
+				<li>Viðgerð eða skipti á vörunni fara fram að liðnum þrjátíu daga fresti;</li>
+				<li>Viðgerð eða skipti á vörunni valda neytandanum verulegum óþægindum, einkum ef neytandinn ber endanlega kostnað af því að varan sem er í ósamræmi sé tekin til baka eða sótt, eða ef hann ber kostnað af uppsetningu viðgerðu vörunnar eða þeirrar sem kom í staðinn;</li>
+				<li>Ósamræmi vörunnar er enn fyrir hendi þrátt fyrir árangurslausa tilraun seljandans til að færa hana til samræmis.</li>
+			</ol>
+			<p>Neytandinn á einnig rétt á afslætti af verði vörunnar eða riftun samningsins þegar ósamræmið er svo alvarlegt að það réttlæti tafarlausan afslátt af verðinu eða tafarlausa riftun samningsins. Neytandanum ber þá ekki skylda til að óska fyrst eftir viðgerð eða skiptum á vörunni.</p>
+			<p>Neytandinn á ekki rétt á riftun kaupanna ef ósamræmið er minni háttar.</p>
+			<p>Á meðan neytandinn er án vörunnar vegna viðgerðar eða skipta frestast sá ábyrgðartími sem eftir var þar til viðgerð vara er afhent.</p>
+			<p>Framangreind réttindi leiða af greinum L. 217-1 til L. 217-32 í frönsku neytendalögunum (Code de la consommation).</p>
+			<p>Seljandi sem í vondri trú hindrar að lögbundinni samræmisábyrgð sé beitt getur sætt einkaréttarlegri sekt (amende civile) að hámarki 300.000 evrur, sem getur hækkað í allt að 10% af meðalársveltu (grein L. 241-5 í frönsku neytendalögunum).</p>
+			<p>Neytandinn nýtur einnig lögbundinnar ábyrgðar vegna leyndra galla samkvæmt greinum 1641 til 1649 í frönsku borgaralögbókinni (Code civil), í tvö ár frá því að gallinn uppgötvaðist. Þessi ábyrgð veitir rétt til afsláttar af verði ef vörunni er haldið eða til fullrar endurgreiðslu gegn því að vörunni sé skilað.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Stafrænt efni og stafræn þjónusta</h3>
+		<div class="legal-boxed">
+			<p>Neytandinn hefur tveggja ára frest frá afhendingu stafræna efnisins eða stafrænu þjónustunnar til að krefjast þess að lögbundinni samræmisábyrgð sé beitt ef ósamræmi kemur í ljós. Í eitt ár frá afhendingardegi þarf neytandinn aðeins að sýna fram á að ósamræmið sé fyrir hendi en ekki hvenær það kom fram.</p>
+			<p>Þegar samningurinn kveður á um samfellda afhendingu stafræna efnisins eða stafrænu þjónustunnar gildir lögbundna ábyrgðin um þetta stafræna efni eða þessa stafrænu þjónustu allan umsaminn afhendingartíma. Á þeim tíma þarf neytandinn aðeins að sýna fram á að ósamræmið sé fyrir hendi en ekki hvenær það kom fram.</p>
+			<p>Lögbundin samræmisábyrgð felur í sér skyldu til að láta í té allar uppfærslur sem nauðsynlegar eru til að stafræna efnið eða stafræna þjónustan haldist í samræmi við samning.</p>
+			<p>Lögbundin samræmisábyrgð veitir neytandanum rétt til að stafræna efnið eða stafræna þjónustan sé færð til samræmis án ástæðulausrar tafar eftir beiðni hans, án endurgjalds og án verulegra óþæginda fyrir hann.</p>
+			<p>Neytandinn getur fengið afslátt af verðinu og haldið stafræna efninu eða stafrænu þjónustunni, eða rift samningnum og fengið fulla endurgreiðslu gegn því að láta stafræna efnið eða stafrænu þjónustuna af hendi, ef:</p>
+			<ol>
+				<li>Seljandinn neitar að færa stafræna efnið eða stafrænu þjónustuna til samræmis;</li>
+				<li>Ástæðulaus töf verður á því að stafræna efnið eða stafræna þjónustan sé færð til samræmis;</li>
+				<li>Ekki er hægt að færa stafræna efnið eða stafrænu þjónustuna til samræmis án þess að neytandinn beri kostnað af því;</li>
+				<li>Það veldur neytandanum verulegum óþægindum að stafræna efnið eða stafræna þjónustan sé færð til samræmis;</li>
+				<li>Ósamræmi stafræna efnisins eða stafrænu þjónustunnar er enn fyrir hendi þrátt fyrir árangurslausa tilraun seljandans til að færa það til samræmis.</li>
+			</ol>
+			<p>Neytandinn á einnig rétt á afslætti af verði eða riftun samningsins þegar ósamræmið er svo alvarlegt að það réttlæti tafarlausan afslátt af verðinu eða tafarlausa riftun samningsins. Neytandanum ber þá ekki skylda til að óska fyrst eftir því að stafræna efnið eða stafræna þjónustan sé færð til samræmis.</p>
+			<p>Þegar ósamræmið er minni háttar á neytandinn aðeins rétt á að rifta samningnum ef samningurinn kveður ekki á um greiðslu verðs.</p>
+			<p>Á meðan stafræna efnið eða stafræna þjónustan er ekki tiltæk vegna þess að verið er að færa hana aftur til samræmis frestast sá ábyrgðartími sem eftir var þar til stafræna efnið eða stafræna þjónustan er aftur látin í té í samræmi við samning.</p>
+			<p>Framangreind réttindi leiða af greinum L. 224-25-1 til L. 224-25-31 í frönsku neytendalögunum (Code de la consommation).</p>
+			<p>Seljandi sem í vondri trú hindrar að lögbundinni samræmisábyrgð sé beitt getur sætt einkaréttarlegri sekt (amende civile) að hámarki 300.000 evrur, sem getur hækkað í allt að 10% af meðalársveltu (grein L. 242-18-1 í frönsku neytendalögunum).</p>
+			<p>Neytandinn nýtur auk þess lögbundinnar ábyrgðar vegna leyndra galla samkvæmt greinum 1641 til 1649 í frönsku borgaralögbókinni (Code civil), í tvö ár frá því að gallinn uppgötvaðist. Þessi ábyrgð veitir rétt til afsláttar af verði ef stafræna efninu eða stafrænu þjónustunni er haldið eða til fullrar endurgreiðslu gegn því að stafræna efnið eða stafræna þjónustan sé látin af hendi.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Ábyrgð</h2>
+		<div>
+			Við berum ekki ábyrgð ef pöntun er ekki afgreidd eða er ranglega afgreidd, hvort sem það er af völdum notandans eða vegna óviðráðanlegra atvika (force majeure) sem vara ekki til frambúðar. Að öðrum kosti er hægt að hefja endurgreiðsluferli.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Ágreiningur</h2>
+		<div>
+			Komi upp ágreiningur skal fara þannig að:
+		</div>
+		<ol>
+			<li>Hafa samband við okkur til að leita sátta</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Ef viðunandi svar fæst ekki, leita án endurgjalds til sáttamiðlara í neytendamálum:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Ef það ber ekki árangur, hafa samband við
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">sáttamiðlara í neytendamálum</a>
+				</li>
+			{% endif %}
+			<li>Sem síðasta úrræði, leggja málið fyrir lögbæran dómstól</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Lagaval – Varnarþing</h2>
+		<div>
+			Um þessa söluskilmála gilda frönsk lög. Allur ágreiningur um túlkun og framkvæmd þessara skilmála heyrir eingöngu undir franska dómstóla, nánar tiltekið þá sem eru í þeirri frönsku sýslu (département) þar sem fyrirtækið sem gefur út vefinn
+			<strong>{{ legal_var('site-name') }}</strong> hefur höfuðstöðvar, með fyrirvara um rétt neytanda til að leita til dómstóls á heimili sínu (gr. R.631-3 í frönsku neytendalögunum, Code de la consommation).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Ýmis ákvæði</h2>
+		<div>
+			Reynist hluti söluskilmálanna ólögmætur, ógildur eða óframkvæmanlegur, af hvaða ástæðu sem er, teljast viðkomandi ákvæði óskráð án þess að það hafi áhrif á gildi annarra ákvæða, sem gilda áfram, nema um sé að ræða ákvæði sem var hvati og úrslitaástæða kaupa á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Öllum kvörtunum skal beina til okkar eftir þeim samskiptaleiðum sem tilgreindar eru á vefnum.<br>
+			Um söluskilmálana gilda frönsk lög.
+		</div>
+	</section>
+</div>

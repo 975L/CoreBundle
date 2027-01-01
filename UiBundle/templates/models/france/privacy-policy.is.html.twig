@@ -1,0 +1,232 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<p class="text text-center" data-legal-id="preamble">
+		Persónuverndarstefnan er óaðskiljanlegur hluti af notkunarskilmálum vefsins
+		<strong>{{ legal_var('site-name') }}</strong>.
+	</p>
+
+	<section data-legal-id="personal-data">
+		<h2>Persónuupplýsingar</h2>
+		<div>
+			Almennt getur þú skoðað vefinn
+			<strong>{{ legal_var('site-name') }}</strong>
+			án þess að segja okkur hver þú ert. Þegar þú skoðar vefinn
+			<strong>{{ legal_var('site-name') }}</strong> sendir vafrinn þinn sjálfkrafa ýmis gögn sem gera kleift að fylgjast með tæknilegri virkni vefsins. Sumar upplýsingar eru greindar í hreinum tölfræðilegum tilgangi og þeim síðan eytt.
+		</div>
+		<div>
+			Til að virða friðhelgi einkalífs þíns og vernda þær persónuupplýsingar sem þú lætur okkur í té af fúsum og frjálsum vilja og að eigin frumkvæði (til dæmis þegar þú stofnar aðgang) skuldbindum við okkur til að afhenda þessar upplýsingar EKKI öðrum fyrirtækjum og/eða samtökum til eigin nota án þíns samþykkis.
+		</div>
+	</section>
+
+	<section data-legal-id="email-addresses">
+		<h2>Netföng</h2>
+		<div>
+			Við dreifum ekki þeim netföngum sem þú lætur okkur í té. Þau eru eingöngu notuð til að hafa samband við þig{% if config('site-has-accounts') %} og sem notandaauðkenni við innskráningu á vefinn{% endif %}.
+		</div>
+	</section>
+
+	{# Only on a site whose search is configured: the questions it keeps are a processing a site without it does not do #}
+	{% if ai_search_configured() %}
+	<section data-legal-id="site-search">
+		<h2>Leit á vefnum</h2>
+		<div>
+			Spurningar sem settar eru fram í leit vefsins eru sendar, ásamt útdráttum úr opinberum síðum vefsins, til gervigreindarþjónustunnar sem semur svarið. Þær eru geymdar án nokkurs sem auðkennir þig (hvorki IP-tölu, aðgangs né vafraköku), til að komast hjá því að greiða tvisvar fyrir sama svarið og til að vita hvað vefurinn fjallar ekki enn um. Spurningu sem enginn spyr lengur er eytt eftir þennan fjölda daga: {{ legal_var('ui-ai-assistant-site-retention-days') }}. Ekki slá inn persónuupplýsingar þar.
+		</div>
+	</section>
+	{% endif %}
+
+	{# Sites without accounts get no account text, decided by a setting since login and register forms exist everywhere #}
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="account">
+		<h2>Aðgangur</h2>
+		<div>
+			Aðgangur þinn á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>
+			inniheldur að lágmarki gilt netfang og persónulegt lykilorð. Upplýsingarnar á aðgangi þínum njóta verndar samkvæmt almennu persónuverndarreglugerðinni (GDPR) og frönsku persónuverndarlögunum („Informatique et Libertés“).<br>
+			Skráðar upplýsingar eru eingöngu ætlaðar til nota á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>
+			og eru ekki afhentar neinum þriðja aðila, að undanskildum þeim þjónustuaðilum sem kunna að vera nefndir í hlutanum „Þjónusta þriðju aðila“.
+		</div>
+	</section>
+
+	<section data-legal-id="password-policy">
+		<h2>Reglur um lykilorð</h2>
+		<div>
+			Lykilorðið þitt er tætt
+			<strong>(einstefnutætigildi sem ekki er hægt að finna lykilorðið út frá)</strong>
+			til að tryggja öryggi þess. Þó er mælt með því að nota ekki sama lykilorðið á fleiri en einum vef. Lykilorðið veitir þér aðgang að vefnum
+			<strong>{{ legal_var('site-name') }}</strong> og því skaltu gæta þess vel. Enginn sem tengist þjónustu okkar eða þriðja aðila getur undir neinum kringumstæðum beðið þig um lykilorðið með lögmætum hætti.<br>
+			Ef þú gleymir lykilorðinu að aðgangi þínum geturðu notað aðgerðina „Gleymt lykilorð?“. Þar gefur þú upp netfangið þitt og getur síðan slegið inn nýtt lykilorð, svo að þú komist aftur inn á aðgang þinn á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if passkeys_enabled() %}
+	<section data-legal-id="passkeys">
+		<h2>Innskráning með fingrafari eða andliti</h2>
+		<div>
+			Ef þú virkjar fingrafar eða andlit á tæki geymum við dreifilykilinn sem tækið bjó til, heiti tækisins, dagsetningu virkjunar og dagsetningu síðustu notkunar. Fingrafar þitt og andlit fara aldrei úr tækinu og berast okkur ekki. Þú getur fjarlægt tæki á aðgangi þínum og þegar lykilorði er breytt eru öll tækin fjarlægð.
+		</div>
+	</section>
+	{% endif %}
+	{% endif %}
+
+	{# Data recipients listed only when used (payment and app templates/legal/ ones), no section when none #}
+	{% set captchaProvider = captcha_provider() %}
+	{% set oauthNames = oauth_login_providers()|map(provider => provider.name)|join(' eða ') %}
+	{% set mapSettings = ui_map_settings() %}
+	{% set mapParagraph %}{% if mapSettings.usable %}{% include '@c975LUi/models/france/providers/map-' ~ mapSettings.provider ~ '.is.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set ageProvider = age_verification_provider() %}
+	{% set ageParagraph %}{% if ageProvider %}{% include '@c975LUi/models/france/providers/age-verification-' ~ ageProvider.slug ~ '.is.html.twig' ignore missing %}{% endif %}{% endset %}
+	{% set otherProviders %}
+		{% include '@c975LPayment/legal/privacy-policy.is.html.twig' ignore missing %}
+		{% include 'legal/privacy-policy.is.html.twig' ignore missing %}
+	{% endset %}
+	{% if captchaProvider or oauthNames or mapParagraph|trim is not empty or ageParagraph|trim is not empty or otherProviders|trim is not empty %}
+	<section data-legal-id="third-parties">
+		<h2>Þjónusta þriðju aðila</h2>
+		<div>
+			Sumar aðgerðir vefsins <strong>{{ legal_var('site-name') }}</strong> byggjast á þjónustuaðilum sem fá þá aðeins þau gögn sem þeir þurfa til að veita þjónustuna. Sumir þeirra kunna að vinna þau utan Evrópusambandsins, innan þeirra verndarráðstafana sem almenna persónuverndarreglugerðin (GDPR) kveður á um (ákvörðun um að vernd sé fullnægjandi eða stöðluð ákvæði um persónuvernd).
+		</div>
+		{% if captchaProvider %}
+		{% include ['@c975LUi/models/france/providers/captcha-' ~ captchaProvider.slug ~ '.is.html.twig', '@c975LUi/models/france/providers/captcha.is.html.twig'] %}
+		{% endif %}
+		{% if oauthNames %}
+		<h3 data-legal-id="third-parties.oauth">Innskráning með {{ oauthNames }}</h3>
+		<div>
+			Ef þú velur að skrá þig inn með {{ oauthNames }} sendir valda þjónustan okkur netfangið þitt, sem hún hefur staðfest. Við geymum ekkert annað. Þjónustan veit þá að þú notar vefinn <strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+		{% endif %}
+		{{ mapParagraph }}
+		{{ ageParagraph }}
+		{{ otherProviders }}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="your-rights">
+		<h2>Réttindi þín</h2>
+		<div>
+			Í samræmi við gildandi reglur hafa notendur vefsins
+			<strong>{{ legal_var('site-name') }}</strong>
+			eftirfarandi réttindi:
+		</div>
+		<ul class="text text-justify">
+			<li>rétt til aðgangs að gögnum sínum og til að fá þau leiðrétt, uppfærð, fullgerð eða þeim eytt;</li>
+			<li>rétt til að afturkalla samþykki hvenær sem er;</li>
+			<li>rétt til takmörkunar á vinnslu gagna sinna;</li>
+			<li>rétt til að andmæla vinnslu persónuupplýsinga sinna;</li>
+			<li>rétt til að leggja fram kvörtun hjá eftirlitsyfirvaldi;</li>
+			<li>rétt til að flytja eigin gögn sem þeir hafa látið í té.</li>
+		</ul>
+		<div>
+			Ef þú vilt vita hvernig vefurinn
+			<strong>{{ legal_var('site-name') }}</strong>
+			notar persónuupplýsingar þínar, óska eftir leiðréttingu þeirra eða andmæla vinnslu geturðu haft samband við okkur með samskiptaeyðublaðinu eða eftir þeim leiðum sem tilgreindar eru á síðunni Lagalegar upplýsingar.
+		</div>
+	</section>
+
+	<section data-legal-id="regulations">
+		<h2>Reglur</h2>
+		<div>
+			Í þessum reglum um persónuvernd er lýst hvernig við vinnum með persónuupplýsingar þínar. Við söfnum persónuupplýsingum, notum þær og deilum þeim til að vefurinn
+			<strong>{{ legal_var('site-name') }}</strong>
+			geti starfað eðlilega og til að vernda hann. Með öðrum orðum erum við „ábyrgðaraðili“ persónuupplýsinga þinna. Þessar reglur gilda frá birtingardegi þeirra.
+		</div>
+
+		<h3 data-legal-id="regulations.modification">Breytingar á reglunum</h3>
+		<div>
+			Við áskiljum okkur rétt til að breyta þessum reglum, í heild eða að hluta, hvenær sem er. Við hvetjum þig til að skoða þær reglulega til að kynna þér breytingar. Þær gilda frá því að þær eru birtar.
+		</div>
+
+		<h3 data-legal-id="regulations.data-collection">Söfnun gagna</h3>
+		<div>
+			Upplýsingar sem birtar eru á vefnum
+			<strong>{{ legal_var('site-name') }}</strong>
+			eru aðgengilegar almenningi. Netþjónar okkar, þar sem persónuupplýsingar þínar eru geymdar og unnar, eru í Evrópusambandinu eða í landi þar sem framkvæmdastjórn Evrópusambandsins viðurkennir að gagnavernd sé fullnægjandi, svo sem í Sviss. Aðeins þeir þjónustuaðilar sem kunna að vera nefndir í hlutanum „Þjónusta þriðju aðila“ geta fengið hluta þeirra, með þeim skilmálum sem þar er lýst.
+		</div>
+		<div>
+			Við söfnum og geymum eftirfarandi persónuupplýsingar:
+		</div>
+		<ul class="text text-justify">
+			<li>netfang</li>
+			<li>tengingargögn, tölfræði um skoðun síðna og um umferð til og frá vefnum
+				<strong>{{ legal_var('site-name') }}</strong>
+			</li>
+			<li>aðrar upplýsingar, einkum IP-tölu notandans og staðlaðar upplýsingar úr annál netþjónsins</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.use-of-data">Notkun gagna</h3>
+		<div>
+			Við notum persónuupplýsingar notenda til að:
+		</div>
+		<ul class="text text-justify">
+			<li>veita þjónustu okkar</li>
+			<li>leysa ágreining og greina vandamál</li>
+			<li>stuðla að öruggum viðskiptum og framfylgja reglum okkar</li>
+			<li>nýta reynslu notenda okkar, mæla áhuga á þjónustu okkar og upplýsa notendur um þjónustuna og uppfærslur á henni</li>
+		</ul>
+
+		<h3 data-legal-id="regulations.data-sharing">Miðlun gagna</h3>
+		<div>
+			<strong>Við hvorki seljum né leigjum þriðju aðilum persónuupplýsingar þínar</strong>, en við gætum þurft að afhenda persónuupplýsingar til að uppfylla lagaskyldur, framfylgja reglum okkar, svara kröfum eða vernda réttindi, eignir eða öryggi einstaklinga.
+		</div>
+
+		<h3 data-legal-id="regulations.data-retention">Varðveisla gagna</h3>
+		<div>
+			Við varðveitum persónuupplýsingar þínar aðeins eins lengi og þörf krefur vegna tilgangs vinnslunnar, í samræmi við lagafyrirmæli.
+		</div>
+
+		<h3 data-legal-id="regulations.log-files">Annálaskrár</h3>
+		<div>
+			Í hvert sinn sem vefurinn
+			<strong>{{ legal_var('site-name') }}</strong> er skoðaður skráir kerfið okkar sjálfkrafa í annálaskrár gögn og upplýsingar um tölvukerfi tækisins sem notað er. Eftirfarandi gögnum er safnað:
+		</div>
+		<ul class="text text-justify">
+			<li>upplýsingum um tegund vafra, tungumál hans og útgáfu;</li>
+			<li>stýrikerfi notandans;</li>
+			<li>netþjónustuaðila notandans;</li>
+			<li>IP-tölu notandans;</li>
+			<li>dagsetningu og tíma/tímabelti heimsóknarinnar;</li>
+			<li>efni beiðninnar;</li>
+			<li>stöðu aðgangs/http-stöðukóða;</li>
+			<li>vefsíðum sem leiddu kerfi notandans inn á vefinn okkar;</li>
+			<li>vefsíðum sem kerfi notandans opnaði í gegnum vefinn okkar;</li>
+			<li>magni gagna sem flutt var;</li>
+		</ul>
+		<div>
+			Ef villa kemur upp þegar síða er skoðuð skráum við notandaauðkenni, IP-tölu, viðkomandi http-beiðni og þau gögn sem þarf til að greina villuna og lagfæra hana.
+		</div>
+
+		<h3 data-legal-id="regulations.data-security">Gagnaöryggi</h3>
+		<div>
+			Við beitum fjölda almennt viðurkenndra tæknilegra og skipulagslegra ráðstafana til að vernda persónuupplýsingar þínar gegn óheimilum aðgangi eða miðlun. Eins og þú veist eflaust er þó engin vernd fullkomin. Við veitum því enga tryggingu hvað þetta varðar.
+		</div>
+		{# Public pages only: this block is cached whoever renders it first #}
+		{% for legalPage in site_legal_pages(['france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		<div>
+			Þeim ráðstöfunum sem eru fyrir hendi er lýst á síðunni <a href="{{ path('page_display', {page: legalPage.slug}) }}">Gagnaöryggi</a>.
+		</div>
+		{% endfor %}
+		{% if config('site-has-accounts') %}
+		<div>
+			Öryggi persónuupplýsinga er einnig á ábyrgð notenda, sem skuldbinda sig til að halda notandaauðkenni sínu og lykilorði leyndu. Notendur skuldbinda sig einnig til að deila ekki aðgangi sínum með öðrum.
+		</div>
+		{% endif %}
+
+		<h3 data-legal-id="regulations.data-archiving">Öryggisafrit</h3>
+		<div>
+			Gögn sem er eytt hverfa samstundis af vefnum. Þau geta verið áfram í um 60 daga í öryggisafritum hans, sem eru ekki aðgengileg almenningi og eingöngu notuð til að endurheimta vefinn ef atvik verður. Að þeim tíma liðnum er þeim eytt endanlega.
+		</div>
+
+		<h3 data-legal-id="regulations.dpo">Ábyrgðaraðili</h3>
+		<div>
+			Ábyrgð á vinnslu og vernd gagnanna ber
+			<strong>{{ legal_var('site-dpo') }}</strong>. Hægt er að hafa samband með samskiptaeyðublaðinu eða eftir þeim leiðum sem tilgreindar eru á síðunni Lagalegar upplýsingar.
+		</div>
+	</section>
+</div>

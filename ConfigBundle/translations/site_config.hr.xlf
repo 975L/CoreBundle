@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hr" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256 otisci certifikata kojima je potpisana aplikacija za Android, po jedan u retku: onaj iz Play Consolea (Postavljanje, Potpisivanje aplikacija) i onaj vaših vlastitih probnih verzija. Neispravno napisan otisak zanemaruje se.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Naziv paketa aplikacije web-mjesta na Google Playu (na primjer „com.exemple.app”). Zajedno s otiscima njezina certifikata omogućuje aplikaciji da sama otvori Googleov prozor i upotrijebi otiske prstiju spremljene za web-mjesto.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>URL shema mobilne aplikacije web-mjesta (na primjer „mysite”), na koju se vraća kôd za povezivanje člana. Više shema odvojite zarezima. Ostavite prazno ako web-mjesto nema aplikaciju: povezivanje aplikacije tada se odbija.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identifikator aplikacije web-mjesta u App Storeu („Bundle ID”, na primjer „com.exemple.app”). Zajedno s Appleovim identifikatorom tima omogućuje aplikaciji da sama otvori Appleov prozor i upotrijebi otiske prstiju i lica spremljene za web-mjesto.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adrese web-mjesta koje iPhone otvara u aplikaciji kada je instalirana, po jedna u retku, gdje „*” zamjenjuje promjenjivi dio (na primjer „/catalogue/*”). Ako je prazno, nijedna se poveznica ne otvara u aplikaciji. Aplikacija za Android sama deklarira svoje adrese.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Član sa svojeg računa izrađuje profile svoje djece mlađe od 15 godina (privola roditelja, članak 45. francuskog Zakona o informatici i slobodama): nadimak i lozinku kojima se dijete samo prijavljuje na stranici za prijavu djece.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Što navod „Hosting” prikazuje u podnožju: none, logo, name ili logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Što navod „Izrada” prikazuje u podnožju: none, logo, name ili logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Adresa e-pošte s koje se šalju poruke, npr. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Ime pod kojim se šalju obavijesti s web-mjesta.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>Adresa e-pošte za odgovore (neobavezno, inače se upotrebljava adresa za slanje)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Ime povezano s adresom e-pošte za odgovore</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Adresa e-pošte na koju stižu obavijesti (kontakt, narudžbe...), npr. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Ime pod kojim se primaju obavijesti s web-mjesta.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Administrator koji se lozinkom prijavi iz nepoznatog preglednika prima e-poštom šesteroznamenkasti kôd koji mora unijeti prije pristupa web-mjestu. Preglednik se zatim prepoznaje 30 dana ili do sljedeće promjene lozinke. Ako poruka ne ode, prijava prolazi bez koda.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Identifikator („Key ID”) ključa „Sign in with Apple” izrađenog za ovo web-mjesto, 10 znakova.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Cijeli sadržaj .p8 datoteke tog ključa, koju Apple dopušta preuzeti samo jednom. Nikad je ne dijelite: sama je dovoljna da se netko Appleu predstavi kao ovo web-mjesto.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Identifikator usluga („Services ID”) izrađen za ovo web-mjesto na računu Apple Developer: zajedno sa sljedeće tri postavke uključuje gumb „Nastavi putem usluge Apple” na stranici za prijavu, koji Apple zahtijeva od aplikacije za iPhone koja nudi Google. Pogledajte postupak „Poveži prijavu Appleom”. Ostavite prazno ako ne želite nuditi prijavu Appleom.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Identifikator tima („Team ID”) računa Apple Developer, 10 znakova, prikazan na njegovoj stranici „Membership details”.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identifikator OAuth klijenta vrste „iOS” izrađenog u konzoli Google Cloud, u istom projektu kao i onaj web-mjesta. Ostavite prazno ako aplikacija ne postoji za iPhone: prijava Googleom tada se odvija putem preglednika.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Identifikator klijenta („OAuth client ID”) Googleova projekta ovog web-mjesta, koji uključuje gumb „Nastavi putem usluge Google” na stranici za prijavu. Pogledajte postupak „Poveži prijavu Googleom”. Ostavite prazno ako ne želite nuditi prijavu Googleom.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Tajni ključ klijenta povezan s gornjim identifikatorom. Nikad ga ne dijelite: sam je dovoljan da se netko Googleu predstavi kao ovo web-mjesto.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Članovima nudi prijavu otiskom prsta, licem ili kodom njihova uređaja, uz ostale načine. Sve ostaje na uređaju: web-mjesto ne prima ni otisak ni lice.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Tekst navoda u podnožju: made („Izrada”) ili powered („Pogon”), za web-mjesto koje upotrebljava sustav, a nije ga izradio njegov autor</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Otvara /api/mcp: AI agent (Claude Code, Claude Desktop…) ondje djeluje s pravima računa svojeg tokena agenta, ograničen na ono što taj token dopušta. Bez oznake adresa odgovara 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Zemlja iz koje se upravlja web-mjestom, kako je prikazana u humans.txt, npr. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Blok „THANKS” u datoteci humans.txt, po jedna zahvala u retku (frameworkovi, autori, suradnici).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Pri svakoj izradi karata web-mjesta prijavljuje servisu IndexNow (Bing, Yandex, Seznam, Naver) nove, promijenjene ili izbrisane stranice kako bi se ponovno pretražile za nekoliko minuta, a ne tek pri sljedećem čitanju karte web-mjesta. Uključeno prema zadanim postavkama, samo u produkciji, nikad na web-mjestu skrivenom od tražilica. Google ne upotrebljava IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Sažetak web-mjesta u jednoj rečenici, koji služi kao citirani uvod u llms.txt. Ako ostane prazno i nijedan bundle ne deklarira URL-ove s naslovom, llms.txt se ne zapisuje.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Roboti blokirani kada je gornja postavka uključena, u obliku JSON niza. Tražilice odgovora koje citiraju pročitane stranice (Claude-User, OAI-SearchBot, PerplexityBot…) namjerno nisu na popisu: njihovim biste blokiranjem samo izgubili na vidljivosti.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Popis zajednice kojim se vaš popis svake noći dopunjava, a da se tražilice odgovora nikad ne dodaju. Upišite „none” ako popis želite voditi ručno: tada se ništa ne preuzima. Ako ostane prazno, unos se pri sljedećem učitavanju konfiguracija ponovno zapisuje sa zadanim izvorom.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blokira robote koji prikupljaju stranice radi treniranja modela. Uključeno prema zadanim postavkama. Tražilice odgovora (Claude-User, OAI-SearchBot, PerplexityBot…) nikad se ne blokiraju: one čitaju stranicu kako bi odgovorile na pitanje i pritom je citiraju, a upravo one čitaju llms.txt. Ionako je riječ samo o preporuci, ništa je ne nameće.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Putanje zabranjene u datoteci robots.txt, u obliku JSON niza (npr. ["/*.pdf$"]). Ako ostane prazno, cijelo se web-mjesto može pretraživati.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Zapisuje se točno kako je upisano u skupinu „User-agent: *” datoteke robots.txt, za ono što gornje postavke ne pokrivaju. Privatno web-mjesto ne deklarira ništa osim vlastitog pravila, pa se ondje ti redci ne zapisuju.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Uklanja ovo web-mjesto iz tražilica: robots.txt tada zabranjuje svako pretraživanje, a llms.txt se ne zapisuje. Ovo je samo izjava: ono što ne smije biti dostupno mora biti iza prijave, nikad iza ove postavke.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Broj dana koliko redak ostaje u zapisniku promjena. 0 čuva sve.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Poštanska adresa prodavatelja, koju preuzima obrazac za odustanak od ugovora u općim uvjetima prodaje. Neobavezno; ostavite prazno za web-mjesto koje se uređuje od kuće.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Rečenica koja se prikazuje na stranicama s navedenom dobi (knjiga, proizvod). Ako ostane prazno, ništa se ne prikazuje (HTML je dopušten)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Autor koji će se navesti u metapodacima</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Naziv MySQL baze podataka za koju se izrađuje sigurnosna kopija</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL poslužitelj za sigurnosne kopije</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL lozinka za sigurnosne kopije</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL korisnik za sigurnosne kopije</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Druge MySQL baze o kojima web-mjesto ovisi (na primjer alat za statistiku instaliran uz njega), odvojene zarezima. Njihove se sigurnosne kopije izrađuju s istim podacima za prijavu kao i za glavnu bazu, po jedna arhiva za svaku bazu: račun stoga mora imati pristup svakoj od njih. Ako ostane prazno, kopira se samo glavna baza</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>Adresa e-pošte za izvješća o sigurnosnim kopijama i pogreškama</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Ako u tom roku nije zabilježena nijedna sigurnosna kopija, nadzorna ploča upozorava. To je jedini znak koji može dati izrada kopija koja se uopće više ne pokreće</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Ako u tom roku nijedna kopija nije napustila poslužitelj, nadzorna ploča upozorava. Sigurnosna kopija koja nikad nije napustila stroj ne štiti ni od čega</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Rclone odredište vanjske kopije, u obliku „remote:putanja” (npr. storagebox:example.com). Podaci za prijavu ostaju u konfiguraciji rclonea, nikad ovdje. Ako ostane prazno, ništa se ne šalje: to je način rada u kojem vanjski stroj sam preuzima sigurnosne kopije</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Broj dana koliko se sigurnosne kopije čuvaju na poslužitelju. Vanjska kopija mora ih čuvati dulje, inače pri svakom prolazu ponovno preuzima ono što je upravo očistila. 0 čuva sve arhive</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Ime, adresa i kontaktni podaci medijatora za potrošačke sporove kojem web-mjesto pripada, navedeni u općim uvjetima prodaje (obavezno za prodaju potrošačima)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Javna adresa e-pošte za kontakt, prikazana na pravnim stranicama</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Javni telefonski broj za kontakt, prikazan na pravnim stranicama</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Ime i prezime odgovorne osobe za objavljivanje (obavezno za pravne informacije)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Grad ili departman prebivališta odgovorne osobe za objavljivanje</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Puno ime voditelja obrade podataka, obavezno za pravila o privatnosti</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Datum postavljanja web-mjesta na mrežu (GGGG-MM-DD)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Ako nije označeno, pravila o privatnosti više ne opisuju račun, lozinku i identifikator za prijavu: na web-mjestu koje ih nema taj bi tekst opisivao obrade koje ne postoje. Ostavite označeno čim postoje računi, čak i ako su registracije zatvorene. Budući da se entitet User nalazi u kosturu web-mjesta, a ne u bundleu, automatsko podešavanje nije moguće.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Broj dana koliko se povijest provjera stanja čuva u bazi podataka. Posljednji rezultat svake provjere uvijek se čuva, bez obzira na starost. 0 čuva cijelu povijest</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Putanja ili URL logotipa pružatelja usluge hostinga</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Naziv pružatelja usluge hostinga, prikazan kada navod sadrži naziv</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL pružatelja usluge hostinga, npr. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Pružatelj usluge hostinga web-mjesta, prikazan u pravnim informacijama (HTML je dopušten)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Putanja ili URL logotipa razvojnog programera / agencije</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Naziv razvojnog programera / agencije, prikazan kada navod sadrži naziv</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL razvojnog programera / agencije, npr. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Uključuje (true) ili isključuje (false) način održavanja</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash kojim se pristupa web-mjestu u načinu održavanja (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>Adresa e-pošte na koju stižu upozorenja o važnim neuspjelim slanjima Messengera (neobavezno)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Broj dana koliko se neuspjele poruke Messengera čuvaju prije čišćenja. 0 ih čuva sve</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Naziv web-mjesta: npr. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Broj dana koliko neispravna poveznica ostaje na popisu nakon posljednjeg zahtjeva. 0 čuva sve.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Vlasnik web-mjesta, prikazan u pravnim informacijama (HTML je dopušten)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Izrađivač / razvojni programer web-mjesta, prikazan u pravnim informacijama (HTML je dopušten)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Odbija odgovorom 429 navale zahtjeva s iste adrese (IPv6 se broji prema svojem /64): 60 zahtjeva u 10 sekundi. Štiti broj veza s bazom podataka, koji navala masovnog prikupljanja iscrpljuje. Provjere nadzorne konzole ne broje se.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Novi račun ostaje zatvoren i nakon potvrde adrese: primate poruku e-pošte s imenom i gumbom za odobrenje računa, a zatim se obavještava njegov vlasnik. Da biste mogli pročitati ime, dodajte obrascu za registraciju polja „firstname” i „lastname”.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Uloga potrebna za konfiguraciju, npr. ROLE_ADMIN (zadano)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Uloga koja otvara administracijsko sučelje i ništa drugo, npr. ROLE_CONTRIBUTOR (zadano): svaki zaslon odlučuje prihvaća li suradnike</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Uloga potrebna za radnje urednika, npr. ROLE_EDITOR (zadano)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Adresa e-pošte za prijavu sigurnosnog propusta, navedena u datoteci security.txt i na stranici Sigurnost podataka (ako ostane prazno, e-pošta za kontakt)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Dijeljeni ključ koji konzola mora predočiti da bi pročitala izvješće o stanju ovog web-mjesta – najmanje 32 znaka, npr. „openssl rand -hex 32” (prazan ili kraći ključ ne odgovara nikome)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Vremenska zona u kojoj se prikazuju datumi, na web-mjestu i u administracijskom sučelju. Datumi se i dalje spremaju prema vremenu poslužitelja</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL web-mjesta, npr. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL pravila o privatnosti, npr. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL uvjeta korištenja, npr. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Poslati poruku web-mjestu (na adresu „E-pošta (primatelj)”) pri svakoj izradi korisničkog računa</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Račun na koji se nitko nije prijavio toliko dana anonimizira se jer Opća uredba o zaštiti podataka (GDPR) traži da se osobni podaci ne čuvaju neograničeno. Francusko tijelo za zaštitu podataka (CNIL) preporučuje oko 3 godine (1095). 0 čuva sve račune</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Koliko dana prije anonimizacije vlasnik računa prima prvu poruku e-pošte, prije posljednjeg podsjetnika. 0 ili broj manji od onoga za posljednji podsjetnik šalje samo posljednji</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Koliko dana prije anonimizacije vlasnik računa prima poruku e-pošte s pozivom da se prijavi, što je dovoljno da račun ostane sačuvan</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Dodatne uloge koje se mogu odabrati (uz ROLE_USER), JSON niz, npr. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Otisci certifikata aplikacije za Android</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Naziv paketa aplikacije za Android</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>URL sheme mobilnih aplikacija</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Identifikator aplikacije za iPhone</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Adrese koje otvara aplikacija za iPhone</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Dječji profili</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Prikaži navod „Hosting”</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Prikaži navod „Izrada”</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-pošta (pošiljatelj)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Ime uz e-poštu (pošiljatelj)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-pošta (odgovor na)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Ime uz e-poštu (odgovor na)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-pošta (primatelj)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Ime uz e-poštu (primatelj)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Kôd e-poštom za administratore na novom uređaju</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Appleov Key ID (prijava)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Appleov privatni ključ, .p8 datoteka (prijava)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Appleov Services ID (prijava)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Appleov Team ID (prijava)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Googleov identifikator klijenta aplikacije za iPhone</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Googleov identifikator OAuth klijenta (prijava)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Googleov tajni ključ OAuth klijenta (prijava)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Prijava otiskom prsta ili licem</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Tekst navoda „Izrada”</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Otvori web-mjesto AI agentima (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – zemlja</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – zahvale</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – prijavi promijenjene stranice</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – sažetak</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – popis AI robota</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – izvor popisa AI robota</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – blokiraj AI robote</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – zabranjene putanje</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – dodatni redci</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – web-mjesto izvan tražilica</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Čuvanje zapisnika promjena (dani)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Poštanska adresa</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Upozorenje o dobi</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Autor web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Baza podataka za sigurnosnu kopiju</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Poslužitelj baze podataka za sigurnosnu kopiju</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Lozinka baze podataka za sigurnosnu kopiju</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Korisnik baze podataka za sigurnosnu kopiju</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Dodatne baze za sigurnosnu kopiju</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-pošta za sigurnosne kopije</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Najveća starost sigurnosne kopije (sati)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Najveća starost vanjske kopije (sati)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Vanjsko odredište (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Čuvanje sigurnosnih kopija (dani)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Medijator za potrošačke sporove</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>E-pošta za kontakt</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Telefon za kontakt</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Odgovorna osoba za objavljivanje</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Prebivalište odgovorne osobe</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Voditelj obrade podataka</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Datum postavljanja web-mjesta na mrežu</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Web-mjesto ima korisničke račune</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Čuvanje provjera stanja (dani)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Logotip pružatelja usluge hostinga</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Naziv pružatelja usluge hostinga</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL pružatelja usluge hostinga</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Pružatelj usluge hostinga web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Logotip izrađivača</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Naziv izrađivača</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL izrađivača</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Održavanje web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Hash za održavanje web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-pošta za upozorenja Messengera</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Čuvanje neuspjelih poruka Messengera (dani)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Naziv web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Čuvanje neispravnih poveznica (dani)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Vlasnik web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Izrađivač web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Ograničenje broja zahtjeva</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Registracije na čekanju</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Uloga administratora web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Uloga suradnika web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Uloga urednika web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-pošta za prijavu sigurnosnog propusta</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Ključ izvješća o stanju</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Vremenska zona</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL web-mjesta</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL pravila o privatnosti</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL uvjeta korištenja</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Obavijest o izradi računa</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Dani neaktivnosti prije anonimizacije</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Prvi podsjetnik prije anonimizacije (dani)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Posljednji podsjetnik prije anonimizacije (dani)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Dostupne korisničke uloge</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

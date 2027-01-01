@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>Esquema de URL da aplicação móvel do site (por exemplo «papacalin»), para o qual é reenviado o código de início de sessão de um membro. Vários, separados por vírgulas. Deixar vazio se o site não tiver aplicação: o início de sessão de uma aplicação é então recusado.</target>
+                <target>Esquema de URL da aplicação móvel do site (por exemplo «mysite»), para o qual é reenviado o código de início de sessão de um membro. Vários, separados por vírgulas. Deixar vazio se o site não tiver aplicação: o início de sessão de uma aplicação é então recusado.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

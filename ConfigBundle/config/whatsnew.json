@@ -1,5 +1,20 @@
 [
     {
+        "date": "2027-01-01",
+        "description": [
+            {
+                "en": "The site and its back office can now be offered in twelve more languages: Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic, legal documents, forms and e-mails included. The spoken tutorials stay in English, French and Spanish.",
+                "fr": "Le site et son back-office peuvent désormais être proposés en douze langues de plus : grec, roumain, tchèque, slovaque, hongrois, bulgare, croate, slovène, estonien, letton, lituanien et islandais, documents légaux, formulaires et e-mails compris. Les tutoriels parlés restent en français, anglais et espagnol.",
+                "es": "El sitio y su back office pueden ofrecerse ahora en doce idiomas más: griego, rumano, checo, eslovaco, húngaro, búlgaro, croata, esloveno, estonio, letón, lituano e islandés, incluidos los documentos legales, los formularios y los correos. Los tutoriales hablados siguen en español, francés e inglés."
+            },
+            {
+                "en": "A visitor whose language the site does not offer now arrives on the English version, when there is one, instead of the site's main language.",
+                "fr": "Un visiteur dont la langue n'est pas proposée par le site arrive désormais sur la version anglaise, quand elle existe, au lieu de la langue principale du site.",
+                "es": "Un visitante cuyo idioma no ofrece el sitio llega ahora a la versión en inglés, cuando existe, en lugar del idioma principal del sitio."
+            }
+        ]
+    },
+    {
         "date": "2026-12-31",
         "description": [
             {

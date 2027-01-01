@@ -11,7 +11,9 @@
 namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\SiteLocales;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
 
 class SiteLocalesTest extends TestCase
 {
@@ -63,5 +65,21 @@ class SiteLocalesTest extends TestCase
 
         $this->assertSame($siteLocales->all(), $siteLocales->all());
         $this->assertSame('fr', $siteLocales->getDefaultLocale());
+    }
+
+    // English answers a language the site does not speak, the writing language a visitor announcing none, as crawlers do
+    #[TestWith(['el', 'en'])]
+    #[TestWith(['el-GR,el;q=0.9,*;q=0.5', 'en'])]
+    #[TestWith(['el,es;q=0.5', 'es'])]
+    #[TestWith(['fr-CA', 'fr'])]
+    #[TestWith(['nb-NO', 'no'])]
+    #[TestWith(['*', 'fr'])]
+    #[TestWith(['', 'fr'])]
+    public function testTheLanguageAnsweredIsTheOneTheBrowserAsksForOrEnglish(string $announced, string $expected): void
+    {
+        $request = Request::create('/');
+        $request->headers->set('Accept-Language', $announced);
+
+        $this->assertSame($expected, new SiteLocales(['fr', 'es', 'en', 'no'], 'fr')->preferred($request));
     }
 }

@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Този сайт използва различни бисквитки и сходни технологии, разделени на няколко категории, всяка от които се третира по различен начин съгласно Общия регламент относно защитата на данните (ОРЗД):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Сесийна бисквитка</h2>
+		<div class="text text-justify">
+			Автоматично се записва една техническа бисквитка, строго необходима за работата на сайта (навигация, поддържане на входа в акаунта). Съгласно нормативната уредба тази бисквитка не изисква вашето съгласие.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.bg.html.twig', '@c975LUi/models/france/providers/analytics.bg.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Вградено съдържание от трети страни</h2>
+		<div class="text text-justify">
+			Някои страници може да включват съдържание, разположено на сайт на трета страна (например видео от YouTube). Това съдържание записва свои собствени бисквитки и изисква вашето изрично съгласие, което се дава чрез лентата в долната част на страницата. Докато не приемете, това съдържание не се зарежда.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Можете по всяко време да промените избора си относно съдържанието от трети страни или да изключите всички бисквитки от настройките на браузъра си. За повече информация, при съмнение или нужда от уточнение не се колебайте да се свържете с нас.
+	</div>
+	<div data-legal-id="learn-more">
+		За повече подробности, какво казва законът във Франция: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

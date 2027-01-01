@@ -73,7 +73,7 @@
 		{% if legalPages %}
 			<ul class="text text-justify">
 				{% for legalPage in legalPages %}
-					<li><a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ legalPage.title }}</a></li>
+					<li><a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a></li>
 				{% endfor %}
 			</ul>
 		{% endif %}

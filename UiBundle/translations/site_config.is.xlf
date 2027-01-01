@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="is" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>Dulkóðunarlykill („Cipher key“) samstarfsaðgangsins hjá go.cam</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>Undirritunarlykill („Hmac key“) samstarfsaðgangsins hjá go.cam, sem tryggir að niðurstaða komi raunverulega frá go.cam</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>Auðkenni samstarfsaðgangsins hjá go.cam (síðan „Standard implementation“ á samstarfssvæðinu). Ásamt lyklunum tveimur setur það allt efni sem er merkt 18 ára og eldri á bak við aldursstaðfestingu</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Tólið sem staðfestir aldur gesta (go.cam fylgir með). Ef reiturinn er tómur er engu efni lokað. Innskráningarupplýsingar þess eru settar í færslurnar sem bera nafn þess</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>Vefslóð gervigreindarbakendans fyrir spurningar á stjórnborðinu. Tómt = slökkt (enginn sjálfgefinn bakendi fylgir).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Kveiktu á honum og settu inn endapunkt og tóka til að virkja hann</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer-tóki sem er sendur á endapunkt gervigreindaraðstoðar stjórnborðsins</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>LLM API-lykill aðstoðarinnar sem svarar um efni þessa vefs, gjaldfærður á eiganda lykilsins</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Grunnvefslóð API-viðmótsins, nauðsynleg: full vefslóð messages-endapunktsins fyrir Anthropic, grunnur vörunnar fyrir API sem er samhæft OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Nafn sem birtist á merki leitarinnar, með (gervigreind) fyrir aftan; ef reiturinn er tómur heitir aðstoðin Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Líkan leitarinnar á vefnum, nauðsynlegt: ef færslan er tóm er eiginleikinn áfram óvirkur</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Gervigreindarþjónusta leitarinnar á vefnum: anthropic, openai eða euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Fjöldi daga þar til spurningu sem enginn hefur spurt aftur er eytt (sjálfgefið 90): gestur gæti hafa skrifað persónuupplýsingar í hana</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>API-lykill þjónustunnar sem var valin, gjaldfærður á eiganda lykilsins</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Grunnvefslóð API-viðmótsins, nauðsynleg hver sem þjónustan er: full vefslóð messages-endapunktsins fyrir Anthropic, grunnur vörunnar fyrir API sem er samhæft OpenAI (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>LLM-líkan Donovan (Writer), nauðsynlegt hver sem þjónustan er: ekkert varalíkan er innbyggt og ef færslan er tóm er eiginleikinn áfram óvirkur</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Gervigreindarþjónusta Donovan (Writer): anthropic, openai eða euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Farðu yfir þjónustuna og API-lykilinn sem eru stillt fyrir Donovan (Writer)</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Settu inn þjónustu og API-lykil fyrir Donovan (Writer) til að virkja umorðun</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Síðasta kall í þjónustuna mistókst (lykill afturkallaður, inneign búin, bilun): gestir sjá „leit ekki tiltæk“</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Auðkenni vefsins í Matomo (heiltala)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>Vefslóð Matomo-uppsetningarinnar, t.d. https://matomo.example.com. Þegar hún er útfyllt ásamt auðkenninu virkjar hún Matomo, utan vafrakökuborðans - aðeins ætlað uppsetningu sem er undanþegin samkvæmt CNIL (IP-tala gerð nafnlaus, engin samkeyrsla, vafrakaka ≤13 mánuðir, DNT virt)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Tólið sem mælir umferð um vefinn (Matomo fylgir með). Ef reiturinn er tómur er ekkert mælt. Stillingar þess eru settar í færslurnar sem bera nafn þess</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Vörn opinna eyðublaða gegn vélmennum (Google reCAPTCHA fylgir með). Ef reiturinn er tómur nota eyðublöðin áfram hunangsgildruna og biðtímann. Lyklar hennar eru settir í færslurnar sem bera nafn hennar</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Þröskuldur einkunnar (milli 0 og 1); undir honum telur ReCaptcha v3 sendinguna grunsamlega</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Leynilykill fyrir ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Veflykill fyrir ReCaptcha v3</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ef kveikt er á þessu sér ROLE_SUPER_ADMIN forskoðun í stað þess að tölvupóstur sé sendur í raun</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>Netfangalén sem opin eyðublöð hafna, til viðbótar við samfélagslistann, sem JSON-fylki. Lén hafnar líka undirlénum sínum: „my.id“ hafnar „exemple.my.id“.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Samfélagslistinn yfir lén einnota netfanga, sóttur á hverri nóttu; opin eyðublöð hafna þessum lénum. Settu „none“ til að nota aðeins þinn eigin lista: þá er ekkert sótt. Ef færslan er skilin eftir tóm er sjálfgefni listinn skrifaður í hana aftur næst þegar stillingar eru hlaðnar.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Virkja samþykki fyrir vafrakökum (cookie consent)</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Lágmarkstími, í sekúndum, frá því að opið eyðublað birtist þar til það er sent; sé það sent fyrr telst sendandinn vélmenni</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Bakgrunnslitur. Tómt = sjálfgefinn litur</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Aðallitur (hnappar, titlar, tenglar, umsjónarkerfi). Tómt = sjálfgefinn litur</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Aðallitur í dökku útliti. Tómt = notar aðallitinn</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Aukalitur vefsins. Tómt = sjálfgefinn litur</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Aukalitur í dökku útliti. Tómt = notar aukalitinn</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Litur texta. Tómt = sjálfgefinn litur</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Valfrjálst letur fyrir merki/miða/yfirskriftir. Tómt = sjálfgefið letur</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Letur meginmáls. Tómt = sjálfgefið letur</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Letur titla (h1-h6). Tómt = sjálfgefið letur</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Útlit sem gildir á öllum vefnum fyrir alla gesti</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Eignarhaldsmerki sem utanaðkomandi þjónustur biðja um (Pinterest, Meta, Bing…), á forminu heiti=gildi, aðskilin með kommum ef þau eru fleiri, til dæmis p:domain_verify=abc123. Hvert þeirra er birt sem meta-merki á öllum síðum. Fyrir Google er betra að nota DNS-færslu, sem nær yfir allt lénið</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Sýnir tengilinn „Tilkynna vandamál“ undir þeim síðum, bókum og skrefum í myndböndum sem stillingar ábendinga leyfa. Hver ábending er send í tölvupósti og geymd í eitt ár. Hafðu false til að fá engar.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Gerir gestum kleift að skrifa umsögn og sýnir birtar umsagnir. Valmyndin til að fara yfir umsagnir er alltaf tiltæk. Hafðu false á meðan ekki er von á umsögnum.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Aðeins lesinn ef þjónustan hér að ofan er Google. Vafralykill birtist óhjákvæmilega í síðunni sem gesturinn hleður: það sem ver hann er takmörkunin eftir HTTP-tilvísanda sem er sett í Google Cloud-stjórnborðinu, ekki þessi reitur sem felur hann hér.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Þjónustan sem birtir kortin sem blokkin „Kort“ setur á síðu. „leaflet“ (OpenStreetMap) og „openfreemap“ (OpenFreeMap, skarpara í öllum aðdrætti) þurfa hvorki lykil né aðgang og vista enga vafraköku. Google þarf API-lykil, greiðsluaðgang, samþykki gestsins áður en kortið birtist og Content-Security-Policy sem nefnir hýsla þess: án þess er kortið áfram aðeins listi yfir staði og ekkert segir hvers vegna.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Það sem teiknar skjölin sem vefurinn afhendir sem PDF. „Sjálfvirkt“ notar WeasyPrint þar sem það er uppsett á þjóninum — útkoman er áberandi betri þar — og annars vélina sem fylgir pakkanum og virkar alls staðar. Veldu ákveðna vél til að öll umhverfin þín skili nákvæmlega sama skjali.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Skildu reitinn eftir tóman ef skipunin „weasyprint“ finnst eins og hún er. Í sameiginlegri eða umsjáðri hýsingu er hún oft sett upp í sérstöku Python-umhverfi: gefðu þá upp fulla slóð hennar, til dæmis /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Hlutfall sögu eða myndbands sem þarf að hafa verið spilað í raun, mælt af þjóninum, til að spilunin teljist (og veiti það sem vefurinn gefur fyrir hana). Að hoppa beint á endann telst ekki með</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Ein eða tvær setningar um það sem appið gerir, birtar af Android í uppsetningarglugganum ásamt skjámyndum appsins (grafík vefsins); mest 300 stafir, engin lýsing ef reiturinn er tómur</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Gerir kleift að setja vefinn upp sem app í síma eða tölvu, með síðu sem birtist án nettengingar</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Læsir uppsetta appinu í skammsniði (lóðrétt) eða langsniði (lárétt); skjárinn fylgir símanum ef reiturinn er tómur</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Slóð síðunnar sem tekur við tengli sem er deilt úr valmyndinni „Deila“ í símanum (færibreyturnar title, text og url); engin ef reiturinn er tómur</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Nafnið sem birtist undir tákni appsins, mest 12 stafir; heiti vefsins ef reiturinn er tómur</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Táknið sem gestir gefa einkunn með: stjarna, hjarta, þumall eða bros</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Fjöldi tákna sem boðið er upp á. 1 breytir einkunninni í einfalt „líkar við“ og sýnir fjölda atkvæða í stað meðaltals</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Vefslóð sýnivefsins sem dæmin í sýningarglugga blokka vísa á - flokkar þeirra og síður eru aðeins til þar; ef reiturinn er tómur er ekki hægt að smella á dæmin, frekar en að þau vísi á síðu sem er ekki til</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>Vefslóð vafrakökustefnunnar, t.d. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Bil milli vatnsmerkis og brúna myndarinnar, sem hlutfall af breidd hennar.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Hornið þar sem vatnsmerkið er sett á ljósmyndir: top-left, top-right, bottom-right eða bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Breidd vatnsmerkisins, sem hlutfall af breidd myndarinnar (13.75 jafngildir 330 px undirskrift á 2400 px mynd).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Aldursstaðfesting go.cam: dulkóðunarlykill</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Aldursstaðfesting go.cam: undirritunarlykill</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Aldursstaðfesting go.cam: auðkenni samstarfsaðila</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Aldursstaðfesting: tól</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Gervigreindaraðstoð stjórnborðsins er ekki virk</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Síðasta tilraun Donovan (Writer) mistókst</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) er ekki virkur</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>Gervigreindarleitin á vefnum mistókst</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Vefgreining Matomo: auðkenni vefsins</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Vefgreining Matomo: vefslóð</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Vefgreining: tól</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: tól</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: einkunnaþröskuldur</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: leynilykill</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: veflykill</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Tölvupóstur - Villuleitarhamur</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Opin eyðublöð: netfangalén sem er hafnað</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Opin eyðublöð: uppruni lista yfir einnota lén</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Virkja samþykki fyrir vafrakökum</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Biðtími gegn vélmennum í opnum eyðublöðum</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Bakgrunnslitur</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Aðallitur</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Aðallitur (dökkt útlit)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Aukalitur</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Aukalitur (dökkt útlit)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Litur texta</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Áhersluletur</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Letur meginmáls</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Letur titla</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Ljóst/dökkt útlit</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) - Endapunktur</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) - Tóki</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) - LLM API-lykill</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) - Grunnvefslóð</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) - Birt nafn</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) - LLM-líkan</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) - LLM-þjónusta</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) - Varðveislutími spurninga (dagar)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) - LLM API-lykill</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) - Grunnvefslóð</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) - LLM-líkan</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) - LLM-þjónusta</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Staðfesting léns</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Ábendingar gesta</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Virkja umsagnir</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>API-lykill Google Maps</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Kortaþjónusta</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>PDF-vél</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>Slóð WeasyPrint-skipunarinnar</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Hlutfall sem þarf að spila til að spilun teljist</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Lýsing á appinu</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Vefapp sem hægt er að setja upp</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Stefna appsins</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Viðtökusíða deilingar</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Stutt nafn appsins</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Tákn einkunna</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Einkunnakvarði</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Sýningargluggi blokka - Vefslóð sýnivefs</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vatnsmerki - Spássía (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vatnsmerki - Horn</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vatnsmerki - Breidd (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>Vefslóð vafrakökustefnu</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

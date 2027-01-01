@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Acest site utilizează diferite cookie-uri și tehnologii similare, grupate în mai multe categorii, fiecare tratată diferit în raport cu Regulamentul general privind protecția datelor (RGPD):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Cookie de sesiune</h2>
+		<div class="text text-justify">
+			Un cookie tehnic, strict necesar pentru funcționarea site-ului (navigare, menținerea conectării), este plasat automat. Conform reglementărilor, acest cookie nu necesită consimțământul dumneavoastră.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.ro.html.twig', '@c975LUi/models/france/providers/analytics.ro.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Conținut integrat de la terți</h2>
+		<div class="text text-justify">
+			Unele pagini pot integra conținut găzduit de un site terț (de exemplu, un videoclip YouTube). Acest conținut plasează propriile cookie-uri și necesită consimțământul dumneavoastră explicit, obținut prin bannerul afișat în partea de jos a paginii. Cât timp nu ați acceptat, acest conținut nu este încărcat.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Puteți oricând să vă modificați alegerea privind conținutul terților sau să dezactivați toate cookie-urile din setările browserului. Pentru mai multe informații, dacă aveți o îndoială sau aveți nevoie de o precizare, nu ezitați să ne contactați.
+	</div>
+	<div data-legal-id="learn-more">
+		Pentru a afla mai multe, ce prevede legea în Franța: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Čo môžeme sľúbiť</h2>
+		<div>
+			Žiadne webové sídlo nie je neomylné a <strong>{{ legal_var('site-name') }}</strong> to o sebe ani netvrdí. Táto stránka opisuje opatrenia zavedené na ochranu vašich údajov a na zmiernenie následkov prípadného incidentu.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Pripojenie k webovému sídlu</h2>
+		<div>
+			Komunikácia medzi vaším prehliadačom a webovým sídlom je šifrovaná (https): to, čo na ňom zadáte, sa po sieti neprenáša v čitateľnej podobe.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Povolený obsah</h3>
+		<div>
+			Webové sídlo oznamuje vášmu prehliadaču zdroje, z ktorých môže načítavať obsah (Content Security Policy), čo obmedzuje účinky škodlivého kódu, ktorý by sa naň dostal.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Heslá</h2>
+		<div>
+			Vaše heslo sa nikdy neukladá v čitateľnej podobe: uchováva sa iba jeho odtlačok a my ho nedokážeme prečítať. Nové heslo musí kombinovať malé písmená, veľké písmená, číslice a znaky a je odmietnuté, ak sa nachádza v niektorom známom úniku údajov.
+		</div>
+		<div>
+			Zvoľte si heslo, ktoré nepoužívate nikde inde. Nikdy vás oň nepožiadame, ani e-mailom, ani telefonicky.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Zálohy</h2>
+		<div>
+			Webové sídlo sa pravidelne zálohuje, aby sa po incidente dalo obnoviť. Tieto zálohy nie sú prístupné verejnosti.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Oddelená kópia</h3>
+		<div>
+			Jedna kópia sa uchováva mimo servera, na ktorom je webové sídlo umiestnené.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Aktualizácie</h2>
+		<div>
+			Pred každým zverejnením novej verzie sa softvérové komponenty webového sídla porovnávajú s verejným zoznamom známych zraniteľností. Nahlásená zraniteľnosť sa ošetrí ešte pred zverejnením.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Nezávislá kontrola</h2>
+		<div>
+			Bezpečnostnú konfiguráciu webového sídla hodnotí Observatory od Mozilly, bezplatná a nezávislá služba. Pri poslednej kontrole ({{ legal_var('observatory-date') }}) získalo webové sídlo hodnotenie <strong>{{ legal_var('observatory-grade') }}</strong> na stupnici od F po A+.
+		</div>
+		<div>
+			Správa je verejná: {{ legal_var('observatory-report') }}. Toto hodnotenie sa týka nastavení viditeľných zvonka, nie celkovej bezpečnosti webového sídla.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Nahlásenie zraniteľnosti</h2>
+		<div>
+			Ak si myslíte, že ste našli bezpečnostnú zraniteľnosť, napíšte nám na adresu <strong>{{ legal_var('site-security-email') }}</strong>, opíšte, čo ste zistili, a uveďte adresu príslušnej stránky. Ďakujeme, že ju nezverejníte skôr, než ju budeme môcť opraviť, a že nebudete nahliadať do údajov iných osôb.
+		</div>
+	</section>
+</div>

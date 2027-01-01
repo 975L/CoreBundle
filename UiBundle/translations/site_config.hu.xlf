@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="hu" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>A go.cam-partnerfiók titkosítási kulcsa („Cipher key”)</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>A go.cam-partnerfiók aláírási kulcsa („Hmac key”), amely igazolja, hogy egy eredmény valóban a go.camtól származik</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>A go.cam-partnerfiók azonosítója (a partnerfelület „Standard implementation” oldala). A két kulccsal együtt életkor-ellenőrzés mögé zár minden 18 éven felülieknek szánt tartalmat</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>A látogatók életkorát ellenőrző eszköz (a go.cam a csomag része). Ha üres, egyetlen tartalom sincs lezárva. A hitelesítő adatait a nevét viselő bejegyzésekben kell megadni</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>A vezérlőpulton feltett kérdések AI-háttérrendszerének URL-je. Üres = kikapcsolva (alapértelmezés szerint nincs mellékelve háttérrendszer).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>A használatához kapcsolja be, és adjon meg egy végpontot és egy tokent</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>A vezérlőpult AI-asszisztensének végpontjára küldött Bearer-token</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>A webhely tartalmáról válaszoló asszisztens LLM API-kulcsa, a költség a kulcs tulajdonosát terheli</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>Az API alap-URL-je, kötelező: Anthropic esetén a messages végpont teljes URL-je, OpenAI-kompatibilis API (OpenAI, Euria) esetén a termék alapcíme</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>A kereső jelvényén megjelenő név, utána az (AI) megjelöléssel; ha üres, az asszisztens neve Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>A webhelyen belüli keresés modellje, kötelező: üres bejegyzéssel a funkció kikapcsolva marad</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>A webhelyen belüli keresés AI-szolgáltatója: anthropic, openai vagy euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Hány nap után törlődik egy olyan kérdés, amelyet senki sem tett fel újra (alapértelmezés szerint 90): előfordulhat, hogy egy látogató személyes adatot írt bele</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>A kiválasztott szolgáltató API-kulcsa, a költség a kulcs tulajdonosát terheli</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>Az API alap-URL-je, bármelyik szolgáltatónál kötelező: Anthropic esetén a messages végpont teljes URL-je, OpenAI-kompatibilis API (OpenAI, Euria) esetén a termék alapcíme</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Donovan (Writer) LLM-modellje, bármelyik szolgáltatónál kötelező: nincs beépített tartalékmodell, üres bejegyzéssel a funkció kikapcsolva marad</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) AI-szolgáltatója: anthropic, openai vagy euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Ellenőrizze Donovan (Writer) beállított szolgáltatóját és API-kulcsát</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Az átfogalmazás bekapcsolásához adja meg Donovan (Writer) szolgáltatóját és API-kulcsát</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>A szolgáltató legutóbbi hívása nem sikerült (visszavont kulcs, elfogyott kredit, üzemzavar): a látogatók azt látják, hogy „a keresés nem érhető el”</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>A webhely Matomo-azonosítója (egész szám)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>A Matomo-példány URL-je, pl. https://matomo.example.com. Az azonosítóval együtt megadva bekapcsolja a Matomót, a cookie-sávon kívül – csak a CNIL (a francia adatvédelmi hatóság) szerint mentesített módban használja (anonimizált IP-cím, adatok összekapcsolása nélkül, legfeljebb 13 hónapos cookie, a DNT tiszteletben tartása)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>A webhely látogatottságát mérő eszköz (a Matomo a csomag része). Ha üres, semmilyen mérés nem történik. A beállításait a nevét viselő bejegyzésekben kell megadni</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>A nyilvános űrlapok robotok elleni eszköze (a Google reCAPTCHA a csomag része). Ha üres, az űrlapokat továbbra is a csapdamező és a késleltetés védi. A kulcsait a nevét viselő bejegyzésekben kell megadni</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Az a pontszámküszöb (0 és 1 között), amely alatt a ReCaptcha v3 gyanúsnak tekinti a beküldést</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>Titkos kulcs a ReCaptcha v3-hoz</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>Webhelykulcs a ReCaptcha v3-hoz</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ha be van kapcsolva, a ROLE_SUPER_ADMIN szerepkörrel rendelkező felhasználó a tényleges küldés helyett előnézetet lát</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>A nyilvános űrlapok által a közösségi listán felül elutasított e-mail-domainek, JSON-tömbként. Egy domain az aldomainjeit is elutasítja: a „my.id” az „exemple.my.id” címet is.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Az eldobható e-mail-domainek közösségi listája, amely minden éjjel letöltődik, és amelyet a nyilvános űrlapok elutasítanak. Írja be a „none” értéket, ha csak a saját listáját szeretné használni: ilyenkor semmi sem töltődik le. Ha üresen hagyja, a konfigurációk következő betöltésekor a bejegyzésbe visszakerül az alapértelmezett forrás.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>A cookie consent használatának bekapcsolása</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Az a legrövidebb idő másodpercben, amelynek egy nyilvános űrlap megjelenítése és elküldése között el kell telnie, hogy a rendszer ne robotnak tekintse a beküldőt</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Háttérszín. Üres = alapértelmezett szín</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Fő szín (gombok, címek, linkek, adminisztrációs felület). Üres = alapértelmezett szín</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Elsődleges szín sötét módban. Üres = az elsődleges színt veszi át</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>A webhely másodlagos színe. Üres = alapértelmezett szín</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Másodlagos szín sötét módban. Üres = a másodlagos színt veszi át</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Szövegszín. Üres = alapértelmezett szín</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Választható betűtípus jelvényekhez, címkékhez és figyelemfelkeltő sorokhoz. Üres = alapértelmezett betűtípus</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>A folyó szöveg betűtípusa. Üres = alapértelmezett betűtípus</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>A címek betűtípusa (h1-h6). Üres = alapértelmezett betűtípus</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Az egész webhelyen minden látogatóra érvényes megjelenítési mód</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Külső szolgáltatások (Pinterest, Meta, Bing…) által kért tulajdonjog-igazoló címkék név=érték formában, több esetén vesszővel elválasztva, például p:domain_verify=abc123. Mindegyik meta címkeként jelenik meg az összes oldalon. A Google-nél inkább DNS-rekorddal érdemes igazolni, mert az az egész domaint lefedi</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Megjeleníti a „Hiba bejelentése” linket azoknál az oldalaknál, könyveknél és filmlépéseknél, amelyeknél a bejelentések beállításai ezt engedik. Minden bejelentést e-mailben is elküld, és egy évig megőriz. Ha egyet sem szeretne kapni, hagyja false értéken.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Lehetővé teszi, hogy a látogatók véleményt írjanak, és megjeleníti a közzétett véleményeket. A moderálási menü minden esetben elérhető marad. Hagyja false értéken, amíg nem vár véleményeket.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Csak akkor van szerepe, ha a fenti szolgáltató a Google. A böngészőkulcs szükségszerűen megjelenik a látogató által betöltött oldalban: a Google Cloud konzolban beállított HTTP-hivatkozó szerinti korlátozás védi, nem ez a mező, amely itt elrejti.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>A „Térkép” blokkal elhelyezett térképeket megjelenítő szolgáltatás. A „leaflet” (OpenStreetMap) és az „openfreemap” (OpenFreeMap, minden nagyítási szinten élesebb) nem kér se kulcsot, se fiókot, és nem helyez el cookie-t. A Google API-kulcsot, számlázási fiókot, a térkép megjelenítése előtt a látogató hozzájárulását és a kiszolgálóit megnevező Content-Security-Policyt igényel: ezek nélkül a térkép helyén csak a helyek listája látszik, az ok megjelölése nélkül.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Ez állítja elő a webhely által PDF-ben átadott dokumentumokat. Az „Automatikus” beállítás a WeasyPrintet használja ott, ahol telepítve van a kiszolgálón – azzal jóval szebb az eredmény –, egyébként pedig a bundle-höz mellékelt motort, amely mindenhol működik. Válasszon egy konkrét motort, ha azt szeretné, hogy minden környezete pontosan ugyanazt a dokumentumot állítsa elő.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Hagyja üresen, ha a „weasyprint” parancs önmagában is megtalálható. Megosztott vagy felügyelt tárhelyen gyakran külön Python-környezetbe van telepítve: ilyenkor adja meg a teljes útvonalát, például /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Egy történet vagy film hány százalékát kell a kiszolgáló mérése szerint ténylegesen lejátszani ahhoz, hogy meghallgatásnak számítson (és járjon érte az, amit a webhely ad). Ha valaki egyenesen a végére ugrik, az nem számít</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Egy-két mondat arról, mit tud az alkalmazás; az Android a telepítési ablakban jeleníti meg az alkalmazás képernyőképei mellett (a webhely grafikái); legfeljebb 300 karakter, ha üres, nem jelenik meg semmi</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Lehetővé teszi, hogy a webhelyet alkalmazásként telepítsék telefonra vagy számítógépre, internetkapcsolat nélkül is megjelenő oldallal</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Álló vagy fekvő tájolásban rögzíti a telepített alkalmazást; ha üres, a képernyő a telefont követi</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Annak az oldalnak az útvonala, amely a telefon „Megosztás” menüjéből megosztott linket fogadja (title, text és url paraméterek); ha üres, nincs ilyen oldal</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Az alkalmazás ikonja alatt megjelenő név, legfeljebb 12 karakter; ha üres, a webhely neve</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>A szimbólum, amellyel a látogatók értékelnek: csillag, szív, hüvelykujj vagy mosoly</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>A felkínált ikonok száma. Az 1 egyszerű „tetszik” jelzéssé alakítja az értékelést, és az átlag helyett a szavazatok számát mutatja</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Annak a bemutató webhelynek a címe, ahová a blokkbemutató példái vezetnek – a kategóriáik és az adatlapjaik csak ott léteznek; ha üres, a példák nem kattinthatók, így nem vezetnek nem létező oldalra</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>A cookie-szabályzat URL-je, pl. https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>A vízjel és a kép szélei közötti távolság, a kép szélességének százalékában.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>A fényképnek az a sarka, ahová a vízjel kerül: top-left, top-right, bottom-right vagy bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>A vízjel szélessége a kép szélességének százalékában (a 13.75 egy 330 px széles aláírásnak felel meg egy 2400 px széles képen).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>go.cam életkor-ellenőrzés: titkosítási kulcs</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>go.cam életkor-ellenőrzés: aláírási kulcs</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>go.cam életkor-ellenőrzés: partnerazonosító</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Életkor-ellenőrzés: eszköz</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>A vezérlőpult AI-asszisztense nincs bekapcsolva</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Donovan (Writer) legutóbbi próbálkozása nem sikerült</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) nincs bekapcsolva</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>A webhelyen belüli AI-keresés nem sikerült</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Matomo látogatottságmérés: webhelyazonosító</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Matomo látogatottságmérés: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Látogatottságmérés: eszköz</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: eszköz</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>reCAPTCHA captcha: pontszámküszöb</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>reCAPTCHA captcha: titkos kulcs</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>reCAPTCHA captcha: webhelykulcs</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-mail – hibakereső mód</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Nyilvános űrlapok: elutasított e-mail-domainek</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Nyilvános űrlapok: eldobható domainek forrása</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Cookie-hozzájárulás bekapcsolása</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Nyilvános űrlapok robotok elleni késleltetése</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Háttérszín</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Elsődleges szín</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Elsődleges szín (sötét mód)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Másodlagos szín</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Másodlagos szín (sötét mód)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Szövegszín</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Kiemelő betűtípus</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>A szöveg betűtípusa</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>A címek betűtípusa</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Világos/sötét mód</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – végpont</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – token</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – LLM API-kulcs</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – alap-URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – megjelenített név</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM-modell</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – LLM-szolgáltató</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – kérdések megőrzése (nap)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – LLM API-kulcs</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – alap-URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM-modell</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – LLM-szolgáltató</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Domain-igazolások</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>A látogatók bejelentései</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Vélemények bekapcsolása</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>Google Maps API-kulcs</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Térképszolgáltató</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>PDF-motor</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>A WeasyPrint parancs útvonala</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>A meghallgatáshoz szükséges lejátszott arány</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Az alkalmazás leírása</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Telepíthető webalkalmazás</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Az alkalmazás tájolása</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Megosztási cél</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Az alkalmazás rövid neve</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Az értékelések ikonja</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Az értékelések skálája</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Blokkbemutató – a demó URL-je</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vízjel – margó (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vízjel – sarok</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vízjel – szélesség (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>A cookie-szabályzat URL-je</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

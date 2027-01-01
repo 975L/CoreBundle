@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>Schemat URL aplikacji mobilnej witryny (na przykład „papacalin”), na który odsyłany jest kod logowania członka. Kilka schematów oddziel przecinkami. Pozostaw puste, jeśli witryna nie ma aplikacji: logowanie z aplikacji jest wtedy odrzucane.</target>
+                <target>Schemat URL aplikacji mobilnej witryny (na przykład „mysite”), na który odsyłany jest kod logowania członka. Kilka schematów oddziel przecinkami. Pozostaw puste, jeśli witryna nie ma aplikacji: logowanie z aplikacji jest wtedy odrzucane.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

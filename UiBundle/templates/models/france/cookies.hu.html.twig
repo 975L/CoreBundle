@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Ez a webhely különféle cookie-kat és hasonló technológiákat használ, több kategóriába sorolva, amelyek mindegyikére eltérő szabályok vonatkoznak az általános adatvédelmi rendelet (GDPR) szempontjából:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Munkamenet-cookie</h2>
+		<div class="text text-justify">
+			A webhely működéséhez (böngészés, a bejelentkezés fenntartása) feltétlenül szükséges technikai cookie automatikusan elhelyezésre kerül. A jogszabályoknak megfelelően ehhez a cookie-hoz nincs szükség az Ön hozzájárulására.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.hu.html.twig', '@c975LUi/models/france/providers/analytics.hu.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Beágyazott külső tartalmak</h2>
+		<div class="text text-justify">
+			Egyes oldalak harmadik fél webhelyén tárolt tartalmat is beágyazhatnak (például YouTube-videót). Az ilyen tartalom saját cookie-kat helyez el, és az Ön kifejezett hozzájárulását igényli, amelyet az oldal alján megjelenő sávon keresztül kérünk. Amíg nem fogadja el, ez a tartalom nem töltődik be.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		A harmadik felektől származó tartalmakra vonatkozó döntését bármikor módosíthatja, illetve a böngészője beállításaiban az összes cookie-t letilthatja. Ha további információra van szüksége, kétsége merül fel, vagy pontosítást szeretne, forduljon hozzánk bizalommal.
+	</div>
+	<div data-legal-id="learn-more">
+		További részletek a francia jogszabályokról (francia nyelven): <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

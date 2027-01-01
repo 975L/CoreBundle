@@ -12,6 +12,7 @@ namespace c975L\ConfigBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\LocalizedRouteNegotiator;
 use c975L\ConfigBundle\Service\SiteLocales;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -50,6 +51,30 @@ class LocalizedRouteNegotiatorTest extends TestCase
         $this->assertNotNull($redirect);
         $this->assertStringContainsString('shop_index_localized', $redirect->getTargetUrl());
         $this->assertStringContainsString('_locale=en', $redirect->getTargetUrl());
+    }
+
+    // Languages LocaleListener answers under another name: English for one the site does not speak, "no" for Bokmål
+    #[TestWith(['el', 'en'])]
+    #[TestWith(['nb-NO', 'no'])]
+    public function testAVisitorAnsweredInAnotherLanguageThanTheirsIsSentToItsUrl(string $announced, string $locale): void
+    {
+        $request = Request::create('/shop');
+        $request->headers->set('Accept-Language', $announced);
+        $request->setLocale($locale);
+
+        $redirect = $this->negotiator(['fr', 'en', 'no'])->redirectToAskedLanguage($request, ['fr', 'en', 'no'], 'shop_index');
+
+        $this->assertStringContainsString('_locale=' . $locale, (string) $redirect?->getTargetUrl());
+    }
+
+    // A crawler announces no language, and is not moved off the url it asked for
+    public function testAVisitorAnnouncingNoLanguageIsNotRedirected(): void
+    {
+        $request = Request::create('/shop');
+        $request->headers->remove('Accept-Language');
+        $request->setLocale('fr');
+
+        $this->assertNull($this->negotiator()->redirectToAskedLanguage($request, ['fr', 'en'], 'shop_index'));
     }
 
     // A campaign's "utm_source" would otherwise be dropped by the redirect

@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Kaj lahko obljubimo</h2>
+		<div>
+			Nobeno spletno mesto ni nezmotljivo in tudi spletno mesto <strong>{{ legal_var('site-name') }}</strong> tega ne trdi. Ta stran opisuje ukrepe, s katerimi varujemo vaše podatke in zmanjšujemo posledice morebitnega incidenta.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Povezava s spletnim mestom</h2>
+		<div>
+			Izmenjava med vašim brskalnikom in spletnim mestom je šifrirana (https): kar vnesete, po omrežju ne potuje v berljivi obliki.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Dovoljene vsebine</h3>
+		<div>
+			Spletno mesto vašemu brskalniku sporoči, iz katerih virov lahko nalaga vsebine (Content Security Policy), kar omeji učinke zlonamerne kode, ki bi se vanj vrinila.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Gesla</h2>
+		<div>
+			Vaše geslo ni nikoli shranjeno v berljivi obliki: hranimo samo njegovo zgoščeno vrednost in gesla ne moremo prebrati. Novo geslo mora vsebovati male in velike črke, številke in posebne znake, zavrne pa se, če se je pojavilo v znanem uhajanju podatkov.
+		</div>
+		<div>
+			Izberite geslo, ki ga ne uporabljate nikjer drugje. Nikoli vas ne bomo prosili zanj, niti po e-pošti niti po telefonu.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Varnostne kopije</h2>
+		<div>
+			Spletno mesto se redno varnostno kopira, da ga je po incidentu mogoče obnoviti. Te varnostne kopije niso dostopne javnosti.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Ločena kopija</h3>
+		<div>
+			Ena kopija se hrani zunaj strežnika, na katerem gostuje spletno mesto.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Posodobitve</h2>
+		<div>
+			Pred vsako objavo nove različice se programske komponente spletnega mesta primerjajo z javnim seznamom znanih ranljivosti. Ugotovljena ranljivost se odpravi pred objavo.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Neodvisno preverjanje</h2>
+		<div>
+			Varnostne nastavitve spletnega mesta ocenjuje Mozillin Observatory, brezplačna in neodvisna storitev. Ob zadnjem preverjanju (datum: {{ legal_var('observatory-date') }}) je spletno mesto prejelo oceno <strong>{{ legal_var('observatory-grade') }}</strong> na lestvici od F do A+.
+		</div>
+		<div>
+			Poročilo je javno: {{ legal_var('observatory-report') }}. Ta ocena velja za nastavitve, ki so vidne od zunaj, in ne za celotno varnost spletnega mesta.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Prijava ranljivosti</h2>
+		<div>
+			Če menite, da ste našli varnostno ranljivost, nam pišite na naslov <strong>{{ legal_var('site-security-email') }}</strong> ter opišite, kaj ste opazili, in navedite naslov zadevne strani. Prosimo, da ranljivosti ne objavite, dokler je ne moremo odpraviti, in da ne pregledujete podatkov drugih oseb.
+		</div>
+	</section>
+</div>

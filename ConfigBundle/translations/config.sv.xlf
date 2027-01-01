@@ -1560,7 +1560,7 @@
             </trans-unit>
             <trans-unit id="YT1qsFL">
                 <source>label.group_credits</source>
-                <target>Krediter</target>
+                <target>Upphovsuppgifter</target>
             </trans-unit>
             <trans-unit id="XRPo6XS">
                 <source>label.group_email</source>
@@ -3832,7 +3832,7 @@
             </trans-unit>
             <trans-unit id="CX8vDp9">
                 <source>text.sessions_close</source>
-                <target>Stänger alla andra öppna sessioner för kontot, även ”Kom ihåg mig”: praktiskt när du har använt en delad dator eller förlorat en enhet. Du förblir inloggad här.</target>
+                <target>Stänger alla andra öppna sessioner för kontot, även ”Håll mig inloggad”: praktiskt när du har använt en delad dator eller förlorat en enhet. Du förblir inloggad här.</target>
             </trans-unit>
             <trans-unit id="g6ka9K.">
                 <source>text.user_created</source>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Selles keeles on sama nimega e-kirja mall juba olemas</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Seda tüüpi plokk vajab pilti.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Valem „%output%“: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Seda vormingut selle rolli jaoks ei toetata – sobivad vormingud: %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Faile laiendiga „.%extension%“ ei saa siia üles laadida.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Seda SVG-faili ei saa lugeda: eksportige see joonistusprogrammist uuesti.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Seda aadressi ei aktsepteerita: kasutage http- või https-linki, mailto, tel või saidi teed.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Kuvamise lõppkuupäev peab olema alguskuupäevast hilisem.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Ei õnnestunud kinnitada, et vormi saatis inimene, proovige uuesti</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Peate selle ruudu märkima.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Selle e-posti aadressi domeen ei paista kirju vastu võtvat</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Eeliste riba võib sisaldada kõige rohkem {{ limit }} argumenti.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Kahel valikul ei tohi olla sama väärtus (%values%): valemid ei teaks, kumba lugeda. Kirjutage nt „1.0“, mitte „1“.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Hero-jaotis võib sisaldada kõige rohkem {{ limit }} pilti.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Seda aadressi ei leitud. Kontrollige seda või määrake punkt GPS-koordinaatide järgi.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Sisestage aadress või määrake punkt GPS-koordinaatide järgi.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Sisestage nii laius- kui ka pikkuskraad.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Parool peab olema vähemalt 8 märki pikk ja sisaldama väiketähte, suurtähte, numbrit ja erimärki</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Parool tohib olla kõige rohkem {{ limit }} märki pikk</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Paroolid ei ühti</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,503 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="et" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="Xe0yny.">
+                <source>description.age_verification_gocam_cipher_key</source>
+                <target>go.cami partnerkonto krüpteerimisvõti („Cipher key“)</target>
+            </trans-unit>
+            <trans-unit id="eFx8YUF">
+                <source>description.age_verification_gocam_hmac_key</source>
+                <target>go.cami partnerkonto allkirjastamisvõti („Hmac key“), mis tagab, et tulemus tuleb tõesti go.camilt</target>
+            </trans-unit>
+            <trans-unit id="ydzlahE">
+                <source>description.age_verification_gocam_partner_id</source>
+                <target>go.cami partnerkonto identifikaator (partneriala leht „Standard implementation“). Koos kahe võtmega sulgeb see vanusekontrolli taha kogu sisu, mis on määratud vanusele 18 ja rohkem</target>
+            </trans-unit>
+            <trans-unit id="BBAzAdC">
+                <source>description.age_verification_provider</source>
+                <target>Tööriist, mis kontrollib külastajate vanust (go.cam on kaasas). Kui väli on tühi, ei suleta ühtegi sisu. Selle pääsuandmed sisestatakse tööriista nime kandvatesse kirjetesse</target>
+            </trans-unit>
+            <trans-unit id="f2Stp0E">
+                <source>description.ai_assistant_dashboard_endpoint</source>
+                <target>Töölaua küsimusi vastuvõtva tehisaru taustateenuse URL. Tühi = välja lülitatud (vaikimisi taustateenust kaasas ei ole).</target>
+            </trans-unit>
+            <trans-unit id="h8OG.GR">
+                <source>description.ai_assistant_dashboard_not_enabled</source>
+                <target>Lülitage see sisse ning sisestage kasutamiseks otspunkt ja pääsutõend</target>
+            </trans-unit>
+            <trans-unit id="JK32Qas">
+                <source>description.ai_assistant_dashboard_token</source>
+                <target>Bearer-pääsutõend, mis saadetakse töölaua tehisaruabilise otspunkti</target>
+            </trans-unit>
+            <trans-unit id="ChJQa4L">
+                <source>description.ai_assistant_site_api_key</source>
+                <target>Selle saidi sisu kohta vastava abilise LLM-i API-võti, mille kasutamise eest tasub võtme omanik</target>
+            </trans-unit>
+            <trans-unit id="TuRhv3A">
+                <source>description.ai_assistant_site_base_uri</source>
+                <target>API baas-URL, kohustuslik: Anthropicu puhul messages-otspunkti täielik URL, OpenAI-ga ühilduva API puhul toote baas-URL (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="JvRH__R">
+                <source>description.ai_assistant_site_label</source>
+                <target>Otsingu märgisel kuvatav nimi, mille järel on märge (TI); kui väli on tühi, on abilise nimi Donovan</target>
+            </trans-unit>
+            <trans-unit id="q_9MEfn">
+                <source>description.ai_assistant_site_model</source>
+                <target>Saidi otsingu mudel, kohustuslik: tühi kirje jätab funktsiooni välja lülitatuks</target>
+            </trans-unit>
+            <trans-unit id="vzE2YaC">
+                <source>description.ai_assistant_site_provider</source>
+                <target>Saidi otsingu tehisaruteenuse pakkuja: anthropic, openai või euria</target>
+            </trans-unit>
+            <trans-unit id="7rGj8pw">
+                <source>description.ai_assistant_site_retention_days</source>
+                <target>Mitme päeva pärast kustutatakse küsimus, mida keegi enam ei ole esitanud (vaikimisi 90): külastaja võis sinna kirjutada isikuandmeid</target>
+            </trans-unit>
+            <trans-unit id="Qu54Zbe">
+                <source>description.ai_assistant_writer_api_key</source>
+                <target>Valitud teenusepakkuja API-võti, mille kasutamise eest tasub võtme omanik</target>
+            </trans-unit>
+            <trans-unit id="lzSm6Ci">
+                <source>description.ai_assistant_writer_base_uri</source>
+                <target>API baas-URL, kohustuslik iga teenusepakkuja puhul: Anthropicu puhul messages-otspunkti täielik URL, OpenAI-ga ühilduva API puhul toote baas-URL (OpenAI, Euria)</target>
+            </trans-unit>
+            <trans-unit id="716BbUn">
+                <source>description.ai_assistant_writer_model</source>
+                <target>Donovani (Writer) LLM-mudel, kohustuslik iga teenusepakkuja puhul: koodis varumudelit ei ole ja tühi kirje jätab funktsiooni välja lülitatuks</target>
+            </trans-unit>
+            <trans-unit id="Z8vTAHB">
+                <source>description.ai_assistant_writer_provider</source>
+                <target>Donovani (Writer) tehisaruteenuse pakkuja: anthropic, openai või euria</target>
+            </trans-unit>
+            <trans-unit id="NF06pAx">
+                <source>description.ai_rephrase_failure_alert</source>
+                <target>Kontrollige Donovani (Writer) jaoks seadistatud teenusepakkujat ja API-võtit</target>
+            </trans-unit>
+            <trans-unit id="BXljqwk">
+                <source>description.ai_rephrase_not_enabled</source>
+                <target>Ümbersõnastamise sisselülitamiseks sisestage Donovani (Writer) teenusepakkuja ja API-võti</target>
+            </trans-unit>
+            <trans-unit id="bQILUAx">
+                <source>description.ai_site_search_failure_alert</source>
+                <target>Viimane pöördumine teenusepakkuja poole ebaõnnestus (tühistatud võti, lõppenud krediit, rike): külastajad näevad teadet „otsing ei ole saadaval“</target>
+            </trans-unit>
+            <trans-unit id="4H.9khD">
+                <source>description.analytics_matomo_id</source>
+                <target>Matomo saidi ID (täisarv)</target>
+            </trans-unit>
+            <trans-unit id="gXofG1F">
+                <source>description.analytics_matomo_url</source>
+                <target>Matomo eksemplari URL, nt https://matomo.example.com. Koos ID-ga lülitab see Matomo sisse väljaspool küpsiste bännerit – kasutage ainult CNIL-i nõusolekuvabas režiimis (anonüümitud IP, andmeid ei ristkasutata, küpsis ≤13 kuud, DNT-d järgitakse)</target>
+            </trans-unit>
+            <trans-unit id="cUJ4P.N">
+                <source>description.analytics_provider</source>
+                <target>Tööriist, mis mõõdab saidi külastatavust (Matomo on kaasas). Kui väli on tühi, ei mõõdeta midagi. Selle seadistused sisestatakse tööriista nime kandvatesse kirjetesse</target>
+            </trans-unit>
+            <trans-unit id="7kpBjZ_">
+                <source>description.captcha_provider</source>
+                <target>Avalike vormide robotitõrje tööriist (Google reCAPTCHA on kaasas). Kui väli on tühi, jäävad vormidele peibutusväli ja viivitus. Selle võtmed sisestatakse tööriista nime kandvatesse kirjetesse</target>
+            </trans-unit>
+            <trans-unit id="VmulbYC">
+                <source>description.captcha_recaptcha_score_threshold</source>
+                <target>Skoori lävi (vahemikus 0 kuni 1), millest allpool peab ReCaptcha v3 vormi saatmist kahtlaseks</target>
+            </trans-unit>
+            <trans-unit id="PinaeId">
+                <source>description.captcha_recaptcha_secret_key</source>
+                <target>ReCaptcha v3 salajane võti</target>
+            </trans-unit>
+            <trans-unit id="OuS_mIG">
+                <source>description.captcha_recaptcha_site_key</source>
+                <target>ReCaptcha v3 saidivõti</target>
+            </trans-unit>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Kui see on sisse lülitatud, näeb ROLE_SUPER_ADMIN tegeliku saatmise asemel eelvaadet</target>
+            </trans-unit>
+            <trans-unit id="b8nb9AS">
+                <source>description.form_sender_denylist</source>
+                <target>E-posti domeenid, millest avalikud vormid lisaks kogukonna loendile keelduvad, JSON-massiivina. Domeeniga koos keeldutakse ka selle alamdomeenidest: „my.id“ keelab ka „exemple.my.id“.</target>
+            </trans-unit>
+            <trans-unit id="INpBb_3">
+                <source>description.form_sender_denylist_source</source>
+                <target>Ühekordsete e-posti domeenide kogukonna loend, mis laaditakse alla igal ööl ja mille domeenidest avalikud vormid keelduvad. Kui soovite kasutada ainult oma loendit, sisestage „none“: siis ei laadita midagi alla. Kui see on tühi, kirjutatakse järgmisel konfiguratsioonide laadimisel kirjesse uuesti vaikeallikas.</target>
+            </trans-unit>
+            <trans-unit id="_IvRuw9">
+                <source>description.site_enable_cookie_consent</source>
+                <target>Lülitab sisse küpsiste nõusoleku kasutamise</target>
+            </trans-unit>
+            <trans-unit id="nZli24w">
+                <source>description.site_form_delay</source>
+                <target>Vähim aeg sekundites avaliku vormi kuvamise ja saatmise vahel, millest kiiremat saatjat peetakse robotiks</target>
+            </trans-unit>
+            <trans-unit id="ooJKbLK">
+                <source>description.theme_color_background</source>
+                <target>Taustavärv. Tühi = vaikevärv</target>
+            </trans-unit>
+            <trans-unit id="GaAjAQb">
+                <source>description.theme_color_primary</source>
+                <target>Põhivärv (nupud, pealkirjad, lingid, halduskeskkond). Tühi = vaikevärv</target>
+            </trans-unit>
+            <trans-unit id="9N1ZUqN">
+                <source>description.theme_color_primary_dark_mode</source>
+                <target>Põhivärv tumedas režiimis. Tühi = kasutatakse põhivärvi</target>
+            </trans-unit>
+            <trans-unit id="7x7ms2E">
+                <source>description.theme_color_secondary</source>
+                <target>Saidi teisene värv. Tühi = vaikevärv</target>
+            </trans-unit>
+            <trans-unit id="dpNF49d">
+                <source>description.theme_color_secondary_dark_mode</source>
+                <target>Teisene värv tumedas režiimis. Tühi = kasutatakse teisest värvi</target>
+            </trans-unit>
+            <trans-unit id="hv_YTIS">
+                <source>description.theme_color_text</source>
+                <target>Teksti värv. Tühi = vaikevärv</target>
+            </trans-unit>
+            <trans-unit id="xh2PQgs">
+                <source>description.theme_font_family_accent</source>
+                <target>Valikuline font märgiste/siltide/juhtlausete jaoks. Tühi = vaikefont</target>
+            </trans-unit>
+            <trans-unit id="VrXoCYj">
+                <source>description.theme_font_family_body</source>
+                <target>Põhiteksti font. Tühi = vaikefont</target>
+            </trans-unit>
+            <trans-unit id="OxzRF6z">
+                <source>description.theme_font_family_title</source>
+                <target>Pealkirjade font (h1–h6). Tühi = vaikefont</target>
+            </trans-unit>
+            <trans-unit id="WtvAdQ9">
+                <source>description.theme_mode</source>
+                <target>Kuvarežiim, mis kehtib kogu saidil kõigile külastajatele</target>
+            </trans-unit>
+            <trans-unit id="c76HJBu">
+                <source>description.ui_domain_verifications</source>
+                <target>Kolmandate osapoolte teenuste (Pinterest, Meta, Bing…) nõutavad omandiõiguse sildid kujul nimi=väärtus, mitu silti komadega eraldatult, näiteks p:domain_verify=abc123. Igaüks avaldatakse meta-sildina kõigil lehtedel. Google’i puhul on parem kinnitada omandiõigus DNS-kirjega, mis hõlmab kogu domeeni</target>
+            </trans-unit>
+            <trans-unit id="HfTqGWz">
+                <source>description.ui_enable_reports</source>
+                <target>Kuvab lingi „Teata probleemist“ nende lehtede, raamatute ja filmietappide all, mille probleemiteadete seadistused avatuks jätavad. Iga teade saadetakse e-postiga ja säilitatakse üks aasta. Kui te ei soovi ühtegi teadet saada, jätke väärtuseks false.</target>
+            </trans-unit>
+            <trans-unit id="5gWmNrB">
+                <source>description.ui_enable_reviews</source>
+                <target>Lubab külastajatel arvustusi kirjutada ja kuvab avaldatud arvustused. Modereerimise menüü jääb igal juhul kättesaadavaks. Jätke väärtuseks false seni, kuni te arvustusi ei oota.</target>
+            </trans-unit>
+            <trans-unit id="HIIlbc1">
+                <source>description.ui_map_google_api_key</source>
+                <target>Loetakse ainult siis, kui ülaltoodud teenusepakkuja on Google. Brauserivõti avaldatakse paratamatult lehel, mille külastaja laadib: seda ei kaitse mitte see väli, mis võtme siin peidab, vaid Google Cloudi konsoolis seatud HTTP viitaja piirang.</target>
+            </trans-unit>
+            <trans-unit id="ND.iLqC">
+                <source>description.ui_map_provider</source>
+                <target>Teenus, mis kuvab plokiga „Maakaart“ lisatud kaarte. „leaflet“ (OpenStreetMap) ja „openfreemap“ (OpenFreeMap, igal suurendusel teravam) ei nõua võtit ega kontot ega salvesta ühtegi küpsist. Google nõuab API-võtit, arvelduskontot, külastaja nõusolekut enne kaardi kuvamist ja Content-Security-Policyt, mis nimetab selle hoste: ilma selleta jääb kaardi asemele kohtade loend, ilma et miski põhjust ütleks.</target>
+            </trans-unit>
+            <trans-unit id="z8AyzGD">
+                <source>description.ui_pdf_engine</source>
+                <target>Mis joonistab dokumendid, mille sait PDF-ina väljastab. „Automaatne“ kasutab WeasyPrinti seal, kus see on serverisse paigaldatud – tulemus on siis märgatavalt parem –, ja muul juhul mooduliga kaasas olevat mootorit, mis töötab igal pool. Valige kindel mootor, kui soovite, et kõik keskkonnad annaksid täpselt sama dokumendi.</target>
+            </trans-unit>
+            <trans-unit id="oJCCxE.">
+                <source>description.ui_pdf_weasyprint_path</source>
+                <target>Jätke tühjaks, kui käsk „weasyprint“ leitakse niisama üles. Jagatud või hallatud majutuses on see sageli paigaldatud eraldi Pythoni keskkonda: märkige siis selle täielik tee, näiteks /home/clients/xxx/venv/bin/weasyprint.</target>
+            </trans-unit>
+            <trans-unit id="K94kmDh">
+                <source>description.ui_play_ratio</source>
+                <target>Protsent loost või filmist, mis peab olema serveri mõõtmise järgi tegelikult läbi mängitud, et see läheks kuulamisena arvesse (ja tooks selle, mida sait selle eest annab). Otse lõppu kerimine arvesse ei lähe</target>
+            </trans-unit>
+            <trans-unit id="R5vo1zh">
+                <source>description.ui_pwa_description</source>
+                <target>Üks-kaks lauset selle kohta, mida rakendus teeb; Android kuvab need paigaldusaknas koos rakenduse ekraanipiltidega (Saidi graafika); kõige rohkem 300 märki, tühja välja korral ei kuvata midagi</target>
+            </trans-unit>
+            <trans-unit id="cJsJeMC">
+                <source>description.ui_pwa_enabled</source>
+                <target>Lubab saidi telefoni või arvutisse rakendusena paigaldada, koos lehega, mida kuvatakse ilma internetiühenduseta</target>
+            </trans-unit>
+            <trans-unit id="UtzpjL3">
+                <source>description.ui_pwa_orientation</source>
+                <target>Lukustab paigaldatud rakenduse püst- või rõhtasendisse; kui väli on tühi, järgib ekraan telefoni asendit</target>
+            </trans-unit>
+            <trans-unit id="RqrSOkt">
+                <source>description.ui_pwa_share_target</source>
+                <target>Selle lehe tee, mis võtab vastu telefoni menüüst „Jaga“ jagatud lingi (parameetrid title, text ja url); kui väli on tühi, siis ükski leht</target>
+            </trans-unit>
+            <trans-unit id="3QZWijd">
+                <source>description.ui_pwa_short_name</source>
+                <target>Rakenduse ikooni all kuvatav nimi, kõige rohkem 12 märki; kui väli on tühi, kasutatakse saidi nime</target>
+            </trans-unit>
+            <trans-unit id="RVA3kky">
+                <source>description.ui_rating_icon</source>
+                <target>Sümbol, millega külastajad hindavad: täht, süda, pöial või naerunägu</target>
+            </trans-unit>
+            <trans-unit id="tuD18o0">
+                <source>description.ui_rating_scale</source>
+                <target>Pakutavate ikoonide arv. 1 muudab hinnangu lihtsaks „meeldib“-märgiks ja kuvab keskmise asemel häälte arvu</target>
+            </trans-unit>
+            <trans-unit id="tZ6fd2l">
+                <source>description.ui_showcase_demo_url</source>
+                <target>Näidissaidi aadress, kuhu viivad plokkide näidiste lehe näited – nende kategooriad ja kirjed on olemas ainult seal; kui väli on tühi, ei ole näited klõpsatavad, selle asemel et viia olematule lehele</target>
+            </trans-unit>
+            <trans-unit id="vnYPhlr">
+                <source>description.url_cookies_policy</source>
+                <target>Küpsiste poliitika URL, nt https://example.com/pages/cookies</target>
+            </trans-unit>
+            <trans-unit id="PGY._V8">
+                <source>description.watermark_margin</source>
+                <target>Vesimärgi kaugus pildi servadest protsentides pildi laiusest.</target>
+            </trans-unit>
+            <trans-unit id="3jlzMWx">
+                <source>description.watermark_position</source>
+                <target>Nurk, kuhu vesimärk fotodel pannakse: top-left, top-right, bottom-right või bottom-left.</target>
+            </trans-unit>
+            <trans-unit id="_yJHDs0">
+                <source>description.watermark_width</source>
+                <target>Vesimärgi laius protsentides pildi laiusest (13.75 annab 2400 px pildil 330 px laiuse signatuuri).</target>
+            </trans-unit>
+            <trans-unit id="Ei2360r">
+                <source>label.age_verification_gocam_cipher_key</source>
+                <target>Vanusekontroll go.cam: krüpteerimisvõti</target>
+            </trans-unit>
+            <trans-unit id="ndBrft9">
+                <source>label.age_verification_gocam_hmac_key</source>
+                <target>Vanusekontroll go.cam: allkirjastamisvõti</target>
+            </trans-unit>
+            <trans-unit id="eBfnV2V">
+                <source>label.age_verification_gocam_partner_id</source>
+                <target>Vanusekontroll go.cam: partneri identifikaator</target>
+            </trans-unit>
+            <trans-unit id=".uvaT80">
+                <source>label.age_verification_provider</source>
+                <target>Vanusekontroll: tööriist</target>
+            </trans-unit>
+            <trans-unit id="Fd2PHDs">
+                <source>label.ai_assistant_dashboard_not_enabled</source>
+                <target>Töölaua tehisaruabiline ei ole sisse lülitatud</target>
+            </trans-unit>
+            <trans-unit id="RFJ8N8R">
+                <source>label.ai_rephrase_failure_alert</source>
+                <target>Donovani (Writer) viimane katse ebaõnnestus</target>
+            </trans-unit>
+            <trans-unit id="H21MUkk">
+                <source>label.ai_rephrase_not_enabled</source>
+                <target>Donovan (Writer) ei ole sisse lülitatud</target>
+            </trans-unit>
+            <trans-unit id="ESErOms">
+                <source>label.ai_site_search_failure_alert</source>
+                <target>Saidi tehisaruotsing ebaõnnestus</target>
+            </trans-unit>
+            <trans-unit id="14nHH92">
+                <source>label.analytics_matomo_id</source>
+                <target>Külastatavuse mõõtmine Matomo: saidi ID</target>
+            </trans-unit>
+            <trans-unit id="be8jtzx">
+                <source>label.analytics_matomo_url</source>
+                <target>Külastatavuse mõõtmine Matomo: URL</target>
+            </trans-unit>
+            <trans-unit id="LrzTcLT">
+                <source>label.analytics_provider</source>
+                <target>Külastatavuse mõõtmine: tööriist</target>
+            </trans-unit>
+            <trans-unit id="CMJC.1i">
+                <source>label.captcha_provider</source>
+                <target>Captcha: tööriist</target>
+            </trans-unit>
+            <trans-unit id="rzCBT0B">
+                <source>label.captcha_recaptcha_score_threshold</source>
+                <target>Captcha reCAPTCHA: skoori lävi</target>
+            </trans-unit>
+            <trans-unit id="Bl92s0s">
+                <source>label.captcha_recaptcha_secret_key</source>
+                <target>Captcha reCAPTCHA: salajane võti</target>
+            </trans-unit>
+            <trans-unit id="O441_NQ">
+                <source>label.captcha_recaptcha_site_key</source>
+                <target>Captcha reCAPTCHA: saidivõti</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-post – silumisrežiim</target>
+            </trans-unit>
+            <trans-unit id="dTFF2_W">
+                <source>label.form_sender_denylist</source>
+                <target>Avalikud vormid: keelatud e-posti domeenid</target>
+            </trans-unit>
+            <trans-unit id="p5moDfO">
+                <source>label.form_sender_denylist_source</source>
+                <target>Avalikud vormid: ühekordsete domeenide allikas</target>
+            </trans-unit>
+            <trans-unit id="VkhtV_A">
+                <source>label.site_enable_cookie_consent</source>
+                <target>Lülita küpsiste nõusolek sisse</target>
+            </trans-unit>
+            <trans-unit id="UdYcxIh">
+                <source>label.site_form_delay</source>
+                <target>Avalike vormide robotitõrje viivitus</target>
+            </trans-unit>
+            <trans-unit id="copCVwP">
+                <source>label.theme_color_background</source>
+                <target>Taustavärv</target>
+            </trans-unit>
+            <trans-unit id="9DEZ6f_">
+                <source>label.theme_color_primary</source>
+                <target>Põhivärv</target>
+            </trans-unit>
+            <trans-unit id="SJuQktg">
+                <source>label.theme_color_primary_dark_mode</source>
+                <target>Põhivärv (tume režiim)</target>
+            </trans-unit>
+            <trans-unit id=".Ql4TGy">
+                <source>label.theme_color_secondary</source>
+                <target>Teisene värv</target>
+            </trans-unit>
+            <trans-unit id="UXK9CEY">
+                <source>label.theme_color_secondary_dark_mode</source>
+                <target>Teisene värv (tume režiim)</target>
+            </trans-unit>
+            <trans-unit id="8qVnRtK">
+                <source>label.theme_color_text</source>
+                <target>Teksti värv</target>
+            </trans-unit>
+            <trans-unit id="XSfCsDh">
+                <source>label.theme_font_family_accent</source>
+                <target>Rõhufont</target>
+            </trans-unit>
+            <trans-unit id="WJJDk6p">
+                <source>label.theme_font_family_body</source>
+                <target>Teksti font</target>
+            </trans-unit>
+            <trans-unit id="tQraffI">
+                <source>label.theme_font_family_title</source>
+                <target>Pealkirjade font</target>
+            </trans-unit>
+            <trans-unit id="LOI7_Sr">
+                <source>label.theme_mode</source>
+                <target>Hele/tume režiim</target>
+            </trans-unit>
+            <trans-unit id="umye009">
+                <source>label.ui_ai_assistant_dashboard_endpoint</source>
+                <target>Donovan (Q&amp;A) – otspunkt</target>
+            </trans-unit>
+            <trans-unit id="hTKz9St">
+                <source>label.ui_ai_assistant_dashboard_token</source>
+                <target>Donovan (Q&amp;A) – pääsutõend</target>
+            </trans-unit>
+            <trans-unit id="HJCE_6x">
+                <source>label.ui_ai_assistant_site_api_key</source>
+                <target>Donovan (Site Q&amp;A) – LLM-i API-võti</target>
+            </trans-unit>
+            <trans-unit id="RvptqLr">
+                <source>label.ui_ai_assistant_site_base_uri</source>
+                <target>Donovan (Site Q&amp;A) – baas-URI</target>
+            </trans-unit>
+            <trans-unit id="1g.Z4Lg">
+                <source>label.ui_ai_assistant_site_label</source>
+                <target>Donovan (Site Q&amp;A) – kuvatav nimi</target>
+            </trans-unit>
+            <trans-unit id="8Yse6Db">
+                <source>label.ui_ai_assistant_site_model</source>
+                <target>Donovan (Site Q&amp;A) – LLM-mudel</target>
+            </trans-unit>
+            <trans-unit id="xXR0vFh">
+                <source>label.ui_ai_assistant_site_provider</source>
+                <target>Donovan (Site Q&amp;A) – LLM-i pakkuja</target>
+            </trans-unit>
+            <trans-unit id="esZzarD">
+                <source>label.ui_ai_assistant_site_retention_days</source>
+                <target>Donovan (Site Q&amp;A) – küsimuste säilitusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="Z85whHQ">
+                <source>label.ui_ai_assistant_writer_api_key</source>
+                <target>Donovan (Writer) – LLM-i API-võti</target>
+            </trans-unit>
+            <trans-unit id="4Qq3332">
+                <source>label.ui_ai_assistant_writer_base_uri</source>
+                <target>Donovan (Writer) – baas-URI</target>
+            </trans-unit>
+            <trans-unit id="rPYtNL_">
+                <source>label.ui_ai_assistant_writer_model</source>
+                <target>Donovan (Writer) – LLM-mudel</target>
+            </trans-unit>
+            <trans-unit id="71mpRDI">
+                <source>label.ui_ai_assistant_writer_provider</source>
+                <target>Donovan (Writer) – LLM-i pakkuja</target>
+            </trans-unit>
+            <trans-unit id="XUOOvjg">
+                <source>label.ui_domain_verifications</source>
+                <target>Domeeni omandiõiguse kinnitused</target>
+            </trans-unit>
+            <trans-unit id="Flz98.a">
+                <source>label.ui_enable_reports</source>
+                <target>Külastajate probleemiteated</target>
+            </trans-unit>
+            <trans-unit id="xJvR5pw">
+                <source>label.ui_enable_reviews</source>
+                <target>Lülita arvustused sisse</target>
+            </trans-unit>
+            <trans-unit id="BSROuu3">
+                <source>label.ui_map_google_api_key</source>
+                <target>Google Mapsi API-võti</target>
+            </trans-unit>
+            <trans-unit id="olcXuaW">
+                <source>label.ui_map_provider</source>
+                <target>Kaarditeenuse pakkuja</target>
+            </trans-unit>
+            <trans-unit id="JOHdv5C">
+                <source>label.ui_pdf_engine</source>
+                <target>PDF-i mootor</target>
+            </trans-unit>
+            <trans-unit id="KQWPYr_">
+                <source>label.ui_pdf_weasyprint_path</source>
+                <target>WeasyPrinti käsu tee</target>
+            </trans-unit>
+            <trans-unit id="wYWrBBa">
+                <source>label.ui_play_ratio</source>
+                <target>Kuulamisena arvesse mineku osakaal</target>
+            </trans-unit>
+            <trans-unit id="YqeQIUh">
+                <source>label.ui_pwa_description</source>
+                <target>Rakenduse kirjeldus</target>
+            </trans-unit>
+            <trans-unit id="NsXpom2">
+                <source>label.ui_pwa_enabled</source>
+                <target>Paigaldatav veebirakendus</target>
+            </trans-unit>
+            <trans-unit id="shOk7TO">
+                <source>label.ui_pwa_orientation</source>
+                <target>Rakenduse ekraanisuund</target>
+            </trans-unit>
+            <trans-unit id="yV1Ck_y">
+                <source>label.ui_pwa_share_target</source>
+                <target>Jagamise sihtkoht</target>
+            </trans-unit>
+            <trans-unit id="pzEauh9">
+                <source>label.ui_pwa_short_name</source>
+                <target>Rakenduse lühinimi</target>
+            </trans-unit>
+            <trans-unit id="H42R_Op">
+                <source>label.ui_rating_icon</source>
+                <target>Hinnangute ikoon</target>
+            </trans-unit>
+            <trans-unit id="p3KMSht">
+                <source>label.ui_rating_scale</source>
+                <target>Hinnangute skaala</target>
+            </trans-unit>
+            <trans-unit id="hxT5gOS">
+                <source>label.ui_showcase_demo_url</source>
+                <target>Plokkide näidised – näidissaidi URL</target>
+            </trans-unit>
+            <trans-unit id="R1c.duO">
+                <source>label.ui_watermark_margin</source>
+                <target>Vesimärk – veeris (%)</target>
+            </trans-unit>
+            <trans-unit id="G8HJlwb">
+                <source>label.ui_watermark_position</source>
+                <target>Vesimärk – nurk</target>
+            </trans-unit>
+            <trans-unit id="pZTMoK5">
+                <source>label.ui_watermark_width</source>
+                <target>Vesimärk – laius (%)</target>
+            </trans-unit>
+            <trans-unit id="vSe2.fp">
+                <source>label.url_cookies_policy</source>
+                <target>Küpsiste poliitika URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -2020,7 +2020,7 @@
             </trans-unit>
             <trans-unit id="efSspGE">
                 <source>label.credits</source>
-                <target>Krediitit</target>
+                <target>Tekijätiedot</target>
             </trans-unit>
             <trans-unit id="5jHwDZM">
                 <source>label.credits_help</source>

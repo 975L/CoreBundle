@@ -165,14 +165,16 @@ class LocaleListenerTest extends TestCase
         $this->assertSame($expected, $event->getRequest()->getLocale());
     }
 
-    // A language no catalogue serves falls back on the first declared, rather than on a locale nothing knows
-    public function testALanguageTheSiteDoesNotSpeakFallsBackOnTheFirstDeclared(): void
+    // A language the site does not speak is answered in English, or in the writing language on a site without English
+    #[TestWith([['fr', 'es', 'en'], 'en'])]
+    #[TestWith([['fr', 'es'], 'fr'])]
+    public function testALanguageTheSiteDoesNotSpeakFallsBackOnEnglish(array $locales, string $expected): void
     {
         $event = $this->createEvent(['accept-language' => 'de-DE,de;q=0.9']);
 
-        new LocaleListener($this->siteLocales(['fr', 'en']), $this->urls())($event);
+        new LocaleListener($this->siteLocales($locales), $this->urls())($event);
 
-        $this->assertSame('fr', $event->getRequest()->getLocale());
+        $this->assertSame($expected, $event->getRequest()->getLocale());
     }
 
     // The visitor's own choice comes before what their browser announces

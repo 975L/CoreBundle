@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>Amprentele SHA-256 ale certificatelor care semnează aplicația Android, câte una pe rând: cea din Play Console (Configurare, Semnarea aplicației) și cea a propriilor versiuni de testare. O amprentă scrisă greșit este ignorată.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Numele pachetului aplicației site-ului pe Google Play (de exemplu „com.exemple.app”). Împreună cu amprentele certificatelor, permite aplicației să deschidă singură fereastra Google și să folosească amprentele digitale înregistrate pentru site.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>Schema URL a aplicației mobile a site-ului (de exemplu „mysite”), către care este trimis codul de conectare al unui membru. Mai multe, separate prin virgule. Lăsați gol dacă site-ul nu are aplicație: conectarea unei aplicații este atunci refuzată.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Identificatorul aplicației site-ului în App Store („Bundle ID”, de exemplu „com.exemple.app”). Împreună cu identificatorul de echipă Apple, permite aplicației să deschidă singură fereastra Apple și să folosească amprentele și fețele înregistrate pentru site.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Adresele site-ului pe care iPhone-ul le deschide în aplicație când aceasta este instalată, câte una pe rând, „*” înlocuind ce variază (de exemplu „/catalogue/*”). Gol, niciun link nu se deschide în aplicație. Aplicația Android le declară singură pe ale sale.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Un membru creează din contul său profilul copiilor săi sub 15 ani (consimțământ parental, articolul 45 din legea franceză Informatique et Libertés): un pseudonim și o parolă cu care copilul se conectează singur, pe pagina de conectare a copiilor.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Ce afișează mențiunea „Găzduit de” în subsol: none, logo, name sau logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Ce afișează mențiunea „Realizat de” în subsol: none, logo, name sau logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Adresa de e-mail de la care se trimit e-mailurile, ex. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Numele folosit la trimiterea notificărilor de pe site.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>Adresa de e-mail pentru răspunsuri (opțional, altfel se folosește cea de trimitere)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Numele asociat adresei de e-mail pentru răspunsuri</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Adresa de e-mail la care se primesc notificările (contact, comenzi...), ex. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Numele folosit la primirea notificărilor de pe site.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Un administrator care se conectează cu parola dintr-un browser necunoscut primește prin e-mail un cod din 6 cifre, de introdus înainte de a accesa site-ul. Browserul este apoi recunoscut timp de 30 de zile sau până la următoarea schimbare a parolei. Dacă e-mailul nu pleacă, conectarea se face fără cod.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Identificatorul („Key ID”) cheii „Sign in with Apple” create pentru acest site, 10 caractere.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Conținutul integral al fișierului .p8 al acestei chei, pe care Apple permite să-l descărcați o singură dată. Nu îl divulgați niciodată: este suficient pentru ca altcineva să se dea drept acest site în fața Apple.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Identificatorul de servicii („Services ID”) creat pentru acest site în contul Apple Developer: împreună cu următoarele trei setări, activează butonul „Continuă cu Apple” pe pagina de conectare, pe care Apple îl impune unei aplicații iPhone ce oferă Google. Vedeți procedura „Conectează autentificarea Apple”. Lăsați gol pentru a nu oferi conectarea cu Apple.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Identificatorul de echipă („Team ID”) al contului Apple Developer, 10 caractere, afișat pe pagina „Membership details”.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Identificatorul unui client OAuth de tip „iOS” creat în consola Google Cloud, în același proiect ca al site-ului. Lăsați gol dacă aplicația nu există pe iPhone: conectarea cu Google trece atunci prin browser.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Identificatorul de client („ID client OAuth”) al proiectului Google al acestui site, care activează butonul „Continuă cu Google” pe pagina de conectare. Vedeți procedura „Conectează autentificarea Google”. Lăsați gol pentru a nu oferi conectarea cu Google.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Secretul de client asociat identificatorului de mai sus. Nu îl divulgați niciodată: este suficient pentru ca altcineva să se dea drept acest site în fața Google.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Le propune membrilor să se conecteze cu amprenta, fața sau codul dispozitivului, pe lângă celelalte metode. Dispozitivul păstrează totul: site-ul nu primește nici amprenta, nici fața.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Formularea mențiunii din subsol: made („Realizat de”) sau powered („Propulsat de”), pentru un site care folosește sistemul fără să fi fost realizat de acesta</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Deschide /api/mcp: un agent IA (Claude Code, Claude Desktop…) acționează acolo cu drepturile contului tokenului său de agent, în limita a ceea ce permite acest token. Debifat, adresa răspunde 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Țara din care este administrat site-ul, așa cum apare în humans.txt, ex. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Blocul „THANKS” din humans.txt, câte o mulțumire pe rând (frameworkuri, autori, colaboratori).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>Semnalează către IndexNow (Bing, Yandex, Seznam, Naver) paginile noi, modificate sau șterse la fiecare creare a sitemapurilor, ca să fie reparcurse în câteva minute, nu la următoarea trecere prin sitemap. Activat implicit, numai în producție, niciodată pe un site ținut în afara motoarelor de căutare. Google nu folosește IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Rezumatul site-ului într-o singură frază, folosit ca introducere citată în llms.txt. Dacă rămâne gol și niciun bundle nu declară URL-uri cu titlu, nu se scrie niciun llms.txt.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Roboții blocați când setarea de mai sus este activată, sub formă de tablou JSON. Motoarele de răspuns care citează paginile citite (Claude-User, OAI-SearchBot, PerplexityBot…) lipsesc intenționat: blocarea lor nu aduce decât o pierdere de vizibilitate.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Lista comunității din care este completată în fiecare noapte lista dumneavoastră, fără a adăuga vreodată motoarele de răspuns. Scrieți „none” pentru a vă ține lista manual: atunci nu se descarcă nimic. Dacă rămâne goală, intrarea este rescrisă cu sursa implicită la următoarea încărcare a configurărilor.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Blochează roboții care culeg paginile pentru a antrena modele. Activat implicit. Motoarele de răspuns (Claude-User, OAI-SearchBot, PerplexityBot…) nu sunt blocate niciodată: ele citesc o pagină ca să răspundă la o întrebare citând-o și tot ele citesc llms.txt. Oricum este pur declarativ, nimic nu o impune.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Căile interzise în robots.txt, sub formă de tablou JSON (ex. ["/*.pdf$"]). Gol, tot site-ul poate fi explorat.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Scris întocmai în grupul „User-agent: *” din robots.txt, pentru ce nu acoperă setările de mai sus. Un site privat nu declară nimic în afară de propria regulă, deci aceste rânduri nu sunt scrise acolo.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Retrage acest site din motoarele de căutare: robots.txt interzice atunci orice explorare și nu se scrie niciun llms.txt. Pur declarativ - ce nu trebuie să fie accesibil trebuie pus în spatele unei autentificări, niciodată în spatele acestei setări.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Numărul de zile cât un rând rămâne în jurnalul modificărilor. 0 păstrează tot.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Adresa poștală a vânzătorului, preluată de formularul de retragere din condițiile generale de vânzare. Opțională, de lăsat goală pentru un site administrat de la domiciliu.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Frază afișată pe fișele care indică o vârstă (carte, produs). Gol, nu se afișează nimic (HTML permis)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Autorul care va fi indicat în metadate</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Numele bazei de date MySQL de salvat</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>Gazda MySQL pentru copiile de rezervă</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>Parola MySQL pentru copiile de rezervă</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>Utilizatorul MySQL pentru copiile de rezervă</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Alte baze de date MySQL de care depinde site-ul (de exemplu, un instrument de statistici instalat alături), separate prin virgule. Sunt salvate cu aceleași date de acces ca baza principală, câte o arhivă pentru fiecare bază: contul trebuie deci să aibă acces la fiecare. Gol, se salvează doar baza principală</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>Adresa de e-mail pentru rapoartele de copiere de rezervă și pentru erori</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>După acest interval fără o copie de rezervă înregistrată, panoul de control afișează o alertă. Este singurul semnal pe care îl poate da o copiere de rezervă care nu mai rulează deloc</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>După acest interval fără o copie scoasă de pe server, panoul de control afișează o alertă. O copie de rezervă care nu a părăsit niciodată mașina nu protejează de nimic</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Destinația rclone a copiei din afara serverului, sub forma „remote:cale” (ex. storagebox:example.com). Datele de acces rămân în configurarea rclone, niciodată aici. Gol, nu se trimite nimic: este modul în care o mașină externă vine să preia copiile de rezervă</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Numărul de zile de copii de rezervă păstrate pe server. Copia din afara serverului trebuie să păstreze mai multe, altfel descarcă din nou la fiecare rulare ceea ce tocmai a șters. 0 păstrează toate arhivele</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Numele, adresa și datele de contact ale mediatorului pentru consumatori la care este afiliat site-ul, menționate în condițiile generale de vânzare (obligatoriu pentru vânzarea către persoane fizice)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Adresa publică de e-mail de contact, afișată pe paginile legale</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Numărul public de telefon de contact, afișat pe paginile legale</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Numele directorului publicației (necesar pentru mențiunile legale)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Orașul sau departamentul de reședință al directorului publicației</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Numele complet al operatorului de date, necesar pentru politica de confidențialitate</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Data punerii online a site-ului (AAAA-LL-ZZ)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Debifat, politica de confidențialitate nu mai descrie un cont, o parolă și un identificator de conectare: pe un site care nu are așa ceva, acest text descrie prelucrări care nu există. De lăsat bifat de îndată ce există conturi, chiar dacă înregistrările sunt închise. Entitatea User se află în scaffoldul site-ului, nu într-un bundle, deci nicio setare automată nu este posibilă.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Numărul de zile de istoric al verificărilor stării păstrate în baza de date. Ultimul rezultat al fiecărei verificări se păstrează întotdeauna, oricât de vechi ar fi. 0 păstrează tot istoricul</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Calea sau URL-ul siglei furnizorului de găzduire</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Numele furnizorului de găzduire, afișat când mențiunea conține un nume</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL-ul furnizorului de găzduire, ex. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Furnizorul de găzduire al site-ului, afișat în mențiunile legale (HTML permis)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Calea sau URL-ul siglei dezvoltatorului/agenției</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Numele dezvoltatorului/agenției, afișat când mențiunea conține un nume</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL-ul dezvoltatorului/agenției, ex. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Activează (true) sau dezactivează (false) modul de mentenanță</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Hash folosit pentru a accesa site-ul în modul de mentenanță (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>Adresa de e-mail alertată la eșecurile importante de trimitere Messenger (opțional)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Numărul de zile de păstrare a mesajelor Messenger eșuate înainte de ștergere. 0 le păstrează pe toate</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Numele site-ului web: ex. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Numărul de zile cât un link nefuncțional rămâne listat după ultima cerere. 0 păstrează tot.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Proprietarul site-ului, afișat în mențiunile legale (HTML permis)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Producătorul/dezvoltatorul site-ului, afișat în mențiunile legale (HTML permis)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Respinge cu 429 rafalele venite de la aceeași adresă (IPv6 numărată după /64): 60 de cereri la fiecare 10 secunde. Protejează numărul de conexiuni la baza de date, pe care o rafală de colectare automată îl epuizează. Sondele consolei de supraveghere nu sunt numărate.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Un cont nou rămâne închis după confirmarea adresei: primiți un e-mail cu numele și un buton pentru a-l aproba, apoi titularul este anunțat. Adăugați în formularul de înregistrare câmpurile „firstname” și „lastname” pentru a citi numele.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Rolul necesar pentru configurare, ex. ROLE_ADMIN (implicit)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Rolul care deschide zona de administrare și nimic altceva, ex. ROLE_CONTRIBUTOR (implicit): fiecare ecran decide dacă acceptă colaboratori</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Rolul necesar pentru acțiunile de editor, ex. ROLE_EDITOR (implicit)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Adresa de e-mail la care se raportează o vulnerabilitate de securitate, indicată în security.txt și pe pagina Securitatea datelor (e-mailul de contact, dacă rămâne goală)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Cheia partajată pe care o consolă trebuie să o prezinte pentru a citi raportul de stare al acestui site - cel puțin 32 de caractere, de ex. „openssl rand -hex 32” (goală sau mai scurtă, nu răspunde nimănui)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Fusul orar în care sunt afișate datele, atât pe site, cât și în zona de administrare. Datele rămân înregistrate la ora serverului</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL-ul site-ului web, ex. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL-ul politicii de confidențialitate, ex. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL-ul condițiilor generale de utilizare, ex. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Trimite un e-mail site-ului (adresa „E-mail (destinatar)”) la fiecare creare a unui cont de utilizator</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Un cont fără nicio conectare de acest număr de zile este anonimizat, întrucât RGPD cere ca datele cu caracter personal să nu fie păstrate nelimitat. CNIL recomandă circa 3 ani (1095). 0 păstrează toate conturile</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Cu câte zile înainte de anonimizare primește titularul un prim e-mail, înaintea ultimului memento. 0 sau un număr mai mic decât cel al ultimului memento îl trimite doar pe acesta din urmă</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Cu câte zile înainte de anonimizare primește titularul un e-mail care îl invită să se conecteze, ceea ce este de ajuns pentru a-și păstra contul</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Roluri suplimentare care pot fi selectate (pe lângă ROLE_USER), tablou JSON, ex. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Amprentele certificatelor aplicației Android</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Numele pachetului aplicației Android</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>Schemele URL ale aplicațiilor mobile</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Identificatorul aplicației iPhone</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Adrese deschise de aplicația iPhone</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Profiluri de copii</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Afișează mențiunea „Găzduit de”</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Afișează mențiunea „Realizat de”</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>E-mail (expeditor)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Numele din e-mail (expeditor)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>E-mail (răspuns la)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Numele din e-mail (răspuns la)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>E-mail (destinatar)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Numele din e-mail (destinatar)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Cod prin e-mail pentru administratori pe un dispozitiv nou</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Key ID Apple (conectare)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Cheie privată Apple, fișier .p8 (conectare)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Services ID Apple (conectare)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Team ID Apple (conectare)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Identificatorul de client Google al aplicației iPhone</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Identificator de client OAuth Google (conectare)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Secret de client OAuth Google (conectare)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Conectare cu amprenta sau fața</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Formularea mențiunii „Realizat de”</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Deschide site-ul pentru agenții IA (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt - țară</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt - mulțumiri</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow - semnalează paginile modificate</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt - rezumat</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt - lista roboților IA</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt - sursa roboților IA</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt - blochează roboții IA</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt - căi interzise</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt - rânduri suplimentare</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt - site în afara motoarelor de căutare</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Păstrarea jurnalului modificărilor (zile)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Adresă poștală</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Avertisment privind vârsta</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Autorul site-ului</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>Baza de date de salvat</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Gazda bazei de date de salvat</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Parola bazei de date de salvat</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Utilizatorul bazei de date de salvat</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Baze de date suplimentare de salvat</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>E-mail pentru copiile de rezervă</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Vechimea maximă a unei copii de rezervă (ore)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Vechimea maximă a copiei din afara serverului (ore)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Destinație în afara serverului (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Păstrarea copiilor de rezervă (zile)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Mediator pentru consumatori</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>E-mail de contact</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Telefon de contact</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Directorul publicației</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Locul de reședință al directorului</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Operator de date</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Data punerii online a site-ului</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Site-ul are conturi de utilizator</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Păstrarea verificării stării (zile)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Sigla furnizorului de găzduire</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Numele furnizorului de găzduire</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL-ul furnizorului de găzduire</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Furnizorul de găzduire al site-ului</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Sigla realizatorului</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Numele realizatorului</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL-ul realizatorului</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Mentenanța site-ului</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Hash de mentenanță al site-ului</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>E-mail de alertă Messenger</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Păstrarea eșecurilor Messenger (zile)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Numele site-ului</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Păstrarea linkurilor nefuncționale (zile)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Proprietarul site-ului</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Producătorul site-ului</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Limitarea numărului de cereri</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Înregistrări de aprobat</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Rolul Administrator al site-ului</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Rolul Colaborator al site-ului</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Rolul Editor al site-ului</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>E-mail pentru raportarea unei vulnerabilități</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Cheia raportului de stare</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Fus orar</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL-ul site-ului</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL-ul politicii de confidențialitate</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL-ul condițiilor de utilizare</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Notificare la crearea unui cont</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Zile de inactivitate înainte de anonimizare</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Primul memento înainte de anonimizare (zile)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Ultimul memento înainte de anonimizare (zile)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Roluri de utilizator disponibile</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

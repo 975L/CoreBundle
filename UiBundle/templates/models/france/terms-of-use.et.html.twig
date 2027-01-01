@@ -1,0 +1,205 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Eesmärk</h2>
+		<div>
+			Käesolevate kasutustingimuste eesmärk on määrata kindlaks tingimused, mille alusel sait
+			<strong>{{ legal_var('site-name') }}</strong>
+			kasutajatele teenuseid osutab. Kõiki teenuseid, mida pakub sait
+			<strong>{{ legal_var('site-name') }}</strong>,
+			tuleb kasutada käesolevaid kasutustingimusi järgides.<br>
+			Need on koostatud selleks, et sait toimiks kõigi jaoks rahuldavalt.<br>
+			Käesolevaid kasutustingimusi kohaldatakse alates nende avaldamisest.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Tingimustega nõustumine</h2>
+		<div>
+			Kasutaja kinnitab, et on tutvunud käesolevate kasutustingimustega, mis kehtivad sellele veebisaidile sisenemise päeval, ning on nendega sõnaselgelt ja tingimusteta nõustunud. Kui see nii ei ole, palume teil seda veebisaiti mitte kasutada ja/või mitte külastada.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Muutmine</h2>
+		<div>
+			Jätame endale võimaluse käesolevaid kasutustingimusi igal ajal täielikult või osaliselt muuta. Palume teil neid korrapäraselt lugeda, et olla muudatustega kursis. Tingimusi kohaldatakse alates nende avaldamise hetkest.
+		</div>
+	</section>
+
+	<section data-legal-id="internet-risks">
+		<h2>Internetiga seotud riskide aktsepteerimine</h2>
+		<div>
+			Kasutaja kinnitab, et tunneb hästi internetti, selle omadusi ja piiranguid, ning tunnistab eelkõige:
+		</div>
+		<ul class="text text-justify">
+			<li>et internet on avatud võrk, mida meie ei saa kontrollida, ning et internetis liikuva andmevahetuse usaldusväärsus on vaid suhteline ja see ei ole kaitstud eelkõige võimaliku kõrvalejuhtimise või häkkimise ohu eest</li>
+			<li>et kasutaja edastab tundlikku teavet seega omal vastutusel</li>
+			<li>et ta on teadlik internetivõrgu olemusest ning eelkõige selle tehnilisest jõudlusest ja reageerimisaegadest teabeandmete vaatamisel, päringute tegemisel või edastamisel.</li>
+		</ul>
+		<div>
+			Me ei saa tagada, et kolmandad isikud vahetatavat teavet kinni ei püüa, ega seega ka selle andmevahetuse konfidentsiaalsust. Teavitame kasutajat internetis kehtivatest reeglitest ja tavadest, mida tuntakse nime all
+			<a href="http://fr.wikipedia.org/wiki/Nétiquette">netikett</a>,
+			ning mitmesugustest eetikakoodeksitest.
+		</div>
+	</section>
+
+	<section data-legal-id="responsibility">
+		<h2>Vastutus</h2>
+		<div>
+			Kasutaja nõustub, et ei pea seda veebisaiti ega selle väljaandjat vastutavaks teiste kasutajate avaldatud sisu ega nende tegude eest. Me ei saa tagada sellise kolmandate isikute sisu õigsust kvaliteedi, ohutuse ega seaduslikkuse osas. Soovitame teil enne mis tahes tegevust alati eelnevalt proovida, end kurssi viia, jälgida ja järele mõelda.<br>
+			Samuti ei saa me tagada pidevat ja turvalist juurdepääsu oma teenustele. Seetõttu välistame seadusega lubatud piires igasuguse garantii. Me ei vastuta ühegi rahalise ega ärilise kahju, maine kahjustamise ega otsese või kaudse kahju eest, mis tuleneb selle veebisaidi kasutamisest teie poolt. Kuna mõnes riigis on garantii või vastutuse välistamise ulatus piiratud, on võimalik, et eespool nimetatud välistused teie suhtes ei kehti.
+		</div>
+		<div>
+			Kui me olenemata eelmisest lõigust teie või mis tahes kolmanda isiku ees siiski vastutame, piirdub see vastutus suuremaga järgmisest kahest summast: a) tasude ja vahendustasude kogusumma, mille olete meile (vajaduse korral) maksnud vastutuse aluseks olevale sündmusele eelnenud kuue kuu jooksul, või b) 1 euro.
+		</div>
+		<div>
+			Kasutaja tunnistab sõnaselgelt, et peab toimetuslikku sisu kasutades olema arukas ja kandma kõiki sellega seotud riske, eelkõige siis, kui ta tugineb selle toimetusliku sisu asjakohasusele, kasulikkusele või täielikkusele, ning et ta peab tegema kõik kontrollid omal vastutusel.<br>
+			Koostame oma vastutusel oleva toimetusliku sisu kogu vajalikuks peetava hoolega. Me ei anna siiski mingit garantiid toimetuslikus sisus esitatud teabe usaldusväärsuse kohta. Seetõttu ei vastuta me kahju eest, mis tuleneb sellest, et kasutaja kasutab toimetusliku sisu moodustavat teavet mis tahes eesmärgil.
+		</div>
+		<div>
+			Kasutaja tunnistab, et kasutab teenuseid omal vastutusel, eelkõige selliste andmete, failide või tarkvara allalaadimisel, mis võivad tema arvutit kahjustada. Eelkõige ei vastuta see veebisait andmete kaotsimineku, viiruste, tarkvaravigade ega kasutaja arvutit puudutava kahju eest.
+		</div>
+		<div>
+			Me ei taga pakutavate teenuste vastavust kasutaja ootustele ega sellise sisu kvaliteeti, seaduslikkust ja/või õigusnormidele vastavust, mille loojad me ise ei ole, eelkõige kasutajate avaldatud või hüperlingi kaudu kättesaadavatel välistel saitidel levitatava sisu ja arvamuste osas. Me ei vastuta selle eest, kui kasutaja levitab andmeid, rikkudes kolmandatele isikutele kuuluvaid õigusi, eelkõige ainuõigusi, ega kahju eest, mis tuleneb tehnilistest põhjustest, eelkõige selle veebisaidi kättesaamatusest ja mis tahes puudusest selle toimimises, ega ka otsese või kaudse kahju eest, nagu rahaline kahju, saamata jäänud tulu või mis tahes laadi häire, mis võib tuleneda pakutavate teenuste kasutamisest või kasutamise võimatusest.<br>
+			Lisaks kaitseb kasutaja meid kõigi nõuete ja hagide eest, mille võib meie vastu mis tahes alusel ja põhjusel ning üldisemalt andmete või teabe sisestamisega seoses esitada isik, kes leiab, et nende andmete või selle teabe avaldamine sellel veebisaidil on teda kahjustanud, ning kohustub hüvitama meile kõik sellest tuleneda võivad kohtu- ja kohtuvälised kulud.
+		</div>
+		<div>
+			Kasutajal on keelatud järgmine taunitav käitumine:
+		</div>
+		<ul class="text text-justify">
+			<li>kehtivate seaduste rikkumine;</li>
+			<li>vale või eksitava teabe esitamine;</li>
+			<li>teisi inimesi puudutava teabe, eelkõige e-posti aadresside kogumine või muul viisil hankimine ilma selleks antud loata;</li>
+			<li>soovimatute kaubanduslike e-kirjade saatmine (rämpspost) või raha ahelkirjade või finantspüramiidide pakkumine;</li>
+			<li>viiruste või muu tehnoloogia levitamine, mis võib kahjustada seda veebisaiti või kasutajate huve ja vara;</li>
+			<li>meie taristu ebamõistlik koormamine või selle veebisaidi nõuetekohase toimimise häirimine;</li>
+			<li>teistele kuuluva sisu kopeerimine, muutmine või levitamine ilma nende loata või allikat märkimata;</li>
+			<li>kolmandatele isikutele kuuluvate õiguste rikkumine;</li>
+			<li>sellele veebisaidile juurdepääsu takistavatest või piiravatest meetmetest möödahiilimine.</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="content">
+		<h2>Sisu</h2>
+		<div>
+			Käesolevate kasutustingimustega nõustudes annate meile intellektuaalomandi õiguste kehtivuse ajaks õiguse reprodutseerida teie esitatud sisu sellel veebisaidil. Need õigused antakse lihtlitsentsina, kogu maailmas, tagasivõtmatult, tasuta ja üleantavana (vajame neid õigusi eelkõige teie sisu majutamiseks ja kuvamiseks).<br>
+			Kui leiate, et teie õigusi on rikutud või et mõni sisu on ebaseaduslik, palun teatage meile sellest, et saaksime asja uurida. Jätame endale võimaluse sisu igal ajal eemaldada, kui meil on alust arvata, et see rikub käesolevaid kasutustingimusi või kolmandatele isikutele kuuluvaid õigusi.<br>
+			Seda veebisaiti kasutades
+			<strong>nõustub kasutaja, et ei avalda sisu, mis on rassistlik, holokausti eitav, pedofiilne, kuritahtlik, rõve, vulgaarne, halvustav, laimav, šokeeriv, ähvardav, pornograafiline või solvav, rikub eraelu puutumatust, autoriõigust, õigust oma kujutisele või omandiõigust, on seotud piraatluse või kõlvatu konkurentsiga või võib muul viisil rikkuda teie riigi või selle veebisaidi majutusriigi seadusi või rahvusvahelist õigust. Selle nõude eiramine võib kaasa tuua viivitamatu juurdepääsukeelu ja lisaks hoiatuse saatmise teie internetiteenuse pakkujale, kui peame seda vajalikuks.</strong><br>
+			Nende tingimuste täitmise tagamiseks salvestatakse kõigi postituste IP-aadress. Nõustute, et meil on õigus mis tahes sisu kustutada, muuta, teisaldada või lukustada, kui peame seda vajalikuks. Kasutajana nõustute, et kogu teie sisestatud teavet säilitatakse meie andmebaasis. Me ei vastuta häkkimiskatse korral, mille eesmärk on andmeid kahjustada.
+		</div>
+		<div>
+			Kasutaja vastutab ainuisikuliselt andmete eest, mida ta levitab ja/või kasutab ja/või edastab. Ta kohustub ka mitte kahjustama kolmandate isikute õigusi (intellektuaalomandi õigused, õigus oma kujutisele jne), esitama tõest, täpset ja sisestamise hetkel ajakohast teavet ning eelkõige mitte kasutama valenimesid, -ametinimetusi ega -aadresse ega ilma loata teiste nimesid, ametinimetusi ega aadresse, samuti mitte tegema kättesaadavaks ega levitama ebaseaduslikku, taunitavat või kahjulikku teavet, programme ega elemente (nagu viirused, häkkimis- või kopeerimistarkvara).<br>
+			Nende sätete rikkumise korral võidakse teie avaldatud sisu ilma eelneva nõudeta kustutada ning teie juurdepääs teenustele peatada või lõpetada üksnes teie süül, ilma et see piiraks vastutusele võtmise võimalust.
+		</div>
+	</section>
+
+	<section data-legal-id="information">
+		<h2>Teave</h2>
+		<div>
+			Sellel veebisaidil olev teave on esitatud üksnes tutvumiseks. Igal juhul tuleb seda käsitada avaldamise hetke, mitte saidi vaatamise hetke seisuga. Me ei vastuta selle teabe eest.
+		</div>
+	</section>
+
+	<section data-legal-id="hyperlinks">
+		<h2>Hüperlingid</h2>
+		<div>
+			Sait sisaldab hüperlinke teistele veebisaitidele, mida haldavad kolmandad isikud ja mille üle meil puudub igasugune kontroll.<br>
+			Seetõttu ei vastuta me mingil juhul meie saidil olevate hüperlinkide kaudu kättesaadavatel saitidel pakutava sisu, teabe, toodete ega teenuste eest ega võimaliku otsese või kaudse kahju eest, mis tuleneb nende saitide kasutamisest.<br>
+			Nende linkide lisamine ei tähenda, et kiidame nendel saitidel oleva sisu heaks. Järelikult ei saa meid pidada vastutavaks nende saitide sisu eest ning asjaolu, et neile saitidele sellel veebisaidil viidatakse, ei too meile mingil juhul kaasa vastutust. Me ei anna mingit garantiid viidatud veebisaitide tõesuse, ajakohasuse, kvaliteedi, terviklikkuse, ammendavuse ega asjakohasuse kohta ega nende juurdepääsu- ja toimimisraskuste kohta.
+		</div>
+	</section>
+
+	<section data-legal-id="intellectual-property">
+		<h2>Intellektuaalomand</h2>
+		<div>
+			Kasutaja tunnistab, et see veebisait on sama veebisaidi ja toimetusliku sisuga seotud intellektuaalomandi õiguste ainuomanik.<br>
+			Ühtegi käesolevate kasutustingimuste sätet ei saa tõlgendada nii, et see annaks kasutajale litsentsi intellektuaalomandi õigustele, sealhulgas omandiõigusele või ainuõigusele neid kasutada. Anname üksnes loa toimetuslikku sisu vaadata.
+		</div>
+		<div>
+			Kui arvate, et mõni leht rikub intellektuaalomandit käsitlevaid seadusi, teatage meile sellest, selgitades põhjust ja soovi korral ka võimalusi olukorra parandamiseks.
+		</div>
+	</section>
+
+	<section data-legal-id="accessibility">
+		<h2>Teenuste kättesaadavus</h2>
+		<div>
+			Püüame võimaluste piires hoida oma veebisaidi kättesaadavana 7 päeva nädalas ja 24 tundi ööpäevas, kuid võime juurdepääsu katkestada, eelkõige hoolduse ja uuendamise tõttu või muul, eelkõige tehnilisel põhjusel. Me ei vastuta mingil juhul tagajärgede eest, mis võivad sellest kasutajale tuleneda.<br>
+			Jätame endale õiguse keelata mis tahes kasutajale juurdepääs saidile või selle osale ühepoolselt ja ette teatamata, eelkõige käesolevate kasutustingimuste ilmse rikkumise korral. Kasutaja tunnistab, et meid ei saa pidada vastutavaks otsese ega kaudse kahju eest, mis on tekkinud kasutaja veebisaidile juurdepääsu äravõtmise tõttu.
+		</div>
+	</section>
+
+	<section data-legal-id="access-conditions-content">
+		<h2>Sisule juurdepääsu tingimused</h2>
+		<div>
+			Juurdepääs veebisaidi toimetuslikule sisule on täiesti vaba ja tasuta.
+		</div>
+	</section>
+
+	<section data-legal-id="access-conditions-services">
+		<h2>Eriteenustele juurdepääsu tingimused</h2>
+		<div>
+			Eriteenuste kasutamiseks peab kasutaja läbima registreerumise, mille käigus ta esitab oma kontaktandmed. Kasutaja kohustub tagama, et edastatud teave, eelkõige isikuandmed, on täpne, täielik ja ajakohane, ning tegema selleks vajalikud muudatused.<br>
+			Juurdepääs teatavatele eriteenustele on olenevalt soovitud teenusest kas tasuta või tasuline. Tasulise teenuse hind märgitakse enne teenuse tellimist ja kasutamist.<br>
+			Kasutaja kinnitab, et on tutvunud sellel saidil registreerumise päeval kehtivate käesolevate kasutustingimustega ja on nendega sõnaselgelt nõustunud, märkides valiku „Nõustun kasutustingimustega“. Kasutaja iga klõpsuga väljendatud nõustumine on võrdne tema omakäelise allkirjaga. Selle klõpsu tegemisega loetakse, et kasutaja on andnud oma nõusoleku tagasivõtmatult.
+		</div>
+	</section>
+
+	{# The site's own rules, when it ships templates/legal/terms-of-use.fr.html.twig: nothing otherwise #}
+	{% include 'legal/terms-of-use.et.html.twig' ignore missing %}
+
+	<section data-legal-id="personal-data">
+		<h2>Isikuandmed</h2>
+		<div>
+			Kogume teavet, mida kasutajad esitavad vormide kaudu. Teades, et isikuandmete kogumisel ja töötlemisel internetis tuleb austada inimeste põhiõigusi, kohustume tagama, et isikuandmete igasugune töötlemine sellel veebisaidil vastab määrusele (EL) 2016/679 (IKÜM) ja Prantsuse 6. jaanuari 1978. aasta seadusele nr 78-17 andmetöötluse, failide ja vabaduste kohta. Kasutajal on teda puudutavate isikuandmete suhtes õigus andmetega tutvuda, neid parandada ja kustutada, piirata nende töötlemist, andmeid üle kanda ja esitada vastuväiteid, nagu on ette nähtud IKÜMi artiklites 15–22.<br>
+			Kasutaja võib neid õigusi igal ajal kasutada, võttes meiega ühendust, eelkõige selleks, et parandada, täiendada, täpsustada, ajakohastada või kustutada teda puudutavat teavet, mis on ebatäpne, puudulik või aegunud. Kasutaja taotluse arvessevõtmiseks palume aega kuni 15 päeva.<br>
+			Lisaks kohustume tegema kõik endast oleneva, et kaitsta neid isikuandmeid moonutamise, kahjustamise ja volitamata kolmandatele isikutele edastamise eest vastavalt IKÜMi artiklile 32.
+		</div>
+	</section>
+
+	<section data-legal-id="abuse">
+		<h2>Kuritarvitamine</h2>
+		<div>
+			Kasutaja võib teatamissüsteemi abil juhtida meie tähelepanu igale probleemile või solvavale sisule, et saaksime üheskoos tagada selle veebisaidi nõuetekohase toimimise. Võime lõpetada juurdepääsu oma teenustele või seda piirata, eemaldada teatavat majutatud sisu ning võtta tehnilisi ja õiguslikke meetmeid, et keelata teatavatel kasutajatel juurdepääs sellele veebisaidile, kui leiame, et nad tekitavad probleeme või käituvad viisil, mis ei ole kooskõlas meie eeskirjade või nende mõttega. Olenemata sellest, kas otsustame kasutajale juurdepääsu sellele veebisaidile keelata või mitte, ei vastuta me siiski juhul, kui kasutajad kasutavad seda veebisaiti loata või ebaseaduslikult.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Vaidlused</h2>
+		<div>
+			Vaidluse korral toimitakse järgmiselt:
+		</div>
+		<ol class="text text-justify">
+			<li>võetakse meiega ühendust, et leida lahendus kokkuleppel</li>
+			<li>kui kokkuleppele ei jõuta, võetakse ühendust
+				<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">tarbijavaidluste lahendajaga</a>
+			</li>
+			<li>viimase võimalusena pöördutakse pädevasse kohtusse</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Kohaldatav õigus ja kohtualluvus</h2>
+		<div>
+			Käesolevatele kasutustingimustele kohaldatakse Prantsuse õigust. Kõik käesolevate tingimuste tõlgendamise ja täitmisega seotud vaidlused kuuluvad Prantsuse kohtute ainupädevusse, täpsemalt nende kohtute pädevusse, mis asuvad Prantsusmaa departemangus, kus on selle ettevõtte asukoht, mis annab välja saiti
+			<strong>{{ legal_var('site-name') }}</strong>, ilma et see piiraks tarbija võimalust pöörduda oma elukohajärgsesse kohtusse (Prantsuse tarbijaseadustiku (Code de la consommation) artikkel R.631-3).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Muud sätted</h2>
+		<div>
+			Käesolevad kasutustingimused ja muud sellel veebisaidil esitatud eeskirjad moodustavad kogu kokkuleppe kasutaja ja selle veebisaidi vahel, mida esindab selle väljaandja, ning asendavad kõik varasemad kokkulepped.<br>
+			Kui mõni kasutustingimuste osa osutub mis tahes põhjusel ebaseaduslikuks, kehtetuks või kohaldamatuks, loetakse asjaomased sätted kirjapanemata jäetuks, ilma et see mõjutaks ülejäänud sätete kehtivust, mida kohaldatakse edasi.<br>
+			Asjaolu, et me ei nõua mõne käesoleva sätte täitmist, ei tähenda mingil juhul, et loobume sellele hiljem tuginemast. Kui kohus jätab mõne käesoleva sätte toimeta, jäävad muud sätted jõusse. Meil on õigus käesolev leping automaatselt ja oma äranägemisel lõpetada.<br>
+			Kõik kaebused tuleb esitada meile saidil märgitud kontaktivõimaluste kaudu.<br>
+			Kasutustingimustele kohaldatakse Prantsuse õigust.
+		</div>
+	</section>
+</div>

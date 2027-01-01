@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sk" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Šablóna e-mailu s týmto názvom už v tomto jazyku existuje</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Tento typ bloku vyžaduje obrázok.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Vzorec „%output%“: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Formát nie je pre túto rolu podporovaný – použite obrázok vo formáte %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Súbory s príponou „.%extension%“ sa sem nedajú nahrať.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Tento súbor SVG sa nedá prečítať: exportujte ho znova z kresliaceho programu.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Táto adresa nie je povolená: použite odkaz http alebo https, mailto, tel alebo cestu na tomto webe.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Koniec zobrazovania musí nasledovať po jeho začiatku.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Nepodarilo sa overiť, že formulár odoslal človek, skúste to znova</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Toto políčko musíte začiarknuť.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Zdá sa, že doména tejto e-mailovej adresy neprijíma poštu</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Maximálny počet argumentov v páse výhod: {{ limit }}.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Dve možnosti nemôžu mať rovnakú hodnotu (%values%): vzorce by nevedeli, ktorú majú čítať. Napíšte napríklad „1.0“ namiesto „1“.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Maximálny počet obrázkov v úvodnej sekcii: {{ limit }}.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Túto adresu sa nepodarilo nájsť. Skontrolujte ju alebo umiestnite bod pomocou súradníc GPS.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Zadajte adresu alebo umiestnite bod pomocou súradníc GPS.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Zadajte zemepisnú šírku aj dĺžku.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Heslo musí mať aspoň 8 znakov a obsahovať malé písmeno, veľké písmeno, číslicu a špeciálny znak</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Maximálny počet znakov v hesle: {{ limit }}</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Heslá sa nezhodujú</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="validators.en.xlf">
+        <body>
+            <trans-unit id="KXmAAjZ">
+                <source>error.email_template_name_locale_taken</source>
+                <target>Tölvupóstsniðmát með þessu nafni er þegar til á þessu tungumáli</target>
+            </trans-unit>
+            <trans-unit id="QVfWY7f">
+                <source>label.block_media_required</source>
+                <target>Þessi gerð blokkar þarf mynd.</target>
+            </trans-unit>
+            <trans-unit id="0ZNGqLy">
+                <source>label.expression_invalid</source>
+                <target>Formúlan „%output%“: %error%</target>
+            </trans-unit>
+            <trans-unit id="ubt8hID">
+                <source>label.fixed_icon_invalid_format</source>
+                <target>Snið sem ekki er stutt fyrir þetta hlutverk – notaðu mynd á sniðinu %formats%</target>
+            </trans-unit>
+            <trans-unit id="pQqp8el">
+                <source>label.upload_extension_not_allowed</source>
+                <target>Ekki er hægt að hlaða hér upp skrám með endingunni „.%extension%“.</target>
+            </trans-unit>
+            <trans-unit id="9FDm_iX">
+                <source>label.upload_svg_unreadable</source>
+                <target>Ekki er hægt að lesa þessa SVG-skrá: flyttu hana aftur út úr teikniforritinu þínu.</target>
+            </trans-unit>
+            <trans-unit id="Dz4ecQu">
+                <source>label.url_scheme_not_allowed</source>
+                <target>Þessi slóð er ekki leyfð: notaðu http- eða https-tengil, mailto, tel eða slóð innan vefsins.</target>
+            </trans-unit>
+            <trans-unit id="xTNSjFy">
+                <source>text.block_show_until_after_from</source>
+                <target>Lokadagur birtingar verður að vera á eftir upphafsdegi.</target>
+            </trans-unit>
+            <trans-unit id="57FGRQf">
+                <source>text.captcha_failed</source>
+                <target>Ekki tókst að staðfesta að manneskja stæði að sendingunni, reyndu aftur</target>
+            </trans-unit>
+            <trans-unit id="6FTtLRx">
+                <source>text.checkbox_required</source>
+                <target>Þú verður að haka í þennan reit.</target>
+            </trans-unit>
+            <trans-unit id="ihtG6M4">
+                <source>text.email_domain_unreachable</source>
+                <target>Lén þessa netfangs virðist ekki taka við pósti</target>
+            </trans-unit>
+            <trans-unit id="peoWeuy">
+                <source>text.feature_bar_items_max</source>
+                <target>Kostaborði getur í mesta lagi innihaldið {{ limit }} atriði.</target>
+            </trans-unit>
+            <trans-unit id="N7F.itZ">
+                <source>text.field_options_duplicate_value</source>
+                <target>Tveir valkostir geta ekki haft sama gildi (%values%): formúlurnar vissu ekki hvort þeirra ætti að lesa. Skrifaðu til dæmis „1.0“ í stað „1“.</target>
+            </trans-unit>
+            <trans-unit id="bQpc9FG">
+                <source>text.hero_media_max</source>
+                <target>Aðalborði getur í mesta lagi innihaldið {{ limit }} myndir.</target>
+            </trans-unit>
+            <trans-unit id="_ma7JPd">
+                <source>text.map_point_address_not_found</source>
+                <target>Þetta heimilisfang finnst ekki. Yfirfarðu það eða staðsettu punktinn með GPS-hnitum.</target>
+            </trans-unit>
+            <trans-unit id="Av4AwYl">
+                <source>text.map_point_address_required</source>
+                <target>Sláðu inn heimilisfang eða staðsettu punktinn með GPS-hnitum.</target>
+            </trans-unit>
+            <trans-unit id=".T3tyLp">
+                <source>text.map_point_coordinates_required</source>
+                <target>Sláðu inn bæði breiddargráðu og lengdargráðu.</target>
+            </trans-unit>
+            <trans-unit id="DY8kkID">
+                <source>text.password_complexity</source>
+                <target>Lykilorðið þitt verður að vera að minnsta kosti 8 stafir og innihalda lágstaf, hástaf, tölustaf og sértákn</target>
+            </trans-unit>
+            <trans-unit id="TaG4lmE">
+                <source>text.password_max_length</source>
+                <target>Lykilorðið þitt má ekki vera lengra en {{ limit }} stafir</target>
+            </trans-unit>
+            <trans-unit id="G1fcoic">
+                <source>text.password_mismatch</source>
+                <target>Lykilorðin stemma ekki</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

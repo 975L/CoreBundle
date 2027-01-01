@@ -1,0 +1,719 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="L7KG9zF">
+                <source>description.app_android_fingerprints</source>
+                <target>SHA-256 отпечатъци на сертификатите, с които се подписва приложението за Android, по един на ред: този от Play Console (Настройка, Подписване на приложението) и този на собствените ви пробни версии. Грешно написан отпечатък се пренебрегва.</target>
+            </trans-unit>
+            <trans-unit id="jby0dzP">
+                <source>description.app_android_package</source>
+                <target>Име на пакета на приложението на сайта в Google Play (например „com.exemple.app“). Заедно с отпечатъците на сертификатите му то позволява на приложението само да отваря прозореца на Google и да използва пръстовите отпечатъци, запазени за сайта.</target>
+            </trans-unit>
+            <trans-unit id="z.ArrE6">
+                <source>description.app_connect_schemes</source>
+                <target>URL схема на мобилното приложение на сайта (например „mysite“), към която се връща кодът за вход на члена. Ако са няколко, отделете ги със запетаи. Оставете празно, ако сайтът няма приложение: тогава свързването на приложение се отказва.</target>
+            </trans-unit>
+            <trans-unit id="CUzi536">
+                <source>description.app_ios_bundle_id</source>
+                <target>Идентификатор на приложението на сайта в App Store („Bundle ID“, например „com.exemple.app“). Заедно с идентификатора на екипа в Apple той позволява на приложението само да отваря прозореца на Apple и да използва пръстовите отпечатъци и лицата, запазени за сайта.</target>
+            </trans-unit>
+            <trans-unit id="x.9kcAS">
+                <source>description.app_link_paths</source>
+                <target>Адреси на сайта, които iPhone отваря в приложението, когато то е инсталирано, по един на ред, като „*“ замества променливата част (например „/catalogue/*“). Ако е празно, никой линк не се отваря в приложението. Приложението за Android само обявява своите адреси.</target>
+            </trans-unit>
+            <trans-unit id="h_mAw_9">
+                <source>description.child_profiles</source>
+                <target>Членът създава от акаунта си профили за децата си под 15 години (родителско съгласие, член 45 от френския закон за информатиката и свободите): псевдоним и парола, с които детето влиза само от страницата за вход за деца.</target>
+            </trans-unit>
+            <trans-unit id="ZwY3EOi">
+                <source>description.display_hosted_by</source>
+                <target>Какво показва надписът „Хостинг от“ в долния колонтитул: none, logo, name или logo-name</target>
+            </trans-unit>
+            <trans-unit id="Ngy_KLc">
+                <source>description.display_made_by</source>
+                <target>Какво показва надписът „Изработено от“ в долния колонтитул: none, logo, name или logo-name</target>
+            </trans-unit>
+            <trans-unit id="gzatlgG">
+                <source>description.email_from</source>
+                <target>Имейл адрес, от който се изпращат имейлите, напр. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="EZglulM">
+                <source>description.email_from_name</source>
+                <target>Име, с което се изпращат известията от сайта.</target>
+            </trans-unit>
+            <trans-unit id="GUWhAGu">
+                <source>description.email_reply_to</source>
+                <target>Имейл адрес за отговори (по избор, в противен случай се използва адресът за изпращане)</target>
+            </trans-unit>
+            <trans-unit id="3.LDrKO">
+                <source>description.email_reply_to_name</source>
+                <target>Име, свързано с имейл адреса за отговори</target>
+            </trans-unit>
+            <trans-unit id="l3kJ2yN">
+                <source>description.email_to</source>
+                <target>Имейл адрес, на който се получават известията (контакт, поръчки...), напр. contact@example.com</target>
+            </trans-unit>
+            <trans-unit id="O9EjzMB">
+                <source>description.email_to_name</source>
+                <target>Име, с което се получават известията от сайта.</target>
+            </trans-unit>
+            <trans-unit id="orf8m_Z">
+                <source>description.login_admin_code</source>
+                <target>Администратор, който влиза с парола от непознат браузър, получава по имейл 6-цифрен код, който въвежда, преди да стигне до сайта. След това браузърът се разпознава в продължение на 30 дни или до следващата смяна на паролата. Ако имейлът не може да бъде изпратен, входът минава без код.</target>
+            </trans-unit>
+            <trans-unit id="BVOrYVr">
+                <source>description.login_apple_key_id</source>
+                <target>Идентификатор („Key ID“) на ключа „Sign in with Apple“, създаден за този сайт, 10 знака.</target>
+            </trans-unit>
+            <trans-unit id="dLQIqCr">
+                <source>description.login_apple_private_key</source>
+                <target>Цялото съдържание на файла .p8 на този ключ, който Apple позволява да се изтегли само веднъж. Никога не го разпространявайте: той сам по себе си е достатъчен, за да се представи някой за този сайт пред Apple.</target>
+            </trans-unit>
+            <trans-unit id="bda6nmG">
+                <source>description.login_apple_services_id</source>
+                <target>Идентификатор на услуги („Services ID“), създаден за този сайт в акаунта в Apple Developer: заедно със следващите три настройки той включва на страницата за вход бутона „Продължаване с помощта на Apple“, който Apple изисква от приложение за iPhone, предлагащо Google. Вижте процедурата „Свързване на входа чрез Apple“. Оставете празно, за да не се предлага вход чрез Apple.</target>
+            </trans-unit>
+            <trans-unit id="ZOqqE0c">
+                <source>description.login_apple_team_id</source>
+                <target>Идентификатор на екипа („Team ID“) в акаунта в Apple Developer, 10 знака, показан на страницата му „Membership details“.</target>
+            </trans-unit>
+            <trans-unit id="9qcJNKR">
+                <source>description.login_google_ios_client_id</source>
+                <target>Идентификатор на OAuth клиент от тип „iOS“, създаден в конзолата Google Cloud в същия проект като този на сайта. Оставете празно, ако няма приложение за iPhone: тогава входът чрез Google там минава през браузъра.</target>
+            </trans-unit>
+            <trans-unit id="qsbLUOC">
+                <source>description.login_google_oauth_client_id</source>
+                <target>Идентификатор на клиента („OAuth client ID“) от проекта в Google на този сайт, който включва бутона „Продължаване с помощта на Google“ на страницата за вход. Вижте процедурата „Свързване на входа чрез Google“. Оставете празно, за да не се предлага вход чрез Google.</target>
+            </trans-unit>
+            <trans-unit id="RkXZwtj">
+                <source>description.login_google_oauth_client_secret</source>
+                <target>Тайният ключ на клиента, съответстващ на идентификатора по-горе. Никога не го разпространявайте: той сам по себе си е достатъчен, за да се представи някой за този сайт пред Google.</target>
+            </trans-unit>
+            <trans-unit id="VRkWaA3">
+                <source>description.login_passkeys</source>
+                <target>Предлага на членовете да влизат с пръстовия отпечатък, лицето или кода на устройството си, в допълнение към другите начини. Всичко остава на устройството: сайтът не получава нито отпечатък, нито лице.</target>
+            </trans-unit>
+            <trans-unit id="4mD1gVh">
+                <source>description.made_by_wording</source>
+                <target>Формулировка на надписа в долния колонтитул: made („Изработено от“) или powered („Задвижвано от“), за сайт, който използва системата, без да е изработен от нея</target>
+            </trans-unit>
+            <trans-unit id="nADy1G1">
+                <source>description.mcp_enabled</source>
+                <target>Отваря /api/mcp: там ИИ агент (Claude Code, Claude Desktop…) действа с правата на акаунта, на който е токенът му за агент, в рамките на позволеното от този токен. Без отметка адресът отговаря с 404.</target>
+            </trans-unit>
+            <trans-unit id="FXZbjDI">
+                <source>description.seo_humans_from</source>
+                <target>Държава, от която се управлява сайтът, както се показва в humans.txt, напр. France</target>
+            </trans-unit>
+            <trans-unit id="DA0nXQ4">
+                <source>description.seo_humans_thanks</source>
+                <target>Блокът „THANKS“ на humans.txt, по една благодарност на ред (фреймуърци, автори, сътрудници).</target>
+            </trans-unit>
+            <trans-unit id="aX4t8ei">
+                <source>description.seo_indexnow</source>
+                <target>При всяко създаване на картите на сайта съобщава на IndexNow (Bing, Yandex, Seznam, Naver) новите, променените и изтритите страници, за да бъдат обходени отново до няколко минути, вместо при следващото преминаване през картата на сайта. Включено по подразбиране, само в реална среда, никога за сайт, скрит от търсачките. Google не използва IndexNow.</target>
+            </trans-unit>
+            <trans-unit id="aqkZyv.">
+                <source>description.seo_llms_summary</source>
+                <target>Резюме на сайта в едно изречение, използвано като цитирано въведение на llms.txt. Ако е празно и никой бъндъл не обявява URL адреси със заглавие, llms.txt не се създава.</target>
+            </trans-unit>
+            <trans-unit id="IHEwehJ">
+                <source>description.seo_robots_ai_crawlers</source>
+                <target>Роботите, които се блокират, когато настройката по-горе е включена, под формата на JSON масив. Търсачките с готови отговори, които цитират прочетените страници (Claude-User, OAI-SearchBot, PerplexityBot…), умишлено липсват: блокирането им само намалява видимостта.</target>
+            </trans-unit>
+            <trans-unit id="EUyn9gj">
+                <source>description.seo_robots_ai_crawlers_source</source>
+                <target>Общностният списък, от който вашият се допълва всяка нощ, без към него да се добавят търсачките с готови отговори. Въведете „none“, за да поддържате списъка си ръчно: тогава нищо не се изтегля. Ако полето остане празно, при следващото зареждане на конфигурациите то отново получава източника по подразбиране.</target>
+            </trans-unit>
+            <trans-unit id="lIc9kKR">
+                <source>description.seo_robots_block_ai</source>
+                <target>Блокира роботите, които събират страниците за обучение на модели. Включено по подразбиране. Търсачките с готови отговори (Claude-User, OAI-SearchBot, PerplexityBot…) никога не се блокират: те четат страница, за да отговорят на въпрос, като я цитират, и именно те четат llms.txt. Във всеки случай това е само указание и нищо не го налага.</target>
+            </trans-unit>
+            <trans-unit id="cJxfsLp">
+                <source>description.seo_robots_disallow</source>
+                <target>Пътища, забранени в robots.txt, под формата на JSON масив (напр. ["/*.pdf$"]). Ако е празно, целият сайт може да се обхожда.</target>
+            </trans-unit>
+            <trans-unit id="PelrJJG">
+                <source>description.seo_robots_extra</source>
+                <target>Записва се без промяна в групата „User-agent: *“ на robots.txt, за всичко, което настройките по-горе не обхващат. Поверителен сайт не обявява нищо друго освен собственото си правило, затова тези редове не се записват в него.</target>
+            </trans-unit>
+            <trans-unit id="dhRax_b">
+                <source>description.seo_robots_private</source>
+                <target>Скрива този сайт от търсачките: тогава robots.txt забранява всяко обхождане и llms.txt не се създава. Това е само указание – каквото не бива да бъде достъпно, трябва да е зад удостоверяване, никога зад тази настройка.</target>
+            </trans-unit>
+            <trans-unit id="PEUWEgq">
+                <source>description.site_activity_log_retention_days</source>
+                <target>Брой дни, през които един ред остава в дневника на промените. 0 запазва всичко.</target>
+            </trans-unit>
+            <trans-unit id="MlHHZXH">
+                <source>description.site_address</source>
+                <target>Пощенски адрес на продавача, използван във формуляра за отказ от Общите условия за продажба. По избор; оставете празно за сайт, който се поддържа от дома.</target>
+            </trans-unit>
+            <trans-unit id="60wz_Fo">
+                <source>description.site_age_warning</source>
+                <target>Изречение, което се показва на страниците с посочена възраст (книга, продукт). Ако е празно, не се показва нищо (позволен е HTML)</target>
+            </trans-unit>
+            <trans-unit id="ZDgy5oO">
+                <source>description.site_author</source>
+                <target>Авторът, който ще бъде посочен в метаданните</target>
+            </trans-unit>
+            <trans-unit id="PZrDv2T">
+                <source>description.site_backup_database</source>
+                <target>Име на базата данни MySQL, на която да се прави резервно копие</target>
+            </trans-unit>
+            <trans-unit id="zquqL77">
+                <source>description.site_backup_db_host</source>
+                <target>MySQL хост за резервните копия</target>
+            </trans-unit>
+            <trans-unit id="y563wVd">
+                <source>description.site_backup_db_password</source>
+                <target>MySQL парола за резервните копия</target>
+            </trans-unit>
+            <trans-unit id="P7VAMy1">
+                <source>description.site_backup_db_user</source>
+                <target>MySQL потребител за резервните копия</target>
+            </trans-unit>
+            <trans-unit id="s8xrKIC">
+                <source>description.site_backup_extra_databases</source>
+                <target>Други бази данни MySQL, от които зависи сайтът (например инсталиран до него инструмент за статистика), разделени със запетаи. Резервните им копия се правят със същите данни за достъп като на основната база, по един архив за всяка: затова акаунтът трябва да има достъп до всяка от тях. Ако е празно, се прави копие само на основната база</target>
+            </trans-unit>
+            <trans-unit id="3_4rjYZ">
+                <source>description.site_backup_mailto</source>
+                <target>Имейл адрес за отчетите за резервните копия и грешките</target>
+            </trans-unit>
+            <trans-unit id="XmN1LNH">
+                <source>description.site_backup_max_age_hours</source>
+                <target>Ако толкова време няма записано резервно копие, таблото показва предупреждение. Това е единственият сигнал, който може да даде архивиране, спряло да работи изобщо</target>
+            </trans-unit>
+            <trans-unit id="L8.ybZ0">
+                <source>description.site_backup_offsite_max_age_hours</source>
+                <target>Ако толкова време няма копие извън сървъра, таблото показва предупреждение. Резервно копие, което никога не е напускало машината, не предпазва от нищо</target>
+            </trans-unit>
+            <trans-unit id="l7P49Wf">
+                <source>description.site_backup_offsite_target</source>
+                <target>Местоназначение в rclone на копието извън сървъра, във вида „remote:път“ (напр. storagebox:example.com). Данните за достъп остават в конфигурацията на rclone, никога тук. Ако е празно, нищо не се изпраща: това е режимът, при който външна машина идва да вземе резервните копия</target>
+            </trans-unit>
+            <trans-unit id="OV1T_sI">
+                <source>description.site_backup_retention_days</source>
+                <target>Брой дни, за които резервните копия се пазят на сървъра. Копието извън сървъра трябва да пази повече, иначе при всяко преминаване отново изтегля това, което току-що е изчистило. 0 запазва всички архиви</target>
+            </trans-unit>
+            <trans-unit id="TYB0qvV">
+                <source>description.site_consumer_mediator</source>
+                <target>Име, адрес и данни за контакт на медиатора по потребителски спорове, към когото се е присъединил сайтът, посочени в Общите условия за продажба (задължително за продажба на физически лица)</target>
+            </trans-unit>
+            <trans-unit id="maeSbQ2">
+                <source>description.site_contact_email</source>
+                <target>Публичен имейл адрес за контакт, показан на правните страници</target>
+            </trans-unit>
+            <trans-unit id="jr97cJF">
+                <source>description.site_contact_phone</source>
+                <target>Публичен телефонен номер за контакт, показан на правните страници</target>
+            </trans-unit>
+            <trans-unit id="dMwwmjY">
+                <source>description.site_director</source>
+                <target>Име на отговорника за публикациите (изисква се за правната информация)</target>
+            </trans-unit>
+            <trans-unit id="_WmaPgG">
+                <source>description.site_director_location</source>
+                <target>Град или департамент, в който живее отговорникът за публикациите</target>
+            </trans-unit>
+            <trans-unit id="knIwtDt">
+                <source>description.site_dpo</source>
+                <target>Пълно име на администратора на лични данни, изисква се за политиката за поверителност</target>
+            </trans-unit>
+            <trans-unit id="CnwQ.g0">
+                <source>description.site_first_online_date</source>
+                <target>Дата на пускане на сайта онлайн (ГГГГ-ММ-ДД)</target>
+            </trans-unit>
+            <trans-unit id="FIPEVvW">
+                <source>description.site_has_accounts</source>
+                <target>Без отметка политиката за поверителност спира да описва акаунт, парола и идентификатор за вход: при сайт, който не пази такива, този текст описва обработване, което не съществува. Оставете отметката, щом има акаунти, дори ако регистрацията е затворена. Тъй като обектът User се намира в скелета на сайта, а не в бъндъл, автоматична настройка не е възможна.</target>
+            </trans-unit>
+            <trans-unit id="i3DuFCW">
+                <source>description.site_health_check_retention_days</source>
+                <target>Брой дни, за които историята на проверките на състоянието се пази в базата данни. Последният резултат от всяка проверка винаги се пази, независимо колко е стар. 0 запазва цялата история</target>
+            </trans-unit>
+            <trans-unit id="QwEr1a7">
+                <source>description.site_hosted_by_logo</source>
+                <target>Път или URL адрес на логото на доставчика на хостинг</target>
+            </trans-unit>
+            <trans-unit id="rEpsMu0">
+                <source>description.site_hosted_by_name</source>
+                <target>Име на доставчика на хостинг, показва се, когато надписът включва име</target>
+            </trans-unit>
+            <trans-unit id="aOobf9k">
+                <source>description.site_hosted_by_url</source>
+                <target>URL адрес на доставчика на хостинг, напр. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="8hKkN.f">
+                <source>description.site_hosting_provider</source>
+                <target>Доставчик на хостинг за сайта, показан в правната информация (позволен е HTML)</target>
+            </trans-unit>
+            <trans-unit id="FoJZsKG">
+                <source>description.site_made_by_logo</source>
+                <target>Път или URL адрес на логото на разработчика/агенцията</target>
+            </trans-unit>
+            <trans-unit id="_yCNWMS">
+                <source>description.site_made_by_name</source>
+                <target>Име на разработчика/агенцията, показва се, когато надписът включва име</target>
+            </trans-unit>
+            <trans-unit id="0vWLzrI">
+                <source>description.site_made_by_url</source>
+                <target>URL адрес на разработчика/агенцията, напр. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="wjC9u3K">
+                <source>description.site_maintenance</source>
+                <target>Включва (true) или изключва (false) режима на поддръжка</target>
+            </trans-unit>
+            <trans-unit id="bFzwYOs">
+                <source>description.site_maintenance_hash</source>
+                <target>Хеш, използван за достъп до сайта в режим на поддръжка (?t=Hash)</target>
+            </trans-unit>
+            <trans-unit id="BIUof2v">
+                <source>description.site_messenger_cleanup_mailto</source>
+                <target>Имейл адрес, който получава предупреждение при важни неуспешни изпращания в Messenger (по избор)</target>
+            </trans-unit>
+            <trans-unit id="2PLJgPq">
+                <source>description.site_messenger_cleanup_retention_days</source>
+                <target>Брой дни, за които неуспешните съобщения в Messenger се пазят преди изчистване. 0 ги запазва всички</target>
+            </trans-unit>
+            <trans-unit id="Sg8q_Ks">
+                <source>description.site_name</source>
+                <target>Име на уебсайта: напр. Example.com</target>
+            </trans-unit>
+            <trans-unit id="lehRCin">
+                <source>description.site_not_found_retention_days</source>
+                <target>Брой дни, през които неработещ линк остава в списъка след последната заявка за него. 0 запазва всичко.</target>
+            </trans-unit>
+            <trans-unit id="._1mRZ4">
+                <source>description.site_owner</source>
+                <target>Собственик на сайта, показан в правната информация (позволен е HTML)</target>
+            </trans-unit>
+            <trans-unit id="U7Pnm8y">
+                <source>description.site_producer</source>
+                <target>Създател/разработчик на сайта, показан в правната информация (позволен е HTML)</target>
+            </trans-unit>
+            <trans-unit id="ZcDcLWY">
+                <source>description.site_rate_limit</source>
+                <target>Отхвърля с 429 поредиците от заявки от един и същ адрес (при IPv6 се брои по /64 мрежата му): 60 заявки на всеки 10 секунди. Предпазва броя връзки с базата данни, който масовото събиране на страници изчерпва. Проверките от конзолата за наблюдение не се броят.</target>
+            </trans-unit>
+            <trans-unit id="oHo6gMT">
+                <source>description.site_registration_approval</source>
+                <target>Новият акаунт остава затворен и след потвърждаването на адреса му: получавате имейл с името и бутон за одобрението му, а след това притежателят му се уведомява. Добавете към формуляра за регистрация полета „firstname“ и „lastname“, за да виждате името.</target>
+            </trans-unit>
+            <trans-unit id="b8NL53A">
+                <source>description.site_role_admin</source>
+                <target>Роля, изисквана за конфигурацията, напр. ROLE_ADMIN (по подразбиране)</target>
+            </trans-unit>
+            <trans-unit id="MuxwOYh">
+                <source>description.site_role_contributor</source>
+                <target>Роля, която отваря административния панел и нищо друго, напр. ROLE_CONTRIBUTOR (по подразбиране): всеки екран решава дали да допуска сътрудници</target>
+            </trans-unit>
+            <trans-unit id="drEaqSN">
+                <source>description.site_role_editor</source>
+                <target>Роля, изисквана за действията на редактор, напр. ROLE_EDITOR (по подразбиране)</target>
+            </trans-unit>
+            <trans-unit id="rmSHuo7">
+                <source>description.site_security_email</source>
+                <target>Имейл адрес, на който се съобщава за пробив в сигурността, посочен в security.txt и на страницата „Сигурност на данните“ (ако е празно, имейлът за контакт)</target>
+            </trans-unit>
+            <trans-unit id="vejaRcq">
+                <source>description.site_status_key</source>
+                <target>Споделен ключ, който конзолата трябва да представи, за да прочете отчета за състоянието на този сайт – поне 32 знака, напр. „openssl rand -hex 32“ (ако е празен или по-кратък, не се отговаря на никого)</target>
+            </trans-unit>
+            <trans-unit id="lprOpO0">
+                <source>description.site_timezone</source>
+                <target>Часова зона, в която се показват датите както в сайта, така и в административния панел. Датите се записват по часа на сървъра</target>
+            </trans-unit>
+            <trans-unit id="nInyIwr">
+                <source>description.site_url</source>
+                <target>URL адрес на уебсайта, напр. https://example.com</target>
+            </trans-unit>
+            <trans-unit id="33UDJI1">
+                <source>description.url_privacy_policy</source>
+                <target>URL адрес на политиката за поверителност, напр. https://example.com/pages/privacy-policy</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL адрес на Общите условия за ползване, напр. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="Cni6boK">
+                <source>description.user_creation_notification</source>
+                <target>Изпращане на имейл до сайта (адресът „Имейл (получател)“) при всяко създаване на потребителски акаунт</target>
+            </trans-unit>
+            <trans-unit id="qUH2vtE">
+                <source>description.user_inactivity_days</source>
+                <target>Акаунт, в който никой не е влизал от толкова дни, се анонимизира, тъй като ОРЗД изисква личните данни да не се пазят безсрочно. CNIL препоръчва около 3 години (1095). 0 запазва всички акаунти</target>
+            </trans-unit>
+            <trans-unit id="QOw4lR_">
+                <source>description.user_inactivity_first_notice_days</source>
+                <target>Колко дни преди анонимизирането притежателят получава първи имейл, преди последното напомняне. При 0 или число, по-малко от това на последното напомняне, се изпраща само последното</target>
+            </trans-unit>
+            <trans-unit id="M4az4qw">
+                <source>description.user_inactivity_notice_days</source>
+                <target>Колко дни преди анонимизирането притежателят получава имейл с покана да влезе, което е достатъчно, за да запази акаунта си</target>
+            </trans-unit>
+            <trans-unit id="hDOR3CX">
+                <source>description.user_roles_available</source>
+                <target>Допълнителни роли за избор (освен ROLE_USER), JSON масив, напр. ["ROLE_ADMIN","ROLE_EDITOR"]</target>
+            </trans-unit>
+            <trans-unit id="oWaZELQ">
+                <source>label.app_android_fingerprints</source>
+                <target>Отпечатъци на сертификатите на приложението за Android</target>
+            </trans-unit>
+            <trans-unit id="O7obCsq">
+                <source>label.app_android_package</source>
+                <target>Име на пакета на приложението за Android</target>
+            </trans-unit>
+            <trans-unit id="iiMWjku">
+                <source>label.app_connect_schemes</source>
+                <target>URL схеми на мобилните приложения</target>
+            </trans-unit>
+            <trans-unit id="RdrI0AD">
+                <source>label.app_ios_bundle_id</source>
+                <target>Идентификатор на приложението за iPhone</target>
+            </trans-unit>
+            <trans-unit id="fICTkNo">
+                <source>label.app_link_paths</source>
+                <target>Адреси, отваряни от приложението за iPhone</target>
+            </trans-unit>
+            <trans-unit id="IX8ujZv">
+                <source>label.child_profiles</source>
+                <target>Детски профили</target>
+            </trans-unit>
+            <trans-unit id="xVF9T4p">
+                <source>label.display_hosted_by</source>
+                <target>Показване на надписа „Хостинг от“</target>
+            </trans-unit>
+            <trans-unit id="oosom3.">
+                <source>label.display_made_by</source>
+                <target>Показване на надписа „Изработено от“</target>
+            </trans-unit>
+            <trans-unit id="meevaqA">
+                <source>label.email_from</source>
+                <target>Имейл (подател)</target>
+            </trans-unit>
+            <trans-unit id="uDAy209">
+                <source>label.email_from_name</source>
+                <target>Име към имейла (подател)</target>
+            </trans-unit>
+            <trans-unit id="6X_FiKP">
+                <source>label.email_reply_to</source>
+                <target>Имейл (за отговор)</target>
+            </trans-unit>
+            <trans-unit id="80ersMx">
+                <source>label.email_reply_to_name</source>
+                <target>Име към имейла (за отговор)</target>
+            </trans-unit>
+            <trans-unit id="Tg9g5sJ">
+                <source>label.email_to</source>
+                <target>Имейл (получател)</target>
+            </trans-unit>
+            <trans-unit id="Tbwp4sB">
+                <source>label.email_to_name</source>
+                <target>Име към имейла (получател)</target>
+            </trans-unit>
+            <trans-unit id="1Tzf4Z_">
+                <source>label.login_admin_code</source>
+                <target>Код по имейл за администраторите на ново устройство</target>
+            </trans-unit>
+            <trans-unit id="qwXEFkc">
+                <source>label.login_apple_key_id</source>
+                <target>Key ID на Apple (вход)</target>
+            </trans-unit>
+            <trans-unit id="2kyI489">
+                <source>label.login_apple_private_key</source>
+                <target>Частен ключ на Apple, файл .p8 (вход)</target>
+            </trans-unit>
+            <trans-unit id="t4cOOxN">
+                <source>label.login_apple_services_id</source>
+                <target>Services ID на Apple (вход)</target>
+            </trans-unit>
+            <trans-unit id="wwutQzw">
+                <source>label.login_apple_team_id</source>
+                <target>Team ID на Apple (вход)</target>
+            </trans-unit>
+            <trans-unit id="bqzmt97">
+                <source>label.login_google_ios_client_id</source>
+                <target>Идентификатор на клиента в Google за приложението за iPhone</target>
+            </trans-unit>
+            <trans-unit id=".GtjiDJ">
+                <source>label.login_google_oauth_client_id</source>
+                <target>Идентификатор на OAuth клиента в Google (вход)</target>
+            </trans-unit>
+            <trans-unit id="RXa3x8Q">
+                <source>label.login_google_oauth_client_secret</source>
+                <target>Таен ключ на OAuth клиента в Google (вход)</target>
+            </trans-unit>
+            <trans-unit id="iHSQMR4">
+                <source>label.login_passkeys</source>
+                <target>Вход с пръстов отпечатък или лице</target>
+            </trans-unit>
+            <trans-unit id="I_2UGaK">
+                <source>label.made_by_wording</source>
+                <target>Формулировка на надписа „Изработено от“</target>
+            </trans-unit>
+            <trans-unit id="DOTTM9q">
+                <source>label.mcp_enabled</source>
+                <target>Отваряне на сайта за ИИ агенти (MCP)</target>
+            </trans-unit>
+            <trans-unit id="5LRQEmv">
+                <source>label.seo_humans_from</source>
+                <target>humans.txt – държава</target>
+            </trans-unit>
+            <trans-unit id="KH8v7YP">
+                <source>label.seo_humans_thanks</source>
+                <target>humans.txt – благодарности</target>
+            </trans-unit>
+            <trans-unit id="CR7fmG_">
+                <source>label.seo_indexnow</source>
+                <target>IndexNow – съобщаване на променените страници</target>
+            </trans-unit>
+            <trans-unit id="5OA6wWh">
+                <source>label.seo_llms_summary</source>
+                <target>llms.txt – резюме</target>
+            </trans-unit>
+            <trans-unit id="3PDunrW">
+                <source>label.seo_robots_ai_crawlers</source>
+                <target>robots.txt – списък с ИИ роботи</target>
+            </trans-unit>
+            <trans-unit id="SbuTNvm">
+                <source>label.seo_robots_ai_crawlers_source</source>
+                <target>robots.txt – източник на ИИ роботите</target>
+            </trans-unit>
+            <trans-unit id=".8YBsGQ">
+                <source>label.seo_robots_block_ai</source>
+                <target>robots.txt – блокиране на ИИ роботите</target>
+            </trans-unit>
+            <trans-unit id="NGmd2Fg">
+                <source>label.seo_robots_disallow</source>
+                <target>robots.txt – забранени пътища</target>
+            </trans-unit>
+            <trans-unit id="JlFGaKa">
+                <source>label.seo_robots_extra</source>
+                <target>robots.txt – допълнителни редове</target>
+            </trans-unit>
+            <trans-unit id="xzbvGNq">
+                <source>label.seo_robots_private</source>
+                <target>robots.txt – скриване на сайта от търсачките</target>
+            </trans-unit>
+            <trans-unit id="ORc.Ci_">
+                <source>label.site_activity_log_retention_days</source>
+                <target>Съхраняване на дневника на промените (дни)</target>
+            </trans-unit>
+            <trans-unit id="Yc66g7d">
+                <source>label.site_address</source>
+                <target>Пощенски адрес</target>
+            </trans-unit>
+            <trans-unit id="ApFBZ1D">
+                <source>label.site_age_warning</source>
+                <target>Предупреждение за възраст</target>
+            </trans-unit>
+            <trans-unit id="rP1GyPO">
+                <source>label.site_author</source>
+                <target>Автор на сайта</target>
+            </trans-unit>
+            <trans-unit id="Y1PJ4Y0">
+                <source>label.site_backup_database</source>
+                <target>База данни за резервни копия</target>
+            </trans-unit>
+            <trans-unit id="iWzvwqZ">
+                <source>label.site_backup_db_host</source>
+                <target>Хост на базата данни за резервни копия</target>
+            </trans-unit>
+            <trans-unit id="TyhqGFy">
+                <source>label.site_backup_db_password</source>
+                <target>Парола за базата данни за резервни копия</target>
+            </trans-unit>
+            <trans-unit id="gKIoJD1">
+                <source>label.site_backup_db_user</source>
+                <target>Потребител на базата данни за резервни копия</target>
+            </trans-unit>
+            <trans-unit id="TdumJya">
+                <source>label.site_backup_extra_databases</source>
+                <target>Допълнителни бази за резервни копия</target>
+            </trans-unit>
+            <trans-unit id="GvaXwxi">
+                <source>label.site_backup_mailto</source>
+                <target>Имейл за резервните копия</target>
+            </trans-unit>
+            <trans-unit id="FYYWZW9">
+                <source>label.site_backup_max_age_hours</source>
+                <target>Максимална възраст на резервното копие (часове)</target>
+            </trans-unit>
+            <trans-unit id="sHuVy7V">
+                <source>label.site_backup_offsite_max_age_hours</source>
+                <target>Максимална възраст на копието извън сървъра (часове)</target>
+            </trans-unit>
+            <trans-unit id="E_T27LV">
+                <source>label.site_backup_offsite_target</source>
+                <target>Местоназначение извън сървъра (rclone)</target>
+            </trans-unit>
+            <trans-unit id="k4fofqT">
+                <source>label.site_backup_retention_days</source>
+                <target>Съхраняване на резервните копия (дни)</target>
+            </trans-unit>
+            <trans-unit id="iL31smG">
+                <source>label.site_consumer_mediator</source>
+                <target>Медиатор по потребителски спорове</target>
+            </trans-unit>
+            <trans-unit id="P.LxD.a">
+                <source>label.site_contact_email</source>
+                <target>Имейл за контакт</target>
+            </trans-unit>
+            <trans-unit id="lhSx53d">
+                <source>label.site_contact_phone</source>
+                <target>Телефон за контакт</target>
+            </trans-unit>
+            <trans-unit id="ajJox7S">
+                <source>label.site_director</source>
+                <target>Отговорник за публикациите</target>
+            </trans-unit>
+            <trans-unit id="_7GCpj.">
+                <source>label.site_director_location</source>
+                <target>Местоживеене на отговорника</target>
+            </trans-unit>
+            <trans-unit id="neSsMO1">
+                <source>label.site_dpo</source>
+                <target>Администратор на лични данни</target>
+            </trans-unit>
+            <trans-unit id="svwpoO7">
+                <source>label.site_first_online_date</source>
+                <target>Дата на пускане на сайта онлайн</target>
+            </trans-unit>
+            <trans-unit id="zUClJPo">
+                <source>label.site_has_accounts</source>
+                <target>Сайтът поддържа потребителски акаунти</target>
+            </trans-unit>
+            <trans-unit id="utObxle">
+                <source>label.site_health_check_retention_days</source>
+                <target>Съхраняване на проверките на състоянието (дни)</target>
+            </trans-unit>
+            <trans-unit id="TB6bEAb">
+                <source>label.site_hosted_by_logo</source>
+                <target>Лого на доставчика на хостинг</target>
+            </trans-unit>
+            <trans-unit id="ho.OAS1">
+                <source>label.site_hosted_by_name</source>
+                <target>Име на доставчика на хостинг</target>
+            </trans-unit>
+            <trans-unit id="3RIS25s">
+                <source>label.site_hosted_by_url</source>
+                <target>URL адрес на доставчика на хостинг</target>
+            </trans-unit>
+            <trans-unit id="aCpqS8A">
+                <source>label.site_hosting_provider</source>
+                <target>Доставчик на хостинг за сайта</target>
+            </trans-unit>
+            <trans-unit id="dw.E02A">
+                <source>label.site_made_by_logo</source>
+                <target>Лого на изработилия сайта</target>
+            </trans-unit>
+            <trans-unit id="DS3LnlZ">
+                <source>label.site_made_by_name</source>
+                <target>Име на изработилия сайта</target>
+            </trans-unit>
+            <trans-unit id="E1ZJDYD">
+                <source>label.site_made_by_url</source>
+                <target>URL адрес на изработилия сайта</target>
+            </trans-unit>
+            <trans-unit id="LXzR.TR">
+                <source>label.site_maintenance</source>
+                <target>Поддръжка на сайта</target>
+            </trans-unit>
+            <trans-unit id="xqSakcb">
+                <source>label.site_maintenance_hash</source>
+                <target>Хеш за поддръжка на сайта</target>
+            </trans-unit>
+            <trans-unit id="uU8a068">
+                <source>label.site_messenger_cleanup_mailto</source>
+                <target>Имейл за предупреждения от Messenger</target>
+            </trans-unit>
+            <trans-unit id="mLhc7yZ">
+                <source>label.site_messenger_cleanup_retention_days</source>
+                <target>Съхраняване на неуспешните съобщения в Messenger (дни)</target>
+            </trans-unit>
+            <trans-unit id="rK0YMvt">
+                <source>label.site_name</source>
+                <target>Име на сайта</target>
+            </trans-unit>
+            <trans-unit id="14esafT">
+                <source>label.site_not_found_retention_days</source>
+                <target>Съхраняване на неработещите линкове (дни)</target>
+            </trans-unit>
+            <trans-unit id="hbt28u1">
+                <source>label.site_owner</source>
+                <target>Собственик на сайта</target>
+            </trans-unit>
+            <trans-unit id="5YTsC_J">
+                <source>label.site_producer</source>
+                <target>Създател на сайта</target>
+            </trans-unit>
+            <trans-unit id="9nIcPE9">
+                <source>label.site_rate_limit</source>
+                <target>Ограничаване на броя заявки</target>
+            </trans-unit>
+            <trans-unit id="i2aKogB">
+                <source>label.site_registration_approval</source>
+                <target>Регистрации за одобрение</target>
+            </trans-unit>
+            <trans-unit id="z_rPP2B">
+                <source>label.site_role_admin</source>
+                <target>Роля „Администратор“ на сайта</target>
+            </trans-unit>
+            <trans-unit id="DPiBcie">
+                <source>label.site_role_contributor</source>
+                <target>Роля „Сътрудник“ на сайта</target>
+            </trans-unit>
+            <trans-unit id="OH9i9I8">
+                <source>label.site_role_editor</source>
+                <target>Роля „Редактор“ на сайта</target>
+            </trans-unit>
+            <trans-unit id="1zai0Cx">
+                <source>label.site_security_email</source>
+                <target>Имейл за съобщаване на пробив в сигурността</target>
+            </trans-unit>
+            <trans-unit id="WEtCUat">
+                <source>label.site_status_key</source>
+                <target>Ключ за отчета за състоянието</target>
+            </trans-unit>
+            <trans-unit id="kQSmmhp">
+                <source>label.site_timezone</source>
+                <target>Часова зона</target>
+            </trans-unit>
+            <trans-unit id="rDTDQ70">
+                <source>label.site_url</source>
+                <target>URL адрес на сайта</target>
+            </trans-unit>
+            <trans-unit id="kIEhVZz">
+                <source>label.url_privacy_policy</source>
+                <target>URL адрес на политиката за поверителност</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL адрес на условията за ползване</target>
+            </trans-unit>
+            <trans-unit id="zbfbI32">
+                <source>label.user_creation_notification</source>
+                <target>Известие за създаване на акаунт</target>
+            </trans-unit>
+            <trans-unit id="6Aofriz">
+                <source>label.user_inactivity_days</source>
+                <target>Дни без активност преди анонимизиране</target>
+            </trans-unit>
+            <trans-unit id="9Ctkivz">
+                <source>label.user_inactivity_first_notice_days</source>
+                <target>Първо напомняне преди анонимизиране (дни)</target>
+            </trans-unit>
+            <trans-unit id="Xk9c4BJ">
+                <source>label.user_inactivity_notice_days</source>
+                <target>Последно напомняне преди анонимизиране (дни)</target>
+            </trans-unit>
+            <trans-unit id="CPUCRXd">
+                <source>label.user_roles_available</source>
+                <target>Налични потребителски роли</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

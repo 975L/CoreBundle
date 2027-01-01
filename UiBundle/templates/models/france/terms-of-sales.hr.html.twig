@@ -1,0 +1,229 @@
+{% set updateDate = '2026-12-31' %}
+
+<div class="legal">
+	<p class="text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="purpose">
+		<h2>Predmet</h2>
+		<div>
+			Svrha je ovih Općih uvjeta prodaje utvrditi ugovorne uvjete koji se primjenjuju na svaku kupnju koju korisnik obavi na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>.
+			Primjenjuju se od objavljivanja.
+		</div>
+	</section>
+
+	<section data-legal-id="acceptance">
+		<h2>Prihvaćanje</h2>
+		<div>
+			Svaka kupnja na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>
+			podrazumijeva potpuno i bezuvjetno prihvaćanje važećih Općih uvjeta prodaje.
+		</div>
+	</section>
+
+	<section data-legal-id="modification">
+		<h2>Izmjene</h2>
+		<div>
+			Zadržavamo mogućnost da ove Opće uvjete prodaje u svakom trenutku izmijenimo, u cijelosti ili djelomično. Pozivamo vas da ih redovito čitate kako biste se upoznali s unesenim izmjenama. Primjenjuju se od trenutka objavljivanja.
+		</div>
+	</section>
+
+	<section data-legal-id="prices">
+		<h2>Cijene</h2>
+		<div>
+			Primjenjuju se cijene koje na dan kupnje vrijede na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>. Mogu se promijeniti u svakom trenutku. Sve su naše cijene navedene s PDV-om i svim ostalim porezima.
+		</div>
+	</section>
+
+	<section data-legal-id="payment">
+		<h2>Plaćanje</h2>
+		<div>
+			Kupnja se plaća načinima plaćanja ponuđenima na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{# The credits a site sells, when PurchaseCreditsBundle is installed: nothing otherwise #}
+	{% include '@c975LPurchaseCredits/legal/terms-of-sales.hr.html.twig' ignore missing %}
+
+	{# The purchases made inside a mobile app, when PaymentBundle sells there: nothing otherwise #}
+	{% include '@c975LPayment/legal/terms-of-sales.hr.html.twig' ignore missing %}
+
+	<section data-legal-id="delivery">
+		<h2>Dostava</h2>
+		<div>
+			Fizički artikli šalju se na odredišta ponuđena pri naručivanju. Digitalni artikli stavljaju se na raspolaganje čim je plaćanje potvrđeno, za preuzimanje ili na korisničkom računu korisnika, a usluge se pružaju na način naveden u njihovu opisu.
+			<br>
+			Troškovi dostave, iznos kupnje od kojeg je dostava eventualno besplatna i rok slanja navedeni su u trgovini i ponovno se prikazuju prije konačne potvrde narudžbe. Za digitalne artikle i usluge nema troškova dostave.
+			<br>
+			U skladu s člankom L 216-1 francuskog Zakonika o potrošnji (Code de la consommation), ako nije naveden drugi datum, narudžba se isporučuje bez nepotrebnog odgađanja, a najkasnije trideset (30) dana nakon sklapanja ugovora. Nakon isteka tog roka korisnik može raskinuti ugovor ako nas je prethodno pozvao da isporuku izvršimo u razumnom dodatnom roku, a to nije urodilo plodom; u tom mu se slučaju vraćaju svi uplaćeni iznosi najkasnije četrnaest (14) dana nakon raskida.
+			<br>
+			Rizik gubitka ili oštećenja robe prelazi na korisnika u trenutku kada on, ili treća osoba koju je odredio, dođe u fizički posjed robe.
+		</div>
+	</section>
+
+	<section data-legal-id="refund">
+		<h2>Povrat novca</h2>
+		<div>
+			Za neiskorištene usluge povrat novca može se dobiti u okviru zakonskog roka za odustajanje.<br>
+		</div>
+	</section>
+
+	<section data-legal-id="withdrawal">
+		<h2>Odustajanje od ugovora</h2>
+		<div>
+			U skladu s člankom L 221-18 Zakonika o potrošnji korisnik ima rok od četrnaest (14) punih dana da odustane od ugovora, bez obveze navođenja razloga za svoju odluku. Taj rok počinje teći sljedećeg dana od dana primitka robe u slučaju prodaje robe, a sljedećeg dana od dana sklapanja ugovora u slučaju pružanja usluga. Ako istječe u subotu, nedjelju ili na blagdan, produljuje se do prvog sljedećeg radnog dana.
+			<br>
+			Potvrđivanjem narudžbe usluge čije trenutačno izvršenje zatraži, korisnik potrošač prihvaća da s njezinim pružanjem počnemo prije isteka roka i dužan je platiti iznos koji odgovara onome što mu je pruženo do odustajanja.
+			<br>
+			U skladu s člankom L 221-28 Zakonika o potrošnji pravo odustajanja od ugovora ne može se ostvariti za digitalni sadržaj koji se ne isporučuje na materijalnom nosaču podataka ako je izvršenje započelo uz prethodni izričiti pristanak korisnika i njegovo izričito odricanje od prava odustajanja od ugovora, što je slučaj s digitalnim artiklima koji se stavljaju na raspolaganje čim je plaćanje potvrđeno, za preuzimanje ili na korisničkom računu korisnika. Ne može se ostvariti ni za robu izrađenu prema specifikacijama korisnika ili očito prilagođenu korisniku, kao ni za usluge koje su u potpunosti izvršene prije isteka roka uz njegov prethodni izričiti pristanak.
+			<br>
+			Postupak odustajanja je sljedeći:
+		</div>
+		<ol>
+			<li>Obavijestite nas o odluci o odustajanju nedvosmislenom izjavom, tako da nam se obratite ili upotrijebite obrazac u nastavku</li>
+			<li>Naše službe provjeravaju valjanost zahtjeva</li>
+			<li>Vraćanje robe, ako je primjenjivo</li>
+			<li>Prihvaćanje zahtjeva i povrat utvrđenog iznosa na upotrijebljeno sredstvo plaćanja
+				<strong>ILI</strong>
+				odbijanje zahtjeva uz obrazloženje</li>
+		</ol>
+		<h3 data-legal-id="withdrawal.form">Uzorak obrasca za odustajanje</h3>
+		<div class="legal-boxed">
+			(Ovaj obrazac ispunite i vratite samo ako želite odustati od ugovora.)
+			<br>
+			Prima:
+			<strong>{{ legal_var('site-name') }}</strong>
+			{% if config('site-address') %}
+				<br>
+				{{ legal_var('site-address') }}
+			{% endif %}
+			<br>
+			{{ legal_var('site-contact-email') }}:
+			<br>
+			Ja/mi (*) ovim izjavljujem/izjavljujemo (*) da odustajem/odustajemo (*) od svojeg ugovora za prodaju sljedeće robe (*)/za pružanje sljedeće usluge (*):
+			<br>
+			Naručene dana (*)/primljene dana (*):
+			<br>
+			Ime i prezime potrošača:
+			<br>
+			Adresa potrošača:
+			<br>
+			Potpis potrošača (samo ako se ovaj obrazac ispunjava na papiru):
+			<br>
+			Datum:
+			<br>
+			(*) Prekrižiti nepotrebno.
+		</div>
+	</section>
+
+	<section data-legal-id="returns">
+		<h2>Vraćanje robe</h2>
+		<div>
+			U slučaju odustajanja roba nam se mora vratiti bez nepotrebnog odgađanja, a najkasnije četrnaest (14) dana nakon obavijesti o odluci o odustajanju. Ako u trgovini nije navedeno drukčije, troškove vraćanja snosi korisnik.
+			<br>
+			Roba se vraća potpuna i u stanju koje omogućuje njezinu ponovnu prodaju. Korisnik je odgovoran samo za umanjenu vrijednost robe koja je posljedica rukovanja robom, osim onoga koje je potrebno da bi se utvrdile njezina priroda, značajke i ispravnost.
+			<br>
+			Povrat novca, uključujući početne troškove standardne dostave, izvršava se najkasnije četrnaest (14) dana nakon što je roba ponovno kod nas ili nakon dokaza o njezinu slanju, istim sredstvom plaćanja koje je upotrijebljeno za narudžbu. Dodatni troškovi načina dostave skupljeg od standardne ponude ne vraćaju se.
+			<br>
+			Ako je primljena roba oštećena, nepotpuna ili ne odgovara narudžbi, to nam treba prijaviti tako da nam se korisnik obrati: u tom slučaju mi preuzimamo njezin povrat i zamjenu, a da se pritom nije potrebno pozivati na pravo odustajanja od ugovora.
+		</div>
+	</section>
+
+	<section data-legal-id="warranties">
+		<h2>Zakonska jamstva</h2>
+		<div>
+			Neovisno o svakom komercijalnom jamstvu, korisnik koji je potrošač ima pravo na zakonska jamstva navedena u nastavku, prema tekstu utvrđenom u prilozima člancima D 211-2 (roba), D 211-3 i D 211-4 (digitalni sadržaji i usluge) Zakonika o potrošnji.
+		</div>
+		<h3 data-legal-id="warranties.goods">Roba</h3>
+		<div class="legal-boxed">
+			<p>Potrošač ima rok od dvije godine od isporuke robe da ostvari zakonsko jamstvo usklađenosti ako se pojavi neusklađenost. Tijekom tog roka potrošač je dužan dokazati samo postojanje neusklađenosti, a ne i datum njezina nastanka.</p>
+			<p>Ako ugovor o prodaji robe predviđa kontinuiranu isporuku digitalnog sadržaja ili digitalne usluge tijekom razdoblja duljeg od dvije godine, zakonsko jamstvo primjenjuje se na taj digitalni sadržaj ili digitalnu uslugu tijekom cijelog predviđenog razdoblja isporuke. Tijekom tog roka potrošač je dužan dokazati samo postojanje neusklađenosti digitalnog sadržaja ili digitalne usluge, a ne i datum njezina nastanka.</p>
+			<p>Zakonsko jamstvo usklađenosti obvezuje trgovca da, prema potrebi, isporuči sva ažuriranja potrebna za održavanje usklađenosti robe.</p>
+			<p>Zakonsko jamstvo usklađenosti potrošaču daje pravo na popravak ili zamjenu robe u roku od trideset dana od njegova zahtjeva, bez troškova i bez znatnih neugodnosti za njega.</p>
+			<p>Ako je roba popravljena u okviru zakonskog jamstva usklađenosti, potrošač ima pravo na produljenje prvotnog jamstva za šest mjeseci.</p>
+			<p>Ako potrošač zatraži popravak robe, ali prodavatelj nametne zamjenu, zakonsko jamstvo usklađenosti obnavlja se na razdoblje od dvije godine od datuma zamjene robe.</p>
+			<p>Potrošač može dobiti sniženje kupovne cijene i zadržati robu ili raskinuti ugovor i dobiti povrat cijelog iznosa uz vraćanje robe ako:</p>
+			<ol>
+				<li>trgovac odbije popraviti ili zamijeniti robu;</li>
+				<li>popravak ili zamjena robe izvrši se nakon roka od trideset dana;</li>
+				<li>popravak ili zamjena robe potrošaču prouzroči znatne neugodnosti, osobito ako potrošač konačno snosi troškove preuzimanja ili odvoza neusklađene robe ili ako snosi troškove ugradnje popravljene ili zamjenske robe;</li>
+				<li>neusklađenost robe i dalje postoji unatoč neuspjelom pokušaju prodavatelja da robu uskladi.</li>
+			</ol>
+			<p>Potrošač također ima pravo na sniženje cijene robe ili na raskid ugovora ako je neusklađenost toliko ozbiljna da opravdava trenutačno sniženje cijene ili raskid ugovora. U tom slučaju potrošač nije dužan prethodno zatražiti popravak ili zamjenu robe.</p>
+			<p>Potrošač nema pravo na raskid kupoprodaje ako je neusklađenost neznatna.</p>
+			<p>Svako razdoblje u kojem se roba ne može upotrebljavati radi popravka ili zamjene prekida tijek preostalog jamstva do isporuke popravljene robe.</p>
+			<p>Navedena prava proizlaze iz primjene članaka od L. 217-1 do L. 217-32 Zakonika o potrošnji.</p>
+			<p>Prodavatelju koji u zloj vjeri ometa ostvarivanje zakonskog jamstva usklađenosti može se izreći građanska novčana kazna u iznosu od najviše 300.000 eura, koji se može povećati do 10 % prosječnog godišnjeg prometa (članak L. 241-5 Zakonika o potrošnji).</p>
+			<p>Potrošač ima i pravo na zakonsko jamstvo za skrivene nedostatke na temelju članaka od 1641. do 1649. francuskog Građanskog zakonika (Code civil), u trajanju od dvije godine od otkrivanja nedostatka. To jamstvo daje pravo na sniženje cijene ako se roba zadrži ili na povrat cijelog iznosa uz vraćanje robe.</p>
+		</div>
+		<h3 data-legal-id="warranties.digital">Digitalni sadržaji i usluge</h3>
+		<div class="legal-boxed">
+			<p>Potrošač ima rok od dvije godine od isporuke digitalnog sadržaja ili digitalne usluge da ostvari zakonsko jamstvo usklađenosti ako se pojavi neusklađenost. Tijekom razdoblja od jedne godine od datuma isporuke potrošač je dužan dokazati samo postojanje neusklađenosti, a ne i datum njezina nastanka.</p>
+			<p>Ako ugovor predviđa kontinuiranu isporuku digitalnog sadržaja ili digitalne usluge, zakonsko jamstvo primjenjuje se na taj digitalni sadržaj ili digitalnu uslugu tijekom cijelog predviđenog razdoblja isporuke. Tijekom tog roka potrošač je dužan dokazati samo postojanje neusklađenosti, a ne i datum njezina nastanka.</p>
+			<p>Zakonsko jamstvo usklađenosti obuhvaća obvezu isporuke svih ažuriranja potrebnih za održavanje usklađenosti digitalnog sadržaja ili digitalne usluge.</p>
+			<p>Zakonsko jamstvo usklađenosti potrošaču daje pravo na usklađivanje digitalnog sadržaja ili digitalne usluge bez nepotrebnog odgađanja nakon njegova zahtjeva, bez troškova i bez znatnih neugodnosti za njega.</p>
+			<p>Potrošač može dobiti sniženje cijene i zadržati digitalni sadržaj ili digitalnu uslugu ili može raskinuti ugovor i dobiti povrat cijelog iznosa uz odricanje od digitalnog sadržaja ili digitalne usluge ako:</p>
+			<ol>
+				<li>trgovac odbije uskladiti digitalni sadržaj ili digitalnu uslugu;</li>
+				<li>usklađivanje digitalnog sadržaja ili digitalne usluge neopravdano kasni;</li>
+				<li>usklađivanje digitalnog sadržaja ili digitalne usluge ne može se izvršiti bez troškova za potrošača;</li>
+				<li>usklađivanje digitalnog sadržaja ili digitalne usluge potrošaču prouzroči znatne neugodnosti;</li>
+				<li>neusklađenost digitalnog sadržaja ili digitalne usluge i dalje postoji unatoč neuspjelom pokušaju trgovca da ih uskladi.</li>
+			</ol>
+			<p>Potrošač također ima pravo na sniženje cijene ili na raskid ugovora ako je neusklađenost toliko ozbiljna da opravdava trenutačno sniženje cijene ili raskid ugovora. U tom slučaju potrošač nije dužan prethodno zatražiti usklađivanje digitalnog sadržaja ili digitalne usluge.</p>
+			<p>Ako je neusklađenost neznatna, potrošač ima pravo na raskid ugovora samo ako ugovor ne predviđa plaćanje cijene.</p>
+			<p>Svako razdoblje nedostupnosti digitalnog sadržaja ili digitalne usluge radi njihova ponovnog usklađivanja prekida tijek preostalog jamstva do isporuke ponovno usklađenog digitalnog sadržaja ili digitalne usluge.</p>
+			<p>Navedena prava proizlaze iz primjene članaka od L. 224-25-1 do L. 224-25-31 Zakonika o potrošnji.</p>
+			<p>Trgovcu koji u zloj vjeri ometa ostvarivanje zakonskog jamstva usklađenosti može se izreći građanska novčana kazna u iznosu od najviše 300.000 eura, koji se može povećati do 10 % prosječnog godišnjeg prometa (članak L. 242-18-1 Zakonika o potrošnji).</p>
+			<p>Potrošač uz to ima pravo na zakonsko jamstvo za skrivene nedostatke na temelju članaka od 1641. do 1649. francuskog Građanskog zakonika (Code civil), u trajanju od dvije godine od otkrivanja nedostatka. To jamstvo daje pravo na sniženje cijene ako se digitalni sadržaj ili digitalna usluga zadrži ili na povrat cijelog iznosa uz odricanje od digitalnog sadržaja ili digitalne usluge.</p>
+		</div>
+	</section>
+
+	<section data-legal-id="liability">
+		<h2>Odgovornost</h2>
+		<div>
+			Ne možemo se smatrati odgovornima za neizvršenje ili neuredno izvršenje narudžbe do kojeg je došlo zbog korisnika ili zbog više sile koja nije trajne naravi; u suprotnom se može pokrenuti postupak povrata novca.
+		</div>
+	</section>
+
+	<section data-legal-id="disputes">
+		<h2>Sporovi</h2>
+		<div>
+			U slučaju spora postupak je sljedeći:
+		</div>
+		<ol>
+			<li>Obratite nam se radi sporazumnog rješavanja</li>
+			{# The mediator the site named, the ministry's list of them until it names one #}
+			{% if config('site-consumer-mediator') %}
+				<li>Ako ne dobijete zadovoljavajući odgovor, besplatno se obratite medijatoru za potrošačke sporove:<br>{{ legal_var('site-consumer-mediator') }}</li>
+			{% else %}
+				<li>Ako to ne uspije, obratite se
+					<a href="https://www.economie.gouv.fr/mediation-conso" rel="nofollow">medijatoru</a>
+				</li>
+			{% endif %}
+			<li>U krajnjem slučaju pokrenite postupak pred nadležnim sudom</li>
+		</ol>
+	</section>
+
+	<section data-legal-id="applicable-law">
+		<h2>Mjerodavno pravo i nadležnost</h2>
+		<div>
+			Na ove Opće uvjete prodaje primjenjuje se francusko pravo. Za sve sporove o tumačenju i izvršavanju ovih uvjeta isključivo su nadležni francuski sudovi, a posebno oni koji se nalaze u francuskom departmanu u kojem je sjedište poduzeća koje je izdavač web-mjesta
+			<strong>{{ legal_var('site-name') }}</strong>, ne dovodeći u pitanje mogućnost potrošača da pokrene postupak pred sudom svojeg domicila (članak R.631-3 Zakonika o potrošnji).
+		</div>
+	</section>
+
+	<section data-legal-id="miscellaneous">
+		<h2>Razno</h2>
+		<div>
+			Ako bi se neki dio Općih uvjeta prodaje iz bilo kojeg razloga pokazao nezakonitim, nevaljanim ili neprimjenjivim, smatrat će se da te odredbe nisu napisane, a to neće dovesti u pitanje valjanost ostalih odredaba, koje će se i dalje primjenjivati, osim ako je riječ o bitnoj i odlučujućoj odredbi koja je potaknula na kupnju na web-mjestu
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Svaka nam se pritužba mora uputiti putem načina kontakta navedenih na web-mjestu.<br>
+			Na Opće uvjete prodaje primjenjuje se francusko pravo.
+		</div>
+	</section>
+</div>

@@ -1,0 +1,84 @@
+{% set updateDate = '2026-12-25' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="principle">
+		<h2>Ko mēs varam apsolīt</h2>
+		<div>
+			Neviena tīmekļa vietne nav nekļūdīga, un arī <strong>{{ legal_var('site-name') }}</strong> par tādu neuzdodas. Šajā lapā ir aprakstīti pasākumi, kas ieviesti, lai aizsargātu jūsu datus un mazinātu incidenta sekas.
+		</div>
+	</section>
+
+	{% if security_measure('https') %}
+	<section data-legal-id="connection">
+		<h2>Savienojums ar vietni</h2>
+		<div>
+			Datu apmaiņa starp jūsu pārlūkprogrammu un vietni ir šifrēta (https): tas, ko vietnē ievadāt, tīklā netiek pārsūtīts atklātā tekstā.
+		</div>
+		{% if security_measure('csp') %}
+
+		<h3 data-legal-id="connection.content-policy">Atļautais saturs</h3>
+		<div>
+			Vietne norāda pārlūkprogrammai, no kādiem avotiem tā drīkst ielādēt saturu (Content Security Policy). Tas ierobežo sekas, ko varētu radīt vietnē iekļuvis ļaunprātīgs kods.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if config('site-has-accounts') %}
+	<section data-legal-id="passwords">
+		<h2>Paroles</h2>
+		<div>
+			Jūsu parole nekad netiek saglabāta atklātā tekstā: tiek glabāta tikai tās jaucējvērtība, un mēs paroli nevaram izlasīt. Jaunā parolē jābūt gan mazajiem, gan lielajiem burtiem, gan cipariem, gan zīmēm, un tā tiek noraidīta, ja ir atrodama kādā zināmā datu noplūdē.
+		</div>
+		<div>
+			Izvēlieties tādu paroli, ko neizmantojat nekur citur. Mēs to jums nekad neprasīsim ne e-pastā, ne pa tālruni.
+		</div>
+	</section>
+	{% endif %}
+
+	{% if security_measure('backup') %}
+	<section data-legal-id="backups">
+		<h2>Dublējumi</h2>
+		<div>
+			Vietnei regulāri tiek veidoti dublējumi, lai pēc incidenta to varētu atjaunot. Šie dublējumi nav publiski pieejami.
+		</div>
+		{% if security_measure('offsite-backup') %}
+
+		<h3 data-legal-id="backups.offsite">Atsevišķa kopija</h3>
+		<div>
+			Viena dublējumu kopija tiek glabāta ārpus servera, kurā tiek mitināta vietne.
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<section data-legal-id="updates">
+		<h2>Atjauninājumi</h2>
+		<div>
+			Pirms katras jaunas versijas publicēšanas vietnes programmatūras komponenti tiek salīdzināti ar publisko zināmo ievainojamību sarakstu. Konstatēta ievainojamība tiek novērsta pirms publicēšanas.
+		</div>
+	</section>
+
+	{% if security_measure('observatory') %}
+	<section data-legal-id="independent-scan">
+		<h2>Neatkarīga pārbaude</h2>
+		<div>
+			Vietnes drošības konfigurāciju vērtē Mozilla Observatory, bezmaksas un neatkarīgs pakalpojums. Pēdējā pārbaudē ({{ legal_var('observatory-date') }}) vietne saņēma vērtējumu <strong>{{ legal_var('observatory-grade') }}</strong> skalā no F līdz A+.
+		</div>
+		<div>
+			Pārskats ir publisks: {{ legal_var('observatory-report') }}. Šis vērtējums attiecas uz iestatījumiem, kas redzami no ārpuses, nevis uz visu vietnes drošību kopumā.
+		</div>
+	</section>
+	{% endif %}
+
+	<section data-legal-id="report">
+		<h2>Ziņot par ievainojamību</h2>
+		<div>
+			Ja domājat, ka esat atraduši drošības ievainojamību, rakstiet mums uz adresi <strong>{{ legal_var('site-security-email') }}</strong>, aprakstiet konstatēto un norādiet attiecīgās lapas adresi. Lūdzam neizpaust to publiski, kamēr neesam to novērsuši, un neskatīt citu personu datus.
+		</div>
+	</section>
+</div>

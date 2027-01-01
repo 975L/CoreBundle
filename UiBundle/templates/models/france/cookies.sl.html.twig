@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		To spletno mesto uporablja različne piškotke in podobne tehnologije, razdeljene v več kategorij, ki se glede na Splošno uredbo o varstvu podatkov (GDPR) obravnavajo različno:
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Sejni piškotek</h2>
+		<div class="text text-justify">
+			Samodejno se namesti tehnični piškotek, ki je nujno potreben za delovanje spletnega mesta (brskanje, ohranjanje prijave). V skladu s predpisi vaša privolitev za ta piškotek ni potrebna.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.sl.html.twig', '@c975LUi/models/france/providers/analytics.sl.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Vdelane vsebine tretjih oseb</h2>
+		<div class="text text-justify">
+			Nekatere strani lahko vključujejo vsebino, ki gostuje na spletnem mestu tretje osebe (na primer videoposnetek na YouTubu). Ta vsebina namesti svoje piškotke, zato je zanjo potrebna vaša izrecna privolitev, ki jo lahko date v pasici na dnu strani. Dokler je ne date, se ta vsebina ne naloži.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Svojo izbiro glede vsebin tretjih oseb lahko kadar koli spremenite ali pa v nastavitvah brskalnika onemogočite vse piškotke. Če želite več informacij, ste v dvomih ali potrebujete pojasnilo, nam kar pišite.
+	</div>
+	<div data-legal-id="learn-more">
+		Več o tem, kaj določa zakonodaja v Franciji: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

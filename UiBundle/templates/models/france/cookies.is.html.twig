@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Þessi vefur notar ýmsar vafrakökur og sambærilega tækni í nokkrum flokkum, og gilda mismunandi reglur um hvern þeirra samkvæmt almennu persónuverndarreglugerðinni (GDPR):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Setukaka</h2>
+		<div class="text text-justify">
+			Tæknileg vafrakaka, sem er bráðnauðsynleg til að vefurinn virki (flakk um vefinn, virk innskráning), er vistuð sjálfkrafa. Í samræmi við gildandi reglur þarf ekki samþykki þitt fyrir þessari vafraköku.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.is.html.twig', '@c975LUi/models/france/providers/analytics.is.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Innfellt efni frá þriðju aðilum</h2>
+		<div class="text text-justify">
+			Á sumum síðum kann að vera innfellt efni sem er hýst á vef þriðja aðila (til dæmis YouTube-myndskeið). Slíkt efni vistar eigin vafrakökur og krefst ótvíræðs samþykkis þíns, sem aflað er með borðanum neðst á síðunni. Efnið er ekki sótt fyrr en þú hefur samþykkt það.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Þú getur hvenær sem er breytt vali þínu um efni frá þriðju aðilum eða gert allar vafrakökur óvirkar í stillingum vafrans. Ef þú vilt vita meira, ert í vafa eða þarft nánari skýringar skaltu endilega hafa samband við okkur.
+	</div>
+	<div data-legal-id="learn-more">
+		Nánar um hvað lögin segja í Frakklandi: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

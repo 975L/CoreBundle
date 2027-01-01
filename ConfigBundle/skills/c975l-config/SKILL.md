@@ -162,13 +162,17 @@ catalogues it names, so a value it cannot see would leave both beside the point.
 locale whether or not the list names it, and drops any code the Intl catalogue does not know — a typo
 would otherwise take down every back-office page through EasyAdmin's `Locale::new()`.
 
-The bundles ship `en`, `fr`, `es`, `it`, `de`, `pt`, `nl`, `sv`, `no` and `fi`. Norwegian is declared as `no`:
+The bundles ship `en`, `fr`, `es`, `it`, `de`, `pt`, `nl`, `sv`, `no`, `fi`, `da`, `pl`, `el`, `ro`, `cs`,
+`sk`, `hu`, `bg`, `hr`, `sl`, `et`, `lv`, `lt` and `is`. Norwegian is declared as `no`:
 a browser asking for `nb` or `nn` is given it. Only the narrations of the guided projects stay in `en`, `fr` and `es`.
 
 - **`all()`** — every language offered, the default one first.
 - **`isMultilingual()`** — whether more than one is offered. **A site declaring nothing offers its
   default language alone and behaves exactly as it always did**, which is every site until it says
   otherwise: guard anything language-related on this.
+- **`preferred($request)`** — the language the browser is answered in: one of the site's, English for any
+  other, the default one without English or for a visitor announcing none. Never call
+  `getPreferredLanguage()` yourself, it falls back on the default language and misses Norwegian.
 
 `Service\CatalogueLocalesInterface::shipping('<domain>')` answers which of those languages a text can be
 **seeded** in: the ones having a catalogue of their own for the domain, or their
@@ -222,7 +226,7 @@ a product is something else again:
   language's words under another language's address: duplicate content under a lying hreflang.
 - **`redirectToAskedLanguage()`** — move a visitor who asked for another language, and only one they
   actually asked for: the browser's announcement, the query the language menu lands in, or the choice
-  `LocaleListener` kept in session. Announcing none, they stay, a crawler having no business being
+  `LocaleListener` kept in session; a language the site does not speak counts as English. Announcing none, they stay, a crawler having no business being
   moved off the url it requested.
 - **`vary()`** — a bare url varies on what the browser announced; a localised one says its language in
   itself and varies on nothing.

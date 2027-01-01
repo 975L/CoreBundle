@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="z.ArrE6">
                 <source>description.app_connect_schemes</source>
-                <target>Schema di URL dell'applicazione mobile del sito (per esempio «papacalin»), a cui viene rinviato il codice di accesso di un membro. Se sono più di uno, separali con delle virgole. Lascia vuoto se il sito non ha un'applicazione: l'accesso da un'applicazione viene allora rifiutato.</target>
+                <target>Schema di URL dell'applicazione mobile del sito (per esempio «mysite»), a cui viene rinviato il codice di accesso di un membro. Se sono più di uno, separali con delle virgole. Lascia vuoto se il sito non ha un'applicazione: l'accesso da un'applicazione viene allora rifiutato.</target>
             </trans-unit>
             <trans-unit id="CUzi536">
                 <source>description.app_ios_bundle_id</source>

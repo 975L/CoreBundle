@@ -1,0 +1,31 @@
+<div class="legal">
+	<div data-legal-id="intro">
+		Ovo web-mjesto upotrebljava različite kolačiće i slične tehnologije, podijeljene u više kategorija, od kojih se svaka drukčije tretira u smislu Opće uredbe o zaštiti podataka (GDPR):
+	</div>
+
+	<section data-legal-id="session-cookie">
+		<h2>Kolačić sesije</h2>
+		<div class="text text-justify">
+			Automatski se postavlja tehnički kolačić koji je nužan za rad web-mjesta (kretanje po stranicama, održavanje prijave). U skladu s propisima za taj kolačić nije potrebna vaša privola.
+		</div>
+	</section>
+
+	{% set analyticsProvider = analytics_provider() %}
+	{% if analyticsProvider %}
+	{% include ['@c975LUi/models/france/providers/analytics-' ~ analyticsProvider.slug ~ '.hr.html.twig', '@c975LUi/models/france/providers/analytics.hr.html.twig'] %}
+	{% endif %}
+
+	<section data-legal-id="embedded-third-party-content">
+		<h2>Ugrađeni sadržaji trećih strana</h2>
+		<div class="text text-justify">
+			Neke stranice mogu sadržavati sadržaj smješten na web-mjestu treće strane (na primjer videozapis s YouTubea). Taj sadržaj postavlja vlastite kolačiće i za njega je potrebna vaša izričita privola, koja se traži putem trake prikazane na dnu stranice. Dok ne pristanete, taj se sadržaj ne učitava.
+		</div>
+	</section>
+
+	<div data-legal-id="browser-settings">
+		Svoj izbor u vezi sa sadržajima trećih strana možete promijeniti u svakom trenutku, a sve kolačiće možete onemogućiti u postavkama svojeg preglednika. Ako želite više informacija, ako ste u nedoumici ili trebate pojašnjenje, slobodno nam se obratite.
+	</div>
+	<div data-legal-id="learn-more">
+		Ako želite znati više, što o tome kaže zakon u Francuskoj: <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi</a>
+	</div>
+</div>

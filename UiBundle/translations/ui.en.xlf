@@ -296,7 +296,7 @@
             </trans-unit>
             <trans-unit id="QhLAp.W">
                 <source>description.guided_step_ui_content_export_import</source>
-                <target>On the other site, the "Content import" screen of the settings takes that zip: what already exists is updated, the rest is created. Fonts export the same way from their own screen, and the site's graphics travel with the dashboard's "Export sync (everything)".</target>
+                <target>On the other site, the "Import content" screen of the settings takes that zip: what already exists is updated, the rest is created. Fonts export the same way from their own screen, and the site's graphics travel with the dashboard's "Export sync (everything)".</target>
             </trans-unit>
             <trans-unit id="ENOwuSL">
                 <source>description.guided_step_ui_content_export_open</source>

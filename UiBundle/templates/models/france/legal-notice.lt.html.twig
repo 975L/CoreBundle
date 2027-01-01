@@ -1,0 +1,82 @@
+{% set updateDate = '2026-07-09' %}
+
+<div class="legal">
+	<p class="text text-center">
+		{{ 'label.latest_update'|trans({}, 'ui') }}: {{ max(updateDate, latestUpdate)|format_datetime('long', 'none', '') }}
+	</p>
+
+	<section data-legal-id="website-access">
+		<h2>Prieiga prie interneto svetainės</h2>
+		<div>
+			Primename interneto tinklo ypatumus ir ribotumą ir neprisiimame jokios atsakomybės už jūsų prisijungimo prie šio tinklo padarinius naudojantis svetaine
+			<strong>{{ legal_var('site-name') }}</strong>.<br>
+			Konkrečiai, negalime būti laikomi atsakingi už jokią turtinę ar neturtinę žalą, padarytą jūsų kompiuterinei įrangai ir joje saugomiems duomenims, nei už padarinius, kurių dėl to gali kilti jūsų asmeninei, profesinei ar komercinei veiklai.<br>
+			Taip pat negalime būti laikomi atsakingi, jei dėl bet kokio techninio gedimo ar bet kokios problemos, susijusios, be kita ko, su tinklo perkrova, jums nepavyktų prisijungti prie svetainės
+			<strong>{{ legal_var('site-name') }}</strong>.
+		</div>
+	</section>
+
+	{% if config('site-owner') %}
+		<section data-legal-id="owner">
+			<h2>Savininkas</h2>
+			<div>
+				{{ legal_var('site-owner') }}
+			</div>
+		</section>
+	{% endif %}
+
+	<section data-legal-id="publishing">
+		<h2>Leidyba</h2>
+		<div>
+			Už leidybą atsakingas asmuo –
+			<strong>{{ legal_var('site-director') }}</strong>
+			(gyvenamoji vieta:
+			<strong>{{ legal_var('site-director-location') }}</strong>).
+		</div>
+	</section>
+
+	<section data-legal-id="contact">
+		<h2>Kontaktai</h2>
+		<div>
+			Su mumis galite susisiekti vienu iš šių būdų:
+		</div>
+		<ul class="text text-justify">
+			<li>kontaktų forma</li>
+			<li>{{ legal_var('site-contact-email') }}</li>
+			<li>telefonu:
+				{{ legal_var('site-contact-phone') }}</li>
+		</ul>
+	</section>
+
+	<section data-legal-id="production">
+		<h2>Svetainės kūrimas</h2>
+		<div>
+			Šią svetainę sukūrė
+			{{ legal_var('site-producer') }}.
+		</div>
+	</section>
+
+	<section data-legal-id="website-hosting">
+		<h2>Svetainės priegloba</h2>
+		<div>
+			Šios interneto svetainės prieglobos paslaugų teikėjas:
+			<br>
+			{{ legal_var('site-hosting-provider') }}
+		</div>
+	</section>
+
+	<section data-legal-id="annexes">
+		<h2>Priedai</h2>
+		{# The public list whoever renders it: this block is cached, and a member seeing it first would list pages kept for members to every anonymous visitor #}
+		{% set legalPages = site_legal_pages(['france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/data-security'])|filter(legalPage => not legalPage.membersOnly) %}
+		{% if legalPages %}
+			<ul class="text text-justify">
+				{% for legalPage in legalPages %}
+					<li>
+						<a href="{{ path('page_display', {page: legalPage.slug}) }}">{{ page_title(legalPage) }}</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</section>
+</div>
