@@ -155,10 +155,61 @@ class HealthCheckTableBehaviourTest extends JsCase
         $this->assertSame([true, false, true, false], $grouped['first'], 'The mark separating one page from the next does not follow the rows actually on screen.');
     }
 
-    private function table(string $probe): mixed
+    // The warnings and errors beyond the first batch come on their own, put back among the rows of their page, the rest staying unread and counted
+    public function testTheRowsLeftToActUponAreLoadedWithoutBeingAskedFor(): void
     {
+        $loaded = $this->table('return { visible: visible(), asked: window.__asked, count: root.querySelector("[data-health-check-table-target=hiddenCount]").textContent };', true);
+
+        $this->assertSame(['warning-open', 'late-error', 'error-open'], $loaded['visible'], 'The rows beyond the first batch are missing, or not in the order of their pages.');
+        $this->assertSame(['/rows?offset=4'], $loaded['asked'], 'The conforming rows are fetched although the view leaves them out.');
+        $this->assertSame('3 masquees', $loaded['count'], 'The rows not loaded are not counted among those left out.');
+    }
+
+    // Another status asks for everything, a row recorded again meanwhile being shown once
+    public function testShowingEveryStatusLoadsTheRemainingRows(): void
+    {
+        $all = $this->table(
+            'const status = root.querySelector("[data-health-check-table-target=status]");
+             status.value = "";
+             status.dispatchEvent(new Event("change"));
+             await tick();
+
+             return { visible: visible(), asked: window.__asked, count: root.querySelector("[data-health-check-table-target=hiddenCount]").hidden };',
+            true
+        );
+
+        $this->assertSame(['warning-open', 'ok-row', 'late-error', 'late-ok', 'error-open', 'done-row'], $all['visible']);
+        $this->assertSame(['/rows?offset=4', '/rows?offset=5'], $all['asked']);
+        $this->assertTrue($all['count']);
+    }
+
+    // A refused batch leaves what is there, its rows still told as left out rather than forgotten
+    public function testARefusedBatchLeavesItsRowsCounted(): void
+    {
+        $refused = $this->table(
+            'window.__ok = false;
+             const status = root.querySelector("[data-health-check-table-target=status]");
+             status.value = "";
+             status.dispatchEvent(new Event("change"));
+             await tick();
+
+             return { visible: visible().length, count: root.querySelector("[data-health-check-table-target=hiddenCount]").textContent };',
+            true
+        );
+
+        $this->assertSame(5, $refused['visible']);
+        $this->assertSame('1 masquees', $refused['count']);
+    }
+
+    private function table(string $probe, bool $batches = false): mixed
+    {
+        $markup = $this->markup();
+        if ($batches) {
+            $markup = str_replace('data-controller="health-check-table"', 'data-controller="health-check-table" data-health-check-table-rows-url-value="/rows" data-health-check-table-total-value="6" data-health-check-table-actionable-value="5"', $markup);
+        }
+
         return $this->observe(
-            $this->markup(),
+            $markup,
             ['health-check-table' => 'health-check-table'],
             'const tick = () => new Promise((r) => setTimeout(r, 40));
              const visible = () => [...root.querySelectorAll("tbody tr")].filter((r) => !r.hidden).map((r) => r.id);
@@ -166,7 +217,14 @@ class HealthCheckTableBehaviourTest extends JsCase
             [
                 // The acknowledge route answered by the scenario: what the controller does with the answer is the point, not the request
                 'before' => 'window.__ok = true;
-                    window.fetch = () => Promise.resolve({ ok: window.__ok, json: () => Promise.resolve({ acknowledged: true }) });',
+                    window.__asked = [];
+                    const row = (id, url, status) => `<tr id="${id}" data-health-check-table-target="row" data-url="${url}" data-status="${status}" data-acknowledged="0" data-kind="w3c" data-search-text="${id}"><td><span data-health-check-table-target="label">${url}</span></td><td>${id}</td><td></td></tr>`;
+                    const batches = { "/rows?offset=4": row("late-error", "/blog", "error"), "/rows?offset=5": row("late-ok", "/blog-2", "ok") };
+                    window.fetch = (url) => {
+                        if (url in batches) window.__asked.push(url);
+
+                        return Promise.resolve({ ok: window.__ok, json: () => Promise.resolve({ acknowledged: true }), text: () => Promise.resolve(batches[url]) });
+                    };',
                 'settle' => 80,
             ]
         );

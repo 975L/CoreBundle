@@ -17,12 +17,19 @@ export default class extends Controller {
         token: String,
         // Carries a literal __count__ the count is substituted into - Twig holds the wording, this only fills the hole
         hiddenCountMessage: String,
+        // Pages table only: where the rows beyond the first batch are read, how many there are, and how many are warnings or errors
+        rowsUrl: String,
+        total: Number,
+        actionable: Number,
     };
 
     connect() {
         this.sortState = { index: null, ascending: true };
+        this.offset = this.rowTargets.length;
         // The status select opens on "unresolved", so the first paint is filtered too, guarded for panels without a filter row
         if (this.hasStatusTarget) {
+            // The batch comes with warnings and errors first, where the table reads page by page
+            if (this.rowsUrlValue) this.orderRows();
             this.filterRows();
 
             return;
@@ -32,6 +39,11 @@ export default class extends Controller {
     }
 
     filterRows() {
+        this.applyFilters();
+        this.loadRows();
+    }
+
+    applyFilters() {
         const text = this.filterTarget.value.trim().toLowerCase();
         const status = this.statusTarget.value;
         const kind = this.kindTarget.value;
@@ -45,12 +57,55 @@ export default class extends Controller {
             if (row.hidden) hidden += 1;
         }
 
-        this.updateHiddenCount(hidden);
+        // The rows not loaded yet are left out too
+        this.updateHiddenCount(hidden + Math.max(0, this.totalValue - this.offset));
         // A site with nothing left to act upon lands here, the default view hiding every conforming row - an empty table would read as a check that never ran
         if (this.hasEmptyTarget) {
-            this.emptyTarget.hidden = 0 === hidden || hidden !== this.rowTargets.length;
+            this.emptyTarget.hidden = 0 === hidden || hidden !== this.rowTargets.length || this.offset < this.wantedRows();
         }
         this.updateGrouping();
+    }
+
+    // How many rows the current view needs: warnings and errors come first, so only the other statuses ask for them all
+    wantedRows() {
+        return ['unresolved', 'warning', 'error'].includes(this.statusTarget.value) ? this.actionableValue : this.totalValue;
+    }
+
+    // Fetches the missing rows batch after batch, a refused one leaving them counted as hidden until the next filter change
+    async loadRows() {
+        if (this.loading || this.offset >= this.wantedRows()) {
+            return;
+        }
+
+        this.loading = true;
+        try {
+            while (this.element.isConnected && this.offset < this.wantedRows() && (await this.loadBatch())) {
+                this.applyFilters();
+            }
+        } finally {
+            this.loading = false;
+        }
+
+        this.orderRows();
+        this.applyFilters();
+    }
+
+    // Adds the next batch, skipping a row already there as a check may be recorded meanwhile, and tells whether any came
+    async loadBatch() {
+        const response = await fetch(`${this.rowsUrlValue}?offset=${this.offset}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).catch(() => null);
+        if (!response?.ok) {
+            return false;
+        }
+
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        const rows = [...template.content.querySelectorAll('tr[data-health-check-table-target="row"]')];
+        const key = (row) => `${row.dataset.kind}|${row.dataset.url}`;
+        const known = new Set(this.rowTargets.map(key));
+        this.rowTargets[0].parentElement.append(...rows.filter((row) => !known.has(key(row))));
+        this.offset += rows.length;
+
+        return 0 < rows.length;
     }
 
     // "unresolved" is the default view, not a stored status: undismissed warnings and errors; others match status, empty matches all
@@ -106,22 +161,24 @@ export default class extends Controller {
         const ascending = this.sortState.index === index ? !this.sortState.ascending : true;
         this.sortState = { index, ascending };
 
-        const rows = [...this.rowTargets];
-        rows.sort((a, b) => {
-            const cellA = a.children[index].textContent.trim();
-            const cellB = b.children[index].textContent.trim();
-
-            return ascending ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
-        });
-
-        for (const row of rows) {
-            row.parentElement.append(row);
-        }
+        this.orderRows();
 
         for (const th of this.headerTargets) th.removeAttribute('aria-sort');
         header.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
 
         this.updateGrouping();
+    }
+
+    // Puts the rows in the order of the sorted column, by page then kind before any header is clicked
+    orderRows() {
+        const { index, ascending } = this.sortState;
+        const text = (row) => (null === index ? `${row.dataset.url} ${row.dataset.kind}` : row.children[index].textContent.trim());
+        const rows = this.rowTargets.map((row) => [text(row), row]);
+        rows.sort(([a], [b]) => (ascending ? a.localeCompare(b) : b.localeCompare(a)));
+
+        for (const [, row] of rows) {
+            row.parentElement.append(row);
+        }
     }
 
     // Blanks repeated page cells and marks each group's first row after sort or filter, carrying no verdict colour

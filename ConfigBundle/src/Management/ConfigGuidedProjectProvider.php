@@ -246,7 +246,7 @@ class ConfigGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'open', 'url' => $this->urlGenerator->generate('management_health_check_index')],
             ['key' => 'run', 'highlight' => 'form[action$="/health-check/run"] button'],
             ['key' => 'read', 'highlight' => '[data-controller="health-check-table"]'],
-            // The pencil a row and each piece of advice carry, opening the very screen - or field - to fix (see health_check/_table.html.twig)
+            // The pencil a row and each piece of advice carry, opening the very screen - or field - to fix (see health_check/_rows.html.twig)
             ['key' => 'edit', 'highlight' => '.health-check-edit-link'],
             // Drawn on a warning or an error row alone, the ones there is something to declare dealt with
             ['key' => 'fix', 'highlight' => '[data-health-check-acknowledge]'],

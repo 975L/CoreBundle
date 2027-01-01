@@ -20,7 +20,7 @@ class HealthCheckAdviceBuilder
     ) {
     }
 
-    // Groups advice by url and kind, not id since unsaved results have none, format repeated in _table.html.twig
+    // Groups advice by url and kind, not id since unsaved results have none, format repeated in _rows.html.twig
     public static function key(HealthCheckResult $result): string
     {
         return $result->getKind() . '|' . $result->getUrl();

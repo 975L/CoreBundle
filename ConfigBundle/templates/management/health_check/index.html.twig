@@ -45,5 +45,5 @@
     {% endif %}
 
     <h2>{{ 'label.health_check_pages_heading'|trans({}, 'config') }}</h2>
-    {{ include('@c975LConfig/management/health_check/_table.html.twig', { results: results, kinds: kinds, advice: advice }) }}
+    {{ include('@c975LConfig/management/health_check/_table.html.twig', { results: results, kinds: kinds, advice: advice, rowsUrl: path('management_health_check_rows'), total: pagesTotal, actionable: pagesActionable }) }}
 {% endblock main %}

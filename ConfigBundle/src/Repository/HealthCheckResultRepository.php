@@ -26,6 +26,9 @@ class HealthCheckResultRepository extends ServiceEntityRepository
     // The tag of what is cached of this table, emptied by CacheTagListener on a row written through the ORM and here on a bulk delete
     public const string CACHE_TAG = 'config_health_check_results';
 
+    // The statuses asking for something to be done
+    private const array ACTIONABLE = [HealthCheckResult::STATUS_WARNING, HealthCheckResult::STATUS_ERROR];
+
     private const string TREND_CACHE_KEY = 'c975l_health_check_trend_';
 
     public function __construct(
@@ -92,6 +95,65 @@ class HealthCheckResultRepository extends ServiceEntityRepository
         }
 
         return $counts;
+    }
+
+    // What the latest rows hold per kind, in kind order: their number, the warnings and errors among them, and the date of the last one
+    /** @return array<string, array{count: int, actionable: int, lastCheckedAt: \DateTimeImmutable}> */
+    public function summarizeLatestPerKind(): array
+    {
+        $rows = $this->createLatestQueryBuilder()
+            ->select('h.kind AS kind', 'COUNT(h.id) AS total', 'SUM(CASE WHEN h.status IN (:actionable) THEN 1 ELSE 0 END) AS actionable', 'MAX(h.checkedAt) AS lastCheckedAt')
+            ->setParameter('actionable', self::ACTIONABLE)
+            ->groupBy('h.kind')
+            ->orderBy('h.kind', \SortDirection::Ascending)
+            ->getQuery()
+            ->getArrayResult();
+
+        $kinds = [];
+        foreach ($rows as $row) {
+            $kinds[(string) $row['kind']] = ['count' => (int) $row['total'], 'actionable' => (int) $row['actionable'], 'lastCheckedAt' => new \DateTimeImmutable((string) $row['lastCheckedAt'])];
+        }
+
+        return $kinds;
+    }
+
+    // The latest rows of some kinds only, by url then kind
+    /**
+     * @param string[] $kinds
+     *
+     * @return HealthCheckResult[]
+     */
+    public function findLatestOfKinds(array $kinds): array
+    {
+        return $this->createLatestQueryBuilder()
+            ->andWhere('h.kind IN (:kinds)')
+            ->setParameter('kinds', $kinds)
+            ->orderBy('h.url', \SortDirection::Ascending)
+            ->addOrderBy('h.kind', \SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+    }
+
+    // A batch of the latest rows of every other kind, warnings and errors first, acknowledged or not so a dismissal moves no batch
+    /**
+     * @param string[] $kinds
+     *
+     * @return HealthCheckResult[]
+     */
+    public function findLatestBatchExceptKinds(array $kinds, int $offset, int $limit): array
+    {
+        return $this->createLatestQueryBuilder()
+            ->addSelect('CASE WHEN h.status IN (:actionable) THEN 0 ELSE 1 END AS HIDDEN priority')
+            ->andWhere('h.kind NOT IN (:kinds)')
+            ->setParameter('actionable', self::ACTIONABLE)
+            ->setParameter('kinds', $kinds)
+            ->orderBy('priority', \SortDirection::Ascending)
+            ->addOrderBy('h.url', \SortDirection::Ascending)
+            ->addOrderBy('h.kind', \SortDirection::Ascending)
+            ->setFirstResult($offset)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
     }
 
     // The latest row per kind for one url, for per-page health panels, bounded in SQL as a page's history grows with every run @return HealthCheckResult[]

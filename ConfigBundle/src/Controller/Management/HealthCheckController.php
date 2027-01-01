@@ -35,6 +35,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -45,6 +46,9 @@ class HealthCheckController extends AbstractController
 
     // Same prefixing, giving management_health_check_acknowledge - the token the table's acknowledge button sends is minted under this very name (see _table.html.twig)
     public const ACKNOWLEDGE_ROUTE = 'management_health_check_acknowledge';
+
+    // Page rows read at once: a site of hundreds of pages records thousands, most of them conforming and out of the default view
+    private const int BATCH = 90;
 
     // Site-wide health check kinds shown in "Site" section, merged with HealthCheckSiteWideInterface by siteWideKinds()
     private const array SITE_WIDE_KINDS = ['security-headers', 'security-misconfig', 'ssl-certificate', 'seo-files', 'redirect-chains', 'deployment', 'svg-fonts', 'files-ui', AiCrawlersHealthCheckProvider::KIND, DatabaseLoadHealthCheckProvider::KIND, BackupResultRecorder::KIND, SitemapRobotsHealthCheckProvider::KIND, ObservatoryHealthCheckProvider::KIND];
@@ -75,41 +79,49 @@ class HealthCheckController extends AbstractController
         $runProgress = $this->healthCheckRunProgress->poll();
         $runProgress = $runProgress && !$runProgress['finished'] ? $runProgress : null;
 
-        $results = $this->healthCheckResultRepository->findLatestPerUrlAndKind();
-
         // Site-wide kinds are pulled into a "Site" section so they do not read as one page among many
-        $siteResults = [];
-        $pageResults = [];
         $siteWideKinds = $this->siteWideKinds();
-        foreach ($results as $result) {
-            if (\in_array($result->getKind(), $siteWideKinds, true)) {
-                $siteResults[] = $result;
-                continue;
-            }
-            $pageResults[] = $result;
-        }
+        $summary = $this->healthCheckResultRepository->summarizeLatestPerKind();
+        $pageSummary = array_diff_key($summary, array_flip($siteWideKinds));
+        $siteResults = $this->healthCheckResultRepository->findLatestOfKinds($siteWideKinds);
+        $pageResults = $this->healthCheckResultRepository->findLatestBatchExceptKinds($siteWideKinds, 0, self::BATCH);
+
+        // Excludes the frequent backup rows, which would hide a stopped health check
+        $dates = array_column(array_diff_key($summary, [BackupResultRecorder::KIND => true]), 'lastCheckedAt');
 
         return $this->render(
             '@c975LConfig/management/health_check/index.html.twig',
             [
                 'results' => $pageResults,
-                // Distinct kinds across the current page results, for the table's "kind" filter dropdown - computed here rather than in Twig, which has no built-in "unique" filter
-                'kinds' => array_values(array_unique(array_map(static fn (HealthCheckResult $result) => $result->getKind(), $pageResults))),
+                'kinds' => array_keys($pageSummary),
+                // What the table loads on its own after the first batch: the warnings and errors, then the rest once asked for
+                'pagesTotal' => array_sum(array_column($pageSummary, 'count')),
+                'pagesActionable' => array_sum(array_column($pageSummary, 'actionable')),
                 'siteResults' => $siteResults,
-                'siteKinds' => array_values(array_unique(array_map(static fn (HealthCheckResult $result) => $result->getKind(), $siteResults))),
+                'siteKinds' => array_keys(array_intersect_key($summary, array_flip($siteWideKinds))),
                 // Full dashboard alert list, so configs providers need, like the pagespeed api key, show here too
                 'alerts' => $this->alertBuilder->getAlerts(),
                 'trendChart' => $this->healthCheckTrendChartBuilder->build(),
-                // Shows the latest run date once, excluding frequent backup rows that would hide a stopped health check
-                'lastCheckedAt' => $this->latestCheckedAt(array_filter(
-                    $results,
-                    static fn (HealthCheckResult $result) => BackupResultRecorder::KIND !== $result->getKind()
-                )),
+                'lastCheckedAt' => [] === $dates ? null : max($dates),
                 // Built once for both tables, shared with the CRUD health check tabs so advice reads the same
-                'advice' => $this->healthCheckAdviceBuilder->build($results),
+                'advice' => $this->healthCheckAdviceBuilder->build([...$siteResults, ...$pageResults]),
                 'runProgress' => $runProgress,
             ]
         );
+    }
+
+    // The next rows of the pages table, as html, fetched by the table itself
+    #[AdminRoute(path: '/health-check/rows', name: 'health_check_rows')]
+    public function rows(#[MapQueryParameter] int $offset = 0): Response
+    {
+        $this->denyAccessUnlessGranted($this->configService->get('site-role-admin'));
+
+        $results = $this->healthCheckResultRepository->findLatestBatchExceptKinds($this->siteWideKinds(), max(0, $offset), self::BATCH);
+
+        return $this->render('@c975LConfig/management/health_check/_rows.html.twig', [
+            'results' => $results,
+            'advice' => $this->healthCheckAdviceBuilder->build($results),
+        ]);
     }
 
     // Queues one job per provider kind, since large providers would time out a request and persist nothing
@@ -187,7 +199,7 @@ class HealthCheckController extends AbstractController
         );
     }
 
-    // The list above plus whatever the installed providers declare for themselves - one answer, so index() reads it once for the whole page
+    // The list above plus whatever the installed providers declare for themselves - one answer, read by the page and by the batches it loads
     private function siteWideKinds(): array
     {
         return array_values(array_unique([...self::SITE_WIDE_KINDS, ...$this->healthCheckRunner->getSiteWideKinds()]));
@@ -233,15 +245,5 @@ class HealthCheckController extends AbstractController
         $response->headers->addCacheControlDirective('no-store');
 
         return $response;
-    }
-
-    // @param HealthCheckResult[] $results
-    private function latestCheckedAt(array $results): ?\DateTimeInterface
-    {
-        if ([] === $results) {
-            return null;
-        }
-
-        return max(array_map(static fn (HealthCheckResult $result) => $result->getCheckedAt(), $results));
     }
 }

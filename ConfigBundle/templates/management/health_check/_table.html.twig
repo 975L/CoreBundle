@@ -1,11 +1,13 @@
-{% import '@c975LConfig/management/health_check/_macros.html.twig' as health_check %}
-{% set advice = advice|default({}) %}
-
-{# Each row carries its raw status/kind and a lowercased search blob for assets/js/health-check-table.js #}
 {# group ?? true: off for the "Site" section (see index.html.twig) - its rows are site-wide checks, not tied to any one page, so grouping/highlighting them by url doesn't make sense there #}
 <div data-controller="health-check-table"
     data-health-check-table-group-value="{{ (group ?? true) ? 'true' : 'false' }}"
     data-health-check-table-token-value="{{ csrf_token('management_health_check_acknowledge') }}"
+    {# rowsUrl: given by the pages table alone, whose rows beyond the first batch are fetched by the controller #}
+    {% if rowsUrl ?? null %}
+    data-health-check-table-rows-url-value="{{ rowsUrl }}"
+    data-health-check-table-total-value="{{ total }}"
+    data-health-check-table-actionable-value="{{ actionable }}"
+    {% endif %}
     data-health-check-table-hidden-count-message-value="{{ 'label.health_check_hidden_count'|trans({'%count%': '__count__'}, 'config') }}">
     {# Not |default(true): Twig's default filter falls back whenever the value is "empty", and false counts as empty - it would silently turn a real showFilters:false back into true #}
     {% if showFilters ?? true %}
@@ -42,90 +44,13 @@
             </tr>
         </thead>
         <tbody>
-            {% for result in results %}
-                <tr data-health-check-table-target="row"
-                    data-status="{{ result.status }}"
-                    data-kind="{{ result.kind }}"
-                    data-url="{{ result.url }}"
-                    data-acknowledged="{{ result.acknowledged ? '1' : '0' }}"
-                    data-search-text="{{ (result.url ~ ' ' ~ result.label ~ ' ' ~ result.summary)|lower }}"
-                >
-                    {# JS toggles the inner span, not the <td>, to hide repeated urls, keeping column alignment across sort and filter #}
-                    <td>
-                        <span data-health-check-table-target="label">
-                            {# A site-wide row's url is often a mere key (eg. "https://site/#shipping-grid"), so its label leads to the back-office screen where it gets fixed when there is one #}
-                            {% if not (group ?? true) and result.editUrl %}
-                                <a href="{{ result.editUrl }}">{{ result.label ?: result.url }}</a>
-                            {% else %}
-                                <a href="{{ result.url }}" target="_blank" rel="noopener">{{ result.label ?: result.url }}</a>
-                            {% endif %}
-                            {% if result.editUrl %}
-                                <a href="{{ result.editUrl }}" class="health-check-edit-link" title="{{ 'label.health_check_edit_page'|trans({}, 'config') }}"><i class="fa fa-pencil"></i></a>
-                            {% endif %}
-                        </span>
-                    </td>
-                    <td>{{ result.kind }}</td>
-                    <td>{{ health_check.status_badge(result.status) }}</td>
-                    <td>
-                        {% if 'pagespeed' == result.kind and result.details.scores is defined %}
-                            {{ health_check.pagespeed_gauges(result.details.scores) }}
-                        {% else %}
-                            {{ result.summary }}
-                        {% endif %}
-                        {# Per-result advice under its summary, keyed "kind|url" as kind alone showed the last checked url's advice on every row #}
-                        {% set adviceKey = result.kind ~ '|' ~ result.url %}
-                        {% if advice[adviceKey] is defined %}
-                            <ul class="health-check-advice small mb-0 ps-3">
-                                {% for item in advice[adviceKey] %}
-                                    <li>
-                                        {{ item.text }}
-                                        {# Absolute urls are external tool reports in a new tab; relative ones point to the back-office field to fix, same tab #}
-                                        {% if item.url %}
-                                            {% if item.url starts with 'http' %}
-                                                <a href="{{ item.url }}" target="_blank" rel="noopener">{{ 'label.health_check_advice_link'|trans({}, 'config') }}</a>
-                                            {% else %}
-                                                <a href="{{ item.url }}" class="health-check-edit-link"><i class="fa fa-pencil"></i> {{ 'label.health_check_advice_fix_link'|trans({}, 'config') }}</a>
-                                            {% endif %}
-                                        {% endif %}
-                                        {# Offenders listed directly, not behind a disclosure, each with an optional link, such as to its block in SiteBundle #}
-                                        {% if item.items|default([]) is not empty %}
-                                            <ul class="health-check-advice-items">
-                                                {% for detail in item.items %}
-                                                    {# "url"/"label" are documented as optional, hence |default: under strict_variables (dev's own default) a provider omitting either would otherwise 500 the whole page #}
-                                                    {% set detailLabel = detail.label|default('') %}
-                                                    <li>
-                                                        {{ detail.text }}
-                                                        {% if detail.url|default(null) %}
-                                                            <a href="{{ detail.url }}" class="health-check-edit-link" title="{{ detailLabel ?: 'label.health_check_edit_page'|trans({}, 'config') }}"><i class="fa fa-pencil"></i> {{ detailLabel }}</a>
-                                                        {% endif %}
-                                                    </li>
-                                                {% endfor %}
-                                            </ul>
-                                        {% endif %}
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        {% endif %}
-                    </td>
-                    {# Dismiss only warnings and errors; a button with fetch since this table also sits inside EasyAdmin's form, where nested <form> is invalid #}
-                    <td class="health-check-actions">
-                        {% if result.id and (result.acknowledged or result.status in ['warning', 'error']) %}
-                            <twig:ea:Button type="button" variant="link" size="sm" class="health-check-acknowledge"
-                                icon="fa {{ result.acknowledged ? 'fa-rotate-left' : 'fa-check' }}"
-                                data-action="health-check-table#acknowledge"
-                                data-health-check-acknowledge
-                                data-health-check-table-url-param="{{ path('management_health_check_acknowledge', {id: result.id}) }}"
-                                title="{{ (result.acknowledged ? 'label.health_check_acknowledge_undo' : 'label.health_check_acknowledge')|trans({}, 'config') }}" />
-                        {% endif %}
-                    </td>
-                </tr>
-            {% else %}
+            {{ include('@c975LConfig/management/health_check/_rows.html.twig') }}
+            {% if results is empty %}
                 <tr>
                     <td colspan="5">{{ ('label.no_health_check'|trans({}, 'config')) }}</td>
                 </tr>
-            {% endfor %}
-            {# Shown when the filter leaves nothing, so a healthy site's empty table does not read as a check never run #}
-            {% if results is not empty %}
+            {% else %}
+                {# Shown when the filter leaves nothing, so a healthy site's empty table does not read as a check never run #}
                 <tr data-health-check-table-target="empty" hidden>
                     <td colspan="5">{{ ('label.health_check_nothing_to_handle'|trans({}, 'config')) }}</td>
                 </tr>

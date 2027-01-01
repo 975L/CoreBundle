@@ -187,6 +187,9 @@ browser. This bundle's own kinds: `ssl-certificate`, `security-headers`, `securi
 drops is an error until it comes back or is acknowledged, an outage only a warning. `security_measure('csp')` (Twig,
 `SecurityMeasures`) reads the last checks to tell whether a measure is in place: use it before a page claims one.
 
+The page reads the **Pages** rows by batch, warnings and errors first, the table fetching the rest from
+`/management/health-check/rows`: a row that is not in the first html is not a row that is missing.
+
 `/.well-known/security.txt` is a route (`SecurityTxtController`), written from `site-security-email`, else
 `site-contact-email`, 404 without either.
 Its `Policy` is the public page carrying the `france/data-security` legal model. Do not add a static file.

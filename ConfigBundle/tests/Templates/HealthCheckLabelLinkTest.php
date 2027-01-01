@@ -30,6 +30,6 @@ class HealthCheckLabelLinkTest extends TestCase
 
     private function template(): string
     {
-        return (string) file_get_contents(\dirname(__DIR__, 2) . '/templates/management/health_check/_table.html.twig');
+        return (string) file_get_contents(\dirname(__DIR__, 2) . '/templates/management/health_check/_rows.html.twig');
     }
 }

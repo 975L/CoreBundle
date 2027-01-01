@@ -109,6 +109,42 @@ class HealthCheckResultRepositoryTest extends TestCase
         $this->assertSame('2026-08-23', $counts[HealthCheckResult::STATUS_WARNING]['lastCheckedAt']->format('Y-m-d'));
     }
 
+    // The health check page, run on a real SQLite database: a sum per kind, the site-wide kinds apart, and the others by batch, what is to handle first
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testThePageRowsAreReadByBatchWarningsAndErrorsFirst(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $rows = [
+            $this->row('/a', 'w3c-css', '2026-08-01')->setStatus(HealthCheckResult::STATUS_ERROR),
+            $this->row('/a', 'w3c-css', '2026-08-25')->setStatus(HealthCheckResult::STATUS_OK),
+            $this->row('/c', 'w3c-css', '2026-08-26')->setStatus(HealthCheckResult::STATUS_WARNING)->setAcknowledgedAt(new \DateTime('2026-08-27')),
+            $this->row('/b', 'pagespeed', '2026-08-24')->setStatus(HealthCheckResult::STATUS_ERROR),
+            $this->row('/b', 'w3c-css', '2026-08-23')->setStatus(HealthCheckResult::STATUS_SKIPPED),
+            $this->row('/', 'ssl-certificate', '2026-08-28')->setStatus(HealthCheckResult::STATUS_ERROR),
+        ];
+        foreach ($rows as $row) {
+            $entityManager->persist($row);
+        }
+        $entityManager->flush();
+        $entityManager->clear();
+
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = new HealthCheckResultRepository($registry, $this->cache());
+
+        $this->assertEquals([
+            'pagespeed' => ['count' => 1, 'actionable' => 1, 'lastCheckedAt' => new \DateTimeImmutable('2026-08-24')],
+            'ssl-certificate' => ['count' => 1, 'actionable' => 1, 'lastCheckedAt' => new \DateTimeImmutable('2026-08-28')],
+            'w3c-css' => ['count' => 3, 'actionable' => 1, 'lastCheckedAt' => new \DateTimeImmutable('2026-08-26')],
+        ], $repository->summarizeLatestPerKind());
+        $this->assertArrayNotHasKey(HealthCheckResult::class, $entityManager->getUnitOfWork()->getIdentityMap());
+
+        $names = static fn (array $found): array => array_map(static fn (HealthCheckResult $row): string => $row->getUrl() . ' ' . $row->getKind(), $found);
+        $this->assertSame(['/b pagespeed', '/c w3c-css', '/a w3c-css'], $names($repository->findLatestBatchExceptKinds(['ssl-certificate'], 0, 3)));
+        $this->assertSame(['/b w3c-css'], $names($repository->findLatestBatchExceptKinds(['ssl-certificate'], 3, 3)));
+        $this->assertSame(['/ ssl-certificate'], $names($repository->findLatestOfKinds(['ssl-certificate'])));
+    }
+
     // The panel of one page, run on a real SQLite database: the latest row of each kind, sorted by kind, the older runs and the other pages left out
     #[RequiresPhpExtension('pdo_sqlite')]
     public function testFindLatestByUrlKeepsTheLatestRowOfEachKind(): void

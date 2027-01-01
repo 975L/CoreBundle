@@ -11,6 +11,11 @@
                 "en": "A visitor whose language the site does not offer now arrives on the English version, when there is one, instead of the site's main language.",
                 "fr": "Un visiteur dont la langue n'est pas proposée par le site arrive désormais sur la version anglaise, quand elle existe, au lieu de la langue principale du site.",
                 "es": "Un visitante cuyo idioma no ofrece el sitio llega ahora a la versión en inglés, cuando existe, en lugar del idioma principal del sitio."
+            },
+            {
+                "en": "The Health check page opens faster on a site with many pages: what needs attention comes first, the other checks being loaded when you choose to see them.",
+                "fr": "La page Bilan de santé s'ouvre plus vite sur un site de nombreuses pages : ce qui est à traiter arrive d'abord, les autres vérifications se chargent quand vous choisissez de les voir.",
+                "es": "La página Estado de salud se abre más rápido en un sitio con muchas páginas: lo que hay que tratar llega primero, y las demás comprobaciones se cargan cuando elige verlas."
             }
         ]
     },

@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.132.1
+
+Health check page opened without reading every row
+
+- Health check: the Pages table opens on the warnings and errors, the other rows loaded when their status is chosen (01/01/2027)
+- HealthCheckResultRepository: `summarizeLatestPerKind()`, `findLatestOfKinds()` and `findLatestBatchExceptKinds()` (01/01/2027)
+
 ## v1.132.0
 
 Twelve more languages, English for a visitor the site does not speak to

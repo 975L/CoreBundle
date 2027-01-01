@@ -114,13 +114,30 @@ class HealthCheckControllerTest extends TestCase
         return $builder;
     }
 
+    // The latest rows as the repository hands them to the page: summed per kind, the site-wide ones whole, the others by batch
+    /** @param HealthCheckResult[] $results */
+    private function createResultRepository(array $results): HealthCheckResultRepository
+    {
+        $summary = [];
+        foreach ($results as $result) {
+            $summary[$result->getKind()] = ['count' => 1, 'actionable' => 0, 'lastCheckedAt' => $result->getCheckedAt()];
+        }
+        ksort($summary);
+
+        $repository = $this->createStub(HealthCheckResultRepository::class);
+        $repository->method('summarizeLatestPerKind')->willReturn($summary);
+        $repository->method('findLatestOfKinds')->willReturnCallback(static fn (array $kinds): array => array_values(array_filter($results, static fn (HealthCheckResult $result): bool => \in_array($result->getKind(), $kinds, true))));
+        $repository->method('findLatestBatchExceptKinds')->willReturnCallback(static fn (array $kinds): array => array_values(array_filter($results, static fn (HealthCheckResult $result): bool => !\in_array($result->getKind(), $kinds, true))));
+
+        return $repository;
+    }
+
     public function testIndexRendersTemplateWithLatestResultsAndAlerts(): void
     {
         $resultA = new HealthCheckResult()->setKind('pagespeed')->setUrl('https://example.com/')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('ok')->setCheckedAt(new \DateTime('2026-07-24 10:00:00'));
         $resultB = new HealthCheckResult()->setKind('w3c')->setUrl('https://example.com/contact/')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('ok')->setCheckedAt(new \DateTime('2026-07-24 10:05:00'));
 
-        $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([$resultA, $resultB]);
+        $healthCheckResultRepository = $this->createResultRepository([$resultA, $resultB]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -130,6 +147,8 @@ class HealthCheckControllerTest extends TestCase
                 [
                     'results' => [$resultA, $resultB],
                     'kinds' => ['pagespeed', 'w3c'],
+                    'pagesTotal' => 2,
+                    'pagesActionable' => 0,
                     'siteResults' => [],
                     'siteKinds' => [],
                     'alerts' => ['danger' => ['some-alert']],
@@ -184,8 +203,7 @@ class HealthCheckControllerTest extends TestCase
         // The grade Mozilla's Observatory gives to the host, never to a page
         $observatoryResult = new HealthCheckResult()->setKind(ObservatoryHealthCheckProvider::KIND)->setUrl('https://example.com')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('A+')->setCheckedAt(new \DateTime('2026-07-24 10:00:00'));
 
-        $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([$pagespeedResult, $securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult, $observatoryResult]);
+        $healthCheckResultRepository = $this->createResultRepository([$pagespeedResult, $securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult, $observatoryResult]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -195,8 +213,10 @@ class HealthCheckControllerTest extends TestCase
                 [
                     'results' => [$pagespeedResult],
                     'kinds' => ['pagespeed'],
+                    'pagesTotal' => 1,
+                    'pagesActionable' => 0,
                     'siteResults' => [$securityHeadersResult, $securityMisconfigResult, $sslCertificateResult, $deploymentResult, $databaseLoadResult, $svgFontsResult, $aiCrawlersResult, $observatoryResult],
-                    'siteKinds' => ['security-headers', 'security-misconfig', 'ssl-certificate', 'deployment', DatabaseLoadHealthCheckProvider::KIND, 'svg-fonts', AiCrawlersHealthCheckProvider::KIND, ObservatoryHealthCheckProvider::KIND],
+                    'siteKinds' => [AiCrawlersHealthCheckProvider::KIND, DatabaseLoadHealthCheckProvider::KIND, 'deployment', ObservatoryHealthCheckProvider::KIND, 'security-headers', 'security-misconfig', 'ssl-certificate', 'svg-fonts'],
                     'alerts' => [],
                     'trendChart' => null,
                     'lastCheckedAt' => $pagespeedResult->getCheckedAt(),
@@ -234,8 +254,7 @@ class HealthCheckControllerTest extends TestCase
         $pagespeedResult = new HealthCheckResult()->setKind('pagespeed')->setUrl('https://example.com/')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('ok')->setCheckedAt(new \DateTime('2026-07-20 10:00:00'));
         $backupResult = new HealthCheckResult()->setKind(BackupResultRecorder::KIND)->setUrl('https://example.com')->setStatus(HealthCheckResult::STATUS_OK)->setSummary('ok')->setCheckedAt(new \DateTime('2026-07-24 04:00:00'));
 
-        $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([$pagespeedResult, $backupResult]);
+        $healthCheckResultRepository = $this->createResultRepository([$pagespeedResult, $backupResult]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -245,6 +264,8 @@ class HealthCheckControllerTest extends TestCase
                 [
                     'results' => [$pagespeedResult],
                     'kinds' => ['pagespeed'],
+                    'pagesTotal' => 1,
+                    'pagesActionable' => 0,
                     'siteResults' => [$backupResult],
                     'siteKinds' => [BackupResultRecorder::KIND],
                     'alerts' => [],
@@ -280,8 +301,7 @@ class HealthCheckControllerTest extends TestCase
 
     public function testIndexPassesNullLastCheckedAtWhenThereAreNoResults(): void
     {
-        $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([]);
+        $healthCheckResultRepository = $this->createResultRepository([]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -291,6 +311,8 @@ class HealthCheckControllerTest extends TestCase
                 [
                     'results' => [],
                     'kinds' => [],
+                    'pagesTotal' => 0,
+                    'pagesActionable' => 0,
                     'siteResults' => [],
                     'siteKinds' => [],
                     'alerts' => [],
@@ -327,8 +349,7 @@ class HealthCheckControllerTest extends TestCase
     // The banner has to be rendered by the page itself, not by a flash message: it survives the reloads it triggers itself as each check lands
     public function testIndexPassesTheQueuedRunProgressWhileChecksAreStillLanding(): void
     {
-        $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([]);
+        $healthCheckResultRepository = $this->createResultRepository([]);
 
         $progress = ['done' => 3, 'total' => 12, 'finished' => false, 'timedOut' => false];
 
@@ -366,8 +387,7 @@ class HealthCheckControllerTest extends TestCase
     // The reload that follows the last job must come back to a page with no banner left on it, and stop polling
     public function testIndexPassesNoRunProgressOnceTheQueuedRunIsOver(): void
     {
-        $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturn([]);
+        $healthCheckResultRepository = $this->createResultRepository([]);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -406,8 +426,8 @@ class HealthCheckControllerTest extends TestCase
         $calls = [];
 
         $healthCheckResultRepository = $this->createStub(HealthCheckResultRepository::class);
-        $healthCheckResultRepository->method('findLatestPerUrlAndKind')->willReturnCallback(static function () use (&$calls): array {
-            $calls[] = 'findLatestPerUrlAndKind';
+        $healthCheckResultRepository->method('summarizeLatestPerKind')->willReturnCallback(static function () use (&$calls): array {
+            $calls[] = 'summarizeLatestPerKind';
 
             return [];
         });
@@ -443,7 +463,73 @@ class HealthCheckControllerTest extends TestCase
 
         $controller->index();
 
-        $this->assertSame(['poll', 'findLatestPerUrlAndKind'], $calls);
+        $this->assertSame(['poll', 'summarizeLatestPerKind'], $calls);
+    }
+
+    // The batches the table loads afterwards: the page rows alone, from the offset it stands at, with their own advice
+    public function testRowsRendersTheNextBatchOfThePages(): void
+    {
+        $result = new HealthCheckResult()->setKind('w3c-css')->setUrl('https://example.com/')->setStatus(HealthCheckResult::STATUS_WARNING);
+
+        $healthCheckResultRepository = $this->createMock(HealthCheckResultRepository::class);
+        $healthCheckResultRepository->expects($this->once())
+            ->method('findLatestBatchExceptKinds')
+            ->with($this->callback(static fn (array $kinds): bool => \in_array('ssl-certificate', $kinds, true) && \in_array('catalog-integrity', $kinds, true)), 90, 90)
+            ->willReturn([$result]);
+
+        $twig = $this->createMock(Environment::class);
+        $twig->expects($this->once())
+            ->method('render')
+            ->with('@c975LConfig/management/health_check/_rows.html.twig', ['results' => [$result], 'advice' => ['w3c-css|https://example.com/' => []]])
+            ->willReturn('<tr></tr>');
+
+        $this->assertSame('<tr></tr>', $this->rowsThrough($healthCheckResultRepository, $twig, true)->rows(90)->getContent());
+    }
+
+    // An offset typed by hand below zero reads from the start instead of failing in the database
+    public function testRowsReadsFromTheStartOnANegativeOffset(): void
+    {
+        $healthCheckResultRepository = $this->createMock(HealthCheckResultRepository::class);
+        $healthCheckResultRepository->expects($this->once())->method('findLatestBatchExceptKinds')->with($this->anything(), 0, 90)->willReturn([]);
+
+        $this->assertSame(200, $this->rowsThrough($healthCheckResultRepository, $this->createStub(Environment::class), true)->rows(-5)->getStatusCode());
+    }
+
+    public function testRowsDeniesAccessWhenNotGranted(): void
+    {
+        $healthCheckResultRepository = $this->createMock(HealthCheckResultRepository::class);
+        $healthCheckResultRepository->expects($this->never())->method('findLatestBatchExceptKinds');
+
+        $this->expectException(AccessDeniedException::class);
+        $this->rowsThrough($healthCheckResultRepository, $this->createStub(Environment::class), false)->rows();
+    }
+
+    // A controller ready to answer a batch of rows, a provider having declared a site-wide kind of its own
+    private function rowsThrough(HealthCheckResultRepository $healthCheckResultRepository, Environment $twig, bool $granted): HealthCheckController
+    {
+        $healthCheckRunner = $this->createStub(HealthCheckRunner::class);
+        $healthCheckRunner->method('getSiteWideKinds')->willReturn(['catalog-integrity']);
+
+        $controller = new HealthCheckController(
+            $healthCheckResultRepository,
+            $healthCheckRunner,
+            $this->createAlertBuilder(),
+            $this->createAdviceBuilder(['w3c-css|https://example.com/' => []]),
+            $this->createReportBuilder(),
+            $this->createTableExporter(),
+            $this->createTrendChartBuilder(),
+            $this->createConfigService(),
+            $this->createTranslator(),
+            $this->createMessageBus(),
+            $this->createRunProgress(),
+            $this->createManager(),
+        );
+        $controller->setContainer($this->createContainer([
+            'security.authorization_checker' => $this->createAuthorizationChecker($granted),
+            'twig' => $twig,
+        ]));
+
+        return $controller;
     }
 
     public function testIndexDeniesAccessWhenNotGranted(): void
