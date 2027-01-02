@@ -47,7 +47,7 @@ $radius: var(--block-radius, var(--radius-card));
     box-shadow: var(--block-shadow, none);
 }
 
-// Thirteen accent hues set --card-accent from their tokens, written out for TokenDefaultsTest; the nine dark ones fix white text
+// Fourteen accent hues set --card-accent from their tokens, written out for TokenDefaultsTest; the nine dark ones fix white text
 .card--accent-red {
     --card-accent: var(--block-accent-red);
     --card-accent-color: #fff;
@@ -94,9 +94,14 @@ $radius: var(--block-radius, var(--radius-card));
     --card-accent-invert: 1;
 }
 
-// The four light hues take dark text (white fails WCAG AA 4.5:1) and drop icon inversion, with fixed values unaffected by dark mode
+// The five light hues take dark text (white fails WCAG AA 4.5:1) and drop icon inversion, with fixed values unaffected by dark mode
 .card--accent-orange {
     --card-accent: var(--block-accent-orange);
+    --card-accent-color: #000;
+    --card-accent-invert: 0;
+}
+.card--accent-tangerine {
+    --card-accent: var(--block-accent-tangerine);
     --card-accent-color: #000;
     --card-accent-invert: 0;
 }

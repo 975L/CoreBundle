@@ -826,6 +826,10 @@
                 <source>label.accent_sepia</source>
                 <target>Sēpija</target>
             </trans-unit>
+            <trans-unit id="0iHEAQs">
+                <source>label.accent_tangerine</source>
+                <target>Mandarīna</target>
+            </trans-unit>
             <trans-unit id="qognJD7">
                 <source>label.accent_teal</source>
                 <target>Zilganzaļa</target>

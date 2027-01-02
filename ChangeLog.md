@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.132.5
+
+Tangerine accent for cards, flip cards and portfolio cards
+
+- BlockAccentChoiceType: tangerine, a fourteenth hue read from `--block-accent-tangerine` (02/01/2027)
+
 ## v1.132.4
 
 Sepia accent for cards, flip cards and portfolio cards

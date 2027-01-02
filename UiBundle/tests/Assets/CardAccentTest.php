@@ -16,8 +16,8 @@ use PHPUnit\Framework\TestCase;
 // "card--accent-<hue>" only points --card-accent at its token; ".card" and ".card-header" paint it, unaccented cards staying --primary and neutral border
 class CardAccentTest extends TestCase
 {
-    // White falls under 4.5:1 on these four, so they carry dark text and stop the icon's inversion with it
-    private const array DARK_TEXT_HUES = ['orange', 'yellow', 'lime', 'teal'];
+    // White falls under 4.5:1 on these five, so they carry dark text and stop the icon's inversion with it
+    private const array DARK_TEXT_HUES = ['orange', 'tangerine', 'yellow', 'lime', 'teal'];
 
     // Dark enough for white, stated so they never inherit the header's fallback, the ink of a primary that may be pale
     private const array WHITE_TEXT_HUES = ['red', 'green', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'sepia', 'grey'];

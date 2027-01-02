@@ -252,9 +252,10 @@
     /* Its corner, as an inset (top right bottom left): move it when the card already prints something bottom right */
     /* --flip-card-hint-inset: auto 0.6em 0.6em auto; */
 
-    /* Thirteen accent hues for card headers and flip cards, keep above 3:1 against white or retune the companion text color */
+    /* Fourteen accent hues for card headers and flip cards, keep above 3:1 against white or retune the companion text color */
     /* --block-accent-red: #b23a2f; */
     /* --block-accent-orange: #c96a50; */
+    /* --block-accent-tangerine: #e8730c; */
     /* --block-accent-yellow: #dda43a; */
     /* --block-accent-lime: #7f8f3c; */
     /* --block-accent-green: #3a7d44; */

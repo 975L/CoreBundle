@@ -186,7 +186,7 @@ class FlipCardAccessibilityTest extends TestCase
         $hint = $this->declarationsOf('.flip-card-face:has(.flip-card-toggle:not([hidden]))::after');
 
         $this->assertStringContainsString('content: "";', $hint);
-        // Masked, not served: the shape is painted by "background-color" and follows the accent an editor picked, where a fill baked into the data URI would stay one color across the thirteen
+        // Masked, not served: the shape is painted by "background-color" and follows the accent an editor picked, where a fill baked into the data URI would stay one color across the fourteen
         $this->assertStringContainsString('mask-image: $hint;', $hint);
         $this->assertStringContainsString('background-color: var(--flip-card-accent, var(--primary));', $hint);
         $this->assertStringNotContainsString('background-image', $hint, 'The mark is painted from the file\'s own fill, so it stops following the accent.');

@@ -1,6 +1,6 @@
 {# Adapter mapping Block data to the FlipCard component; medias are ordered, first = front face, second = back face #}
-{# Matched against the thirteen hues (BlockAccentChoiceType), so stored data writes no class name; classes of its own, the accent painting the outline and titles, not a band #}
-{% set accentClass = accent|default('') in ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'sepia', 'grey'] ? 'flip-card--accent-' ~ accent : '' %}
+{# Matched against the fourteen hues (BlockAccentChoiceType), so stored data writes no class name; classes of its own, the accent painting the outline and titles, not a band #}
+{% set accentClass = accent|default('') in ['red', 'orange', 'tangerine', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'sepia', 'grey'] ? 'flip-card--accent-' ~ accent : '' %}
 {# Matched against closed steps and shared with the plain card (_block-surface.scss); unset writes no class #}
 {# Matched against the two named steps, same as the card's: the flip card reads the very same width tokens so a row mixing the two kinds stays even. See BlockCardSizeChoiceType #}
 {% set sizeClass = size|default('') in ['compact', 'big'] ? 'flip-card--' ~ size : '' %}

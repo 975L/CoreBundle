@@ -46,6 +46,7 @@
     --block-accent-pink: #a6486a;
     --block-accent-red: #b23a2f;
     --block-accent-sepia: #7a5a3a;
+    --block-accent-tangerine: #e8730c;
     --block-accent-teal: #2f8f83;
     --block-accent-violet: #7a4e8f;
     --block-accent-yellow: #dda43a;
@@ -1133,6 +1134,12 @@ button.btn {
   --card-accent-invert: 0;
 }
 
+.card--accent-tangerine {
+  --card-accent: var(--block-accent-tangerine);
+  --card-accent-color: #000;
+  --card-accent-invert: 0;
+}
+
 .card--accent-yellow {
   --card-accent: var(--block-accent-yellow);
   --card-accent-color: #000;
@@ -1854,6 +1861,10 @@ label[for=contact_form_username],
 
 .flip-card--accent-orange {
   --flip-card-accent: var(--block-accent-orange);
+}
+
+.flip-card--accent-tangerine {
+  --flip-card-accent: var(--block-accent-tangerine);
 }
 
 .flip-card--accent-yellow {
@@ -4484,6 +4495,11 @@ main :is(.blocks, .block-animation, .block-editable) > :is(.block-animation, .bl
 
 .portfolio-grid__project--accent-orange {
   --portfolio-grid-accent: var(--block-accent-orange);
+  --portfolio-grid-accent-color: #000;
+}
+
+.portfolio-grid__project--accent-tangerine {
+  --portfolio-grid-accent: var(--block-accent-tangerine);
   --portfolio-grid-accent-color: #000;
 }
 

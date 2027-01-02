@@ -1,8 +1,8 @@
 {# Adapter mapping Block data to the Card component; "imageUrl" is a no-op fallback for CollectionItem #}
 {% set cardMedia = block.media|length > 0 ? block.media|first : null %}
 {% set resolvedImageUrl = cardMedia ? vich_uploader_asset(cardMedia) : imageUrl|default(null) %}
-{# Matched against the thirteen hues, as stored data must not write any class name (see BlockAccentChoiceType) #}
-{% set accentClass = accent|default('') in ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'sepia', 'grey'] ? 'card--accent-' ~ accent : '' %}
+{# Matched against the fourteen hues, as stored data must not write any class name (see BlockAccentChoiceType) #}
+{% set accentClass = accent|default('') in ['red', 'orange', 'tangerine', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'sepia', 'grey'] ? 'card--accent-' ~ accent : '' %}
 {# Matched against closed steps and shared with the flip card (_block-surface.scss); unset writes no class #}
 {# Matched against the two named steps for the same reason, the unset value being the row of three every card held before the field existed. See BlockCardSizeChoiceType #}
 {% set sizeClass = size|default('') in ['compact', 'big'] ? 'card--' ~ size : '' %}

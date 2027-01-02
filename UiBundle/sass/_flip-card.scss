@@ -37,12 +37,15 @@ $radius: var(--block-radius, var(--flip-card-radius));
     margin-block: 0;
 }
 
-// Thirteen accent hues set --flip-card-accent, painting outline and titles, written out so TokenDefaultsTest can read the tokens
+// Fourteen accent hues set --flip-card-accent, painting outline and titles, written out so TokenDefaultsTest can read the tokens
 .flip-card--accent-red {
     --flip-card-accent: var(--block-accent-red);
 }
 .flip-card--accent-orange {
     --flip-card-accent: var(--block-accent-orange);
+}
+.flip-card--accent-tangerine {
+    --flip-card-accent: var(--block-accent-tangerine);
 }
 .flip-card--accent-yellow {
     --flip-card-accent: var(--block-accent-yellow);

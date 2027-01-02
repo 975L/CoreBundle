@@ -40,9 +40,9 @@ class BlockAccentChoiceTypeTest extends TestCase
         $this->assertSame('ui', $options['translation_domain']);
     }
 
-    public function testItOffersThirteenHues(): void
+    public function testItOffersFourteenHues(): void
     {
-        $this->assertCount(13, BlockAccentChoiceType::CHOICES);
+        $this->assertCount(14, BlockAccentChoiceType::CHOICES);
         $this->assertSame(BlockAccentChoiceType::CHOICES, $this->options()['choices']);
     }
 
