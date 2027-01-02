@@ -29,6 +29,8 @@ class HealthCheckResultRepository extends ServiceEntityRepository
     // The statuses asking for something to be done
     private const array ACTIONABLE = [HealthCheckResult::STATUS_WARNING, HealthCheckResult::STATUS_ERROR];
 
+    private const string LATEST_IDS_CACHE_KEY = 'c975l_health_check_latest_ids';
+
     private const string TREND_CACHE_KEY = 'c975l_health_check_trend_';
 
     public function __construct(
@@ -59,23 +61,24 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // The latest row per (url, kind) in a subquery, never a list of ids growing with the site; MAX(id) works as rows are only appended
+    // The latest row per (url, kind), ids read first from the index: with them in a subquery, MariaDB scans the whole history
     /** @param string[]|null $urls */
     private function createLatestQueryBuilder(?array $urls = null): QueryBuilder
     {
-        $latestIds = $this->getEntityManager()->createQueryBuilder()
-            ->select('MAX(l.id)')
-            ->from(HealthCheckResult::class, 'l')
-            ->groupBy('l.url')
-            ->addGroupBy('l.kind');
-        $qb = $this->createQueryBuilder('h');
+        return $this->createQueryBuilder('h')
+            ->andWhere('h.id IN (:latestIds)')
+            ->setParameter('latestIds', null === $urls ? $this->getCachedLatestIds() : $this->findLatestIdPerUrlAndKind($urls));
+    }
 
-        if (null !== $urls) {
-            $latestIds->andWhere('l.url IN (:urls)');
-            $qb->setParameter('urls', $urls);
-        }
+    // The ids of the whole site, cached until a check is recorded or purged, as reading them goes through the whole index
+    /** @return int[] */
+    private function getCachedLatestIds(): array
+    {
+        return $this->cache->get(self::LATEST_IDS_CACHE_KEY, function (ItemInterface $item): array {
+            $item->tag(self::CACHE_TAG);
 
-        return $qb->andWhere('h.id IN (' . $latestIds->getDQL() . ')');
+            return $this->findLatestIdPerUrlAndKind();
+        });
     }
 
     // Latest rows of each (url, kind) counted by status with their latest date, acknowledged ones excluded, aggregated in SQL for the dashboard alert
@@ -253,18 +256,26 @@ class HealthCheckResultRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Id of the latest row per (url, kind), kept by the purge whatever its age; MAX(id) works as rows are only appended
-    /** @return int[] */
-    public function findLatestIdPerUrlAndKind(): array
+    // Id of the latest row per (url, kind), kept by the purge whatever its age, null $urls reading them all; MAX(id) works as rows are only appended
+    /**
+     * @param string[]|null $urls
+     *
+     * @return int[]
+     */
+    public function findLatestIdPerUrlAndKind(?array $urls = null): array
     {
-        $ids = $this->createQueryBuilder('h')
+        $qb = $this->createQueryBuilder('h')
             ->select('MAX(h.id)')
             ->groupBy('h.url')
-            ->addGroupBy('h.kind')
-            ->getQuery()
-            ->getSingleColumnResult();
+            ->addGroupBy('h.kind');
 
-        return array_map(intval(...), $ids);
+        if (null !== $urls) {
+            $qb
+                ->andWhere('h.url IN (:urls)')
+                ->setParameter('urls', $urls);
+        }
+
+        return array_map(intval(...), $qb->getQuery()->getSingleColumnResult());
     }
 
     // Bulk DQL deletes rows checked before $limit except $keepIds, as they number in thousands and are useless to the identity map

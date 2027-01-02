@@ -56,9 +56,9 @@ class HealthCheckResultRepositoryTest extends TestCase
         $this->assertCount(3, $entityManager->getUnitOfWork()->getIdentityMap()[HealthCheckResult::class]);
     }
 
-    // The whole site, run on a real SQLite database: the latest row of each (url, kind), sorted, read in one query whatever their number
+    // The whole site, run on a real SQLite database: the latest row of each (url, kind), sorted, its ids read first as MariaDB scans the whole history for a subquery
     #[RequiresPhpExtension('pdo_sqlite')]
-    public function testFindLatestPerUrlAndKindReadsTheLatestRowsInOneQuery(): void
+    public function testFindLatestPerUrlAndKindReadsTheLatestIdsFirst(): void
     {
         $entityManager = $this->createEntityManager();
         $older = $this->row('/a', 'urls-site', '2026-08-01');
@@ -76,9 +76,31 @@ class HealthCheckResultRepositoryTest extends TestCase
             ->setConstructorArgs([$registry, $this->cache()])
             ->onlyMethods(['findLatestIdPerUrlAndKind'])
             ->getMock();
-        $repository->expects($this->never())->method('findLatestIdPerUrlAndKind');
+        $repository->expects($this->once())->method('findLatestIdPerUrlAndKind')->with(null)->willReturn([$otherPage->getId(), $latest->getId(), $headers->getId()]);
 
         $this->assertSame([$headers, $latest, $otherPage], $repository->findLatestPerUrlAndKind());
+    }
+
+    // The ids every reading starts from, run on a real SQLite database: the last one of each (url, kind), of the whole site or of some urls
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testFindLatestIdPerUrlAndKindKeepsTheLastIdOfEach(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $older = $this->row('/a', 'urls-site', '2026-08-01');
+        $latest = $this->row('/a', 'urls-site', '2026-08-25');
+        $otherPage = $this->row('/b', 'urls-site', '2026-08-26');
+        foreach ([$older, $latest, $otherPage] as $row) {
+            $entityManager->persist($row);
+        }
+        $entityManager->flush();
+
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = new HealthCheckResultRepository($registry, $this->cache());
+
+        $this->assertEqualsCanonicalizing([$latest->getId(), $otherPage->getId()], $repository->findLatestIdPerUrlAndKind());
+        $this->assertSame([$latest->getId()], $repository->findLatestIdPerUrlAndKind(['/a']));
+        $this->assertSame([], $repository->findLatestIdPerUrlAndKind(['/c']));
     }
 
     // The dashboard alert's aggregate, run on a real SQLite database: the latest row of each (url, kind) counted per status, acknowledged rows and older runs left out
@@ -243,6 +265,30 @@ class HealthCheckResultRepositoryTest extends TestCase
 
         $this->assertSame(1, $repository->deleteByKindNotInUrls('files-ui', []));
         $this->assertSame(['2026-08-25'], $repository->findStatusCountsByDate()['dates']);
+    }
+
+    // The latest ids of the whole site are read once for every reading, then again after a purge, which itself never reads the cached ones
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testTheLatestIdsOfTheSiteAreCachedUntilABulkDelete(): void
+    {
+        $entityManager = $this->createEntityManager();
+        $first = $this->row('/a', 'urls-site', '2026-07-01');
+        $entityManager->persist($first);
+        $entityManager->flush();
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($entityManager);
+        $repository = new HealthCheckResultRepository($registry, $this->cache());
+
+        $this->assertSame([$first], $repository->findLatestPerUrlAndKind());
+        $second = $this->row('/b', 'urls-site', '2026-08-25');
+        $entityManager->persist($second);
+        $entityManager->flush();
+        $this->assertSame([$first], $repository->findLatestOfStatuses([HealthCheckResult::STATUS_OK]));
+        $this->assertSame([$second], $repository->findLatestPerUrlAndKindIn(['/b']));
+        $this->assertEqualsCanonicalizing([$first->getId(), $second->getId()], $repository->findLatestIdPerUrlAndKind());
+
+        $this->assertSame(1, $repository->deleteOlderThan(new \DateTimeImmutable('2026-08-01')));
+        $this->assertSame([$second], $repository->findLatestPerUrlAndKind());
     }
 
     public function testFindLatestPerUrlAndKindInQueriesNothingOnAnEmptyList(): void

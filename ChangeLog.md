@@ -1,5 +1,13 @@
 # ChangeLog
 
+## v1.132.3
+
+Status report answered in time on a site with a long history
+
+- Health check: ids of the latest results read first, MariaDB scanning the whole history when they stood in a subquery (02/01/2027)
+- Health check: these ids cached until a check is recorded or purged (02/01/2027)
+- HealthCheckResultRepository: `findLatestIdPerUrlAndKind()` takes an optional list of urls (02/01/2027)
+
 ## v1.132.2
 
 Health check reports and Site section without reading every row
