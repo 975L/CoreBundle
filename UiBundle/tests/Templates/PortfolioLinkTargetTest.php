@@ -115,7 +115,7 @@ class PortfolioLinkTargetTest extends TestCase
         $this->assertStringContainsString('<img src="/uploads/project.jpg"', $html);
     }
 
-    // A card marked with one of the twelve hues stands out from its neighbours, the picture's own classes staying off it
+    // A card marked with one of the thirteen hues stands out from its neighbours, the picture's own classes staying off it
     public function testAnAccentedProjectCarriesItsHueAlone(): void
     {
         $html = $this->renderGrid([$this->media('/pages/tutoriels/social-bundle', 'Les tutoriels', ['img-rounded', 'accent-violet'])]);
@@ -124,7 +124,7 @@ class PortfolioLinkTargetTest extends TestCase
         $this->assertStringNotContainsString('img-rounded', $html);
     }
 
-    // A stored value outside the twelve is never written into a class name
+    // A stored value outside the thirteen is never written into a class name
     public function testAnUnknownAccentIsIgnored(): void
     {
         $html = $this->renderGrid([$this->media('/pages/tutoriels/social-bundle', 'Les tutoriels', ['accent-gold" onclick="x'])]);

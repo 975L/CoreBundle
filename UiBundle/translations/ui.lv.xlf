@@ -822,6 +822,10 @@
                 <source>label.accent_red</source>
                 <target>Sarkana</target>
             </trans-unit>
+            <trans-unit id="ETMP_Nj">
+                <source>label.accent_sepia</source>
+                <target>Sēpija</target>
+            </trans-unit>
             <trans-unit id="qognJD7">
                 <source>label.accent_teal</source>
                 <target>Zilganzaļa</target>

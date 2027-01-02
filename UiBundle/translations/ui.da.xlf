@@ -822,6 +822,10 @@
                 <source>label.accent_red</source>
                 <target>Rød</target>
             </trans-unit>
+            <trans-unit id="ETMP_Nj">
+                <source>label.accent_sepia</source>
+                <target>Sepia</target>
+            </trans-unit>
             <trans-unit id="qognJD7">
                 <source>label.accent_teal</source>
                 <target>Blågrøn</target>

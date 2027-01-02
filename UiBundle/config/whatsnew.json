@@ -1,5 +1,15 @@
 [
     {
+        "date": "2027-01-02",
+        "description": [
+            {
+                "en": "Cards, flip cards and the cards of a portfolio can take a thirteenth color, sepia.",
+                "fr": "Les cartes, les cartes à retourner et les cartes d'un portfolio peuvent prendre une treizième couleur, le sépia.",
+                "es": "Las tarjetas, las tarjetas giratorias y las de un porfolio pueden tomar un decimotercer color, el sepia."
+            }
+        ]
+    },
+    {
         "date": "2026-12-31",
         "description": [
             {

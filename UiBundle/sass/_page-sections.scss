@@ -1008,7 +1008,7 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
     line-height: 1.5;
 }
 
-// Twelve "accent-<hue>" classes outline and band portfolio cards like ".card--accent-*", written out (see sass/_cards.scss)
+// Thirteen "accent-<hue>" classes outline and band portfolio cards like ".card--accent-*", written out (see sass/_cards.scss)
 .portfolio-grid__project--accent-red {
     --portfolio-grid-accent: var(--block-accent-red);
     --portfolio-grid-accent-color: #fff;
@@ -1035,6 +1035,10 @@ main :is(.blocks, #{$block-wrappers}) > :is(#{$block-wrappers}):has(#{$flat-next
 }
 .portfolio-grid__project--accent-pink {
     --portfolio-grid-accent: var(--block-accent-pink);
+    --portfolio-grid-accent-color: #fff;
+}
+.portfolio-grid__project--accent-sepia {
+    --portfolio-grid-accent: var(--block-accent-sepia);
     --portfolio-grid-accent-color: #fff;
 }
 .portfolio-grid__project--accent-grey {

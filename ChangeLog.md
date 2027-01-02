@@ -1,5 +1,11 @@
 # ChangeLog
 
+## v1.132.4
+
+Sepia accent for cards, flip cards and portfolio cards
+
+- BlockAccentChoiceType: sepia, a thirteenth hue read from `--block-accent-sepia` (02/01/2027)
+
 ## v1.132.3
 
 Status report answered in time on a site with a long history

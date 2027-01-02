@@ -822,6 +822,10 @@
                 <source>label.accent_red</source>
                 <target>Crvena</target>
             </trans-unit>
+            <trans-unit id="ETMP_Nj">
+                <source>label.accent_sepia</source>
+                <target>Sepija</target>
+            </trans-unit>
             <trans-unit id="qognJD7">
                 <source>label.accent_teal</source>
                 <target>Plavozelena</target>

@@ -14,10 +14,10 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// Twelve fixed --block-accent-* hues, as free values put arbitrary CSS in the database and subject-based names change
+// Thirteen fixed --block-accent-* hues, as free values put arbitrary CSS in the database and subject-based names change
 class BlockAccentChoiceType extends AbstractType
 {
-    // Order follows the color wheel, greys last - it is the order the picker shows
+    // Order follows the color wheel, sepia and grey last - it is the order the picker shows
     public const CHOICES = [
         'label.accent_red' => 'red',
         'label.accent_orange' => 'orange',
@@ -30,6 +30,7 @@ class BlockAccentChoiceType extends AbstractType
         'label.accent_indigo' => 'indigo',
         'label.accent_violet' => 'violet',
         'label.accent_pink' => 'pink',
+        'label.accent_sepia' => 'sepia',
         'label.accent_grey' => 'grey',
     ];
 

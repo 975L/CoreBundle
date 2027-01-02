@@ -20,7 +20,7 @@ class CardAccentTest extends TestCase
     private const array DARK_TEXT_HUES = ['orange', 'yellow', 'lime', 'teal'];
 
     // Dark enough for white, stated so they never inherit the header's fallback, the ink of a primary that may be pale
-    private const array WHITE_TEXT_HUES = ['red', 'green', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'grey'];
+    private const array WHITE_TEXT_HUES = ['red', 'green', 'cyan', 'blue', 'indigo', 'violet', 'pink', 'sepia', 'grey'];
 
     /**
      * @return array<string, array{string}>
@@ -46,6 +46,30 @@ class CardAccentTest extends TestCase
                 sprintf('"%s" leaves the "%s" accent without a rule setting --card-accent.', $file, $hue)
             );
         }
+    }
+
+    // Flip cards and portfolio cards carry classes of their own, which a hue added to the picker has to reach too
+    #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
+    public function testEveryHueReachesTheFlipCardAndThePortfolio(string $file): void
+    {
+        $css = $this->normalize($file);
+
+        foreach (BlockAccentChoiceType::CHOICES as $hue) {
+            $this->assertStringContainsString(sprintf('.flip-card--accent-%s{--flip-card-accent:var(--block-accent-%s)', $hue, $hue), $css);
+            $this->assertStringContainsString(sprintf('.portfolio-grid__project--accent-%s{--portfolio-grid-accent:var(--block-accent-%s)', $hue, $hue), $css);
+        }
+    }
+
+    // Each template matches the stored value against its own list, so a hue missing there is offered and never painted
+    #[\PHPUnit\Framework\Attributes\TestWith(['blocks/Card.html.twig'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['blocks/FlipCard.html.twig'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['components/Portfolio/Grid.html.twig'])]
+    public function testEveryTemplateAcceptsTheHuesThePickerOffers(string $template): void
+    {
+        $this->assertStringContainsString(
+            sprintf("in ['%s']", implode("', '", BlockAccentChoiceType::CHOICES)),
+            (string) file_get_contents($this->path('templates/' . $template))
+        );
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]

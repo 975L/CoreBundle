@@ -47,7 +47,7 @@ $radius: var(--block-radius, var(--radius-card));
     box-shadow: var(--block-shadow, none);
 }
 
-// Twelve accent hues set --card-accent from their tokens, written out for TokenDefaultsTest; the eight dark ones fix white text
+// Thirteen accent hues set --card-accent from their tokens, written out for TokenDefaultsTest; the nine dark ones fix white text
 .card--accent-red {
     --card-accent: var(--block-accent-red);
     --card-accent-color: #fff;
@@ -80,6 +80,11 @@ $radius: var(--block-radius, var(--radius-card));
 }
 .card--accent-pink {
     --card-accent: var(--block-accent-pink);
+    --card-accent-color: #fff;
+    --card-accent-invert: 1;
+}
+.card--accent-sepia {
+    --card-accent: var(--block-accent-sepia);
     --card-accent-color: #fff;
     --card-accent-invert: 1;
 }

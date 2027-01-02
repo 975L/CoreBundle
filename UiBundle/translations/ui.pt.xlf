@@ -822,6 +822,10 @@
                 <source>label.accent_red</source>
                 <target>Vermelho</target>
             </trans-unit>
+            <trans-unit id="ETMP_Nj">
+                <source>label.accent_sepia</source>
+                <target>Sépia</target>
+            </trans-unit>
             <trans-unit id="qognJD7">
                 <source>label.accent_teal</source>
                 <target>Azul-esverdeado</target>
