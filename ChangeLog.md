@@ -1,5 +1,12 @@
 # ChangeLog
 
+## v1.133.0
+
+Menus of the navbar opened by a right, brought by the bundles
+
+- AccountMenuProviderInterface: a bundle or the site adds a menu to the navbar of the signed-in visitors a role or a voter opens it to (02/01/2027)
+- `account_menus()`: these menus read by a navbar, none for a guest (02/01/2027)
+
 ## v1.132.5
 
 Tangerine accent for cards, flip cards and portfolio cards

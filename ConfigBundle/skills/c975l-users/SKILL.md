@@ -313,6 +313,12 @@ autoconfigured and merged by `AccountSectionBuilder`. `LinkableRouteProvider` of
 as a SiteBundle menu target in every site language, and the back office's user menu links it for
 every account.
 
+A front area open to some accounts only brings its navbar menu through
+`AccountMenuProviderInterface::getAccountMenus()` — `label`, `translation_domain` (the links' too), a
+`role` or voter attribute, `links` of `route` and `label`, a `position` lowest first — autoconfigured,
+merged and filtered by `AccountMenuBuilder`, read in Twig by `account_menus()` and drawn by SiteBundle.
+Never override SiteBundle's `AccountMenu` for it; the controllers keep asking for the right.
+
 ## The site's mobile app
 
 A site's app acts for a member without holding their password (RFC 8252, PKCE): it opens

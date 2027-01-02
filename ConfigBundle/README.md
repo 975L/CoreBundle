@@ -57,6 +57,7 @@ See it in action at [bundles.975l.com/pages/config-bundle](https://bundles.975l.
 - `c975l:config:sessions-cleanup`, deleting the expired rows of the `sessions` table nightly, PHP's own garbage collection being a dice roll a managed host can simply never throw
 - `c975l:config:users-cleanup`, warning then anonymizing the accounts nobody logged in to for three years, as the GDPR's storage limitation asks
 - `/account`, the member's own page: their profile and the site's own fields, an email change confirmed from the new address, a password change, and the sections other bundles and the site add to it (`AccountSectionProviderInterface`)
+- Menus other bundles and the site add to the navbar of the signed-in visitors a right opens them to (`AccountMenuProviderInterface`)
 - `/account/delete`, where a signed-in user deletes their own account (GDPR right to erasure), anonymized the same way
 - `/account/deletion`, open to anyone, explaining how to delete an account and what is erased or kept: the address a store asks for (Google Play's account deletion link)
 - An "Anonymize" action on the back office's Users screen, for an erasure asked by email or an address that bounces, anonymized the same way
@@ -1041,6 +1042,35 @@ class AccountProfileTypeExtension extends AbstractTypeExtension
 ```
 
 The back office's user menu links it for every account, which is how a site with an administrator alone reaches its own address and password. No front menu carries the page: pick **My account** as a navbar or footer target in SiteBundle's menus (see [linkable routes](#contributing-linkable-routes-for-sitebundle-menus)), or link it yourself with `{{ localized_path('config_account') }}`. The template, `@c975LConfig/account/index.html.twig`, splits into an `account_profile`, an `account_email`, an `account_password`, an `account_sections` and an `account_actions` block (sign out, and the deletion — confirmed in a dialog carrying the same form as `/account/delete`, disabled and explained for a `ROLE_SUPER_ADMIN`), so an override in `templates/bundles/c975LConfigBundle/account/index.html.twig` replaces one without copying the other.
+
+#### Adding a menu to the navbar of some members
+
+A front area only some accounts may open brings its own menu to the site's navbar by implementing `AccountMenuProviderInterface` — autoconfigured too. Its `role` is a role or a voter attribute, asked on every page for a signed-in visitor: whoever it refuses never sees the menu, and a guest is never asked about. BankBundle adds the bank accounts this way:
+
+```php
+namespace App\Account;
+
+use c975L\ConfigBundle\Account\AccountMenuProviderInterface;
+
+class CatalogAccountMenu implements AccountMenuProviderInterface
+{
+    public function getAccountMenus(): array
+    {
+        return [[
+            'label' => 'label.catalog',               // translation key
+            'translation_domain' => 'messages',       // for the label of the links too
+            'role' => 'CATALOG_OWNER',
+            'links' => [
+                ['route' => 'catalog', 'label' => 'label.catalog'],
+                ['route' => 'catalog_settings', 'label' => 'label.settings'],
+            ],
+            'position' => 30,                         // lowest first, 0 when left out
+        ]];
+    }
+}
+```
+
+SiteBundle draws each as a dropdown of its navbar, before "My space". A site with a navbar of its own reads the same list with `account_menus()`. The links take no parameter, and hiding a menu protects nothing: the controllers still ask for the right themselves.
 
 #### Adding a section to the member's page
 

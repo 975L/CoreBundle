@@ -11,6 +11,7 @@
 namespace c975L\ConfigBundle;
 
 use c975L\ConfigBundle\Account\AccountDataProviderInterface;
+use c975L\ConfigBundle\Account\AccountMenuProviderInterface;
 use c975L\ConfigBundle\Account\AccountSectionProviderInterface;
 use c975L\ConfigBundle\Contract\InvitationTargetInterface;
 use c975L\ConfigBundle\Contract\UserInterface;
@@ -208,6 +209,7 @@ class c975LConfigBundle extends AbstractBundle
         $container->addCompilerPass(new TaggedInterfacePass(StatusProviderInterface::class, 'c975l.status_provider'));
         $container->addCompilerPass(new TaggedInterfacePass(MaintenanceTaskProviderInterface::class, 'c975l.maintenance_task_provider'));
         $container->addCompilerPass(new TaggedInterfacePass(BackupPathProviderInterface::class, 'c975l.backup_path_provider'));
+        $container->addCompilerPass(new TaggedInterfacePass(AccountMenuProviderInterface::class, 'c975l.account_menu_provider'));
         $container->addCompilerPass(new TaggedInterfacePass(AccountSectionProviderInterface::class, 'c975l.account_section_provider'));
         $container->addCompilerPass(new TaggedInterfacePass(AccountDataProviderInterface::class, 'c975l.account_data_provider'));
         // Collected by OAuthLoginProviderRegistry: a "sign in with X" shipped by another bundle or by an application is enabled by existing, with no list to edit here
